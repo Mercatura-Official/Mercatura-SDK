@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura SDK Transaction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "version",
+    "locktime",
+    "inputs",
+    "outputs"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "network": {
+      "enum": ["mainnet", "testnet", "signet", "regtest"]
+    },
+    "genesis_hash": {"$ref": "#/$defs/hash"},
+    "txid": {"$ref": "#/$defs/hash"},
+    "wtxid": {"$ref": "#/$defs/hash"},
+    "version": {
+      "type": "integer",
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "locktime": {"$ref": "#/$defs/uint32"},
+    "inputs": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/input"}
+    },
+    "outputs": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/output"}
+    },
+    "raw_transaction": {"$ref": "#/$defs/hex"},
+    "metrics": {"$ref": "#/$defs/metrics"},
+    "fee": {"$ref": "#/$defs/fee"},
+    "status": {"$ref": "#/$defs/status"}
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{2})*$"
+    },
+    "uint32": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "amount": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 18,
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "outpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["txid", "vout"],
+      "properties": {
+        "txid": {"$ref": "#/$defs/hash"},
+        "vout": {"$ref": "#/$defs/uint32"}
+      }
+    },
+    "spent_output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount_base_units", "script_pub_key"],
+      "properties": {
+        "amount_base_units": {"$ref": "#/$defs/amount"},
+        "script_pub_key": {"$ref": "#/$defs/hex"},
+        "coinbase": {"type": "boolean"},
+        "height": {"type": "integer", "minimum": 0}
+      }
+    },
+    "witness": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/hex"}
+    },
+    "authorization": {
+      "enum": [
+        "STANDARD_PQ",
+        "MERCAWEAVE_ANCHOR",
+        "MERCAWEAVE_MEMBER",
+        "NON_SIGNATURE_SCRIPT",
+        "UNKNOWN"
+      ]
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "sequence", "script_sig", "witness"],
+      "properties": {
+        "kind": {"enum": ["ordinary", "coinbase"]},
+        "outpoint": {"$ref": "#/$defs/outpoint"},
+        "sequence": {"$ref": "#/$defs/uint32"},
+        "script_sig": {"$ref": "#/$defs/hex"},
+        "witness": {"$ref": "#/$defs/witness"},
+        "spent_output": {"$ref": "#/$defs/spent_output"},
+        "authorization": {"$ref": "#/$defs/authorization"},
+        "group_anchor_index": {"$ref": "#/$defs/uint32"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"const": "ordinary"}}},
+          "then": {"required": ["outpoint"]}
+        },
+        {
+          "if": {"properties": {"kind": {"const": "coinbase"}}},
+          "then": {
+            "not": {
+              "anyOf": [
+                {"required": ["outpoint"]},
+                {"required": ["spent_output"]},
+                {"required": ["group_anchor_index"]}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "amount_base_units", "script_pub_key"],
+      "properties": {
+        "index": {"$ref": "#/$defs/uint32"},
+        "amount_base_units": {"$ref": "#/$defs/amount"},
+        "script_pub_key": {"$ref": "#/$defs/hex"},
+        "address": {"type": "string", "minLength": 1},
+        "destination_type": {
+          "enum": [
+            "STANDARD_PQ",
+            "MERCAWEAVE",
+            "OTHER",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measurement_kind",
+        "serialized_size",
+        "stripped_size",
+        "weight",
+        "virtual_size"
+      ],
+      "properties": {
+        "measurement_kind": {"enum": ["estimated", "final"]},
+        "serialized_size": {"type": "integer", "minimum": 0},
+        "stripped_size": {"type": "integer", "minimum": 0},
+        "weight": {"type": "integer", "minimum": 0},
+        "virtual_size": {"type": "integer", "minimum": 0},
+        "effective_fee_size": {"type": "integer", "minimum": 0},
+        "verification_cost": {"type": "integer", "minimum": 0}
+      }
+    },
+    "fee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount_base_units", "measurement_kind"],
+      "properties": {
+        "amount_base_units": {"$ref": "#/$defs/amount"},
+        "measurement_kind": {"enum": ["estimated", "final"]},
+        "rate_numerator": {"$ref": "#/$defs/amount"},
+        "rate_denominator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "dependentRequired": {
+        "rate_numerator": ["rate_denominator"],
+        "rate_denominator": ["rate_numerator"]
+      }
+    },
+    "block_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hash", "height"],
+      "properties": {
+        "hash": {"$ref": "#/$defs/hash"},
+        "height": {"type": "integer", "minimum": 0}
+      }
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "source"],
+      "properties": {
+        "state": {
+          "enum": [
+            "DRAFT",
+            "FUNDED",
+            "SIGNED",
+            "LOCALLY_VALIDATED",
+            "BROADCAST_SUBMITTED",
+            "MEMPOOL_OBSERVED",
+            "CONFIRMED",
+            "CONFIRMATION_REQUIREMENT_MET",
+            "REJECTED",
+            "AMBIGUOUS",
+            "CONFLICTED",
+            "REPLACED",
+            "EVICTED",
+            "REORGANIZED",
+            "UNKNOWN"
+          ]
+        },
+        "source": {
+          "enum": [
+            "local",
+            "wallet",
+            "mempool",
+            "blockchain",
+            "reconciliation"
+          ]
+        },
+        "block": {"$ref": "#/$defs/block_reference"},
+        "observed_tip": {"$ref": "#/$defs/block_reference"},
+        "confirmations": {"type": "integer"},
+        "active_chain": {"type": "boolean"},
+        "observed_at": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

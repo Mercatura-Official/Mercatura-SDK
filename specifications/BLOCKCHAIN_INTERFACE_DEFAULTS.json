@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "specification_version": "1.0",
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "identifiers": {
+    "hash_bytes": 32,
+    "canonical_hex_characters": 64,
+    "canonical_case": "lowercase",
+    "display_order": "core",
+    "txid_wtxid_distinct": true
+  },
+  "monetary": {
+    "base_units_per_mca": 100,
+    "maximum_money_base_units": "999999999999999999",
+    "interchange_amount_encoding": "integer_base_unit_string",
+    "floating_point_allowed": false,
+    "missing_prevout_amount_is_zero": false
+  },
+  "transaction": {
+    "outpoint_index_minimum": 0,
+    "outpoint_index_maximum": 4294967295,
+    "sequence_minimum": 0,
+    "sequence_maximum": 4294967295,
+    "coinbase_maturity": 100,
+    "reject_duplicate_inputs": true,
+    "require_authoritative_prevouts_for_fee": true,
+    "coinbase_ordinary_fee_calculation": false,
+    "output_indexes_contiguous": true
+  },
+  "measurements": {
+    "witness_scale_factor": 4,
+    "witness_discount": false,
+    "bytes_per_sigop": 20,
+    "standard_pq_sigops_cost": 4,
+    "mercaweave_group_sigops_cost": 4,
+    "mercaweave_input_sigops_cost": 1,
+    "separate_estimated_and_final": true,
+    "fields": [
+      "serialized_size",
+      "stripped_size",
+      "weight",
+      "virtual_size",
+      "effective_fee_size",
+      "verification_cost"
+    ]
+  },
+  "authorization": {
+    "standard_pq": {
+      "witness_version": 2,
+      "program_bytes": 32,
+      "script_prefix": "5220"
+    },
+    "mercaweave": {
+      "witness_version": 3,
+      "program_bytes": 32,
+      "script_prefix": "5320",
+      "maximum_inputs": 4096,
+      "maximum_groups": 256,
+      "maximum_members_per_group": 1024
+    },
+    "recognition_is_verification": false,
+    "unknown_authorization_fail_closed": true
+  },
+  "lifecycle": {
+    "states": [
+      "DRAFT",
+      "FUNDED",
+      "SIGNED",
+      "LOCALLY_VALIDATED",
+      "BROADCAST_SUBMITTED",
+      "MEMPOOL_OBSERVED",
+      "CONFIRMED",
+      "CONFIRMATION_REQUIREMENT_MET",
+      "REJECTED",
+      "AMBIGUOUS",
+      "CONFLICTED",
+      "REPLACED",
+      "EVICTED",
+      "REORGANIZED",
+      "UNKNOWN"
+    ],
+    "irreversible": false,
+    "confirmation_requirement_is_finality": false
+  },
+  "utxo": {
+    "missing_result_proves_spent": false,
+    "unknown_output_is_spendable": false,
+    "wallet_lock_is_consensus_spend": false,
+    "maturity_separate_from_ownership": true
+  },
+  "historical_queries": {
+    "unavailable_equals_nonexistent": false,
+    "require_chain_context": true,
+    "default_client_page_size": 100,
+    "maximum_default_client_page_size": 1000,
+    "server_pagination_requires_core_support": true,
+    "silent_truncation_allowed": false
+  },
+  "broadcast": {
+    "explicit_submission_required": true,
+    "high_level_required_checks": [
+      "network_verified",
+      "compatibility_qualified",
+      "authorization_complete",
+      "financially_ready",
+      "fee_limits_satisfied",
+      "journal_persisted"
+    ],
+    "retain_signed_transaction_before_submission": true,
+    "retain_local_txid_before_submission": true,
+    "ambiguous_requires_reconciliation": true,
+    "automatic_replacement_payment_allowed": false,
+    "mempool_absence_proves_nonexecution": false
+  },
+  "compatibility": {
+    "require_pinned_core_catalogue": true,
+    "require_optional_capability_detection": true,
+    "allow_silent_financial_fallback": false
+  }
+}

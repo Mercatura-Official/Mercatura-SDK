@@ -4,7 +4,7 @@
 
 | Core version | SDK version | Qualification | Scope |
 |---|---|---|---|
-| v1.0.4 | v0.1.0-dev | IN_PROGRESS | Source audit and RPC discovery |
+| v1.0.4 | v1.0.0-dev | IN_PROGRESS | Source audit and RPC discovery |
 
 ## Reference Core revision
 

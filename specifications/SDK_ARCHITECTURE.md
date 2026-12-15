@@ -2,7 +2,7 @@
 
 Specification version: 1.0
 Status: Approved
-SDK development version: 0.1.0-dev
+SDK development version: 1.0.0-dev
 
 ## 1. Purpose
 

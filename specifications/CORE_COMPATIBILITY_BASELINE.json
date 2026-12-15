@@ -236,5 +236,5 @@
     ],
     "zmq_enabled": false
   },
-  "sdk_version": "0.1.0-dev"
+  "sdk_version": "1.0.0-dev"
 }

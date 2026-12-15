@@ -1,7 +1,7 @@
 # Mercatura SDK Protocol Specification
 
 Specification version: 1.0
-SDK version: 0.1.0-dev
+SDK version: 1.0.0-dev
 Core reference: v1.0.4
 Core commit: a2e485bfa85c621a9dbace3e6a587544ac3fafdd
 Status: Specification validated

@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mercatura:sdk:schema:rpc-method:v1",
+  "title": "Mercatura SDK RPC Method Definition",
+  "description": "Language-independent typed RPC method metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "method",
+    "category",
+    "description",
+    "visibility",
+    "wallet_scope",
+    "execution_class",
+    "parameters",
+    "result",
+    "compatibility"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "method": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 128
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "visibility": {
+      "enum": ["public", "hidden"]
+    },
+    "wallet_scope": {
+      "enum": ["node", "wallet_required", "wallet_optional"]
+    },
+    "execution_class": {
+      "enum": [
+        "read_only",
+        "mutation",
+        "financial",
+        "broadcast",
+        "unknown"
+      ]
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/parameter"
+      }
+    },
+    "result": {
+      "$ref": "#/$defs/result"
+    },
+    "compatibility": {
+      "$ref": "#/$defs/compatibility"
+    },
+    "core_error_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "integer"
+      }
+    },
+    "sdk_error_names": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      }
+    },
+    "sensitive_result": {
+      "type": "boolean",
+      "default": false
+    },
+    "long_running": {
+      "type": "boolean",
+      "default": false
+    },
+    "manual_wrapper_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "deprecated": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "$defs": {
+    "semantic_type": {
+      "enum": [
+        "Amount",
+        "SignedAmount",
+        "FeeRate",
+        "BlockHash",
+        "TxId",
+        "WTxId",
+        "BlockHeight",
+        "OutPoint",
+        "Address",
+        "ScriptPubKey",
+        "RawTransaction",
+        "PSBT",
+        "Network",
+        "WalletName",
+        "Timestamp",
+        "ConfirmationCount"
+      ]
+    },
+    "value_schema": {
+      "type": ["object", "boolean"]
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "position",
+        "required",
+        "nullable",
+        "schema"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "nullable": {
+          "type": "boolean"
+        },
+        "schema": {
+          "$ref": "#/$defs/value_schema"
+        },
+        "semantic_type": {
+          "$ref": "#/$defs/semantic_type"
+        },
+        "description": {
+          "type": "string"
+        },
+        "default": {},
+        "sensitive": {
+          "type": "boolean",
+          "default": false
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "nullable",
+        "allow_unknown_fields"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/value_schema"
+        },
+        "nullable": {
+          "type": "boolean"
+        },
+        "allow_unknown_fields": {
+          "type": "boolean"
+        },
+        "semantic_type": {
+          "$ref": "#/$defs/semantic_type"
+        },
+        "description": {
+          "type": "string"
+        },
+        "sensitive_paths": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_core_version",
+        "reference_core_commit",
+        "required_capabilities",
+        "qualification"
+      ],
+      "properties": {
+        "reference_core_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "reference_core_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "required_capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "supported_networks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "mainnet",
+              "testnet",
+              "signet",
+              "regtest"
+            ]
+          }
+        },
+        "qualification": {
+          "enum": [
+            "NOT_TESTED",
+            "IN_PROGRESS",
+            "QUALIFIED",
+            "QUALIFIED_WITH_RESTRICTIONS",
+            "INCOMPATIBLE"
+          ]
+        }
+      }
+    }
+  }
+}

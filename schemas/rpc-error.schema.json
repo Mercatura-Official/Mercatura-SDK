@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mercatura:sdk:schema:rpc-error:v1",
+  "title": "Mercatura SDK Structured Error",
+  "description": "Shared sanitized SDK and Core RPC error representation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sdk_code",
+    "name",
+    "category",
+    "message",
+    "retryable",
+    "execution_state",
+    "reconciliation_required"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "sdk_code": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 9999
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "category": {
+      "enum": [
+        "transport",
+        "http_authentication",
+        "protocol",
+        "validation",
+        "compatibility",
+        "wallet_recovery",
+        "cryptography",
+        "financial_safety",
+        "resource_internal"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "method": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "request_id": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "operation_id": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "core_rpc_code": {
+      "type": "integer"
+    },
+    "core_rpc_message": {
+      "type": "string",
+      "maxLength": 2048
+    },
+    "http_status": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 599
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "execution_state": {
+      "enum": [
+        "NOT_SUBMITTED",
+        "REJECTED",
+        "COMPLETED",
+        "RPC_ERROR",
+        "AMBIGUOUS"
+      ]
+    },
+    "reconciliation_required": {
+      "type": "boolean"
+    },
+    "network": {
+      "enum": [
+        "mainnet",
+        "testnet",
+        "signet",
+        "regtest"
+      ]
+    },
+    "txid": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "execution_state": {
+            "const": "AMBIGUOUS"
+          },
+          "category": {
+            "const": "financial_safety"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "retryable": {
+            "const": false
+          },
+          "reconciliation_required": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "reconciliation_required": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "retryable": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

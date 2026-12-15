@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "amounts": [
+    {
+      "text": "0.01",
+      "expected": 1
+    },
+    {
+      "text": "0.10",
+      "expected": 10
+    },
+    {
+      "text": "1",
+      "expected": 100
+    },
+    {
+      "text": "1.01",
+      "expected": 101
+    },
+    {
+      "text": "125.50",
+      "expected": 12550
+    },
+    {
+      "text": "9999999999999999.99",
+      "expected": 999999999999999999
+    },
+    {
+      "text": "10000000000000000.00",
+      "expected": null
+    },
+    {
+      "text": "0",
+      "expected": null
+    },
+    {
+      "text": "0.00",
+      "expected": null
+    },
+    {
+      "text": "0.001",
+      "expected": null
+    },
+    {
+      "text": "-1.00",
+      "expected": null
+    },
+    {
+      "text": "+1.00",
+      "expected": null
+    },
+    {
+      "text": "1e2",
+      "expected": null
+    },
+    {
+      "text": "1,000",
+      "expected": null
+    },
+    {
+      "text": "01.00",
+      "expected": null
+    },
+    {
+      "text": " 1.00",
+      "expected": null
+    },
+    {
+      "text": "1.00 ",
+      "expected": null
+    },
+    {
+      "text": "1.",
+      "expected": null
+    },
+    {
+      "text": ".01",
+      "expected": null
+    }
+  ],
+  "expiration": [
+    {
+      "created": 1000,
+      "now": 1000,
+      "expired": false
+    },
+    {
+      "created": 1000,
+      "now": 2799,
+      "expired": false
+    },
+    {
+      "created": 1000,
+      "now": 2800,
+      "expired": true
+    },
+    {
+      "created": 1000,
+      "now": 2801,
+      "expired": true
+    }
+  ],
+  "totals": [
+    {
+      "required": 100,
+      "received": 0,
+      "remaining": 100,
+      "excess": 0,
+      "paid": false
+    },
+    {
+      "required": 100,
+      "received": 40,
+      "remaining": 60,
+      "excess": 0,
+      "paid": false
+    },
+    {
+      "required": 100,
+      "received": 99,
+      "remaining": 1,
+      "excess": 0,
+      "paid": false
+    },
+    {
+      "required": 100,
+      "received": 100,
+      "remaining": 0,
+      "excess": 0,
+      "paid": true
+    },
+    {
+      "required": 100,
+      "received": 150,
+      "remaining": 0,
+      "excess": 50,
+      "paid": true
+    }
+  ],
+  "settlement": [
+    {
+      "confirmations": 0,
+      "active": false,
+      "coinbase": false,
+      "conflicted": false,
+      "eligible": false
+    },
+    {
+      "confirmations": 5,
+      "active": true,
+      "coinbase": false,
+      "conflicted": false,
+      "eligible": false
+    },
+    {
+      "confirmations": 6,
+      "active": true,
+      "coinbase": false,
+      "conflicted": false,
+      "eligible": true
+    },
+    {
+      "confirmations": 10,
+      "active": false,
+      "coinbase": false,
+      "conflicted": false,
+      "eligible": false
+    },
+    {
+      "confirmations": 10,
+      "active": true,
+      "coinbase": false,
+      "conflicted": true,
+      "eligible": false
+    },
+    {
+      "confirmations": 99,
+      "active": true,
+      "coinbase": true,
+      "conflicted": false,
+      "eligible": false
+    },
+    {
+      "confirmations": 100,
+      "active": true,
+      "coinbase": true,
+      "conflicted": false,
+      "eligible": true
+    }
+  ],
+  "uri_queries": [
+    {
+      "query": "amount=0.01",
+      "valid": true
+    },
+    {
+      "query": "amount=125.50&label=Store",
+      "valid": true
+    },
+    {
+      "query": "amount=1.00&message=Order%201",
+      "valid": true
+    },
+    {
+      "query": "req-amount=1.00",
+      "valid": true
+    },
+    {
+      "query": "amount=1.00&req-message=Order",
+      "valid": true
+    },
+    {
+      "query": "amount=1.00&unknown=x",
+      "valid": true
+    },
+    {
+      "query": "amount=1.00&req-unknown=x",
+      "valid": false
+    },
+    {
+      "query": "amount=1.00&amount=2.00",
+      "valid": false
+    },
+    {
+      "query": "amount=1.00&req-amount=2.00",
+      "valid": false
+    },
+    {
+      "query": "amount=1.00&label=A&label=B",
+      "valid": false
+    },
+    {
+      "query": "amount=0.001",
+      "valid": false
+    },
+    {
+      "query": "amount=1,000",
+      "valid": false
+    },
+    {
+      "query": "amount=",
+      "valid": false
+    },
+    {
+      "query": "amount=0.00",
+      "valid": false
+    },
+    {
+      "query": "label=Store",
+      "valid": false
+    },
+    {
+      "query": "amount=1.00&message=%ZZ",
+      "valid": false
+    }
+  ],
+  "refunds": [
+    {
+      "available": 100,
+      "amount": 100,
+      "authorized": true,
+      "valid": true
+    },
+    {
+      "available": 100,
+      "amount": 101,
+      "authorized": true,
+      "valid": false
+    },
+    {
+      "available": 100,
+      "amount": 0,
+      "authorized": true,
+      "valid": false
+    },
+    {
+      "available": 100,
+      "amount": -1,
+      "authorized": true,
+      "valid": false
+    },
+    {
+      "available": 100,
+      "amount": 50,
+      "authorized": false,
+      "valid": false
+    }
+  ],
+  "qr_lengths": [
+    {
+      "bytes": 254,
+      "valid": true
+    },
+    {
+      "bytes": 255,
+      "valid": true
+    },
+    {
+      "bytes": 256,
+      "valid": false
+    }
+  ],
+  "hmac_sha3_384": {
+    "key_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+    "message_hex": "4869205468657265",
+    "expected_hex": "68d2dcf7fd4ddd0a2240c8a437305f61fb7334cfb5d0226e1bc27dc10a2e723a20d370b47743130e26ac7e3d532886bd"
+  }
+}

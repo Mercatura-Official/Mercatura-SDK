@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura Merchant Invoice",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "invoice_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "merchant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "wallet_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "order_reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "genesis_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "address": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "address_scheme": {
+      "enum": [
+        "STANDARD_PQ",
+        "MERCAWEAVE"
+      ]
+    },
+    "amount_base_units": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,17}$"
+    },
+    "created_at": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "UTC Unix timestamp in seconds"
+    },
+    "expires_at": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "UTC Unix timestamp in seconds"
+    },
+    "required_confirmations": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "state": {
+      "enum": [
+        "CREATED",
+        "AWAITING_PAYMENT",
+        "PAYMENT_DETECTED",
+        "PARTIALLY_PAID",
+        "CONFIRMING",
+        "PAID",
+        "COMPLETED",
+        "EXPIRED",
+        "CANCELLED",
+        "REORGANIZED",
+        "RECONCILIATION_REQUIRED"
+      ]
+    },
+    "late_payment": {
+      "type": "boolean"
+    },
+    "excess_payment": {
+      "type": "boolean"
+    },
+    "reconciliation_required": {
+      "type": "boolean"
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 256
+    }
+  },
+  "required": [
+    "schema_version",
+    "invoice_id",
+    "merchant_id",
+    "wallet_id",
+    "genesis_hash",
+    "address",
+    "address_scheme",
+    "amount_base_units",
+    "created_at",
+    "expires_at",
+    "required_confirmations",
+    "state"
+  ]
+}

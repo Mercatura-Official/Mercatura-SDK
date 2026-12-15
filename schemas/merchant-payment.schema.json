@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura Merchant Payment Record",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_type": {
+      "enum": [
+        "RECEIVED_OUTPUT",
+        "REFUND"
+      ]
+    },
+    "merchant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "invoice_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "genesis_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "txid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "vout": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "amount_base_units": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,17}$"
+    },
+    "fee_base_units": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,17})$"
+    },
+    "confirmations": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "active_chain": {
+      "type": "boolean"
+    },
+    "coinbase": {
+      "type": "boolean"
+    },
+    "conflicted": {
+      "type": "boolean"
+    },
+    "settlement_eligible": {
+      "type": "boolean"
+    },
+    "late_payment": {
+      "type": "boolean"
+    },
+    "operation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "refund_destination": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "authorized": {
+      "type": "boolean"
+    },
+    "reconciliation_required": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "merchant_id",
+    "invoice_id",
+    "genesis_hash",
+    "amount_base_units"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "RECEIVED_OUTPUT"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "txid",
+          "vout",
+          "confirmations",
+          "active_chain",
+          "coinbase",
+          "conflicted",
+          "settlement_eligible"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "REFUND"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "operation_id",
+          "refund_destination",
+          "authorized"
+        ]
+      }
+    }
+  ]
+}

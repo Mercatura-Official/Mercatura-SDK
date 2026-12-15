@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "custodial": false,
+  "mandatory_sdk_fee": false,
+  "default_address_scheme": "STANDARD_PQ",
+  "supported_address_schemes": [
+    "STANDARD_PQ",
+    "MERCAWEAVE"
+  ],
+  "base_units_per_mca": 100,
+  "minimum_invoice_base_units": 1,
+  "maximum_amount_base_units": "999999999999999999",
+  "default_invoice_lifetime_seconds": 1800,
+  "default_required_confirmations": 6,
+  "zero_confirmation_settlement_default": false,
+  "coinbase_maturity_blocks": 100,
+  "automatic_refunds": false,
+  "automatic_pre_settlement_fulfillment": false,
+  "dedicated_address_per_invoice": true,
+  "address_reassignment_allowed": false,
+  "invoice_states": [
+    "CREATED",
+    "AWAITING_PAYMENT",
+    "PAYMENT_DETECTED",
+    "PARTIALLY_PAID",
+    "CONFIRMING",
+    "PAID",
+    "COMPLETED",
+    "EXPIRED",
+    "CANCELLED",
+    "REORGANIZED",
+    "RECONCILIATION_REQUIRED"
+  ],
+  "uri": {
+    "scheme": "mercatura",
+    "double_slash_allowed": false,
+    "recognized_parameters": [
+      "amount",
+      "label",
+      "message"
+    ],
+    "required_prefix": "req-",
+    "unknown_required_allowed": false,
+    "duplicate_recognized_allowed": false,
+    "decimal_places": 2,
+    "core_qt_maximum_characters": 255,
+    "sdk_qr_profile_maximum_bytes": 255,
+    "qr_error_correction": "L",
+    "qr_encoding": "UTF-8"
+  },
+  "webhook": {
+    "transport": "HTTPS",
+    "authentication": "HMAC-SHA3-384",
+    "authentication_bytes": 48,
+    "dedicated_secret": true,
+    "replay_protection_required": true,
+    "exactly_once_guaranteed": false,
+    "automatic_redirects": false,
+    "envelope_qualified": false
+  },
+  "payment_identity": [
+    "genesis_hash",
+    "txid",
+    "vout"
+  ]
+}

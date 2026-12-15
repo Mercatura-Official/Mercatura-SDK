@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "confirmations": [
+    {
+      "tip": 100,
+      "block": 100,
+      "active": true,
+      "expected": 1
+    },
+    {
+      "tip": 105,
+      "block": 100,
+      "active": true,
+      "expected": 6
+    },
+    {
+      "tip": 104,
+      "block": 100,
+      "active": true,
+      "expected": 5
+    },
+    {
+      "tip": 199,
+      "block": 100,
+      "active": true,
+      "expected": 100
+    },
+    {
+      "tip": 0,
+      "block": 0,
+      "active": true,
+      "expected": 1
+    },
+    {
+      "tip": 99,
+      "block": 100,
+      "active": true,
+      "expected": null
+    },
+    {
+      "tip": 100,
+      "block": -1,
+      "active": true,
+      "expected": null
+    },
+    {
+      "tip": -1,
+      "block": 0,
+      "active": true,
+      "expected": null
+    },
+    {
+      "tip": 105,
+      "block": 100,
+      "active": false,
+      "expected": null
+    }
+  ],
+  "thresholds": [
+    {
+      "before": 5,
+      "after": 6,
+      "threshold": 6,
+      "event": "REACHED"
+    },
+    {
+      "before": 6,
+      "after": 5,
+      "threshold": 6,
+      "event": "LOST"
+    },
+    {
+      "before": 6,
+      "after": 7,
+      "threshold": 6,
+      "event": null
+    },
+    {
+      "before": 5,
+      "after": 4,
+      "threshold": 6,
+      "event": null
+    },
+    {
+      "before": 0,
+      "after": 10,
+      "threshold": 6,
+      "event": "REACHED"
+    },
+    {
+      "before": 10,
+      "after": 0,
+      "threshold": 6,
+      "event": "LOST"
+    }
+  ],
+  "maturity": [
+    {
+      "confirmations": 99,
+      "threshold": 6,
+      "coinbase": true,
+      "eligible": false
+    },
+    {
+      "confirmations": 100,
+      "threshold": 6,
+      "coinbase": true,
+      "eligible": true
+    },
+    {
+      "confirmations": 100,
+      "threshold": 120,
+      "coinbase": true,
+      "eligible": false
+    },
+    {
+      "confirmations": 120,
+      "threshold": 120,
+      "coinbase": true,
+      "eligible": true
+    },
+    {
+      "confirmations": 5,
+      "threshold": 6,
+      "coinbase": false,
+      "eligible": false
+    },
+    {
+      "confirmations": 6,
+      "threshold": 6,
+      "coinbase": false,
+      "eligible": true
+    }
+  ],
+  "reorganizations": [
+    {
+      "old": [
+        "G",
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "new": [
+        "G",
+        "A1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "ancestor": "A1",
+      "disconnect": [
+        "A3",
+        "A2"
+      ],
+      "connect": [
+        "B2",
+        "B3",
+        "B4"
+      ]
+    },
+    {
+      "old": [
+        "G",
+        "A1",
+        "A2"
+      ],
+      "new": [
+        "G",
+        "A1",
+        "B2"
+      ],
+      "ancestor": "A1",
+      "disconnect": [
+        "A2"
+      ],
+      "connect": [
+        "B2"
+      ]
+    },
+    {
+      "old": [
+        "G",
+        "A1",
+        "A2"
+      ],
+      "new": [
+        "G",
+        "A1"
+      ],
+      "ancestor": "A1",
+      "disconnect": [
+        "A2"
+      ],
+      "connect": []
+    },
+    {
+      "old": [
+        "G",
+        "A1"
+      ],
+      "new": [
+        "G",
+        "A1",
+        "A2"
+      ],
+      "ancestor": "A1",
+      "disconnect": [],
+      "connect": [
+        "A2"
+      ]
+    },
+    {
+      "old": [
+        "G",
+        "A1"
+      ],
+      "new": [
+        "G",
+        "A1"
+      ],
+      "ancestor": "A1",
+      "disconnect": [],
+      "connect": []
+    },
+    {
+      "old": [
+        "A100",
+        "A101"
+      ],
+      "new": [
+        "B100",
+        "B101"
+      ],
+      "ancestor": null,
+      "disconnect": null,
+      "connect": null
+    }
+  ],
+  "zmq_sequences": [
+    {
+      "body_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f43",
+      "label": "C",
+      "hash_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "mempool_sequence": null
+    },
+    {
+      "body_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f44",
+      "label": "D",
+      "hash_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "mempool_sequence": null
+    },
+    {
+      "body_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f410807060504030201",
+      "label": "A",
+      "hash_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "mempool_sequence": "72623859790382856"
+    },
+    {
+      "body_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f52ffffffffffffffff",
+      "label": "R",
+      "hash_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "mempool_sequence": "18446744073709551615"
+    }
+  ],
+  "invalid_zmq_sequences": [
+    "",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f58",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f41",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f52",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f4300",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f440000000000000000",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f4100000000000000",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f41000000000000000000"
+  ],
+  "message_counters": [
+    {
+      "previous": 0,
+      "current": 1,
+      "status": "CONTIGUOUS"
+    },
+    {
+      "previous": 10,
+      "current": 11,
+      "status": "CONTIGUOUS"
+    },
+    {
+      "previous": 10,
+      "current": 10,
+      "status": "REPEATED_COUNTER"
+    },
+    {
+      "previous": 10,
+      "current": 12,
+      "status": "DISCONTINUITY"
+    },
+    {
+      "previous": 10,
+      "current": 0,
+      "status": "DISCONTINUITY"
+    },
+    {
+      "previous": 4294967295,
+      "current": 0,
+      "status": "CONTIGUOUS"
+    },
+    {
+      "previous": 4294967294,
+      "current": 0,
+      "status": "DISCONTINUITY"
+    }
+  ],
+  "uint64_sequences": [
+    {
+      "text": "0",
+      "valid": true
+    },
+    {
+      "text": "1",
+      "valid": true
+    },
+    {
+      "text": "9007199254740993",
+      "valid": true
+    },
+    {
+      "text": "18446744073709551615",
+      "valid": true
+    },
+    {
+      "text": "18446744073709551616",
+      "valid": false
+    },
+    {
+      "text": "-1",
+      "valid": false
+    },
+    {
+      "text": "01",
+      "valid": false
+    },
+    {
+      "text": "+1",
+      "valid": false
+    },
+    {
+      "text": "1.0",
+      "valid": false
+    },
+    {
+      "text": "1e3",
+      "valid": false
+    },
+    {
+      "text": "",
+      "valid": false
+    }
+  ],
+  "acknowledgements": [
+    {
+      "previous": 10,
+      "requested": 10,
+      "delivered": 15,
+      "contiguous": true,
+      "valid": true
+    },
+    {
+      "previous": 10,
+      "requested": 15,
+      "delivered": 15,
+      "contiguous": true,
+      "valid": true
+    },
+    {
+      "previous": 10,
+      "requested": 16,
+      "delivered": 15,
+      "contiguous": true,
+      "valid": false
+    },
+    {
+      "previous": 10,
+      "requested": 9,
+      "delivered": 15,
+      "contiguous": true,
+      "valid": false
+    },
+    {
+      "previous": 10,
+      "requested": 15,
+      "delivered": 15,
+      "contiguous": false,
+      "valid": false
+    }
+  ],
+  "retention": [
+    {
+      "age_days": 29,
+      "acknowledged": true,
+      "removable": false
+    },
+    {
+      "age_days": 30,
+      "acknowledged": true,
+      "removable": true
+    },
+    {
+      "age_days": 31,
+      "acknowledged": false,
+      "removable": false
+    },
+    {
+      "age_days": 365,
+      "acknowledged": false,
+      "removable": false
+    }
+  ],
+  "payload_sizes": [
+    {
+      "bytes": 262143,
+      "valid": true
+    },
+    {
+      "bytes": 262144,
+      "valid": true
+    },
+    {
+      "bytes": 262145,
+      "valid": false
+    }
+  ],
+  "queue_sizes": [
+    {
+      "pending": 4095,
+      "action": "ENQUEUE"
+    },
+    {
+      "pending": 4096,
+      "action": "BACKPRESSURE"
+    },
+    {
+      "pending": 4097,
+      "action": "BACKPRESSURE"
+    }
+  ]
+}

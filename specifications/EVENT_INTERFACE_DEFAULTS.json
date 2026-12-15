@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "event_sources": [
+    "RPC_POLLING",
+    "ZMQ",
+    "LOCAL_OPERATION",
+    "HISTORICAL_RESCAN"
+  ],
+  "event_categories": {
+    "blockchain": [
+      "BLOCK_CONNECTED",
+      "BLOCK_DISCONNECTED",
+      "CHAIN_TIP_CHANGED",
+      "CHAIN_SYNC_CHANGED",
+      "CHAIN_REORGANIZED",
+      "HISTORICAL_SCAN_PROGRESS",
+      "CHAIN_RECONCILIATION_REQUIRED"
+    ],
+    "transaction": [
+      "TRANSACTION_DETECTED",
+      "MEMPOOL_OBSERVED",
+      "TRANSACTION_CONFIRMED",
+      "CONFIRMATIONS_CHANGED",
+      "CONFIRMATION_THRESHOLD_REACHED",
+      "CONFIRMATION_THRESHOLD_LOST",
+      "TRANSACTION_CONFLICTED",
+      "TRANSACTION_REPLACED",
+      "TRANSACTION_EVICTED",
+      "TRANSACTION_REORGANIZED",
+      "TRANSACTION_STATUS_UNKNOWN"
+    ],
+    "wallet": [
+      "WALLET_LOADED",
+      "WALLET_LOCKED",
+      "WALLET_UNLOCKED",
+      "WALLET_BALANCE_CHANGED",
+      "WALLET_ADDRESS_ISSUED",
+      "WALLET_RECOVERY_PROGRESS",
+      "WALLET_READINESS_CHANGED"
+    ],
+    "exchange": [
+      "DEPOSIT_DETECTED",
+      "DEPOSIT_CREDIT_ELIGIBLE",
+      "DEPOSIT_REORGANIZED",
+      "WITHDRAWAL_SUBMITTED",
+      "WITHDRAWAL_CONFIRMATIONS_CHANGED",
+      "WITHDRAWAL_RECONCILIATION_REQUIRED"
+    ],
+    "merchant": [
+      "INVOICE_CREATED",
+      "PAYMENT_DETECTED",
+      "PARTIAL_PAYMENT_RECEIVED",
+      "INVOICE_PAID",
+      "INVOICE_EXPIRED",
+      "LATE_PAYMENT_RECEIVED",
+      "EXCESS_PAYMENT_RECEIVED",
+      "PAYMENT_REORGANIZED",
+      "REFUND_STATUS_CHANGED"
+    ],
+    "operational": [
+      "CONNECTION_CHANGED",
+      "EVENT_SOURCE_GAP",
+      "EVENT_DELIVERY_FAILED",
+      "RECONCILIATION_REQUIRED"
+    ]
+  },
+  "recovery_states": [
+    "UNINITIALIZED",
+    "RECONCILING",
+    "READY",
+    "RECONCILIATION_REQUIRED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "rpc_polling_required": true,
+  "zmq_optional": true,
+  "active_poll_seconds": 5,
+  "degraded_retry_seconds": 15,
+  "maximum_retry_seconds": 60,
+  "maximum_reconciliation_per_stream": 1,
+  "automatic_historical_recovery": true,
+  "automatic_financial_mutations": false,
+  "default_required_confirmations": 6,
+  "coinbase_maturity_blocks": 100,
+  "zero_confirmation_settlement_default": false,
+  "recent_block_history": 2048,
+  "pending_queue_limit": 4096,
+  "default_retrieval_batch": 100,
+  "maximum_retrieval_batch": 1000,
+  "maximum_payload_bytes": 262144,
+  "acknowledged_retention_days": 30,
+  "unacknowledged_financial_expiry_allowed": false,
+  "delivery_guarantee": "AT_LEAST_ONCE_DURABLE",
+  "exactly_once_guaranteed": false,
+  "default_storage": "SQLITE",
+  "local_sequence_maximum": "18446744073709551615",
+  "local_sequence_wrap_allowed": false,
+  "timestamp_unit": "UTC_UNIX_SECONDS",
+  "zmq": {
+    "frame_count": 3,
+    "message_counter_bytes": 4,
+    "message_counter_byte_order": "LITTLE_ENDIAN",
+    "message_counter_modulus": "4294967296",
+    "mempool_sequence_bytes": 8,
+    "mempool_sequence_byte_order": "LITTLE_ENDIAN",
+    "hash_bytes": 32,
+    "hash_byte_order": "RPC_DISPLAY",
+    "topics": [
+      "hashblock",
+      "hashtx",
+      "rawblock",
+      "rawtx",
+      "sequence"
+    ],
+    "sequence_labels": {
+      "C": {
+        "event": "BLOCK_CONNECTED",
+        "body_bytes": 33
+      },
+      "D": {
+        "event": "BLOCK_DISCONNECTED",
+        "body_bytes": 33
+      },
+      "A": {
+        "event": "MEMPOOL_ACCEPTANCE",
+        "body_bytes": 41
+      },
+      "R": {
+        "event": "MEMPOOL_REMOVAL",
+        "body_bytes": 41
+      }
+    }
+  }
+}

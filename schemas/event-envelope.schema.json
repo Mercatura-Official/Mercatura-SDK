@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura Event Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "event_type": {
+      "enum": [
+        "BLOCK_CONNECTED",
+        "BLOCK_DISCONNECTED",
+        "CHAIN_TIP_CHANGED",
+        "CHAIN_SYNC_CHANGED",
+        "CHAIN_REORGANIZED",
+        "HISTORICAL_SCAN_PROGRESS",
+        "CHAIN_RECONCILIATION_REQUIRED",
+        "TRANSACTION_DETECTED",
+        "MEMPOOL_OBSERVED",
+        "TRANSACTION_CONFIRMED",
+        "CONFIRMATIONS_CHANGED",
+        "CONFIRMATION_THRESHOLD_REACHED",
+        "CONFIRMATION_THRESHOLD_LOST",
+        "TRANSACTION_CONFLICTED",
+        "TRANSACTION_REPLACED",
+        "TRANSACTION_EVICTED",
+        "TRANSACTION_REORGANIZED",
+        "TRANSACTION_STATUS_UNKNOWN",
+        "WALLET_LOADED",
+        "WALLET_LOCKED",
+        "WALLET_UNLOCKED",
+        "WALLET_BALANCE_CHANGED",
+        "WALLET_ADDRESS_ISSUED",
+        "WALLET_RECOVERY_PROGRESS",
+        "WALLET_READINESS_CHANGED",
+        "DEPOSIT_DETECTED",
+        "DEPOSIT_CREDIT_ELIGIBLE",
+        "DEPOSIT_REORGANIZED",
+        "WITHDRAWAL_SUBMITTED",
+        "WITHDRAWAL_CONFIRMATIONS_CHANGED",
+        "WITHDRAWAL_RECONCILIATION_REQUIRED",
+        "INVOICE_CREATED",
+        "PAYMENT_DETECTED",
+        "PARTIAL_PAYMENT_RECEIVED",
+        "INVOICE_PAID",
+        "INVOICE_EXPIRED",
+        "LATE_PAYMENT_RECEIVED",
+        "EXCESS_PAYMENT_RECEIVED",
+        "PAYMENT_REORGANIZED",
+        "REFUND_STATUS_CHANGED",
+        "CONNECTION_CHANGED",
+        "EVENT_SOURCE_GAP",
+        "EVENT_DELIVERY_FAILED",
+        "RECONCILIATION_REQUIRED"
+      ]
+    },
+    "genesis_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "source_type": {
+      "enum": [
+        "RPC_POLLING",
+        "ZMQ",
+        "LOCAL_OPERATION",
+        "HISTORICAL_RESCAN"
+      ]
+    },
+    "stream_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "sequence": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "description": "Canonical uint64 decimal; semantic range check required."
+    },
+    "observed_at": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "UTC Unix seconds"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "replay": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "genesis_hash",
+    "source_id",
+    "source_type",
+    "stream_id",
+    "sequence",
+    "observed_at",
+    "payload"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura Event Checkpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "genesis_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "stream_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "block_height": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "block_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "wallet_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "wallet_cursor": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "last_event_sequence": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "description": "Canonical uint64 decimal; semantic range check required."
+    },
+    "subscription_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "acknowledged_sequence": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "description": "Canonical uint64 decimal; semantic range check required."
+    },
+    "recovery_state": {
+      "enum": [
+        "UNINITIALIZED",
+        "RECONCILING",
+        "READY",
+        "RECONCILIATION_REQUIRED",
+        "FAILED",
+        "CANCELLED"
+      ]
+    },
+    "accounting_complete": {
+      "type": "boolean"
+    },
+    "reconciliation_required": {
+      "type": "boolean"
+    },
+    "updated_at": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "UTC Unix seconds"
+    }
+  },
+  "required": [
+    "schema_version",
+    "genesis_hash",
+    "source_id",
+    "stream_id",
+    "block_height",
+    "block_hash",
+    "last_event_sequence",
+    "recovery_state",
+    "accounting_complete",
+    "reconciliation_required",
+    "updated_at"
+  ],
+  "dependentRequired": {
+    "wallet_cursor": [
+      "wallet_id"
+    ],
+    "acknowledged_sequence": [
+      "subscription_id"
+    ]
+  }
+}

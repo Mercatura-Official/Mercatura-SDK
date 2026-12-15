@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "specification_version": "1.0",
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "categories": {
+    "operation_identifiers": [
+      {"value":"withdrawal-001","expected":true},
+      {"value":"exchange:customer.123","expected":true},
+      {"value":"A_B","expected":true},
+      {"value":"0","expected":true},
+      {"value":"","expected":false},
+      {"value":"a b","expected":false},
+      {"value":"a/b","expected":false},
+      {"value":"a\n","expected":false},
+      {"value":"é","expected":false},
+      {"value":null,"expected":false},
+      {"value":123,"expected":false}
+    ],
+    "deposit_identity": [
+      {"first":["main","tx-a",0],"second":["main","tx-a",0],"expected":true},
+      {"first":["main","tx-a",0],"second":["main","tx-a",1],"expected":false},
+      {"first":["main","tx-a",0],"second":["main","tx-b",0],"expected":false},
+      {"first":["main","tx-a",0],"second":["test","tx-a",0],"expected":false}
+    ],
+    "deposit_deduplication": [
+      {"existing":false,"immutable_match":true,"expected":"CREATE"},
+      {"existing":true,"immutable_match":true,"expected":"UPDATE_OBSERVATION"},
+      {"existing":true,"immutable_match":false,"expected":"RECONCILE"},
+      {"existing":true,"immutable_match":null,"expected":"RECONCILE"},
+      {"existing":null,"immutable_match":true,"expected":"RECONCILE"}
+    ],
+    "address_assignment": [
+      {"existing":false,"same_assignment":false,"persisted":true,"ready":true,"expected":"ISSUE"},
+      {"existing":true,"same_assignment":true,"persisted":true,"ready":true,"expected":"RETURN_EXISTING"},
+      {"existing":true,"same_assignment":false,"persisted":true,"ready":true,"expected":"CONFLICT"},
+      {"existing":false,"same_assignment":false,"persisted":false,"ready":true,"expected":"HOLD"},
+      {"existing":false,"same_assignment":false,"persisted":true,"ready":false,"expected":"HOLD"},
+      {"existing":false,"same_assignment":false,"persisted":true,"ready":null,"expected":"HOLD"}
+    ],
+    "address_types": [
+      {"type":"STANDARD_PQ","mercaweave_enabled":false,"ready":true,"expected":true},
+      {"type":"STANDARD_PQ","mercaweave_enabled":true,"ready":true,"expected":true},
+      {"type":"STANDARD_PQ","mercaweave_enabled":false,"ready":false,"expected":false},
+      {"type":"MERCAWEAVE","mercaweave_enabled":true,"ready":true,"expected":true},
+      {"type":"MERCAWEAVE","mercaweave_enabled":false,"ready":true,"expected":false},
+      {"type":"MERCAWEAVE","mercaweave_enabled":true,"ready":false,"expected":false},
+      {"type":"MERCAWEAVE","mercaweave_enabled":true,"ready":null,"expected":false},
+      {"type":"CLASSICAL","mercaweave_enabled":true,"ready":true,"expected":false}
+    ],
+    "deposit_confirmations": [
+      {"count":0,"required":6,"active":true,"expected":false},
+      {"count":5,"required":6,"active":true,"expected":false},
+      {"count":6,"required":6,"active":true,"expected":true},
+      {"count":7,"required":6,"active":true,"expected":true},
+      {"count":100,"required":6,"active":false,"expected":false},
+      {"count":100,"required":6,"active":null,"expected":false},
+      {"count":-1,"required":6,"active":true,"expected":false},
+      {"count":0,"required":0,"active":true,"expected":false},
+      {"count":100,"required":0,"active":true,"expected":false},
+      {"count":null,"required":6,"active":true,"expected":false}
+    ],
+    "amount_confirmation_policy": [
+      {"amount":"9999","base":6,"tiers":[["10000",12],["100000",24]],"expected":6},
+      {"amount":"10000","base":6,"tiers":[["10000",12],["100000",24]],"expected":12},
+      {"amount":"99999","base":6,"tiers":[["10000",12],["100000",24]],"expected":12},
+      {"amount":"100000","base":6,"tiers":[["10000",12],["100000",24]],"expected":24},
+      {"amount":"1000000","base":6,"tiers":[["10000",12],["100000",24]],"expected":24},
+      {"amount":"10000","base":6,"tiers":[],"expected":6},
+      {"amount":"10000","base":6,"tiers":[["10000",3]],"expected":null},
+      {"amount":"10000","base":0,"tiers":[],"expected":null},
+      {"amount":"10000","base":6,"tiers":[["10000",12],["10000",24]],"expected":null},
+      {"amount":"10000","base":6,"tiers":[["100000",24],["10000",12]],"expected":null},
+      {"amount":"-1","base":6,"tiers":[],"expected":null}
+    ],
+    "credit_eligibility": [
+      {"checks":[true,true,true,true,true,true,true,true,true],"expected":true},
+      {"checks":[false,true,true,true,true,true,true,true,true],"expected":false},
+      {"checks":[true,false,true,true,true,true,true,true,true],"expected":false},
+      {"checks":[true,true,false,true,true,true,true,true,true],"expected":false},
+      {"checks":[true,true,true,false,true,true,true,true,true],"expected":false},
+      {"checks":[true,true,true,true,false,true,true,true,true],"expected":false},
+      {"checks":[true,true,true,true,true,false,true,true,true],"expected":false},
+      {"checks":[true,true,true,true,true,true,false,true,true],"expected":false},
+      {"checks":[true,true,true,true,true,true,true,false,true],"expected":false},
+      {"checks":[true,true,true,true,true,true,true,true,false],"expected":false},
+      {"checks":[true,true,true,true,true,true,true,true,null],"expected":false},
+      {"checks":[true,true,true],"expected":false}
+    ],
+    "credit_idempotency": [
+      {"credited":false,"eligible":true,"ledger_known":true,"expected":"REQUEST_CREDIT"},
+      {"credited":true,"eligible":true,"ledger_known":true,"expected":"ALREADY_CREDITED"},
+      {"credited":true,"eligible":false,"ledger_known":true,"expected":"RECONCILE"},
+      {"credited":false,"eligible":false,"ledger_known":true,"expected":"HOLD"},
+      {"credited":false,"eligible":true,"ledger_known":false,"expected":"RECONCILE"},
+      {"credited":null,"eligible":true,"ledger_known":true,"expected":"RECONCILE"}
+    ],
+    "withdrawal_idempotency": [
+      {"existing":false,"same_details":true,"state":"REQUESTED","expected":"CREATE"},
+      {"existing":true,"same_details":true,"state":"REQUESTED","expected":"RETURN_EXISTING"},
+      {"existing":true,"same_details":true,"state":"COMPLETED","expected":"RETURN_EXISTING"},
+      {"existing":true,"same_details":false,"state":"REQUESTED","expected":"OPERATION_ID_CONFLICT"},
+      {"existing":true,"same_details":false,"state":"COMPLETED","expected":"OPERATION_ID_CONFLICT"},
+      {"existing":true,"same_details":true,"state":"AMBIGUOUS","expected":"RECONCILE"},
+      {"existing":true,"same_details":true,"state":"SUBMISSION_PENDING","expected":"RECONCILE"},
+      {"existing":true,"same_details":true,"state":"RECONCILIATION_REQUIRED","expected":"RECONCILE"}
+    ],
+    "withdrawal_amounts": [
+      {"amount":"1","expected":true},
+      {"amount":"100","expected":true},
+      {"amount":"999999999999999999","expected":true},
+      {"amount":"0","expected":false},
+      {"amount":"-1","expected":false},
+      {"amount":"01","expected":false},
+      {"amount":"1.00","expected":false},
+      {"amount":"1000000000000000000","expected":false},
+      {"amount":100,"expected":false},
+      {"amount":null,"expected":false}
+    ],
+    "batch_membership": [
+      {"operations":["a"],"expected":true},
+      {"operations":["a","b","c"],"expected":true},
+      {"operations":["a","a"],"expected":false},
+      {"operations":[],"expected":false},
+      {"operations":["a",""],"expected":false},
+      {"operations":["a",null],"expected":false}
+    ],
+    "batch_totals": [
+      {"amounts":["100","250","500"],"expected":"850"},
+      {"amounts":["1","1"],"expected":"2"},
+      {"amounts":["999999999999999999"],"expected":"999999999999999999"},
+      {"amounts":["999999999999999999","1"],"expected":null},
+      {"amounts":["0","1"],"expected":null},
+      {"amounts":["-1","100"],"expected":null},
+      {"amounts":[],"expected":null}
+    ],
+    "fee_allocation": [
+      {"fee":"10","method":"EQUAL","items":[["a","100"],["b","200"],["c","300"]],"expected":{"a":"4","b":"3","c":"3"}},
+      {"fee":"10","method":"EQUAL","items":[["c","300"],["b","200"],["a","100"]],"expected":{"a":"4","b":"3","c":"3"}},
+      {"fee":"2","method":"EQUAL","items":[["a","100"],["b","200"],["c","300"]],"expected":{"a":"1","b":"1","c":"0"}},
+      {"fee":"60","method":"PROPORTIONAL","items":[["a","100"],["b","200"],["c","300"]],"expected":{"a":"10","b":"20","c":"30"}},
+      {"fee":"10","method":"PROPORTIONAL","items":[["a","100"],["b","200"],["c","300"]],"expected":{"a":"2","b":"3","c":"5"}},
+      {"fee":"1","method":"PROPORTIONAL","items":[["a","100"],["b","300"]],"expected":{"a":"0","b":"1"}},
+      {"fee":"1","method":"PROPORTIONAL","items":[["b","100"],["a","100"]],"expected":{"a":"1","b":"0"}},
+      {"fee":"0","method":"EQUAL","items":[["a","100"],["b","200"]],"expected":{"a":"0","b":"0"}},
+      {"fee":"99","method":"PROPORTIONAL","items":[["a","100"]],"expected":{"a":"99"}},
+      {"fee":"10","method":"EQUAL","items":[],"expected":null},
+      {"fee":"10","method":"EQUAL","items":[["a","100"],["a","200"]],"expected":null},
+      {"fee":"10","method":"PROPORTIONAL","items":[["a","0"]],"expected":null},
+      {"fee":"-1","method":"EQUAL","items":[["a","100"]],"expected":null},
+      {"fee":"10","method":"UNKNOWN","items":[["a","100"]],"expected":null},
+      {"fee":"999999999999999999","method":"EQUAL","items":[["a","1"],["b","1"]],"expected":{"a":"500000000000000000","b":"499999999999999999"}},
+      {"fee":"999999999999999999","method":"PROPORTIONAL","items":[["a","999999999999999999"]],"expected":{"a":"999999999999999999"}}
+    ],
+    "customer_charges": [
+      {"policy":"EXCHANGE_PAYS","network_fee":"100","fixed":"500","expected":"0"},
+      {"policy":"CUSTOMER_PAYS_NETWORK_FEE","network_fee":"100","fixed":"500","expected":"100"},
+      {"policy":"FIXED_CUSTOMER_CHARGE","network_fee":"100","fixed":"500","expected":"500"},
+      {"policy":"FIXED_CUSTOMER_CHARGE","network_fee":"100","fixed":"0","expected":"0"},
+      {"policy":"UNKNOWN","network_fee":"100","fixed":"500","expected":null},
+      {"policy":"CUSTOMER_PAYS_NETWORK_FEE","network_fee":"-1","fixed":"500","expected":null}
+    ],
+    "hot_wallet_thresholds": [
+      {"balance":"99","minimum":"100","maximum":"1000","expected":"LOW"},
+      {"balance":"100","minimum":"100","maximum":"1000","expected":"NORMAL"},
+      {"balance":"500","minimum":"100","maximum":"1000","expected":"NORMAL"},
+      {"balance":"1000","minimum":"100","maximum":"1000","expected":"NORMAL"},
+      {"balance":"1001","minimum":"100","maximum":"1000","expected":"HIGH"},
+      {"balance":null,"minimum":"100","maximum":"1000","expected":"UNKNOWN"},
+      {"balance":"100","minimum":"1000","maximum":"100","expected":"INVALID"}
+    ],
+    "operational_readiness": [
+      {"checks":[true,true,true,true,true,true,true,true,true,true],"expected":true},
+      {"checks":[false,true,true,true,true,true,true,true,true,true],"expected":false},
+      {"checks":[true,false,true,true,true,true,true,true,true,true],"expected":false},
+      {"checks":[true,true,false,true,true,true,true,true,true,true],"expected":false},
+      {"checks":[true,true,true,false,true,true,true,true,true,true],"expected":false},
+      {"checks":[true,true,true,true,false,true,true,true,true,true],"expected":false},
+      {"checks":[true,true,true,true,true,false,true,true,true,true],"expected":false},
+      {"checks":[true,true,true,true,true,true,false,true,true,true],"expected":false},
+      {"checks":[true,true,true,true,true,true,true,false,true,true],"expected":false},
+      {"checks":[true,true,true,true,true,true,true,true,false,true],"expected":false},
+      {"checks":[true,true,true,true,true,true,true,true,true,false],"expected":false},
+      {"checks":[true,true,true,true,true,true,true,true,true,null],"expected":false},
+      {"checks":[],"expected":false}
+    ],
+    "submission_prerequisites": [
+      {"checks":[true,true,true,true,true,true],"expected":true},
+      {"checks":[false,true,true,true,true,true],"expected":false},
+      {"checks":[true,false,true,true,true,true],"expected":false},
+      {"checks":[true,true,false,true,true,true],"expected":false},
+      {"checks":[true,true,true,false,true,true],"expected":false},
+      {"checks":[true,true,true,true,false,true],"expected":false},
+      {"checks":[true,true,true,true,true,false],"expected":false},
+      {"checks":[true,true,true,true,true,null],"expected":false},
+      {"checks":[true,true,true,true,true],"expected":false}
+    ],
+    "submission_outcomes": [
+      {"outcome":"success","expected":"BROADCAST_SUBMITTED"},
+      {"outcome":"timeout","expected":"AMBIGUOUS"},
+      {"outcome":"connection_lost","expected":"AMBIGUOUS"},
+      {"outcome":"malformed_response","expected":"AMBIGUOUS"},
+      {"outcome":"interrupted_acknowledgment","expected":"AMBIGUOUS"},
+      {"outcome":"definitive_preexecution_rejection","expected":"FAILED"},
+      {"outcome":"core_rpc_error","expected":"RECONCILIATION_REQUIRED"},
+      {"outcome":"unknown","expected":"AMBIGUOUS"}
+    ],
+    "reorganizations": [
+      {"credited":true,"previously_active":true,"currently_active":false,"expected":"RECONCILIATION_REQUIRED"},
+      {"credited":false,"previously_active":true,"currently_active":false,"expected":"REORGANIZED"},
+      {"credited":true,"previously_active":true,"currently_active":true,"expected":"UNCHANGED"},
+      {"credited":false,"previously_active":false,"currently_active":false,"expected":"UNCHANGED"},
+      {"credited":true,"previously_active":true,"currently_active":null,"expected":"RECONCILIATION_REQUIRED"}
+    ],
+    "worker_claims": [
+      {"claimed":false,"revision_matches":true,"uncertain":false,"expected":"CLAIM"},
+      {"claimed":true,"revision_matches":true,"uncertain":false,"expected":"BUSY"},
+      {"claimed":false,"revision_matches":false,"uncertain":false,"expected":"CONFLICT"},
+      {"claimed":false,"revision_matches":true,"uncertain":true,"expected":"RECONCILE"},
+      {"claimed":true,"revision_matches":true,"uncertain":true,"expected":"RECONCILE"}
+    ],
+    "journal_transitions": [
+      {"from":"REQUESTED","to":"APPROVED","expected":true},
+      {"from":"APPROVED","to":"QUEUED","expected":true},
+      {"from":"QUEUED","to":"FUNDED","expected":true},
+      {"from":"FUNDED","to":"SIGNED","expected":true},
+      {"from":"SIGNED","to":"SUBMISSION_PENDING","expected":true},
+      {"from":"SUBMISSION_PENDING","to":"BROADCAST_SUBMITTED","expected":true},
+      {"from":"SUBMISSION_PENDING","to":"AMBIGUOUS","expected":true},
+      {"from":"AMBIGUOUS","to":"RECONCILIATION_REQUIRED","expected":true},
+      {"from":"AMBIGUOUS","to":"QUEUED","expected":false},
+      {"from":"AMBIGUOUS","to":"CANCELLED","expected":false},
+      {"from":"COMPLETED","to":"RECONCILIATION_REQUIRED","expected":true},
+      {"from":"COMPLETED","to":"REQUESTED","expected":false},
+      {"from":"BROADCAST_SUBMITTED","to":"CANCELLED","expected":false},
+      {"from":"REQUESTED","to":"CANCELLED","expected":true},
+      {"from":"REQUESTED","to":"COMPLETED","expected":false}
+    ],
+    "crash_recovery": [
+      {"state":"REQUESTED","signed":false,"submission_uncertain":false,"expected":"RESUME_PREPARATION"},
+      {"state":"QUEUED","signed":false,"submission_uncertain":false,"expected":"RESUME_PREPARATION"},
+      {"state":"SIGNED","signed":true,"submission_uncertain":false,"expected":"REVIEW_SIGNED"},
+      {"state":"SUBMISSION_PENDING","signed":true,"submission_uncertain":true,"expected":"RECONCILE"},
+      {"state":"AMBIGUOUS","signed":true,"submission_uncertain":true,"expected":"RECONCILE"},
+      {"state":"SIGNED","signed":false,"submission_uncertain":false,"expected":"RECONCILE"},
+      {"state":"COMPLETED","signed":true,"submission_uncertain":false,"expected":"NO_NEW_PAYMENT"},
+      {"state":"BROADCAST_SUBMITTED","signed":true,"submission_uncertain":false,"expected":"OBSERVE_EXISTING"},
+      {"state":"QUEUED","signed":false,"submission_uncertain":true,"expected":"RECONCILE"}
+    ]
+  }
+}

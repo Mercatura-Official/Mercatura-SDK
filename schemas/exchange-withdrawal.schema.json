@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura SDK Exchange Withdrawal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "operation_id",
+    "genesis_hash",
+    "wallet",
+    "destination",
+    "destination_type",
+    "amount_base_units",
+    "fee_policy",
+    "exchange_authorized",
+    "state"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "operation_id": {"$ref": "#/$defs/identifier"},
+    "genesis_hash": {"$ref": "#/$defs/hash"},
+    "customer_id": {"$ref": "#/$defs/identifier"},
+    "wallet": {"type": "string"},
+    "destination": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90
+    },
+    "destination_type": {
+      "enum": ["STANDARD_PQ", "MERCAWEAVE"]
+    },
+    "amount_base_units": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 18,
+      "pattern": "^[1-9][0-9]*$"
+    },
+    "fee_policy": {
+      "enum": [
+        "EXCHANGE_PAYS",
+        "CUSTOMER_PAYS_NETWORK_FEE",
+        "FIXED_CUSTOMER_CHARGE"
+      ]
+    },
+    "maximum_network_fee_base_units": {
+      "$ref": "#/$defs/amount"
+    },
+    "allocated_network_fee_base_units": {
+      "$ref": "#/$defs/amount"
+    },
+    "customer_charge_base_units": {
+      "$ref": "#/$defs/amount"
+    },
+    "exchange_authorized": {"type": "boolean"},
+    "state": {
+      "enum": [
+        "REQUESTED",
+        "APPROVED",
+        "QUEUED",
+        "FUNDED",
+        "SIGNED",
+        "SUBMISSION_PENDING",
+        "BROADCAST_SUBMITTED",
+        "MEMPOOL_OBSERVED",
+        "CONFIRMED",
+        "COMPLETED",
+        "AMBIGUOUS",
+        "FAILED",
+        "CANCELLED",
+        "RECONCILIATION_REQUIRED"
+      ]
+    },
+    "batch_id": {"$ref": "#/$defs/identifier"},
+    "txid": {"$ref": "#/$defs/hash"},
+    "wtxid": {"$ref": "#/$defs/hash"},
+    "output_index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "signed_transaction_record_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "confirmations": {"type": "integer"},
+    "block_hash": {"$ref": "#/$defs/hash"},
+    "reconciliation_required": {"type": "boolean"},
+    "record_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "updated_at": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "amount": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 18,
+      "pattern": "^(0|[1-9][0-9]*)$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "APPROVED",
+              "QUEUED",
+              "FUNDED",
+              "SIGNED",
+              "SUBMISSION_PENDING",
+              "BROADCAST_SUBMITTED",
+              "MEMPOOL_OBSERVED",
+              "CONFIRMED",
+              "COMPLETED",
+              "AMBIGUOUS"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "exchange_authorized": {"const": true}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "SUBMISSION_PENDING",
+              "BROADCAST_SUBMITTED",
+              "MEMPOOL_OBSERVED",
+              "CONFIRMED",
+              "COMPLETED",
+              "AMBIGUOUS"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "txid",
+          "output_index",
+          "signed_transaction_record_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {"const": "AMBIGUOUS"}
+        }
+      },
+      "then": {
+        "required": ["reconciliation_required"],
+        "properties": {
+          "reconciliation_required": {"const": true}
+        }
+      }
+    }
+  ]
+}

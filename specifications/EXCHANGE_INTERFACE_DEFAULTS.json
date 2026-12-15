@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "specification_version": "1.0",
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "monetary": {
+    "base_units_per_mca": 100,
+    "maximum_money_base_units": "999999999999999999",
+    "floating_point_allowed": false
+  },
+  "wallets": {
+    "roles": [
+      "deposit",
+      "hot",
+      "cold",
+      "monitoring"
+    ],
+    "separate_wallets_required": false,
+    "explicit_wallet_selection": true,
+    "silent_wallet_fallback": false,
+    "cold_private_keys_required": false
+  },
+  "addresses": {
+    "supported_types": [
+      "STANDARD_PQ",
+      "MERCAWEAVE"
+    ],
+    "default_type": "STANDARD_PQ",
+    "mercaweave_explicit_enablement": true,
+    "persist_before_distribution": true,
+    "silent_reassignment_allowed": false
+  },
+  "deposits": {
+    "identity_fields": [
+      "genesis_hash",
+      "txid",
+      "vout"
+    ],
+    "default_confirmations": 6,
+    "zero_confirmation_crediting": false,
+    "coinbase_maturity": 100,
+    "amount_dependent_confirmations": true,
+    "reorganization_monitoring_required": true,
+    "automatic_ledger_credit": false,
+    "automatic_ledger_reversal": false,
+    "states": [
+      "DETECTED",
+      "PENDING_CONFIRMATIONS",
+      "CONFIRMATION_REQUIREMENT_MET",
+      "CREDIT_ELIGIBLE",
+      "CREDITED",
+      "REORGANIZED",
+      "CONFLICTED",
+      "HELD",
+      "RECONCILIATION_REQUIRED"
+    ]
+  },
+  "withdrawals": {
+    "operation_identifier_maximum_length": 128,
+    "operation_identifier_pattern": "^[A-Za-z0-9._:-]{1,128}$",
+    "explicit_authorization_required": true,
+    "batching_supported": true,
+    "mixed_destination_types_supported": true,
+    "automatic_replacement_payment": false,
+    "silent_recipient_amount_reduction": false,
+    "states": [
+      "REQUESTED",
+      "APPROVED",
+      "QUEUED",
+      "FUNDED",
+      "SIGNED",
+      "SUBMISSION_PENDING",
+      "BROADCAST_SUBMITTED",
+      "MEMPOOL_OBSERVED",
+      "CONFIRMED",
+      "COMPLETED",
+      "AMBIGUOUS",
+      "FAILED",
+      "CANCELLED",
+      "RECONCILIATION_REQUIRED"
+    ]
+  },
+  "fees": {
+    "customer_policies": [
+      "EXCHANGE_PAYS",
+      "CUSTOMER_PAYS_NETWORK_FEE",
+      "FIXED_CUSTOMER_CHARGE"
+    ],
+    "default_customer_policy": "EXCHANGE_PAYS",
+    "allocation_methods": [
+      "EQUAL",
+      "PROPORTIONAL"
+    ],
+    "default_allocation_method": "PROPORTIONAL",
+    "allocation_algorithm": "largest_remainder",
+    "remainder_tie_break": "ascending_ascii_operation_identifier",
+    "allocated_total_must_equal_network_fee": true,
+    "customer_charge_separate_from_network_fee": true
+  },
+  "treasury": {
+    "balance_monitoring": true,
+    "automatic_deposit_sweeping": false,
+    "automatic_cold_storage_transfer": false,
+    "automatic_hot_wallet_replenishment": false,
+    "explicit_transfer_authorization": true
+  },
+  "journal": {
+    "storage_independent": true,
+    "sqlite_reference_adapter_allowed": true,
+    "atomic_persistence_required": true,
+    "durable_uniqueness_required": true,
+    "concurrency_control_required": true,
+    "crash_recovery_required": true,
+    "persist_signed_transaction_before_submission": true,
+    "persist_local_txid_before_submission": true,
+    "persist_output_mapping_before_submission": true
+  },
+  "readiness": {
+    "unknown_required_condition_fails_closed": true,
+    "required_checks": [
+      "network_verified",
+      "compatibility_qualified",
+      "blockchain_synchronized",
+      "wallet_synchronized",
+      "accounting_complete",
+      "pq_recovery_ready",
+      "applicable_mercaweave_recovery_ready",
+      "issuance_reconciled",
+      "journal_available",
+      "exchange_authorized"
+    ]
+  },
+  "concurrency": {
+    "durable_operation_claims": true,
+    "atomic_state_transitions": true,
+    "coordinate_input_reservations": true,
+    "expired_claim_proves_nonexecution": false
+  },
+  "reconciliation": {
+    "ambiguous_submission_requires_reconciliation": true,
+    "mempool_absence_proves_nonexecution": false,
+    "reorganization_authorizes_replacement_payment": false
+  },
+  "security": {
+    "public_wallet_rpc_service": false,
+    "protected_transport_required": true,
+    "secret_logging_allowed": false,
+    "business_and_transaction_authorization_separate": true
+  }
+}

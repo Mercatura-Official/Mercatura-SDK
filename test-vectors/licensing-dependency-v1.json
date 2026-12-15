@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "license_classification": [
+    {
+      "license": "MIT",
+      "expected": "PREFERRED"
+    },
+    {
+      "license": "ISC",
+      "expected": "PREFERRED"
+    },
+    {
+      "license": "BSD-2-Clause",
+      "expected": "PREFERRED"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "expected": "PREFERRED"
+    },
+    {
+      "license": "Apache-2.0",
+      "expected": "PERMITTED_REVIEW"
+    },
+    {
+      "license": "Zlib",
+      "expected": "PERMITTED_REVIEW"
+    },
+    {
+      "license": "CC0-1.0",
+      "expected": "PROVENANCE_REVIEW"
+    },
+    {
+      "license": "MPL-2.0",
+      "expected": "INDIVIDUAL_REVIEW"
+    },
+    {
+      "license": "LGPL",
+      "expected": "INDIVIDUAL_REVIEW"
+    },
+    {
+      "license": "GPL",
+      "expected": "EXPLICIT_APPROVAL"
+    },
+    {
+      "license": "AGPL",
+      "expected": "EXPLICIT_APPROVAL"
+    },
+    {
+      "license": "PROPRIETARY",
+      "expected": "EXPLICIT_APPROVAL"
+    },
+    {
+      "license": "UNKNOWN",
+      "expected": "BLOCKED"
+    },
+    {
+      "license": "",
+      "expected": "BLOCKED"
+    },
+    {
+      "license": null,
+      "expected": "BLOCKED"
+    }
+  ],
+  "source_pinning": [
+    {
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checksum": null,
+      "expected": true
+    },
+    {
+      "commit": null,
+      "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expected": true
+    },
+    {
+      "commit": "main",
+      "checksum": null,
+      "expected": false
+    },
+    {
+      "commit": "master",
+      "checksum": null,
+      "expected": false
+    },
+    {
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checksum": null,
+      "expected": false
+    },
+    {
+      "commit": null,
+      "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "expected": false
+    },
+    {
+      "commit": null,
+      "checksum": null,
+      "expected": false
+    },
+    {
+      "commit": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "checksum": null,
+      "expected": false
+    }
+  ],
+  "release_eligibility": [
+    {
+      "state": "QUALIFIED",
+      "missing": [],
+      "restrictions": [],
+      "within_scope": true,
+      "expected": true
+    },
+    {
+      "state": "APPROVED",
+      "missing": [],
+      "restrictions": [],
+      "within_scope": true,
+      "expected": false
+    },
+    {
+      "state": "PROPOSED",
+      "missing": [],
+      "restrictions": [],
+      "within_scope": true,
+      "expected": false
+    },
+    {
+      "state": "RESTRICTED",
+      "missing": [],
+      "restrictions": [
+        "LINUX_X86_64"
+      ],
+      "within_scope": true,
+      "expected": true
+    },
+    {
+      "state": "RESTRICTED",
+      "missing": [],
+      "restrictions": [
+        "LINUX_X86_64"
+      ],
+      "within_scope": false,
+      "expected": false
+    },
+    {
+      "state": "RESTRICTED",
+      "missing": [],
+      "restrictions": [],
+      "within_scope": true,
+      "expected": false
+    },
+    {
+      "state": "QUALIFIED",
+      "missing": [
+        "attribution_complete"
+      ],
+      "restrictions": [],
+      "within_scope": true,
+      "expected": false
+    },
+    {
+      "state": "QUALIFIED",
+      "missing": [
+        "security_acceptable"
+      ],
+      "restrictions": [],
+      "within_scope": true,
+      "expected": false
+    }
+  ],
+  "attribution": [
+    {
+      "required": [
+        "MIT",
+        "ISC"
+      ],
+      "included": [
+        "MIT",
+        "ISC"
+      ],
+      "expected": true
+    },
+    {
+      "required": [
+        "MIT",
+        "ISC"
+      ],
+      "included": [
+        "MIT"
+      ],
+      "expected": false
+    },
+    {
+      "required": [
+        "MIT"
+      ],
+      "included": [],
+      "expected": false
+    },
+    {
+      "required": [
+        "MIT"
+      ],
+      "included": [
+        "MIT",
+        "BSD-3-Clause"
+      ],
+      "expected": true
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura SDK Dependency Qualification",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "dependency_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "sdk_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "core_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "state": {
+      "enum": [
+        "PROPOSED",
+        "UNDER_REVIEW",
+        "APPROVED",
+        "QUALIFIED",
+        "RESTRICTED",
+        "REJECTED",
+        "RETIRED"
+      ]
+    },
+    "platform": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "distribution_scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "adoption_approved": {
+          "type": "boolean"
+        },
+        "license_reviewed": {
+          "type": "boolean"
+        },
+        "license_compatible": {
+          "type": "boolean"
+        },
+        "source_pinned": {
+          "type": "boolean"
+        },
+        "provenance_verified": {
+          "type": "boolean"
+        },
+        "attribution_complete": {
+          "type": "boolean"
+        },
+        "security_acceptable": {
+          "type": "boolean"
+        },
+        "implementation_qualified": {
+          "type": "boolean"
+        },
+        "scope_qualified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "adoption_approved",
+        "license_reviewed",
+        "license_compatible",
+        "source_pinned",
+        "provenance_verified",
+        "attribution_complete",
+        "security_acceptable",
+        "implementation_qualified",
+        "scope_qualified"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 256,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      }
+    },
+    "restrictions": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 256,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "dependency_id",
+    "sdk_commit",
+    "core_commit",
+    "version",
+    "state",
+    "platform",
+    "distribution_scope",
+    "reviewer",
+    "requirements",
+    "evidence",
+    "restrictions"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "QUALIFIED",
+              "RESTRICTED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          },
+          "requirements": {
+            "properties": {
+              "adoption_approved": {
+                "const": true
+              },
+              "license_reviewed": {
+                "const": true
+              },
+              "license_compatible": {
+                "const": true
+              },
+              "source_pinned": {
+                "const": true
+              },
+              "provenance_verified": {
+                "const": true
+              },
+              "attribution_complete": {
+                "const": true
+              },
+              "security_acceptable": {
+                "const": true
+              },
+              "implementation_qualified": {
+                "const": true
+              },
+              "scope_qualified": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "RESTRICTED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "restrictions": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

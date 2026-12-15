@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "original_license": "MIT",
+  "copyright": "Copyright (c) 2026 The Mercatura Core developers",
+  "license_policy": {
+    "MIT": "PREFERRED",
+    "BSD-2-Clause": "PREFERRED",
+    "BSD-3-Clause": "PREFERRED",
+    "ISC": "PREFERRED",
+    "Apache-2.0": "PERMITTED_REVIEW",
+    "Zlib": "PERMITTED_REVIEW",
+    "CC0-1.0": "PROVENANCE_REVIEW",
+    "MPL-2.0": "INDIVIDUAL_REVIEW",
+    "LGPL": "INDIVIDUAL_REVIEW",
+    "GPL": "EXPLICIT_APPROVAL",
+    "AGPL": "EXPLICIT_APPROVAL",
+    "PROPRIETARY": "EXPLICIT_APPROVAL",
+    "UNKNOWN": "BLOCKED"
+  },
+  "dependency_states": [
+    "PROPOSED",
+    "UNDER_REVIEW",
+    "APPROVED",
+    "QUALIFIED",
+    "RESTRICTED",
+    "REJECTED",
+    "RETIRED"
+  ],
+  "dependency_roles": [
+    "RUNTIME",
+    "NATIVE",
+    "BUILD",
+    "DEVELOPMENT",
+    "TESTING",
+    "DOCUMENTATION",
+    "OPTIONAL",
+    "VENDORED"
+  ],
+  "production_requirements": [
+    "adoption_approved",
+    "license_reviewed",
+    "license_compatible",
+    "source_pinned",
+    "provenance_verified",
+    "attribution_complete",
+    "security_acceptable",
+    "implementation_qualified",
+    "scope_qualified"
+  ],
+  "policy": {
+    "preserve_upstream_notices": true,
+    "rpc_only_requires_native": false,
+    "automatic_dependency_updates": false,
+    "runtime_source_downloads": false,
+    "unknown_license_adoption_allowed": false,
+    "mandatory_sdk_royalties": false,
+    "automatic_package_publication": false,
+    "github_mirror_authorized": false,
+    "joint_release_audit_required": true,
+    "sbom_required": true,
+    "release_checksums_required": true,
+    "authenticated_release_signing_required": true,
+    "offline_native_build_target": true,
+    "reproducibility_target": true
+  },
+  "sbom_format": "SPDX_JSON",
+  "artifact_checksum": "SHA-256",
+  "runtime_dependency_targets": {
+    "python_rpc_only_external": 0,
+    "go_rpc_only_external": 0,
+    "typescript_minimize_external": true
+  },
+  "native_baseline": {
+    "name": "mldsa-native",
+    "version": "2.0.0",
+    "commit": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
+    "observed_license_expression": "Apache-2.0 OR ISC OR MIT",
+    "selected_license": "MIT",
+    "state": "APPROVED",
+    "parameter_set": "ML-DSA-65",
+    "core_only": true,
+    "vendoring_phase": "SDK5",
+    "upstream_verification_complete": false,
+    "file_license_review_complete": false
+  },
+  "wallet_encryption_candidate": {
+    "name": "libsodium",
+    "state": "PROPOSED",
+    "observed_local_version": "1.0.18",
+    "production_version": null,
+    "production_approved": false,
+    "algorithms": [
+      "Argon2id",
+      "XChaCha20-Poly1305"
+    ]
+  },
+  "observed_environment": {
+    "python": "3.10.12",
+    "pip": "22.0.2",
+    "node": "20.20.1",
+    "npm": "10.8.2",
+    "go": null,
+    "cmake": "3.31.10",
+    "pkg_config": "0.29.2"
+  },
+  "observed_inventory": {
+    "core_license_files": 11,
+    "core_mldsa_related_files": 118,
+    "sdk_third_party_placeholders": 1,
+    "sdk_imported_native_dependencies": 0
+  }
+}

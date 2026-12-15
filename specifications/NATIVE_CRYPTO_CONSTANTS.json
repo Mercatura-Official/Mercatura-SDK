@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "specification_version": "1.0",
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "mldsa65": {
+    "parameter_set": 65,
+    "key_generation_seed_bytes": 32,
+    "public_key_bytes": 1952,
+    "expanded_secret_key_bytes": 4032,
+    "signature_bytes": 3309,
+    "signing_randomness_bytes": 32,
+    "maximum_context_bytes": 255,
+    "production_randomized_signing": true,
+    "deterministic_test_signing": true,
+    "production_zero_randomness_fallback": false,
+    "core_api_only": true
+  },
+  "hashes": {
+    "SHA256": {
+      "digest_bytes": 32
+    },
+    "SHA3_384": {
+      "digest_bytes": 48
+    },
+    "DOUBLE_SHA256": {
+      "digest_bytes": 32
+    },
+    "TAGGED_SHA256": {
+      "digest_bytes": 32
+    },
+    "HMAC_SHA3_384": {
+      "digest_bytes": 48
+    },
+    "HKDF_SHA3_384": {
+      "prk_bytes": 48,
+      "maximum_expand_bytes": 12240
+    }
+  },
+  "wallet_derivation": {
+    "master_seed_bytes": 32,
+    "child_seed_bytes": 32,
+    "network_genesis_bytes": 32,
+    "private_only": true,
+    "bip32_supported": false,
+    "public_child_derivation_supported": false,
+    "standard_pq": {
+      "master_domain": "Mercatura/PQWalletMaster/v1",
+      "child_domain": "Mercatura/MLDSA65Key/v1",
+      "commitment_domain": "Mercatura/PQKeyCommitment/v1",
+      "authorization_context": "Mercatura/PQAuth/v1",
+      "witness_version": 2,
+      "witness_program_bytes": 32
+    },
+    "mercaweave": {
+      "master_domain": "Mercatura/PQGroupWalletMaster/v1",
+      "group_key_domain": "Mercatura/PQGroupMLDSA65Key/v1",
+      "address_nonce_domain": "Mercatura/PQGroupAddrNonce/v1",
+      "commitment_domain": "Mercatura/PQGroupKey/v1",
+      "authorization_context": "Mercatura/PQGroupAuth/v1",
+      "monitoring_context": "Mercatura/PQGroupMonitoring/v1",
+      "address_nonce_bytes": 32,
+      "witness_version": 3,
+      "witness_program_bytes": 32
+    }
+  },
+  "randomness": {
+    "linux": "getrandom",
+    "windows": "BCryptGenRandom",
+    "macos": "SecRandomCopyBytes",
+    "insecure_fallback": false,
+    "fail_closed": true,
+    "external_randombytes_dependency": false
+  },
+  "verification_outcomes": [
+    "VALID",
+    "INVALID_SIGNATURE",
+    "INVALID_INPUT",
+    "INTERNAL_FAILURE"
+  ],
+  "secret_memory": {
+    "explicit_cleansing_required": true,
+    "memory_locking_default": "BEST_EFFORT",
+    "required_locking_failure_is_fatal": true,
+    "managed_language_erasure_guaranteed": false,
+    "opaque_secret_handles_preferred": true,
+    "secret_logging_allowed": false
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "contract_version": "1.0",
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "abi": {
+    "target_major": 1,
+    "target_minor": 0,
+    "library_name": "libmercatura",
+    "public_header": "mercatura/mercatura.h",
+    "function_prefix": "mca_",
+    "internal_namespace": "mercatura::sdk",
+    "internal_cpp_standard": 20,
+    "c_compatible": true,
+    "fixed_width_integer_types": true,
+    "explicit_buffer_lengths": true,
+    "explicit_output_capacities": true,
+    "cpp_exceptions_cross_boundary": false,
+    "cpp_object_layouts_exposed": false,
+    "production_test_signing_exports": false,
+    "final_signatures_approved": false
+  },
+  "handles": [
+    "mca_secret_key_t",
+    "mca_public_key_t",
+    "mca_master_seed_t"
+  ],
+  "proposed_functions": [
+    "mca_get_abi_version",
+    "mca_get_library_version",
+    "mca_get_capabilities",
+    "mca_random_bytes",
+    "mca_mldsa65_keypair_generate",
+    "mca_mldsa65_keypair_from_seed",
+    "mca_mldsa65_sign",
+    "mca_mldsa65_verify",
+    "mca_secret_key_destroy",
+    "mca_public_key_destroy",
+    "mca_master_seed_destroy"
+  ],
+  "ownership": {
+    "input_buffers": "CALLER",
+    "caller_output_buffers": "CALLER",
+    "native_allocated_objects": "LIBRARY",
+    "native_objects_require_library_release": true,
+    "secret_destruction_requires_cleansing": true,
+    "cross_runtime_allocator_release": false
+  },
+  "validation": {
+    "validate_fixed_input_lengths": true,
+    "validate_output_capacity": true,
+    "document_null_pointer_rules": true,
+    "document_overlap_rules": true,
+    "partial_success_allowed": false,
+    "validate_abi_before_native_operations": true
+  },
+  "concurrency": {
+    "independent_operations_supported": true,
+    "mutable_global_network_state": false,
+    "mutable_global_wallet_state": false,
+    "shared_handle_synchronization_documented": true,
+    "concurrent_destruction_allowed": false,
+    "destroyed_handle_use_supported": false
+  },
+  "build": {
+    "system": "CMake",
+    "shared_library": true,
+    "static_library": true,
+    "portable_baseline": true,
+    "optimization_requires_parity": true,
+    "shared_library_names": {
+      "linux": "libmercatura.so",
+      "windows": "mercatura.dll",
+      "macos": "libmercatura.dylib"
+    }
+  },
+  "platforms": {
+    "primary": [
+      "linux-x86_64",
+      "windows-x86_64",
+      "macos-arm64"
+    ],
+    "compatibility": [
+      "macos-x86_64",
+      "linux-arm64"
+    ],
+    "future": [
+      "windows-arm64"
+    ]
+  },
+  "bindings": {
+    "python": "ctypes",
+    "typescript": "Node-API",
+    "go": "cgo",
+    "webassembly": "DEFERRED",
+    "shared_native_implementation": true,
+    "rpc_only_requires_native_library": false
+  },
+  "qualification": {
+    "compiled_abi_qualified": false,
+    "native_implementation_qualified": false,
+    "platforms_qualified": [],
+    "required_compilers": [
+      "GCC",
+      "Clang",
+      "MSVC"
+    ]
+  }
+}

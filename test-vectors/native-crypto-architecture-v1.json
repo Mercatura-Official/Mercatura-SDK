@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "specification_version": "1.0",
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "categories": {
+    "seed_lengths": [
+      {"length":0,"expected":false},
+      {"length":31,"expected":false},
+      {"length":32,"expected":true},
+      {"length":33,"expected":false},
+      {"length":64,"expected":false},
+      {"length":-1,"expected":false},
+      {"length":null,"expected":false},
+      {"length":"32","expected":false}
+    ],
+    "public_key_lengths": [
+      {"length":0,"expected":false},
+      {"length":1951,"expected":false},
+      {"length":1952,"expected":true},
+      {"length":1953,"expected":false},
+      {"length":4032,"expected":false},
+      {"length":null,"expected":false}
+    ],
+    "secret_key_lengths": [
+      {"length":0,"expected":false},
+      {"length":4031,"expected":false},
+      {"length":4032,"expected":true},
+      {"length":4033,"expected":false},
+      {"length":32,"expected":false},
+      {"length":1952,"expected":false}
+    ],
+    "signature_lengths": [
+      {"length":0,"expected":false},
+      {"length":3308,"expected":false},
+      {"length":3309,"expected":true},
+      {"length":3310,"expected":false},
+      {"length":4032,"expected":false},
+      {"length":null,"expected":false}
+    ],
+    "randomness_lengths": [
+      {"length":0,"expected":false},
+      {"length":31,"expected":false},
+      {"length":32,"expected":true},
+      {"length":33,"expected":false},
+      {"length":48,"expected":false}
+    ],
+    "context_lengths": [
+      {"length":0,"expected":true},
+      {"length":1,"expected":true},
+      {"length":254,"expected":true},
+      {"length":255,"expected":true},
+      {"length":256,"expected":false},
+      {"length":-1,"expected":false},
+      {"length":null,"expected":false},
+      {"length":true,"expected":false}
+    ],
+    "genesis_lengths": [
+      {"length":0,"expected":false},
+      {"length":31,"expected":false},
+      {"length":32,"expected":true},
+      {"length":33,"expected":false},
+      {"length":64,"expected":false}
+    ],
+    "hkdf_expand_lengths": [
+      {"length":0,"expected":true},
+      {"length":1,"expected":true},
+      {"length":32,"expected":true},
+      {"length":48,"expected":true},
+      {"length":12239,"expected":true},
+      {"length":12240,"expected":true},
+      {"length":12241,"expected":false},
+      {"length":-1,"expected":false},
+      {"length":null,"expected":false}
+    ],
+    "randomness_backends": [
+      {"platform":"linux","backend":"getrandom","expected":true},
+      {"platform":"windows","backend":"BCryptGenRandom","expected":true},
+      {"platform":"macos","backend":"SecRandomCopyBytes","expected":true},
+      {"platform":"linux","backend":"rand","expected":false},
+      {"platform":"windows","backend":"timestamp","expected":false},
+      {"platform":"macos","backend":"getrandom","expected":false},
+      {"platform":"unknown","backend":"random","expected":false}
+    ],
+    "production_signing": [
+      {"rng_ok":true,"length":32,"signing_ok":true,"expected":"SUCCESS"},
+      {"rng_ok":false,"length":32,"signing_ok":true,"expected":"RNG_FAILURE"},
+      {"rng_ok":null,"length":32,"signing_ok":true,"expected":"RNG_FAILURE"},
+      {"rng_ok":true,"length":31,"signing_ok":true,"expected":"RNG_FAILURE"},
+      {"rng_ok":true,"length":33,"signing_ok":true,"expected":"RNG_FAILURE"},
+      {"rng_ok":true,"length":32,"signing_ok":false,"expected":"SIGNING_FAILURE"},
+      {"rng_ok":true,"length":32,"signing_ok":null,"expected":"SIGNING_FAILURE"}
+    ],
+    "deterministic_signing": [
+      {"test_build":true,"test_entrypoint":true,"expected":true},
+      {"test_build":false,"test_entrypoint":true,"expected":false},
+      {"test_build":true,"test_entrypoint":false,"expected":false},
+      {"test_build":false,"test_entrypoint":false,"expected":false},
+      {"test_build":null,"test_entrypoint":true,"expected":false}
+    ],
+    "verification_outcomes": [
+      {"structural":true,"completed":true,"valid":true,"expected":"VALID"},
+      {"structural":true,"completed":true,"valid":false,"expected":"INVALID_SIGNATURE"},
+      {"structural":false,"completed":true,"valid":true,"expected":"INVALID_INPUT"},
+      {"structural":null,"completed":true,"valid":true,"expected":"INVALID_INPUT"},
+      {"structural":true,"completed":false,"valid":true,"expected":"INTERNAL_FAILURE"},
+      {"structural":true,"completed":null,"valid":true,"expected":"INTERNAL_FAILURE"},
+      {"structural":true,"completed":true,"valid":null,"expected":"INTERNAL_FAILURE"}
+    ],
+    "domain_registry": [
+      {"domain":"Mercatura/PQWalletMaster/v1","expected":true},
+      {"domain":"Mercatura/MLDSA65Key/v1","expected":true},
+      {"domain":"Mercatura/PQKeyCommitment/v1","expected":true},
+      {"domain":"Mercatura/PQAuth/v1","expected":true},
+      {"domain":"Mercatura/PQGroupWalletMaster/v1","expected":true},
+      {"domain":"Mercatura/PQGroupMLDSA65Key/v1","expected":true},
+      {"domain":"Mercatura/PQGroupAddrNonce/v1","expected":true},
+      {"domain":"Mercatura/PQGroupKey/v1","expected":true},
+      {"domain":"Mercatura/PQGroupAuth/v1","expected":true},
+      {"domain":"Mercatura/PQGroupMonitoring/v1","expected":true},
+      {"domain":"Mercatura/PQAuth/v2","expected":false},
+      {"domain":"mercatura/PQAuth/v1","expected":false},
+      {"domain":"Mercatura/PQAuth/v1\u0000","expected":false},
+      {"domain":"","expected":false}
+    ],
+    "domain_equality": [
+      {"first":"Mercatura/PQAuth/v1","second":"Mercatura/PQAuth/v1","expected":true},
+      {"first":"Mercatura/PQAuth/v1","second":"Mercatura/PQGroupAuth/v1","expected":false},
+      {"first":"Mercatura/PQWalletMaster/v1","second":"Mercatura/PQGroupWalletMaster/v1","expected":false},
+      {"first":"Mercatura/PQGroupMLDSA65Key/v1","second":"Mercatura/PQGroupAddrNonce/v1","expected":false}
+    ],
+    "memory_locking": [
+      {"policy":"BEST_EFFORT","locked":true,"expected":"CONTINUE"},
+      {"policy":"BEST_EFFORT","locked":false,"expected":"CONTINUE_UNLOCKED"},
+      {"policy":"BEST_EFFORT","locked":null,"expected":"CONTINUE_UNLOCKED"},
+      {"policy":"REQUIRED","locked":true,"expected":"CONTINUE"},
+      {"policy":"REQUIRED","locked":false,"expected":"FAIL"},
+      {"policy":"REQUIRED","locked":null,"expected":"FAIL"},
+      {"policy":"UNKNOWN","locked":true,"expected":"FAIL"}
+    ],
+    "secret_export": [
+      {"explicit":true,"authorized":true,"expected":true},
+      {"explicit":false,"authorized":true,"expected":false},
+      {"explicit":true,"authorized":false,"expected":false},
+      {"explicit":true,"authorized":null,"expected":false},
+      {"explicit":null,"authorized":true,"expected":false}
+    ],
+    "buffer_capacity": [
+      {"capacity":32,"required":32,"expected":true},
+      {"capacity":31,"required":32,"expected":false},
+      {"capacity":33,"required":32,"expected":true},
+      {"capacity":1952,"required":1952,"expected":true},
+      {"capacity":3308,"required":3309,"expected":false},
+      {"capacity":-1,"required":32,"expected":false},
+      {"capacity":32,"required":-1,"expected":false},
+      {"capacity":null,"required":32,"expected":false},
+      {"capacity":true,"required":1,"expected":false}
+    ],
+    "allocator_ownership": [
+      {"owner":"CALLER","release":"CALLER","expected":true},
+      {"owner":"LIBRARY","release":"LIBRARY","expected":true},
+      {"owner":"LIBRARY","release":"CALLER","expected":false},
+      {"owner":"CALLER","release":"LIBRARY","expected":false},
+      {"owner":"UNKNOWN","release":"CALLER","expected":false}
+    ],
+    "abi_compatibility": [
+      {"major":1,"minor":0,"required_major":1,"required_minor":0,"capabilities":true,"expected":true},
+      {"major":1,"minor":1,"required_major":1,"required_minor":0,"capabilities":true,"expected":true},
+      {"major":2,"minor":0,"required_major":1,"required_minor":0,"capabilities":true,"expected":false},
+      {"major":1,"minor":0,"required_major":1,"required_minor":1,"capabilities":true,"expected":false},
+      {"major":1,"minor":1,"required_major":1,"required_minor":0,"capabilities":false,"expected":false},
+      {"major":1,"minor":1,"required_major":1,"required_minor":0,"capabilities":null,"expected":false},
+      {"major":1,"minor":-1,"required_major":1,"required_minor":0,"capabilities":true,"expected":false}
+    ],
+    "native_error_codes": [
+      {"name":"NATIVE_LIBRARY_UNAVAILABLE","expected":7001},
+      {"name":"SECURE_RANDOMNESS_UNAVAILABLE","expected":7002},
+      {"name":"KEY_GENERATION_FAILED","expected":7003},
+      {"name":"KEY_DERIVATION_FAILED","expected":7004},
+      {"name":"INVALID_PUBLIC_KEY","expected":7005},
+      {"name":"INVALID_PRIVATE_KEY","expected":7006},
+      {"name":"INVALID_SIGNATURE","expected":7007},
+      {"name":"SIGNING_FAILED","expected":7008},
+      {"name":"SIGNATURE_VERIFICATION_FAILED","expected":7009},
+      {"name":"KEY_COMMITMENT_MISMATCH","expected":7010},
+      {"name":"AUTHORIZATION_DIGEST_FAILED","expected":7011},
+      {"name":"CRYPTOGRAPHIC_OPERATION_FAILED","expected":7016},
+      {"name":"UNKNOWN_NATIVE_ERROR","expected":null}
+    ],
+    "binding_selection": [
+      {"language":"python","binding":"ctypes","expected":true},
+      {"language":"typescript","binding":"Node-API","expected":true},
+      {"language":"go","binding":"cgo","expected":true},
+      {"language":"python","binding":"independent_crypto","expected":false},
+      {"language":"typescript","binding":"WebAssembly","expected":false},
+      {"language":"unknown","binding":"ctypes","expected":false}
+    ],
+    "platform_priority": [
+      {"platform":"linux-x86_64","expected":"PRIMARY"},
+      {"platform":"windows-x86_64","expected":"PRIMARY"},
+      {"platform":"macos-arm64","expected":"PRIMARY"},
+      {"platform":"macos-x86_64","expected":"COMPATIBILITY"},
+      {"platform":"linux-arm64","expected":"COMPATIBILITY"},
+      {"platform":"windows-arm64","expected":"FUTURE"},
+      {"platform":"unknown","expected":"UNSPECIFIED"}
+    ],
+    "dependency_updates": [
+      {"reviewed":true,"parity":true,"compatible":true,"approved":true,"expected":true},
+      {"reviewed":false,"parity":true,"compatible":true,"approved":true,"expected":false},
+      {"reviewed":true,"parity":false,"compatible":true,"approved":true,"expected":false},
+      {"reviewed":true,"parity":true,"compatible":false,"approved":true,"expected":false},
+      {"reviewed":true,"parity":true,"compatible":true,"approved":false,"expected":false},
+      {"reviewed":true,"parity":true,"compatible":true,"approved":null,"expected":false}
+    ],
+    "qualification_claims": [
+      {"checks":[true,true,true,true,true,true],"expected":true},
+      {"checks":[false,true,true,true,true,true],"expected":false},
+      {"checks":[true,false,true,true,true,true],"expected":false},
+      {"checks":[true,true,false,true,true,true],"expected":false},
+      {"checks":[true,true,true,false,true,true],"expected":false},
+      {"checks":[true,true,true,true,false,true],"expected":false},
+      {"checks":[true,true,true,true,true,false],"expected":false},
+      {"checks":[true,true,true,true,true,null],"expected":false},
+      {"checks":[],"expected":false}
+    ]
+  }
+}

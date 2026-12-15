@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "specification_version": "1.0",
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "dependencies": [
+    {
+      "name": "mldsa-native",
+      "version": "v2.0.0",
+      "upstream_commit": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
+      "upstream_repository": "https://github.com/pq-code-package/mldsa-native",
+      "algorithm": "ML-DSA-65",
+      "parameter_set": 65,
+      "configuration_definitions": [
+        "MLD_CONFIG_PARAMETER_SET=65",
+        "MLD_CONFIG_CORE_API_ONLY"
+      ],
+      "reported_code_license_expression": "Apache-2.0 OR ISC OR MIT",
+      "reported_documentation_license": "CC-BY-4.0",
+      "source_strategy": "VENDOR_PINNED_SOURCE",
+      "vendoring_phase": "SDK5",
+      "vendored_in_sdk": false,
+      "upstream_source_verified": false,
+      "source_manifest_verified": false,
+      "license_review_completed": false,
+      "local_modifications_reviewed": false,
+      "cryptographic_parity_qualified": false
+    }
+  ],
+  "core_reuse_candidates": [
+    "SHA256",
+    "SHA3_384",
+    "HMAC_SHA3_384",
+    "HKDF_SHA3_384",
+    "MLDSA65_WRAPPER",
+    "STANDARD_PQ_DERIVATION",
+    "STANDARD_PQ_AUTHORIZATION",
+    "MERCAWEAVE_DERIVATION",
+    "MERCAWEAVE_AUTHORIZATION",
+    "MEMORY_CLEANSING"
+  ],
+  "policy": {
+    "maximize_compatible_core_reuse": true,
+    "runtime_dependency_downloads": false,
+    "automatic_dependency_upgrades": false,
+    "preserve_license_notices": true,
+    "source_hash_manifest_required": true,
+    "local_patch_manifest_required": true,
+    "upstream_provenance_review_required": true,
+    "constant_time_protections_required": true,
+    "core_sdk_joint_compatibility_audit_required": true
+  },
+  "qualification_status": "NOT_TESTED"
+}

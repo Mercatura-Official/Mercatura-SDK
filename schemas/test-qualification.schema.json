@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura SDK Test Qualification",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "sdk_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "sdk_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "core_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "core_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "suite_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "platform": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "architecture": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "compiler": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "runtime": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "qualification_state": {
+      "enum": [
+        "NOT_TESTED",
+        "IN_PROGRESS",
+        "QUALIFIED",
+        "QUALIFIED_WITH_RESTRICTIONS",
+        "INCOMPATIBLE"
+      ]
+    },
+    "results": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Mercatura Test Result",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "test_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "status": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "SKIPPED",
+              "NOT_RUN",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "mandatory": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "array",
+            "maxItems": 128,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "justification": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "reviewer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "test_id",
+          "status",
+          "mandatory",
+          "evidence"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "PASSED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidence": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "NOT_APPLICABLE"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "justification",
+                "reviewer"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      }
+    },
+    "restrictions": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "sdk_version",
+    "sdk_commit",
+    "core_version",
+    "core_commit",
+    "suite_id",
+    "platform",
+    "architecture",
+    "qualification_state",
+    "results",
+    "evidence",
+    "restrictions"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "qualification_state": {
+            "enum": [
+              "QUALIFIED",
+              "QUALIFIED_WITH_RESTRICTIONS"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          },
+          "results": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "qualification_state": {
+            "const": "QUALIFIED_WITH_RESTRICTIONS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "restrictions": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

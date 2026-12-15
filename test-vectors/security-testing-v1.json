@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "finding_disposition": [
+    {
+      "severity": "CRITICAL",
+      "state": "OPEN",
+      "verified": false,
+      "reviewed": false,
+      "blocks": true
+    },
+    {
+      "severity": "HIGH",
+      "state": "FIX_PENDING",
+      "verified": false,
+      "reviewed": false,
+      "blocks": true
+    },
+    {
+      "severity": "HIGH",
+      "state": "VERIFICATION_PENDING",
+      "verified": false,
+      "reviewed": true,
+      "blocks": true
+    },
+    {
+      "severity": "CRITICAL",
+      "state": "RESOLVED",
+      "verified": true,
+      "reviewed": true,
+      "blocks": false
+    },
+    {
+      "severity": "HIGH",
+      "state": "RESOLVED",
+      "verified": false,
+      "reviewed": true,
+      "blocks": true
+    },
+    {
+      "severity": "UNKNOWN",
+      "state": "INVESTIGATING",
+      "verified": false,
+      "reviewed": false,
+      "blocks": true
+    },
+    {
+      "severity": "MEDIUM",
+      "state": "OPEN",
+      "verified": false,
+      "reviewed": false,
+      "blocks": true
+    },
+    {
+      "severity": "MEDIUM",
+      "state": "ACCEPTED_RISK",
+      "verified": false,
+      "reviewed": true,
+      "blocks": false
+    },
+    {
+      "severity": "MEDIUM",
+      "state": "ACCEPTED_RISK",
+      "verified": false,
+      "reviewed": false,
+      "blocks": true
+    },
+    {
+      "severity": "HIGH",
+      "state": "ACCEPTED_RISK",
+      "verified": false,
+      "reviewed": true,
+      "blocks": true
+    },
+    {
+      "severity": "LOW",
+      "state": "OPEN",
+      "verified": false,
+      "reviewed": false,
+      "blocks": false
+    },
+    {
+      "severity": "INFORMATIONAL",
+      "state": "OPEN",
+      "verified": false,
+      "reviewed": false,
+      "blocks": false
+    }
+  ],
+  "gate_results": [
+    {
+      "status": "PASSED",
+      "mandatory": true,
+      "evidence": true,
+      "reviewed": true,
+      "justified": false,
+      "satisfied": true
+    },
+    {
+      "status": "PASSED",
+      "mandatory": true,
+      "evidence": false,
+      "reviewed": true,
+      "justified": false,
+      "satisfied": false
+    },
+    {
+      "status": "FAILED",
+      "mandatory": true,
+      "evidence": true,
+      "reviewed": true,
+      "justified": false,
+      "satisfied": false
+    },
+    {
+      "status": "SKIPPED",
+      "mandatory": true,
+      "evidence": false,
+      "reviewed": true,
+      "justified": true,
+      "satisfied": false
+    },
+    {
+      "status": "NOT_RUN",
+      "mandatory": true,
+      "evidence": false,
+      "reviewed": false,
+      "justified": false,
+      "satisfied": false
+    },
+    {
+      "status": "NOT_APPLICABLE",
+      "mandatory": true,
+      "evidence": false,
+      "reviewed": true,
+      "justified": true,
+      "satisfied": true
+    },
+    {
+      "status": "NOT_APPLICABLE",
+      "mandatory": true,
+      "evidence": false,
+      "reviewed": false,
+      "justified": true,
+      "satisfied": false
+    },
+    {
+      "status": "NOT_APPLICABLE",
+      "mandatory": true,
+      "evidence": false,
+      "reviewed": true,
+      "justified": false,
+      "satisfied": false
+    },
+    {
+      "status": "SKIPPED",
+      "mandatory": false,
+      "evidence": false,
+      "reviewed": false,
+      "justified": false,
+      "satisfied": true
+    }
+  ],
+  "test_accounting": [
+    {
+      "results": [
+        "PASSED",
+        "PASSED"
+      ],
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "not_applicable": 0
+    },
+    {
+      "results": [
+        "PASSED",
+        "FAILED",
+        "SKIPPED",
+        "NOT_RUN",
+        "NOT_APPLICABLE"
+      ],
+      "passed": 1,
+      "failed": 1,
+      "skipped": 1,
+      "not_run": 1,
+      "not_applicable": 1
+    },
+    {
+      "results": [
+        "SKIPPED",
+        "NOT_RUN"
+      ],
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1,
+      "not_run": 1,
+      "not_applicable": 0
+    },
+    {
+      "results": [],
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "not_run": 0,
+      "not_applicable": 0
+    }
+  ],
+  "qualification": [
+    {
+      "state": "QUALIFIED",
+      "evidence": true,
+      "gates_satisfied": true,
+      "executed_tests": 10,
+      "restrictions": [],
+      "qualified": true
+    },
+    {
+      "state": "QUALIFIED",
+      "evidence": false,
+      "gates_satisfied": true,
+      "executed_tests": 10,
+      "restrictions": [],
+      "qualified": false
+    },
+    {
+      "state": "QUALIFIED",
+      "evidence": true,
+      "gates_satisfied": false,
+      "executed_tests": 10,
+      "restrictions": [],
+      "qualified": false
+    },
+    {
+      "state": "QUALIFIED",
+      "evidence": true,
+      "gates_satisfied": true,
+      "executed_tests": 0,
+      "restrictions": [],
+      "qualified": false
+    },
+    {
+      "state": "QUALIFIED_WITH_RESTRICTIONS",
+      "evidence": true,
+      "gates_satisfied": true,
+      "executed_tests": 10,
+      "restrictions": [
+        "RPC_ONLY"
+      ],
+      "qualified": true
+    },
+    {
+      "state": "QUALIFIED_WITH_RESTRICTIONS",
+      "evidence": true,
+      "gates_satisfied": false,
+      "executed_tests": 10,
+      "restrictions": [
+        "RPC_ONLY"
+      ],
+      "qualified": false
+    },
+    {
+      "state": "QUALIFIED_WITH_RESTRICTIONS",
+      "evidence": true,
+      "gates_satisfied": true,
+      "executed_tests": 10,
+      "restrictions": [],
+      "qualified": false
+    },
+    {
+      "state": "NOT_TESTED",
+      "evidence": false,
+      "gates_satisfied": false,
+      "executed_tests": 0,
+      "restrictions": [],
+      "qualified": false
+    }
+  ],
+  "readiness": [
+    {
+      "requirements": [
+        true,
+        true,
+        true
+      ],
+      "ready": true
+    },
+    {
+      "requirements": [
+        true,
+        false,
+        true
+      ],
+      "ready": false
+    },
+    {
+      "requirements": [
+        true,
+        null,
+        true
+      ],
+      "ready": false
+    },
+    {
+      "requirements": [
+        true,
+        1,
+        true
+      ],
+      "ready": false
+    },
+    {
+      "requirements": [],
+      "ready": false
+    }
+  ],
+  "operation_uncertainty": [
+    {
+      "submitted": false,
+      "outcome_known": false,
+      "reconciliation_required": false
+    },
+    {
+      "submitted": true,
+      "outcome_known": false,
+      "reconciliation_required": true
+    },
+    {
+      "submitted": true,
+      "outcome_known": true,
+      "reconciliation_required": false
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "security": {
+    "fail_closed": true,
+    "least_privilege": true,
+    "secure_randomness_required": true,
+    "production_test_randomness_allowed": false,
+    "automatic_ambiguous_mutation_retry": false,
+    "automatic_mainnet_fallback": false,
+    "mainnet_financial_testing_allowed": false,
+    "ordinary_secret_logging_allowed": false,
+    "independent_external_review_recommended": true
+  },
+  "cryptography": {
+    "authorization": "ML-DSA-65",
+    "authorization_hash": "SHA3-384",
+    "key_derivation": "HKDF-SHA3-384",
+    "public_key_commitment": "TAGGED-SHA-256",
+    "password_derivation": "Argon2id",
+    "wallet_encryption": "XChaCha20-Poly1305",
+    "webhook_authentication": "HMAC-SHA3-384"
+  },
+  "severity": [
+    "CRITICAL",
+    "HIGH",
+    "MEDIUM",
+    "LOW",
+    "INFORMATIONAL",
+    "UNKNOWN"
+  ],
+  "finding_states": [
+    "OPEN",
+    "INVESTIGATING",
+    "FIX_PENDING",
+    "VERIFICATION_PENDING",
+    "RESOLVED",
+    "ACCEPTED_RISK"
+  ],
+  "release_blocking_unresolved_severity": [
+    "CRITICAL",
+    "HIGH",
+    "UNKNOWN"
+  ],
+  "qualification_states": [
+    "NOT_TESTED",
+    "IN_PROGRESS",
+    "QUALIFIED",
+    "QUALIFIED_WITH_RESTRICTIONS",
+    "INCOMPATIBLE"
+  ],
+  "test_states": [
+    "PASSED",
+    "FAILED",
+    "SKIPPED",
+    "NOT_RUN",
+    "NOT_APPLICABLE"
+  ],
+  "release_gates": [
+    "core_sdk_compatibility",
+    "reference_vectors",
+    "unit_integration",
+    "cryptographic_interoperability",
+    "wallet_financial_safety",
+    "native_sanitizers",
+    "cross_language_parity",
+    "platform_packaging",
+    "dependency_license",
+    "security_findings",
+    "release_provenance"
+  ],
+  "security_invariants": [
+    "explicit_network_identity",
+    "secure_randomness",
+    "explicit_spending_authorization",
+    "complete_transaction_authorization",
+    "exact_monetary_arithmetic",
+    "durable_financial_journal",
+    "ambiguous_operation_reconciliation",
+    "authenticated_wallet_recovery",
+    "complete_required_accounting",
+    "bounded_external_inputs",
+    "secret_protection",
+    "compatible_native_abi"
+  ],
+  "sanitizers": [
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer",
+    "ThreadSanitizer",
+    "LeakSanitizer"
+  ],
+  "frameworks": {
+    "specification": "PYTHON_STDLIB",
+    "python": "pytest",
+    "typescript": "NODE_TEST_RUNNER",
+    "go": "testing",
+    "native": "CTest",
+    "integration": "ISOLATED_REGTEST",
+    "parity": "SHARED_VECTORS",
+    "native_fuzz": "libFuzzer"
+  },
+  "testing": {
+    "phase_security_review_required": true,
+    "positive_negative_invariant_tests_required": true,
+    "permanent_defect_regression_required": true,
+    "actual_file_crash_tests_required": true,
+    "skipped_tests_count_as_passed": false,
+    "source_inventory_proves_qualification": false,
+    "compilation_proves_qualification": false,
+    "joint_release_audit_required": true
+  },
+  "observed_environment": {
+    "os": "linux",
+    "architecture": "x86_64",
+    "python": "3.10.12",
+    "gcc": "11.4.0",
+    "clang": "14.0.0",
+    "cmake": "3.31.10",
+    "ctest": "3.31.10",
+    "ninja": "1.10.1",
+    "make": "4.3",
+    "gcov": "11.4.0",
+    "pytest": null,
+    "pytest_cov": null,
+    "hypothesis": null,
+    "jsonschema": null,
+    "coverage": null,
+    "valgrind": null,
+    "llvm_cov": null
+  },
+  "observed_core_source_inventory": {
+    "src/test/": 643,
+    "test/functional/": 462,
+    "src/test/fuzz/": 151,
+    "src/wallet/test/": 38,
+    "ci/": 48
+  }
+}

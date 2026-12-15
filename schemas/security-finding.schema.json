@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura SDK Security Finding",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "finding_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "component": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "severity": {
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFORMATIONAL",
+        "UNKNOWN"
+      ]
+    },
+    "state": {
+      "enum": [
+        "OPEN",
+        "INVESTIGATING",
+        "FIX_PENDING",
+        "VERIFICATION_PENDING",
+        "RESOLVED",
+        "ACCEPTED_RISK"
+      ]
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "fix_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "verification_evidence": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      }
+    },
+    "regression_evidence": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      }
+    },
+    "disposition": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "restricted": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "finding_id",
+    "component",
+    "summary",
+    "severity",
+    "state",
+    "source_commit",
+    "verification_evidence",
+    "regression_evidence",
+    "restricted"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "RESOLVED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reviewer"
+        ],
+        "properties": {
+          "verification_evidence": {
+            "minItems": 1
+          },
+          "regression_evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "ACCEPTED_RISK"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "disposition",
+          "reviewer"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "MEDIUM",
+              "LOW",
+              "INFORMATIONAL"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

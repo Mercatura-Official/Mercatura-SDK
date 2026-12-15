@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "specification_version": "1.0",
+  "core_reference": {
+    "version": "1.0.4",
+    "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd"
+  },
+  "qualification": {
+    "design": "approved",
+    "implementation": "pending",
+    "performance_benchmarking": "pending",
+    "runtime_compatibility": "pending"
+  },
+  "protocol": {
+    "jsonrpc_version": "2.0",
+    "http_method": "POST",
+    "encoding": "UTF-8",
+    "request_id_type": "string",
+    "positional_parameters": true,
+    "named_parameters": true,
+    "batch_requests": true,
+    "notifications": false,
+    "legacy_jsonrpc": false,
+    "reject_duplicate_json_keys": true,
+    "reject_nonfinite_numbers": true,
+    "lossless_numeric_decoding": true,
+    "strict_response_id_matching": true
+  },
+  "connection": {
+    "default_host": "127.0.0.1",
+    "explicit_network_selection": true,
+    "verify_chain_identifier": true,
+    "verify_genesis_hash": true,
+    "verify_required_capabilities": true,
+    "verify_core_compatibility": true,
+    "verify_identity_after_reconnection": true,
+    "automatic_node_fallback": false,
+    "automatic_network_fallback": false,
+    "persistent_connections": true
+  },
+  "authentication": {
+    "required": true,
+    "http_basic": true,
+    "cookie_supported": true,
+    "cookie_preferred_for_local": true,
+    "username_password_supported": true,
+    "environment_credentials_supported": true,
+    "credential_provider_supported": true,
+    "credentials_in_urls_allowed": false,
+    "credential_logging_allowed": false,
+    "plaintext_credential_persistence_allowed": false,
+    "cookie_rotation_supported": true,
+    "cross_host_credential_forwarding": false
+  },
+  "wallet_routing": {
+    "node_endpoint": "/",
+    "wallet_endpoint_prefix": "/wallet/",
+    "explicit_wallet_selection": true,
+    "wallet_name_encoding": "UTF-8 percent encoding",
+    "immutable_wallet_selection": true,
+    "automatic_wallet_fallback": false,
+    "automatic_wallet_creation": false,
+    "automatic_wallet_loading": false,
+    "automatic_wallet_unlocking": false
+  },
+  "timeouts_seconds": {
+    "connection_establishment": 5,
+    "response_inactivity": 30,
+    "ordinary_total_deadline": 60,
+    "idle_connection_lifetime": 60,
+    "pool_acquisition": 5,
+    "long_running_operations": "method-specific"
+  },
+  "retry_policy": {
+    "read_only_automatic_retry": true,
+    "maximum_retries": 2,
+    "initial_delay_ms": 500,
+    "backoff_multiplier": 2,
+    "maximum_delay_ms": 5000,
+    "randomized_jitter": true,
+    "respect_total_deadline": true,
+    "automatic_mutation_retry": false,
+    "automatic_unknown_method_retry": false,
+    "automatic_ambiguous_payment_retry": false,
+    "automatic_protocol_error_retry": false,
+    "automatic_rpc_error_retry": false,
+    "general_authentication_error_retry": false,
+    "definitive_cookie_rejection_refresh_supported": true
+  },
+  "concurrency": {
+    "maximum_requests_per_batch": 100,
+    "maximum_concurrent_http_requests": 4,
+    "maximum_queued_requests": 256,
+    "maximum_persistent_connections": 4,
+    "batch_response_order": "original request order",
+    "batch_correlation": "request ID",
+    "batch_atomicity": false,
+    "mutations_in_ordinary_batches": false
+  },
+  "transport_security": {
+    "loopback_http_supported": true,
+    "remote_https_supported": true,
+    "externally_secured_tunnel_supported": true,
+    "minimum_tls_version": "1.2",
+    "tls_1_3_supported_where_available": true,
+    "verify_certificate_chain": true,
+    "verify_hostname": true,
+    "custom_ca_supported": true,
+    "certificate_verification_bypass": false,
+    "automatic_http_redirects": false,
+    "public_plaintext_rpc_allowed": false,
+    "nonloopback_plaintext_allowed_by_default": false,
+    "explicit_private_tunnel_configuration_supported": true
+  },
+  "resource_limits": {
+    "ordinary_request_bytes": 16777216,
+    "ordinary_response_bytes": 67108864,
+    "maximum_json_nesting_depth": 64,
+    "maximum_numeric_token_characters": 256,
+    "method_specific_size_limits": true,
+    "bounded_message_processing": true
+  },
+  "financial_safety": {
+    "request_ids_are_idempotency_keys": false,
+    "persistent_application_operation_ids": true,
+    "reconciliation_required_after_ambiguous_execution": true,
+    "automatic_replacement_payment": false,
+    "record_signed_transaction_before_broadcast": true,
+    "distinguish_rebroadcast_from_new_payment": true,
+    "mempool_absence_proves_nonexecution": false
+  },
+  "connection_states": [
+    "DISCONNECTED",
+    "CONNECTING",
+    "VERIFYING",
+    "READY",
+    "DEGRADED",
+    "CLOSED"
+  ],
+  "error_layers": [
+    "TRANSPORT",
+    "HTTP",
+    "PROTOCOL",
+    "CORE_RPC",
+    "SDK_VALIDATION"
+  ],
+  "language_interfaces": {
+    "python": "synchronous first",
+    "typescript": "promise-based asynchronous",
+    "go": "context-aware concurrent",
+    "native_library": "independent of RPC transport"
+  },
+  "testing": {
+    "shared_reference_vectors": true,
+    "local_mock_http_server": true,
+    "isolated_core_regtest": true,
+    "production_wallet_testing": false,
+    "live_funds_testing": false,
+    "cross_language_qualification_required": true
+  }
+}

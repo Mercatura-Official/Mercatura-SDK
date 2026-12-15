@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "reference_sources": {
+    "src/test/mercaweave/reference.py": "1d58b34ce0138875652b19300c233dd61888e58a196f2e1631f36366b982519e",
+    "src/test/mercaweave/vectors.json": "ea4978206307ac21d4f544b05e6da3543e094c9a1c4bd97c44f90fad4420c49c"
+  },
+  "witness_sizes": [
+    {
+      "inputs": 1,
+      "standard_pq_bytes": 5268,
+      "mercaweave_bytes": 5301
+    },
+    {
+      "inputs": 2,
+      "standard_pq_bytes": 10536,
+      "mercaweave_bytes": 5340
+    },
+    {
+      "inputs": 3,
+      "standard_pq_bytes": 15804,
+      "mercaweave_bytes": 5379
+    },
+    {
+      "inputs": 4,
+      "standard_pq_bytes": 21072,
+      "mercaweave_bytes": 5418
+    },
+    {
+      "inputs": 8,
+      "standard_pq_bytes": 42144,
+      "mercaweave_bytes": 5574
+    },
+    {
+      "inputs": 16,
+      "standard_pq_bytes": 84288,
+      "mercaweave_bytes": 5886
+    },
+    {
+      "inputs": 32,
+      "standard_pq_bytes": 168576,
+      "mercaweave_bytes": 6510
+    },
+    {
+      "inputs": 63,
+      "standard_pq_bytes": 331884,
+      "mercaweave_bytes": 7719
+    },
+    {
+      "inputs": 64,
+      "standard_pq_bytes": 337152,
+      "mercaweave_bytes": 7758
+    },
+    {
+      "inputs": 65,
+      "standard_pq_bytes": 342420,
+      "mercaweave_bytes": 7797
+    },
+    {
+      "inputs": 1024,
+      "standard_pq_bytes": 5394432,
+      "mercaweave_bytes": 45198
+    }
+  ],
+  "allocation": [
+    {
+      "sequence": 0,
+      "group": 0,
+      "address_index": 0
+    },
+    {
+      "sequence": 1,
+      "group": 0,
+      "address_index": 1
+    },
+    {
+      "sequence": 62,
+      "group": 0,
+      "address_index": 62
+    },
+    {
+      "sequence": 63,
+      "group": 0,
+      "address_index": 63
+    },
+    {
+      "sequence": 64,
+      "group": 1,
+      "address_index": 0
+    },
+    {
+      "sequence": 65,
+      "group": 1,
+      "address_index": 1
+    },
+    {
+      "sequence": 127,
+      "group": 1,
+      "address_index": 63
+    },
+    {
+      "sequence": 128,
+      "group": 2,
+      "address_index": 0
+    },
+    {
+      "sequence": 4095,
+      "group": 63,
+      "address_index": 63
+    }
+  ],
+  "verification_cost": [
+    {
+      "standard_inputs": 0,
+      "grouped_inputs": 1,
+      "groups": 1,
+      "expected": 5
+    },
+    {
+      "standard_inputs": 0,
+      "grouped_inputs": 64,
+      "groups": 1,
+      "expected": 68
+    },
+    {
+      "standard_inputs": 1,
+      "grouped_inputs": 2,
+      "groups": 1,
+      "expected": 10
+    },
+    {
+      "standard_inputs": 2,
+      "grouped_inputs": 64,
+      "groups": 2,
+      "expected": 80
+    },
+    {
+      "standard_inputs": 0,
+      "grouped_inputs": 4096,
+      "groups": 256,
+      "expected": 5120
+    },
+    {
+      "standard_inputs": 10,
+      "grouped_inputs": 100,
+      "groups": 10,
+      "expected": 180
+    }
+  ],
+  "bounds": {
+    "grouped_inputs": [
+      {
+        "value": -1,
+        "valid": false
+      },
+      {
+        "value": 0,
+        "valid": false
+      },
+      {
+        "value": 1,
+        "valid": true
+      },
+      {
+        "value": 4095,
+        "valid": true
+      },
+      {
+        "value": 4096,
+        "valid": true
+      },
+      {
+        "value": 4097,
+        "valid": false
+      }
+    ],
+    "authorization_groups": [
+      {
+        "value": -1,
+        "valid": false
+      },
+      {
+        "value": 0,
+        "valid": false
+      },
+      {
+        "value": 1,
+        "valid": true
+      },
+      {
+        "value": 255,
+        "valid": true
+      },
+      {
+        "value": 256,
+        "valid": true
+      },
+      {
+        "value": 257,
+        "valid": false
+      }
+    ],
+    "members_per_group": [
+      {
+        "value": -1,
+        "valid": false
+      },
+      {
+        "value": 0,
+        "valid": false
+      },
+      {
+        "value": 1,
+        "valid": true
+      },
+      {
+        "value": 1023,
+        "valid": true
+      },
+      {
+        "value": 1024,
+        "valid": true
+      },
+      {
+        "value": 1025,
+        "valid": false
+      }
+    ]
+  },
+  "reference_lengths": {
+    "manifest": 2030,
+    "body": 296,
+    "final": 2085
+  },
+  "reference_known_answers": {
+    "C0": "e7619d364b194cbfac8edca35b48c1b8ef4f4f255943251173ece8b3be19132e",
+    "C1": "bb47c62b9598812333b43e7ac4d9093be831a6dc01a1996cd2277e36b95c92e7",
+    "Dgroup": "ecc046c62d0a1a8fad53fad0109cf27ecd98e6c03ac85a2a3485528ba7f0c1302fbe21c7a0feebd87c52fdfd6c76aab4"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "genesis_hash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]+$"
+    },
+    "authorization_version": {
+      "const": 1
+    },
+    "transaction_commitment": {
+      "type": "string",
+      "minLength": 96,
+      "maxLength": 96,
+      "pattern": "^[0-9a-f]+$"
+    },
+    "manifest_commitment": {
+      "type": "string",
+      "minLength": 96,
+      "maxLength": 96,
+      "pattern": "^[0-9a-f]+$"
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "anchor_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "public_key": {
+            "type": "string",
+            "minLength": 3904,
+            "maxLength": 3904,
+            "pattern": "^[0-9a-f]+$"
+          },
+          "members": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1024,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "input_index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "nonce": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64,
+                  "pattern": "^[0-9a-f]+$"
+                }
+              },
+              "required": [
+                "input_index",
+                "nonce"
+              ]
+            }
+          },
+          "signature": {
+            "type": "string",
+            "minLength": 6618,
+            "maxLength": 6618,
+            "pattern": "^[0-9a-f]+$"
+          },
+          "authorization_digest": {
+            "type": "string",
+            "minLength": 96,
+            "maxLength": 96,
+            "pattern": "^[0-9a-f]+$"
+          }
+        },
+        "required": [
+          "anchor_index",
+          "public_key",
+          "members"
+        ]
+      }
+    },
+    "authorization_state": {
+      "enum": [
+        "UNSIGNED",
+        "PARTIALLY_SIGNED",
+        "SIGNED",
+        "VERIFIED"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "genesis_hash",
+    "authorization_version",
+    "transaction_commitment",
+    "manifest_commitment",
+    "groups",
+    "authorization_state"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura MercaWeave Authorization"
+}

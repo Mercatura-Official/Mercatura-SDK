@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "genesis_hash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]+$"
+    },
+    "derivation_version": {
+      "const": 1
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "account": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "purpose": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "group": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "address_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 63
+          },
+          "public_key": {
+            "type": "string",
+            "minLength": 3904,
+            "maxLength": 3904,
+            "pattern": "^[0-9a-f]+$"
+          },
+          "nonce": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]+$"
+          }
+        },
+        "required": [
+          "account",
+          "purpose",
+          "group",
+          "address_index",
+          "public_key",
+          "nonce"
+        ]
+      }
+    },
+    "records_authenticated": {
+      "type": "boolean"
+    },
+    "monitoring_authenticated": {
+      "type": "boolean"
+    },
+    "catchup_pending": {
+      "type": "boolean"
+    },
+    "issuance_reconciled": {
+      "type": "boolean"
+    },
+    "accounting_complete": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "genesis_hash",
+    "derivation_version",
+    "records",
+    "records_authenticated",
+    "monitoring_authenticated",
+    "catchup_pending",
+    "issuance_reconciled",
+    "accounting_complete"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura MercaWeave Wallet Metadata"
+}

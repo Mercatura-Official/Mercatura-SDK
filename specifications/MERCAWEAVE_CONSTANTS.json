@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "specification_version": "1.0",
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "authorization_version": 1,
+  "derivation_version": 1,
+  "master_seed_bytes": 32,
+  "child_seed_bytes": 32,
+  "nonce_bytes": 32,
+  "public_key_bytes": 1952,
+  "secret_key_bytes": 4032,
+  "signature_bytes": 3309,
+  "signing_randomness_bytes": 32,
+  "authorization_digest_bytes": 48,
+  "witness_version": 3,
+  "witness_program_bytes": 32,
+  "script_prefix": "5320",
+  "script_bytes": 34,
+  "addresses_per_wallet_group": 64,
+  "purposes": {
+    "receive": 0,
+    "change": 1,
+    "mining": 2
+  },
+  "limits": {
+    "grouped_inputs": 4096,
+    "authorization_groups": 256,
+    "members_per_group": 1024,
+    "wallet_records": 4096
+  },
+  "serialization": {
+    "anchor_witness_bytes": 5301,
+    "member_witness_bytes": 39,
+    "transaction_body_bytes": 296,
+    "final_authorization_bytes": 2085,
+    "anchor_reference_bytes": 4,
+    "integer_byte_order": "little"
+  },
+  "verification_cost": {
+    "standard_pq_input": 4,
+    "mercaweave_group": 4,
+    "mercaweave_input": 1
+  },
+  "domains": {
+    "master": "Mercatura/PQGroupWalletMaster/v1",
+    "child": "Mercatura/PQGroupMLDSA65Key/v1",
+    "nonce": "Mercatura/PQGroupAddrNonce/v1",
+    "commitment": "Mercatura/PQGroupKey/v1",
+    "authorization": "Mercatura/PQGroupAuth/v1",
+    "monitoring": "Mercatura/PQGroupMonitoring/v1",
+    "wallet_records": "Mercatura/PQGroupCWalletRecords/v1"
+  },
+  "authorization_components": [
+    "Prevouts",
+    "Amounts",
+    "ScriptPubKeys",
+    "Sequences",
+    "Outputs",
+    "Tx",
+    "Manifest",
+    "Final"
+  ],
+  "psbt": {
+    "version": 0,
+    "identifier": "MercaWeave",
+    "subtypes": {
+      "1": {
+        "name": "nonce",
+        "bytes": 32
+      },
+      "2": {
+        "name": "anchor_reference",
+        "bytes": 4
+      },
+      "3": {
+        "name": "public_key",
+        "bytes": 1952
+      },
+      "4": {
+        "name": "signature",
+        "bytes": 3309
+      }
+    },
+    "maximum_inputs": 4096,
+    "maximum_outputs": 4096,
+    "maximum_bytes": 16777216,
+    "maximum_unknown_fields_per_map": 256,
+    "maximum_unknown_fields_total": 32768,
+    "maximum_key_bytes": 4096,
+    "maximum_value_bytes": 4194304
+  },
+  "activation": {
+    "mainnet": 0,
+    "testnet": 23000,
+    "regtest": "configuration_dependent",
+    "signet": "requires_explicit_qualification"
+  }
+}

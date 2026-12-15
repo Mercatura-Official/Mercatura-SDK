@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "coverage_scope": "MAJOR_ARCHITECTURAL_REQUIREMENTS",
+  "requirements": [
+    {
+      "id": "ARCH-001",
+      "title": "Layered architecture",
+      "origin_phase": "SDK2.1",
+      "source": "specifications/SDK_ARCHITECTURE.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK9",
+        "SDK10"
+      ],
+      "completion_criteria": "RPC and native layers remain independently usable",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ARCH-002",
+      "title": "Repository and package separation",
+      "origin_phase": "SDK2.2",
+      "source": "specifications/SDK_REPOSITORY_ARCHITECTURE.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK9",
+        "SDK10",
+        "SDK12"
+      ],
+      "completion_criteria": "Qualified package layouts and installation tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "NET-001",
+      "title": "Explicit network identity",
+      "origin_phase": "SDK2.3",
+      "source": "specifications/SDK_PROTOCOL_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK6",
+        "SDK7"
+      ],
+      "completion_criteria": "Genesis and network mismatch rejection tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "NET-002",
+      "title": "Protocol and activation constants",
+      "origin_phase": "SDK2.3",
+      "source": "specifications/SDK_PROTOCOL_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK6",
+        "SDK7"
+      ],
+      "completion_criteria": "Pinned Core parity and activation boundary tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "MONEY-001",
+      "title": "Exact monetary arithmetic",
+      "origin_phase": "SDK2.4",
+      "source": "specifications/SDK_MONETARY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10"
+      ],
+      "completion_criteria": "Integer arithmetic and cross-language amount parity",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "MONEY-002",
+      "title": "Deterministic fee accounting",
+      "origin_phase": "SDK2.4",
+      "source": "specifications/SDK_MONETARY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8"
+      ],
+      "completion_criteria": "Fee rounding, bounds and Core parity tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RPC-001",
+      "title": "Authenticated bounded RPC transport",
+      "origin_phase": "SDK2.5",
+      "source": "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK9",
+        "SDK10"
+      ],
+      "completion_criteria": "Transport authentication and resource limit tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RPC-002",
+      "title": "Financial execution uncertainty",
+      "origin_phase": "SDK2.5",
+      "source": "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK8"
+      ],
+      "completion_criteria": "Ambiguous mutation reconciliation tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RPC-003",
+      "title": "Typed schemas and errors",
+      "origin_phase": "SDK2.6",
+      "source": "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK9",
+        "SDK10"
+      ],
+      "completion_criteria": "Response validation and structured error parity",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CHAIN-001",
+      "title": "Blockchain and transaction interfaces",
+      "origin_phase": "SDK2.7",
+      "source": "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK6",
+        "SDK7"
+      ],
+      "completion_criteria": "Typed block, transaction and UTXO integration tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CHAIN-002",
+      "title": "Separate transaction lifecycle stages",
+      "origin_phase": "SDK2.7",
+      "source": "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8"
+      ],
+      "completion_criteria": "Explicit authorization and broadcast safety tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "EX-001",
+      "title": "Durable deposit accounting",
+      "origin_phase": "SDK2.8",
+      "source": "specifications/SDK_EXCHANGE_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK4"
+      ],
+      "completion_criteria": "Duplicate deposit and reorganization tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "EX-002",
+      "title": "Withdrawal journaling and batching",
+      "origin_phase": "SDK2.8",
+      "source": "specifications/SDK_EXCHANGE_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK4"
+      ],
+      "completion_criteria": "Durable operation identity and exact fee allocation",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "NATIVE-001",
+      "title": "Shared native C ABI",
+      "origin_phase": "SDK2.9",
+      "source": "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK5",
+        "SDK9",
+        "SDK10"
+      ],
+      "completion_criteria": "ABI compatibility and resource ownership tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "NATIVE-002",
+      "title": "Secure native cryptography",
+      "origin_phase": "SDK2.9",
+      "source": "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK5"
+      ],
+      "completion_criteria": "Pinned implementation parity and randomness tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "PQ-001",
+      "title": "Standard PQ key derivation",
+      "origin_phase": "SDK2.10",
+      "source": "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK5",
+        "SDK6"
+      ],
+      "completion_criteria": "Permanent vectors and Core interoperability",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "PQ-002",
+      "title": "Standard PQ transaction authorization",
+      "origin_phase": "SDK2.10",
+      "source": "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK5",
+        "SDK6"
+      ],
+      "completion_criteria": "Native signing, verification and PSBT parity",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "MW-001",
+      "title": "MercaWeave grouped authorization",
+      "origin_phase": "SDK2.11",
+      "source": "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK5",
+        "SDK7"
+      ],
+      "completion_criteria": "Group commitment and authorization interoperability",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "MW-002",
+      "title": "MercaWeave recovery and PSBT",
+      "origin_phase": "SDK2.11",
+      "source": "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK7"
+      ],
+      "completion_criteria": "Group recovery and transaction lifecycle tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "WALLET-001",
+      "title": "Encrypted independent wallet storage",
+      "origin_phase": "SDK2.12",
+      "source": "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK6"
+      ],
+      "completion_criteria": "Authenticated encryption and persistence qualification",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "WALLET-002",
+      "title": "Complete wallet recovery",
+      "origin_phase": "SDK2.12",
+      "source": "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK6",
+        "SDK7"
+      ],
+      "completion_criteria": "Recovery, rescan and accounting reconciliation tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "MERCHANT-001",
+      "title": "Direct merchant payments",
+      "origin_phase": "SDK2.13",
+      "source": "specifications/SDK_MERCHANT_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK8"
+      ],
+      "completion_criteria": "Invoice lifecycle and exact settlement tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "MERCHANT-002",
+      "title": "Refund and webhook safety",
+      "origin_phase": "SDK2.13",
+      "source": "specifications/SDK_MERCHANT_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK8"
+      ],
+      "completion_criteria": "Authorized refunds and authenticated event delivery",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "EVENT-001",
+      "title": "Durable normalized events",
+      "origin_phase": "SDK2.14",
+      "source": "specifications/SDK_EVENT_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK8"
+      ],
+      "completion_criteria": "Checkpoint, replay and duplicate delivery tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "EVENT-002",
+      "title": "Reorganization reconciliation",
+      "origin_phase": "SDK2.14",
+      "source": "specifications/SDK_EVENT_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8"
+      ],
+      "completion_criteria": "Live regtest reorganization and recovery tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "LANG-001",
+      "title": "Python binding",
+      "origin_phase": "SDK2.15",
+      "source": "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK6",
+        "SDK7"
+      ],
+      "completion_criteria": "Typed interfaces and native binding parity",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "LANG-002",
+      "title": "TypeScript binding",
+      "origin_phase": "SDK2.15",
+      "source": "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK9"
+      ],
+      "completion_criteria": "Node-API and exact bigint parity tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "LANG-003",
+      "title": "Go binding",
+      "origin_phase": "SDK2.15",
+      "source": "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK10"
+      ],
+      "completion_criteria": "RPC-only and cgo integration tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SEC-001",
+      "title": "Continuous security qualification",
+      "origin_phase": "SDK2.16",
+      "source": "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK5",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11"
+      ],
+      "completion_criteria": "Applicable security invariants and regression evidence",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SEC-002",
+      "title": "Mandatory release gates",
+      "origin_phase": "SDK2.16",
+      "source": "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK11",
+        "SDK12"
+      ],
+      "completion_criteria": "Complete qualification records and finding disposition",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "LIC-001",
+      "title": "MIT and inherited attribution",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK5",
+        "SDK12"
+      ],
+      "completion_criteria": "File-level licensing and package notice review",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "DEP-001",
+      "title": "Dependency provenance and qualification",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK5",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11",
+        "SDK12"
+      ],
+      "completion_criteria": "Exact pins, reviewed licensing and qualified dependencies",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "REL-001",
+      "title": "Joint Core and SDK compatibility",
+      "origin_phase": "SDK2.16",
+      "source": "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK11",
+        "SDK12"
+      ],
+      "completion_criteria": "Joint release audit and maintained compatibility matrix",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "REL-002",
+      "title": "Authenticated release artifacts",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK12"
+      ],
+      "completion_criteria": "SBOM, checksums, signing and provenance evidence",
+      "implementation_status": "NOT_IMPLEMENTED"
+    }
+  ]
+}

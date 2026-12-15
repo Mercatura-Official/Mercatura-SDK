@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "expected_preconsolidation_counts": {
+    "specifications": 49,
+    "schemas": 21,
+    "reference_vectors": 14,
+    "validators": 15
+  },
+  "expected_specification_phases": 17,
+  "expected_validator_count": 15,
+  "expected_passed_checks": 2764,
+  "expected_failed_checks": 0,
+  "expected_core_references": 32,
+  "expected_traceability_records": 34,
+  "expected_deferred_records": 30,
+  "expected_roadmap_weight": 100,
+  "roadmap_weights": {
+    "SDK1": 5,
+    "SDK2": 10,
+    "SDK3": 10,
+    "SDK4": 8,
+    "SDK5": 12,
+    "SDK6": 12,
+    "SDK7": 10,
+    "SDK8": 5,
+    "SDK9": 8,
+    "SDK10": 8,
+    "SDK11": 8,
+    "SDK12": 4
+  },
+  "reference_cases": [
+    {
+      "value": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+      "expected": true
+    },
+    {
+      "value": {
+        "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+        "version": "1.0.4"
+      },
+      "expected": true
+    },
+    {
+      "value": {
+        "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+        "version": "1.0.3"
+      },
+      "expected": false
+    },
+    {
+      "value": "0000000000000000000000000000000000000000",
+      "expected": false
+    },
+    {
+      "value": {
+        "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd"
+      },
+      "expected": false
+    },
+    {
+      "value": null,
+      "expected": false
+    },
+    {
+      "value": [],
+      "expected": false
+    },
+    {
+      "value": true,
+      "expected": false
+    }
+  ]
+}

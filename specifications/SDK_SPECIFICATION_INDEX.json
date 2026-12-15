@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "core_version": "1.0.4",
+  "sdk_preconsolidation_commit": "a0981b7d18db3b9168aae865f55e0df36475b1ee",
+  "sdk_version": "1.0.0-dev",
+  "target_release": "1.0.0",
+  "authority_hierarchy": [
+    "EXPLICIT_APPROVED_DECISIONS",
+    "PINNED_CORE_CONSENSUS_AND_COMPATIBILITY",
+    "FORMAL_SDK_SPECIFICATIONS",
+    "MACHINE_READABLE_CONSTANTS_AND_POLICIES",
+    "SCHEMAS_AND_REFERENCE_VECTORS",
+    "IMPLEMENTATION_AND_EXAMPLES"
+  ],
+  "contradictions_require_investigation": true,
+  "stricter_approved_sdk_safety_policies_allowed": true,
+  "preconsolidation_inventory": {
+    "specifications": [
+      "specifications/BLOCKCHAIN_INTERFACE_DEFAULTS.json",
+      "specifications/COMPATIBILITY_MATRIX.md",
+      "specifications/CORE_COMPATIBILITY_BASELINE.json",
+      "specifications/CORE_IMPLEMENTATIONS.txt",
+      "specifications/CORE_INTERFACES.txt",
+      "specifications/CORE_REFERENCE_BRANCH",
+      "specifications/CORE_REFERENCE_COMMIT",
+      "specifications/CORE_RPC_CATALOGUE.json",
+      "specifications/CORE_RPC_DOCUMENTATION.json",
+      "specifications/CORE_RPC_DOCUMENTATION.txt",
+      "specifications/CORE_RPC_INVENTORY.txt",
+      "specifications/CORE_RPC_RUNTIME_CATALOGUE.json",
+      "specifications/CORE_RPC_RUNTIME_HELP.txt",
+      "specifications/CORE_SDK_RELEASE_POLICY.md",
+      "specifications/CORE_SOURCE_INVENTORY.txt",
+      "specifications/DEPENDENCY_POLICY_DEFAULTS.json",
+      "specifications/EVENT_INTERFACE_DEFAULTS.json",
+      "specifications/EXCHANGE_INTERFACE_DEFAULTS.json",
+      "specifications/LANGUAGE_BINDING_DEFAULTS.json",
+      "specifications/MERCAWEAVE_CONSTANTS.json",
+      "specifications/MERCHANT_INTERFACE_DEFAULTS.json",
+      "specifications/NATIVE_ABI_CONTRACT.json",
+      "specifications/NATIVE_CRYPTO_CONSTANTS.json",
+      "specifications/NATIVE_DEPENDENCY_BASELINE.json",
+      "specifications/PROTOCOL_CONSTANTS.json",
+      "specifications/RPC_TRANSPORT_DEFAULTS.json",
+      "specifications/SDK1_FOUNDATION_REPORT.md",
+      "specifications/SDK_ARCHITECTURE.md",
+      "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+      "specifications/SDK_ERROR_CODES.json",
+      "specifications/SDK_EVENT_SPECIFICATION.md",
+      "specifications/SDK_EXCHANGE_SPECIFICATION.md",
+      "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "specifications/SDK_LICENSE_POLICY.md",
+      "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+      "specifications/SDK_MERCHANT_SPECIFICATION.md",
+      "specifications/SDK_MONETARY_SPECIFICATION.md",
+      "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md",
+      "specifications/SDK_PROTOCOL_SPECIFICATION.md",
+      "specifications/SDK_REPOSITORY_ARCHITECTURE.md",
+      "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+      "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md",
+      "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+      "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md",
+      "specifications/SECURITY_TESTING_DEFAULTS.json",
+      "specifications/STANDARD_PQ_CONSTANTS.json",
+      "specifications/WALLET_RECOVERY_CONSTANTS.json"
+    ],
+    "schemas": [
+      "schemas/dependency-qualification.schema.json",
+      "schemas/dependency-record.schema.json",
+      "schemas/event-checkpoint.schema.json",
+      "schemas/event-envelope.schema.json",
+      "schemas/exchange-deposit.schema.json",
+      "schemas/exchange-withdrawal.schema.json",
+      "schemas/mercaweave-transaction.schema.json",
+      "schemas/mercaweave-wallet.schema.json",
+      "schemas/merchant-invoice.schema.json",
+      "schemas/merchant-payment.schema.json",
+      "schemas/rpc-error.schema.json",
+      "schemas/rpc-method.schema.json",
+      "schemas/sdk-binding-compatibility.schema.json",
+      "schemas/sdk-capabilities.schema.json",
+      "schemas/security-finding.schema.json",
+      "schemas/standard-pq-transaction.schema.json",
+      "schemas/standard-pq-wallet.schema.json",
+      "schemas/test-qualification.schema.json",
+      "schemas/transaction.schema.json",
+      "schemas/wallet-recovery.schema.json",
+      "schemas/wallet-storage.schema.json"
+    ],
+    "reference_vectors": [
+      "test-vectors/blockchain-v1.json",
+      "test-vectors/events-v1.json",
+      "test-vectors/exchange-v1.json",
+      "test-vectors/language-binding-v1.json",
+      "test-vectors/licensing-dependency-v1.json",
+      "test-vectors/mercaweave-v1.json",
+      "test-vectors/merchant-v1.json",
+      "test-vectors/monetary-v1.json",
+      "test-vectors/native-crypto-architecture-v1.json",
+      "test-vectors/rpc-schema-v1.json",
+      "test-vectors/rpc-transport-v1.json",
+      "test-vectors/security-testing-v1.json",
+      "test-vectors/standard-pq-v1.json",
+      "test-vectors/wallet-recovery-v1.json"
+    ],
+    "validators": [
+      "scripts/sdk_blockchain_validate.py",
+      "scripts/sdk_event_validate.py",
+      "scripts/sdk_exchange_validate.py",
+      "scripts/sdk_language_binding_validate.py",
+      "scripts/sdk_licensing_dependency_validate.py",
+      "scripts/sdk_mercaweave_validate.py",
+      "scripts/sdk_merchant_validate.py",
+      "scripts/sdk_monetary_validate.py",
+      "scripts/sdk_native_crypto_validate.py",
+      "scripts/sdk_protocol_validate.py",
+      "scripts/sdk_rpc_schema_validate.py",
+      "scripts/sdk_rpc_transport_validate.py",
+      "scripts/sdk_security_testing_validate.py",
+      "scripts/sdk_standard_pq_validate.py",
+      "scripts/sdk_wallet_recovery_validate.py"
+    ]
+  },
+  "preconsolidation_counts": {
+    "specifications": 49,
+    "schemas": 21,
+    "reference_vectors": 14,
+    "validators": 15
+  },
+  "specification_phases": [
+    {
+      "phase": "SDK2.1",
+      "title": "Architecture",
+      "specification": "specifications/SDK_ARCHITECTURE.md",
+      "validator": null,
+      "reference_vector": null,
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK5",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11",
+        "SDK12"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.2",
+      "title": "Repository architecture",
+      "specification": "specifications/SDK_REPOSITORY_ARCHITECTURE.md",
+      "validator": null,
+      "reference_vector": null,
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK9",
+        "SDK10",
+        "SDK12"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.3",
+      "title": "Protocol constants",
+      "specification": "specifications/SDK_PROTOCOL_SPECIFICATION.md",
+      "validator": "scripts/sdk_protocol_validate.py",
+      "reference_vector": null,
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK6",
+        "SDK7",
+        "SDK11"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.4",
+      "title": "Monetary arithmetic",
+      "specification": "specifications/SDK_MONETARY_SPECIFICATION.md",
+      "validator": "scripts/sdk_monetary_validate.py",
+      "reference_vector": "test-vectors/monetary-v1.json",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.5",
+      "title": "RPC transport",
+      "specification": "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md",
+      "validator": "scripts/sdk_rpc_transport_validate.py",
+      "reference_vector": "test-vectors/rpc-transport-v1.json",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.6",
+      "title": "RPC schemas and errors",
+      "specification": "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+      "validator": "scripts/sdk_rpc_schema_validate.py",
+      "reference_vector": "test-vectors/rpc-schema-v1.json",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.7",
+      "title": "Blockchain and transactions",
+      "specification": "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+      "validator": "scripts/sdk_blockchain_validate.py",
+      "reference_vector": "test-vectors/blockchain-v1.json",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.8",
+      "title": "Exchange integration",
+      "specification": "specifications/SDK_EXCHANGE_SPECIFICATION.md",
+      "validator": "scripts/sdk_exchange_validate.py",
+      "reference_vector": "test-vectors/exchange-v1.json",
+      "implementation_phases": [
+        "SDK4",
+        "SDK9",
+        "SDK10",
+        "SDK11"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.9",
+      "title": "Native cryptography",
+      "specification": "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md",
+      "validator": "scripts/sdk_native_crypto_validate.py",
+      "reference_vector": "test-vectors/native-crypto-architecture-v1.json",
+      "implementation_phases": [
+        "SDK5",
+        "SDK6",
+        "SDK7",
+        "SDK9",
+        "SDK10",
+        "SDK11"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.10",
+      "title": "Standard PQ",
+      "specification": "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+      "validator": "scripts/sdk_standard_pq_validate.py",
+      "reference_vector": "test-vectors/standard-pq-v1.json",
+      "implementation_phases": [
+        "SDK5",
+        "SDK6",
+        "SDK11"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.11",
+      "title": "MercaWeave",
+      "specification": "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+      "validator": "scripts/sdk_mercaweave_validate.py",
+      "reference_vector": "test-vectors/mercaweave-v1.json",
+      "implementation_phases": [
+        "SDK5",
+        "SDK7",
+        "SDK11"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.12",
+      "title": "Wallet recovery",
+      "specification": "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md",
+      "validator": "scripts/sdk_wallet_recovery_validate.py",
+      "reference_vector": "test-vectors/wallet-recovery-v1.json",
+      "implementation_phases": [
+        "SDK6",
+        "SDK7",
+        "SDK11"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.13",
+      "title": "Merchant integration",
+      "specification": "specifications/SDK_MERCHANT_SPECIFICATION.md",
+      "validator": "scripts/sdk_merchant_validate.py",
+      "reference_vector": "test-vectors/merchant-v1.json",
+      "implementation_phases": [
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.14",
+      "title": "Events and reorganizations",
+      "specification": "specifications/SDK_EVENT_SPECIFICATION.md",
+      "validator": "scripts/sdk_event_validate.py",
+      "reference_vector": "test-vectors/events-v1.json",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.15",
+      "title": "Language bindings",
+      "specification": "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "validator": "scripts/sdk_language_binding_validate.py",
+      "reference_vector": "test-vectors/language-binding-v1.json",
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK9",
+        "SDK10",
+        "SDK11",
+        "SDK12"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.16",
+      "title": "Security and testing",
+      "specification": "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "validator": "scripts/sdk_security_testing_validate.py",
+      "reference_vector": "test-vectors/security-testing-v1.json",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK5",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11",
+        "SDK12"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    },
+    {
+      "phase": "SDK2.17",
+      "title": "Licensing and dependencies",
+      "specification": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "validator": "scripts/sdk_licensing_dependency_validate.py",
+      "reference_vector": "test-vectors/licensing-dependency-v1.json",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK5",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11",
+        "SDK12"
+      ],
+      "status": "APPROVED_SPECIFICATION"
+    }
+  ],
+  "validator_baseline": {
+    "scripts/sdk_protocol_validate.py": 219,
+    "scripts/sdk_monetary_validate.py": 183,
+    "scripts/sdk_rpc_transport_validate.py": 150,
+    "scripts/sdk_rpc_schema_validate.py": 192,
+    "scripts/sdk_blockchain_validate.py": 145,
+    "scripts/sdk_exchange_validate.py": 197,
+    "scripts/sdk_native_crypto_validate.py": 171,
+    "scripts/sdk_standard_pq_validate.py": 157,
+    "scripts/sdk_mercaweave_validate.py": 95,
+    "scripts/sdk_wallet_recovery_validate.py": 105,
+    "scripts/sdk_merchant_validate.py": 138,
+    "scripts/sdk_event_validate.py": 205,
+    "scripts/sdk_language_binding_validate.py": 214,
+    "scripts/sdk_security_testing_validate.py": 307,
+    "scripts/sdk_licensing_dependency_validate.py": 286
+  },
+  "baseline_checks_passed": 2764,
+  "baseline_checks_failed": 0,
+  "json_artifacts_valid": 55,
+  "explicit_core_references_matched": 32,
+  "full_schema_qualification": "NOT_TESTED",
+  "production_qualification": "NOT_TESTED",
+  "additional_baseline_files": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "VERSION"
+  ]
+}

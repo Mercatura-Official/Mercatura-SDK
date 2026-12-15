@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "register_scope": "INITIAL_MAJOR_DEFERRED_REQUIREMENTS",
+  "exhaustive": false,
+  "requirements": [
+    {
+      "id": "DEF-001",
+      "title": "Python package and build manifest",
+      "origin_phase": "SDK2.2",
+      "source": "specifications/SDK_REPOSITORY_ARCHITECTURE.md",
+      "responsible_phase": "SDK3",
+      "dependencies": [
+        "SDK2"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Qualified Python installation and package metadata",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-002",
+      "title": "Python development dependency pins",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "responsible_phase": "SDK3",
+      "dependencies": [
+        "SDK2"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Reviewed exact development and build requirements",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-003",
+      "title": "Full JSON Schema validation",
+      "origin_phase": "SDK2.6",
+      "source": "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+      "responsible_phase": "SDK3",
+      "dependencies": [
+        "SDK2"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Metaschema and applicable instance validation evidence",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-004",
+      "title": "RPC implementation and runtime parity",
+      "origin_phase": "SDK2.5",
+      "source": "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md",
+      "responsible_phase": "SDK3",
+      "dependencies": [
+        "SDK2"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Transport and isolated Core integration tests",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-005",
+      "title": "Exchange persistence and crash recovery",
+      "origin_phase": "SDK2.8",
+      "source": "specifications/SDK_EXCHANGE_SPECIFICATION.md",
+      "responsible_phase": "SDK4",
+      "dependencies": [
+        "SDK3"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Durable journal and interruption recovery tests",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-006",
+      "title": "Native C ABI exact signatures",
+      "origin_phase": "SDK2.9",
+      "source": "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md",
+      "responsible_phase": "SDK5",
+      "dependencies": [
+        "SDK2"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Approved header and ABI contract",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-007",
+      "title": "mldsa-native source qualification",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "responsible_phase": "SDK5",
+      "dependencies": [
+        "SDK2"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Verified upstream identity and file-level licensing",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-008",
+      "title": "Core source transfer inventory",
+      "origin_phase": "SDK2.9",
+      "source": "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md",
+      "responsible_phase": "SDK5",
+      "dependencies": [
+        "SDK2"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Exact source provenance and retained attribution",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-009",
+      "title": "Native CMake build configuration",
+      "origin_phase": "SDK2.9",
+      "source": "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md",
+      "responsible_phase": "SDK5",
+      "dependencies": [
+        "SDK2"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Portable shared and static library builds",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-010",
+      "title": "Wallet encryption dependency selection",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "responsible_phase": "SDK6",
+      "dependencies": [
+        "SDK5"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Explicitly approved qualified encryption dependency",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-011",
+      "title": "Argon2id resource parameters",
+      "origin_phase": "SDK2.12",
+      "source": "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md",
+      "responsible_phase": "SDK6",
+      "dependencies": [
+        "SDK5"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Approved bounded KDF parameters and test vectors",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-012",
+      "title": "Wallet encryption envelope and associated data",
+      "origin_phase": "SDK2.12",
+      "source": "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md",
+      "responsible_phase": "SDK6",
+      "dependencies": [
+        "SDK5"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Approved versioned format and authentication tests",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-013",
+      "title": "Wallet database schema and migration",
+      "origin_phase": "SDK2.12",
+      "source": "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md",
+      "responsible_phase": "SDK6",
+      "dependencies": [
+        "SDK5"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Qualified storage schema and recovery tests",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-014",
+      "title": "Wallet rescan and accounting recovery",
+      "origin_phase": "SDK2.12",
+      "source": "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md",
+      "responsible_phase": "SDK6",
+      "dependencies": [
+        "SDK3",
+        "SDK5"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Complete recovery and interrupted rescan evidence",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-015",
+      "title": "MercaWeave group recovery integration",
+      "origin_phase": "SDK2.11",
+      "source": "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+      "responsible_phase": "SDK7",
+      "dependencies": [
+        "SDK5",
+        "SDK6"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Group authentication and recovery parity",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-016",
+      "title": "Merchant webhook exact wire contract",
+      "origin_phase": "SDK2.13",
+      "source": "specifications/SDK_MERCHANT_SPECIFICATION.md",
+      "responsible_phase": "SDK8",
+      "dependencies": [
+        "SDK3",
+        "SDK4"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Approved envelope and authenticated delivery tests",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-017",
+      "title": "Node.js runtime and TypeScript tooling",
+      "origin_phase": "SDK2.15",
+      "source": "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "responsible_phase": "SDK9",
+      "dependencies": [
+        "SDK5"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Qualified Node.js 22 or newer baseline",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-018",
+      "title": "TypeScript package and Node-API integration",
+      "origin_phase": "SDK2.15",
+      "source": "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "responsible_phase": "SDK9",
+      "dependencies": [
+        "SDK5"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Qualified RPC-only and native package tests",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-019",
+      "title": "Go runtime and module dependencies",
+      "origin_phase": "SDK2.15",
+      "source": "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "responsible_phase": "SDK10",
+      "dependencies": [
+        "SDK5"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Qualified Go 1.25 or newer baseline",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-020",
+      "title": "Go cgo and RPC-only builds",
+      "origin_phase": "SDK2.15",
+      "source": "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "responsible_phase": "SDK10",
+      "dependencies": [
+        "SDK5"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Qualified native and CGO_ENABLED=0 builds",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-021",
+      "title": "Cross-platform and cross-language qualification",
+      "origin_phase": "SDK2.16",
+      "source": "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "responsible_phase": "SDK11",
+      "dependencies": [
+        "SDK9",
+        "SDK10"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Applicable platform and language parity evidence",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-022",
+      "title": "Independent binary provenance",
+      "origin_phase": "SDK2.16",
+      "source": "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "responsible_phase": "SDK11",
+      "dependencies": [
+        "SDK5"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Documented reproducible source-to-binary evidence",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-023",
+      "title": "Comprehensive security qualification",
+      "origin_phase": "SDK2.16",
+      "source": "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "responsible_phase": "SDK11",
+      "dependencies": [
+        "SDK3",
+        "SDK4",
+        "SDK5",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Mandatory security gates and reviewed findings",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-024",
+      "title": "Release signing infrastructure",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "responsible_phase": "SDK12",
+      "dependencies": [
+        "SDK11"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Approved authenticated release signing procedure",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-025",
+      "title": "Production SBOM and package notices",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "responsible_phase": "SDK12",
+      "dependencies": [
+        "SDK11"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "SPDX JSON inventory and distribution license review",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-026",
+      "title": "Reproducible release qualification",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "responsible_phase": "SDK12",
+      "dependencies": [
+        "SDK11"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Recorded build inputs and reproducibility evidence",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-027",
+      "title": "Joint Core and SDK release qualification",
+      "origin_phase": "SDK2.16",
+      "source": "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "responsible_phase": "SDK12",
+      "dependencies": [
+        "SDK11"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Compatibility audit and updated qualification matrix",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-028",
+      "title": "Browser-native cryptographic support",
+      "origin_phase": "SDK2.15",
+      "source": "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "responsible_phase": "FUTURE",
+      "dependencies": [
+        "SDK5",
+        "SDK9"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Separately approved browser architecture",
+      "status": "DEFERRED_OUT_OF_SCOPE",
+      "blocks_responsible_phase_completion": false
+    },
+    {
+      "id": "DEF-029",
+      "title": "Legacy JSON-RPC and notifications",
+      "origin_phase": "SDK2.5",
+      "source": "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md",
+      "responsible_phase": "FUTURE",
+      "dependencies": [
+        "SDK3"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Demonstrated need and approved compatibility design",
+      "status": "DEFERRED_OUT_OF_SCOPE",
+      "blocks_responsible_phase_completion": false
+    },
+    {
+      "id": "DEF-030",
+      "title": "Merchant platform-specific integrations",
+      "origin_phase": "SDK2.13",
+      "source": "specifications/SDK_MERCHANT_SPECIFICATION.md",
+      "responsible_phase": "FUTURE",
+      "dependencies": [
+        "SDK8"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Separately approved platform integration requirements",
+      "status": "DEFERRED_OUT_OF_SCOPE",
+      "blocks_responsible_phase_completion": false
+    }
+  ]
+}

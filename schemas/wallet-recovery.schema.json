@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura SDK Wallet Recovery Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "genesis_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "backup_category": {
+      "enum": [
+        "FULL_ENCRYPTED_WALLET",
+        "MASTER_SEED",
+        "PRIVATE_CHILD_KEY",
+        "MERCAWEAVE_RECORDS",
+        "WATCH_ONLY"
+      ]
+    },
+    "recovery_state": {
+      "enum": [
+        "UNINITIALIZED",
+        "VALIDATING_BACKUP",
+        "RESTORING",
+        "AUTHENTICATING",
+        "SCANNING",
+        "RECONCILIATION_REQUIRED",
+        "COMPLETE",
+        "FAILED",
+        "CANCELLED"
+      ]
+    },
+    "network_verified": {
+      "type": "boolean"
+    },
+    "ownership_authenticated": {
+      "type": "boolean"
+    },
+    "issuance_reconciled": {
+      "type": "boolean"
+    },
+    "accounting_complete": {
+      "type": "boolean"
+    },
+    "blockchain_synchronized": {
+      "type": "boolean"
+    },
+    "scan_complete": {
+      "type": "boolean"
+    },
+    "private_signing_available": {
+      "type": "boolean"
+    },
+    "reconciliation_required": {
+      "type": "boolean"
+    },
+    "scan_height": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scan_block_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "genesis_hash",
+    "backup_category",
+    "recovery_state",
+    "network_verified",
+    "ownership_authenticated",
+    "issuance_reconciled",
+    "accounting_complete",
+    "blockchain_synchronized",
+    "scan_complete",
+    "private_signing_available",
+    "reconciliation_required"
+  ]
+}

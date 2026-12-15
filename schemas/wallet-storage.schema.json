@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura SDK Wallet Storage Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "wallet_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "genesis_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "wallet_mode": {
+      "enum": [
+        "PRIVATE",
+        "WATCH_ONLY",
+        "OFFLINE_SIGNER",
+        "RPC_BACKED"
+      ]
+    },
+    "authorization_schemes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "STANDARD_PQ",
+          "MERCAWEAVE"
+        ]
+      }
+    },
+    "storage_schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "encrypted": {
+      "type": "boolean"
+    },
+    "locked": {
+      "type": "boolean"
+    },
+    "private_material_present": {
+      "type": "boolean"
+    },
+    "issuance_reconciled": {
+      "type": "boolean"
+    },
+    "backup_freshness": {
+      "enum": [
+        "CURRENT",
+        "STALE",
+        "UNKNOWN"
+      ]
+    },
+    "receive_next_index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967296
+    },
+    "change_next_index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967296
+    }
+  },
+  "required": [
+    "schema_version",
+    "wallet_id",
+    "genesis_hash",
+    "wallet_mode",
+    "authorization_schemes",
+    "storage_schema_version",
+    "encrypted",
+    "locked",
+    "private_material_present",
+    "issuance_reconciled",
+    "backup_freshness"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "wallet_mode": {
+            "const": "WATCH_ONLY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "private_material_present": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

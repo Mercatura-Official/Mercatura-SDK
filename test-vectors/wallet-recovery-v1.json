@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "portable_sizes": [
+    {
+      "format": "seed",
+      "size": 143,
+      "valid": false
+    },
+    {
+      "format": "seed",
+      "size": 144,
+      "valid": true
+    },
+    {
+      "format": "seed",
+      "size": 145,
+      "valid": false
+    },
+    {
+      "format": "private_key",
+      "size": 159,
+      "valid": false
+    },
+    {
+      "format": "private_key",
+      "size": 160,
+      "valid": true
+    },
+    {
+      "format": "private_key",
+      "size": 161,
+      "valid": false
+    }
+  ],
+  "group_record_sizes": [
+    {
+      "count": 1,
+      "bytes": 2098
+    },
+    {
+      "count": 2,
+      "bytes": 4095
+    },
+    {
+      "count": 252,
+      "bytes": 503345
+    },
+    {
+      "count": 253,
+      "bytes": 505344
+    },
+    {
+      "count": 4096,
+      "bytes": 8179815
+    }
+  ],
+  "group_record_bounds": [
+    {
+      "count": -1,
+      "valid": false
+    },
+    {
+      "count": 0,
+      "valid": false
+    },
+    {
+      "count": 1,
+      "valid": true
+    },
+    {
+      "count": 4095,
+      "valid": true
+    },
+    {
+      "count": 4096,
+      "valid": true
+    },
+    {
+      "count": 4097,
+      "valid": false
+    }
+  ],
+  "derivation_indexes": [
+    {
+      "index": -1,
+      "valid": false
+    },
+    {
+      "index": 0,
+      "valid": true
+    },
+    {
+      "index": 1,
+      "valid": true
+    },
+    {
+      "index": 4294967294,
+      "valid": true
+    },
+    {
+      "index": 4294967295,
+      "valid": true
+    },
+    {
+      "index": 4294967296,
+      "valid": false
+    },
+    {
+      "index": 4294967297,
+      "valid": false
+    }
+  ],
+  "freshness": [
+    {
+      "backup": null,
+      "current": 0,
+      "expected": "UNKNOWN"
+    },
+    {
+      "backup": 0,
+      "current": 0,
+      "expected": "CURRENT"
+    },
+    {
+      "backup": 1,
+      "current": 1,
+      "expected": "CURRENT"
+    },
+    {
+      "backup": 1,
+      "current": 2,
+      "expected": "STALE"
+    },
+    {
+      "backup": 2,
+      "current": 1,
+      "expected": "UNKNOWN"
+    }
+  ],
+  "imports": [
+    {
+      "existing": null,
+      "incoming": "a",
+      "expected": "INSERT"
+    },
+    {
+      "existing": "a",
+      "incoming": "a",
+      "expected": "IDENTICAL"
+    },
+    {
+      "existing": "a",
+      "incoming": "b",
+      "expected": "CONFLICT"
+    }
+  ],
+  "watch_only": [
+    {
+      "mode": "WATCH_ONLY",
+      "private": false,
+      "valid": true
+    },
+    {
+      "mode": "WATCH_ONLY",
+      "private": true,
+      "valid": false
+    },
+    {
+      "mode": "PRIVATE",
+      "private": true,
+      "valid": true
+    }
+  ],
+  "issuance": [
+    {
+      "persisted": true,
+      "reconciled": true,
+      "release": true
+    },
+    {
+      "persisted": false,
+      "reconciled": true,
+      "release": false
+    },
+    {
+      "persisted": true,
+      "reconciled": false,
+      "release": false
+    },
+    {
+      "persisted": false,
+      "reconciled": false,
+      "release": false
+    }
+  ],
+  "readiness_requirements": [
+    "network_verified",
+    "ownership_authenticated",
+    "recovery_complete",
+    "issuance_reconciled",
+    "accounting_complete",
+    "blockchain_synchronized",
+    "private_signing_available",
+    "explicit_authorization"
+  ]
+}

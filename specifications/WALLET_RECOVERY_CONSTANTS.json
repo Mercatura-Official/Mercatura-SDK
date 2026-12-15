@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "storage_engine": "SQLite",
+  "wallet_modes": [
+    "PRIVATE",
+    "WATCH_ONLY",
+    "OFFLINE_SIGNER",
+    "RPC_BACKED"
+  ],
+  "recovery_states": [
+    "UNINITIALIZED",
+    "VALIDATING_BACKUP",
+    "RESTORING",
+    "AUTHENTICATING",
+    "SCANNING",
+    "RECONCILIATION_REQUIRED",
+    "COMPLETE",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "backup_categories": [
+    "FULL_ENCRYPTED_WALLET",
+    "MASTER_SEED",
+    "PRIVATE_CHILD_KEY",
+    "MERCAWEAVE_RECORDS",
+    "WATCH_ONLY"
+  ],
+  "backup_freshness": [
+    "CURRENT",
+    "STALE",
+    "UNKNOWN"
+  ],
+  "encryption": {
+    "kdf": "Argon2id",
+    "aead": "XChaCha20-Poly1305",
+    "salt_bytes": 32,
+    "key_bytes": 32,
+    "nonce_bytes": 24,
+    "tag_bytes": 16,
+    "parameters_qualified": false
+  },
+  "standard_pq": {
+    "master_seed_bytes": 32,
+    "maximum_index": 4294967295,
+    "exhaustion_sentinel": 4294967296,
+    "receive_branch": 0,
+    "change_branch": 1
+  },
+  "mercaweave": {
+    "addresses_per_group": 64,
+    "maximum_records": 4096,
+    "purposes": [
+      0,
+      1,
+      2
+    ]
+  },
+  "portable_formats": {
+    "seed": {
+      "magic": "MCAPQSED",
+      "extension": ".pqseed",
+      "total_bytes": 144,
+      "payload_bytes": 96,
+      "authentication_bytes": 48,
+      "contains_private_material": true,
+      "domain": "Mercatura/PQPortable/Seed/v1",
+      "offsets": {
+        "magic": 0,
+        "version": 8,
+        "genesis": 12,
+        "scheme": 44,
+        "derivation": 48,
+        "account": 52,
+        "external_range": 56,
+        "internal_range": 60,
+        "seed": 64,
+        "authentication": 96
+      }
+    },
+    "private_key": {
+      "magic": "MCAPQKEY",
+      "extension": ".pqkey",
+      "total_bytes": 160,
+      "payload_bytes": 112,
+      "authentication_bytes": 48,
+      "contains_private_material": true,
+      "domain": "Mercatura/PQPortable/PrivateKey/v1",
+      "offsets": {
+        "magic": 0,
+        "version": 8,
+        "genesis": 12,
+        "scheme": 44,
+        "commitment": 48,
+        "seed": 80,
+        "authentication": 112
+      }
+    },
+    "group": {
+      "magic": "MCAPQGRP",
+      "extension": ".pqgroup",
+      "minimum_bytes": 2098,
+      "maximum_bytes": 8179815,
+      "record_bytes": 1997,
+      "minimum_records": 1,
+      "maximum_records": 4096,
+      "contains_private_material": false
+    }
+  },
+  "filesystem": {
+    "posix_directory_mode": "0700",
+    "posix_file_mode": "0600",
+    "overwrite_allowed": false,
+    "symlinks_allowed": false
+  },
+  "monitoring_context": "Mercatura/PQGroupMonitoring/v1"
+}

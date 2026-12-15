@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "sdk_release_target": "1.0.0",
+  "languages": {
+    "python": {
+      "minimum_version": "3.10",
+      "distribution": "mercatura-sdk",
+      "import_name": "mercatura",
+      "native_binding": "ctypes",
+      "monetary_type": "CHECKED_INT",
+      "binary_type": "BYTES",
+      "error_model": "TYPED_EXCEPTION",
+      "lifecycle": "CLOSE_CONTEXT_MANAGER",
+      "rpc_only_supported": true
+    },
+    "typescript": {
+      "minimum_node_version": "22",
+      "package": "@mercatura/sdk",
+      "native_binding": "Node-API",
+      "monetary_type": "BIGINT",
+      "binary_type": "UINT8ARRAY",
+      "error_model": "TYPED_ERROR",
+      "lifecycle": "EXPLICIT_DISPOSAL",
+      "strict_compilation": true,
+      "rpc_only_supported": true,
+      "browser_native_supported": false
+    },
+    "go": {
+      "minimum_version": "1.25",
+      "module": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go",
+      "native_binding": "cgo",
+      "monetary_type": "CHECKED_INT64",
+      "binary_type": "BYTE_SLICE",
+      "error_model": "TYPED_WRAPPED_ERROR",
+      "lifecycle": "CLOSE_DEFER",
+      "rpc_only_supported": true,
+      "rpc_only_cgo_enabled": false
+    }
+  },
+  "implementation_order": [
+    "python",
+    "typescript",
+    "go"
+  ],
+  "logical_modules": [
+    "rpc",
+    "blockchain",
+    "network",
+    "amounts",
+    "addresses",
+    "transactions",
+    "crypto",
+    "wallet",
+    "standard_pq",
+    "mercaweave",
+    "psbt",
+    "recovery",
+    "exchange",
+    "merchant",
+    "events",
+    "mining",
+    "errors",
+    "compatibility"
+  ],
+  "native": {
+    "library": "libmercatura",
+    "language": "C++20",
+    "abi_prefix": "mca_",
+    "cpp_namespace": "mercatura::sdk",
+    "abi_major": 1,
+    "abi_minor": 0,
+    "opaque_secret_handles": true,
+    "explicit_buffer_lengths": true,
+    "explicit_destruction": true,
+    "exceptions_cross_abi": false,
+    "automatic_runtime_download": false,
+    "arbitrary_library_search": false,
+    "global_network_state": false
+  },
+  "platforms": [
+    {
+      "os": "linux",
+      "arch": "x86_64",
+      "priority": "PRIMARY"
+    },
+    {
+      "os": "windows",
+      "arch": "x86_64",
+      "priority": "PRIMARY"
+    },
+    {
+      "os": "macos",
+      "arch": "arm64",
+      "priority": "PRIMARY"
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "priority": "COMPATIBILITY"
+    },
+    {
+      "os": "macos",
+      "arch": "x86_64",
+      "priority": "COMPATIBILITY"
+    },
+    {
+      "os": "windows",
+      "arch": "arm64",
+      "priority": "FUTURE"
+    }
+  ],
+  "capability_names": [
+    "rpc",
+    "native_library",
+    "standard_pq",
+    "mercaweave",
+    "wallet_recovery",
+    "psbt",
+    "rpc_events",
+    "zmq_events"
+  ],
+  "capability_states": [
+    "AVAILABLE",
+    "UNAVAILABLE",
+    "UNKNOWN"
+  ],
+  "qualification_states": [
+    "NOT_TESTED",
+    "IN_PROGRESS",
+    "QUALIFIED",
+    "QUALIFIED_WITH_RESTRICTIONS",
+    "INCOMPATIBLE"
+  ],
+  "shared_representation": {
+    "base_units_per_mca": 100,
+    "maximum_money": "999999999999999999",
+    "monetary_json": "DECIMAL_STRING",
+    "uint64_json": "DECIMAL_STRING",
+    "maximum_uint64": "18446744073709551615",
+    "floating_point_money": false
+  },
+  "financial_safety": {
+    "automatic_mainnet_fallback": false,
+    "automatic_ambiguous_mutation_retry": false,
+    "unknown_required_capability_fails_closed": true,
+    "cancellation_proves_remote_reversal": false,
+    "capability_implies_qualification": false
+  },
+  "release": {
+    "joint_core_sdk_audit_required": true,
+    "self_hosted_source_repository": true,
+    "automatic_public_registry_publication": false
+  },
+  "observed_development_toolchains": {
+    "os": "linux",
+    "arch": "x86_64",
+    "python": "3.10.12",
+    "pip": "22.0.2",
+    "node": "20.20.1",
+    "npm": "10.8.2",
+    "typescript": null,
+    "go": null,
+    "gcc": "11.4.0",
+    "gxx": "11.4.0",
+    "clang": "14.0.0",
+    "cmake": "3.31.10"
+  }
+}

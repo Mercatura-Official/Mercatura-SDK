@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura SDK Capabilities",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "sdk_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "language": {
+      "enum": [
+        "python",
+        "typescript",
+        "go"
+      ]
+    },
+    "runtime_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "genesis_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "native_abi": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Mercatura Native ABI Version",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "major": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "required": [
+        "major",
+        "minor"
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rpc": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        "native_library": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        "standard_pq": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        "mercaweave": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        "wallet_recovery": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        "psbt": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        "rpc_events": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        "zmq_events": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "rpc",
+        "native_library",
+        "standard_pq",
+        "mercaweave",
+        "wallet_recovery",
+        "psbt",
+        "rpc_events",
+        "zmq_events"
+      ]
+    },
+    "qualification_state": {
+      "enum": [
+        "NOT_TESTED",
+        "IN_PROGRESS",
+        "QUALIFIED",
+        "QUALIFIED_WITH_RESTRICTIONS",
+        "INCOMPATIBLE"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "sdk_version",
+    "language",
+    "runtime_version",
+    "capabilities",
+    "qualification_state"
+  ]
+}

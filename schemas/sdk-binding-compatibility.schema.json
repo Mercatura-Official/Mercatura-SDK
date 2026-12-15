@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura SDK Binding Compatibility",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "sdk_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "core_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "core_reference": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "language": {
+      "enum": [
+        "python",
+        "typescript",
+        "go"
+      ]
+    },
+    "runtime_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "package_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "os": {
+      "enum": [
+        "linux",
+        "windows",
+        "macos"
+      ]
+    },
+    "architecture": {
+      "enum": [
+        "x86_64",
+        "arm64"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "RPC_ONLY",
+        "NATIVE"
+      ]
+    },
+    "native_abi": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Mercatura Native ABI Version",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "major": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "required": [
+        "major",
+        "minor"
+      ]
+    },
+    "qualification_state": {
+      "enum": [
+        "NOT_TESTED",
+        "IN_PROGRESS",
+        "QUALIFIED",
+        "QUALIFIED_WITH_RESTRICTIONS",
+        "INCOMPATIBLE"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      }
+    },
+    "restrictions": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "sdk_version",
+    "core_version",
+    "core_reference",
+    "language",
+    "runtime_version",
+    "package_version",
+    "os",
+    "architecture",
+    "mode",
+    "qualification_state",
+    "evidence",
+    "restrictions"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "NATIVE"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "native_abi"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "qualification_state": {
+            "enum": [
+              "QUALIFIED",
+              "QUALIFIED_WITH_RESTRICTIONS"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "qualification_state": {
+            "const": "QUALIFIED_WITH_RESTRICTIONS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "restrictions": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "runtime_versions": [
+    {
+      "language": "python",
+      "version": "3.9.18",
+      "meets_minimum": false
+    },
+    {
+      "language": "python",
+      "version": "3.10.0",
+      "meets_minimum": true
+    },
+    {
+      "language": "python",
+      "version": "3.10.12",
+      "meets_minimum": true
+    },
+    {
+      "language": "python",
+      "version": "3.11.0",
+      "meets_minimum": true
+    },
+    {
+      "language": "typescript",
+      "version": "20.20.1",
+      "meets_minimum": false
+    },
+    {
+      "language": "typescript",
+      "version": "22.0.0",
+      "meets_minimum": true
+    },
+    {
+      "language": "typescript",
+      "version": "24.0.0",
+      "meets_minimum": true
+    },
+    {
+      "language": "go",
+      "version": "1.24.9",
+      "meets_minimum": false
+    },
+    {
+      "language": "go",
+      "version": "1.25.0",
+      "meets_minimum": true
+    },
+    {
+      "language": "go",
+      "version": "1.26.0",
+      "meets_minimum": true
+    }
+  ],
+  "monetary_values": [
+    {
+      "text": "0",
+      "valid": true
+    },
+    {
+      "text": "1",
+      "valid": true
+    },
+    {
+      "text": "100",
+      "valid": true
+    },
+    {
+      "text": "9007199254740991",
+      "valid": true
+    },
+    {
+      "text": "9007199254740992",
+      "valid": true
+    },
+    {
+      "text": "9007199254740993",
+      "valid": true
+    },
+    {
+      "text": "999999999999999999",
+      "valid": true
+    },
+    {
+      "text": "1000000000000000000",
+      "valid": false
+    },
+    {
+      "text": "-1",
+      "valid": false
+    },
+    {
+      "text": "01",
+      "valid": false
+    },
+    {
+      "text": "+1",
+      "valid": false
+    },
+    {
+      "text": "1.0",
+      "valid": false
+    },
+    {
+      "text": "1e3",
+      "valid": false
+    },
+    {
+      "text": " 1",
+      "valid": false
+    },
+    {
+      "text": "",
+      "valid": false
+    }
+  ],
+  "uint64_values": [
+    {
+      "text": "0",
+      "valid": true
+    },
+    {
+      "text": "9007199254740993",
+      "valid": true
+    },
+    {
+      "text": "9223372036854775808",
+      "valid": true
+    },
+    {
+      "text": "18446744073709551615",
+      "valid": true
+    },
+    {
+      "text": "18446744073709551616",
+      "valid": false
+    },
+    {
+      "text": "-1",
+      "valid": false
+    },
+    {
+      "text": "00",
+      "valid": false
+    },
+    {
+      "text": "1.0",
+      "valid": false
+    },
+    {
+      "text": "1e3",
+      "valid": false
+    },
+    {
+      "text": "",
+      "valid": false
+    }
+  ],
+  "abi_compatibility": [
+    {
+      "required": [
+        1,
+        0
+      ],
+      "actual": [
+        1,
+        0
+      ],
+      "capabilities": true,
+      "compatible": true
+    },
+    {
+      "required": [
+        1,
+        0
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "capabilities": true,
+      "compatible": true
+    },
+    {
+      "required": [
+        1,
+        2
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "capabilities": true,
+      "compatible": false
+    },
+    {
+      "required": [
+        1,
+        0
+      ],
+      "actual": [
+        2,
+        0
+      ],
+      "capabilities": true,
+      "compatible": false
+    },
+    {
+      "required": [
+        1,
+        0
+      ],
+      "actual": [
+        0,
+        9
+      ],
+      "capabilities": true,
+      "compatible": false
+    },
+    {
+      "required": [
+        1,
+        0
+      ],
+      "actual": [
+        1,
+        0
+      ],
+      "capabilities": false,
+      "compatible": false
+    },
+    {
+      "required": [
+        1,
+        0
+      ],
+      "actual": [
+        1,
+        0
+      ],
+      "capabilities": null,
+      "compatible": false
+    },
+    {
+      "required": [
+        1,
+        0
+      ],
+      "actual": null,
+      "capabilities": false,
+      "compatible": false
+    }
+  ],
+  "operation_availability": [
+    {
+      "mode": "RPC_ONLY",
+      "rpc": true,
+      "native": false,
+      "abi": false,
+      "available": true
+    },
+    {
+      "mode": "RPC_ONLY",
+      "rpc": true,
+      "native": true,
+      "abi": false,
+      "available": true
+    },
+    {
+      "mode": "RPC_ONLY",
+      "rpc": false,
+      "native": true,
+      "abi": true,
+      "available": false
+    },
+    {
+      "mode": "NATIVE",
+      "rpc": false,
+      "native": true,
+      "abi": true,
+      "available": true
+    },
+    {
+      "mode": "NATIVE",
+      "rpc": true,
+      "native": false,
+      "abi": false,
+      "available": false
+    },
+    {
+      "mode": "NATIVE",
+      "rpc": true,
+      "native": true,
+      "abi": false,
+      "available": false
+    },
+    {
+      "mode": "NATIVE",
+      "rpc": true,
+      "native": true,
+      "abi": null,
+      "available": false
+    }
+  ],
+  "binary_values": [
+    {
+      "hex": "",
+      "length": 0
+    },
+    {
+      "hex": "00",
+      "length": 1
+    },
+    {
+      "hex": "000102ff",
+      "length": 4
+    },
+    {
+      "hex": "00000000",
+      "length": 4
+    },
+    {
+      "hex": "fffe80007f",
+      "length": 5
+    }
+  ],
+  "qualification": [
+    {
+      "state": "NOT_TESTED",
+      "evidence": [],
+      "restrictions": [],
+      "qualified": false
+    },
+    {
+      "state": "IN_PROGRESS",
+      "evidence": [
+        "build"
+      ],
+      "restrictions": [],
+      "qualified": false
+    },
+    {
+      "state": "QUALIFIED",
+      "evidence": [
+        "tests"
+      ],
+      "restrictions": [],
+      "qualified": true
+    },
+    {
+      "state": "QUALIFIED",
+      "evidence": [],
+      "restrictions": [],
+      "qualified": false
+    },
+    {
+      "state": "QUALIFIED_WITH_RESTRICTIONS",
+      "evidence": [
+        "tests"
+      ],
+      "restrictions": [
+        "rpc-only"
+      ],
+      "qualified": true
+    },
+    {
+      "state": "QUALIFIED_WITH_RESTRICTIONS",
+      "evidence": [
+        "tests"
+      ],
+      "restrictions": [],
+      "qualified": false
+    },
+    {
+      "state": "INCOMPATIBLE",
+      "evidence": [
+        "tests"
+      ],
+      "restrictions": [],
+      "qualified": false
+    }
+  ],
+  "cancellation": [
+    {
+      "submitted": false,
+      "cancelled": true,
+      "remote_result_known": false,
+      "state": "NOT_SUBMITTED"
+    },
+    {
+      "submitted": true,
+      "cancelled": true,
+      "remote_result_known": false,
+      "state": "AMBIGUOUS"
+    },
+    {
+      "submitted": true,
+      "cancelled": true,
+      "remote_result_known": true,
+      "state": "PRESERVE_KNOWN_RESULT"
+    }
+  ],
+  "resource_lifecycle": [
+    {
+      "actions": [
+        "OPEN",
+        "USE",
+        "CLOSE"
+      ],
+      "uses": 1,
+      "destructions": 1,
+      "rejected": 0
+    },
+    {
+      "actions": [
+        "OPEN",
+        "CLOSE",
+        "CLOSE"
+      ],
+      "uses": 0,
+      "destructions": 1,
+      "rejected": 0
+    },
+    {
+      "actions": [
+        "OPEN",
+        "CLOSE",
+        "USE"
+      ],
+      "uses": 0,
+      "destructions": 1,
+      "rejected": 1
+    },
+    {
+      "actions": [
+        "USE"
+      ],
+      "uses": 0,
+      "destructions": 0,
+      "rejected": 1
+    }
+  ]
+}

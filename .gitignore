@@ -24,3 +24,5 @@ node_modules/
 secrets/
 *.pem
 *.key
+
+/.regtest/

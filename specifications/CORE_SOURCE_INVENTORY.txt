@@ -1,0 +1,2268 @@
+# Mercatura Core source inventory
+
+Reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd
+Read-only tracked-file inventory.
+Not a completed technical audit.
+
+## RPC (41 files)
+
+src/rpc/block_validation_catcher.h
+src/rpc/blockchain.cpp
+src/rpc/blockchain.h
+src/rpc/blockstats.h
+src/rpc/client.cpp
+src/rpc/client.h
+src/rpc/external_signer.cpp
+src/rpc/fees.cpp
+src/rpc/mempool.cpp
+src/rpc/mempool.h
+src/rpc/mining.cpp
+src/rpc/mining.h
+src/rpc/net.cpp
+src/rpc/node.cpp
+src/rpc/output_script.cpp
+src/rpc/protocol.h
+src/rpc/rawtransaction.cpp
+src/rpc/rawtransaction_util.cpp
+src/rpc/rawtransaction_util.h
+src/rpc/register.h
+src/rpc/request.cpp
+src/rpc/request.h
+src/rpc/server.cpp
+src/rpc/server.h
+src/rpc/server_util.cpp
+src/rpc/server_util.h
+src/rpc/signmessage.cpp
+src/rpc/txoutproof.cpp
+src/rpc/util.cpp
+src/rpc/util.h
+src/wallet/rpc/addresses.cpp
+src/wallet/rpc/backup.cpp
+src/wallet/rpc/coins.cpp
+src/wallet/rpc/encrypt.cpp
+src/wallet/rpc/signmessage.cpp
+src/wallet/rpc/spend.cpp
+src/wallet/rpc/transactions.cpp
+src/wallet/rpc/util.cpp
+src/wallet/rpc/util.h
+src/wallet/rpc/wallet.cpp
+src/wallet/rpc/wallet.h
+
+## PQ and MercaWeave (632 files)
+
+.github/workflows/mercatura-gpu.yml
+.github/workflows/mercatura-native-mining.yml
+.github/workflows/mercaweave-upgrade.yml
+ci/local/test_pq_bridge.py
+ci/mercatura-local-ci.sh
+cmake/mercatura-pq-config.h.in
+contrib/devtools/gen-mercatura-conf.sh
+contrib/devtools/mercaweave-owner-regtest.py
+contrib/seeds/mercatura-bootstrap.py
+contrib/seeds/test_mercatura_bootstrap.py
+doc/design/mercatura-integration-checkpoint.md
+doc/design/mercatura-pq-activation-and-manual-release-decisions.md
+doc/design/mercatura-pq-audit.md
+doc/design/mercatura-pq-b1-evidence.json
+doc/design/mercatura-pq-b1-gap-inventory.md
+doc/design/mercatura-pq-b1-identity-lifecycle-validation.md
+doc/design/mercatura-pq-b1-secret-ownership.md
+doc/design/mercatura-pq-b2-ci-recovery.md
+doc/design/mercatura-pq-b2-evidence.json
+doc/design/mercatura-pq-b2-resource-endurance-validation.md
+doc/design/mercatura-pq-b2-resource-model.md
+doc/design/mercatura-pq-b3-evidence.json
+doc/design/mercatura-pq-b3-independent-review-package.md
+doc/design/mercatura-pq-b3-protocol-assurance.md
+doc/design/mercatura-pq-dependencies.json
+doc/design/mercatura-pq-hardening-audit.md
+doc/design/mercatura-pq-operator-security-guide.md
+doc/design/mercatura-pq-p10-qt-rpc-integration-validation.md
+doc/design/mercatura-pq-p11-testnet-deployment-qualification.md
+doc/design/mercatura-pq-p9-p11-evidence.json
+doc/design/mercatura-pq-p9-required-network-platform-validation.md
+doc/design/mercatura-pq-public-testnet-activation-options.md
+doc/design/mercatura-pq-required-testnet-rollback.md
+doc/design/mercatura-pq-required-testnet-upgrade-plan.md
+doc/design/mercatura-pq-stagea-benchmarks.json
+doc/design/mercatura-pq-stagea-evidence.json
+doc/design/mercatura-pq-stagea-validation.md
+doc/design/mercatura-pq-stagea.md
+doc/design/mercatura-pq-transport-v1.md
+doc/design/mercatura-pq-validation.md
+doc/design/mercatura-v2-pq-integrated-evidence.json
+doc/design/mercatura-v2-pq-integrated-validation.md
+doc/design/mercaweave-engineering-completion-artifacts/activation-smoke-receipt.json
+doc/design/mercaweave-engineering-completion-artifacts/binary-identities.json
+doc/design/mercaweave-engineering-completion-artifacts/boundary-fixture-failure.json
+doc/design/mercaweave-engineering-completion-artifacts/boundary-fixture-failure.log.gz
+doc/design/mercaweave-engineering-completion-artifacts/boundary-repaired-native-receipt.json
+doc/design/mercaweave-engineering-completion-artifacts/boundary-repaired-native-results.json
+doc/design/mercaweave-engineering-completion-artifacts/boundary-repaired-native.log.gz
+doc/design/mercaweave-engineering-completion-artifacts/ci-job-130599790036.json
+doc/design/mercaweave-engineering-completion-artifacts/ci-job-130599790361.json
+doc/design/mercaweave-engineering-completion-artifacts/ci-job-130599807638.json
+doc/design/mercaweave-engineering-completion-artifacts/ci-job-130599807693.json
+doc/design/mercaweave-engineering-completion-artifacts/ci-summary.json
+doc/design/mercaweave-engineering-completion-artifacts/final-integrity-check.json
+doc/design/mercaweave-engineering-completion-artifacts/final-lint-receipt.json
+doc/design/mercaweave-engineering-completion-artifacts/lint-receipt.json
+doc/design/mercaweave-engineering-completion-artifacts/linux-ci-dns-failure.txt
+doc/design/mercaweave-engineering-completion-artifacts/manifest.json
+doc/design/mercaweave-engineering-completion-artifacts/owner-gui-driver-visibility-failure.json
+doc/design/mercaweave-engineering-completion-artifacts/owner-gui-interruption.json
+doc/design/mercaweave-engineering-completion-artifacts/owner-gui-results.json
+doc/design/mercaweave-engineering-completion-artifacts/owner-gui-smoke-failure.json
+doc/design/mercaweave-engineering-completion-artifacts/owner-lifecycle-receipt.json
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Confirm-mode-0.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Confirm-mode-1.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Confirm-mode-2.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Conflicting-input-rejected.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Inputs-mode-0.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Inputs-mode-2.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Receive-v2.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Receive-v3.png
+doc/design/mercaweave-engineering-completion-artifacts/probe-build-receipt.json
+doc/design/mercaweave-engineering-completion-artifacts/published-fixture-compatibility-result.json
+doc/design/mercaweave-engineering-completion-artifacts/published-fixture-compatibility-source.json
+doc/design/mercaweave-engineering-completion-artifacts/push-verification.json
+doc/design/mercaweave-engineering-completion-artifacts/source-scope-audit.json
+doc/design/mercaweave-engineering-completion.md
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130888528316.json
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130889088574.json
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130889088605.json
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130889140842.json
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130917332087.json
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130917332382.json
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130917332446.json
+doc/design/mercaweave-final-ci-qualification-artifacts/final-lint-receipt.json
+doc/design/mercaweave-final-ci-qualification-artifacts/handoff-lint-receipt.json
+doc/design/mercaweave-final-ci-qualification-artifacts/macos-reindex-failure.json
+doc/design/mercaweave-final-ci-qualification-artifacts/manifest.json
+doc/design/mercaweave-final-ci-qualification-artifacts/original-linux-diagnosis.json
+doc/design/mercaweave-final-ci-qualification-artifacts/reindex-repaired-native-receipt.json
+doc/design/mercaweave-final-ci-qualification-artifacts/reindex-repaired-native-results.json
+doc/design/mercaweave-final-ci-qualification-artifacts/reindex-repaired-native.log.gz
+doc/design/mercaweave-final-ci-qualification-artifacts/scope-and-integrity.json
+doc/design/mercaweave-final-ci-qualification.md
+doc/design/mercaweave-multinode-regtest-artifacts/A-send-inactive-1000x800.png
+doc/design/mercaweave-multinode-regtest-artifacts/A-send-inactive-850x650.png
+doc/design/mercaweave-multinode-regtest-artifacts/B-dropdown-expanded-active.png
+doc/design/mercaweave-multinode-regtest-artifacts/B-dropdown-expanded-inactive.png
+doc/design/mercaweave-multinode-regtest-artifacts/C-coin-control-all-types.png
+doc/design/mercaweave-multinode-regtest-artifacts/C-coin-control-types-scrolled.png
+doc/design/mercaweave-multinode-regtest-artifacts/C-coin-control-v3-selection-scrolled.png
+doc/design/mercaweave-multinode-regtest-artifacts/C-coin-control-v3-selection.png
+doc/design/mercaweave-multinode-regtest-artifacts/D-send-active-automatic.png
+doc/design/mercaweave-multinode-regtest-artifacts/D-send-active-fee-controls.png
+doc/design/mercaweave-multinode-regtest-artifacts/D-send-active-grouped.png
+doc/design/mercaweave-multinode-regtest-artifacts/E-unsupported-wallet.png
+doc/design/mercaweave-multinode-regtest-artifacts/F-grouped-send-confirmation.png
+doc/design/mercaweave-multinode-regtest-artifacts/F-stale-confirmation-invalidated.png
+doc/design/mercaweave-multinode-regtest-artifacts/G-default-regtest-no-activation.png
+doc/design/mercaweave-multinode-regtest-artifacts/binary-identities.json
+doc/design/mercaweave-multinode-regtest-artifacts/ci-summary.json
+doc/design/mercaweave-multinode-regtest-artifacts/default-qt-inspection-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/duplicate-invalid-race-evidence.txt
+doc/design/mercaweave-multinode-regtest-artifacts/final-lint-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/final-preservation-check.json
+doc/design/mercaweave-multinode-regtest-artifacts/focused-native-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/focused-new-native-receipt-preflight-interrupted.json
+doc/design/mercaweave-multinode-regtest-artifacts/focused-new-native-receipt-script-builder-failure.json
+doc/design/mercaweave-multinode-regtest-artifacts/focused-new-native-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/focused-qt-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/focused-wallet-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/full-functional-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/gui-probe-build.json
+doc/design/mercaweave-multinode-regtest-artifacts/gui-three-node-06-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/interactive-smoke-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/manifest.json
+doc/design/mercaweave-multinode-regtest-artifacts/native-batch-summary.json
+doc/design/mercaweave-multinode-regtest-artifacts/native-final-summary.json
+doc/design/mercaweave-multinode-regtest-artifacts/qt-test-rebuild-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/qt-widget-inspection.json
+doc/design/mercaweave-multinode-regtest-artifacts/repaired-native-results.json
+doc/design/mercaweave-multinode-regtest-artifacts/resources-06-summary.json
+doc/design/mercaweave-multinode-regtest-artifacts/results.json
+doc/design/mercaweave-multinode-regtest-artifacts/windows-qt-ci-error.txt
+doc/design/mercaweave-multinode-regtest-qualification.md
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/A-send-inactive-1000x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/B-dropdown-expanded-inactive.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/C-coin-control-v3-selection.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/D-send-active-fee-controls.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/D-send-active-grouped.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/E-unsupported-wallet.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-coins-list-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-coins-list-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-coins-list-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-coins-tree-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-coins-tree-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-coins-tree-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-dropdown-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-dropdown-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-dropdown-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-send-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-send-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-send-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/A-send-inactive-1000x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/B-dropdown-expanded-inactive.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/C-coin-control-v3-selection.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/D-send-active-fee-controls.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/D-send-active-grouped.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/E-unsupported-wallet.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-coins-list-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-coins-list-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-coins-list-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-coins-tree-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-coins-tree-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-coins-tree-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-dropdown-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-dropdown-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-dropdown-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-send-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-send-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-send-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/binary-identities.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/build-01-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/build-02-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/build-03-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/clean-native-three-node-results.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/final-integrity-check.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/final-lint-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/full-gui-125-percent/F-grouped-send-confirmation.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/full-gui-125-percent/F-stale-confirmation-invalidated.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/full-gui-125-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/full-gui-125-results.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/gui-followup-provenance.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/gui-probe-build-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/lint-01-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/manifest.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/native-clean-log-identity.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/native-clean-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/native-clean-summary.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/native-clean.log.gz
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/prior-evidence-preservation.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/qt-01-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/qt-assertion-summary.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/raw-log-lint-failure.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/scope-audit.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/starting-audit.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/visual-1_0-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/visual-1_0-results.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/visual-1_25-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/visual-1_25-results.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/wallet-01-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/windows-msvc-original-error.txt
+doc/design/mercaweave-preactivation-ci-ui-hardening.md
+doc/design/mercaweave-production-integration-gap-analysis.md
+doc/design/mercaweave-send-spending-modes.md
+doc/design/mercaweave-upgrade-activation.md
+doc/design/mercaweave-upgrade-build-and-approval.md
+doc/design/mercaweave-upgrade-wallet-compatibility.md
+doc/design/mercaweave-v0.1-automated-simulation.md
+doc/design/mercaweave-v0.1-ci-qualification.md
+doc/design/mercaweave-v0.1-consensus-readiness.md
+doc/design/mercaweave-v0.1-final-security-qualification.md
+doc/design/mercaweave-v0.1-full-integration-qualification.md
+doc/design/mercaweave-v0.1-isolated-consensus-integration.md
+doc/design/mercaweave-v0.1-production-path-integration.md
+doc/design/mercaweave-v0.1-qt-mining-integration.md
+doc/design/mercaweave-v0.1-security-qualification.md
+doc/design/mercaweave-v0.1-source-audit.md
+doc/design/mercaweave-v0.1-standalone-validation.md
+doc/design/mercaweave-v0.1-wallet-psbt-integration.md
+doc/man/mercatura-cli.1
+doc/man/mercatura-qt.1
+doc/man/mercaturad.1
+doc/mercatura-conf.md
+doc/mercatura-testnet-v2-pq-draft.md
+doc/mercaweave-backup-recovery.md
+doc/mining/native-m2-artifacts/mercaweave-functional.log
+doc/release-notes/mercatura-v1.0.3-stabilization.md
+doc/security/MERCATURA-2026-10-FOUNDER-FAST-FORWARD-HANDOFF.md
+doc/security/MERCATURA-2026-10-SECURITY-BACKPORT-FINAL-QUALIFICATION.md
+doc/security/MERCATURA-2026-10-UPSTREAM-SECURITY-BACKPORTS.md
+doc/security/mercatura-2026-10-upstream-security-backports.json
+doc/validation/MERCATURA-TESTNET-17000-PQ-REQUIRED-PRE-RELEASE.md
+share/applications/mercatura-qt.desktop
+share/examples/mercatura.conf
+src/bench/mercatura_pq.cpp
+src/consensus/mercatura_controller.cpp
+src/consensus/mercatura_controller.h
+src/consensus/mercatura_controller_blockindex.cpp
+src/consensus/mercatura_emission.cpp
+src/consensus/mercatura_emission.h
+src/consensus/mercatura_fixedpoint.cpp
+src/consensus/mercatura_fixedpoint.h
+src/consensus/mercaweave.h
+src/crypto/mercatura_mldsa.c
+src/crypto/mercatura_mldsa.h
+src/crypto/mercatura_p2p_crypto.cpp
+src/crypto/mercatura_p2p_crypto.h
+src/crypto/mercatura_pqderive.cpp
+src/crypto/mercatura_pqderive.h
+src/crypto/mercatura_pqhash.cpp
+src/crypto/mercatura_pqhash.h
+src/crypto/mercatura_pqkey.cpp
+src/crypto/mercatura_pqkey.h
+src/crypto/mlkem_native/README.mercatura
+src/mercatura-genesis.cpp
+src/net_pq_context.h
+src/net_pq_identity.cpp
+src/net_pq_identity_format.cpp
+src/net_pq_identity_format.h
+src/net_pq_protocol.cpp
+src/net_pq_protocol.h
+src/net_pq_status.h
+src/qt/mercaweavemodel.cpp
+src/qt/mercaweavemodel.h
+src/qt/mercaweavepanel.cpp
+src/qt/mercaweavepanel.h
+src/qt/res/icons/mercatura.icns
+src/test/data/pq_p2p_candidate1.json
+src/test/data/pq_p2p_mldsa_acvp.json
+src/test/data/pq_p2p_packets.json
+src/test/data/pq_p2p_primitives.json
+src/test/fuzz/mercatura_pq_witness.cpp
+src/test/fuzz/pq_transport.cpp
+src/test/mercatura_controller_tests.cpp
+src/test/mercatura_emission_tests.cpp
+src/test/mercatura_fixedpoint_tests.cpp
+src/test/mercaweave/CMakeLists.txt
+src/test/mercaweave/README.md
+src/test/mercaweave/allocation_probe.cpp
+src/test/mercaweave/allocation_probe.h
+src/test/mercaweave/attack_tests.cpp
+src/test/mercaweave/auth_context.cpp
+src/test/mercaweave/auth_context.h
+src/test/mercaweave/bench.cpp
+src/test/mercaweave/benchmark-environment.json
+src/test/mercaweave/benchmarks.csv
+src/test/mercaweave/block_tests.cpp
+src/test/mercaweave/block_work.cpp
+src/test/mercaweave/block_work.h
+src/test/mercaweave/build_native_probe.py
+src/test/mercaweave/check_isolation.py
+src/test/mercaweave/check_node_isolation.py
+src/test/mercaweave/check_qt_isolation.py
+src/test/mercaweave/check_readiness_determinism.py
+src/test/mercaweave/check_wallet_isolation.py
+src/test/mercaweave/ci-artifacts/README.md
+src/test/mercaweave/ci-artifacts/baseline-jobs.json
+src/test/mercaweave/ci-artifacts/boundary-check.json
+src/test/mercaweave/ci-artifacts/decimal-control.txt
+src/test/mercaweave/ci-artifacts/domain-probe.json
+src/test/mercaweave/ci-artifacts/historical-preservation.json
+src/test/mercaweave/ci-artifacts/independent-vectors.json
+src/test/mercaweave/ci-artifacts/local-log-hashes.json
+src/test/mercaweave/ci-artifacts/local-qualification.json
+src/test/mercaweave/ci-artifacts/local-warning-review.json
+src/test/mercaweave/ci-artifacts/native-functional.csv
+src/test/mercaweave/ci-artifacts/qt-supplement.json
+src/test/mercaweave/ci-artifacts/repair-attempt-389.json
+src/test/mercaweave/ci-artifacts/reproduction-configurations.json
+src/test/mercaweave/ci-artifacts/source-ci-jobs.json
+src/test/mercaweave/ci-artifacts/source-ci-log-review.json
+src/test/mercaweave/ci-artifacts/source-ci-test-summary.json
+src/test/mercaweave/coin_view_probe.cpp
+src/test/mercaweave/context_fixtures.h
+src/test/mercaweave/context_tests.cpp
+src/test/mercaweave/crosscheck.py
+src/test/mercaweave/decimal_argument.h
+src/test/mercaweave/durable_tests.cpp
+src/test/mercaweave/durable_wallet.cpp
+src/test/mercaweave/durable_wallet.h
+src/test/mercaweave/final-security-artifacts/additional-commands.json
+src/test/mercaweave/final-security-artifacts/allocation-repro-before.txt
+src/test/mercaweave/final-security-artifacts/baseline-debug-ctest.txt
+src/test/mercaweave/final-security-artifacts/baseline-release-ctest.txt
+src/test/mercaweave/final-security-artifacts/baseline-sanitize-ctest.txt
+src/test/mercaweave/final-security-artifacts/boundary-audit.json
+src/test/mercaweave/final-security-artifacts/completion-repro-before.txt
+src/test/mercaweave/final-security-artifacts/conditional-unwind-controls.json
+src/test/mercaweave/final-security-artifacts/conditional-unwind-debug-original.txt
+src/test/mercaweave/final-security-artifacts/conditional-unwind-debug-safe.txt
+src/test/mercaweave/final-security-artifacts/conditional-unwind-sanitize-original.txt
+src/test/mercaweave/final-security-artifacts/conditional-unwind-sanitize-safe.txt
+src/test/mercaweave/final-security-artifacts/control-address-leak.txt
+src/test/mercaweave/final-security-artifacts/control-leak-leak.txt
+src/test/mercaweave/final-security-artifacts/control-thread-race.txt
+src/test/mercaweave/final-security-artifacts/final-debug-ctest.txt
+src/test/mercaweave/final-security-artifacts/final-release-ctest.txt
+src/test/mercaweave/final-security-artifacts/final-sanitize-ctest.txt
+src/test/mercaweave/final-security-artifacts/github-identity.json
+src/test/mercaweave/final-security-artifacts/hostile-stage-measurements.csv
+src/test/mercaweave/final-security-artifacts/hostile-stage-profiles.json
+src/test/mercaweave/final-security-artifacts/inactive-wallet-safety.json
+src/test/mercaweave/final-security-artifacts/independent-vectors.json
+src/test/mercaweave/final-security-artifacts/independent-vectors.jsonl
+src/test/mercaweave/final-security-artifacts/native-debug-build-commands.json
+src/test/mercaweave/final-security-artifacts/native-debug-summary.txt
+src/test/mercaweave/final-security-artifacts/native-functional-final-results.csv
+src/test/mercaweave/final-security-artifacts/native-mining-budget.json
+src/test/mercaweave/final-security-artifacts/native-mining-build-commands.json
+src/test/mercaweave/final-security-artifacts/native-mining-profile.json
+src/test/mercaweave/final-security-artifacts/native-mining-summary.txt
+src/test/mercaweave/final-security-artifacts/native-release-build-commands.json
+src/test/mercaweave/final-security-artifacts/native-release-summary.txt
+src/test/mercaweave/final-security-artifacts/native-sanitize-build-commands.json
+src/test/mercaweave/final-security-artifacts/native-sanitize-summary.txt
+src/test/mercaweave/final-security-artifacts/native-tsan-build-commands.json
+src/test/mercaweave/final-security-artifacts/native-tsan-summary.txt
+src/test/mercaweave/final-security-artifacts/publication-preflight.json
+src/test/mercaweave/final-security-artifacts/qualification-sanitize.txt
+src/test/mercaweave/final-security-artifacts/qualification.json
+src/test/mercaweave/final-security-artifacts/sanitizer-controls.json
+src/test/mercaweave/final-security-artifacts/sqlite-close-repro.txt
+src/test/mercaweave/final-security-artifacts/starting-state.json
+src/test/mercaweave/final-security-artifacts/text-normalization.json
+src/test/mercaweave/final-security-artifacts/tsan-build.json
+src/test/mercaweave/final-security-artifacts/unwind-probe-debug.txt
+src/test/mercaweave/fixtures.cpp
+src/test/mercaweave/fixtures.h
+src/test/mercaweave/full-integration-artifacts/active-native-parameters.json
+src/test/mercaweave/full-integration-artifacts/debug-workloads.csv
+src/test/mercaweave/full-integration-artifacts/qualification.json
+src/test/mercaweave/full-integration-artifacts/release-workloads.csv
+src/test/mercaweave/full-integration-artifacts/sanitize-workloads.csv
+src/test/mercaweave/inactive_control.cpp
+src/test/mercaweave/integration-artifacts/debug-benchmarks.csv
+src/test/mercaweave/integration-artifacts/debug-isolation.json
+src/test/mercaweave/integration-artifacts/leak-sanitizer.txt
+src/test/mercaweave/integration-artifacts/mercaweave_integration_tests.jsonl
+src/test/mercaweave/integration-artifacts/mercaweave_isolated_control.json
+src/test/mercaweave/integration-artifacts/mercaweave_normal_control.json
+src/test/mercaweave/integration-artifacts/mercaweave_tests.json
+src/test/mercaweave/integration-artifacts/qualification.json
+src/test/mercaweave/integration-artifacts/release-benchmarks.csv
+src/test/mercaweave/integration-artifacts/release-isolation.json
+src/test/mercaweave/integration-artifacts/sanitize-benchmarks.csv
+src/test/mercaweave/integration-artifacts/sanitize-isolation.json
+src/test/mercaweave/integration_bench.cpp
+src/test/mercaweave/integration_fixtures.h
+src/test/mercaweave/integration_tests.cpp
+src/test/mercaweave/isolated_validation.cpp
+src/test/mercaweave/isolated_validation.h
+src/test/mercaweave/malleability_tests.cpp
+src/test/mercaweave/measure_readiness.py
+src/test/mercaweave/mercaweave.cpp
+src/test/mercaweave/mercaweave.h
+src/test/mercaweave/mutation_seeds.h
+src/test/mercaweave/native_lifecycle.py
+src/test/mercaweave/native_tests.cpp
+src/test/mercaweave/native_v2.cpp
+src/test/mercaweave/native_v2.h
+src/test/mercaweave/node_bench.cpp
+src/test/mercaweave/node_tests.cpp
+src/test/mercaweave/node_validation.cpp
+src/test/mercaweave/node_validation.h
+src/test/mercaweave/parameter_probe.cpp
+src/test/mercaweave/parser_tests.cpp
+src/test/mercaweave/production-path-artifacts/boundary-audit.json
+src/test/mercaweave/production-path-artifacts/build-provenance.csv
+src/test/mercaweave/production-path-artifacts/context-scenarios.jsonl
+src/test/mercaweave/production-path-artifacts/environment.json
+src/test/mercaweave/production-path-artifacts/failed-attempts.csv
+src/test/mercaweave/production-path-artifacts/native-build-commands.json
+src/test/mercaweave/production-path-artifacts/native-debug-final-execution.json
+src/test/mercaweave/production-path-artifacts/native-debug-initial-execution.json
+src/test/mercaweave/production-path-artifacts/native-debug-mining-budget.json
+src/test/mercaweave/production-path-artifacts/native-release-mining-budget.json
+src/test/mercaweave/production-path-artifacts/native-sanitize-final-execution.json
+src/test/mercaweave/production-path-artifacts/native-sanitize-initial-execution.json
+src/test/mercaweave/production-path-artifacts/native-sanitize-mining-budget.json
+src/test/mercaweave/production-path-artifacts/native-scenarios.jsonl
+src/test/mercaweave/production-path-artifacts/profile-scenarios.jsonl
+src/test/mercaweave/production-path-artifacts/qualification.json
+src/test/mercaweave/production-path-artifacts/sanitizer-failure.txt
+src/test/mercaweave/production-path-artifacts/security-matrix.csv
+src/test/mercaweave/production_path/access.h
+src/test/mercaweave/production_path/audit.py
+src/test/mercaweave/production_path/build_native.py
+src/test/mercaweave/production_path/collect.py
+src/test/mercaweave/production_path/context_tests.cpp
+src/test/mercaweave/production_path/measure.py
+src/test/mercaweave/production_path/native_fixture.h
+src/test/mercaweave/production_path/native_tests.cpp
+src/test/mercaweave/production_path/run_native.py
+src/test/mercaweave/production_path/security_tests.cpp
+src/test/mercaweave/production_path/wallet_access.h
+src/test/mercaweave/production_path/wallet_tests.cpp
+src/test/mercaweave/psbt_tests.cpp
+src/test/mercaweave/qt_integration_tests.cpp
+src/test/mercaweave/qt_model_tests.cpp
+src/test/mercaweave/qt_qr_tests.cpp
+src/test/mercaweave/qt_wallet_bridge.cpp
+src/test/mercaweave/qt_wallet_bridge.h
+src/test/mercaweave/qualification_bench.cpp
+src/test/mercaweave/qualify_full_integration.py
+src/test/mercaweave/qualify_integration.py
+src/test/mercaweave/qualify_qt_mining.py
+src/test/mercaweave/qualify_wallet.py
+src/test/mercaweave/readiness-artifacts/block-benchmarks.csv
+src/test/mercaweave/readiness-artifacts/consensus-readiness-benchmarks.json
+src/test/mercaweave/readiness-artifacts/determinism-checks.json
+src/test/mercaweave/readiness-artifacts/invalid-workloads.csv
+src/test/mercaweave/readiness-artifacts/malleability-proof.jsonl
+src/test/mercaweave/readiness-artifacts/transaction-benchmarks.csv
+src/test/mercaweave/readiness_bench.cpp
+src/test/mercaweave/reference.py
+src/test/mercaweave/research_wallet.cpp
+src/test/mercaweave/research_wallet.h
+src/test/mercaweave/resource_qualification.py
+src/test/mercaweave/reward_planner.cpp
+src/test/mercaweave/reward_planner.h
+src/test/mercaweave/reward_tests.cpp
+src/test/mercaweave/security-benchmarks.csv
+src/test/mercaweave/security-benchmarks.json
+src/test/mercaweave/security_audit/README.md
+src/test/mercaweave/security_audit/allocation.cpp
+src/test/mercaweave/security_audit/allocation.h
+src/test/mercaweave/security_audit/boundary_audit.py
+src/test/mercaweave/security_audit/build_native.py
+src/test/mercaweave/security_audit/build_tsan.py
+src/test/mercaweave/security_audit/collect.py
+src/test/mercaweave/security_audit/conditional_unwind_probe.cpp
+src/test/mercaweave/security_audit/conditional_unwind_probe.py
+src/test/mercaweave/security_audit/finalize_report.py
+src/test/mercaweave/security_audit/inactive_wallet_safety.py
+src/test/mercaweave/security_audit/independent_vectors.py
+src/test/mercaweave/security_audit/inventory.py
+src/test/mercaweave/security_audit/measure_hostile.py
+src/test/mercaweave/security_audit/native_tests.cpp
+src/test/mercaweave/security_audit/publication_audit.py
+src/test/mercaweave/security_audit/run_native.py
+src/test/mercaweave/security_audit/tool_probe.cpp
+src/test/mercaweave/security_audit/tool_probes.py
+src/test/mercaweave/simulation-artifacts/build-provenance.json
+src/test/mercaweave/simulation-artifacts/failed-attempts.json
+src/test/mercaweave/simulation-artifacts/native-campaigns.json
+src/test/mercaweave/simulation-artifacts/native-summary.csv
+src/test/mercaweave/simulation-artifacts/preserved-evidence.json
+src/test/mercaweave/simulation-artifacts/regression.json
+src/test/mercaweave/simulation-artifacts/research-campaigns.json
+src/test/mercaweave/simulation-artifacts/research-debug.csv
+src/test/mercaweave/simulation-artifacts/research-release-repeat.csv
+src/test/mercaweave/simulation-artifacts/research-release.csv
+src/test/mercaweave/simulation-artifacts/research-sanitize.csv
+src/test/mercaweave/simulation-artifacts/research-seed11.csv
+src/test/mercaweave/simulation-artifacts/runner-controls.json
+src/test/mercaweave/simulation/__init__.py
+src/test/mercaweave/simulation/core.py
+src/test/mercaweave/simulation/lifecycle.py
+src/test/mercaweave/simulation/native.py
+src/test/mercaweave/simulation/research.cpp
+src/test/mercaweave/simulation/run.py
+src/test/mercaweave/simulation/summarize.py
+src/test/mercaweave/simulation/test_core.py
+src/test/mercaweave/tests.cpp
+src/test/mercaweave/vectors.json
+src/test/mercaweave/wallet-artifacts/debug-check_isolation.json
+src/test/mercaweave/wallet-artifacts/debug-check_wallet_isolation.json
+src/test/mercaweave/wallet-artifacts/debug-ctest.txt
+src/test/mercaweave/wallet-artifacts/debug-workloads.csv
+src/test/mercaweave/wallet-artifacts/mercaweave_integration_tests.jsonl
+src/test/mercaweave/wallet-artifacts/mercaweave_isolated_control.json
+src/test/mercaweave/wallet-artifacts/mercaweave_normal_control.json
+src/test/mercaweave/wallet-artifacts/mercaweave_psbt_tests.json
+src/test/mercaweave/wallet-artifacts/mercaweave_tests.json
+src/test/mercaweave/wallet-artifacts/mercaweave_wallet_tests.json
+src/test/mercaweave/wallet-artifacts/qualification.json
+src/test/mercaweave/wallet-artifacts/release-check_isolation.json
+src/test/mercaweave/wallet-artifacts/release-check_wallet_isolation.json
+src/test/mercaweave/wallet-artifacts/release-ctest.txt
+src/test/mercaweave/wallet-artifacts/release-workloads.csv
+src/test/mercaweave/wallet-artifacts/sanitize-check_isolation.json
+src/test/mercaweave/wallet-artifacts/sanitize-check_wallet_isolation.json
+src/test/mercaweave/wallet-artifacts/sanitize-ctest.txt
+src/test/mercaweave/wallet-artifacts/sanitize-workloads.csv
+src/test/mercaweave/wallet_bench.cpp
+src/test/mercaweave/wallet_fixtures.h
+src/test/mercaweave/wallet_funding.cpp
+src/test/mercaweave/wallet_funding.h
+src/test/mercaweave/wallet_primitive_probe.cpp
+src/test/mercaweave/wallet_psbt.cpp
+src/test/mercaweave/wallet_psbt.h
+src/test/mercaweave/wallet_seed_bridge.h
+src/test/mercaweave/wallet_tests.cpp
+src/test/mercaweave/work-order-02-baseline.csv
+src/test/mercaweave_activation_tests.cpp
+src/test/pq_assurance_tests.cpp
+src/test/pq_identity_tests.cpp
+src/test/pq_lifecycle_tests.cpp
+src/test/pq_p2p_tests.cpp
+src/test/pq_policy_tests.cpp
+src/test/pq_test_peer.cpp
+src/test/pq_transport_tests.cpp
+src/test/util/pq_lifecycle.cpp
+src/test/util/pq_lifecycle.h
+src/wallet/mercatura_pqwallet.h
+test/functional/data/mercatura_mainnet_pow.json
+test/functional/feature_mercatura_dgw_reindex.py
+test/functional/feature_pq_activation.py
+test/functional/feature_pq_b1_lifecycle.py
+test/functional/feature_pq_b3_assurance.py
+test/functional/feature_pq_discovery.py
+test/functional/feature_pq_required.py
+test/functional/feature_pq_transport.py
+test/functional/feature_pq_transport_negative.py
+test/functional/mercatura_block_capacity.py
+test/functional/mercatura_chain_reorg.py
+test/functional/mercatura_classical_ownership_shutdown.py
+test/functional/mercatura_classical_payment_safety.py
+test/functional/mercatura_coinbase_maturity.py
+test/functional/mercatura_coinbase_subsidy.py
+test/functional/mercatura_coinbase_template.py
+test/functional/mercatura_dgw.py
+test/functional/mercatura_duplicate_inv.py
+test/functional/mercatura_emission_info.py
+test/functional/mercatura_fee_boundary.py
+test/functional/mercatura_fee_policy.py
+test/functional/mercatura_headers_lowwork.py
+test/functional/mercatura_headers_replay.py
+test/functional/mercatura_mercahash_pow.py
+test/functional/mercatura_mercahash_v2.py
+test/functional/mercatura_mercaweave.py
+test/functional/mercatura_mercaweave_custody.py
+test/functional/mercatura_mercaweave_multinode.py
+test/functional/mercatura_mercaweave_recovery.py
+test/functional/mercatura_mercaweave_rpc.py
+test/functional/mercatura_mining.py
+test/functional/mercatura_modified_fees.py
+test/functional/mercatura_network_identity.py
+test/functional/mercatura_p2p_propagation.py
+test/functional/mercatura_pq_address_enforcement.py
+test/functional/mercatura_pq_auth_commitments.py
+test/functional/mercatura_pq_batching.py
+test/functional/mercatura_pq_capacity.py
+test/functional/mercatura_pq_invalid_auth.py
+test/functional/mercatura_pq_many_input_selection.py
+test/functional/mercatura_pq_mempool_persistence.py
+test/functional/mercatura_pq_multi_input.py
+test/functional/mercatura_pq_p2p_malformed.py
+test/functional/mercatura_pq_package.py
+test/functional/mercatura_pq_prevout_amount.py
+test/functional/mercatura_pq_psbt.py
+test/functional/mercatura_pq_rbf.py
+test/functional/mercatura_pq_reorg.py
+test/functional/mercatura_pq_rescan.py
+test/functional/mercatura_pq_send_receive.py
+test/functional/mercatura_recipient_totals.py
+test/functional/mercatura_reindex.py
+test/functional/mercatura_rpc_phase2.py
+test/functional/mercatura_rpc_phase3b2.py
+test/functional/mercatura_rpc_phase3b3.py
+test/functional/mercatura_rpc_phase3b4.py
+test/functional/mercatura_rpc_recovery_prune.py
+test/functional/mercatura_rpc_resources.py
+test/functional/mercatura_smoke.py
+test/functional/mercatura_solo_native.py
+test/functional/mercatura_spending_modes.py
+test/functional/mercatura_storage_recovery.py
+test/functional/mercatura_testnet_capacity.py
+test/functional/mercatura_testnet_identity.py
+test/functional/mercatura_three_node_pq.py
+test/functional/mercatura_undo_limits.py
+test/functional/mercatura_wallet_backup_restore.py
+test/functional/mercatura_wallet_encryption.py
+test/functional/mercatura_wallet_encryption_persistence.py
+test/functional/mercatura_wallet_historical_recovery.py
+test/functional/mercatura_wallet_persistence.py
+test/functional/mercatura_walletnotify.py
+test/functional/mercatura_witness_resource.py
+test/functional/mercaweave_gui_probe.cpp
+test/functional/test_framework/pq_lab_proxy.py
+test/functional/test_framework/pq_test_peer.py
+test/functional/test_framework/test_pq_lab_cleanup.py
+test/functional/wallet_mercatura_encryption_transition.py
+test/functional/wallet_mercatura_pq.py
+test/functional/wallet_mercatura_pq_backup.py
+test/functional/wallet_mercatura_pq_encryption.py
+test/functional/wallet_mercatura_pq_portable.py
+test/util/mercatura_deploy_tests.py
+test/util/mercatura_install_tests.py
+test/util/mercatura_packaging_tests.py
+
+## Transaction and wallet interfaces (153 files)
+
+src/consensus/amount.h
+src/consensus/consensus.h
+src/consensus/mercatura_controller.cpp
+src/consensus/mercatura_controller.h
+src/consensus/mercatura_controller_blockindex.cpp
+src/consensus/mercatura_emission.cpp
+src/consensus/mercatura_emission.h
+src/consensus/mercatura_fixedpoint.cpp
+src/consensus/mercatura_fixedpoint.h
+src/consensus/mercaweave.h
+src/consensus/merkle.cpp
+src/consensus/merkle.h
+src/consensus/params.h
+src/consensus/tx_check.cpp
+src/consensus/tx_check.h
+src/consensus/tx_verify.cpp
+src/consensus/tx_verify.h
+src/consensus/validation.h
+src/consensus/witness_limits.h
+src/primitives/block.cpp
+src/primitives/block.h
+src/primitives/transaction.cpp
+src/primitives/transaction.h
+src/primitives/transaction_identifier.h
+src/script/descriptor.cpp
+src/script/descriptor.h
+src/script/interpreter.cpp
+src/script/interpreter.h
+src/script/keyorigin.h
+src/script/miniscript.cpp
+src/script/miniscript.h
+src/script/parsing.cpp
+src/script/parsing.h
+src/script/pqgroup.cpp
+src/script/pqgroup.h
+src/script/pqgroup_context.cpp
+src/script/pqgroup_context.h
+src/script/pqgroup_psbt.cpp
+src/script/pqgroup_psbt.h
+src/script/script.cpp
+src/script/script.h
+src/script/script_error.cpp
+src/script/script_error.h
+src/script/sigcache.cpp
+src/script/sigcache.h
+src/script/sign.cpp
+src/script/sign.h
+src/script/signingprovider.cpp
+src/script/signingprovider.h
+src/script/solver.cpp
+src/script/solver.h
+src/script/verify_flags.h
+src/wallet/coincontrol.cpp
+src/wallet/coincontrol.h
+src/wallet/coinselection.cpp
+src/wallet/coinselection.h
+src/wallet/context.cpp
+src/wallet/context.h
+src/wallet/crypter.cpp
+src/wallet/crypter.h
+src/wallet/db.cpp
+src/wallet/db.h
+src/wallet/dump.cpp
+src/wallet/dump.h
+src/wallet/external_signer_scriptpubkeyman.cpp
+src/wallet/external_signer_scriptpubkeyman.h
+src/wallet/feebumper.cpp
+src/wallet/feebumper.h
+src/wallet/fees.cpp
+src/wallet/fees.h
+src/wallet/init.cpp
+src/wallet/interfaces.cpp
+src/wallet/load.cpp
+src/wallet/load.h
+src/wallet/mercatura_pqwallet.h
+src/wallet/migrate.cpp
+src/wallet/migrate.h
+src/wallet/mining.cpp
+src/wallet/mining.h
+src/wallet/pqgroup.cpp
+src/wallet/pqgroup.h
+src/wallet/pqgroup_records.h
+src/wallet/pqportable.cpp
+src/wallet/pqportable.h
+src/wallet/pqportable_file.cpp
+src/wallet/pqportable_file.h
+src/wallet/pqportable_file_win.cpp
+src/wallet/receive.cpp
+src/wallet/receive.h
+src/wallet/rpc/addresses.cpp
+src/wallet/rpc/backup.cpp
+src/wallet/rpc/coins.cpp
+src/wallet/rpc/encrypt.cpp
+src/wallet/rpc/signmessage.cpp
+src/wallet/rpc/spend.cpp
+src/wallet/rpc/transactions.cpp
+src/wallet/rpc/util.cpp
+src/wallet/rpc/util.h
+src/wallet/rpc/wallet.cpp
+src/wallet/rpc/wallet.h
+src/wallet/scriptpubkeyman.cpp
+src/wallet/scriptpubkeyman.h
+src/wallet/spend.cpp
+src/wallet/spend.h
+src/wallet/sqlite.cpp
+src/wallet/sqlite.h
+src/wallet/test/coinselection_tests.cpp
+src/wallet/test/coinselector_tests.cpp
+src/wallet/test/db_tests.cpp
+src/wallet/test/encryption_persistence_tests.cpp
+src/wallet/test/feebumper_tests.cpp
+src/wallet/test/fuzz/coincontrol.cpp
+src/wallet/test/fuzz/coinselection.cpp
+src/wallet/test/fuzz/crypter.cpp
+src/wallet/test/fuzz/fees.cpp
+src/wallet/test/fuzz/scriptpubkeyman.cpp
+src/wallet/test/fuzz/spend.cpp
+src/wallet/test/fuzz/wallet_bdb_parser.cpp
+src/wallet/test/group_outputs_tests.cpp
+src/wallet/test/init_test_fixture.cpp
+src/wallet/test/init_test_fixture.h
+src/wallet/test/init_tests.cpp
+src/wallet/test/ismine_tests.cpp
+src/wallet/test/mining_tests.cpp
+src/wallet/test/pqportable_tests.cpp
+src/wallet/test/psbt_analysis_tests.cpp
+src/wallet/test/psbt_wallet_tests.cpp
+src/wallet/test/recovery_accounting_tests.cpp
+src/wallet/test/recovery_chain.h
+src/wallet/test/rpc_correctness_tests.cpp
+src/wallet/test/scriptpubkeyman_tests.cpp
+src/wallet/test/spend_tests.cpp
+src/wallet/test/util.cpp
+src/wallet/test/util.h
+src/wallet/test/wallet_crypto_tests.cpp
+src/wallet/test/wallet_rpc_tests.cpp
+src/wallet/test/wallet_test_fixture.cpp
+src/wallet/test/wallet_test_fixture.h
+src/wallet/test/wallet_tests.cpp
+src/wallet/test/wallet_transaction_tests.cpp
+src/wallet/test/walletdb_tests.cpp
+src/wallet/test/walletload_tests.cpp
+src/wallet/transaction.cpp
+src/wallet/transaction.h
+src/wallet/types.h
+src/wallet/wallet.cpp
+src/wallet/wallet.h
+src/wallet/walletdb.cpp
+src/wallet/walletdb.h
+src/wallet/wallettool.cpp
+src/wallet/wallettool.h
+src/wallet/walletutil.cpp
+src/wallet/walletutil.h
+
+## Network and monetary parameters (52 files)
+
+contrib/testgen/gen_key_io_test_vectors.py
+doc/design/mercaweave-v0.1-wallet-psbt-integration.md
+doc/psbt.md
+src/bech32.cpp
+src/bech32.h
+src/bench/bech32.cpp
+src/chainparams.cpp
+src/chainparams.h
+src/chainparamsbase.cpp
+src/chainparamsbase.h
+src/chainparamsseeds.h
+src/consensus/amount.h
+src/kernel/chainparams.cpp
+src/kernel/chainparams.h
+src/key_io.cpp
+src/key_io.h
+src/leveldb/include/leveldb/filter_policy.h
+src/node/psbt.cpp
+src/node/psbt.h
+src/policy/ephemeral_policy.h
+src/policy/feerate.cpp
+src/policy/feerate.h
+src/policy/policy.h
+src/policy/truc_policy.h
+src/psbt.cpp
+src/psbt.h
+src/qt/forms/psbtoperationsdialog.ui
+src/qt/psbtoperationsdialog.cpp
+src/qt/psbtoperationsdialog.h
+src/script/pqgroup_psbt.cpp
+src/script/pqgroup_psbt.h
+src/serialize.h
+src/test/bech32_tests.cpp
+src/test/data/key_io_invalid.json
+src/test/data/key_io_valid.json
+src/test/fuzz/bech32.cpp
+src/test/fuzz/feeratediagram.cpp
+src/test/fuzz/key_io.cpp
+src/test/fuzz/psbt.cpp
+src/test/key_io_tests.cpp
+src/test/mercaweave/psbt_tests.cpp
+src/test/mercaweave/wallet-artifacts/mercaweave_psbt_tests.json
+src/test/mercaweave/wallet_psbt.cpp
+src/test/mercaweave/wallet_psbt.h
+src/wallet/test/psbt_analysis_tests.cpp
+src/wallet/test/psbt_wallet_tests.cpp
+test/functional/data/rpc_psbt.json
+test/functional/mercatura_pq_psbt.py
+test/functional/rpc_psbt.py
+test/functional/test_framework/psbt.py
+test/functional/wallet_miniscript_decaying_multisig_descriptor_psbt.py
+test/functional/wallet_multisig_descriptor_psbt.py
+
+## Licenses (12 files)
+
+COPYING
+contrib/macdeploy/LICENSE
+src/crc32c/LICENSE
+src/crypto/ctaes/COPYING
+src/crypto/mldsa_native/LICENSE
+src/crypto/mlkem_native/LICENSE
+src/ipc/libmultiprocess/COPYING
+src/leveldb/LICENSE
+src/minisketch/LICENSE
+src/secp256k1/COPYING
+src/secp256k1/examples/EXAMPLES_COPYING
+src/secp256k1/src/wycheproof/WYCHEPROOF_COPYING
+
+## Tests and documentation (715 files)
+
+doc/JSON-RPC-interface.md
+doc/design/mercatura-integration-checkpoint.md
+doc/design/mercatura-pq-activation-and-manual-release-decisions.md
+doc/design/mercatura-pq-audit.md
+doc/design/mercatura-pq-b1-evidence.json
+doc/design/mercatura-pq-b1-gap-inventory.md
+doc/design/mercatura-pq-b1-identity-lifecycle-validation.md
+doc/design/mercatura-pq-b1-secret-ownership.md
+doc/design/mercatura-pq-b2-ci-recovery.md
+doc/design/mercatura-pq-b2-evidence.json
+doc/design/mercatura-pq-b2-resource-endurance-validation.md
+doc/design/mercatura-pq-b2-resource-model.md
+doc/design/mercatura-pq-b3-evidence.json
+doc/design/mercatura-pq-b3-independent-review-package.md
+doc/design/mercatura-pq-b3-protocol-assurance.md
+doc/design/mercatura-pq-dependencies.json
+doc/design/mercatura-pq-hardening-audit.md
+doc/design/mercatura-pq-operator-security-guide.md
+doc/design/mercatura-pq-p10-qt-rpc-integration-validation.md
+doc/design/mercatura-pq-p11-testnet-deployment-qualification.md
+doc/design/mercatura-pq-p9-p11-evidence.json
+doc/design/mercatura-pq-p9-required-network-platform-validation.md
+doc/design/mercatura-pq-public-testnet-activation-options.md
+doc/design/mercatura-pq-required-testnet-rollback.md
+doc/design/mercatura-pq-required-testnet-upgrade-plan.md
+doc/design/mercatura-pq-stagea-benchmarks.json
+doc/design/mercatura-pq-stagea-evidence.json
+doc/design/mercatura-pq-stagea-validation.md
+doc/design/mercatura-pq-stagea.md
+doc/design/mercatura-pq-transport-v1.md
+doc/design/mercatura-pq-validation.md
+doc/design/mercatura-v2-pq-integrated-evidence.json
+doc/design/mercatura-v2-pq-integrated-validation.md
+doc/design/mercaweave-engineering-completion-artifacts/activation-smoke-receipt.json
+doc/design/mercaweave-engineering-completion-artifacts/binary-identities.json
+doc/design/mercaweave-engineering-completion-artifacts/boundary-fixture-failure.json
+doc/design/mercaweave-engineering-completion-artifacts/boundary-fixture-failure.log.gz
+doc/design/mercaweave-engineering-completion-artifacts/boundary-repaired-native-receipt.json
+doc/design/mercaweave-engineering-completion-artifacts/boundary-repaired-native-results.json
+doc/design/mercaweave-engineering-completion-artifacts/boundary-repaired-native.log.gz
+doc/design/mercaweave-engineering-completion-artifacts/ci-job-130599790036.json
+doc/design/mercaweave-engineering-completion-artifacts/ci-job-130599790361.json
+doc/design/mercaweave-engineering-completion-artifacts/ci-job-130599807638.json
+doc/design/mercaweave-engineering-completion-artifacts/ci-job-130599807693.json
+doc/design/mercaweave-engineering-completion-artifacts/ci-summary.json
+doc/design/mercaweave-engineering-completion-artifacts/final-integrity-check.json
+doc/design/mercaweave-engineering-completion-artifacts/final-lint-receipt.json
+doc/design/mercaweave-engineering-completion-artifacts/lint-receipt.json
+doc/design/mercaweave-engineering-completion-artifacts/linux-ci-dns-failure.txt
+doc/design/mercaweave-engineering-completion-artifacts/manifest.json
+doc/design/mercaweave-engineering-completion-artifacts/owner-gui-driver-visibility-failure.json
+doc/design/mercaweave-engineering-completion-artifacts/owner-gui-interruption.json
+doc/design/mercaweave-engineering-completion-artifacts/owner-gui-results.json
+doc/design/mercaweave-engineering-completion-artifacts/owner-gui-smoke-failure.json
+doc/design/mercaweave-engineering-completion-artifacts/owner-lifecycle-receipt.json
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Confirm-mode-0.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Confirm-mode-1.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Confirm-mode-2.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Conflicting-input-rejected.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Inputs-mode-0.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Inputs-mode-2.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Receive-v2.png
+doc/design/mercaweave-engineering-completion-artifacts/owner-qt/Owner-Receive-v3.png
+doc/design/mercaweave-engineering-completion-artifacts/probe-build-receipt.json
+doc/design/mercaweave-engineering-completion-artifacts/published-fixture-compatibility-result.json
+doc/design/mercaweave-engineering-completion-artifacts/published-fixture-compatibility-source.json
+doc/design/mercaweave-engineering-completion-artifacts/push-verification.json
+doc/design/mercaweave-engineering-completion-artifacts/source-scope-audit.json
+doc/design/mercaweave-engineering-completion.md
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130888528316.json
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130889088574.json
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130889088605.json
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130889140842.json
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130917332087.json
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130917332382.json
+doc/design/mercaweave-final-ci-qualification-artifacts/ci-job-130917332446.json
+doc/design/mercaweave-final-ci-qualification-artifacts/final-lint-receipt.json
+doc/design/mercaweave-final-ci-qualification-artifacts/handoff-lint-receipt.json
+doc/design/mercaweave-final-ci-qualification-artifacts/macos-reindex-failure.json
+doc/design/mercaweave-final-ci-qualification-artifacts/manifest.json
+doc/design/mercaweave-final-ci-qualification-artifacts/original-linux-diagnosis.json
+doc/design/mercaweave-final-ci-qualification-artifacts/reindex-repaired-native-receipt.json
+doc/design/mercaweave-final-ci-qualification-artifacts/reindex-repaired-native-results.json
+doc/design/mercaweave-final-ci-qualification-artifacts/reindex-repaired-native.log.gz
+doc/design/mercaweave-final-ci-qualification-artifacts/scope-and-integrity.json
+doc/design/mercaweave-final-ci-qualification.md
+doc/design/mercaweave-multinode-regtest-artifacts/A-send-inactive-1000x800.png
+doc/design/mercaweave-multinode-regtest-artifacts/A-send-inactive-850x650.png
+doc/design/mercaweave-multinode-regtest-artifacts/B-dropdown-expanded-active.png
+doc/design/mercaweave-multinode-regtest-artifacts/B-dropdown-expanded-inactive.png
+doc/design/mercaweave-multinode-regtest-artifacts/C-coin-control-all-types.png
+doc/design/mercaweave-multinode-regtest-artifacts/C-coin-control-types-scrolled.png
+doc/design/mercaweave-multinode-regtest-artifacts/C-coin-control-v3-selection-scrolled.png
+doc/design/mercaweave-multinode-regtest-artifacts/C-coin-control-v3-selection.png
+doc/design/mercaweave-multinode-regtest-artifacts/D-send-active-automatic.png
+doc/design/mercaweave-multinode-regtest-artifacts/D-send-active-fee-controls.png
+doc/design/mercaweave-multinode-regtest-artifacts/D-send-active-grouped.png
+doc/design/mercaweave-multinode-regtest-artifacts/E-unsupported-wallet.png
+doc/design/mercaweave-multinode-regtest-artifacts/F-grouped-send-confirmation.png
+doc/design/mercaweave-multinode-regtest-artifacts/F-stale-confirmation-invalidated.png
+doc/design/mercaweave-multinode-regtest-artifacts/G-default-regtest-no-activation.png
+doc/design/mercaweave-multinode-regtest-artifacts/binary-identities.json
+doc/design/mercaweave-multinode-regtest-artifacts/ci-summary.json
+doc/design/mercaweave-multinode-regtest-artifacts/default-qt-inspection-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/duplicate-invalid-race-evidence.txt
+doc/design/mercaweave-multinode-regtest-artifacts/final-lint-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/final-preservation-check.json
+doc/design/mercaweave-multinode-regtest-artifacts/focused-native-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/focused-new-native-receipt-preflight-interrupted.json
+doc/design/mercaweave-multinode-regtest-artifacts/focused-new-native-receipt-script-builder-failure.json
+doc/design/mercaweave-multinode-regtest-artifacts/focused-new-native-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/focused-qt-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/focused-wallet-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/full-functional-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/gui-probe-build.json
+doc/design/mercaweave-multinode-regtest-artifacts/gui-three-node-06-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/interactive-smoke-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/manifest.json
+doc/design/mercaweave-multinode-regtest-artifacts/native-batch-summary.json
+doc/design/mercaweave-multinode-regtest-artifacts/native-final-summary.json
+doc/design/mercaweave-multinode-regtest-artifacts/qt-test-rebuild-receipt.json
+doc/design/mercaweave-multinode-regtest-artifacts/qt-widget-inspection.json
+doc/design/mercaweave-multinode-regtest-artifacts/repaired-native-results.json
+doc/design/mercaweave-multinode-regtest-artifacts/resources-06-summary.json
+doc/design/mercaweave-multinode-regtest-artifacts/results.json
+doc/design/mercaweave-multinode-regtest-artifacts/windows-qt-ci-error.txt
+doc/design/mercaweave-multinode-regtest-qualification.md
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/A-send-inactive-1000x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/B-dropdown-expanded-inactive.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/C-coin-control-v3-selection.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/D-send-active-fee-controls.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/D-send-active-grouped.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/E-unsupported-wallet.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-coins-list-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-coins-list-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-coins-list-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-coins-tree-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-coins-tree-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-coins-tree-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-dropdown-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-dropdown-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-dropdown-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-send-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-send-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/100-percent/H-send-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/A-send-inactive-1000x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/B-dropdown-expanded-inactive.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/C-coin-control-v3-selection.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/D-send-active-fee-controls.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/D-send-active-grouped.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/E-unsupported-wallet.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-coins-list-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-coins-list-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-coins-list-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-coins-tree-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-coins-tree-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-coins-tree-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-dropdown-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-dropdown-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-dropdown-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-send-1280x800.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-send-1366x768.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/125-percent/H-send-1920x1080.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/binary-identities.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/build-01-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/build-02-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/build-03-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/clean-native-three-node-results.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/final-integrity-check.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/final-lint-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/full-gui-125-percent/F-grouped-send-confirmation.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/full-gui-125-percent/F-stale-confirmation-invalidated.png
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/full-gui-125-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/full-gui-125-results.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/gui-followup-provenance.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/gui-probe-build-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/lint-01-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/manifest.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/native-clean-log-identity.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/native-clean-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/native-clean-summary.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/native-clean.log.gz
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/prior-evidence-preservation.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/qt-01-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/qt-assertion-summary.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/raw-log-lint-failure.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/scope-audit.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/starting-audit.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/visual-1_0-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/visual-1_0-results.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/visual-1_25-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/visual-1_25-results.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/wallet-01-receipt.json
+doc/design/mercaweave-preactivation-ci-ui-hardening-artifacts/windows-msvc-original-error.txt
+doc/design/mercaweave-preactivation-ci-ui-hardening.md
+doc/design/mercaweave-production-integration-gap-analysis.md
+doc/design/mercaweave-send-spending-modes.md
+doc/design/mercaweave-upgrade-activation.md
+doc/design/mercaweave-upgrade-build-and-approval.md
+doc/design/mercaweave-upgrade-wallet-compatibility.md
+doc/design/mercaweave-v0.1-automated-simulation.md
+doc/design/mercaweave-v0.1-ci-qualification.md
+doc/design/mercaweave-v0.1-consensus-readiness.md
+doc/design/mercaweave-v0.1-final-security-qualification.md
+doc/design/mercaweave-v0.1-full-integration-qualification.md
+doc/design/mercaweave-v0.1-isolated-consensus-integration.md
+doc/design/mercaweave-v0.1-production-path-integration.md
+doc/design/mercaweave-v0.1-qt-mining-integration.md
+doc/design/mercaweave-v0.1-security-qualification.md
+doc/design/mercaweave-v0.1-source-audit.md
+doc/design/mercaweave-v0.1-standalone-validation.md
+doc/design/mercaweave-v0.1-wallet-psbt-integration.md
+doc/man/bitcoin-wallet.1
+doc/man/mercatura-cli.1
+doc/man/mercatura-qt.1
+doc/man/mercaturad.1
+doc/managing-wallets.md
+doc/mercatura-conf.md
+doc/mercatura-testnet-v2-pq-draft.md
+doc/mercaweave-backup-recovery.md
+doc/mining/CUDA-WALLET-INTEGRATION.md
+doc/mining/native-m2-artifacts/mercaweave-functional.log
+doc/mining/native-m2-artifacts/wallet-consensus-regression-summary.txt
+doc/mining/native-m2-artifacts/wallet-regression-final-summary.txt
+doc/mining/native-m2-artifacts/wallet-unload-events.json
+doc/mining/native-m2-artifacts/wallet-unload-o3-events.json
+doc/mining/native-m2-artifacts/wallet-unload-o3-summary.json
+doc/mining/native-m2-artifacts/wallet-unload-summary.json
+doc/psbt.md
+doc/release-notes/mercatura-v1.0.3-stabilization.md
+doc/security/MERCATURA-2026-10-FOUNDER-FAST-FORWARD-HANDOFF.md
+doc/security/MERCATURA-2026-10-SECURITY-BACKPORT-FINAL-QUALIFICATION.md
+doc/security/MERCATURA-2026-10-UPSTREAM-SECURITY-BACKPORTS.md
+doc/security/mercatura-2026-10-upstream-security-backports.json
+doc/validation/MERCATURA-TESTNET-17000-PQ-REQUIRED-PRE-RELEASE.md
+src/test/data/bip341_wallet_vectors.json
+src/test/data/pq_p2p_candidate1.json
+src/test/data/pq_p2p_mldsa_acvp.json
+src/test/data/pq_p2p_packets.json
+src/test/data/pq_p2p_primitives.json
+src/test/fuzz/mercatura_pq_witness.cpp
+src/test/fuzz/pq_transport.cpp
+src/test/fuzz/psbt.cpp
+src/test/fuzz/rpc.cpp
+src/test/fuzz/util/wallet.h
+src/test/mercatura_controller_tests.cpp
+src/test/mercatura_emission_tests.cpp
+src/test/mercatura_fixedpoint_tests.cpp
+src/test/mercaweave/CMakeLists.txt
+src/test/mercaweave/README.md
+src/test/mercaweave/allocation_probe.cpp
+src/test/mercaweave/allocation_probe.h
+src/test/mercaweave/attack_tests.cpp
+src/test/mercaweave/auth_context.cpp
+src/test/mercaweave/auth_context.h
+src/test/mercaweave/bench.cpp
+src/test/mercaweave/benchmark-environment.json
+src/test/mercaweave/benchmarks.csv
+src/test/mercaweave/block_tests.cpp
+src/test/mercaweave/block_work.cpp
+src/test/mercaweave/block_work.h
+src/test/mercaweave/build_native_probe.py
+src/test/mercaweave/check_isolation.py
+src/test/mercaweave/check_node_isolation.py
+src/test/mercaweave/check_qt_isolation.py
+src/test/mercaweave/check_readiness_determinism.py
+src/test/mercaweave/check_wallet_isolation.py
+src/test/mercaweave/ci-artifacts/README.md
+src/test/mercaweave/ci-artifacts/baseline-jobs.json
+src/test/mercaweave/ci-artifacts/boundary-check.json
+src/test/mercaweave/ci-artifacts/decimal-control.txt
+src/test/mercaweave/ci-artifacts/domain-probe.json
+src/test/mercaweave/ci-artifacts/historical-preservation.json
+src/test/mercaweave/ci-artifacts/independent-vectors.json
+src/test/mercaweave/ci-artifacts/local-log-hashes.json
+src/test/mercaweave/ci-artifacts/local-qualification.json
+src/test/mercaweave/ci-artifacts/local-warning-review.json
+src/test/mercaweave/ci-artifacts/native-functional.csv
+src/test/mercaweave/ci-artifacts/qt-supplement.json
+src/test/mercaweave/ci-artifacts/repair-attempt-389.json
+src/test/mercaweave/ci-artifacts/reproduction-configurations.json
+src/test/mercaweave/ci-artifacts/source-ci-jobs.json
+src/test/mercaweave/ci-artifacts/source-ci-log-review.json
+src/test/mercaweave/ci-artifacts/source-ci-test-summary.json
+src/test/mercaweave/coin_view_probe.cpp
+src/test/mercaweave/context_fixtures.h
+src/test/mercaweave/context_tests.cpp
+src/test/mercaweave/crosscheck.py
+src/test/mercaweave/decimal_argument.h
+src/test/mercaweave/durable_tests.cpp
+src/test/mercaweave/durable_wallet.cpp
+src/test/mercaweave/durable_wallet.h
+src/test/mercaweave/final-security-artifacts/additional-commands.json
+src/test/mercaweave/final-security-artifacts/allocation-repro-before.txt
+src/test/mercaweave/final-security-artifacts/baseline-debug-ctest.txt
+src/test/mercaweave/final-security-artifacts/baseline-release-ctest.txt
+src/test/mercaweave/final-security-artifacts/baseline-sanitize-ctest.txt
+src/test/mercaweave/final-security-artifacts/boundary-audit.json
+src/test/mercaweave/final-security-artifacts/completion-repro-before.txt
+src/test/mercaweave/final-security-artifacts/conditional-unwind-controls.json
+src/test/mercaweave/final-security-artifacts/conditional-unwind-debug-original.txt
+src/test/mercaweave/final-security-artifacts/conditional-unwind-debug-safe.txt
+src/test/mercaweave/final-security-artifacts/conditional-unwind-sanitize-original.txt
+src/test/mercaweave/final-security-artifacts/conditional-unwind-sanitize-safe.txt
+src/test/mercaweave/final-security-artifacts/control-address-leak.txt
+src/test/mercaweave/final-security-artifacts/control-leak-leak.txt
+src/test/mercaweave/final-security-artifacts/control-thread-race.txt
+src/test/mercaweave/final-security-artifacts/final-debug-ctest.txt
+src/test/mercaweave/final-security-artifacts/final-release-ctest.txt
+src/test/mercaweave/final-security-artifacts/final-sanitize-ctest.txt
+src/test/mercaweave/final-security-artifacts/github-identity.json
+src/test/mercaweave/final-security-artifacts/hostile-stage-measurements.csv
+src/test/mercaweave/final-security-artifacts/hostile-stage-profiles.json
+src/test/mercaweave/final-security-artifacts/inactive-wallet-safety.json
+src/test/mercaweave/final-security-artifacts/independent-vectors.json
+src/test/mercaweave/final-security-artifacts/independent-vectors.jsonl
+src/test/mercaweave/final-security-artifacts/native-debug-build-commands.json
+src/test/mercaweave/final-security-artifacts/native-debug-summary.txt
+src/test/mercaweave/final-security-artifacts/native-functional-final-results.csv
+src/test/mercaweave/final-security-artifacts/native-mining-budget.json
+src/test/mercaweave/final-security-artifacts/native-mining-build-commands.json
+src/test/mercaweave/final-security-artifacts/native-mining-profile.json
+src/test/mercaweave/final-security-artifacts/native-mining-summary.txt
+src/test/mercaweave/final-security-artifacts/native-release-build-commands.json
+src/test/mercaweave/final-security-artifacts/native-release-summary.txt
+src/test/mercaweave/final-security-artifacts/native-sanitize-build-commands.json
+src/test/mercaweave/final-security-artifacts/native-sanitize-summary.txt
+src/test/mercaweave/final-security-artifacts/native-tsan-build-commands.json
+src/test/mercaweave/final-security-artifacts/native-tsan-summary.txt
+src/test/mercaweave/final-security-artifacts/publication-preflight.json
+src/test/mercaweave/final-security-artifacts/qualification-sanitize.txt
+src/test/mercaweave/final-security-artifacts/qualification.json
+src/test/mercaweave/final-security-artifacts/sanitizer-controls.json
+src/test/mercaweave/final-security-artifacts/sqlite-close-repro.txt
+src/test/mercaweave/final-security-artifacts/starting-state.json
+src/test/mercaweave/final-security-artifacts/text-normalization.json
+src/test/mercaweave/final-security-artifacts/tsan-build.json
+src/test/mercaweave/final-security-artifacts/unwind-probe-debug.txt
+src/test/mercaweave/fixtures.cpp
+src/test/mercaweave/fixtures.h
+src/test/mercaweave/full-integration-artifacts/active-native-parameters.json
+src/test/mercaweave/full-integration-artifacts/debug-workloads.csv
+src/test/mercaweave/full-integration-artifacts/qualification.json
+src/test/mercaweave/full-integration-artifacts/release-workloads.csv
+src/test/mercaweave/full-integration-artifacts/sanitize-workloads.csv
+src/test/mercaweave/inactive_control.cpp
+src/test/mercaweave/integration-artifacts/debug-benchmarks.csv
+src/test/mercaweave/integration-artifacts/debug-isolation.json
+src/test/mercaweave/integration-artifacts/leak-sanitizer.txt
+src/test/mercaweave/integration-artifacts/mercaweave_integration_tests.jsonl
+src/test/mercaweave/integration-artifacts/mercaweave_isolated_control.json
+src/test/mercaweave/integration-artifacts/mercaweave_normal_control.json
+src/test/mercaweave/integration-artifacts/mercaweave_tests.json
+src/test/mercaweave/integration-artifacts/qualification.json
+src/test/mercaweave/integration-artifacts/release-benchmarks.csv
+src/test/mercaweave/integration-artifacts/release-isolation.json
+src/test/mercaweave/integration-artifacts/sanitize-benchmarks.csv
+src/test/mercaweave/integration-artifacts/sanitize-isolation.json
+src/test/mercaweave/integration_bench.cpp
+src/test/mercaweave/integration_fixtures.h
+src/test/mercaweave/integration_tests.cpp
+src/test/mercaweave/isolated_validation.cpp
+src/test/mercaweave/isolated_validation.h
+src/test/mercaweave/malleability_tests.cpp
+src/test/mercaweave/measure_readiness.py
+src/test/mercaweave/mercaweave.cpp
+src/test/mercaweave/mercaweave.h
+src/test/mercaweave/mutation_seeds.h
+src/test/mercaweave/native_lifecycle.py
+src/test/mercaweave/native_tests.cpp
+src/test/mercaweave/native_v2.cpp
+src/test/mercaweave/native_v2.h
+src/test/mercaweave/node_bench.cpp
+src/test/mercaweave/node_tests.cpp
+src/test/mercaweave/node_validation.cpp
+src/test/mercaweave/node_validation.h
+src/test/mercaweave/parameter_probe.cpp
+src/test/mercaweave/parser_tests.cpp
+src/test/mercaweave/production-path-artifacts/boundary-audit.json
+src/test/mercaweave/production-path-artifacts/build-provenance.csv
+src/test/mercaweave/production-path-artifacts/context-scenarios.jsonl
+src/test/mercaweave/production-path-artifacts/environment.json
+src/test/mercaweave/production-path-artifacts/failed-attempts.csv
+src/test/mercaweave/production-path-artifacts/native-build-commands.json
+src/test/mercaweave/production-path-artifacts/native-debug-final-execution.json
+src/test/mercaweave/production-path-artifacts/native-debug-initial-execution.json
+src/test/mercaweave/production-path-artifacts/native-debug-mining-budget.json
+src/test/mercaweave/production-path-artifacts/native-release-mining-budget.json
+src/test/mercaweave/production-path-artifacts/native-sanitize-final-execution.json
+src/test/mercaweave/production-path-artifacts/native-sanitize-initial-execution.json
+src/test/mercaweave/production-path-artifacts/native-sanitize-mining-budget.json
+src/test/mercaweave/production-path-artifacts/native-scenarios.jsonl
+src/test/mercaweave/production-path-artifacts/profile-scenarios.jsonl
+src/test/mercaweave/production-path-artifacts/qualification.json
+src/test/mercaweave/production-path-artifacts/sanitizer-failure.txt
+src/test/mercaweave/production-path-artifacts/security-matrix.csv
+src/test/mercaweave/production_path/access.h
+src/test/mercaweave/production_path/audit.py
+src/test/mercaweave/production_path/build_native.py
+src/test/mercaweave/production_path/collect.py
+src/test/mercaweave/production_path/context_tests.cpp
+src/test/mercaweave/production_path/measure.py
+src/test/mercaweave/production_path/native_fixture.h
+src/test/mercaweave/production_path/native_tests.cpp
+src/test/mercaweave/production_path/run_native.py
+src/test/mercaweave/production_path/security_tests.cpp
+src/test/mercaweave/production_path/wallet_access.h
+src/test/mercaweave/production_path/wallet_tests.cpp
+src/test/mercaweave/psbt_tests.cpp
+src/test/mercaweave/qt_integration_tests.cpp
+src/test/mercaweave/qt_model_tests.cpp
+src/test/mercaweave/qt_qr_tests.cpp
+src/test/mercaweave/qt_wallet_bridge.cpp
+src/test/mercaweave/qt_wallet_bridge.h
+src/test/mercaweave/qualification_bench.cpp
+src/test/mercaweave/qualify_full_integration.py
+src/test/mercaweave/qualify_integration.py
+src/test/mercaweave/qualify_qt_mining.py
+src/test/mercaweave/qualify_wallet.py
+src/test/mercaweave/readiness-artifacts/block-benchmarks.csv
+src/test/mercaweave/readiness-artifacts/consensus-readiness-benchmarks.json
+src/test/mercaweave/readiness-artifacts/determinism-checks.json
+src/test/mercaweave/readiness-artifacts/invalid-workloads.csv
+src/test/mercaweave/readiness-artifacts/malleability-proof.jsonl
+src/test/mercaweave/readiness-artifacts/transaction-benchmarks.csv
+src/test/mercaweave/readiness_bench.cpp
+src/test/mercaweave/reference.py
+src/test/mercaweave/research_wallet.cpp
+src/test/mercaweave/research_wallet.h
+src/test/mercaweave/resource_qualification.py
+src/test/mercaweave/reward_planner.cpp
+src/test/mercaweave/reward_planner.h
+src/test/mercaweave/reward_tests.cpp
+src/test/mercaweave/security-benchmarks.csv
+src/test/mercaweave/security-benchmarks.json
+src/test/mercaweave/security_audit/README.md
+src/test/mercaweave/security_audit/allocation.cpp
+src/test/mercaweave/security_audit/allocation.h
+src/test/mercaweave/security_audit/boundary_audit.py
+src/test/mercaweave/security_audit/build_native.py
+src/test/mercaweave/security_audit/build_tsan.py
+src/test/mercaweave/security_audit/collect.py
+src/test/mercaweave/security_audit/conditional_unwind_probe.cpp
+src/test/mercaweave/security_audit/conditional_unwind_probe.py
+src/test/mercaweave/security_audit/finalize_report.py
+src/test/mercaweave/security_audit/inactive_wallet_safety.py
+src/test/mercaweave/security_audit/independent_vectors.py
+src/test/mercaweave/security_audit/inventory.py
+src/test/mercaweave/security_audit/measure_hostile.py
+src/test/mercaweave/security_audit/native_tests.cpp
+src/test/mercaweave/security_audit/publication_audit.py
+src/test/mercaweave/security_audit/run_native.py
+src/test/mercaweave/security_audit/tool_probe.cpp
+src/test/mercaweave/security_audit/tool_probes.py
+src/test/mercaweave/simulation-artifacts/build-provenance.json
+src/test/mercaweave/simulation-artifacts/failed-attempts.json
+src/test/mercaweave/simulation-artifacts/native-campaigns.json
+src/test/mercaweave/simulation-artifacts/native-summary.csv
+src/test/mercaweave/simulation-artifacts/preserved-evidence.json
+src/test/mercaweave/simulation-artifacts/regression.json
+src/test/mercaweave/simulation-artifacts/research-campaigns.json
+src/test/mercaweave/simulation-artifacts/research-debug.csv
+src/test/mercaweave/simulation-artifacts/research-release-repeat.csv
+src/test/mercaweave/simulation-artifacts/research-release.csv
+src/test/mercaweave/simulation-artifacts/research-sanitize.csv
+src/test/mercaweave/simulation-artifacts/research-seed11.csv
+src/test/mercaweave/simulation-artifacts/runner-controls.json
+src/test/mercaweave/simulation/__init__.py
+src/test/mercaweave/simulation/core.py
+src/test/mercaweave/simulation/lifecycle.py
+src/test/mercaweave/simulation/native.py
+src/test/mercaweave/simulation/research.cpp
+src/test/mercaweave/simulation/run.py
+src/test/mercaweave/simulation/summarize.py
+src/test/mercaweave/simulation/test_core.py
+src/test/mercaweave/tests.cpp
+src/test/mercaweave/vectors.json
+src/test/mercaweave/wallet-artifacts/debug-check_isolation.json
+src/test/mercaweave/wallet-artifacts/debug-check_wallet_isolation.json
+src/test/mercaweave/wallet-artifacts/debug-ctest.txt
+src/test/mercaweave/wallet-artifacts/debug-workloads.csv
+src/test/mercaweave/wallet-artifacts/mercaweave_integration_tests.jsonl
+src/test/mercaweave/wallet-artifacts/mercaweave_isolated_control.json
+src/test/mercaweave/wallet-artifacts/mercaweave_normal_control.json
+src/test/mercaweave/wallet-artifacts/mercaweave_psbt_tests.json
+src/test/mercaweave/wallet-artifacts/mercaweave_tests.json
+src/test/mercaweave/wallet-artifacts/mercaweave_wallet_tests.json
+src/test/mercaweave/wallet-artifacts/qualification.json
+src/test/mercaweave/wallet-artifacts/release-check_isolation.json
+src/test/mercaweave/wallet-artifacts/release-check_wallet_isolation.json
+src/test/mercaweave/wallet-artifacts/release-ctest.txt
+src/test/mercaweave/wallet-artifacts/release-workloads.csv
+src/test/mercaweave/wallet-artifacts/sanitize-check_isolation.json
+src/test/mercaweave/wallet-artifacts/sanitize-check_wallet_isolation.json
+src/test/mercaweave/wallet-artifacts/sanitize-ctest.txt
+src/test/mercaweave/wallet-artifacts/sanitize-workloads.csv
+src/test/mercaweave/wallet_bench.cpp
+src/test/mercaweave/wallet_fixtures.h
+src/test/mercaweave/wallet_funding.cpp
+src/test/mercaweave/wallet_funding.h
+src/test/mercaweave/wallet_primitive_probe.cpp
+src/test/mercaweave/wallet_psbt.cpp
+src/test/mercaweave/wallet_psbt.h
+src/test/mercaweave/wallet_seed_bridge.h
+src/test/mercaweave/wallet_tests.cpp
+src/test/mercaweave/work-order-02-baseline.csv
+src/test/mercaweave_activation_tests.cpp
+src/test/pq_assurance_tests.cpp
+src/test/pq_identity_tests.cpp
+src/test/pq_lifecycle_tests.cpp
+src/test/pq_p2p_tests.cpp
+src/test/pq_policy_tests.cpp
+src/test/pq_test_peer.cpp
+src/test/pq_transport_tests.cpp
+src/test/rpc_join_tests.cpp
+src/test/rpc_phase3b2_tests.cpp
+src/test/rpc_submitblock_tests.cpp
+src/test/rpc_tests.cpp
+src/test/util/pq_lifecycle.cpp
+src/test/util/pq_lifecycle.h
+test/functional/data/mercatura_mainnet_pow.json
+test/functional/data/rpc_bip67.json
+test/functional/data/rpc_decodescript.json
+test/functional/data/rpc_getblockstats.json
+test/functional/data/rpc_psbt.json
+test/functional/feature_framework_miniwallet.py
+test/functional/feature_mercatura_dgw_reindex.py
+test/functional/feature_pq_activation.py
+test/functional/feature_pq_b1_lifecycle.py
+test/functional/feature_pq_b3_assurance.py
+test/functional/feature_pq_discovery.py
+test/functional/feature_pq_required.py
+test/functional/feature_pq_transport.py
+test/functional/feature_pq_transport_negative.py
+test/functional/interface_rpc.py
+test/functional/mercatura_block_capacity.py
+test/functional/mercatura_chain_reorg.py
+test/functional/mercatura_classical_ownership_shutdown.py
+test/functional/mercatura_classical_payment_safety.py
+test/functional/mercatura_coinbase_maturity.py
+test/functional/mercatura_coinbase_subsidy.py
+test/functional/mercatura_coinbase_template.py
+test/functional/mercatura_dgw.py
+test/functional/mercatura_duplicate_inv.py
+test/functional/mercatura_emission_info.py
+test/functional/mercatura_fee_boundary.py
+test/functional/mercatura_fee_policy.py
+test/functional/mercatura_headers_lowwork.py
+test/functional/mercatura_headers_replay.py
+test/functional/mercatura_mercahash_pow.py
+test/functional/mercatura_mercahash_v2.py
+test/functional/mercatura_mercaweave.py
+test/functional/mercatura_mercaweave_custody.py
+test/functional/mercatura_mercaweave_multinode.py
+test/functional/mercatura_mercaweave_recovery.py
+test/functional/mercatura_mercaweave_rpc.py
+test/functional/mercatura_mining.py
+test/functional/mercatura_modified_fees.py
+test/functional/mercatura_network_identity.py
+test/functional/mercatura_p2p_propagation.py
+test/functional/mercatura_pq_address_enforcement.py
+test/functional/mercatura_pq_auth_commitments.py
+test/functional/mercatura_pq_batching.py
+test/functional/mercatura_pq_capacity.py
+test/functional/mercatura_pq_invalid_auth.py
+test/functional/mercatura_pq_many_input_selection.py
+test/functional/mercatura_pq_mempool_persistence.py
+test/functional/mercatura_pq_multi_input.py
+test/functional/mercatura_pq_p2p_malformed.py
+test/functional/mercatura_pq_package.py
+test/functional/mercatura_pq_prevout_amount.py
+test/functional/mercatura_pq_psbt.py
+test/functional/mercatura_pq_rbf.py
+test/functional/mercatura_pq_reorg.py
+test/functional/mercatura_pq_rescan.py
+test/functional/mercatura_pq_send_receive.py
+test/functional/mercatura_recipient_totals.py
+test/functional/mercatura_reindex.py
+test/functional/mercatura_rpc_phase2.py
+test/functional/mercatura_rpc_phase3b2.py
+test/functional/mercatura_rpc_phase3b3.py
+test/functional/mercatura_rpc_phase3b4.py
+test/functional/mercatura_rpc_recovery_prune.py
+test/functional/mercatura_rpc_resources.py
+test/functional/mercatura_smoke.py
+test/functional/mercatura_solo_native.py
+test/functional/mercatura_spending_modes.py
+test/functional/mercatura_storage_recovery.py
+test/functional/mercatura_testnet_capacity.py
+test/functional/mercatura_testnet_identity.py
+test/functional/mercatura_three_node_pq.py
+test/functional/mercatura_undo_limits.py
+test/functional/mercatura_wallet_backup_restore.py
+test/functional/mercatura_wallet_encryption.py
+test/functional/mercatura_wallet_encryption_persistence.py
+test/functional/mercatura_wallet_historical_recovery.py
+test/functional/mercatura_wallet_persistence.py
+test/functional/mercatura_walletnotify.py
+test/functional/mercatura_witness_resource.py
+test/functional/mercaweave_gui_probe.cpp
+test/functional/rpc_bind.py
+test/functional/rpc_blockchain.py
+test/functional/rpc_createmultisig.py
+test/functional/rpc_decodescript.py
+test/functional/rpc_deprecated.py
+test/functional/rpc_deriveaddresses.py
+test/functional/rpc_dumptxoutset.py
+test/functional/rpc_estimatefee.py
+test/functional/rpc_generate.py
+test/functional/rpc_getblockfilter.py
+test/functional/rpc_getblockfrompeer.py
+test/functional/rpc_getblockstats.py
+test/functional/rpc_getchaintips.py
+test/functional/rpc_getdescriptoractivity.py
+test/functional/rpc_getdescriptorinfo.py
+test/functional/rpc_gettxspendingprevout.py
+test/functional/rpc_help.py
+test/functional/rpc_invalid_address_message.py
+test/functional/rpc_invalidateblock.py
+test/functional/rpc_misc.py
+test/functional/rpc_named_arguments.py
+test/functional/rpc_net.py
+test/functional/rpc_orphans.py
+test/functional/rpc_packages.py
+test/functional/rpc_preciousblock.py
+test/functional/rpc_psbt.py
+test/functional/rpc_rawtransaction.py
+test/functional/rpc_scanblocks.py
+test/functional/rpc_scantxoutset.py
+test/functional/rpc_setban.py
+test/functional/rpc_signer.py
+test/functional/rpc_signmessagewithprivkey.py
+test/functional/rpc_signrawtransactionwithkey.py
+test/functional/rpc_txoutproof.py
+test/functional/rpc_uptime.py
+test/functional/rpc_users.py
+test/functional/rpc_validateaddress.py
+test/functional/rpc_whitelist.py
+test/functional/test_framework/pq_lab_proxy.py
+test/functional/test_framework/pq_test_peer.py
+test/functional/test_framework/psbt.py
+test/functional/test_framework/test_pq_lab_cleanup.py
+test/functional/test_framework/wallet.py
+test/functional/test_framework/wallet_util.py
+test/functional/tool_rpcauth.py
+test/functional/tool_wallet.py
+test/functional/wallet_abandonconflict.py
+test/functional/wallet_address_types.py
+test/functional/wallet_anchor.py
+test/functional/wallet_assumeutxo.py
+test/functional/wallet_avoid_mixing_output_types.py
+test/functional/wallet_avoidreuse.py
+test/functional/wallet_backup.py
+test/functional/wallet_backwards_compatibility.py
+test/functional/wallet_balance.py
+test/functional/wallet_basic.py
+test/functional/wallet_blank.py
+test/functional/wallet_bumpfee.py
+test/functional/wallet_change_address.py
+test/functional/wallet_coinbase_category.py
+test/functional/wallet_conflicts.py
+test/functional/wallet_create_tx.py
+test/functional/wallet_createwallet.py
+test/functional/wallet_createwalletdescriptor.py
+test/functional/wallet_crosschain.py
+test/functional/wallet_descriptor.py
+test/functional/wallet_disable.py
+test/functional/wallet_encryption.py
+test/functional/wallet_fallbackfee.py
+test/functional/wallet_fast_rescan.py
+test/functional/wallet_fundrawtransaction.py
+test/functional/wallet_gethdkeys.py
+test/functional/wallet_groups.py
+test/functional/wallet_hd.py
+test/functional/wallet_importdescriptors.py
+test/functional/wallet_importprunedfunds.py
+test/functional/wallet_keypool.py
+test/functional/wallet_keypool_topup.py
+test/functional/wallet_labels.py
+test/functional/wallet_listdescriptors.py
+test/functional/wallet_listreceivedby.py
+test/functional/wallet_listsinceblock.py
+test/functional/wallet_listtransactions.py
+test/functional/wallet_mercatura_encryption_transition.py
+test/functional/wallet_mercatura_pq.py
+test/functional/wallet_mercatura_pq_backup.py
+test/functional/wallet_mercatura_pq_encryption.py
+test/functional/wallet_mercatura_pq_portable.py
+test/functional/wallet_migration.py
+test/functional/wallet_miniscript.py
+test/functional/wallet_miniscript_decaying_multisig_descriptor_psbt.py
+test/functional/wallet_multisig_descriptor_psbt.py
+test/functional/wallet_multiwallet.py
+test/functional/wallet_musig.py
+test/functional/wallet_orphanedreward.py
+test/functional/wallet_pqgroup_migration.py
+test/functional/wallet_reindex.py
+test/functional/wallet_reorgsrestore.py
+test/functional/wallet_rescan_unconfirmed.py
+test/functional/wallet_resendwallettransactions.py
+test/functional/wallet_send.py
+test/functional/wallet_sendall.py
+test/functional/wallet_sendmany.py
+test/functional/wallet_signer.py
+test/functional/wallet_signmessagewithaddress.py
+test/functional/wallet_signrawtransactionwithwallet.py
+test/functional/wallet_simulaterawtx.py
+test/functional/wallet_spend_unconfirmed.py
+test/functional/wallet_startup.py
+test/functional/wallet_taproot.py
+test/functional/wallet_timelock.py
+test/functional/wallet_transactiontime_rescan.py
+test/functional/wallet_txn_clone.py
+test/functional/wallet_txn_doublespend.py
+test/functional/wallet_v3_txs.py
+
+## RPC registration and declarations
+
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:254:static RPCHelpMan getblockcount()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:256:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:267:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:276:static RPCHelpMan getbestblockhash()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:278:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:288:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:297:static RPCHelpMan waitfornewblock()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:299:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:318:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:356:static RPCHelpMan waitforblock()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:358:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:377:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:417:static RPCHelpMan waitforblockheight()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:419:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:439:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:480:static RPCHelpMan syncwithvalidationinterfacequeue()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:482:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:491:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:500:static RPCHelpMan getdifficulty()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:502:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:512:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:648:static RPCHelpMan getemissioninfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:650:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:709:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:725:static RPCHelpMan getblockfrompeer()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:727:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:746:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:780:static RPCHelpMan getblockhash()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:782:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:794:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:810:static RPCHelpMan getblockheader()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:812:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:848:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:972:static RPCHelpMan getblock()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:974:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1051:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1120:static RPCHelpMan pruneblockchain()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1122:    return RPCHelpMan{"pruneblockchain",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1135:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1222:static RPCHelpMan gettxoutsetinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1224:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1276:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1394:static RPCHelpMan gettxout()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1396:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1428:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1474:static RPCHelpMan verifychain()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1476:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1490:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1576:RPCHelpMan getblockchaininfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1578:    return RPCHelpMan{"getblockchaininfo",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1615:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1701:RPCHelpMan getdeploymentinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1703:    return RPCHelpMan{"getdeploymentinfo",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1721:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1768:static RPCHelpMan getchaintips()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1770:    return RPCHelpMan{"getchaintips",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1793:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1866:static RPCHelpMan preciousblock()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1868:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1881:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1928:static RPCHelpMan invalidateblock()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1930:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1941:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1973:static RPCHelpMan reconsiderblock()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1975:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1987:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:1999:static RPCHelpMan getchaintxstats()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2001:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2030:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2175:static RPCHelpMan getblockstats()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2177:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2244:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2543:static RPCHelpMan scantxoutset()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2548:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2605:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2758:static RPCHelpMan scanblocks()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2760:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2801:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2947:static RPCHelpMan getdescriptoractivity()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2949:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:2997:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3183:static RPCHelpMan getblockfilter()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3185:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3202:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3301:static RPCHelpMan dumptxoutset()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3303:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3336:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3592:static RPCHelpMan loadtxoutset()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3594:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3628:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3686:static RPCHelpMan getchainstates()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3688:return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3702:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/blockchain.cpp:3746:void RegisterBlockchainRPCCommands(CRPCTable& t)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/external_signer.cpp:20:static RPCHelpMan enumeratesigners()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/external_signer.cpp:22:    return RPCHelpMan{"enumeratesigners",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/external_signer.cpp:43:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/external_signer.cpp:68:void RegisterSignerRPCCommands(CRPCTable& t)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/fees.cpp:32:static RPCHelpMan estimatesmartfee()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/fees.cpp:34:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/fees.cpp:63:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/fees.cpp:97:static RPCHelpMan estimaterawfee()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/fees.cpp:99:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/fees.cpp:152:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/fees.cpp:218:void RegisterFeeRPCCommands(CRPCTable& t)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:48:static RPCHelpMan sendrawtransaction()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:50:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:91:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:144:static RPCHelpMan getprivatebroadcastinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:146:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:176:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:209:static RPCHelpMan abortprivatebroadcast()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:211:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:237:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:264:static RPCHelpMan testmempoolaccept()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:266:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:325:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:634:static RPCHelpMan getmempoolfeeratediagram()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:636:    return RPCHelpMan{"getmempoolfeeratediagram",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:657:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:677:static RPCHelpMan getrawmempool()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:679:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:712:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:728:static RPCHelpMan getmempoolancestors()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:730:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:751:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:789:static RPCHelpMan getmempooldescendants()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:791:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:812:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:854:static RPCHelpMan getmempoolcluster()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:856:    return RPCHelpMan{"getmempoolcluster",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:867:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:889:static RPCHelpMan getmempoolentry()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:891:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:903:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:922:static RPCHelpMan gettxspendingprevout()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:924:    return RPCHelpMan{"gettxspendingprevout",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:962:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1082:static RPCHelpMan getmempoolinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1084:    return RPCHelpMan{"getmempoolinfo",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1111:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1118:static RPCHelpMan importmempool()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1120:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1148:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue {
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1179:static RPCHelpMan savemempool()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1181:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1194:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1248:static RPCHelpMan getorphantxs()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1250:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1284:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1317:static RPCHelpMan submitpackage()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1319:    return RPCHelpMan{"submitpackage",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1373:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mempool.cpp:1532:void RegisterMempoolRPCCommands(CRPCTable& t)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:116:static RPCHelpMan getnetworkhashps()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:118:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:133:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:273:static uint64_t GetGenerateMaxTries(const RPCHelpMan& self)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:284:static RPCHelpMan generatetodescriptor()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:286:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:302:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:322:static RPCHelpMan generate()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:324:    return RPCHelpMan{"generate", "has been replaced by the -generate cli option. Refer to -help for more information.", {}, {}, RPCExamples{""}, [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue {
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:329:static RPCHelpMan generatetoaddress()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:331:    return RPCHelpMan{"generatetoaddress",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:349:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:370:static RPCHelpMan generateblock()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:372:    return RPCHelpMan{"generateblock",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:396:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:488:static RPCHelpMan solvemercaturablock()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:490:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:506:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:537:static RPCHelpMan getmininginfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:539:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:581:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:631:static RPCHelpMan prioritisetransaction()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:633:    return RPCHelpMan{"prioritisetransaction",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:650:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:680:static RPCHelpMan getprioritisedtransactions()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:682:    return RPCHelpMan{"getprioritisedtransactions",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:699:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:776:static RPCHelpMan getblocktemplate()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:778:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:878:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:1239:static RPCHelpMan submitblock()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:1242:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:1258:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:1297:static RPCHelpMan submitheader()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:1299:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:1312:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/mining.cpp:1337:void RegisterMiningRPCCommands(CRPCTable& t)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:64:static RPCHelpMan getconnectioncount()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:66:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:77:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:87:static RPCHelpMan ping()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:89:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:100:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:124:static RPCHelpMan getpeerinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:126:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:216:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:336:static RPCHelpMan addnode()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:338:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:356:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:409:static RPCHelpMan addconnection()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:411:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:429:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:475:static RPCHelpMan disconnectnode()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:477:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:493:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:521:static RPCHelpMan getaddednodeinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:523:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:552:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:595:static RPCHelpMan getnettotals()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:597:    return RPCHelpMan{"getnettotals",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:622:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:684:static RPCHelpMan getnetworkinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:686:    return RPCHelpMan{"getnetworkinfo",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:769:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:839:static RPCHelpMan setban()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:841:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:856:        [&](const RPCHelpMan& help, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:919:static RPCHelpMan listbanned()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:921:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:940:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:967:static RPCHelpMan clearbanned()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:969:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:978:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:989:static RPCHelpMan setnetworkactive()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:991:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:999:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1011:static RPCHelpMan getnodeaddresses()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1013:    return RPCHelpMan{"getnodeaddresses",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1041:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1072:static RPCHelpMan addpeeraddress()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1074:    return RPCHelpMan{"addpeeraddress",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1092:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1132:static RPCHelpMan sendmsgtopeer()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1134:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1147:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue {
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1180:static RPCHelpMan getaddrmaninfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1182:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1196:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue {
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1256:static RPCHelpMan getrawaddrman()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1258:    return RPCHelpMan{"getrawaddrman",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1283:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue {
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/net.cpp:1296:void RegisterNetRPCCommands(CRPCTable& t)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:39:static RPCHelpMan setmocktime()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:41:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:50:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:80:static RPCHelpMan mockscheduler()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:82:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:90:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:145:static RPCHelpMan getmemoryinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:150:    return RPCHelpMan{"getmemoryinfo",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:180:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:218:static RPCHelpMan logging()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:220:    return RPCHelpMan{"logging",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:250:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:277:static RPCHelpMan echo(const std::string& name)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:279:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:299:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:310:static RPCHelpMan echo() { return echo("echo"); }
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:311:static RPCHelpMan echojson() { return echo("echojson"); }
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:313:static RPCHelpMan echoipc()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:315:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:323:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue {
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:363:static RPCHelpMan getindexinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:365:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:388:                [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/node.cpp:414:void RegisterNodeRPCCommands(CRPCTable& t)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:29:static RPCHelpMan validateaddress()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:31:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:58:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:89:static RPCHelpMan createmultisig()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:91:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:121:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:166:static RPCHelpMan getdescriptorinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:170:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:195:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:258:static RPCHelpMan deriveaddresses()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:262:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:302:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/output_script.cpp:344:void RegisterOutputScriptRPCCommands(CRPCTable& t)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:218:static RPCHelpMan getrawtransaction()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:220:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:284:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:379:static RPCHelpMan createrawtransaction()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:381:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:398:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:411:static RPCHelpMan decoderawtransaction()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:413:    return RPCHelpMan{"decoderawtransaction",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:433:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:452:static RPCHelpMan decodescript()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:454:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:485:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:591:static RPCHelpMan combinerawtransaction()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:593:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:613:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:709:static RPCHelpMan signrawtransactionwithkey()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:711:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:775:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1051:static RPCHelpMan decodepsbt()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1053:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1098:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1577:static RPCHelpMan combinepsbt()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1579:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1596:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1630:static RPCHelpMan finalizepsbt()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1632:    return RPCHelpMan{"finalizepsbt",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1653:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1691:static RPCHelpMan createpsbt()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1693:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1706:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1734:static RPCHelpMan converttopsbt()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1736:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1761:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1802:static RPCHelpMan utxoupdatepsbt()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1804:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1823:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1849:static RPCHelpMan joinpsbts()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1851:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:1867:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:2014:static RPCHelpMan analyzepsbt()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:2016:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:2063:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:2144:RPCHelpMan descriptorprocesspsbt()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:2146:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:2185:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/rawtransaction.cpp:2238:void RegisterRawTransactionRPCCommands(CRPCTable& t)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:14:void RegisterBlockchainRPCCommands(CRPCTable &tableRPC);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:15:void RegisterFeeRPCCommands(CRPCTable&);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:16:void RegisterMempoolRPCCommands(CRPCTable&);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:17:void RegisterMiningRPCCommands(CRPCTable &tableRPC);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:18:void RegisterNodeRPCCommands(CRPCTable&);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:19:void RegisterNetRPCCommands(CRPCTable&);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:20:void RegisterOutputScriptRPCCommands(CRPCTable&);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:21:void RegisterRawTransactionRPCCommands(CRPCTable &tableRPC);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:22:void RegisterSignMessageRPCCommands(CRPCTable&);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:23:void RegisterSignerRPCCommands(CRPCTable &tableRPC);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:24:void RegisterTxoutProofRPCCommands(CRPCTable&);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:26:static inline void RegisterAllCoreRPCCommands(CRPCTable &t)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:28:    RegisterBlockchainRPCCommands(t);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:29:    RegisterFeeRPCCommands(t);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:30:    RegisterMempoolRPCCommands(t);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:31:    RegisterMiningRPCCommands(t);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:32:    RegisterNodeRPCCommands(t);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:33:    RegisterNetRPCCommands(t);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:34:    RegisterOutputScriptRPCCommands(t);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:35:    RegisterRawTransactionRPCCommands(t);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:36:    RegisterSignMessageRPCCommands(t);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:38:    RegisterSignerRPCCommands(t);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/register.h:40:    RegisterTxoutProofRPCCommands(t);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.cpp:119:static RPCHelpMan help()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.cpp:121:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.cpp:132:        [&](const RPCHelpMan& self, const JSONRPCRequest& jsonRequest) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.cpp:145:static RPCHelpMan stop()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.cpp:148:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.cpp:159:        [&](const RPCHelpMan& self, const JSONRPCRequest& jsonRequest) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.cpp:172:static RPCHelpMan uptime()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.cpp:174:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.cpp:185:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.cpp:192:static RPCHelpMan getrpcinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.cpp:194:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.cpp:215:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/server.h:39:typedef RPCHelpMan (*RpcMethodFnType)();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/signmessage.cpp:17:static RPCHelpMan verifymessage()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/signmessage.cpp:19:    return RPCHelpMan{"verifymessage",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/signmessage.cpp:39:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/signmessage.cpp:62:static RPCHelpMan signmessagewithprivkey()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/signmessage.cpp:64:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/signmessage.cpp:82:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/signmessage.cpp:103:void RegisterSignMessageRPCCommands(CRPCTable& t)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/txoutproof.cpp:23:static RPCHelpMan gettxoutproof()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/txoutproof.cpp:25:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/txoutproof.cpp:44:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/txoutproof.cpp:129:static RPCHelpMan verifytxoutproof()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/txoutproof.cpp:131:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/txoutproof.cpp:145:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/txoutproof.cpp:180:void RegisterTxoutProofRPCCommands(CRPCTable& t)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.cpp:555:RPCHelpMan::RPCHelpMan(std::string name, std::string description, std::vector<RPCArg> args, RPCResults results, RPCExamples examples)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.cpp:556:    : RPCHelpMan{std::move(name), std::move(description), std::move(args), std::move(results), std::move(examples), nullptr} {}
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.cpp:558:RPCHelpMan::RPCHelpMan(std::string name, std::string description, std::vector<RPCArg> args, RPCResults results, RPCExamples examples, RPCMethodImpl fun)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.cpp:645:UniValue RPCHelpMan::HandleRequest(const JSONRPCRequest& request) const
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.cpp:719:    ret_type RPCHelpMan::ArgValue<ret_type>(size_t i) const \
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.cpp:743:bool RPCHelpMan::IsValidNumArgs(size_t num_args) const
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.cpp:755:std::vector<std::pair<std::string, bool>> RPCHelpMan::GetArgNames() const
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.cpp:770:size_t RPCHelpMan::GetParamIndex(std::string_view key) const
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.cpp:780:std::string RPCHelpMan::ToString() const
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.cpp:843:UniValue RPCHelpMan::GetArgMap() const
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.h:418:class RPCHelpMan
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.h:421:    RPCHelpMan(std::string name, std::string description, std::vector<RPCArg> args, RPCResults results, RPCExamples examples);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.h:422:    using RPCMethodImpl = std::function<UniValue(const RPCHelpMan&, const JSONRPCRequest&)>;
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/rpc/util.h:423:    RPCHelpMan(std::string name, std::string description, std::vector<RPCArg> args, RPCResults results, RPCExamples examples, RPCMethodImpl fun);
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:24:RPCHelpMan getnewmercaweaveaddress()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:26:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:37:        [&](const RPCHelpMan&, const JSONRPCRequest& request) -> UniValue {
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:53:RPCHelpMan getnewaddress()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:55:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:71:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:113:RPCHelpMan getrawchangeaddress()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:115:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:129:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:168:RPCHelpMan setlabel()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:170:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:182:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:207:RPCHelpMan listaddressgroupings()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:209:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:233:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:268:RPCHelpMan keypoolrefill()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:270:    return RPCHelpMan{"keypoolrefill",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:282:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:419:RPCHelpMan getaddressinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:421:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:484:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:595:RPCHelpMan getaddressesbylabel()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:597:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:616:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:656:RPCHelpMan listlabels()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:658:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:680:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:713:RPCHelpMan walletdisplayaddress()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:715:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/addresses.cpp:728:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:41:RPCHelpMan importprunedfunds()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:43:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:52:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:104:RPCHelpMan removeprunedfunds()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:106:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:118:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:312:RPCHelpMan importdescriptors()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:314:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:366:        [&](const RPCHelpMan& self, const JSONRPCRequest& main_request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:474:RPCHelpMan listdescriptors()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:476:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:504:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:585:RPCHelpMan exportpqseed()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:587:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:614:        [&](const RPCHelpMan& self,
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:655:RPCHelpMan importpqseed()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:657:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:685:        [&](const RPCHelpMan& self,
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:732:RPCHelpMan exportpqprivkey()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:734:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:761:        [&](const RPCHelpMan& self,
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:818:RPCHelpMan importpqprivkey()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:820:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:851:        [&](const RPCHelpMan& self,
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:898:RPCHelpMan exportmercaweave()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:900:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:924:        [&](const RPCHelpMan&, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:962:RPCHelpMan importmercaweave()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:964:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:993:        [&](const RPCHelpMan&, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:1035:RPCHelpMan extendpqrecoveryrange()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:1037:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:1063:        [&](const RPCHelpMan& self,
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:1105:RPCHelpMan backupwallet()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:1107:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:1119:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:1141:RPCHelpMan restorewallet()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:1143:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/backup.cpp:1170:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:82:RPCHelpMan getreceivedbyaddress()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:84:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:107:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:124:RPCHelpMan getreceivedbylabel()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:126:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:149:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:166:RPCHelpMan getbalance()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:168:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:190:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:217:RPCHelpMan lockunspent()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:219:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:261:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:350:RPCHelpMan listlockunspent()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:352:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:379:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:404:RPCHelpMan getbalances()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:406:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:426:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:460:RPCHelpMan listunspent()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:462:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/coins.cpp:524:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/encrypt.cpp:13:RPCHelpMan walletpassphrase()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/encrypt.cpp:15:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/encrypt.cpp:35:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/encrypt.cpp:121:RPCHelpMan walletpassphrasechange()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/encrypt.cpp:123:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/encrypt.cpp:135:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/encrypt.cpp:184:RPCHelpMan walletlock()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/encrypt.cpp:186:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/encrypt.cpp:203:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/encrypt.cpp:227:RPCHelpMan encryptwallet()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/encrypt.cpp:229:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/encrypt.cpp:257:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/signmessage.cpp:14:RPCHelpMan signmessage()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/signmessage.cpp:16:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/signmessage.cpp:37:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:238:RPCHelpMan sendtoaddress()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:240:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:288:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:336:RPCHelpMan sendmany()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:338:    return RPCHelpMan{"sendmany",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:392:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:714:RPCHelpMan fundrawtransaction()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:716:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:808:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:850:RPCHelpMan signrawtransactionwithwallet()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:852:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:909:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:969:static RPCHelpMan bumpfee_helper(std::string method_name)
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:974:    return RPCHelpMan{method_name,
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1039:        [want_psbt](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1175:RPCHelpMan bumpfee() { return bumpfee_helper("bumpfee"); }
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1176:RPCHelpMan psbtbumpfee() { return bumpfee_helper("psbtbumpfee"); }
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1178:RPCHelpMan send()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1180:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1264:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1303:RPCHelpMan sendall()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1305:    return RPCHelpMan{"sendall",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1378:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1596:RPCHelpMan walletprocesspsbt()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1598:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1628:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1682:RPCHelpMan walletcreatefundedpsbt()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1684:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/spend.cpp:1762:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:192:RPCHelpMan listreceivedbyaddress()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:194:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:227:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:245:RPCHelpMan listreceivedbylabel()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:247:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:272:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:418:RPCHelpMan listtransactions()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:420:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:468:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:526:RPCHelpMan listsinceblock()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:528:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:579:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:666:RPCHelpMan gettransaction()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:668:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:722:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:783:RPCHelpMan abandontransaction()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:785:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:800:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:825:RPCHelpMan rescanblockchain()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:827:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:848:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:1001:RPCHelpMan abortrescan()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:1003:    return RPCHelpMan{"abortrescan",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/transactions.cpp:1016:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:35:static RPCHelpMan getwalletinfo()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:37:    return RPCHelpMan{"getwalletinfo",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:101:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:215:static RPCHelpMan listwalletdir()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:217:    return RPCHelpMan{"listwalletdir",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:240:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:261:static RPCHelpMan listwallets()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:263:    return RPCHelpMan{"listwallets",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:277:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:292:static RPCHelpMan loadwallet()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:294:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:324:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:357:static RPCHelpMan setwalletflag()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:364:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:383:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:425:static RPCHelpMan createwallet()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:427:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:456:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:513:static RPCHelpMan unloadwallet()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:515:    return RPCHelpMan{"unloadwallet",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:532:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:568:RPCHelpMan simulaterawtransaction()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:570:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:595:    [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:697:static RPCHelpMan migratewallet()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:699:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:725:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:756:RPCHelpMan gethdkeys()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:758:    return RPCHelpMan{
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:787:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:864:static RPCHelpMan createwalletdescriptor()
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:866:    return RPCHelpMan{"createwalletdescriptor",
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:889:        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:963:RPCHelpMan getaddressinfo();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:964:RPCHelpMan getnewaddress();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:965:RPCHelpMan getnewmercaweaveaddress();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:966:RPCHelpMan getrawchangeaddress();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:967:RPCHelpMan setlabel();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:968:RPCHelpMan listaddressgroupings();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:969:RPCHelpMan keypoolrefill();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:970:RPCHelpMan getaddressesbylabel();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:971:RPCHelpMan listlabels();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:973:RPCHelpMan walletdisplayaddress();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:977:RPCHelpMan importprunedfunds();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:978:RPCHelpMan removeprunedfunds();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:979:RPCHelpMan importdescriptors();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:980:RPCHelpMan listdescriptors();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:981:RPCHelpMan backupwallet();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:982:RPCHelpMan exportpqseed();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:983:RPCHelpMan importpqseed();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:984:RPCHelpMan exportpqprivkey();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:985:RPCHelpMan importpqprivkey();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:986:RPCHelpMan exportmercaweave();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:987:RPCHelpMan importmercaweave();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:988:RPCHelpMan extendpqrecoveryrange();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:989:RPCHelpMan restorewallet();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:992:RPCHelpMan getreceivedbyaddress();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:993:RPCHelpMan getreceivedbylabel();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:994:RPCHelpMan getbalance();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:995:RPCHelpMan lockunspent();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:996:RPCHelpMan listlockunspent();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:997:RPCHelpMan getbalances();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:998:RPCHelpMan listunspent();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1001:RPCHelpMan walletpassphrase();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1002:RPCHelpMan walletpassphrasechange();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1003:RPCHelpMan walletlock();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1004:RPCHelpMan encryptwallet();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1007:RPCHelpMan sendtoaddress();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1008:RPCHelpMan sendmany();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1009:RPCHelpMan fundrawtransaction();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1010:RPCHelpMan bumpfee();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1011:RPCHelpMan psbtbumpfee();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1012:RPCHelpMan send();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1013:RPCHelpMan sendall();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1014:RPCHelpMan walletprocesspsbt();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1015:RPCHelpMan walletcreatefundedpsbt();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1016:RPCHelpMan signrawtransactionwithwallet();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1019:RPCHelpMan signmessage();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1022:RPCHelpMan listreceivedbyaddress();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1023:RPCHelpMan listreceivedbylabel();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1024:RPCHelpMan listtransactions();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1025:RPCHelpMan listsinceblock();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1026:RPCHelpMan gettransaction();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1027:RPCHelpMan abandontransaction();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1028:RPCHelpMan rescanblockchain();
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd:src/wallet/rpc/wallet.cpp:1029:RPCHelpMan abortrescan();

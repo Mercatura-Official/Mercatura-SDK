@@ -1,0 +1,1836 @@
+{
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "source_files_examined": 90,
+  "registration_tables": 14,
+  "registration_entries": 180,
+  "categories": {
+    "blockchain": 39,
+    "control": 6,
+    "hidden": 20,
+    "mining": 7,
+    "network": 14,
+    "rawtransactions": 21,
+    "signer": 1,
+    "util": 8,
+    "wallet": 63,
+    "zmq": 1
+  },
+  "missing_expected_handlers": [],
+  "unparsed_entries": [],
+  "commands": [
+    {
+      "category": "blockchain",
+      "handler": "dumptxoutset",
+      "candidate_rpc_name": "dumptxoutset",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3771,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getbestblockhash",
+      "candidate_rpc_name": "getbestblockhash",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3752,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getblock",
+      "candidate_rpc_name": "getblock",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3754,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getblockchaininfo",
+      "candidate_rpc_name": "getblockchaininfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3749,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getblockcount",
+      "candidate_rpc_name": "getblockcount",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3753,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getblockfilter",
+      "candidate_rpc_name": "getblockfilter",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3770,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getblockfrompeer",
+      "candidate_rpc_name": "getblockfrompeer",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3755,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getblockhash",
+      "candidate_rpc_name": "getblockhash",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3756,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getblockheader",
+      "candidate_rpc_name": "getblockheader",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3757,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getblockstats",
+      "candidate_rpc_name": "getblockstats",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3751,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getchainstates",
+      "candidate_rpc_name": "getchainstates",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3773,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getchaintips",
+      "candidate_rpc_name": "getchaintips",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3758,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getchaintxstats",
+      "candidate_rpc_name": "getchaintxstats",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3750,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getdeploymentinfo",
+      "candidate_rpc_name": "getdeploymentinfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3761,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getdescriptoractivity",
+      "candidate_rpc_name": "getdescriptoractivity",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3769,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getdifficulty",
+      "candidate_rpc_name": "getdifficulty",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3759,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getemissioninfo",
+      "candidate_rpc_name": "getemissioninfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3760,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getmempoolancestors",
+      "candidate_rpc_name": "getmempoolancestors",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1539,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getmempoolcluster",
+      "candidate_rpc_name": "getmempoolcluster",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1542,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getmempooldescendants",
+      "candidate_rpc_name": "getmempooldescendants",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1540,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getmempoolentry",
+      "candidate_rpc_name": "getmempoolentry",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1541,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getmempoolinfo",
+      "candidate_rpc_name": "getmempoolinfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1544,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "getrawmempool",
+      "candidate_rpc_name": "getrawmempool",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1546,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "gettxout",
+      "candidate_rpc_name": "gettxout",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3762,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "gettxoutproof",
+      "candidate_rpc_name": "gettxoutproof",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/txoutproof.cpp",
+      "line": 183,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "gettxoutsetinfo",
+      "candidate_rpc_name": "gettxoutsetinfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3763,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "gettxspendingprevout",
+      "candidate_rpc_name": "gettxspendingprevout",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1543,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "importmempool",
+      "candidate_rpc_name": "importmempool",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1547,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "loadtxoutset",
+      "candidate_rpc_name": "loadtxoutset",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3772,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "preciousblock",
+      "candidate_rpc_name": "preciousblock",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3766,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "pruneblockchain",
+      "candidate_rpc_name": "pruneblockchain",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3764,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "savemempool",
+      "candidate_rpc_name": "savemempool",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1548,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "scanblocks",
+      "candidate_rpc_name": "scanblocks",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3768,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "scantxoutset",
+      "candidate_rpc_name": "scantxoutset",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3767,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "verifychain",
+      "candidate_rpc_name": "verifychain",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3765,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "verifytxoutproof",
+      "candidate_rpc_name": "verifytxoutproof",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/txoutproof.cpp",
+      "line": 184,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "waitforblock",
+      "candidate_rpc_name": "waitforblock",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3777,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "waitforblockheight",
+      "candidate_rpc_name": "waitforblockheight",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3778,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "blockchain",
+      "handler": "waitfornewblock",
+      "candidate_rpc_name": "waitfornewblock",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3776,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "control",
+      "handler": "getmemoryinfo",
+      "candidate_rpc_name": "getmemoryinfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/node.cpp",
+      "line": 417,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "control",
+      "handler": "getrpcinfo",
+      "candidate_rpc_name": "getrpcinfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/server.cpp",
+      "line": 240,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "control",
+      "handler": "help",
+      "candidate_rpc_name": "help",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/server.cpp",
+      "line": 241,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "control",
+      "handler": "logging",
+      "candidate_rpc_name": "logging",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/node.cpp",
+      "line": 418,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "control",
+      "handler": "stop",
+      "candidate_rpc_name": "stop",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/server.cpp",
+      "line": 242,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "control",
+      "handler": "uptime",
+      "candidate_rpc_name": "uptime",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/server.cpp",
+      "line": 243,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "addconnection",
+      "candidate_rpc_name": "addconnection",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1313,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "addpeeraddress",
+      "candidate_rpc_name": "addpeeraddress",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1314,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "echo",
+      "candidate_rpc_name": "echo",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/node.cpp",
+      "line": 422,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "echoipc",
+      "candidate_rpc_name": "echoipc",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/node.cpp",
+      "line": 424,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "echojson",
+      "candidate_rpc_name": "echojson",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/node.cpp",
+      "line": 423,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "estimaterawfee",
+      "candidate_rpc_name": "estimaterawfee",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/fees.cpp",
+      "line": 222,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "generate",
+      "candidate_rpc_name": "generate",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/mining.cpp",
+      "line": 1351,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "generateblock",
+      "candidate_rpc_name": "generateblock",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/mining.cpp",
+      "line": 1350,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "generatetoaddress",
+      "candidate_rpc_name": "generatetoaddress",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/mining.cpp",
+      "line": 1348,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "generatetodescriptor",
+      "candidate_rpc_name": "generatetodescriptor",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/mining.cpp",
+      "line": 1349,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "getmempoolfeeratediagram",
+      "candidate_rpc_name": "getmempoolfeeratediagram",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1545,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "getorphantxs",
+      "candidate_rpc_name": "getorphantxs",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1549,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "getrawaddrman",
+      "candidate_rpc_name": "getrawaddrman",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1316,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "invalidateblock",
+      "candidate_rpc_name": "invalidateblock",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3774,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "mockscheduler",
+      "candidate_rpc_name": "mockscheduler",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/node.cpp",
+      "line": 421,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "reconsiderblock",
+      "candidate_rpc_name": "reconsiderblock",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3775,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "sendmsgtopeer",
+      "candidate_rpc_name": "sendmsgtopeer",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1315,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "setmocktime",
+      "candidate_rpc_name": "setmocktime",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/node.cpp",
+      "line": 420,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "solvemercaturablock",
+      "candidate_rpc_name": "solvemercaturablock",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/mining.cpp",
+      "line": 1352,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "hidden",
+      "handler": "syncwithvalidationinterfacequeue",
+      "candidate_rpc_name": "syncwithvalidationinterfacequeue",
+      "hidden": true,
+      "wallet_table": false,
+      "source": "src/rpc/blockchain.cpp",
+      "line": 3779,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "mining",
+      "handler": "getblocktemplate",
+      "candidate_rpc_name": "getblocktemplate",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mining.cpp",
+      "line": 1344,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "mining",
+      "handler": "getmininginfo",
+      "candidate_rpc_name": "getmininginfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mining.cpp",
+      "line": 1341,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "mining",
+      "handler": "getnetworkhashps",
+      "candidate_rpc_name": "getnetworkhashps",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mining.cpp",
+      "line": 1340,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "mining",
+      "handler": "getprioritisedtransactions",
+      "candidate_rpc_name": "getprioritisedtransactions",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mining.cpp",
+      "line": 1343,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "mining",
+      "handler": "prioritisetransaction",
+      "candidate_rpc_name": "prioritisetransaction",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mining.cpp",
+      "line": 1342,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "mining",
+      "handler": "submitblock",
+      "candidate_rpc_name": "submitblock",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mining.cpp",
+      "line": 1345,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "mining",
+      "handler": "submitheader",
+      "candidate_rpc_name": "submitheader",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mining.cpp",
+      "line": 1346,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "addnode",
+      "candidate_rpc_name": "addnode",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1302,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "clearbanned",
+      "candidate_rpc_name": "clearbanned",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1309,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "disconnectnode",
+      "candidate_rpc_name": "disconnectnode",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1303,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "getaddednodeinfo",
+      "candidate_rpc_name": "getaddednodeinfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1304,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "getaddrmaninfo",
+      "candidate_rpc_name": "getaddrmaninfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1312,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "getconnectioncount",
+      "candidate_rpc_name": "getconnectioncount",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1299,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "getnettotals",
+      "candidate_rpc_name": "getnettotals",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1305,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "getnetworkinfo",
+      "candidate_rpc_name": "getnetworkinfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1306,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "getnodeaddresses",
+      "candidate_rpc_name": "getnodeaddresses",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1311,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "getpeerinfo",
+      "candidate_rpc_name": "getpeerinfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1301,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "listbanned",
+      "candidate_rpc_name": "listbanned",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1308,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "ping",
+      "candidate_rpc_name": "ping",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1300,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "setban",
+      "candidate_rpc_name": "setban",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1307,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "network",
+      "handler": "setnetworkactive",
+      "candidate_rpc_name": "setnetworkactive",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/net.cpp",
+      "line": 1310,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "abortprivatebroadcast",
+      "candidate_rpc_name": "abortprivatebroadcast",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1537,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "analyzepsbt",
+      "candidate_rpc_name": "analyzepsbt",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2255,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "combinepsbt",
+      "candidate_rpc_name": "combinepsbt",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2248,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "combinerawtransaction",
+      "candidate_rpc_name": "combinerawtransaction",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2245,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "converttopsbt",
+      "candidate_rpc_name": "converttopsbt",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2251,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "createpsbt",
+      "candidate_rpc_name": "createpsbt",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2250,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "createrawtransaction",
+      "candidate_rpc_name": "createrawtransaction",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2242,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "decodepsbt",
+      "candidate_rpc_name": "decodepsbt",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2247,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "decoderawtransaction",
+      "candidate_rpc_name": "decoderawtransaction",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2243,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "decodescript",
+      "candidate_rpc_name": "decodescript",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2244,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "descriptorprocesspsbt",
+      "candidate_rpc_name": "descriptorprocesspsbt",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2253,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "finalizepsbt",
+      "candidate_rpc_name": "finalizepsbt",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2249,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "fundrawtransaction",
+      "candidate_rpc_name": "fundrawtransaction",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1034,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "getprivatebroadcastinfo",
+      "candidate_rpc_name": "getprivatebroadcastinfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1536,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "getrawtransaction",
+      "candidate_rpc_name": "getrawtransaction",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2241,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "joinpsbts",
+      "candidate_rpc_name": "joinpsbts",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2254,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "sendrawtransaction",
+      "candidate_rpc_name": "sendrawtransaction",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1535,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "signrawtransactionwithkey",
+      "candidate_rpc_name": "signrawtransactionwithkey",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2246,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "submitpackage",
+      "candidate_rpc_name": "submitpackage",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1550,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "testmempoolaccept",
+      "candidate_rpc_name": "testmempoolaccept",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/mempool.cpp",
+      "line": 1538,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "rawtransactions",
+      "handler": "utxoupdatepsbt",
+      "candidate_rpc_name": "utxoupdatepsbt",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/rawtransaction.cpp",
+      "line": 2252,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "signer",
+      "handler": "enumeratesigners",
+      "candidate_rpc_name": "enumeratesigners",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/external_signer.cpp",
+      "line": 71,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "util",
+      "handler": "createmultisig",
+      "candidate_rpc_name": "createmultisig",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/output_script.cpp",
+      "line": 348,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "util",
+      "handler": "deriveaddresses",
+      "candidate_rpc_name": "deriveaddresses",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/output_script.cpp",
+      "line": 349,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "util",
+      "handler": "estimatesmartfee",
+      "candidate_rpc_name": "estimatesmartfee",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/fees.cpp",
+      "line": 221,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "util",
+      "handler": "getdescriptorinfo",
+      "candidate_rpc_name": "getdescriptorinfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/output_script.cpp",
+      "line": 350,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "util",
+      "handler": "getindexinfo",
+      "candidate_rpc_name": "getindexinfo",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/node.cpp",
+      "line": 419,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "util",
+      "handler": "signmessagewithprivkey",
+      "candidate_rpc_name": "signmessagewithprivkey",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/signmessage.cpp",
+      "line": 107,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "util",
+      "handler": "validateaddress",
+      "candidate_rpc_name": "validateaddress",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/output_script.cpp",
+      "line": 347,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "util",
+      "handler": "verifymessage",
+      "candidate_rpc_name": "verifymessage",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/rpc/signmessage.cpp",
+      "line": 106,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "abandontransaction",
+      "candidate_rpc_name": "abandontransaction",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1035,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "abortrescan",
+      "candidate_rpc_name": "abortrescan",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1036,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "backupwallet",
+      "candidate_rpc_name": "backupwallet",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1037,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "bumpfee",
+      "candidate_rpc_name": "bumpfee",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1045,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "createwallet",
+      "candidate_rpc_name": "createwallet",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1047,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "createwalletdescriptor",
+      "candidate_rpc_name": "createwalletdescriptor",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1048,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "encryptwallet",
+      "candidate_rpc_name": "encryptwallet",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1050,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "exportmercaweave",
+      "candidate_rpc_name": "exportmercaweave",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1042,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "exportpqprivkey",
+      "candidate_rpc_name": "exportpqprivkey",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1040,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "exportpqseed",
+      "candidate_rpc_name": "exportpqseed",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1038,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "extendpqrecoveryrange",
+      "candidate_rpc_name": "extendpqrecoveryrange",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1044,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "getaddressesbylabel",
+      "candidate_rpc_name": "getaddressesbylabel",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1051,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "getaddressinfo",
+      "candidate_rpc_name": "getaddressinfo",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1052,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "getbalance",
+      "candidate_rpc_name": "getbalance",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1053,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "getbalances",
+      "candidate_rpc_name": "getbalances",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1061,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "gethdkeys",
+      "candidate_rpc_name": "gethdkeys",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1054,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "getnewaddress",
+      "candidate_rpc_name": "getnewaddress",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1055,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "getnewmercaweaveaddress",
+      "candidate_rpc_name": "getnewmercaweaveaddress",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1056,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "getrawchangeaddress",
+      "candidate_rpc_name": "getrawchangeaddress",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1057,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "getreceivedbyaddress",
+      "candidate_rpc_name": "getreceivedbyaddress",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1058,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "getreceivedbylabel",
+      "candidate_rpc_name": "getreceivedbylabel",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1059,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "gettransaction",
+      "candidate_rpc_name": "gettransaction",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1060,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "getwalletinfo",
+      "candidate_rpc_name": "getwalletinfo",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1062,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "importdescriptors",
+      "candidate_rpc_name": "importdescriptors",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1063,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "importmercaweave",
+      "candidate_rpc_name": "importmercaweave",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1043,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "importpqprivkey",
+      "candidate_rpc_name": "importpqprivkey",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1041,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "importpqseed",
+      "candidate_rpc_name": "importpqseed",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1039,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "importprunedfunds",
+      "candidate_rpc_name": "importprunedfunds",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1064,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "keypoolrefill",
+      "candidate_rpc_name": "keypoolrefill",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1065,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "listaddressgroupings",
+      "candidate_rpc_name": "listaddressgroupings",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1066,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "listdescriptors",
+      "candidate_rpc_name": "listdescriptors",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1067,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "listlabels",
+      "candidate_rpc_name": "listlabels",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1068,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "listlockunspent",
+      "candidate_rpc_name": "listlockunspent",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1069,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "listreceivedbyaddress",
+      "candidate_rpc_name": "listreceivedbyaddress",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1070,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "listreceivedbylabel",
+      "candidate_rpc_name": "listreceivedbylabel",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1071,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "listsinceblock",
+      "candidate_rpc_name": "listsinceblock",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1072,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "listtransactions",
+      "candidate_rpc_name": "listtransactions",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1073,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "listunspent",
+      "candidate_rpc_name": "listunspent",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1074,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "listwalletdir",
+      "candidate_rpc_name": "listwalletdir",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1075,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "listwallets",
+      "candidate_rpc_name": "listwallets",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1076,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "loadwallet",
+      "candidate_rpc_name": "loadwallet",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1077,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "lockunspent",
+      "candidate_rpc_name": "lockunspent",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1078,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "migratewallet",
+      "candidate_rpc_name": "migratewallet",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1079,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "psbtbumpfee",
+      "candidate_rpc_name": "psbtbumpfee",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1046,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "removeprunedfunds",
+      "candidate_rpc_name": "removeprunedfunds",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1080,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "rescanblockchain",
+      "candidate_rpc_name": "rescanblockchain",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1081,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "restorewallet",
+      "candidate_rpc_name": "restorewallet",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1049,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "send",
+      "candidate_rpc_name": "send",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1082,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "sendall",
+      "candidate_rpc_name": "sendall",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1090,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "sendmany",
+      "candidate_rpc_name": "sendmany",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1083,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "sendtoaddress",
+      "candidate_rpc_name": "sendtoaddress",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1084,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "setlabel",
+      "candidate_rpc_name": "setlabel",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1085,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "setwalletflag",
+      "candidate_rpc_name": "setwalletflag",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1086,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "signmessage",
+      "candidate_rpc_name": "signmessage",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1087,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "signrawtransactionwithwallet",
+      "candidate_rpc_name": "signrawtransactionwithwallet",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1088,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "simulaterawtransaction",
+      "candidate_rpc_name": "simulaterawtransaction",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1089,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "unloadwallet",
+      "candidate_rpc_name": "unloadwallet",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1091,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "walletcreatefundedpsbt",
+      "candidate_rpc_name": "walletcreatefundedpsbt",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1092,
+      "preceding_table_directives": []
+    },
+    {
+      "category": "wallet",
+      "handler": "walletdisplayaddress",
+      "candidate_rpc_name": "walletdisplayaddress",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1094,
+      "preceding_table_directives": [
+        "#ifdef ENABLE_EXTERNAL_SIGNER"
+      ]
+    },
+    {
+      "category": "wallet",
+      "handler": "walletlock",
+      "candidate_rpc_name": "walletlock",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1096,
+      "preceding_table_directives": [
+        "#ifdef ENABLE_EXTERNAL_SIGNER",
+        "#endif // ENABLE_EXTERNAL_SIGNER"
+      ]
+    },
+    {
+      "category": "wallet",
+      "handler": "walletpassphrase",
+      "candidate_rpc_name": "walletpassphrase",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1097,
+      "preceding_table_directives": [
+        "#ifdef ENABLE_EXTERNAL_SIGNER",
+        "#endif // ENABLE_EXTERNAL_SIGNER"
+      ]
+    },
+    {
+      "category": "wallet",
+      "handler": "walletpassphrasechange",
+      "candidate_rpc_name": "walletpassphrasechange",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1098,
+      "preceding_table_directives": [
+        "#ifdef ENABLE_EXTERNAL_SIGNER",
+        "#endif // ENABLE_EXTERNAL_SIGNER"
+      ]
+    },
+    {
+      "category": "wallet",
+      "handler": "walletprocesspsbt",
+      "candidate_rpc_name": "walletprocesspsbt",
+      "hidden": false,
+      "wallet_table": true,
+      "source": "src/wallet/rpc/wallet.cpp",
+      "line": 1099,
+      "preceding_table_directives": [
+        "#ifdef ENABLE_EXTERNAL_SIGNER",
+        "#endif // ENABLE_EXTERNAL_SIGNER"
+      ]
+    },
+    {
+      "category": "zmq",
+      "handler": "getzmqnotifications",
+      "candidate_rpc_name": "getzmqnotifications",
+      "hidden": false,
+      "wallet_table": false,
+      "source": "src/zmq/zmqrpc.cpp",
+      "line": 63,
+      "preceding_table_directives": []
+    }
+  ]
+}

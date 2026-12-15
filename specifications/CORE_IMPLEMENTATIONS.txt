@@ -1,0 +1,3193 @@
+# Mercatura SDK implementation audit
+Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd
+
+
+========================================================================
+SOURCE: src/crypto/mercatura_mldsa.c
+========================================================================
+
+    1: #include "mercatura_mldsa.h"
+    2:
+    3: #include <string.h>
+    4:
+    5: #include <mldsa_native.h>
+    6:
+    7: #if MLD_CONFIG_PARAMETER_SET != 65
+    8: #error "Mercatura ML-DSA wrapper requires ML-DSA-65"
+    9: #endif
+   10:
+   11: #if MLDSA_SEEDBYTES != MERCATURA_MLDSA65_SEED_SIZE
+   12: #error "Unexpected ML-DSA seed size"
+   13: #endif
+   14:
+   15: #if MLDSA_RNDBYTES != MERCATURA_MLDSA65_RANDOM_SIZE
+   16: #error "Unexpected ML-DSA randomness size"
+   17: #endif
+   18:
+   19: #if MLDSA65_PUBLICKEYBYTES != MERCATURA_MLDSA65_PUBLIC_KEY_SIZE
+   20: #error "Unexpected ML-DSA-65 public key size"
+   21: #endif
+   22:
+   23: #if MLDSA65_SECRETKEYBYTES != MERCATURA_MLDSA65_SECRET_KEY_SIZE
+   24: #error "Unexpected ML-DSA-65 secret key size"
+   25: #endif
+   26:
+   27: #if MLDSA65_BYTES != MERCATURA_MLDSA65_SIGNATURE_SIZE
+   28: #error "Unexpected ML-DSA-65 signature size"
+   29: #endif
+   30:
+   31: static int valid_buffer(const uint8_t *ptr, size_t len)
+   32: {
+   33:     return ptr != NULL || len == 0;
+   34: }
+   35:
+   36: static int build_prefix(
+   37:     uint8_t prefix[257],
+   38:     size_t *prefix_len,
+   39:     const uint8_t *context,
+   40:     size_t context_len)
+   41: {
+   42:     if (prefix == NULL || prefix_len == NULL) {
+   43:         return 0;
+   44:     }
+   45:
+   46:     if (!valid_buffer(context, context_len)) {
+   47:         return 0;
+   48:     }
+   49:
+   50:     if (context_len > 255) {
+   51:         return 0;
+   52:     }
+   53:
+   54:     /*
+   55:      * FIPS 204 pure ML-DSA message prefix:
+   56:      *
+   57:      *   0x00 || ctxlen || ctx
+   58:      *
+   59:      * This is only the FIPS 204 formatting used by this standalone wrapper.
+   60:      * Mercatura transaction domain separation is NOT defined here.
+   61:      */
+   62:     prefix[0] = 0x00;
+   63:     prefix[1] = (uint8_t)context_len;
+   64:
+   65:     if (context_len != 0) {
+   66:         memcpy(prefix + 2, context, context_len);
+   67:     }
+   68:
+   69:     *prefix_len = context_len + 2;
+   70:     return 1;
+   71: }
+   72:
+   73: int mercatura_mldsa65_keypair_from_seed(
+   74:     uint8_t *public_key,
+   75:     size_t public_key_len,
+   76:     uint8_t *secret_key,
+   77:     size_t secret_key_len,
+   78:     const uint8_t *seed,
+   79:     size_t seed_len)
+   80: {
+   81:     if (public_key == NULL ||
+   82:         secret_key == NULL ||
+   83:         seed == NULL) {
+   84:         return 0;
+   85:     }
+   86:
+   87:     if (public_key_len != MERCATURA_MLDSA65_PUBLIC_KEY_SIZE ||
+   88:         secret_key_len != MERCATURA_MLDSA65_SECRET_KEY_SIZE ||
+   89:         seed_len != MERCATURA_MLDSA65_SEED_SIZE) {
+   90:         return 0;
+   91:     }
+   92:
+   93:     return PQCP_MLDSA_NATIVE_MLDSA65_keypair_internal(
+   94:         public_key,
+   95:         secret_key,
+   96:         seed) == 0;
+   97: }
+   98:
+   99: int mercatura_mldsa65_sign(
+  100:     uint8_t *signature,
+  101:     size_t signature_len,
+  102:     const uint8_t *message,
+  103:     size_t message_len,
+  104:     const uint8_t *context,
+  105:     size_t context_len,
+  106:     const uint8_t *signing_randomness,
+  107:     size_t signing_randomness_len,
+  108:     const uint8_t *secret_key,
+  109:     size_t secret_key_len)
+  110: {
+  111:     uint8_t prefix[257];
+  112:     size_t prefix_len;
+  113:
+  114:     if (signature == NULL ||
+  115:         signing_randomness == NULL ||
+  116:         secret_key == NULL ||
+  117:         !valid_buffer(message, message_len)) {
+  118:         return 0;
+  119:     }
+  120:
+  121:     if (signature_len != MERCATURA_MLDSA65_SIGNATURE_SIZE ||
+  122:         signing_randomness_len != MERCATURA_MLDSA65_RANDOM_SIZE ||
+  123:         secret_key_len != MERCATURA_MLDSA65_SECRET_KEY_SIZE) {
+  124:         return 0;
+  125:     }
+  126:
+  127:     if (!build_prefix(prefix, &prefix_len, context, context_len)) {
+  128:         return 0;
+  129:     }
+  130:
+  131:     return PQCP_MLDSA_NATIVE_MLDSA65_signature_internal(
+  132:         signature,
+  133:         message,
+  134:         message_len,
+  135:         prefix,
+  136:         prefix_len,
+  137:         signing_randomness,
+  138:         secret_key,
+  139:         0) == 0;
+  140: }
+  141:
+  142: int mercatura_mldsa65_verify(
+  143:     const uint8_t *signature,
+  144:     size_t signature_len,
+  145:     const uint8_t *message,
+  146:     size_t message_len,
+  147:     const uint8_t *context,
+  148:     size_t context_len,
+  149:     const uint8_t *public_key,
+  150:     size_t public_key_len)
+  151: {
+  152:     uint8_t prefix[257];
+  153:     size_t prefix_len;
+  154:
+  155:     if (signature == NULL ||
+  156:         public_key == NULL ||
+  157:         !valid_buffer(message, message_len)) {
+  158:         return 0;
+  159:     }
+  160:
+  161:     if (signature_len != MERCATURA_MLDSA65_SIGNATURE_SIZE ||
+  162:         public_key_len != MERCATURA_MLDSA65_PUBLIC_KEY_SIZE) {
+  163:         return 0;
+  164:     }
+  165:
+  166:     if (!build_prefix(prefix, &prefix_len, context, context_len)) {
+  167:         return 0;
+  168:     }
+  169:
+  170:     return PQCP_MLDSA_NATIVE_MLDSA65_verify_internal(
+  171:         signature,
+  172:         message,
+  173:         message_len,
+  174:         prefix,
+  175:         prefix_len,
+  176:         public_key,
+  177:         0) == 0;
+  178: }
+
+========================================================================
+SOURCE: src/crypto/mercatura_pqderive.cpp
+========================================================================
+
+    1: // Copyright (c) 2009-present The Bitcoin Core developers
+    2: // Distributed under the MIT software license, see the accompanying
+    3: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    4:
+    5: #include <crypto/mercatura_pqderive.h>
+    6:
+    7: #include <crypto/common.h>
+    8: #include <crypto/hkdf_sha3_384.h>
+    9:
+   10: #include <array>
+   11: #include <string_view>
+   12: #include <vector>
+   13:
+   14: std::optional<std::array<unsigned char, MERCATURA_PQ_CHILD_SEED_SIZE>>
+   15: DeriveMercaturaPQChildSeed(
+   16:     std::span<const unsigned char, MERCATURA_PQ_MASTER_SEED_SIZE> master_seed,
+   17:     const uint256& genesis_hash,
+   18:     uint32_t account,
+   19:     uint8_t branch,
+   20:     uint32_t index)
+   21: {
+   22:     if (branch > 1) {
+   23:         return std::nullopt;
+   24:     }
+   25:
+   26:     static constexpr std::string_view SALT{
+   27:         "Mercatura/PQWalletMaster/v1"
+   28:     };
+   29:
+   30:     static constexpr std::string_view INFO_TAG{
+   31:         "Mercatura/MLDSA65Key/v1"
+   32:     };
+   33:
+   34:     const std::span<const unsigned char> salt{
+   35:         reinterpret_cast<const unsigned char*>(SALT.data()),
+   36:         SALT.size()
+   37:     };
+   38:
+   39:     CHKDF_HMAC_SHA3_384_L32 hkdf{
+   40:         master_seed,
+   41:         salt
+   42:     };
+   43:
+   44:     std::vector<unsigned char> info;
+   45:     info.reserve(
+   46:         INFO_TAG.size() +
+   47:         1 +
+   48:         uint256::size() +
+   49:         4 +
+   50:         1 +
+   51:         4);
+   52:
+   53:     info.insert(
+   54:         info.end(),
+   55:         reinterpret_cast<const unsigned char*>(INFO_TAG.data()),
+   56:         reinterpret_cast<const unsigned char*>(INFO_TAG.data()) +
+   57:             INFO_TAG.size());
+   58:
+   59:     // Mandatory domain separator.
+   60:     info.push_back(0x00);
+   61:
+   62:     // Raw canonical uint256 serialization bytes.
+   63:     info.insert(
+   64:         info.end(),
+   65:         genesis_hash.begin(),
+   66:         genesis_hash.end());
+   67:
+   68:     std::array<unsigned char, 4> account_le{};
+   69:     WriteLE32(account_le.data(), account);
+   70:     info.insert(
+   71:         info.end(),
+   72:         account_le.begin(),
+   73:         account_le.end());
+   74:
+   75:     info.push_back(branch);
+   76:
+   77:     std::array<unsigned char, 4> index_le{};
+   78:     WriteLE32(index_le.data(), index);
+   79:     info.insert(
+   80:         info.end(),
+   81:         index_le.begin(),
+   82:         index_le.end());
+   83:
+   84:     std::array<unsigned char, MERCATURA_PQ_CHILD_SEED_SIZE> child_seed{};
+   85:     hkdf.Expand32(info, child_seed);
+   86:
+   87:     return child_seed;
+   88: }
+
+========================================================================
+SOURCE: src/crypto/mercatura_pqhash.cpp
+========================================================================
+
+    1: #include <crypto/mercatura_pqhash.h>
+    2:
+    3: #include <cstdint>
+    4: #include <span>
+    5:
+    6: MercaturaPQHashWriter::MercaturaPQHashWriter(std::string_view tag)
+    7: {
+    8:     WriteCompactSize(*this, static_cast<uint64_t>(tag.size()));
+    9:     write(std::as_bytes(std::span{tag.data(), tag.size()}));
+   10: }
+   11:
+   12: void MercaturaPQHashWriter::write(std::span<const std::byte> src)
+   13: {
+   14:     m_hasher.Write({
+   15:         reinterpret_cast<const unsigned char*>(src.data()),
+   16:         src.size()
+   17:     });
+   18: }
+   19:
+   20: MercaturaPQHash384 MercaturaPQHashWriter::GetHash()
+   21: {
+   22:     MercaturaPQHash384 result{};
+   23:     m_hasher.Finalize(result);
+   24:     return result;
+   25: }
+   26:
+   27: MercaturaPQHash384 PQH384(
+   28:     std::string_view tag,
+   29:     std::span<const unsigned char> data)
+   30: {
+   31:     MercaturaPQHashWriter writer{tag};
+   32:     writer.write(std::as_bytes(data));
+   33:     return writer.GetHash();
+   34: }
+
+========================================================================
+SOURCE: src/crypto/mercatura_pqkey.cpp
+========================================================================
+
+    1: #include <crypto/mercatura_pqkey.h>
+    2:
+    3: #include <crypto/mercatura_mldsa.h>
+    4: #include <crypto/sha256.h>
+    5:
+    6: #include <array>
+    7: #include <string_view>
+    8:
+    9: bool ComputeMercaturaPQKeyCommitmentV1(
+   10:     MercaturaPQKeyCommitment& commitment_out,
+   11:     std::span<const unsigned char> public_key)
+   12: {
+   13:     if (public_key.size() != MERCATURA_MLDSA65_PUBLIC_KEY_SIZE) {
+   14:         return false;
+   15:     }
+   16:
+   17:     static constexpr std::string_view TAG{
+   18:         "Mercatura/PQKeyCommitment/v1"
+   19:     };
+   20:
+   21:     std::array<unsigned char, CSHA256::OUTPUT_SIZE> tag_hash{};
+   22:
+   23:     CSHA256()
+   24:         .Write(
+   25:             reinterpret_cast<const unsigned char*>(TAG.data()),
+   26:             TAG.size())
+   27:         .Finalize(tag_hash.data());
+   28:
+   29:     CSHA256()
+   30:         .Write(tag_hash.data(), tag_hash.size())
+   31:         .Write(tag_hash.data(), tag_hash.size())
+   32:         .Write(public_key.data(), public_key.size())
+   33:         .Finalize(commitment_out.data());
+   34:
+   35:     return true;
+   36: }
+
+========================================================================
+SOURCE: src/crypto/sha3.h
+========================================================================
+
+    1: // Copyright (c) 2020-present The Bitcoin Core developers
+    2: // Distributed under the MIT software license, see the accompanying
+    3: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    4:
+    5: #ifndef BITCOIN_CRYPTO_SHA3_H
+    6: #define BITCOIN_CRYPTO_SHA3_H
+    7:
+    8: #include <cstdint>
+    9: #include <cstdlib>
+   10: #include <span>
+   11:
+   12: //! The Keccak-f[1600] transform.
+   13: void KeccakF(uint64_t (&st)[25]);
+   14:
+   15: class SHA3_256
+   16: {
+   17: private:
+   18:     uint64_t m_state[25] = {0};
+   19:     unsigned char m_buffer[8];
+   20:     unsigned m_bufsize = 0;
+   21:     unsigned m_pos = 0;
+   22:
+   23:     //! Sponge rate in bits.
+   24:     static constexpr unsigned RATE_BITS = 1088;
+   25:
+   26:     //! Sponge rate expressed as a multiple of the buffer size.
+   27:     static constexpr unsigned RATE_BUFFERS = RATE_BITS / (8 * sizeof(m_buffer));
+   28:
+   29:     static_assert(RATE_BITS % (8 * sizeof(m_buffer)) == 0, "Rate must be a multiple of 8 bytes");
+   30:
+   31: public:
+   32:     static constexpr size_t OUTPUT_SIZE = 32;
+   33:
+   34:     SHA3_256() = default;
+   35:     SHA3_256& Write(std::span<const unsigned char> data);
+   36:     SHA3_256& Finalize(std::span<unsigned char> output);
+   37:     SHA3_256& Reset();
+   38: };
+   39:
+   40:
+   41: class SHA3_512
+   42: {
+   43: private:
+   44:     uint64_t m_state[25] = {0};
+   45:     unsigned char m_buffer[8];
+   46:     unsigned m_bufsize = 0;
+   47:     unsigned m_pos = 0;
+   48:
+   49:     //! Sponge rate in bits.
+   50:     static constexpr unsigned RATE_BITS = 576;
+   51:
+   52:     //! Sponge rate expressed as a multiple of the buffer size.
+   53:     static constexpr unsigned RATE_BUFFERS = RATE_BITS / (8 * sizeof(m_buffer));
+   54:
+   55:     static_assert(RATE_BITS % (8 * sizeof(m_buffer)) == 0, "Rate must be a multiple of 8 bytes");
+   56:
+   57: public:
+   58:     static constexpr size_t OUTPUT_SIZE = 64;
+   59:
+   60:     SHA3_512() = default;
+   61:     SHA3_512& Write(std::span<const unsigned char> data);
+   62:     SHA3_512& Finalize(std::span<unsigned char> output);
+   63:     SHA3_512& Reset();
+   64: };
+   65:
+   66: class SHA3_384
+   67: {
+   68: private:
+   69:     uint64_t m_state[25] = {0};
+   70:     unsigned char m_buffer[8];
+   71:     unsigned m_bufsize = 0;
+   72:     unsigned m_pos = 0;
+   73:
+   74:     //! Sponge rate in bits.
+   75:     static constexpr unsigned RATE_BITS = 832;
+   76:
+   77:     //! Sponge rate expressed as a multiple of the buffer size.
+   78:     static constexpr unsigned RATE_BUFFERS = RATE_BITS / (8 * sizeof(m_buffer));
+   79:
+   80:     static_assert(RATE_BITS % (8 * sizeof(m_buffer)) == 0, "Rate must be a multiple of 8 bytes");
+   81:
+   82: public:
+   83:     static constexpr size_t OUTPUT_SIZE = 48;
+   84:
+   85:     SHA3_384() = default;
+   86:     SHA3_384& Write(std::span<const unsigned char> data);
+   87:     SHA3_384& Finalize(std::span<unsigned char> output);
+   88:     SHA3_384& Reset();
+   89: };
+   90: #endif // BITCOIN_CRYPTO_SHA3_H
+
+========================================================================
+SOURCE: src/crypto/sha3.cpp
+========================================================================
+
+    1: // Copyright (c) 2020-present The Bitcoin Core developers
+    2: // Distributed under the MIT software license, see the accompanying
+    3: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    4:
+    5: // Based on https://github.com/mjosaarinen/tiny_sha3/blob/master/sha3.c
+    6: // by Markku-Juhani O. Saarinen <mjos@iki.fi>
+    7:
+    8: #include <crypto/sha3.h>
+    9: #include <crypto/common.h>
+   10:
+   11: #include <algorithm>
+   12: #include <bit>
+   13: #include <cassert>
+   14: #include <iterator>
+   15: #include <span>
+   16:
+   17: void KeccakF(uint64_t (&st)[25])
+   18: {
+   19:     static constexpr uint64_t RNDC[24] = {
+   20:         0x0000000000000001, 0x0000000000008082, 0x800000000000808a, 0x8000000080008000,
+   21:         0x000000000000808b, 0x0000000080000001, 0x8000000080008081, 0x8000000000008009,
+   22:         0x000000000000008a, 0x0000000000000088, 0x0000000080008009, 0x000000008000000a,
+   23:         0x000000008000808b, 0x800000000000008b, 0x8000000000008089, 0x8000000000008003,
+   24:         0x8000000000008002, 0x8000000000000080, 0x000000000000800a, 0x800000008000000a,
+   25:         0x8000000080008081, 0x8000000000008080, 0x0000000080000001, 0x8000000080008008
+   26:     };
+   27:     static constexpr int ROUNDS = 24;
+   28:
+   29:     for (int round = 0; round < ROUNDS; ++round) {
+   30:         uint64_t bc0, bc1, bc2, bc3, bc4, t;
+   31:
+   32:         // Theta
+   33:         bc0 = st[0] ^ st[5] ^ st[10] ^ st[15] ^ st[20];
+   34:         bc1 = st[1] ^ st[6] ^ st[11] ^ st[16] ^ st[21];
+   35:         bc2 = st[2] ^ st[7] ^ st[12] ^ st[17] ^ st[22];
+   36:         bc3 = st[3] ^ st[8] ^ st[13] ^ st[18] ^ st[23];
+   37:         bc4 = st[4] ^ st[9] ^ st[14] ^ st[19] ^ st[24];
+   38:         t = bc4 ^ std::rotl(bc1, 1); st[0] ^= t; st[5] ^= t; st[10] ^= t; st[15] ^= t; st[20] ^= t;
+   39:         t = bc0 ^ std::rotl(bc2, 1); st[1] ^= t; st[6] ^= t; st[11] ^= t; st[16] ^= t; st[21] ^= t;
+   40:         t = bc1 ^ std::rotl(bc3, 1); st[2] ^= t; st[7] ^= t; st[12] ^= t; st[17] ^= t; st[22] ^= t;
+   41:         t = bc2 ^ std::rotl(bc4, 1); st[3] ^= t; st[8] ^= t; st[13] ^= t; st[18] ^= t; st[23] ^= t;
+   42:         t = bc3 ^ std::rotl(bc0, 1); st[4] ^= t; st[9] ^= t; st[14] ^= t; st[19] ^= t; st[24] ^= t;
+   43:
+   44:         // Rho Pi
+   45:         t = st[1];
+   46:         bc0 = st[10]; st[10] = std::rotl(t, 1); t = bc0;
+   47:         bc0 = st[7]; st[7] = std::rotl(t, 3); t = bc0;
+   48:         bc0 = st[11]; st[11] = std::rotl(t, 6); t = bc0;
+   49:         bc0 = st[17]; st[17] = std::rotl(t, 10); t = bc0;
+   50:         bc0 = st[18]; st[18] = std::rotl(t, 15); t = bc0;
+   51:         bc0 = st[3]; st[3] = std::rotl(t, 21); t = bc0;
+   52:         bc0 = st[5]; st[5] = std::rotl(t, 28); t = bc0;
+   53:         bc0 = st[16]; st[16] = std::rotl(t, 36); t = bc0;
+   54:         bc0 = st[8]; st[8] = std::rotl(t, 45); t = bc0;
+   55:         bc0 = st[21]; st[21] = std::rotl(t, 55); t = bc0;
+   56:         bc0 = st[24]; st[24] = std::rotl(t, 2); t = bc0;
+   57:         bc0 = st[4]; st[4] = std::rotl(t, 14); t = bc0;
+   58:         bc0 = st[15]; st[15] = std::rotl(t, 27); t = bc0;
+   59:         bc0 = st[23]; st[23] = std::rotl(t, 41); t = bc0;
+   60:         bc0 = st[19]; st[19] = std::rotl(t, 56); t = bc0;
+   61:         bc0 = st[13]; st[13] = std::rotl(t, 8); t = bc0;
+   62:         bc0 = st[12]; st[12] = std::rotl(t, 25); t = bc0;
+   63:         bc0 = st[2]; st[2] = std::rotl(t, 43); t = bc0;
+   64:         bc0 = st[20]; st[20] = std::rotl(t, 62); t = bc0;
+   65:         bc0 = st[14]; st[14] = std::rotl(t, 18); t = bc0;
+   66:         bc0 = st[22]; st[22] = std::rotl(t, 39); t = bc0;
+   67:         bc0 = st[9]; st[9] = std::rotl(t, 61); t = bc0;
+   68:         bc0 = st[6]; st[6] = std::rotl(t, 20); t = bc0;
+   69:         st[1] = std::rotl(t, 44);
+   70:
+   71:         // Chi Iota
+   72:         bc0 = st[0]; bc1 = st[1]; bc2 = st[2]; bc3 = st[3]; bc4 = st[4];
+   73:         st[0] = bc0 ^ (~bc1 & bc2) ^ RNDC[round];
+   74:         st[1] = bc1 ^ (~bc2 & bc3);
+   75:         st[2] = bc2 ^ (~bc3 & bc4);
+   76:         st[3] = bc3 ^ (~bc4 & bc0);
+   77:         st[4] = bc4 ^ (~bc0 & bc1);
+   78:         bc0 = st[5]; bc1 = st[6]; bc2 = st[7]; bc3 = st[8]; bc4 = st[9];
+   79:         st[5] = bc0 ^ (~bc1 & bc2);
+   80:         st[6] = bc1 ^ (~bc2 & bc3);
+   81:         st[7] = bc2 ^ (~bc3 & bc4);
+   82:         st[8] = bc3 ^ (~bc4 & bc0);
+   83:         st[9] = bc4 ^ (~bc0 & bc1);
+   84:         bc0 = st[10]; bc1 = st[11]; bc2 = st[12]; bc3 = st[13]; bc4 = st[14];
+   85:         st[10] = bc0 ^ (~bc1 & bc2);
+   86:         st[11] = bc1 ^ (~bc2 & bc3);
+   87:         st[12] = bc2 ^ (~bc3 & bc4);
+   88:         st[13] = bc3 ^ (~bc4 & bc0);
+   89:         st[14] = bc4 ^ (~bc0 & bc1);
+   90:         bc0 = st[15]; bc1 = st[16]; bc2 = st[17]; bc3 = st[18]; bc4 = st[19];
+   91:         st[15] = bc0 ^ (~bc1 & bc2);
+   92:         st[16] = bc1 ^ (~bc2 & bc3);
+   93:         st[17] = bc2 ^ (~bc3 & bc4);
+   94:         st[18] = bc3 ^ (~bc4 & bc0);
+   95:         st[19] = bc4 ^ (~bc0 & bc1);
+   96:         bc0 = st[20]; bc1 = st[21]; bc2 = st[22]; bc3 = st[23]; bc4 = st[24];
+   97:         st[20] = bc0 ^ (~bc1 & bc2);
+   98:         st[21] = bc1 ^ (~bc2 & bc3);
+   99:         st[22] = bc2 ^ (~bc3 & bc4);
+  100:         st[23] = bc3 ^ (~bc4 & bc0);
+  101:         st[24] = bc4 ^ (~bc0 & bc1);
+  102:     }
+  103: }
+  104:
+  105: SHA3_256& SHA3_256::Write(std::span<const unsigned char> data)
+  106: {
+  107:     if (m_bufsize && data.size() >= sizeof(m_buffer) - m_bufsize) {
+  108:         // Fill the buffer and process it.
+  109:         std::copy(data.begin(), data.begin() + (sizeof(m_buffer) - m_bufsize), m_buffer + m_bufsize);
+  110:         data = data.subspan(sizeof(m_buffer) - m_bufsize);
+  111:         m_state[m_pos++] ^= ReadLE64(m_buffer);
+  112:         m_bufsize = 0;
+  113:         if (m_pos == RATE_BUFFERS) {
+  114:             KeccakF(m_state);
+  115:             m_pos = 0;
+  116:         }
+  117:     }
+  118:     while (data.size() >= sizeof(m_buffer)) {
+  119:         // Process chunks directly from the buffer.
+  120:         m_state[m_pos++] ^= ReadLE64(data.data());
+  121:         data = data.subspan(8);
+  122:         if (m_pos == RATE_BUFFERS) {
+  123:             KeccakF(m_state);
+  124:             m_pos = 0;
+  125:         }
+  126:     }
+  127:     if (data.size()) {
+  128:         // Keep the remainder in the buffer.
+  129:         std::copy(data.begin(), data.end(), m_buffer + m_bufsize);
+  130:         m_bufsize += data.size();
+  131:     }
+  132:     return *this;
+  133: }
+  134:
+  135: SHA3_256& SHA3_256::Finalize(std::span<unsigned char> output)
+  136: {
+  137:     assert(output.size() == OUTPUT_SIZE);
+  138:     std::fill(m_buffer + m_bufsize, m_buffer + sizeof(m_buffer), 0);
+  139:     m_buffer[m_bufsize] ^= 0x06;
+  140:     m_state[m_pos] ^= ReadLE64(m_buffer);
+  141:     m_state[RATE_BUFFERS - 1] ^= 0x8000000000000000;
+  142:     KeccakF(m_state);
+  143:     for (unsigned i = 0; i < 4; ++i) {
+  144:         WriteLE64(output.data() + 8 * i, m_state[i]);
+  145:     }
+  146:     return *this;
+  147: }
+  148:
+  149: SHA3_256& SHA3_256::Reset()
+  150: {
+  151:     m_bufsize = 0;
+  152:     m_pos = 0;
+  153:     std::fill(std::begin(m_state), std::end(m_state), 0);
+  154:     return *this;
+  155: }
+  156:
+  157: SHA3_512& SHA3_512::Write(std::span<const unsigned char> data)
+  158: {
+  159:     if (m_bufsize && data.size() >= sizeof(m_buffer) - m_bufsize) {
+  160:         // Fill the buffer and process it.
+  161:         std::copy(data.begin(), data.begin() + (sizeof(m_buffer) - m_bufsize), m_buffer + m_bufsize);
+  162:         data = data.subspan(sizeof(m_buffer) - m_bufsize);
+  163:         m_state[m_pos++] ^= ReadLE64(m_buffer);
+  164:         m_bufsize = 0;
+  165:         if (m_pos == RATE_BUFFERS) {
+  166:             KeccakF(m_state);
+  167:             m_pos = 0;
+  168:         }
+  169:     }
+  170:     while (data.size() >= sizeof(m_buffer)) {
+  171:         // Process chunks directly from the buffer.
+  172:         m_state[m_pos++] ^= ReadLE64(data.data());
+  173:         data = data.subspan(8);
+  174:         if (m_pos == RATE_BUFFERS) {
+  175:             KeccakF(m_state);
+  176:             m_pos = 0;
+  177:         }
+  178:     }
+  179:     if (data.size()) {
+  180:         // Keep the remainder in the buffer.
+  181:         std::copy(data.begin(), data.end(), m_buffer + m_bufsize);
+  182:         m_bufsize += data.size();
+  183:     }
+  184:     return *this;
+  185: }
+  186:
+  187: SHA3_512& SHA3_512::Finalize(std::span<unsigned char> output)
+  188: {
+  189:     assert(output.size() == OUTPUT_SIZE);
+  190:     std::fill(m_buffer + m_bufsize, m_buffer + sizeof(m_buffer), 0);
+  191:     m_buffer[m_bufsize] ^= 0x06;
+  192:     m_state[m_pos] ^= ReadLE64(m_buffer);
+  193:     m_state[RATE_BUFFERS - 1] ^= 0x8000000000000000;
+  194:     KeccakF(m_state);
+  195:     for (unsigned i = 0; i < 8; ++i) {
+  196:         WriteLE64(output.data() + 8 * i, m_state[i]);
+  197:     }
+  198:     return *this;
+  199: }
+  200:
+  201: SHA3_512& SHA3_512::Reset()
+  202: {
+  203:     m_bufsize = 0;
+  204:     m_pos = 0;
+  205:     std::fill(std::begin(m_state), std::end(m_state), 0);
+  206:     return *this;
+  207: }
+  208:
+  209: SHA3_384& SHA3_384::Write(std::span<const unsigned char> data)
+  210: {
+  211:     if (m_bufsize && data.size() >= sizeof(m_buffer) - m_bufsize) {
+  212:         // Fill the buffer and process it.
+  213:         std::copy(data.begin(), data.begin() + (sizeof(m_buffer) - m_bufsize), m_buffer + m_bufsize);
+  214:         data = data.subspan(sizeof(m_buffer) - m_bufsize);
+  215:         m_state[m_pos++] ^= ReadLE64(m_buffer);
+  216:         m_bufsize = 0;
+  217:         if (m_pos == RATE_BUFFERS) {
+  218:             KeccakF(m_state);
+  219:             m_pos = 0;
+  220:         }
+  221:     }
+  222:     while (data.size() >= sizeof(m_buffer)) {
+  223:         // Process chunks directly from the buffer.
+  224:         m_state[m_pos++] ^= ReadLE64(data.data());
+  225:         data = data.subspan(8);
+  226:         if (m_pos == RATE_BUFFERS) {
+  227:             KeccakF(m_state);
+  228:             m_pos = 0;
+  229:         }
+  230:     }
+  231:     if (data.size()) {
+  232:         // Keep the remainder in the buffer.
+  233:         std::copy(data.begin(), data.end(), m_buffer + m_bufsize);
+  234:         m_bufsize += data.size();
+  235:     }
+  236:     return *this;
+  237: }
+  238:
+  239: SHA3_384& SHA3_384::Finalize(std::span<unsigned char> output)
+  240: {
+  241:     assert(output.size() == OUTPUT_SIZE);
+  242:     std::fill(m_buffer + m_bufsize, m_buffer + sizeof(m_buffer), 0);
+  243:     m_buffer[m_bufsize] ^= 0x06;
+  244:     m_state[m_pos] ^= ReadLE64(m_buffer);
+  245:     m_state[RATE_BUFFERS - 1] ^= 0x8000000000000000;
+  246:     KeccakF(m_state);
+  247:     for (unsigned i = 0; i < 6; ++i) {
+  248:         WriteLE64(output.data() + 8 * i, m_state[i]);
+  249:     }
+  250:     return *this;
+  251: }
+  252:
+  253: SHA3_384& SHA3_384::Reset()
+  254: {
+  255:     m_bufsize = 0;
+  256:     m_pos = 0;
+  257:     std::fill(std::begin(m_state), std::end(m_state), 0);
+  258:     return *this;
+  259: }
+
+========================================================================
+SOURCE: src/key_io.cpp
+========================================================================
+
+    1: // Copyright (c) 2014-present The Bitcoin Core developers
+    2: // Distributed under the MIT software license, see the accompanying
+    3: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    4:
+    5: #include <key_io.h>
+    6:
+    7: #include <base58.h>
+    8: #include <bech32.h>
+    9: #include <script/interpreter.h>
+   10: #include <script/solver.h>
+   11: #include <tinyformat.h>
+   12: #include <util/strencodings.h>
+   13:
+   14: #include <algorithm>
+   15: #include <cassert>
+   16: #include <cstring>
+   17:
+   18: /// Maximum witness length for Bech32 addresses.
+   19: static constexpr std::size_t BECH32_WITNESS_PROG_MAX_LEN = 40;
+   20:
+   21: namespace {
+   22: class DestinationEncoder
+   23: {
+   24: private:
+   25:     const CChainParams& m_params;
+   26:
+   27: public:
+   28:     explicit DestinationEncoder(const CChainParams& params) : m_params(params) {}
+   29:
+   30:     std::string operator()(const PKHash& id) const
+   31:     {
+   32:         std::vector<unsigned char> data = m_params.Base58Prefix(CChainParams::PUBKEY_ADDRESS);
+   33:         data.insert(data.end(), id.begin(), id.end());
+   34:         return EncodeBase58Check(data);
+   35:     }
+   36:
+   37:     std::string operator()(const ScriptHash& id) const
+   38:     {
+   39:         std::vector<unsigned char> data = m_params.Base58Prefix(CChainParams::SCRIPT_ADDRESS);
+   40:         data.insert(data.end(), id.begin(), id.end());
+   41:         return EncodeBase58Check(data);
+   42:     }
+   43:
+   44:     std::string operator()(const WitnessV0KeyHash& id) const
+   45:     {
+   46:         std::vector<unsigned char> data = {0};
+   47:         data.reserve(33);
+   48:         ConvertBits<8, 5, true>([&](unsigned char c) { data.push_back(c); }, id.begin(), id.end());
+   49:         return bech32::Encode(bech32::Encoding::BECH32, m_params.Bech32HRP(), data);
+   50:     }
+   51:
+   52:     std::string operator()(const WitnessV0ScriptHash& id) const
+   53:     {
+   54:         std::vector<unsigned char> data = {0};
+   55:         data.reserve(53);
+   56:         ConvertBits<8, 5, true>([&](unsigned char c) { data.push_back(c); }, id.begin(), id.end());
+   57:         return bech32::Encode(bech32::Encoding::BECH32, m_params.Bech32HRP(), data);
+   58:     }
+   59:
+   60:     std::string operator()(const WitnessV1Taproot& tap) const
+   61:     {
+   62:         std::vector<unsigned char> data = {1};
+   63:         data.reserve(53);
+   64:         ConvertBits<8, 5, true>([&](unsigned char c) { data.push_back(c); }, tap.begin(), tap.end());
+   65:         return bech32::Encode(bech32::Encoding::BECH32M, m_params.Bech32HRP(), data);
+   66:     }
+   67:
+   68:     std::string operator()(const WitnessV2MercaturaPQ& pq) const
+   69:     {
+   70:         std::vector<unsigned char> data = {2};
+   71:         data.reserve(53);
+   72:         ConvertBits<8, 5, true>([&](unsigned char c) { data.push_back(c); }, pq.begin(), pq.end());
+   73:         return bech32::Encode(bech32::Encoding::BECH32M, m_params.Bech32HRP(), data);
+   74:     }
+   75:
+   76:     std::string operator()(const WitnessUnknown& id) const
+   77:     {
+   78:         const std::vector<unsigned char>& program = id.GetWitnessProgram();
+   79:         if (id.GetWitnessVersion() < 1 ||
+   80:             id.GetWitnessVersion() > 16 ||
+   81:             id.GetWitnessVersion() == 2 ||
+   82:             (id.GetWitnessVersion() == 3 && program.size() != 32) ||
+   83:             program.size() < 2 ||
+   84:             program.size() > 40) {
+   85:             return {};
+   86:         }
+   87:         std::vector<unsigned char> data = {(unsigned char)id.GetWitnessVersion()};
+   88:         data.reserve(1 + (program.size() * 8 + 4) / 5);
+   89:         ConvertBits<8, 5, true>([&](unsigned char c) { data.push_back(c); }, program.begin(), program.end());
+   90:         return bech32::Encode(bech32::Encoding::BECH32M, m_params.Bech32HRP(), data);
+   91:     }
+   92:
+   93:     std::string operator()(const CNoDestination& no) const { return {}; }
+   94:     std::string operator()(const PubKeyDestination& pk) const { return {}; }
+   95: };
+   96:
+   97: CTxDestination DecodeDestination(const std::string& str, const CChainParams& params, std::string& error_str, std::vector<int>* error_locations)
+   98: {
+   99:     std::vector<unsigned char> data;
+  100:     uint160 hash;
+  101:     error_str = "";
+  102:
+  103:     // Note this will be false if it is a valid Bech32 address for a different network
+  104:     bool is_bech32 = (ToLower(str.substr(0, params.Bech32HRP().size())) == params.Bech32HRP());
+  105:
+  106:     if (!is_bech32 && DecodeBase58Check(str, data, 21)) {
+  107:         // base58-encoded Bitcoin addresses.
+  108:         // Public-key-hash-addresses have version 0 (or 111 testnet).
+  109:         // The data vector contains RIPEMD160(SHA256(pubkey)), where pubkey is the serialized public key.
+  110:         const std::vector<unsigned char>& pubkey_prefix = params.Base58Prefix(CChainParams::PUBKEY_ADDRESS);
+  111:         if (data.size() == hash.size() + pubkey_prefix.size() && std::equal(pubkey_prefix.begin(), pubkey_prefix.end(), data.begin())) {
+  112:             std::copy(data.begin() + pubkey_prefix.size(), data.end(), hash.begin());
+  113:             return PKHash(hash);
+  114:         }
+  115:         // Script-hash-addresses have version 5 (or 196 testnet).
+  116:         // The data vector contains RIPEMD160(SHA256(cscript)), where cscript is the serialized redemption script.
+  117:         const std::vector<unsigned char>& script_prefix = params.Base58Prefix(CChainParams::SCRIPT_ADDRESS);
+  118:         if (data.size() == hash.size() + script_prefix.size() && std::equal(script_prefix.begin(), script_prefix.end(), data.begin())) {
+  119:             std::copy(data.begin() + script_prefix.size(), data.end(), hash.begin());
+  120:             return ScriptHash(hash);
+  121:         }
+  122:
+  123:         // If the prefix of data matches either the script or pubkey prefix, the length must have been wrong
+  124:         if ((data.size() >= script_prefix.size() &&
+  125:                 std::equal(script_prefix.begin(), script_prefix.end(), data.begin())) ||
+  126:             (data.size() >= pubkey_prefix.size() &&
+  127:                 std::equal(pubkey_prefix.begin(), pubkey_prefix.end(), data.begin()))) {
+  128:             error_str = "Invalid length for Base58 address (P2PKH or P2SH)";
+  129:         } else {
+  130:             error_str = "Invalid or unsupported Base58-encoded address.";
+  131:         }
+  132:         return CNoDestination();
+  133:     } else if (!is_bech32) {
+  134:         // Try Base58 decoding without the checksum, using a much larger max length
+  135:         if (!DecodeBase58(str, data, 100)) {
+  136:             error_str = "Invalid or unsupported Segwit (Bech32) or Base58 encoding.";
+  137:         } else {
+  138:             error_str = "Invalid checksum or length of Base58 address (P2PKH or P2SH)";
+  139:         }
+  140:         return CNoDestination();
+  141:     }
+  142:
+  143:     data.clear();
+  144:     const auto dec = bech32::Decode(str);
+  145:     if (dec.encoding == bech32::Encoding::BECH32 || dec.encoding == bech32::Encoding::BECH32M) {
+  146:         if (dec.data.empty()) {
+  147:             error_str = "Empty Bech32 data section";
+  148:             return CNoDestination();
+  149:         }
+  150:         // Bech32 decoding
+  151:         if (dec.hrp != params.Bech32HRP()) {
+  152:             error_str = strprintf("Invalid or unsupported prefix for Segwit (Bech32) address (expected %s, got %s).", params.Bech32HRP(), dec.hrp);
+  153:             return CNoDestination();
+  154:         }
+  155:         int version = dec.data[0]; // The first 5 bit symbol is the witness version (0-16)
+  156:         if (version == 0 && dec.encoding != bech32::Encoding::BECH32) {
+  157:             error_str = "Version 0 witness address must use Bech32 checksum";
+  158:             return CNoDestination();
+  159:         }
+  160:         if (version != 0 && dec.encoding != bech32::Encoding::BECH32M) {
+  161:             error_str = "Version 1+ witness address must use Bech32m checksum";
+  162:             return CNoDestination();
+  163:         }
+  164:         // The rest of the symbols are converted witness program bytes.
+  165:         data.reserve(((dec.data.size() - 1) * 5) / 8);
+  166:         if (ConvertBits<5, 8, false>([&](unsigned char c) { data.push_back(c); }, dec.data.begin() + 1, dec.data.end())) {
+  167:
+  168:             std::string_view byte_str{data.size() == 1 ? "byte" : "bytes"};
+  169:
+  170:             if (version == 0) {
+  171:                 {
+  172:                     WitnessV0KeyHash keyid;
+  173:                     if (data.size() == keyid.size()) {
+  174:                         std::copy(data.begin(), data.end(), keyid.begin());
+  175:                         return keyid;
+  176:                     }
+  177:                 }
+  178:                 {
+  179:                     WitnessV0ScriptHash scriptid;
+  180:                     if (data.size() == scriptid.size()) {
+  181:                         std::copy(data.begin(), data.end(), scriptid.begin());
+  182:                         return scriptid;
+  183:                     }
+  184:                 }
+  185:
+  186:                 error_str = strprintf("Invalid Bech32 v0 address program size (%d %s), per BIP141", data.size(), byte_str);
+  187:                 return CNoDestination();
+  188:             }
+  189:
+  190:             if (version == 1 && data.size() == WITNESS_V1_TAPROOT_SIZE) {
+  191:                 static_assert(WITNESS_V1_TAPROOT_SIZE == WitnessV1Taproot::size());
+  192:                 WitnessV1Taproot tap;
+  193:                 std::copy(data.begin(), data.end(), tap.begin());
+  194:                 return tap;
+  195:             }
+  196:
+  197:             if (version == 2) {
+  198:                 static_assert(WITNESS_V2_MERCATURA_PQ_SIZE == 32);
+  199:
+  200:                 if (data.size() != WITNESS_V2_MERCATURA_PQ_SIZE) {
+  201:                     error_str = strprintf(
+  202:                         "Invalid Mercatura PQ witness-v2 program size (%d %s)",
+  203:                         data.size(),
+  204:                         byte_str);
+  205:                     return CNoDestination();
+  206:                 }
+  207:
+  208:                 WitnessV2MercaturaPQ pq;
+  209:                 std::copy(data.begin(), data.end(), pq.begin());
+  210:                 return pq;
+  211:             }
+  212:
+  213:             if (version == 3 && data.size() != 32) {
+  214:                 error_str = "Invalid MercaWeave witness-v3 program size";
+  215:                 return CNoDestination();
+  216:             }
+  217:
+  218:             if (CScript::IsPayToAnchor(version, data)) {
+  219:                 return PayToAnchor();
+  220:             }
+  221:
+  222:             if (version > 16) {
+  223:                 error_str = "Invalid Bech32 address witness version";
+  224:                 return CNoDestination();
+  225:             }
+  226:
+  227:             if (data.size() < 2 || data.size() > BECH32_WITNESS_PROG_MAX_LEN) {
+  228:                 error_str = strprintf("Invalid Bech32 address program size (%d %s)", data.size(), byte_str);
+  229:                 return CNoDestination();
+  230:             }
+  231:
+  232:             return WitnessUnknown{version, data};
+  233:         } else {
+  234:             error_str = strprintf("Invalid padding in Bech32 data section");
+  235:             return CNoDestination();
+  236:         }
+  237:     }
+  238:
+  239:     // Perform Bech32 error location
+  240:     auto res = bech32::LocateErrors(str);
+  241:     error_str = res.first;
+  242:     if (error_locations) *error_locations = std::move(res.second);
+  243:     return CNoDestination();
+  244: }
+  245: } // namespace
+  246:
+  247: CKey DecodeSecret(const std::string& str)
+  248: {
+  249:     CKey key;
+  250:     std::vector<unsigned char> data;
+  251:     if (DecodeBase58Check(str, data, 34)) {
+  252:         const std::vector<unsigned char>& privkey_prefix = Params().Base58Prefix(CChainParams::SECRET_KEY);
+  253:         if ((data.size() == 32 + privkey_prefix.size() || (data.size() == 33 + privkey_prefix.size() && data.back() == 1)) &&
+  254:             std::equal(privkey_prefix.begin(), privkey_prefix.end(), data.begin())) {
+  255:             bool compressed = data.size() == 33 + privkey_prefix.size();
+  256:             key.Set(data.begin() + privkey_prefix.size(), data.begin() + privkey_prefix.size() + 32, compressed);
+  257:         }
+  258:     }
+  259:     if (!data.empty()) {
+  260:         memory_cleanse(data.data(), data.size());
+  261:     }
+  262:     return key;
+  263: }
+  264:
+  265: std::string EncodeSecret(const CKey& key)
+  266: {
+  267:     assert(key.IsValid());
+  268:     std::vector<unsigned char> data = Params().Base58Prefix(CChainParams::SECRET_KEY);
+  269:     data.insert(data.end(), UCharCast(key.begin()), UCharCast(key.end()));
+  270:     if (key.IsCompressed()) {
+  271:         data.push_back(1);
+  272:     }
+  273:     std::string ret = EncodeBase58Check(data);
+  274:     memory_cleanse(data.data(), data.size());
+  275:     return ret;
+  276: }
+  277:
+  278: CExtPubKey DecodeExtPubKey(const std::string& str)
+  279: {
+  280:     CExtPubKey key;
+  281:     std::vector<unsigned char> data;
+  282:     if (DecodeBase58Check(str, data, 78)) {
+  283:         const std::vector<unsigned char>& prefix = Params().Base58Prefix(CChainParams::EXT_PUBLIC_KEY);
+  284:         if (data.size() == BIP32_EXTKEY_SIZE + prefix.size() && std::equal(prefix.begin(), prefix.end(), data.begin())) {
+  285:             key.Decode(data.data() + prefix.size());
+  286:         }
+  287:     }
+  288:     return key;
+  289: }
+  290:
+  291: std::string EncodeExtPubKey(const CExtPubKey& key)
+  292: {
+  293:     std::vector<unsigned char> data = Params().Base58Prefix(CChainParams::EXT_PUBLIC_KEY);
+  294:     size_t size = data.size();
+  295:     data.resize(size + BIP32_EXTKEY_SIZE);
+  296:     key.Encode(data.data() + size);
+  297:     std::string ret = EncodeBase58Check(data);
+  298:     return ret;
+  299: }
+  300:
+  301: CExtKey DecodeExtKey(const std::string& str)
+  302: {
+  303:     CExtKey key;
+  304:     std::vector<unsigned char> data;
+  305:     if (DecodeBase58Check(str, data, 78)) {
+  306:         const std::vector<unsigned char>& prefix = Params().Base58Prefix(CChainParams::EXT_SECRET_KEY);
+  307:         if (data.size() == BIP32_EXTKEY_SIZE + prefix.size() && std::equal(prefix.begin(), prefix.end(), data.begin())) {
+  308:             key.Decode(data.data() + prefix.size());
+  309:         }
+  310:     }
+  311:     if (!data.empty()) {
+  312:         memory_cleanse(data.data(), data.size());
+  313:     }
+  314:     return key;
+  315: }
+  316:
+  317: std::string EncodeExtKey(const CExtKey& key)
+  318: {
+  319:     std::vector<unsigned char> data = Params().Base58Prefix(CChainParams::EXT_SECRET_KEY);
+  320:     size_t size = data.size();
+  321:     data.resize(size + BIP32_EXTKEY_SIZE);
+  322:     key.Encode(data.data() + size);
+  323:     std::string ret = EncodeBase58Check(data);
+  324:     memory_cleanse(data.data(), data.size());
+  325:     return ret;
+  326: }
+  327:
+  328: std::string EncodeDestination(const CTxDestination& dest)
+  329: {
+  330:     return std::visit(DestinationEncoder(Params()), dest);
+  331: }
+  332:
+  333: CTxDestination DecodeDestination(const std::string& str, std::string& error_msg, std::vector<int>* error_locations)
+  334: {
+  335:     return DecodeDestination(str, Params(), error_msg, error_locations);
+  336: }
+  337:
+  338: CTxDestination DecodeDestination(const std::string& str)
+  339: {
+  340:     std::string error_msg;
+  341:     return DecodeDestination(str, error_msg);
+  342: }
+  343:
+  344: bool IsValidDestinationString(const std::string& str, const CChainParams& params)
+  345: {
+  346:     std::string error_msg;
+  347:     return IsValidDestination(DecodeDestination(str, params, error_msg, nullptr));
+  348: }
+  349:
+  350: bool IsValidDestinationString(const std::string& str)
+  351: {
+  352:     return IsValidDestinationString(str, Params());
+  353: }
+
+========================================================================
+SOURCE: src/addresstype.h
+========================================================================
+
+    1: // Copyright (c) 2023-present The Bitcoin Core developers
+    2: // Distributed under the MIT software license, see the accompanying
+    3: // file COPYING or https://www.opensource.org/licenses/mit-license.php.
+    4:
+    5: #ifndef BITCOIN_ADDRESSTYPE_H
+    6: #define BITCOIN_ADDRESSTYPE_H
+    7:
+    8: #include <attributes.h>
+    9: #include <pubkey.h>
+   10: #include <script/script.h>
+   11: #include <uint256.h>
+   12: #include <util/check.h>
+   13: #include <util/hash_type.h>
+   14:
+   15: #include <algorithm>
+   16: #include <variant>
+   17: #include <vector>
+   18:
+   19: class CNoDestination
+   20: {
+   21: private:
+   22:     CScript m_script;
+   23:
+   24: public:
+   25:     CNoDestination() = default;
+   26:     explicit CNoDestination(const CScript& script) : m_script(script) {}
+   27:
+   28:     const CScript& GetScript() const LIFETIMEBOUND { return m_script; }
+   29:
+   30:     friend bool operator==(const CNoDestination& a, const CNoDestination& b) { return a.GetScript() == b.GetScript(); }
+   31:     friend bool operator<(const CNoDestination& a, const CNoDestination& b) { return a.GetScript() < b.GetScript(); }
+   32: };
+   33:
+   34: struct PubKeyDestination {
+   35: private:
+   36:     CPubKey m_pubkey;
+   37:
+   38: public:
+   39:     explicit PubKeyDestination(const CPubKey& pubkey) : m_pubkey(pubkey) {}
+   40:
+   41:     const CPubKey& GetPubKey() const LIFETIMEBOUND { return m_pubkey; }
+   42:
+   43:     friend bool operator==(const PubKeyDestination& a, const PubKeyDestination& b) { return a.GetPubKey() == b.GetPubKey(); }
+   44:     friend bool operator<(const PubKeyDestination& a, const PubKeyDestination& b) { return a.GetPubKey() < b.GetPubKey(); }
+   45: };
+   46:
+   47: struct PKHash : public BaseHash<uint160>
+   48: {
+   49:     PKHash() : BaseHash() {}
+   50:     explicit PKHash(const uint160& hash) : BaseHash(hash) {}
+   51:     explicit PKHash(const CPubKey& pubkey);
+   52:     explicit PKHash(const CKeyID& pubkey_id);
+   53: };
+   54: CKeyID ToKeyID(const PKHash& key_hash);
+   55:
+   56: struct WitnessV0KeyHash;
+   57:
+   58: struct ScriptHash : public BaseHash<uint160>
+   59: {
+   60:     ScriptHash() : BaseHash() {}
+   61:     // These don't do what you'd expect.
+   62:     // Use ScriptHash(GetScriptForDestination(...)) instead.
+   63:     explicit ScriptHash(const WitnessV0KeyHash& hash) = delete;
+   64:     explicit ScriptHash(const PKHash& hash) = delete;
+   65:
+   66:     explicit ScriptHash(const uint160& hash) : BaseHash(hash) {}
+   67:     explicit ScriptHash(const CScript& script);
+   68:     explicit ScriptHash(const CScriptID& script);
+   69: };
+   70: CScriptID ToScriptID(const ScriptHash& script_hash);
+   71:
+   72: struct WitnessV0ScriptHash : public BaseHash<uint256>
+   73: {
+   74:     WitnessV0ScriptHash() : BaseHash() {}
+   75:     explicit WitnessV0ScriptHash(const uint256& hash) : BaseHash(hash) {}
+   76:     explicit WitnessV0ScriptHash(const CScript& script);
+   77: };
+   78:
+   79: struct WitnessV0KeyHash : public BaseHash<uint160>
+   80: {
+   81:     WitnessV0KeyHash() : BaseHash() {}
+   82:     explicit WitnessV0KeyHash(const uint160& hash) : BaseHash(hash) {}
+   83:     explicit WitnessV0KeyHash(const CPubKey& pubkey);
+   84:     explicit WitnessV0KeyHash(const PKHash& pubkey_hash);
+   85: };
+   86: CKeyID ToKeyID(const WitnessV0KeyHash& key_hash);
+   87:
+   88: struct WitnessV1Taproot : public XOnlyPubKey
+   89: {
+   90:     WitnessV1Taproot() : XOnlyPubKey() {}
+   91:     explicit WitnessV1Taproot(const XOnlyPubKey& xpk) : XOnlyPubKey(xpk) {}
+   92: };
+   93:
+   94: /** Mercatura PQ Authorization v1 witness-v2 key commitment. */
+   95: struct WitnessV2MercaturaPQ : public BaseHash<uint256>
+   96: {
+   97:     WitnessV2MercaturaPQ() : BaseHash() {}
+   98:     explicit WitnessV2MercaturaPQ(const uint256& commitment) : BaseHash(commitment) {}
+   99: };
+  100:
+  101: //! CTxDestination subtype to encode any future Witness version
+  102: struct WitnessUnknown
+  103: {
+  104: private:
+  105:     unsigned int m_version;
+  106:     std::vector<unsigned char> m_program;
+  107:
+  108: public:
+  109:     WitnessUnknown(unsigned int version, const std::vector<unsigned char>& program) : m_version(version), m_program(program) {}
+  110:     WitnessUnknown(int version, const std::vector<unsigned char>& program) : m_version(static_cast<unsigned int>(version)), m_program(program) {}
+  111:
+  112:     unsigned int GetWitnessVersion() const { return m_version; }
+  113:     const std::vector<unsigned char>& GetWitnessProgram() const LIFETIMEBOUND { return m_program; }
+  114:
+  115:     friend bool operator==(const WitnessUnknown& w1, const WitnessUnknown& w2) {
+  116:         if (w1.GetWitnessVersion() != w2.GetWitnessVersion()) return false;
+  117:         return w1.GetWitnessProgram() == w2.GetWitnessProgram();
+  118:     }
+  119:
+  120:     friend bool operator<(const WitnessUnknown& w1, const WitnessUnknown& w2) {
+  121:         if (w1.GetWitnessVersion() < w2.GetWitnessVersion()) return true;
+  122:         if (w1.GetWitnessVersion() > w2.GetWitnessVersion()) return false;
+  123:         return w1.GetWitnessProgram() < w2.GetWitnessProgram();
+  124:     }
+  125: };
+  126:
+  127: /** Witness program for Pay-to-Anchor output script type */
+  128: static const std::vector<unsigned char> ANCHOR_BYTES{0x4e, 0x73};
+  129:
+  130: struct PayToAnchor : public WitnessUnknown
+  131: {
+  132:     PayToAnchor() : WitnessUnknown(1, ANCHOR_BYTES) {
+  133:         Assume(CScript::IsPayToAnchor(1, ANCHOR_BYTES));
+  134:     };
+  135: };
+  136:
+  137: /**
+  138:  * A txout script categorized into standard templates.
+  139:  *  * CNoDestination: Optionally a script, no corresponding address.
+  140:  *  * PubKeyDestination: TxoutType::PUBKEY (P2PK), no corresponding address
+  141:  *  * PKHash: TxoutType::PUBKEYHASH destination (P2PKH address)
+  142:  *  * ScriptHash: TxoutType::SCRIPTHASH destination (P2SH address)
+  143:  *  * WitnessV0ScriptHash: TxoutType::WITNESS_V0_SCRIPTHASH destination (P2WSH address)
+  144:  *  * WitnessV0KeyHash: TxoutType::WITNESS_V0_KEYHASH destination (P2WPKH address)
+  145:  *  * WitnessV1Taproot: TxoutType::WITNESS_V1_TAPROOT destination (P2TR address)
+  146:  *  * WitnessV2MercaturaPQ: TxoutType::WITNESS_V2_MERCATURA_PQ destination
+  147:  *  * PayToAnchor: TxoutType::ANCHOR destination (P2A address)
+  148:  *  * WitnessUnknown: TxoutType::WITNESS_UNKNOWN destination (P2W??? address)
+  149:  *  A CTxDestination is the internal data type encoded in a Mercatura address
+  150:  */
+  151: using CTxDestination = std::variant<CNoDestination, PubKeyDestination, PKHash, ScriptHash, WitnessV0ScriptHash, WitnessV0KeyHash, WitnessV1Taproot, WitnessV2MercaturaPQ, PayToAnchor, WitnessUnknown>;
+  152:
+  153: /** Check whether a CTxDestination corresponds to one with an address. */
+  154: bool IsValidDestination(const CTxDestination& dest);
+  155:
+  156: /**
+  157:  * Parse a scriptPubKey for the destination.
+  158:  *
+  159:  * For standard scripts that have addresses (and P2PK as an exception), a corresponding CTxDestination
+  160:  * is assigned to addressRet.
+  161:  * For all other scripts. addressRet is assigned as a CNoDestination containing the scriptPubKey.
+  162:  *
+  163:  * Returns true for standard destinations with addresses - P2PKH, P2SH, P2WPKH, P2WSH, P2TR and P2W??? scripts.
+  164:  * Returns false for non-standard destinations and those without addresses - P2PK, bare multisig, null data, and nonstandard scripts.
+  165:  */
+  166: bool ExtractDestination(const CScript& scriptPubKey, CTxDestination& addressRet);
+  167:
+  168: /**
+  169:  * Generate a Bitcoin scriptPubKey for the given CTxDestination. Returns a P2PKH
+  170:  * script for a CKeyID destination, a P2SH script for a CScriptID, and an empty
+  171:  * script for CNoDestination.
+  172:  */
+  173: CScript GetScriptForDestination(const CTxDestination& dest);
+  174:
+  175: #endif // BITCOIN_ADDRESSTYPE_H
+
+========================================================================
+SOURCE: src/addresstype.cpp
+========================================================================
+
+    1: // Copyright (c) 2023-present The Bitcoin Core developers
+    2: // Distributed under the MIT software license, see the accompanying
+    3: // file COPYING or https://www.opensource.org/licenses/mit-license.php.
+    4:
+    5: #include <addresstype.h>
+    6:
+    7: #include <crypto/sha256.h>
+    8: #include <hash.h>
+    9: #include <pubkey.h>
+   10: #include <script/script.h>
+   11: #include <script/solver.h>
+   12: #include <uint256.h>
+   13: #include <util/hash_type.h>
+   14:
+   15: #include <cassert>
+   16: #include <vector>
+   17:
+   18: typedef std::vector<unsigned char> valtype;
+   19:
+   20: ScriptHash::ScriptHash(const CScript& in) : BaseHash(Hash160(in)) {}
+   21: ScriptHash::ScriptHash(const CScriptID& in) : BaseHash{in} {}
+   22:
+   23: PKHash::PKHash(const CPubKey& pubkey) : BaseHash(pubkey.GetID()) {}
+   24: PKHash::PKHash(const CKeyID& pubkey_id) : BaseHash(pubkey_id) {}
+   25:
+   26: WitnessV0KeyHash::WitnessV0KeyHash(const CPubKey& pubkey) : BaseHash(pubkey.GetID()) {}
+   27: WitnessV0KeyHash::WitnessV0KeyHash(const PKHash& pubkey_hash) : BaseHash{pubkey_hash} {}
+   28:
+   29: CKeyID ToKeyID(const PKHash& key_hash)
+   30: {
+   31:     return CKeyID{uint160{key_hash}};
+   32: }
+   33:
+   34: CKeyID ToKeyID(const WitnessV0KeyHash& key_hash)
+   35: {
+   36:     return CKeyID{uint160{key_hash}};
+   37: }
+   38:
+   39: CScriptID ToScriptID(const ScriptHash& script_hash)
+   40: {
+   41:     return CScriptID{uint160{script_hash}};
+   42: }
+   43:
+   44: WitnessV0ScriptHash::WitnessV0ScriptHash(const CScript& in)
+   45: {
+   46:     CSHA256().Write(in.data(), in.size()).Finalize(begin());
+   47: }
+   48:
+   49: bool ExtractDestination(const CScript& scriptPubKey, CTxDestination& addressRet)
+   50: {
+   51:     std::vector<valtype> vSolutions;
+   52:     TxoutType whichType = Solver(scriptPubKey, vSolutions);
+   53:
+   54:     switch (whichType) {
+   55:     case TxoutType::PUBKEY: {
+   56:         CPubKey pubKey(vSolutions[0]);
+   57:         if (!pubKey.IsValid()) {
+   58:             addressRet = CNoDestination(scriptPubKey);
+   59:         } else {
+   60:             addressRet = PubKeyDestination(pubKey);
+   61:         }
+   62:         return false;
+   63:     }
+   64:     case TxoutType::PUBKEYHASH: {
+   65:         addressRet = PKHash(uint160(vSolutions[0]));
+   66:         return true;
+   67:     }
+   68:     case TxoutType::SCRIPTHASH: {
+   69:         addressRet = ScriptHash(uint160(vSolutions[0]));
+   70:         return true;
+   71:     }
+   72:     case TxoutType::WITNESS_V0_KEYHASH: {
+   73:         WitnessV0KeyHash hash;
+   74:         std::copy(vSolutions[0].begin(), vSolutions[0].end(), hash.begin());
+   75:         addressRet = hash;
+   76:         return true;
+   77:     }
+   78:     case TxoutType::WITNESS_V0_SCRIPTHASH: {
+   79:         WitnessV0ScriptHash hash;
+   80:         std::copy(vSolutions[0].begin(), vSolutions[0].end(), hash.begin());
+   81:         addressRet = hash;
+   82:         return true;
+   83:     }
+   84:     case TxoutType::WITNESS_V1_TAPROOT: {
+   85:         WitnessV1Taproot tap;
+   86:         std::copy(vSolutions[0].begin(), vSolutions[0].end(), tap.begin());
+   87:         addressRet = tap;
+   88:         return true;
+   89:     }
+   90:     case TxoutType::WITNESS_V2_MERCATURA_PQ: {
+   91:         WitnessV2MercaturaPQ pq;
+   92:         std::copy(vSolutions[0].begin(), vSolutions[0].end(), pq.begin());
+   93:         addressRet = pq;
+   94:         return true;
+   95:     }
+   96:     case TxoutType::WITNESS_V3_MERCAWEAVE: {
+   97:         addressRet = WitnessUnknown{3, vSolutions[0]};
+   98:         return true;
+   99:     }
+  100:     case TxoutType::ANCHOR: {
+  101:         addressRet = PayToAnchor();
+  102:         return true;
+  103:     }
+  104:     case TxoutType::WITNESS_UNKNOWN: {
+  105:         addressRet = WitnessUnknown{vSolutions[0][0], vSolutions[1]};
+  106:         return true;
+  107:     }
+  108:     case TxoutType::MULTISIG:
+  109:     case TxoutType::NULL_DATA:
+  110:     case TxoutType::NONSTANDARD:
+  111:         addressRet = CNoDestination(scriptPubKey);
+  112:         return false;
+  113:     } // no default case, so the compiler can warn about missing cases
+  114:     assert(false);
+  115: }
+  116:
+  117: namespace {
+  118: class CScriptVisitor
+  119: {
+  120: public:
+  121:     CScript operator()(const CNoDestination& dest) const
+  122:     {
+  123:         return dest.GetScript();
+  124:     }
+  125:
+  126:     CScript operator()(const PubKeyDestination& dest) const
+  127:     {
+  128:         return CScript() << ToByteVector(dest.GetPubKey()) << OP_CHECKSIG;
+  129:     }
+  130:
+  131:     CScript operator()(const PKHash& keyID) const
+  132:     {
+  133:         return CScript() << OP_DUP << OP_HASH160 << ToByteVector(keyID) << OP_EQUALVERIFY << OP_CHECKSIG;
+  134:     }
+  135:
+  136:     CScript operator()(const ScriptHash& scriptID) const
+  137:     {
+  138:         return CScript() << OP_HASH160 << ToByteVector(scriptID) << OP_EQUAL;
+  139:     }
+  140:
+  141:     CScript operator()(const WitnessV0KeyHash& id) const
+  142:     {
+  143:         return CScript() << OP_0 << ToByteVector(id);
+  144:     }
+  145:
+  146:     CScript operator()(const WitnessV0ScriptHash& id) const
+  147:     {
+  148:         return CScript() << OP_0 << ToByteVector(id);
+  149:     }
+  150:
+  151:     CScript operator()(const WitnessV1Taproot& tap) const
+  152:     {
+  153:         return CScript() << OP_1 << ToByteVector(tap);
+  154:     }
+  155:
+  156:     CScript operator()(const WitnessV2MercaturaPQ& pq) const
+  157:     {
+  158:         return CScript() << OP_2 << ToByteVector(pq);
+  159:     }
+  160:
+  161:     CScript operator()(const WitnessUnknown& id) const
+  162:     {
+  163:         // Witness version 2 is permanently assigned to Mercatura PQ v1
+  164:         // and must never be represented as WitnessUnknown.
+  165:         if (id.GetWitnessVersion() == 2) return {};
+  166:         return CScript() << CScript::EncodeOP_N(id.GetWitnessVersion()) << id.GetWitnessProgram();
+  167:     }
+  168: };
+  169:
+  170: class ValidDestinationVisitor
+  171: {
+  172: public:
+  173:     bool operator()(const CNoDestination& dest) const { return false; }
+  174:     bool operator()(const PubKeyDestination& dest) const { return false; }
+  175:     bool operator()(const PKHash& dest) const { return true; }
+  176:     bool operator()(const ScriptHash& dest) const { return true; }
+  177:     bool operator()(const WitnessV0KeyHash& dest) const { return true; }
+  178:     bool operator()(const WitnessV0ScriptHash& dest) const { return true; }
+  179:     bool operator()(const WitnessV1Taproot& dest) const { return true; }
+  180:     bool operator()(const WitnessV2MercaturaPQ& dest) const { return true; }
+  181:     bool operator()(const WitnessUnknown& dest) const {
+  182:         return dest.GetWitnessVersion() != 2 &&
+  183:                (dest.GetWitnessVersion() != 3 || dest.GetWitnessProgram().size() == 32);
+  184:     }
+  185: };
+  186: } // namespace
+  187:
+  188: CScript GetScriptForDestination(const CTxDestination& dest)
+  189: {
+  190:     return std::visit(CScriptVisitor(), dest);
+  191: }
+  192:
+  193: bool IsValidDestination(const CTxDestination& dest) {
+  194:     return std::visit(ValidDestinationVisitor(), dest);
+  195: }
+
+========================================================================
+SOURCE: src/kernel/chainparams.cpp
+========================================================================
+
+    1: // Copyright (c) 2010 Satoshi Nakamoto
+    2: // Copyright (c) 2009-present The Bitcoin Core developers
+    3: // Distributed under the MIT software license, see the accompanying
+    4: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    5:
+    6: #include <kernel/chainparams.h>
+    7:
+    8: #include <chainparamsseeds.h>
+    9: #include <consensus/amount.h>
+   10: #include <consensus/merkle.h>
+   11: #include <consensus/params.h>
+   12: #include <crypto/hex_base.h>
+   13: #include <hash.h>
+   14: #include <kernel/messagestartchars.h>
+   15: #include <primitives/block.h>
+   16: #include <primitives/transaction.h>
+   17: #include <script/interpreter.h>
+   18: #include <script/script.h>
+   19: #include <uint256.h>
+   20: #include <util/chaintype.h>
+   21: #include <util/log.h>
+   22: #include <util/strencodings.h>
+   23:
+   24: #include <algorithm>
+   25: #include <array>
+   26: #include <cassert>
+   27: #include <limits>
+   28: #include <stdexcept>
+   29: #include <cstdint>
+   30: #include <cstring>
+   31: #include <iterator>
+   32: #include <map>
+   33: #include <span>
+   34: #include <utility>
+   35:
+   36: using namespace util::hex_literals;
+   37:
+   38: static CBlock CreateGenesisBlock(const char* pszTimestamp, const CScript& genesisOutputScript, uint32_t nTime, uint32_t nNonce, uint32_t nBits, int32_t nVersion, const CAmount& genesisReward)
+   39: {
+   40:     CMutableTransaction txNew;
+   41:     txNew.version = 1;
+   42:     txNew.vin.resize(1);
+   43:     txNew.vout.resize(1);
+   44:     txNew.vin[0].scriptSig = CScript() << 486604799 << CScriptNum(4) << std::vector<unsigned char>((const unsigned char*)pszTimestamp, (const unsigned char*)pszTimestamp + strlen(pszTimestamp));
+   45:     txNew.vout[0].nValue = genesisReward;
+   46:     txNew.vout[0].scriptPubKey = genesisOutputScript;
+   47:
+   48:     CBlock genesis;
+   49:     genesis.nTime    = nTime;
+   50:     genesis.nBits    = nBits;
+   51:     genesis.nNonce   = nNonce;
+   52:     genesis.nVersion = nVersion;
+   53:     genesis.vtx.push_back(MakeTransactionRef(std::move(txNew)));
+   54:     genesis.hashPrevBlock.SetNull();
+   55:     genesis.hashMerkleRoot = BlockMerkleRoot(genesis);
+   56:     return genesis;
+   57: }
+   58:
+   59: /**
+   60:  * Build a Mercatura genesis block with an unspendable output.
+   61:  *
+   62:  * The genesis coinbase output is intentionally unspendable.
+   63:  */
+   64: static CBlock CreateGenesisBlock(const char* pszTimestamp, const char* pszOutput, uint32_t nTime, uint32_t nNonce, uint32_t nBits, int32_t nVersion, const CAmount& genesisReward)
+   65: {
+   66:     const CScript genesisOutputScript = CScript() << OP_RETURN
+   67:         << std::vector<unsigned char>((const unsigned char*)pszOutput,
+   68:                                       (const unsigned char*)pszOutput + strlen(pszOutput));
+   69:     return CreateGenesisBlock(pszTimestamp, genesisOutputScript, nTime, nNonce, nBits, nVersion, genesisReward);
+   70: }
+   71:
+   72: static CBlock CreateGenesisBlock(uint32_t nTime, uint32_t nNonce, uint32_t nBits, int32_t nVersion, const CAmount& genesisReward)
+   73: {
+   74:     return CreateGenesisBlock(
+   75:         "Mercatura development genesis v0.1",
+   76:         "Mercatura development genesis v0.1",
+   77:         nTime,
+   78:         nNonce,
+   79:         nBits,
+   80:         nVersion,
+   81:         genesisReward);
+   82: }
+   83:
+   84: /**
+   85:  * Main network on which people trade goods and services.
+   86:  */
+   87: class CMainParams : public CChainParams {
+   88: public:
+   89:     CMainParams() {
+   90:         m_chain_type = ChainType::MAIN;
+   91:         consensus.nMercaHashV2Height = 0;
+   92:         consensus.nMercaWeaveHeight = 0;
+   93:         consensus.nInitialBlockCapacityBytes = MERCATURA_INITIAL_BLOCK_CAPACITY_BYTES;
+   94:         consensus.nWitnessResourceHeight = 0;
+   95:         consensus.nBlockUndoHeight = 0;
+   96:         consensus.signet_blocks = false;
+   97:         consensus.signet_challenge.clear();
+   98:         // Mercatura has no inherited Bitcoin historical script exceptions.
+   99:         consensus.BIP34Height = 1; // Active from the first post-genesis block.
+  100:         consensus.BIP34Hash = uint256{};
+  101:         consensus.BIP65Height = 1; // Active from the first post-genesis block.
+  102:         consensus.BIP66Height = 1; // Active from the first post-genesis block.
+  103:         consensus.CSVHeight = 1; // Active from the first post-genesis block.
+  104:         consensus.SegwitHeight = 0; // Active from genesis.
+  105:         consensus.MinBIP9WarningHeight = 0;
+  106:         consensus.powLimit = uint256{"000fffff00000000000000000000000000000000000000000000000000000000"};
+  107:         consensus.nPowTargetSpacing = 150; // 2.5 minutes
+  108:         consensus.nBIP94TimewarpInterval = 2016;
+  109:         consensus.nVersionBitsWarningPeriod = 2016;
+  110:         consensus.nDGWPastBlocks = 24;
+  111:         consensus.nDGWTargetTimespan = 3600;
+  112:         consensus.nDGWMinTimespan = 1200;
+  113:         consensus.nDGWMaxTimespan = 10800;
+  114:         consensus.fPowAllowMinDifficultyBlocks = false;
+  115:         consensus.enforce_BIP94 = false;
+  116:         consensus.fPowNoRetargeting = false;
+  117:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
+  118:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nStartTime = Consensus::BIP9Deployment::NEVER_ACTIVE;
+  119:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
+  120:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].min_activation_height = 0; // No activation delay
+  121:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].threshold = 1815; // 90%
+  122:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].period = 2016;
+  123:
+  124:         // Deployment of Taproot (BIPs 340-342)
+  125:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].bit = 2;
+  126:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nStartTime = Consensus::BIP9Deployment::ALWAYS_ACTIVE;
+  127:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
+  128:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].min_activation_height = 0;
+  129:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].threshold = 1815; // 90%
+  130:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].period = 2016;
+  131:
+  132:         consensus.nMinimumChainWork = uint256{};
+  133:         consensus.defaultAssumeValid = uint256{};
+  134:         /**
+  135:          * The message start string is designed to be unlikely to occur in normal data.
+  136:          * The characters are rarely used upper ASCII, not valid as UTF-8, and produce
+  137:          * a large 32-bit integer with any alignment.
+  138:          */
+  139:         pchMessageStart[0] = 0xbd;
+  140:         pchMessageStart[1] = 0xa0;
+  141:         pchMessageStart[2] = 0xe3;
+  142:         pchMessageStart[3] = 0xfd;
+  143:         nDefaultPort = 27777;
+  144:         nPruneAfterHeight = 100000;
+  145:         m_assumed_blockchain_size = 0;
+  146:         m_assumed_chain_state_size = 0;
+  147:
+  148:         // Permanent CPU-verified MercaHash V2 mainnet genesis and phrase.
+  149:         // The nominal 50 MCA OP_RETURN output is intentionally unspendable.
+  150:         genesis = CreateGenesisBlock(
+  151:             "012b30242c31233b612b20336d1360",
+  152:             "012b30242c31233b612b20336d1360",
+  153:             1796101200,
+  154:             26616,
+  155:             0x1f00ffff,
+  156:             1,
+  157:             50 * COIN);
+  158:         consensus.hashGenesisBlock = genesis.GetHash();
+  159:         assert(consensus.hashGenesisBlock == uint256{"e10822155d7901d42232ed8a75eff88ab6016a8aac7805d6fa9012ccb952f3e3"});
+  160:         assert(genesis.hashMerkleRoot == uint256{"b0c99eda385fbc3314f2e877cb2a563ad9d22d6dd18f80fac9653c2f65a8caa6"});
+  161:
+  162:         // Mainnet bootstraps from fixed seeds without DNS seeds.
+  163:         vSeeds.clear();
+  164:         vFixedSeeds = {
+  165:             // Malaysia: 187.127.96.11:27777
+  166:             0x01, 0x04, 0xbb, 0x7f, 0x60, 0x0b, 0x6c, 0x81,
+  167:             // US: 2.25.183.215:27777
+  168:             0x01, 0x04, 0x02, 0x19, 0xb7, 0xd7, 0x6c, 0x81,
+  169:         };
+  170:
+  171:         base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,50);
+  172:         base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,63);
+  173:         base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,176);
+  174:         base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x88, 0xB2, 0x1E};
+  175:         base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x88, 0xAD, 0xE4};
+  176:
+  177:         bech32_hrp = "mca";
+  178:
+  179:         fDefaultConsistencyChecks = false;
+  180:         m_is_mockable_chain = false;
+  181:
+  182:         m_assumeutxo_data = {};
+  183:
+  184:         chainTxData = ChainTxData{
+  185:             0,
+  186:             0,
+  187:             0,
+  188:         };
+  189:
+  190:         // Generated by headerssync-params.py on 2026-02-25.
+  191:         m_headers_sync_params = HeadersSyncParams{
+  192:             .commitment_period = 641,
+  193:             .redownload_buffer_size = 15218, // 15218/641 = ~23.7 commitments
+  194:         };
+  195:     }
+  196: };
+  197:
+  198: /**
+  199:  * Testnet (v3): public test network which is reset from time to time.
+  200:  */
+  201: class CTestNetParams : public CChainParams {
+  202: public:
+  203:     CTestNetParams() {
+  204:         m_chain_type = ChainType::TESTNET;
+  205:         consensus.nBlockCapacity4MiBHeight = 8'000;
+  206:         consensus.nMercaHashV2Height = 17'000;
+  207:         consensus.nMercaWeaveHeight = 23'000;
+  208:         consensus.signet_blocks = false;
+  209:         consensus.signet_challenge.clear();
+  210:         // Mercatura has no inherited Bitcoin historical script exceptions.
+  211:         consensus.BIP34Height = 1; // Active from the first post-genesis block.
+  212:         consensus.BIP34Hash = uint256{};
+  213:         consensus.BIP65Height = 1; // Active from the first post-genesis block.
+  214:         consensus.BIP66Height = 1; // Active from the first post-genesis block.
+  215:         consensus.CSVHeight = 1; // Active from the first post-genesis block.
+  216:         consensus.SegwitHeight = 0; // Active from genesis.
+  217:         consensus.MinBIP9WarningHeight = 0;
+  218:         consensus.powLimit = uint256{"003fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"}; // Public-testnet minimum-difficulty ceiling.
+  219:         consensus.nPowTargetSpacing = 150; // 2.5 minutes
+  220:         consensus.nBIP94TimewarpInterval = 2016;
+  221:         consensus.nVersionBitsWarningPeriod = 2016;
+  222:         consensus.nDGWPastBlocks = 24;
+  223:         consensus.nDGWTargetTimespan = 3600;
+  224:         consensus.nDGWMinTimespan = 1200;
+  225:         consensus.nDGWMaxTimespan = 10800;
+  226:         consensus.fPowAllowMinDifficultyBlocks = true;
+  227:         consensus.nMinDifficultyDisableHeight = 500;
+  228:         consensus.nMinDifficultyDGWFixHeight = -1;
+  229:         consensus.enforce_BIP94 = false;
+  230:         consensus.fPowNoRetargeting = false;
+  231:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
+  232:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nStartTime = Consensus::BIP9Deployment::NEVER_ACTIVE;
+  233:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
+  234:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].min_activation_height = 0; // No activation delay
+  235:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].threshold = 1512; // 75%
+  236:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].period = 2016;
+  237:
+  238:         // Deployment of Taproot (BIPs 340-342)
+  239:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].bit = 2;
+  240:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nStartTime = Consensus::BIP9Deployment::ALWAYS_ACTIVE;
+  241:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
+  242:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].min_activation_height = 0;
+  243:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].threshold = 1512; // 75%
+  244:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].period = 2016;
+  245:
+  246:         consensus.nMinimumChainWork = uint256{};
+  247:         consensus.defaultAssumeValid = uint256{};
+  248:
+  249:         pchMessageStart[0] = 0xd7;
+  250:         pchMessageStart[1] = 0xdb;
+  251:         pchMessageStart[2] = 0xee;
+  252:         pchMessageStart[3] = 0xa4;
+  253:         nDefaultPort = 27778;
+  254:         nPruneAfterHeight = 1000;
+  255:         m_assumed_blockchain_size = 0;
+  256:         m_assumed_chain_state_size = 0;
+  257:
+  258:         genesis = CreateGenesisBlock(
+  259:             "Mercatura public testnet genesis 2026-10-07",
+  260:             "Mercatura public testnet genesis 2026-10-07",
+  261:             1791352800,
+  262:             57,
+  263:             0x1f19bda3,
+  264:             1,
+  265:             50 * COIN);
+  266:         consensus.hashGenesisBlock = genesis.GetHash();
+  267:         assert(consensus.hashGenesisBlock == uint256{"b3fc707c9a89dc45d1cf6a837284b22ad2b6fd41b99af601079db9dcbeff6920"});
+  268:         assert(genesis.hashMerkleRoot == uint256{"972c60904ed9f8acb6d426befd54796d2c925ced977692a749a8350928dd47bc"});
+  269:
+  270:         // Public testnet starts without DNS or fixed seeds.
+  271:         // Initial bootstrap uses manual addnode/connect configuration.
+  272:         vFixedSeeds.clear();
+  273:         vSeeds.clear();
+  274:
+  275:         base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,111);
+  276:         base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,196);
+  277:         base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,239);
+  278:         base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x35, 0x87, 0xCF};
+  279:         base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x35, 0x83, 0x94};
+  280:
+  281:         bech32_hrp = "tmca";
+  282:
+  283:         fDefaultConsistencyChecks = false;
+  284:         m_is_mockable_chain = false;
+  285:
+  286:         m_assumeutxo_data = {};
+  287:
+  288:         chainTxData = ChainTxData{
+  289:             0,
+  290:             0,
+  291:             0,
+  292:         };
+  293:
+  294:         // Generated by headerssync-params.py on 2026-02-25.
+  295:         m_headers_sync_params = HeadersSyncParams{
+  296:             .commitment_period = 673,
+  297:             .redownload_buffer_size = 14460, // 14460/673 = ~21.5 commitments
+  298:         };
+  299:     }
+  300: };
+  301:
+  302: /**
+  303:  * Testnet (v4): public test network which is reset from time to time.
+  304:  */
+  305: class CTestNet4Params : public CChainParams {
+  306: public:
+  307:     CTestNet4Params() {
+  308:         m_chain_type = ChainType::TESTNET4;
+  309:         consensus.signet_blocks = false;
+  310:         consensus.signet_challenge.clear();
+  311:         consensus.BIP34Height = 1;
+  312:         consensus.BIP34Hash = uint256{};
+  313:         consensus.BIP65Height = 1;
+  314:         consensus.BIP66Height = 1;
+  315:         consensus.CSVHeight = 1;
+  316:         consensus.SegwitHeight = 1;
+  317:         consensus.MinBIP9WarningHeight = 0;
+  318:         consensus.powLimit = uint256{"7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"}; // Temporary MercaHash development ceiling.
+  319:         consensus.nPowTargetSpacing = 150; // 2.5 minutes
+  320:         consensus.nBIP94TimewarpInterval = 2016;
+  321:         consensus.nVersionBitsWarningPeriod = 2016;
+  322:         consensus.nDGWPastBlocks = 24;
+  323:         consensus.nDGWTargetTimespan = 3600;
+  324:         consensus.nDGWMinTimespan = 1200;
+  325:         consensus.nDGWMaxTimespan = 10800;
+  326:         consensus.fPowAllowMinDifficultyBlocks = true;
+  327:         consensus.enforce_BIP94 = true;
+  328:         consensus.fPowNoRetargeting = false;
+  329:
+  330:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
+  331:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nStartTime = Consensus::BIP9Deployment::NEVER_ACTIVE;
+  332:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
+  333:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].min_activation_height = 0; // No activation delay
+  334:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].threshold = 1512; // 75%
+  335:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].period = 2016;
+  336:
+  337:         // Deployment of Taproot (BIPs 340-342)
+  338:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].bit = 2;
+  339:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nStartTime = Consensus::BIP9Deployment::ALWAYS_ACTIVE;
+  340:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
+  341:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].min_activation_height = 0; // No activation delay
+  342:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].threshold = 1512; // 75%
+  343:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].period = 2016;
+  344:
+  345:         consensus.nMinimumChainWork = uint256{"0000000000000000000000000000000000000000000009a0fe15d0177d086304"};
+  346:         consensus.defaultAssumeValid = uint256{"0000000002368b1e4ee27e2e85676ae6f9f9e69579b29093e9a82c170bf7cf8a"}; // 123613
+  347:
+  348:         pchMessageStart[0] = 0x1c;
+  349:         pchMessageStart[1] = 0x16;
+  350:         pchMessageStart[2] = 0x3f;
+  351:         pchMessageStart[3] = 0x28;
+  352:         nDefaultPort = 48333;
+  353:         nPruneAfterHeight = 1000;
+  354:         m_assumed_blockchain_size = 31;
+  355:         m_assumed_chain_state_size = 2;
+  356:
+  357:         genesis = CreateGenesisBlock(1714777860, 0, 0x207fffff, 1, 50 * COIN);
+  358:         consensus.hashGenesisBlock = genesis.GetHash();
+  359:         assert(consensus.hashGenesisBlock == uint256{"e7a0a75ae8ed70b08b209b3ef37a33c5075a70483833eb092de535f5a7022651"});
+  360:         assert(genesis.hashMerkleRoot == uint256{"578a273795e1fc0877ccc7a91c15854d82ad0eb7b9d3f2c2ff93f8749e9bb127"});
+  361:
+  362:         vFixedSeeds.clear();
+  363:         vSeeds.clear();
+  364:         // nodes with support for servicebits filtering should be at the top
+  365:         vSeeds.emplace_back("seed.testnet4.bitcoin.sprovoost.nl."); // Sjors Provoost
+  366:         vSeeds.emplace_back("seed.testnet4.wiz.biz."); // Jason Maurice
+  367:
+  368:         base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,111);
+  369:         base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,196);
+  370:         base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,239);
+  371:         base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x35, 0x87, 0xCF};
+  372:         base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x35, 0x83, 0x94};
+  373:
+  374:         bech32_hrp = "tb";
+  375:
+  376:         vFixedSeeds = std::vector<uint8_t>(std::begin(chainparams_seed_testnet4), std::end(chainparams_seed_testnet4));
+  377:
+  378:         fDefaultConsistencyChecks = false;
+  379:         m_is_mockable_chain = false;
+  380:
+  381:         m_assumeutxo_data = {
+  382:             {
+  383:                 .height = 90'000,
+  384:                 .hash_serialized = AssumeutxoHash{uint256{"784fb5e98241de66fdd429f4392155c9e7db5c017148e66e8fdbc95746f8b9b5"}},
+  385:                 .m_chain_tx_count = 11347043,
+  386:                 .blockhash = uint256{std::array<unsigned char, 32>{0x3b, 0xbe, 0x2d, 0xdf, 0xc2, 0x9f, 0xb9, 0x91, 0x71, 0x45, 0x81, 0x6a, 0x2f, 0x1d, 0x53, 0xac, 0xdf, 0xfb, 0xcc, 0xd6, 0x0d, 0x0e, 0x02, 0xda, 0xbc, 0xe8, 0xeb, 0x02, 0x00, 0x00, 0x00, 0x00}},
+  387:             },
+  388:             {
+  389:                 .height = 120'000,
+  390:                 .hash_serialized = AssumeutxoHash{uint256{"10b05d05ad468d0971162e1b222a4aa66caca89da2bb2a93f8f37fb29c4794b0"}},
+  391:                 .m_chain_tx_count = 14141057,
+  392:                 .blockhash = uint256{std::array<unsigned char, 32>{0xc8, 0x1d, 0xe0, 0xbc, 0x9c, 0xcd, 0x9e, 0xc3, 0xd5, 0x72, 0xe7, 0xd3, 0x27, 0xce, 0x94, 0xa8, 0x5b, 0xc3, 0x81, 0x49, 0x79, 0xc5, 0xb3, 0x51, 0x7e, 0x31, 0xd2, 0x0b, 0x00, 0x00, 0x00, 0x00}},
+  393:             }
+  394:         };
+  395:
+  396:         chainTxData = ChainTxData{
+  397:             // Data from RPC: getchaintxstats 4096 0000000002368b1e4ee27e2e85676ae6f9f9e69579b29093e9a82c170bf7cf8a
+  398:             .nTime    = 1772013387,
+  399:             .tx_count = 14191421,
+  400:             .dTxRate  = 0.01848579579528412,
+  401:         };
+  402:
+  403:         // Generated by headerssync-params.py on 2026-02-25.
+  404:         m_headers_sync_params = HeadersSyncParams{
+  405:             .commitment_period = 606,
+  406:             .redownload_buffer_size = 16092, // 16092/606 = ~26.6 commitments
+  407:         };
+  408:     }
+  409: };
+  410:
+  411: /**
+  412:  * Signet: test network with an additional consensus parameter (see BIP325).
+  413:  */
+  414: class SigNetParams : public CChainParams {
+  415: public:
+  416:     explicit SigNetParams(const SigNetOptions& options)
+  417:     {
+  418:         std::vector<uint8_t> bin;
+  419:         vFixedSeeds.clear();
+  420:         vSeeds.clear();
+  421:
+  422:         if (!options.challenge) {
+  423:             // Mercatura private Signet authority: native witness-v2
+  424:             // PQ Authorization v1 using the dedicated ML-DSA-65
+  425:             // authority key commitment.
+  426:             bin = "5220a61fde7ab59366186f3270da2f342cd7d05ea76b11c885d6711d55c2ae21a997"_hex_v_u8;
+  427:
+  428:             consensus.nMinimumChainWork = uint256{};
+  429:             consensus.defaultAssumeValid = uint256{};
+  430:             m_assumed_blockchain_size = 0;
+  431:             m_assumed_chain_state_size = 0;
+  432:             chainTxData = ChainTxData{
+  433:                 0,
+  434:                 0,
+  435:                 0,
+  436:             };
+  437:
+  438:         } else {
+  439:             bin = *options.challenge;
+  440:             consensus.nMinimumChainWork = uint256{};
+  441:             consensus.defaultAssumeValid = uint256{};
+  442:             m_assumed_blockchain_size = 0;
+  443:             m_assumed_chain_state_size = 0;
+  444:             chainTxData = ChainTxData{
+  445:                 0,
+  446:                 0,
+  447:                 0,
+  448:             };
+  449:             LogInfo("Signet with challenge %s", HexStr(bin));
+  450:         }
+  451:
+  452:         if (options.seeds) {
+  453:             vSeeds = *options.seeds;
+  454:         }
+  455:
+  456:         m_chain_type = ChainType::SIGNET;
+  457:         consensus.signet_blocks = true;
+  458:         consensus.signet_challenge.assign(bin.begin(), bin.end());
+  459:         consensus.BIP34Height = 1;
+  460:         consensus.BIP34Hash = uint256{};
+  461:         consensus.BIP65Height = 1;
+  462:         consensus.BIP66Height = 1;
+  463:         consensus.CSVHeight = 1;
+  464:         consensus.SegwitHeight = 0; // Active from genesis.
+  465:         consensus.nPowTargetSpacing = 150; // 2.5 minutes
+  466:         consensus.nBIP94TimewarpInterval = 2016;
+  467:         consensus.nVersionBitsWarningPeriod = 2016;
+  468:         consensus.nDGWPastBlocks = 24;
+  469:         consensus.nDGWTargetTimespan = 3600;
+  470:         consensus.nDGWMinTimespan = 1200;
+  471:         consensus.nDGWMaxTimespan = 10800;
+  472:         consensus.fPowAllowMinDifficultyBlocks = false;
+  473:         consensus.enforce_BIP94 = false;
+  474:         consensus.fPowNoRetargeting = false;
+  475:         consensus.MinBIP9WarningHeight = 0;
+  476:         consensus.powLimit = uint256{"7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"}; // Temporary MercaHash development ceiling.
+  477:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
+  478:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nStartTime = Consensus::BIP9Deployment::NEVER_ACTIVE;
+  479:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
+  480:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].min_activation_height = 0; // No activation delay
+  481:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].threshold = 1815; // 90%
+  482:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].period = 2016;
+  483:
+  484:         // Activation of Taproot (BIPs 340-342)
+  485:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].bit = 2;
+  486:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nStartTime = Consensus::BIP9Deployment::ALWAYS_ACTIVE;
+  487:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
+  488:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].min_activation_height = 0; // No activation delay
+  489:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].threshold = 1815; // 90%
+  490:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].period = 2016;
+  491:
+  492:         if (!options.challenge) {
+  493:             pchMessageStart[0] = 0xce;
+  494:             pchMessageStart[1] = 0xfa;
+  495:             pchMessageStart[2] = 0x22;
+  496:             pchMessageStart[3] = 0xd1;
+  497:         } else {
+  498:             // Preserve unique message-start bytes for custom Signet challenges.
+  499:             HashWriter h{};
+  500:             h << consensus.signet_challenge;
+  501:             uint256 hash = h.GetHash();
+  502:             std::copy_n(hash.begin(), 4, pchMessageStart.begin());
+  503:         }
+  504:
+  505:         nDefaultPort = 27779;
+  506:         nPruneAfterHeight = 1000;
+  507:
+  508:         genesis = CreateGenesisBlock(
+  509:             "Mercatura private signet genesis v0.1",
+  510:             "Mercatura private signet genesis v0.1",
+  511:             1788566400,
+  512:             1,
+  513:             0x207fffff,
+  514:             1,
+  515:             50 * COIN);
+  516:         consensus.hashGenesisBlock = genesis.GetHash();
+  517:         assert(consensus.hashGenesisBlock == uint256{"eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b"});
+  518:         assert(genesis.hashMerkleRoot == uint256{"b750c920894b9f96090f1d5de2ccfe46a1a0745ad19d46633956c4192d156cca"});
+  519:
+  520:         m_assumeutxo_data = {};
+  521:
+  522:         base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,111);
+  523:         base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,196);
+  524:         base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,239);
+  525:         base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x35, 0x87, 0xCF};
+  526:         base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x35, 0x83, 0x94};
+  527:
+  528:         bech32_hrp = "tmca";
+  529:
+  530:         fDefaultConsistencyChecks = false;
+  531:         m_is_mockable_chain = false;
+  532:
+  533:         // Generated by headerssync-params.py on 2026-02-25.
+  534:         m_headers_sync_params = HeadersSyncParams{
+  535:             .commitment_period = 620,
+  536:             .redownload_buffer_size = 15724, // 15724/620 = ~25.4 commitments
+  537:         };
+  538:     }
+  539: };
+  540:
+  541: /**
+  542:  * Regression test: intended for private networks only. Has minimal difficulty to ensure that
+  543:  * blocks can be found instantly.
+  544:  */
+  545: class CRegTestParams : public CChainParams
+  546: {
+  547: public:
+  548:     explicit CRegTestParams(const RegTestOptions& opts)
+  549:     {
+  550:         if (opts.mercahash_v2_height && (*opts.mercahash_v2_height < 0 || *opts.mercahash_v2_height == std::numeric_limits<int>::max()))
+  551:             throw std::invalid_argument{"Invalid regtest MercaHash V2 activation height"};
+  552:         consensus.nMercaHashV2Height = opts.mercahash_v2_height;
+  553:         if (opts.mercaweave_height && (*opts.mercaweave_height < 0 || *opts.mercaweave_height == std::numeric_limits<int>::max()))
+  554:             throw std::invalid_argument{"Invalid regtest MercaWeave activation height"};
+  555:         consensus.nMercaWeaveHeight = opts.mercaweave_height;
+  556:         if (opts.mining_stress && opts.mercahash_v2_height != 0)
+  557:             throw std::runtime_error{"-regtestminingstress requires -mercahashv2height=0 and a separate datadir"};
+  558:         m_chain_type = ChainType::REGTEST;
+  559:         consensus.nInitialBlockCapacityBytes = MERCATURA_INITIAL_BLOCK_CAPACITY_BYTES;
+  560:         consensus.nBlockUndoHeight = opts.block_undo_height;
+  561:         consensus.signet_blocks = false;
+  562:         consensus.signet_challenge.clear();
+  563:         consensus.BIP34Height = 1; // Always active unless overridden
+  564:         consensus.BIP34Hash = uint256();
+  565:         consensus.BIP65Height = 1;  // Always active unless overridden
+  566:         consensus.BIP66Height = 1;  // Always active unless overridden
+  567:         consensus.CSVHeight = 1;    // Always active unless overridden
+  568:         consensus.SegwitHeight = 0; // Always active unless overridden
+  569:         consensus.MinBIP9WarningHeight = 0;
+  570:         consensus.powLimit = uint256{"7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"};
+  571:         consensus.nPowTargetSpacing = 150; // 2.5 minutes
+  572:         consensus.nBIP94TimewarpInterval = 144;
+  573:         consensus.nVersionBitsWarningPeriod = 144;
+  574:         consensus.nDGWPastBlocks = 24;
+  575:         consensus.nDGWTargetTimespan = 3600;
+  576:         consensus.nDGWMinTimespan = 1200;
+  577:         consensus.nDGWMaxTimespan = 10800;
+  578:         consensus.fPowAllowMinDifficultyBlocks = true;
+  579:         consensus.enforce_BIP94 = opts.enforce_bip94;
+  580:         consensus.fPowNoRetargeting = true;
+  581:
+  582:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
+  583:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nStartTime = 0;
+  584:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
+  585:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].min_activation_height = 0; // No activation delay
+  586:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].threshold = 108; // 75%
+  587:         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].period = 144; // Faster than normal for regtest (144 instead of 2016)
+  588:
+  589:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].bit = 2;
+  590:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nStartTime = Consensus::BIP9Deployment::ALWAYS_ACTIVE;
+  591:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
+  592:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].min_activation_height = 0; // No activation delay
+  593:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].threshold = 108; // 75%
+  594:         consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].period = 144;
+  595:
+  596:         consensus.nMinimumChainWork = uint256{};
+  597:         consensus.defaultAssumeValid = uint256{};
+  598:
+  599:         pchMessageStart[0] = 0xfc;
+  600:         pchMessageStart[1] = 0xc1;
+  601:         pchMessageStart[2] = 0xb7;
+  602:         pchMessageStart[3] = 0xdc;
+  603:         nDefaultPort = 27780;
+  604:         nPruneAfterHeight = opts.fastprune ? 100 : 1000;
+  605:         m_assumed_blockchain_size = 0;
+  606:         m_assumed_chain_state_size = 0;
+  607:
+  608:         for (const auto& [dep, height] : opts.activation_heights) {
+  609:             switch (dep) {
+  610:             case Consensus::BuriedDeployment::DEPLOYMENT_SEGWIT:
+  611:                 consensus.SegwitHeight = int{height};
+  612:                 break;
+  613:             case Consensus::BuriedDeployment::DEPLOYMENT_HEIGHTINCB:
+  614:                 consensus.BIP34Height = int{height};
+  615:                 break;
+  616:             case Consensus::BuriedDeployment::DEPLOYMENT_DERSIG:
+  617:                 consensus.BIP66Height = int{height};
+  618:                 break;
+  619:             case Consensus::BuriedDeployment::DEPLOYMENT_CLTV:
+  620:                 consensus.BIP65Height = int{height};
+  621:                 break;
+  622:             case Consensus::BuriedDeployment::DEPLOYMENT_CSV:
+  623:                 consensus.CSVHeight = int{height};
+  624:                 break;
+  625:             }
+  626:         }
+  627:
+  628:         for (const auto& [deployment_pos, version_bits_params] : opts.version_bits_parameters) {
+  629:             consensus.vDeployments[deployment_pos].nStartTime = version_bits_params.start_time;
+  630:             consensus.vDeployments[deployment_pos].nTimeout = version_bits_params.timeout;
+  631:             consensus.vDeployments[deployment_pos].min_activation_height = version_bits_params.min_activation_height;
+  632:         }
+  633:
+  634:         genesis = CreateGenesisBlock(
+  635:             "Mercatura regtest genesis v0.1",
+  636:             "Mercatura regtest genesis v0.1",
+  637:             1788566400,
+  638:             opts.mining_stress ? 7935 : opts.mercahash_v2_height == 0 ? 5 : 1,
+  639:             opts.mining_stress ? 0x1f0fffff : 0x207fffff,
+  640:             1,
+  641:             50 * COIN);
+  642:         consensus.hashGenesisBlock = genesis.GetHash();
+  643:         assert(consensus.hashGenesisBlock == (opts.mining_stress
+  644:             ? uint256{"9336d4e8d61fa82a08386748ac6c1020e200a3e9f0ce303253a1ea3322686802"}
+  645:             : opts.mercahash_v2_height == 0
+  646:             ? uint256{"f7086cc3933445280f0e03607dc8b1199a010111f161f11a0c86e0a6f76a9ffe"}
+  647:             : uint256{"8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685"}));
+  648:         assert(genesis.hashMerkleRoot == uint256{"f72f87b6fde6ba17583954c5c0ffec58909e4f49752ea7f125e4ecaf488ab83c"});
+  649:
+  650:         vFixedSeeds.clear(); //!< Regtest mode doesn't have any fixed seeds.
+  651:         vSeeds.clear();
+  652:
+  653:         fDefaultConsistencyChecks = true;
+  654:         m_is_mockable_chain = true;
+  655:
+  656:         m_assumeutxo_data = {
+  657:             {   // For use by unit tests
+  658:                 .height = 110,
+  659:                 .hash_serialized = AssumeutxoHash{uint256{"4016f03e76f4de1e1b3c4970e4ad7b92c784d983ef6d1c4f0e06d59046da459d"}},
+  660:                 .m_chain_tx_count = 111,
+  661:                 .blockhash = uint256{std::array<unsigned char, 32>{0xf2, 0x2b, 0x66, 0x7d, 0x20, 0xba, 0x60, 0x0a, 0xed, 0xdc, 0xbc, 0x62, 0xed, 0x2d, 0xe7, 0xf7, 0x94, 0xdc, 0x9e, 0xad, 0xc4, 0x9a, 0x88, 0xfa, 0x79, 0x05, 0xbc, 0x01, 0x7c, 0x6a, 0x3c, 0xa9}},
+  662:             },
+  663:             {
+  664:                 // For use by fuzz target src/test/fuzz/utxo_snapshot.cpp
+  665:                 .height = 200,
+  666:                 .hash_serialized = AssumeutxoHash{uint256{"64cfad77e81e7202c3d4317d203ac2966a0192e35ebc8616f86ef5db2a1b2de4"}},
+  667:                 .m_chain_tx_count = 201,
+  668:                 .blockhash = uint256{std::array<unsigned char, 32>{0xed, 0xed, 0x57, 0x83, 0xaf, 0x86, 0xc1, 0x38, 0xb7, 0xf9, 0x15, 0xfa, 0x1a, 0x4a, 0xbf, 0x4c, 0x34, 0xc8, 0xf1, 0xdd, 0x5b, 0x1c, 0x8b, 0xdf, 0xf3, 0xc0, 0xf1, 0x2c, 0xd8, 0xec, 0x8e, 0x69}},
+  669:             },
+  670:             {
+  671:                 // For use by test/functional/feature_assumeutxo.py and test/functional/tool_bitcoin_chainstate.py
+  672:                 .height = 299,
+  673:                 .hash_serialized = AssumeutxoHash{uint256{"3107f9526723c6861e03083a1ef98e0c589609482be75645430561f98f281609"}},
+  674:                 .m_chain_tx_count = 334,
+  675:                 .blockhash = uint256{std::array<unsigned char, 32>{0xa4, 0x0b, 0x1b, 0x18, 0xfe, 0x2e, 0x71, 0x59, 0x14, 0x73, 0x65, 0x4d, 0xaf, 0xf9, 0xe9, 0x70, 0x43, 0xbe, 0xab, 0xb1, 0xd7, 0x72, 0x11, 0x55, 0xfc, 0xd1, 0xde, 0x64, 0xb9, 0xdf, 0x0c, 0x33}},
+  676:             },
+  677:         };
+  678:
+  679:         chainTxData = ChainTxData{
+  680:             .nTime = 0,
+  681:             .tx_count = 0,
+  682:             .dTxRate = 0.001, // Set a non-zero rate to make it testable
+  683:         };
+  684:
+  685:         base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,111);
+  686:         base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,196);
+  687:         base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,239);
+  688:         base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x35, 0x87, 0xCF};
+  689:         base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x35, 0x83, 0x94};
+  690:
+  691:         bech32_hrp = "mcrt";
+  692:
+  693:         // Copied from Testnet4.
+  694:         m_headers_sync_params = HeadersSyncParams{
+  695:             .commitment_period = 275,
+  696:             .redownload_buffer_size = 7017, // 7017/275 = ~25.5 commitments
+  697:         };
+  698:     }
+  699: };
+  700:
+  701: std::unique_ptr<const CChainParams> CChainParams::SigNet(const SigNetOptions& options)
+  702: {
+  703:     return std::make_unique<const SigNetParams>(options);
+  704: }
+  705:
+  706: std::unique_ptr<const CChainParams> CChainParams::RegTest(const RegTestOptions& options)
+  707: {
+  708:     return std::make_unique<const CRegTestParams>(options);
+  709: }
+  710:
+  711: std::unique_ptr<const CChainParams> CChainParams::Main()
+  712: {
+  713:     return std::make_unique<const CMainParams>();
+  714: }
+  715:
+  716: std::unique_ptr<const CChainParams> CChainParams::TestNet()
+  717: {
+  718:     return std::make_unique<const CTestNetParams>();
+  719: }
+  720:
+  721: std::unique_ptr<const CChainParams> CChainParams::TestNet4()
+  722: {
+  723:     return std::make_unique<const CTestNet4Params>();
+  724: }
+  725:
+  726: std::vector<int> CChainParams::GetAvailableSnapshotHeights() const
+  727: {
+  728:     std::vector<int> heights;
+  729:     heights.reserve(m_assumeutxo_data.size());
+  730:
+  731:     for (const auto& data : m_assumeutxo_data) {
+  732:         heights.emplace_back(data.height);
+  733:     }
+  734:     return heights;
+  735: }
+  736:
+  737: std::optional<ChainType> GetNetworkForMagic(const MessageStartChars& message)
+  738: {
+  739:     const auto mainnet_msg = CChainParams::Main()->MessageStart();
+  740:     const auto testnet_msg = CChainParams::TestNet()->MessageStart();
+  741:     const auto testnet4_msg = CChainParams::TestNet4()->MessageStart();
+  742:     const auto regtest_msg = CChainParams::RegTest({})->MessageStart();
+  743:     const auto signet_msg = CChainParams::SigNet({})->MessageStart();
+  744:
+  745:     if (std::ranges::equal(message, mainnet_msg)) {
+  746:         return ChainType::MAIN;
+  747:     } else if (std::ranges::equal(message, testnet_msg)) {
+  748:         return ChainType::TESTNET;
+  749:     } else if (std::ranges::equal(message, testnet4_msg)) {
+  750:         return ChainType::TESTNET4;
+  751:     } else if (std::ranges::equal(message, regtest_msg)) {
+  752:         return ChainType::REGTEST;
+  753:     } else if (std::ranges::equal(message, signet_msg)) {
+  754:         return ChainType::SIGNET;
+  755:     }
+  756:     return std::nullopt;
+  757: }
+
+========================================================================
+SOURCE: src/chainparamsbase.cpp
+========================================================================
+
+    1: // Copyright (c) 2010 Satoshi Nakamoto
+    2: // Copyright (c) 2009-present The Bitcoin Core developers
+    3: // Distributed under the MIT software license, see the accompanying
+    4: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    5:
+    6: #include <chainparamsbase.h>
+    7:
+    8: #include <common/args.h>
+    9: #include <tinyformat.h>
+   10: #include <util/chaintype.h>
+   11:
+   12: #include <cassert>
+   13:
+   14: void SetupChainParamsBaseOptions(ArgsManager& argsman)
+   15: {
+   16:     argsman.AddArg("-mercaweaveheight=<height>", "Schedule MercaWeave only for isolated regtest (-1 disables; 0 immediate; nonnegative height below INT_MAX). Rejected on all public networks. Use a separate test datadir.", ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::CHAINPARAMS);
+   17:     argsman.AddArg("-chain=<chain>", "Use the chain <chain> (default: main). Allowed values: " LIST_CHAIN_NAMES, ArgsManager::ALLOW_ANY, OptionsCategory::CHAINPARAMS);
+   18:     argsman.AddArg("-regtest", "Enter regression test mode, which uses a special chain in which blocks can be solved instantly. "
+   19:                  "This is intended for regression testing tools and app development. Equivalent to -chain=regtest.", ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::CHAINPARAMS);
+   20:     argsman.AddArg("-testactivationheight=name@height.", "Set the activation height of 'name' (segwit, bip34, dersig, cltv, csv, undo). (regtest-only)", ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::DEBUG_TEST);
+   21:     argsman.AddArg("-testnet", "Use the Mercatura testnet. Equivalent to -chain=test.", ArgsManager::ALLOW_ANY, OptionsCategory::CHAINPARAMS);
+   22:     argsman.AddArg("-mercahashv2height=<height>", "Set MercaHash V2 height for isolated regtest only (0 uses a distinct V2 genesis; positive heights transition from V1; -1 disables, default: disabled). Changing genesis requires a separate datadir.", ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::CHAINPARAMS);
+   23:     argsman.AddArg("-regtestminingstress", "Use an isolated V2 regtest mining qualification chain with a fixed harder target (nBits=1f0fffff) and distinct validated genesis. Requires -mercahashv2height=0 and a separate datadir; never accepted on public networks.", ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::CHAINPARAMS);
+   24:     argsman.AddArg("-vbparams=deployment:start:end[:min_activation_height]", "Use given start/end times and min_activation_height for specified version bits deployment (regtest-only)", ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::CHAINPARAMS);
+   25:     argsman.AddArg("-signet", "Use the signet chain. Equivalent to -chain=signet. Note that the network is defined by the -signetchallenge parameter", ArgsManager::ALLOW_ANY, OptionsCategory::CHAINPARAMS);
+   26:     argsman.AddArg("-signetchallenge", "Blocks must satisfy the given script to be considered valid (only for signet networks; defaults to the global default signet test network challenge)", ArgsManager::ALLOW_ANY | ArgsManager::DISALLOW_NEGATION, OptionsCategory::CHAINPARAMS);
+   27:     argsman.AddArg("-signetseednode", "Specify a seed node for the signet network, in the hostname[:port] format, e.g. sig.net:1234 (may be used multiple times to specify multiple seed nodes; defaults to the global default signet test network seed node(s))", ArgsManager::ALLOW_ANY | ArgsManager::DISALLOW_NEGATION, OptionsCategory::CHAINPARAMS);
+   28: }
+   29:
+   30: static std::unique_ptr<CBaseChainParams> globalChainBaseParams;
+   31:
+   32: const CBaseChainParams& BaseParams()
+   33: {
+   34:     assert(globalChainBaseParams);
+   35:     return *globalChainBaseParams;
+   36: }
+   37:
+   38: /**
+   39:  * Mercatura default onion listener ports use the network P2P port + 100
+   40:  * to avoid collisions between Mercatura networks. If -port is explicitly
+   41:  * configured, the onion listener uses the configured port + 1.
+   42:  */
+   43: std::unique_ptr<CBaseChainParams> CreateBaseChainParams(const ChainType chain)
+   44: {
+   45:     switch (chain) {
+   46:     case ChainType::MAIN:
+   47:         return std::make_unique<CBaseChainParams>("", 27776);
+   48:     case ChainType::TESTNET:
+   49:         return std::make_unique<CBaseChainParams>("testnet", 27775);
+   50:     case ChainType::TESTNET4:
+   51:         return std::make_unique<CBaseChainParams>("testnet4", 48332);
+   52:     case ChainType::SIGNET:
+   53:         return std::make_unique<CBaseChainParams>("signet", 27774);
+   54:     case ChainType::REGTEST:
+   55:         return std::make_unique<CBaseChainParams>("regtest", 27773);
+   56:     }
+   57:     assert(false);
+   58: }
+   59:
+   60: void SelectBaseParams(const ChainType chain)
+   61: {
+   62:     globalChainBaseParams = CreateBaseChainParams(chain);
+   63:     gArgs.SelectConfigNetwork(ChainTypeToString(chain));
+   64: }
+
+========================================================================
+SOURCE: src/policy/feerate.cpp
+========================================================================
+
+    1: // Copyright (c) 2009-2010 Satoshi Nakamoto
+    2: // Copyright (c) 2009-present The Bitcoin Core developers
+    3: // Distributed under the MIT software license, see the accompanying
+    4: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    5:
+    6: #include <consensus/amount.h>
+    7: #include <policy/feerate.h>
+    8: #include <tinyformat.h>
+    9:
+   10:
+   11: CFeeRate::CFeeRate(const CAmount& nFeePaid, int32_t virtual_bytes)
+   12: {
+   13:     if (virtual_bytes > 0) {
+   14:         m_feerate = FeePerVSize(nFeePaid, virtual_bytes);
+   15:     } else {
+   16:         m_feerate = FeePerVSize();
+   17:     }
+   18: }
+   19:
+   20: CAmount CFeeRate::GetFee(int32_t virtual_bytes) const
+   21: {
+   22:     Assume(virtual_bytes >= 0);
+   23:     if (m_feerate.IsEmpty()) { return CAmount(0);}
+   24:     CAmount nFee = CAmount(m_feerate.EvaluateFeeUp(virtual_bytes));
+   25:     if (nFee == 0 && virtual_bytes != 0 && m_feerate.fee < 0) return CAmount(-1);
+   26:     return nFee;
+   27: }
+   28:
+   29: std::string CFeeRate::ToString(FeeRateFormat fee_rate_format) const
+   30: {
+   31:     const CAmount feerate_per_kvb{GetFeePerK()};
+   32:     switch (fee_rate_format) {
+   33:     case FeeRateFormat::BTC_KVB: return strprintf("%d.%02d %s/kvB", feerate_per_kvb / COIN, feerate_per_kvb % COIN, CURRENCY_UNIT);
+   34:     case FeeRateFormat::SAT_VB: return strprintf("%d.%03d %s/vB", feerate_per_kvb / 1000, feerate_per_kvb % 1000, CURRENCY_ATOM);
+   35:     } // no default case, so the compiler can warn about missing cases
+   36:     assert(false);
+   37: }
+
+========================================================================
+SOURCE: src/policy/policy.h
+========================================================================
+
+    1: // Copyright (c) 2009-2010 Satoshi Nakamoto
+    2: // Copyright (c) 2009-present The Bitcoin Core developers
+    3: // Distributed under the MIT software license, see the accompanying
+    4: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    5:
+    6: #ifndef BITCOIN_POLICY_POLICY_H
+    7: #define BITCOIN_POLICY_POLICY_H
+    8:
+    9: #include <consensus/amount.h>
+   10: #include <consensus/consensus.h>
+   11: #include <primitives/transaction.h>
+   12: #include <script/interpreter.h>
+   13: #include <script/solver.h>
+   14: #include <util/feefrac.h>
+   15:
+   16: #include <cstdint>
+   17: #include <string>
+   18:
+   19: class CCoinsViewCache;
+   20: class CFeeRate;
+   21: class CScript;
+   22:
+   23: /** Default serialized space reserved for block header, transaction count, and coinbase transaction. */
+   24: static constexpr unsigned int DEFAULT_BLOCK_RESERVED_SIZE{2000};
+   25: /** Default sigops cost to reserve for coinbase transaction outputs when creating block templates. */
+   26: static constexpr unsigned int DEFAULT_COINBASE_OUTPUT_MAX_ADDITIONAL_SIGOPS{400};
+   27: /** This accounts for the block header, var_int encoding of the transaction count and a minimally viable
+   28:  * coinbase transaction. It adds an additional safety margin, because even with a thorough understanding
+   29:  * of block serialization, it's easy to make a costly mistake when trying to squeeze every last byte.
+   30:  * Setting a lower value is prevented at startup. */
+   31: static constexpr unsigned int MINIMUM_BLOCK_RESERVED_SIZE{500};
+   32: /** Default for -blockmintxfee, which sets the minimum feerate for a transaction in blocks created by mining code **/
+   33: static constexpr unsigned int DEFAULT_BLOCK_MIN_TX_FEE{1};
+   34: /** The maximum weight for transactions we're willing to relay/mine */
+   35: static constexpr int32_t MAX_STANDARD_TX_WEIGHT{400000};
+   36: /** The minimum non-witness size for transactions we're willing to relay/mine: one larger than 64  */
+   37: static constexpr unsigned int MIN_STANDARD_TX_NONWITNESS_SIZE{65};
+   38: /** Maximum number of signature check operations in an IsStandard() P2SH script */
+   39: static constexpr unsigned int MAX_P2SH_SIGOPS{15};
+   40: /** The maximum number of sigops we're willing to relay/mine in a single tx */
+   41: static constexpr unsigned int MAX_STANDARD_TX_SIGOPS_COST{MAX_BLOCK_SIGOPS_COST/5};
+   42: /** The maximum number of potentially executed legacy signature operations in a single standard tx */
+   43: static constexpr unsigned int MAX_TX_LEGACY_SIGOPS{2'500};
+   44: /** Default for -incrementalrelayfee, which sets the minimum feerate increase for mempool limiting or replacement **/
+   45: static constexpr unsigned int DEFAULT_INCREMENTAL_RELAY_FEE{1};
+   46: /** Default for -bytespersigop */
+   47: static constexpr unsigned int DEFAULT_BYTES_PER_SIGOP{20};
+   48: /** Default for -permitbaremultisig */
+   49: static constexpr bool DEFAULT_PERMIT_BAREMULTISIG{true};
+   50: /** The maximum number of witness stack items in a standard P2WSH script */
+   51: static constexpr unsigned int MAX_STANDARD_P2WSH_STACK_ITEMS{100};
+   52: /** The maximum size in bytes of each witness stack item in a standard P2WSH script */
+   53: static constexpr unsigned int MAX_STANDARD_P2WSH_STACK_ITEM_SIZE{80};
+   54: /** The maximum size in bytes of each witness stack item in a standard BIP 342 script (Taproot, leaf version 0xc0) */
+   55: static constexpr unsigned int MAX_STANDARD_TAPSCRIPT_STACK_ITEM_SIZE{80};
+   56: /** The maximum size in bytes of a standard witnessScript */
+   57: static constexpr unsigned int MAX_STANDARD_P2WSH_SCRIPT_SIZE{3600};
+   58: /** The maximum size of a standard ScriptSig */
+   59: static constexpr unsigned int MAX_STANDARD_SCRIPTSIG_SIZE{1650};
+   60: /** Min feerate for defining dust.
+   61:  * Changing the dust limit changes which transactions are
+   62:  * standard and should be done with care and ideally rarely. It makes sense to
+   63:  * only increase the dust limit after prior releases were already not creating
+   64:  * outputs below the new threshold */
+   65: static constexpr unsigned int DUST_RELAY_TX_FEE{1};
+   66: /** Default for -minrelaytxfee, minimum relay fee for transactions */
+   67: static constexpr unsigned int DEFAULT_MIN_RELAY_TX_FEE{1};
+   68: /** Maximum number of transactions per cluster (default) */
+   69: static constexpr unsigned int DEFAULT_CLUSTER_LIMIT{64};
+   70: /** Maximum size of cluster in virtual kilobytes */
+   71: static constexpr unsigned int DEFAULT_CLUSTER_SIZE_LIMIT_KVB{101};
+   72: /** Default for -limitancestorcount, max number of in-mempool ancestors */
+   73: static constexpr unsigned int DEFAULT_ANCESTOR_LIMIT{25};
+   74: /** Default for -limitdescendantcount, max number of in-mempool descendants */
+   75: static constexpr unsigned int DEFAULT_DESCENDANT_LIMIT{25};
+   76: /** Default for -datacarrier */
+   77: static const bool DEFAULT_ACCEPT_DATACARRIER = true;
+   78: /**
+   79:  * Default setting for -datacarriersize in vbytes.
+   80:  */
+   81: static const unsigned int MAX_OP_RETURN_RELAY = MAX_STANDARD_TX_WEIGHT / WITNESS_SCALE_FACTOR;
+   82: /**
+   83:  * An extra transaction can be added to a package, as long as it only has one
+   84:  * ancestor and is no larger than this. Not really any reason to make this
+   85:  * configurable as it doesn't materially change DoS parameters.
+   86:  */
+   87: static constexpr unsigned int EXTRA_DESCENDANT_TX_SIZE_LIMIT{10000};
+   88:
+   89: /**
+   90:  * Maximum number of ephemeral dust outputs allowed.
+   91:  */
+   92: static constexpr unsigned int MAX_DUST_OUTPUTS_PER_TX{1};
+   93:
+   94: /**
+   95:  * Mandatory script verification flags that all new transactions must comply with for
+   96:  * them to be valid. Failing one of these tests may trigger a DoS ban;
+   97:  * see CheckInputScripts() for details.
+   98:  *
+   99:  * Note that this does not affect consensus validity; see GetBlockScriptFlags()
+  100:  * for that.
+  101:  */
+  102: static constexpr script_verify_flags MANDATORY_SCRIPT_VERIFY_FLAGS{SCRIPT_VERIFY_P2SH |
+  103:                                                              SCRIPT_VERIFY_DERSIG |
+  104:                                                              SCRIPT_VERIFY_NULLDUMMY |
+  105:                                                              SCRIPT_VERIFY_CHECKLOCKTIMEVERIFY |
+  106:                                                              SCRIPT_VERIFY_CHECKSEQUENCEVERIFY |
+  107:                                                              SCRIPT_VERIFY_WITNESS |
+  108:                                                              SCRIPT_VERIFY_TAPROOT};
+  109:
+  110: /**
+  111:  * Standard script verification flags that standard transactions will comply
+  112:  * with. However we do not ban/disconnect nodes that forward txs violating
+  113:  * the additional (non-mandatory) rules here, to improve forwards and
+  114:  * backwards compatibility.
+  115:  */
+  116: static constexpr script_verify_flags STANDARD_SCRIPT_VERIFY_FLAGS{MANDATORY_SCRIPT_VERIFY_FLAGS |
+  117:                                                              SCRIPT_VERIFY_MERCAWEAVE |
+  118:                                                              SCRIPT_VERIFY_STRICTENC |
+  119:                                                              SCRIPT_VERIFY_MINIMALDATA |
+  120:                                                              SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_NOPS |
+  121:                                                              SCRIPT_VERIFY_CLEANSTACK |
+  122:                                                              SCRIPT_VERIFY_MINIMALIF |
+  123:                                                              SCRIPT_VERIFY_NULLFAIL |
+  124:                                                              SCRIPT_VERIFY_LOW_S |
+  125:                                                              SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_WITNESS_PROGRAM |
+  126:                                                              SCRIPT_VERIFY_WITNESS_PUBKEYTYPE |
+  127:                                                              SCRIPT_VERIFY_CONST_SCRIPTCODE |
+  128:                                                              SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_TAPROOT_VERSION |
+  129:                                                              SCRIPT_VERIFY_DISCOURAGE_OP_SUCCESS |
+  130:                                                              SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_PUBKEYTYPE};
+  131:
+  132: /** For convenience, standard but not mandatory verify flags. */
+  133: static constexpr script_verify_flags STANDARD_NOT_MANDATORY_VERIFY_FLAGS{STANDARD_SCRIPT_VERIFY_FLAGS & ~MANDATORY_SCRIPT_VERIFY_FLAGS};
+  134:
+  135: /** Used as the flags parameter to sequence and nLocktime checks in non-consensus code. */
+  136: static constexpr unsigned int STANDARD_LOCKTIME_VERIFY_FLAGS{LOCKTIME_VERIFY_SEQUENCE};
+  137:
+  138: CAmount GetDustThreshold(const CTxOut& txout, const CFeeRate& dustRelayFee);
+  139:
+  140: bool IsDust(const CTxOut& txout, const CFeeRate& dustRelayFee);
+  141:
+  142: bool IsStandard(const CScript& scriptPubKey, TxoutType& whichType);
+  143:
+  144: /** Get the vout index numbers of all dust outputs */
+  145: std::vector<uint32_t> GetDust(const CTransaction& tx, CFeeRate dust_relay_rate);
+  146:
+  147: // Changing the default transaction version requires a two step process: first
+  148: // adapting relay policy by bumping TX_MAX_STANDARD_VERSION, and then later
+  149: // allowing the new transaction version in the wallet/RPC.
+  150: static constexpr decltype(CTransaction::version) TX_MIN_STANDARD_VERSION{1};
+  151: static constexpr decltype(CTransaction::version) TX_MAX_STANDARD_VERSION{3};
+  152:
+  153: /**
+  154: * Check for standard transaction types
+  155: * @return True if all outputs (scriptPubKeys) use only standard transaction forms
+  156: */
+  157: bool IsStandardTx(const CTransaction& tx, const std::optional<unsigned>& max_datacarrier_bytes, bool permit_bare_multisig, const CFeeRate& dust_relay_fee, std::string& reason);
+  158: /**
+  159: * Check for standard transaction types
+  160: * @param[in] mapInputs       Map of previous transactions that have outputs we're spending
+  161: * @return True if all inputs (scriptSigs) use only standard transaction forms
+  162: */
+  163: bool AreInputsStandard(const CTransaction& tx, const CCoinsViewCache& mapInputs);
+  164: /**
+  165: * Check if the transaction is over standard P2WSH resources limit:
+  166: * 3600bytes witnessScript size, 80bytes per witness stack element, 100 witness stack elements
+  167: * These limits are adequate for multisignatures up to n-of-100 using OP_CHECKSIG, OP_ADD, and OP_EQUAL.
+  168: *
+  169: * Also enforce a maximum stack item size limit and no annexes for tapscript spends.
+  170: */
+  171: bool IsWitnessStandard(const CTransaction& tx, const CCoinsViewCache& mapInputs);
+  172: /**
+  173:  * Check whether this transaction spends any witness program but P2A, including not-yet-defined ones.
+  174:  * May return `false` early for consensus-invalid transactions.
+  175:  */
+  176: bool SpendsNonAnchorWitnessProg(const CTransaction& tx, const CCoinsViewCache& prevouts);
+  177:
+  178: /** Compute the virtual transaction size (weight reinterpreted as bytes). */
+  179: int64_t GetVirtualTransactionSize(int64_t nWeight, int64_t nSigOpCost, unsigned int bytes_per_sigop);
+  180: int64_t GetVirtualTransactionSize(const CTransaction& tx, int64_t nSigOpCost, unsigned int bytes_per_sigop);
+  181: int64_t GetVirtualTransactionInputSize(const CTxIn& tx, int64_t nSigOpCost, unsigned int bytes_per_sigop);
+  182:
+  183: /**
+  184:  * Compute Mercatura fee-policy weight with no witness discount.
+  185:  *
+  186:  * Every serialized transaction byte, including witness data, contributes
+  187:  * WITNESS_SCALE_FACTOR fee-weight units. Sigop adjustment is preserved.
+  188:  */
+  189: int64_t GetTransactionFeeWeight(const CTransaction& tx, int64_t nSigOpCost, unsigned int bytes_per_sigop);
+  190:
+  191: /** Compute Mercatura effective fee size in bytes with no witness discount. */
+  192: int64_t GetTransactionFeeSize(const CTransaction& tx, int64_t nSigOpCost, unsigned int bytes_per_sigop);
+  193:
+  194: static inline int64_t GetTransactionFeeSize(const CTransaction& tx)
+  195: {
+  196:     return GetTransactionFeeSize(tx, 0, 0);
+  197: }
+  198:
+  199: static inline int64_t GetVirtualTransactionSize(const CTransaction& tx)
+  200: {
+  201:     return GetVirtualTransactionSize(tx, 0, 0);
+  202: }
+  203:
+  204: static inline int64_t GetVirtualTransactionInputSize(const CTxIn& tx)
+  205: {
+  206:     return GetVirtualTransactionInputSize(tx, 0, 0);
+  207: }
+  208:
+  209: int64_t GetSigOpsAdjustedWeight(int64_t weight, int64_t sigop_cost, unsigned int bytes_per_sigop);
+  210:
+  211: static inline FeePerVSize ToFeePerVSize(FeePerWeight feerate) { return {feerate.fee, (feerate.size + WITNESS_SCALE_FACTOR - 1) / WITNESS_SCALE_FACTOR}; }
+  212:
+  213: #endif // BITCOIN_POLICY_POLICY_H
+
+========================================================================
+SOURCE: src/consensus/consensus.h
+========================================================================
+
+    1: // Copyright (c) 2009-2010 Satoshi Nakamoto
+    2: // Copyright (c) 2009-present The Bitcoin Core developers
+    3: // Distributed under the MIT software license, see the accompanying
+    4: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    5:
+    6: #ifndef BITCOIN_CONSENSUS_CONSENSUS_H
+    7: #define BITCOIN_CONSENSUS_CONSENSUS_H
+    8:
+    9: #include <consensus/params.h>
+   10:
+   11: #include <algorithm>
+   12: #include <cstdint>
+   13: #include <cstdlib>
+   14:
+   15: /** The maximum allowed size for a serialized block, in bytes (only for buffer size limits) */
+   16: static const unsigned int MAX_BLOCK_SERIALIZED_SIZE = 4000000;
+   17: /** The maximum allowed weight for a block, see BIP 141 (network rule) */
+   18: static const unsigned int MAX_BLOCK_WEIGHT = 4000000;
+   19: /** The maximum allowed number of signature check operations in a block (network rule) */
+   20: static const int64_t MAX_BLOCK_SIGOPS_COST = 80000;
+   21:
+   22: // Mercatura PQ Authorization v1 verification cost.
+   23: //
+   24: // Benchmarked on the portable ML-DSA-65 backend at approximately
+   25: // 3.2x the cost of one secp256k1 ECDSA/Schnorr verification.
+   26: // Round upward to four inherited sigop-cost units so the existing
+   27: // block verification-work budget remains conservative.
+   28: static constexpr int64_t MERCATURA_PQ_SIGOPS_COST = 4;
+   29: /** Coinbase transaction outputs can only be spent after this number of new blocks (network rule) */
+   30: static const int COINBASE_MATURITY = 100;
+   31:
+   32: static const int WITNESS_SCALE_FACTOR = 4;
+   33:
+   34: /** Mercatura full-serialized-byte capacity, without a witness discount.
+   35:  * Mainnet/regtest start at 4 MiB and reach 1024 MiB after eight doublings.
+   36:  * Public testnet switches from the legacy base at its fixed activation height;
+   37:  * doubling boundaries always use absolute height. Signet/testnet4 retain 1 MiB.
+   38:  * The absolute ceiling
+   39:  * is independent of the initial capacity, preventing an accidental 4 GiB cap.
+   40:  */
+   41: static constexpr uint64_t MERCATURA_INITIAL_BLOCK_CAPACITY_BYTES{4ULL << 20};
+   42: static constexpr uint64_t MERCATURA_LEGACY_INITIAL_BLOCK_CAPACITY_BYTES{1ULL << 20};
+   43: static constexpr uint64_t MERCATURA_BLOCK_CAPACITY_DOUBLING_INTERVAL{1'051'200};
+   44: static constexpr uint64_t MERCATURA_BLOCK_CAPACITY_MAX_DOUBLINGS{8};
+   45: static constexpr uint64_t MERCATURA_LEGACY_BLOCK_CAPACITY_MAX_DOUBLINGS{10};
+   46: static constexpr uint64_t MERCATURA_MAX_BLOCK_CAPACITY_BYTES{1ULL << 30};
+   47: static_assert((MERCATURA_INITIAL_BLOCK_CAPACITY_BYTES << MERCATURA_BLOCK_CAPACITY_MAX_DOUBLINGS) == MERCATURA_MAX_BLOCK_CAPACITY_BYTES);
+   48:
+   49: constexpr uint64_t GetMaxBlockCapacityBytes(const Consensus::Params& params, int64_t height)
+   50: {
+   51:     const uint64_t initial{params.nBlockCapacity4MiBHeight && height >= *params.nBlockCapacity4MiBHeight
+   52:         ? MERCATURA_INITIAL_BLOCK_CAPACITY_BYTES : params.nInitialBlockCapacityBytes};
+   53:     uint64_t capacity{std::min(initial, MERCATURA_MAX_BLOCK_CAPACITY_BYTES)};
+   54:     // At most ten iterations for either configured schedule, even at INT64_MAX.
+   55:     const uint64_t doublings{height > 0 ? std::min<uint64_t>(
+   56:         static_cast<uint64_t>(height) / MERCATURA_BLOCK_CAPACITY_DOUBLING_INTERVAL,
+   57:         MERCATURA_LEGACY_BLOCK_CAPACITY_MAX_DOUBLINGS) : 0};
+   58:     for (uint64_t i{0}; i < doublings && capacity < MERCATURA_MAX_BLOCK_CAPACITY_BYTES; ++i) {
+   59:         capacity = std::min(capacity * 2, MERCATURA_MAX_BLOCK_CAPACITY_BYTES);
+   60:     }
+   61:     return capacity;
+   62: }
+   63:
+   64: /** Exact CBlockUndo payload budget. The capacity ceiling bounds this to 2 GiB,
+   65:  * so multiplication in uint64_t is safe and the uint32_t disk length still fits. */
+   66: constexpr uint64_t GetMaxBlockUndoBytes(const Consensus::Params& params, int64_t height)
+   67: {
+   68:     return uint64_t{2} * GetMaxBlockCapacityBytes(params, height);
+   69: }
+   70:
+   71: static const size_t MIN_TRANSACTION_WEIGHT = WITNESS_SCALE_FACTOR * 60; // 60 is the lower bound for the size of a valid serialized CTransaction
+   72: static const size_t MIN_SERIALIZABLE_TRANSACTION_WEIGHT = WITNESS_SCALE_FACTOR * 10; // 10 is the lower bound for the size of a serialized CTransaction
+   73:
+   74: /** Flags for nSequence and nLockTime locks */
+   75: /** Interpret sequence numbers as relative lock-time constraints. */
+   76: static constexpr unsigned int LOCKTIME_VERIFY_SEQUENCE = (1 << 0);
+   77:
+   78: /**
+   79:  * Maximum number of seconds that a block at a configured BIP94 timewarp
+   80:  * boundary may be earlier than the preceding block.
+   81:  */
+   82: static constexpr int64_t MAX_TIMEWARP = 600;
+   83:
+   84: #endif // BITCOIN_CONSENSUS_CONSENSUS_H
+
+========================================================================
+SOURCE: src/primitives/transaction.h
+========================================================================
+
+    1: // Copyright (c) 2009-2010 Satoshi Nakamoto
+    2: // Copyright (c) 2009-present The Bitcoin Core developers
+    3: // Distributed under the MIT software license, see the accompanying
+    4: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    5:
+    6: #ifndef BITCOIN_PRIMITIVES_TRANSACTION_H
+    7: #define BITCOIN_PRIMITIVES_TRANSACTION_H
+    8:
+    9: #include <attributes.h>
+   10: #include <consensus/amount.h>
+   11: #include <consensus/witness_limits.h>
+   12: #include <primitives/transaction_identifier.h> // IWYU pragma: export
+   13: #include <script/script.h>
+   14: #include <serialize.h>
+   15:
+   16: #include <compare>
+   17: #include <cstddef>
+   18: #include <cstdint>
+   19: #include <ios>
+   20: #include <limits>
+   21: #include <memory>
+   22: #include <numeric>
+   23: #include <string>
+   24: #include <tuple>
+   25: #include <utility>
+   26: #include <vector>
+   27:
+   28: /** An outpoint - a combination of a transaction hash and an index n into its vout */
+   29: class COutPoint
+   30: {
+   31: public:
+   32:     Txid hash;
+   33:     uint32_t n;
+   34:
+   35:     static constexpr uint32_t NULL_INDEX = std::numeric_limits<uint32_t>::max();
+   36:
+   37:     COutPoint(): n(NULL_INDEX) { }
+   38:     COutPoint(const Txid& hashIn, uint32_t nIn): hash(hashIn), n(nIn) { }
+   39:
+   40:     SERIALIZE_METHODS(COutPoint, obj) { READWRITE(obj.hash, obj.n); }
+   41:
+   42:     void SetNull() { hash.SetNull(); n = NULL_INDEX; }
+   43:     bool IsNull() const { return (hash.IsNull() && n == NULL_INDEX); }
+   44:
+   45:     friend bool operator<(const COutPoint& a, const COutPoint& b)
+   46:     {
+   47:         return std::tie(a.hash, a.n) < std::tie(b.hash, b.n);
+   48:     }
+   49:
+   50:     friend bool operator==(const COutPoint& a, const COutPoint& b)
+   51:     {
+   52:         return (a.hash == b.hash && a.n == b.n);
+   53:     }
+   54:
+   55:     std::string ToString() const;
+   56: };
+   57:
+   58: /** An input of a transaction.  It contains the location of the previous
+   59:  * transaction's output that it claims and a signature that matches the
+   60:  * output's public key.
+   61:  */
+   62: class CTxIn
+   63: {
+   64: public:
+   65:     COutPoint prevout;
+   66:     CScript scriptSig;
+   67:     uint32_t nSequence;
+   68:     CScriptWitness scriptWitness; //!< Only serialized through CTransaction
+   69:
+   70:     /**
+   71:      * Setting nSequence to this value for every input in a transaction
+   72:      * disables nLockTime/IsFinalTx().
+   73:      * It fails OP_CHECKLOCKTIMEVERIFY/CheckLockTime() for any input that has
+   74:      * it set (BIP 65).
+   75:      * It has SEQUENCE_LOCKTIME_DISABLE_FLAG set (BIP 68/112).
+   76:      */
+   77:     static const uint32_t SEQUENCE_FINAL = 0xffffffff;
+   78:     /**
+   79:      * This is the maximum sequence number that enables both nLockTime and
+   80:      * OP_CHECKLOCKTIMEVERIFY (BIP 65).
+   81:      * It has SEQUENCE_LOCKTIME_DISABLE_FLAG set (BIP 68/112).
+   82:      */
+   83:     static const uint32_t MAX_SEQUENCE_NONFINAL{SEQUENCE_FINAL - 1};
+   84:
+   85:     // Below flags apply in the context of BIP 68. BIP 68 requires the tx
+   86:     // version to be set to 2, or higher.
+   87:     /**
+   88:      * If this flag is set, CTxIn::nSequence is NOT interpreted as a
+   89:      * relative lock-time.
+   90:      * It skips SequenceLocks() for any input that has it set (BIP 68).
+   91:      * It fails OP_CHECKSEQUENCEVERIFY/CheckSequence() for any input that has
+   92:      * it set (BIP 112).
+   93:      */
+   94:     static const uint32_t SEQUENCE_LOCKTIME_DISABLE_FLAG = (1U << 31);
+   95:
+   96:     /**
+   97:      * If CTxIn::nSequence encodes a relative lock-time and this flag
+   98:      * is set, the relative lock-time has units of 512 seconds,
+   99:      * otherwise it specifies blocks with a granularity of 1. */
+  100:     static const uint32_t SEQUENCE_LOCKTIME_TYPE_FLAG = (1 << 22);
+  101:
+  102:     /**
+  103:      * If CTxIn::nSequence encodes a relative lock-time, this mask is
+  104:      * applied to extract that lock-time from the sequence field. */
+  105:     static const uint32_t SEQUENCE_LOCKTIME_MASK = 0x0000ffff;
+  106:
+  107:     /**
+  108:      * In order to use the same number of bits to encode roughly the
+  109:      * same wall-clock duration, and because blocks are naturally
+  110:      * limited to occur every 600s on average, the minimum granularity
+  111:      * for time-based relative lock-time is fixed at 512 seconds.
+  112:      * Converting from CTxIn::nSequence to seconds is performed by
+  113:      * multiplying by 512 = 2^9, or equivalently shifting up by
+  114:      * 9 bits. */
+  115:     static const int SEQUENCE_LOCKTIME_GRANULARITY = 9;
+  116:
+  117:     CTxIn()
+  118:     {
+  119:         nSequence = SEQUENCE_FINAL;
+  120:     }
+  121:
+  122:     explicit CTxIn(COutPoint prevoutIn, CScript scriptSigIn=CScript(), uint32_t nSequenceIn=SEQUENCE_FINAL);
+  123:     CTxIn(Txid hashPrevTx, uint32_t nOut, CScript scriptSigIn=CScript(), uint32_t nSequenceIn=SEQUENCE_FINAL);
+  124:
+  125:     SERIALIZE_METHODS(CTxIn, obj) { READWRITE(obj.prevout, obj.scriptSig, obj.nSequence); }
+  126:
+  127:     friend bool operator==(const CTxIn& a, const CTxIn& b)
+  128:     {
+  129:         return (a.prevout   == b.prevout &&
+  130:                 a.scriptSig == b.scriptSig &&
+  131:                 a.nSequence == b.nSequence);
+  132:     }
+  133:
+  134:     std::string ToString() const;
+  135: };
+  136:
+  137: /** An output of a transaction.  It contains the public key that the next input
+  138:  * must be able to sign with to claim it.
+  139:  */
+  140: class CTxOut
+  141: {
+  142: public:
+  143:     CAmount nValue;
+  144:     CScript scriptPubKey;
+  145:
+  146:     CTxOut()
+  147:     {
+  148:         SetNull();
+  149:     }
+  150:
+  151:     CTxOut(const CAmount& nValueIn, CScript scriptPubKeyIn);
+  152:
+  153:     SERIALIZE_METHODS(CTxOut, obj) { READWRITE(obj.nValue, obj.scriptPubKey); }
+  154:
+  155:     void SetNull()
+  156:     {
+  157:         nValue = -1;
+  158:         scriptPubKey.clear();
+  159:     }
+  160:
+  161:     bool IsNull() const
+  162:     {
+  163:         return (nValue == -1);
+  164:     }
+  165:
+  166:     friend bool operator==(const CTxOut& a, const CTxOut& b)
+  167:     {
+  168:         return (a.nValue       == b.nValue &&
+  169:                 a.scriptPubKey == b.scriptPubKey);
+  170:     }
+  171:
+  172:     std::string ToString() const;
+  173: };
+  174:
+  175: struct CMutableTransaction;
+  176:
+  177: struct TransactionSerParams {
+  178:     const bool allow_witness;
+  179:     SER_PARAMS_OPFUNC
+  180: };
+  181: static constexpr TransactionSerParams TX_WITH_WITNESS{.allow_witness = true};
+  182: static constexpr TransactionSerParams TX_NO_WITNESS{.allow_witness = false};
+  183:
+  184: /**
+  185:  * Basic transaction serialization format:
+  186:  * - uint32_t version
+  187:  * - std::vector<CTxIn> vin
+  188:  * - std::vector<CTxOut> vout
+  189:  * - uint32_t nLockTime
+  190:  *
+  191:  * Extended transaction serialization format:
+  192:  * - uint32_t version
+  193:  * - unsigned char dummy = 0x00
+  194:  * - unsigned char flags (!= 0)
+  195:  * - std::vector<CTxIn> vin
+  196:  * - std::vector<CTxOut> vout
+  197:  * - if (flags & 1):
+  198:  *   - CScriptWitness scriptWitness; (deserialized into CTxIn)
+  199:  * - uint32_t nLockTime
+  200:  */
+  201: template<typename Stream, typename TxType>
+  202: void UnserializeTransaction(TxType& tx, Stream& s, const TransactionSerParams& params)
+  203: {
+  204:     WitnessParseGuard witness_guard{GetWitnessParseBudget(s)};
+  205:     const bool fAllowWitness = params.allow_witness;
+  206:
+  207:     s >> tx.version;
+  208:     unsigned char flags = 0;
+  209:     tx.vin.clear();
+  210:     tx.vout.clear();
+  211:     /* Try to read the vin. In case the dummy is there, this will be read as an empty vector. */
+  212:     s >> tx.vin;
+  213:     if (tx.vin.size() == 0 && fAllowWitness) {
+  214:         /* We read a dummy or an empty vin. */
+  215:         s >> flags;
+  216:         if (flags != 0) {
+  217:             s >> tx.vin;
+  218:             s >> tx.vout;
+  219:         }
+  220:     } else {
+  221:         /* We read a non-empty vin. Assume a normal vout follows. */
+  222:         s >> tx.vout;
+  223:     }
+  224:     if ((flags & 1) && fAllowWitness) {
+  225:         /* The witness flag is present, and we support witnesses. */
+  226:         flags ^= 1;
+  227:         for (size_t i = 0; i < tx.vin.size(); i++) {
+  228:             s >> Using<WitnessStackFormatter>(tx.vin[i].scriptWitness.stack);
+  229:         }
+  230:         if (!tx.HasWitness()) {
+  231:             /* It's illegal to encode witnesses when all witness stacks are empty. */
+  232:             throw std::ios_base::failure("Superfluous witness record");
+  233:         }
+  234:     }
+  235:     if (flags) {
+  236:         /* Unknown flag in the serialization */
+  237:         throw std::ios_base::failure("Unknown transaction optional data");
+  238:     }
+  239:     s >> tx.nLockTime;
+  240:     witness_guard.Commit();
+  241: }
+  242:
+  243: template<typename Stream, typename TxType>
+  244: void SerializeTransaction(const TxType& tx, Stream& s, const TransactionSerParams& params)
+  245: {
+  246:     const bool fAllowWitness = params.allow_witness;
+  247:
+  248:     s << tx.version;
+  249:     unsigned char flags = 0;
+  250:     // Consistency check
+  251:     if (fAllowWitness) {
+  252:         /* Check whether witnesses need to be serialized. */
+  253:         if (tx.HasWitness()) {
+  254:             flags |= 1;
+  255:         }
+  256:     }
+  257:     if (flags) {
+  258:         /* Use extended format in case witnesses are to be serialized. */
+  259:         std::vector<CTxIn> vinDummy;
+  260:         s << vinDummy;
+  261:         s << flags;
+  262:     }
+  263:     s << tx.vin;
+  264:     s << tx.vout;
+  265:     if (flags & 1) {
+  266:         for (size_t i = 0; i < tx.vin.size(); i++) {
+  267:             s << tx.vin[i].scriptWitness.stack;
+  268:         }
+  269:     }
+  270:     s << tx.nLockTime;
+  271: }
+  272:
+  273: template<typename TxType>
+  274: inline CAmount CalculateOutputValue(const TxType& tx)
+  275: {
+  276:     return std::accumulate(tx.vout.cbegin(), tx.vout.cend(), CAmount{0}, [](CAmount sum, const auto& txout) { return sum + txout.nValue; });
+  277: }
+  278:
+  279:
+  280: /** The basic transaction that is broadcasted on the network and contained in
+  281:  * blocks.  A transaction can contain multiple inputs and outputs.
+  282:  */
+  283: class CTransaction
+  284: {
+  285: public:
+  286:     // Default transaction version.
+  287:     static const uint32_t CURRENT_VERSION{2};
+  288:
+  289:     // The local variables are made const to prevent unintended modification
+  290:     // without updating the cached hash value. However, CTransaction is not
+  291:     // actually immutable; deserialization and assignment are implemented,
+  292:     // and bypass the constness. This is safe, as they update the entire
+  293:     // structure, including the hash.
+  294:     const std::vector<CTxIn> vin;
+  295:     const std::vector<CTxOut> vout;
+  296:     const uint32_t version;
+  297:     const uint32_t nLockTime;
+  298:
+  299: private:
+  300:     /** Memory only. */
+  301:     const bool m_has_witness;
+  302:     const Txid hash;
+  303:     const Wtxid m_witness_hash;
+  304:
+  305:     Txid ComputeHash() const;
+  306:     Wtxid ComputeWitnessHash() const;
+  307:
+  308:     bool ComputeHasWitness() const;
+  309:
+  310: public:
+  311:     /** Convert a CMutableTransaction into a CTransaction. */
+  312:     explicit CTransaction(const CMutableTransaction& tx);
+  313:     explicit CTransaction(CMutableTransaction&& tx);
+  314:
+  315:     template <typename Stream>
+  316:     inline void Serialize(Stream& s) const {
+  317:         SerializeTransaction(*this, s, s.template GetParams<TransactionSerParams>());
+  318:     }
+  319:
+  320:     /** This deserializing constructor is provided instead of an Unserialize method.
+  321:      *  Unserialize is not possible, since it would require overwriting const fields. */
+  322:     template <typename Stream>
+  323:     CTransaction(deserialize_type, const TransactionSerParams& params, Stream& s) : CTransaction(CMutableTransaction(deserialize, params, s)) {}
+  324:     template <typename Stream>
+  325:     CTransaction(deserialize_type, Stream& s) : CTransaction(CMutableTransaction(deserialize, s)) {}
+  326:
+  327:     bool IsNull() const {
+  328:         return vin.empty() && vout.empty();
+  329:     }
+  330:
+  331:     const Txid& GetHash() const LIFETIMEBOUND { return hash; }
+  332:     const Wtxid& GetWitnessHash() const LIFETIMEBOUND { return m_witness_hash; };
+  333:
+  334:     // Return sum of txouts.
+  335:     CAmount GetValueOut() const;
+  336:
+  337:     /**
+  338:      * Calculate the total transaction size in bytes, including witness data.
+  339:      * "Total Size" defined in BIP141 and BIP144.
+  340:      * @return Total transaction size in bytes
+  341:      */
+  342:     unsigned int ComputeTotalSize() const;
+  343:
+  344:     bool IsCoinBase() const
+  345:     {
+  346:         return (vin.size() == 1 && vin[0].prevout.IsNull());
+  347:     }
+  348:
+  349:     friend bool operator==(const CTransaction& a, const CTransaction& b)
+  350:     {
+  351:         return a.GetWitnessHash() == b.GetWitnessHash();
+  352:     }
+  353:
+  354:     std::string ToString() const;
+  355:
+  356:     bool HasWitness() const { return m_has_witness; }
+  357: };
+  358:
+  359: /** A mutable version of CTransaction. */
+  360: struct CMutableTransaction
+  361: {
+  362:     std::vector<CTxIn> vin;
+  363:     std::vector<CTxOut> vout;
+  364:     uint32_t version;
+  365:     uint32_t nLockTime;
+  366:
+  367:     explicit CMutableTransaction();
+  368:     explicit CMutableTransaction(const CTransaction& tx);
+  369:
+  370:     template <typename Stream>
+  371:     inline void Serialize(Stream& s) const {
+  372:         SerializeTransaction(*this, s, s.template GetParams<TransactionSerParams>());
+  373:     }
+  374:
+  375:     template <typename Stream>
+  376:     inline void Unserialize(Stream& s) {
+  377:         UnserializeTransaction(*this, s, s.template GetParams<TransactionSerParams>());
+  378:     }
+  379:
+  380:     template <typename Stream>
+  381:     CMutableTransaction(deserialize_type, const TransactionSerParams& params, Stream& s) {
+  382:         UnserializeTransaction(*this, s, params);
+  383:     }
+  384:
+  385:     template <typename Stream>
+  386:     CMutableTransaction(deserialize_type, Stream& s) {
+  387:         Unserialize(s);
+  388:     }
+  389:
+  390:     /** Compute the hash of this CMutableTransaction. This is computed on the
+  391:      * fly, as opposed to GetHash() in CTransaction, which uses a cached result.
+  392:      */
+  393:     Txid GetHash() const;
+  394:
+  395:     bool HasWitness() const
+  396:     {
+  397:         for (size_t i = 0; i < vin.size(); i++) {
+  398:             if (!vin[i].scriptWitness.IsNull()) {
+  399:                 return true;
+  400:             }
+  401:         }
+  402:         return false;
+  403:     }
+  404: };
+  405:
+  406: typedef std::shared_ptr<const CTransaction> CTransactionRef;
+  407: template <typename Tx> static inline CTransactionRef MakeTransactionRef(Tx&& txIn) { return std::make_shared<const CTransaction>(std::forward<Tx>(txIn)); }
+  408:
+  409: #endif // BITCOIN_PRIMITIVES_TRANSACTION_H
+
+========================================================================
+SOURCE: src/primitives/transaction.cpp
+========================================================================
+
+    1: // Copyright (c) 2009-2010 Satoshi Nakamoto
+    2: // Copyright (c) 2009-present The Bitcoin Core developers
+    3: // Distributed under the MIT software license, see the accompanying
+    4: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    5:
+    6: #include <primitives/transaction.h>
+    7:
+    8: #include <consensus/amount.h>
+    9: #include <crypto/hex_base.h>
+   10: #include <hash.h>
+   11: #include <primitives/transaction_identifier.h>
+   12: #include <script/script.h>
+   13: #include <serialize.h>
+   14: #include <tinyformat.h>
+   15:
+   16: #include <algorithm>
+   17: #include <cassert>
+   18: #include <span>
+   19: #include <stdexcept>
+   20:
+   21: std::string COutPoint::ToString() const
+   22: {
+   23:     return strprintf("COutPoint(%s, %u)", hash.ToString().substr(0,10), n);
+   24: }
+   25:
+   26: CTxIn::CTxIn(COutPoint prevoutIn, CScript scriptSigIn, uint32_t nSequenceIn)
+   27: {
+   28:     prevout = prevoutIn;
+   29:     scriptSig = scriptSigIn;
+   30:     nSequence = nSequenceIn;
+   31: }
+   32:
+   33: CTxIn::CTxIn(Txid hashPrevTx, uint32_t nOut, CScript scriptSigIn, uint32_t nSequenceIn)
+   34: {
+   35:     prevout = COutPoint(hashPrevTx, nOut);
+   36:     scriptSig = scriptSigIn;
+   37:     nSequence = nSequenceIn;
+   38: }
+   39:
+   40: std::string CTxIn::ToString() const
+   41: {
+   42:     std::string str;
+   43:     str += "CTxIn(";
+   44:     str += prevout.ToString();
+   45:     if (prevout.IsNull())
+   46:         str += strprintf(", coinbase %s", HexStr(scriptSig));
+   47:     else
+   48:         str += strprintf(", scriptSig=%s", HexStr(scriptSig).substr(0, 24));
+   49:     if (nSequence != SEQUENCE_FINAL)
+   50:         str += strprintf(", nSequence=%u", nSequence);
+   51:     str += ")";
+   52:     return str;
+   53: }
+   54:
+   55: CTxOut::CTxOut(const CAmount& nValueIn, CScript scriptPubKeyIn)
+   56: {
+   57:     nValue = nValueIn;
+   58:     scriptPubKey = scriptPubKeyIn;
+   59: }
+   60:
+   61: std::string CTxOut::ToString() const
+   62: {
+   63:     return strprintf("CTxOut(nValue=%d.%02d, scriptPubKey=%s)", nValue / COIN, nValue % COIN, HexStr(scriptPubKey).substr(0, 30));
+   64: }
+   65:
+   66: CMutableTransaction::CMutableTransaction() : version{CTransaction::CURRENT_VERSION}, nLockTime{0} {}
+   67: CMutableTransaction::CMutableTransaction(const CTransaction& tx) : vin(tx.vin), vout(tx.vout), version{tx.version}, nLockTime{tx.nLockTime} {}
+   68:
+   69: Txid CMutableTransaction::GetHash() const
+   70: {
+   71:     return Txid::FromUint256((HashWriter{} << TX_NO_WITNESS(*this)).GetHash());
+   72: }
+   73:
+   74: bool CTransaction::ComputeHasWitness() const
+   75: {
+   76:     return std::any_of(vin.begin(), vin.end(), [](const auto& input) {
+   77:         return !input.scriptWitness.IsNull();
+   78:     });
+   79: }
+   80:
+   81: Txid CTransaction::ComputeHash() const
+   82: {
+   83:     return Txid::FromUint256((HashWriter{} << TX_NO_WITNESS(*this)).GetHash());
+   84: }
+   85:
+   86: Wtxid CTransaction::ComputeWitnessHash() const
+   87: {
+   88:     if (!HasWitness()) {
+   89:         return Wtxid::FromUint256(hash.ToUint256());
+   90:     }
+   91:
+   92:     return Wtxid::FromUint256((HashWriter{} << TX_WITH_WITNESS(*this)).GetHash());
+   93: }
+   94:
+   95: CTransaction::CTransaction(const CMutableTransaction& tx) : vin(tx.vin), vout(tx.vout), version{tx.version}, nLockTime{tx.nLockTime}, m_has_witness{ComputeHasWitness()}, hash{ComputeHash()}, m_witness_hash{ComputeWitnessHash()} {}
+   96: CTransaction::CTransaction(CMutableTransaction&& tx) : vin(std::move(tx.vin)), vout(std::move(tx.vout)), version{tx.version}, nLockTime{tx.nLockTime}, m_has_witness{ComputeHasWitness()}, hash{ComputeHash()}, m_witness_hash{ComputeWitnessHash()} {}
+   97:
+   98: CAmount CTransaction::GetValueOut() const
+   99: {
+  100:     CAmount nValueOut = 0;
+  101:     for (const auto& tx_out : vout) {
+  102:         if (!MoneyRange(tx_out.nValue) || !MoneyRange(nValueOut + tx_out.nValue))
+  103:             throw std::runtime_error(std::string(__func__) + ": value out of range");
+  104:         nValueOut += tx_out.nValue;
+  105:     }
+  106:     assert(MoneyRange(nValueOut));
+  107:     return nValueOut;
+  108: }
+  109:
+  110: unsigned int CTransaction::ComputeTotalSize() const
+  111: {
+  112:     return ::GetSerializeSize(TX_WITH_WITNESS(*this));
+  113: }
+  114:
+  115: std::string CTransaction::ToString() const
+  116: {
+  117:     std::string str;
+  118:     str += strprintf("CTransaction(hash=%s, ver=%u, vin.size=%u, vout.size=%u, nLockTime=%u)\n",
+  119:         GetHash().ToString().substr(0,10),
+  120:         version,
+  121:         vin.size(),
+  122:         vout.size(),
+  123:         nLockTime);
+  124:     for (const auto& tx_in : vin)
+  125:         str += "    " + tx_in.ToString() + "\n";
+  126:     for (const auto& tx_in : vin)
+  127:         str += "    " + tx_in.scriptWitness.ToString() + "\n";
+  128:     for (const auto& tx_out : vout)
+  129:         str += "    " + tx_out.ToString() + "\n";
+  130:     return str;
+  131: }
+
+========================================================================
+EXTRACTION SUMMARY
+========================================================================
+Requested files: 16
+Extracted files: 16
+Missing files: 0

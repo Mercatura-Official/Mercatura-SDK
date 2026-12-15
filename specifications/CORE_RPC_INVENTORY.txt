@@ -1,0 +1,226 @@
+# Mercatura Core RPC catalogue
+Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd
+
+Static registration-table extraction.
+Handler names require RPC-name verification.
+Build-dependent availability is not resolved.
+
+
+## blockchain (39)
+
+dumptxoutset                     src/rpc/blockchain.cpp:3771
+getbestblockhash                 src/rpc/blockchain.cpp:3752
+getblock                         src/rpc/blockchain.cpp:3754
+getblockchaininfo                src/rpc/blockchain.cpp:3749
+getblockcount                    src/rpc/blockchain.cpp:3753
+getblockfilter                   src/rpc/blockchain.cpp:3770
+getblockfrompeer                 src/rpc/blockchain.cpp:3755
+getblockhash                     src/rpc/blockchain.cpp:3756
+getblockheader                   src/rpc/blockchain.cpp:3757
+getblockstats                    src/rpc/blockchain.cpp:3751
+getchainstates                   src/rpc/blockchain.cpp:3773
+getchaintips                     src/rpc/blockchain.cpp:3758
+getchaintxstats                  src/rpc/blockchain.cpp:3750
+getdeploymentinfo                src/rpc/blockchain.cpp:3761
+getdescriptoractivity            src/rpc/blockchain.cpp:3769
+getdifficulty                    src/rpc/blockchain.cpp:3759
+getemissioninfo                  src/rpc/blockchain.cpp:3760
+getmempoolancestors              src/rpc/mempool.cpp:1539
+getmempoolcluster                src/rpc/mempool.cpp:1542
+getmempooldescendants            src/rpc/mempool.cpp:1540
+getmempoolentry                  src/rpc/mempool.cpp:1541
+getmempoolinfo                   src/rpc/mempool.cpp:1544
+getrawmempool                    src/rpc/mempool.cpp:1546
+gettxout                         src/rpc/blockchain.cpp:3762
+gettxoutproof                    src/rpc/txoutproof.cpp:183
+gettxoutsetinfo                  src/rpc/blockchain.cpp:3763
+gettxspendingprevout             src/rpc/mempool.cpp:1543
+importmempool                    src/rpc/mempool.cpp:1547
+loadtxoutset                     src/rpc/blockchain.cpp:3772
+preciousblock                    src/rpc/blockchain.cpp:3766
+pruneblockchain                  src/rpc/blockchain.cpp:3764
+savemempool                      src/rpc/mempool.cpp:1548
+scanblocks                       src/rpc/blockchain.cpp:3768
+scantxoutset                     src/rpc/blockchain.cpp:3767
+verifychain                      src/rpc/blockchain.cpp:3765
+verifytxoutproof                 src/rpc/txoutproof.cpp:184
+waitforblock                     src/rpc/blockchain.cpp:3777
+waitforblockheight               src/rpc/blockchain.cpp:3778
+waitfornewblock                  src/rpc/blockchain.cpp:3776
+
+## control (6)
+
+getmemoryinfo                    src/rpc/node.cpp:417
+getrpcinfo                       src/rpc/server.cpp:240
+help                             src/rpc/server.cpp:241
+logging                          src/rpc/node.cpp:418
+stop                             src/rpc/server.cpp:242
+uptime                           src/rpc/server.cpp:243
+
+## hidden (20)
+
+addconnection                    src/rpc/net.cpp:1313
+addpeeraddress                   src/rpc/net.cpp:1314
+echo                             src/rpc/node.cpp:422
+echoipc                          src/rpc/node.cpp:424
+echojson                         src/rpc/node.cpp:423
+estimaterawfee                   src/rpc/fees.cpp:222
+generate                         src/rpc/mining.cpp:1351
+generateblock                    src/rpc/mining.cpp:1350
+generatetoaddress                src/rpc/mining.cpp:1348
+generatetodescriptor             src/rpc/mining.cpp:1349
+getmempoolfeeratediagram         src/rpc/mempool.cpp:1545
+getorphantxs                     src/rpc/mempool.cpp:1549
+getrawaddrman                    src/rpc/net.cpp:1316
+invalidateblock                  src/rpc/blockchain.cpp:3774
+mockscheduler                    src/rpc/node.cpp:421
+reconsiderblock                  src/rpc/blockchain.cpp:3775
+sendmsgtopeer                    src/rpc/net.cpp:1315
+setmocktime                      src/rpc/node.cpp:420
+solvemercaturablock              src/rpc/mining.cpp:1352
+syncwithvalidationinterfacequeue src/rpc/blockchain.cpp:3779
+
+## mining (7)
+
+getblocktemplate                 src/rpc/mining.cpp:1344
+getmininginfo                    src/rpc/mining.cpp:1341
+getnetworkhashps                 src/rpc/mining.cpp:1340
+getprioritisedtransactions       src/rpc/mining.cpp:1343
+prioritisetransaction            src/rpc/mining.cpp:1342
+submitblock                      src/rpc/mining.cpp:1345
+submitheader                     src/rpc/mining.cpp:1346
+
+## network (14)
+
+addnode                          src/rpc/net.cpp:1302
+clearbanned                      src/rpc/net.cpp:1309
+disconnectnode                   src/rpc/net.cpp:1303
+getaddednodeinfo                 src/rpc/net.cpp:1304
+getaddrmaninfo                   src/rpc/net.cpp:1312
+getconnectioncount               src/rpc/net.cpp:1299
+getnettotals                     src/rpc/net.cpp:1305
+getnetworkinfo                   src/rpc/net.cpp:1306
+getnodeaddresses                 src/rpc/net.cpp:1311
+getpeerinfo                      src/rpc/net.cpp:1301
+listbanned                       src/rpc/net.cpp:1308
+ping                             src/rpc/net.cpp:1300
+setban                           src/rpc/net.cpp:1307
+setnetworkactive                 src/rpc/net.cpp:1310
+
+## rawtransactions (21)
+
+abortprivatebroadcast            src/rpc/mempool.cpp:1537
+analyzepsbt                      src/rpc/rawtransaction.cpp:2255
+combinepsbt                      src/rpc/rawtransaction.cpp:2248
+combinerawtransaction            src/rpc/rawtransaction.cpp:2245
+converttopsbt                    src/rpc/rawtransaction.cpp:2251
+createpsbt                       src/rpc/rawtransaction.cpp:2250
+createrawtransaction             src/rpc/rawtransaction.cpp:2242
+decodepsbt                       src/rpc/rawtransaction.cpp:2247
+decoderawtransaction             src/rpc/rawtransaction.cpp:2243
+decodescript                     src/rpc/rawtransaction.cpp:2244
+descriptorprocesspsbt            src/rpc/rawtransaction.cpp:2253
+finalizepsbt                     src/rpc/rawtransaction.cpp:2249
+fundrawtransaction               src/wallet/rpc/wallet.cpp:1034
+getprivatebroadcastinfo          src/rpc/mempool.cpp:1536
+getrawtransaction                src/rpc/rawtransaction.cpp:2241
+joinpsbts                        src/rpc/rawtransaction.cpp:2254
+sendrawtransaction               src/rpc/mempool.cpp:1535
+signrawtransactionwithkey        src/rpc/rawtransaction.cpp:2246
+submitpackage                    src/rpc/mempool.cpp:1550
+testmempoolaccept                src/rpc/mempool.cpp:1538
+utxoupdatepsbt                   src/rpc/rawtransaction.cpp:2252
+
+## signer (1)
+
+enumeratesigners                 src/rpc/external_signer.cpp:71
+
+## util (8)
+
+createmultisig                   src/rpc/output_script.cpp:348
+deriveaddresses                  src/rpc/output_script.cpp:349
+estimatesmartfee                 src/rpc/fees.cpp:221
+getdescriptorinfo                src/rpc/output_script.cpp:350
+getindexinfo                     src/rpc/node.cpp:419
+signmessagewithprivkey           src/rpc/signmessage.cpp:107
+validateaddress                  src/rpc/output_script.cpp:347
+verifymessage                    src/rpc/signmessage.cpp:106
+
+## wallet (63)
+
+abandontransaction               src/wallet/rpc/wallet.cpp:1035
+abortrescan                      src/wallet/rpc/wallet.cpp:1036
+backupwallet                     src/wallet/rpc/wallet.cpp:1037
+bumpfee                          src/wallet/rpc/wallet.cpp:1045
+createwallet                     src/wallet/rpc/wallet.cpp:1047
+createwalletdescriptor           src/wallet/rpc/wallet.cpp:1048
+encryptwallet                    src/wallet/rpc/wallet.cpp:1050
+exportmercaweave                 src/wallet/rpc/wallet.cpp:1042
+exportpqprivkey                  src/wallet/rpc/wallet.cpp:1040
+exportpqseed                     src/wallet/rpc/wallet.cpp:1038
+extendpqrecoveryrange            src/wallet/rpc/wallet.cpp:1044
+getaddressesbylabel              src/wallet/rpc/wallet.cpp:1051
+getaddressinfo                   src/wallet/rpc/wallet.cpp:1052
+getbalance                       src/wallet/rpc/wallet.cpp:1053
+getbalances                      src/wallet/rpc/wallet.cpp:1061
+gethdkeys                        src/wallet/rpc/wallet.cpp:1054
+getnewaddress                    src/wallet/rpc/wallet.cpp:1055
+getnewmercaweaveaddress          src/wallet/rpc/wallet.cpp:1056
+getrawchangeaddress              src/wallet/rpc/wallet.cpp:1057
+getreceivedbyaddress             src/wallet/rpc/wallet.cpp:1058
+getreceivedbylabel               src/wallet/rpc/wallet.cpp:1059
+gettransaction                   src/wallet/rpc/wallet.cpp:1060
+getwalletinfo                    src/wallet/rpc/wallet.cpp:1062
+importdescriptors                src/wallet/rpc/wallet.cpp:1063
+importmercaweave                 src/wallet/rpc/wallet.cpp:1043
+importpqprivkey                  src/wallet/rpc/wallet.cpp:1041
+importpqseed                     src/wallet/rpc/wallet.cpp:1039
+importprunedfunds                src/wallet/rpc/wallet.cpp:1064
+keypoolrefill                    src/wallet/rpc/wallet.cpp:1065
+listaddressgroupings             src/wallet/rpc/wallet.cpp:1066
+listdescriptors                  src/wallet/rpc/wallet.cpp:1067
+listlabels                       src/wallet/rpc/wallet.cpp:1068
+listlockunspent                  src/wallet/rpc/wallet.cpp:1069
+listreceivedbyaddress            src/wallet/rpc/wallet.cpp:1070
+listreceivedbylabel              src/wallet/rpc/wallet.cpp:1071
+listsinceblock                   src/wallet/rpc/wallet.cpp:1072
+listtransactions                 src/wallet/rpc/wallet.cpp:1073
+listunspent                      src/wallet/rpc/wallet.cpp:1074
+listwalletdir                    src/wallet/rpc/wallet.cpp:1075
+listwallets                      src/wallet/rpc/wallet.cpp:1076
+loadwallet                       src/wallet/rpc/wallet.cpp:1077
+lockunspent                      src/wallet/rpc/wallet.cpp:1078
+migratewallet                    src/wallet/rpc/wallet.cpp:1079
+psbtbumpfee                      src/wallet/rpc/wallet.cpp:1046
+removeprunedfunds                src/wallet/rpc/wallet.cpp:1080
+rescanblockchain                 src/wallet/rpc/wallet.cpp:1081
+restorewallet                    src/wallet/rpc/wallet.cpp:1049
+send                             src/wallet/rpc/wallet.cpp:1082
+sendall                          src/wallet/rpc/wallet.cpp:1090
+sendmany                         src/wallet/rpc/wallet.cpp:1083
+sendtoaddress                    src/wallet/rpc/wallet.cpp:1084
+setlabel                         src/wallet/rpc/wallet.cpp:1085
+setwalletflag                    src/wallet/rpc/wallet.cpp:1086
+signmessage                      src/wallet/rpc/wallet.cpp:1087
+signrawtransactionwithwallet     src/wallet/rpc/wallet.cpp:1088
+simulaterawtransaction           src/wallet/rpc/wallet.cpp:1089
+unloadwallet                     src/wallet/rpc/wallet.cpp:1091
+walletcreatefundedpsbt           src/wallet/rpc/wallet.cpp:1092
+walletdisplayaddress             src/wallet/rpc/wallet.cpp:1094
+walletlock                       src/wallet/rpc/wallet.cpp:1096
+walletpassphrase                 src/wallet/rpc/wallet.cpp:1097
+walletpassphrasechange           src/wallet/rpc/wallet.cpp:1098
+walletprocesspsbt                src/wallet/rpc/wallet.cpp:1099
+
+## zmq (1)
+
+getzmqnotifications              src/zmq/zmqrpc.cpp:63
+
+## Summary
+Source files examined: 90
+Registration tables: 14
+Registration entries: 180
+Unique handlers: 180
+Hidden entries: 20
+Unparsed entries: 0
+Missing expected handlers: 0

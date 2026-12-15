@@ -1,0 +1,955 @@
+# Mercatura SDK interface audit
+Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd
+
+
+========================================================================
+SOURCE: COPYING
+========================================================================
+
+    1: The MIT License (MIT)
+    2:
+    3: Copyright (c) 2009-2026 The Bitcoin Core developers
+    4: Copyright (c) 2009-2026 Bitcoin Developers
+    5:
+    6: Permission is hereby granted, free of charge, to any person obtaining a copy
+    7: of this software and associated documentation files (the "Software"), to deal
+    8: in the Software without restriction, including without limitation the rights
+    9: to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   10: copies of the Software, and to permit persons to whom the Software is
+   11: furnished to do so, subject to the following conditions:
+   12:
+   13: The above copyright notice and this permission notice shall be included in
+   14: all copies or substantial portions of the Software.
+   15:
+   16: THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   17: IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   18: FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   19: AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   20: LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   21: OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+   22: THE SOFTWARE.
+
+========================================================================
+SOURCE: src/consensus/amount.h
+========================================================================
+
+    1: // Copyright (c) 2009-2010 Satoshi Nakamoto
+    2: // Copyright (c) 2009-present The Bitcoin Core developers
+    3: // Distributed under the MIT software license, see the accompanying
+    4: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    5:
+    6: #ifndef BITCOIN_CONSENSUS_AMOUNT_H
+    7: #define BITCOIN_CONSENSUS_AMOUNT_H
+    8:
+    9: #include <cstdint>
+   10:
+   11: /** Amount in Mercatura base units (can be negative). */
+   12: typedef int64_t CAmount;
+   13:
+   14: /** Number of base units in one MCA. */
+   15: static constexpr CAmount COIN = 100;
+   16:
+   17: /** One indivisible Mercatura Cent: 0.01 MCA. */
+   18: static constexpr CAmount CENT = 1;
+   19:
+   20: /** Consensus-critical monetary value safety bound.
+   21:  *
+   22:  * This is NOT Mercatura's total or eventual supply cap. Mercatura has no
+   23:  * fixed maximum aggregate supply. MAX_MONEY exists solely as a finite
+   24:  * sanity bound for monetary values and consensus arithmetic.
+   25:  *
+   26:  * This value matches the inherited fixed-point parser's positive upper
+   27:  * bound and remains safely representable by CAmount and CompressAmount.
+   28:  */
+   29: static constexpr CAmount MAX_MONEY = 999'999'999'999'999'999;
+   30: inline bool MoneyRange(const CAmount& nValue) { return (nValue >= 0 && nValue <= MAX_MONEY); }
+   31:
+   32: #endif // BITCOIN_CONSENSUS_AMOUNT_H
+
+========================================================================
+SOURCE: src/consensus/mercaweave.h
+========================================================================
+
+    1: // Copyright (c) 2026 The Mercatura Core developers
+    2: // Distributed under the MIT software license, see the accompanying file COPYING.
+    3: #ifndef BITCOIN_CONSENSUS_MERCAWEAVE_H
+    4: #define BITCOIN_CONSENSUS_MERCAWEAVE_H
+    5:
+    6: #include <consensus/params.h>
+    7:
+    8: namespace Consensus {
+    9: /** The height is the block being checked, never an untrusted transaction field. */
+   10: inline bool MercaWeaveActive(const Params& params, int height)
+   11: {
+   12:     return height >= 0 && params.nMercaWeaveHeight && *params.nMercaWeaveHeight >= 0 &&
+   13:            height >= *params.nMercaWeaveHeight;
+   14: }
+   15: } // namespace Consensus
+   16:
+   17: #endif // BITCOIN_CONSENSUS_MERCAWEAVE_H
+
+========================================================================
+SOURCE: src/crypto/mercatura_mldsa.h
+========================================================================
+
+    1: #ifndef BITCOIN_CRYPTO_MERCATURA_MLDSA_H
+    2: #define BITCOIN_CRYPTO_MERCATURA_MLDSA_H
+    3:
+    4: #include <stddef.h>
+    5: #include <stdint.h>
+    6:
+    7: #ifdef __cplusplus
+    8: extern "C" {
+    9: #endif
+   10:
+   11: #define MERCATURA_MLDSA65_SEED_SIZE       32
+   12: #define MERCATURA_MLDSA65_RANDOM_SIZE     32
+   13: #define MERCATURA_MLDSA65_PUBLIC_KEY_SIZE 1952
+   14: #define MERCATURA_MLDSA65_SECRET_KEY_SIZE 4032
+   15: #define MERCATURA_MLDSA65_SIGNATURE_SIZE  3309
+   16:
+   17: int mercatura_mldsa65_keypair_from_seed(
+   18:     uint8_t *public_key,
+   19:     size_t public_key_len,
+   20:     uint8_t *secret_key,
+   21:     size_t secret_key_len,
+   22:     const uint8_t *seed,
+   23:     size_t seed_len);
+   24:
+   25: int mercatura_mldsa65_sign(
+   26:     uint8_t *signature,
+   27:     size_t signature_len,
+   28:     const uint8_t *message,
+   29:     size_t message_len,
+   30:     const uint8_t *context,
+   31:     size_t context_len,
+   32:     const uint8_t *signing_randomness,
+   33:     size_t signing_randomness_len,
+   34:     const uint8_t *secret_key,
+   35:     size_t secret_key_len);
+   36:
+   37: int mercatura_mldsa65_verify(
+   38:     const uint8_t *signature,
+   39:     size_t signature_len,
+   40:     const uint8_t *message,
+   41:     size_t message_len,
+   42:     const uint8_t *context,
+   43:     size_t context_len,
+   44:     const uint8_t *public_key,
+   45:     size_t public_key_len);
+   46:
+   47: #ifdef __cplusplus
+   48: } // extern "C"
+   49: #endif
+   50:
+   51: #endif // BITCOIN_CRYPTO_MERCATURA_MLDSA_H
+
+========================================================================
+SOURCE: src/crypto/mercatura_pqderive.h
+========================================================================
+
+    1: // Copyright (c) 2009-present The Bitcoin Core developers
+    2: // Distributed under the MIT software license, see the accompanying
+    3: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    4:
+    5: #ifndef BITCOIN_CRYPTO_MERCATURA_PQDERIVE_H
+    6: #define BITCOIN_CRYPTO_MERCATURA_PQDERIVE_H
+    7:
+    8: #include <uint256.h>
+    9:
+   10: #include <array>
+   11: #include <cstdint>
+   12: #include <optional>
+   13: #include <span>
+   14:
+   15: static constexpr size_t MERCATURA_PQ_MASTER_SEED_SIZE = 32;
+   16: static constexpr size_t MERCATURA_PQ_CHILD_SEED_SIZE = 32;
+   17:
+   18: /**
+   19:  * Derive a deterministic ML-DSA-65 child seed for Mercatura PQ Wallet v1.
+   20:  *
+   21:  * branch:
+   22:  *   0 = external / receive
+   23:  *   1 = internal / change
+   24:  *
+   25:  * Returns std::nullopt for any other branch value.
+   26:  */
+   27: std::optional<std::array<unsigned char, MERCATURA_PQ_CHILD_SEED_SIZE>>
+   28: DeriveMercaturaPQChildSeed(
+   29:     std::span<const unsigned char, MERCATURA_PQ_MASTER_SEED_SIZE> master_seed,
+   30:     const uint256& genesis_hash,
+   31:     uint32_t account,
+   32:     uint8_t branch,
+   33:     uint32_t index);
+   34:
+   35: #endif // BITCOIN_CRYPTO_MERCATURA_PQDERIVE_H
+
+========================================================================
+SOURCE: src/crypto/mercatura_pqhash.h
+========================================================================
+
+    1: #ifndef BITCOIN_CRYPTO_MERCATURA_PQHASH_H
+    2: #define BITCOIN_CRYPTO_MERCATURA_PQHASH_H
+    3:
+    4: #include <crypto/sha3.h>
+    5: #include <serialize.h>
+    6:
+    7: #include <array>
+    8: #include <cstddef>
+    9: #include <span>
+   10: #include <string_view>
+   11:
+   12: static constexpr size_t MERCATURA_PQHASH384_SIZE = 48;
+   13:
+   14: using MercaturaPQHash384 =
+   15:     std::array<unsigned char, MERCATURA_PQHASH384_SIZE>;
+   16:
+   17: class MercaturaPQHashWriter
+   18: {
+   19: private:
+   20:     SHA3_384 m_hasher;
+   21:
+   22: public:
+   23:     explicit MercaturaPQHashWriter(std::string_view tag);
+   24:
+   25:     void write(std::span<const std::byte> src);
+   26:
+   27:     template <typename T>
+   28:     MercaturaPQHashWriter& operator<<(const T& obj)
+   29:     {
+   30:         ::Serialize(*this, obj);
+   31:         return *this;
+   32:     }
+   33:
+   34:     MercaturaPQHash384 GetHash();
+   35: };
+   36:
+   37: MercaturaPQHash384 PQH384(
+   38:     std::string_view tag,
+   39:     std::span<const unsigned char> data);
+   40:
+   41: #endif // BITCOIN_CRYPTO_MERCATURA_PQHASH_H
+
+========================================================================
+SOURCE: src/crypto/mercatura_pqkey.h
+========================================================================
+
+    1: #ifndef BITCOIN_CRYPTO_MERCATURA_PQKEY_H
+    2: #define BITCOIN_CRYPTO_MERCATURA_PQKEY_H
+    3:
+    4: #include <array>
+    5: #include <cstddef>
+    6: #include <span>
+    7:
+    8: static constexpr size_t MERCATURA_PQ_KEY_COMMITMENT_SIZE = 32;
+    9:
+   10: using MercaturaPQKeyCommitment =
+   11:     std::array<unsigned char, MERCATURA_PQ_KEY_COMMITMENT_SIZE>;
+   12:
+   13: bool ComputeMercaturaPQKeyCommitmentV1(
+   14:     MercaturaPQKeyCommitment& commitment_out,
+   15:     std::span<const unsigned char> public_key);
+   16:
+   17: #endif // BITCOIN_CRYPTO_MERCATURA_PQKEY_H
+
+========================================================================
+SOURCE: src/wallet/mercatura_pqwallet.h
+========================================================================
+
+    1: // Copyright (c) 2009-present The Bitcoin Core developers
+    2: // Distributed under the MIT software license, see the accompanying
+    3: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    4:
+    5: #ifndef BITCOIN_WALLET_MERCATURA_PQWALLET_H
+    6: #define BITCOIN_WALLET_MERCATURA_PQWALLET_H
+    7:
+    8: #include <crypto/mercatura_pqkey.h>
+    9: #include <wallet/crypter.h>
+   10:
+   11: #include <serialize.h>
+   12:
+   13: #include <array>
+   14: #include <cstdint>
+   15: #include <vector>
+   16:
+   17: namespace wallet {
+   18:
+   19: struct MercaturaPQWalletState
+   20: {
+   21:     static constexpr uint32_t SCHEME_VERSION = 1;
+   22:     static constexpr uint32_t DERIVATION_VERSION = 1;
+   23:
+   24:     uint32_t scheme_version{SCHEME_VERSION};
+   25:     uint32_t derivation_version{DERIVATION_VERSION};
+   26:     uint32_t account{0};
+   27:     uint32_t next_external_index{0};
+   28:     uint32_t next_internal_index{0};
+   29:
+   30:     SERIALIZE_METHODS(MercaturaPQWalletState, obj)
+   31:     {
+   32:         READWRITE(
+   33:             obj.scheme_version,
+   34:             obj.derivation_version,
+   35:             obj.account,
+   36:             obj.next_external_index,
+   37:             obj.next_internal_index);
+   38:     }
+   39:
+   40:     bool IsSupported() const
+   41:     {
+   42:         return scheme_version == SCHEME_VERSION &&
+   43:                derivation_version == DERIVATION_VERSION;
+   44:     }
+   45:
+   46:     friend bool operator==(
+   47:         const MercaturaPQWalletState& a,
+   48:         const MercaturaPQWalletState& b)
+   49:     {
+   50:         return a.scheme_version == b.scheme_version &&
+   51:                a.derivation_version == b.derivation_version &&
+   52:                a.account == b.account &&
+   53:                a.next_external_index == b.next_external_index &&
+   54:                a.next_internal_index == b.next_internal_index;
+   55:     }
+   56: };
+   57:
+   58: static constexpr size_t MERCATURA_PQ_WALLET_MASTER_SEED_SIZE = 32;
+   59:
+   60: /**
+   61:  * Public derivation metadata for one Mercatura PQ destination.
+   62:  *
+   63:  * No secret material is stored here. The authoritative secret remains
+   64:  * the wallet's 32-byte PQ master seed.
+   65:  *
+   66:  * branch:
+   67:  *   0 = external / receive
+   68:  *   1 = internal / change
+   69:  */
+   70: struct MercaturaPQKeyLocator
+   71: {
+   72:     uint32_t account{0};
+   73:     uint8_t branch{0};
+   74:     uint32_t index{0};
+   75:
+   76:     SERIALIZE_METHODS(MercaturaPQKeyLocator, obj)
+   77:     {
+   78:         READWRITE(
+   79:             obj.account,
+   80:             obj.branch,
+   81:             obj.index);
+   82:     }
+   83:
+   84:     bool IsStructurallyValid() const
+   85:     {
+   86:         return branch <= 1;
+   87:     }
+   88:
+   89:     bool operator==(
+   90:         const MercaturaPQKeyLocator&) const = default;
+   91: };
+   92:
+   93: struct MercaturaPQCryptedSeed
+   94: {
+   95:     std::vector<unsigned char> ciphertext;
+   96:     std::array<unsigned char, 32> seed_check{};
+   97:
+   98:     SERIALIZE_METHODS(MercaturaPQCryptedSeed, obj)
+   99:     {
+  100:         READWRITE(obj.ciphertext, obj.seed_check);
+  101:     }
+  102:
+  103:     bool IsStructurallyValid() const
+  104:     {
+  105:         return !ciphertext.empty();
+  106:     }
+  107: };
+  108:
+  109:
+  110: inline constexpr size_t MAX_MERCATURA_PQ_IMPORTED_KEYS{4096};
+  111:
+  112: /** Independent Standard PQ child seed, never a derivation locator. */
+  113: struct MercaturaPQImportedKey
+  114: {
+  115:     uint32_t version{1};
+  116:     bool encrypted{false};
+  117:     CKeyingMaterial material;
+  118:
+  119:     SERIALIZE_METHODS(MercaturaPQImportedKey, obj)
+  120:     {
+  121:         READWRITE(obj.version, obj.encrypted, obj.material);
+  122:     }
+  123:
+  124:     bool IsStructurallyValid() const
+  125:     {
+  126:         return version == 1 &&
+  127:             material.size() == (encrypted ? 48U : 32U);
+  128:     }
+  129: };
+  130:
+  131: } // namespace wallet
+  132:
+  133: #endif // BITCOIN_WALLET_MERCATURA_PQWALLET_H
+
+========================================================================
+SOURCE: src/script/pqgroup.h
+========================================================================
+
+    1: // Copyright (c) 2026 The Mercatura Core developers
+    2: // Distributed under the MIT software license, see the accompanying file COPYING.
+    3: #ifndef BITCOIN_SCRIPT_PQGROUP_H
+    4: #define BITCOIN_SCRIPT_PQGROUP_H
+    5:
+    6: #include <crypto/mercatura_mldsa.h>
+    7: #include <crypto/mercatura_pqhash.h>
+    8: #include <primitives/transaction.h>
+    9:
+   10: #include <functional>
+   11: #include <stdexcept>
+   12:
+   13: namespace mercaweave {
+   14: using Bytes = std::vector<unsigned char>;
+   15: using B32 = std::array<unsigned char, 32>;
+   16: using H48 = MercaturaPQHash384;
+   17: using PublicKey = std::array<unsigned char, MERCATURA_MLDSA65_PUBLIC_KEY_SIZE>;
+   18: using Signature = std::array<unsigned char, MERCATURA_MLDSA65_SIGNATURE_SIZE>;
+   19: inline constexpr size_t MAX_INPUTS{4096}, MAX_GROUPS{256}, MAX_MEMBERS{1024};
+   20: inline constexpr std::string_view CONTEXT{"Mercatura/PQGroupAuth/v1"};
+   21:
+   22: enum class Error {
+   23:     Context, Format, Amount, DuplicateOutpoint, Program, Wrapped, ScriptSig,
+   24:     Witness, Reference, DuplicateKey, InputsLimit, GroupsLimit, MembersLimit,
+   25:     Ownership, Signature, NonV3, Purpose, Keygen, Signing, Randomness, Encoding
+   26: };
+   27: struct Failure : std::runtime_error {
+   28:     Error code;
+   29:     explicit Failure(Error e) : std::runtime_error("MercaWeave rejection"), code(e) {}
+   30: };
+   31:
+   32: // Minimal stream uses the actual consensus Serialize functions, including
+   33: // transaction marker/flag and CompactSize rules. It does not invent a wire format.
+   34: struct Writer {
+   35:     Bytes bytes;
+   36:     void write(std::span<const std::byte> src);
+   37:     template<class T> Writer& operator<<(const T& t) { ::Serialize(*this, t); return *this; }
+   38: };
+   39: class Reader {
+   40:     const std::span<const unsigned char> m_bytes;
+   41:     size_t m_pos{0};
+   42: public:
+   43:     explicit Reader(std::span<const unsigned char> b) : m_bytes(b) {}
+   44:     void read(std::span<std::byte> dst);
+   45:     void skip(size_t n);
+   46:     template<class T> Reader& operator>>(T&& t) { ::Unserialize(*this, t); return *this; }
+   47:     size_t remaining() const { return m_bytes.size() - m_pos; }
+   48: };
+   49: template<class T> Bytes SerializeBytes(const T& t) { Writer w; w << t; return std::move(w.bytes); }
+   50: Bytes Wire(const CMutableTransaction& tx, bool witness = true);
+   51: // Decode only the small research witness grammar: bounds precede allocations.
+   52: CScriptWitness DecodeWitness(std::span<const unsigned char> bytes);
+   53: // Preflight canonical byte counts and resource bounds before invoking the
+   54: // inherited transaction decoder. A decoded transaction is not authorization.
+   55: CMutableTransaction DecodeTransaction(std::span<const unsigned char> bytes);
+   56:
+   57: struct Member { uint32_t index; B32 nonce; };
+   58: struct Group { uint32_t anchor; PublicKey pk; std::vector<Member> members; };
+   59: struct Mapping { std::vector<Group> groups; size_t inputs{0}; };
+   60: struct Hashes {
+   61:     H48 prev, amount, script, sequence, output, tx, manifest;
+   62: };
+   63: struct Statistics {
+   64:     size_t groups{0}, inputs{0}, ownership_checks{0}, verification_calls{0}, non_v3_calls{0};
+   65:     size_t body_hash_passes{0}, manifest_hash_passes{0}, final_digest_hashes{0};
+   66:     size_t cost() const { return 4 * groups + inputs; }
+   67: };
+   68: class Authorization;
+   69: struct Result {
+   70:     bool valid{false};
+   71:     std::optional<Error> error;
+   72:     Statistics stats;
+   73:     std::vector<uint32_t> authorized_inputs;
+   74:     std::shared_ptr<const Authorization> authorization;
+   75: };
+   76: // Caller supplies authenticated spent outputs IN VIN ORDER. This offline module
+   77: // does not establish chain membership, maturity, fee policy, or finality.
+   78: B32 Commitment(const B32& genesis, std::span<const unsigned char> pk, const B32& nonce);
+   79: CScript Output(const B32& genesis, std::span<const unsigned char> pk, const B32& nonce);
+   80: Mapping Reconstruct(const CMutableTransaction& tx, const std::vector<CTxOut>& spent);
+   81: void CheckOwnership(const Mapping& map, const std::vector<CTxOut>& spent, const B32& genesis, Statistics& stats);
+   82: Bytes Manifest(const Mapping& map);
+   83: // Five components and transaction body only; useful for stage qualification.
+   84: // No manifest or ownership decision is implied by this low-level hash helper.
+   85: Hashes BodyHashes(const CMutableTransaction& tx, const std::vector<CTxOut>& spent, const B32& genesis);
+   86: Hashes TransactionHashes(const CMutableTransaction& tx, const std::vector<CTxOut>& spent,
+   87:                          const B32& genesis, const Mapping& map);
+   88: H48 Digest(const B32& genesis, const Hashes& hashes, const Group& group);
+   89:
+   90: struct KeyPair {
+   91:     PublicKey pk{};
+   92:     std::array<unsigned char, MERCATURA_MLDSA65_SECRET_KEY_SIZE> sk{};
+   93:     explicit KeyPair(const B32& seed);
+   94:     ~KeyPair();
+   95:     KeyPair(const KeyPair&) = delete;
+   96:     KeyPair& operator=(const KeyPair&) = delete;
+   97: };
+   98: // Exposes explicit randomness for tests and caller-controlled secure entropy.
+   99: // A missing/failing source fails closed; this library never defaults to zero.
+  100: using RandomSource = std::function<bool(B32&)>;
+  101: Signature SignDigest(const H48& digest, const KeyPair& key, const B32& randomness,
+  102:                      std::string_view context = CONTEXT);
+  103: bool VerifyDigest(const H48& digest, std::span<const unsigned char> pk,
+  104:                   std::span<const unsigned char> sig, std::string_view context = CONTEXT);
+  105: void Sign(CMutableTransaction& tx, const std::vector<CTxOut>& spent, const B32& genesis,
+  106:           const std::vector<std::reference_wrapper<const KeyPair>>& keys, const RandomSource& random);
+  107: // Non-v3 validation MUST be provided by the caller. Default is fail-closed.
+  108: // This callback is an integration boundary, not an authorization bypass flag.
+  109: using NonV3Verifier = std::function<bool(const CMutableTransaction&, const std::vector<CTxOut>&, const B32&, uint32_t)>;
+  110: // Immutable offline record; binds exact full wire bytes, authenticated spent
+  111: // context and network without defining any additional protocol hash domain.
+  112: // This records a completed pass. Verify never accepts a caller-supplied record.
+  113: class Authorization final {
+  114:     const Bytes m_transaction;
+  115:     const std::vector<CTxOut> m_spent;
+  116:     const B32 m_genesis;
+  117:     const std::vector<uint32_t> m_inputs;
+  118:     const Mapping m_mapping;
+  119:     const Bytes m_manifest;
+  120:     const Hashes m_hashes;
+  121:     const std::vector<H48> m_digests;
+  122:     Authorization(Bytes wire, std::vector<CTxOut> spent, B32 genesis, std::vector<uint32_t> inputs,
+  123:                   Mapping mapping, Bytes manifest, Hashes hashes, std::vector<H48> digests)
+  124:         : m_transaction(std::move(wire)), m_spent(std::move(spent)), m_genesis(genesis), m_inputs(std::move(inputs)),
+  125:           m_mapping(std::move(mapping)), m_manifest(std::move(manifest)), m_hashes(hashes), m_digests(std::move(digests)) {}
+  126:     friend Result Verify(const CMutableTransaction&, const std::vector<CTxOut>&, const B32&, const NonV3Verifier&);
+  127: public:
+  128:     bool Matches(const CMutableTransaction& tx, const std::vector<CTxOut>& spent, const B32& genesis) const
+  129:     {
+  130:         return genesis == m_genesis && spent == m_spent && Wire(tx) == m_transaction;
+  131:     }
+  132:     std::span<const uint32_t> Inputs() const { return m_inputs; }
+  133:     const Mapping& Groups() const { return m_mapping; }
+  134:     const Bytes& ManifestBytes() const { return m_manifest; }
+  135:     const Hashes& Commitments() const { return m_hashes; }
+  136:     std::span<const H48> GroupDigests() const { return m_digests; }
+  137: };
+  138: Result Verify(const CMutableTransaction& tx, const std::vector<CTxOut>& spent,
+  139:               const B32& genesis, const NonV3Verifier& non_v3 = {});
+  140: B32 Derive(const B32& master, const B32& genesis, uint32_t account, uint8_t purpose,
+  141:            uint32_t group, std::optional<uint32_t> address = std::nullopt);
+  142: struct Sizes {
+  143:     size_t total, stripped, witness, weight, fee_bytes;
+  144:     int64_t sigop_cost{0};
+  145: };
+  146: Sizes Measure(const CMutableTransaction& tx);
+  147: } // namespace mercaweave
+  148: #endif // BITCOIN_SCRIPT_PQGROUP_H
+
+========================================================================
+SOURCE: src/script/pqgroup_context.h
+========================================================================
+
+    1: // Copyright (c) 2026 The Mercatura Core developers
+    2: // Distributed under the MIT software license, see the accompanying file COPYING.
+    3: #ifndef BITCOIN_SCRIPT_PQGROUP_CONTEXT_H
+    4: #define BITCOIN_SCRIPT_PQGROUP_CONTEXT_H
+    5:
+    6: #include <script/interpreter.h>
+    7: #include <script/pqgroup.h>
+    8:
+    9: namespace Consensus { struct Params; }
+   10: namespace mercaweave {
+   11: class ProductionPathTestAccess;
+   12:
+   13: /** Genesis-bound execution domain. The historical name remains for fixture ABI
+   14:  * compatibility. Normal wallets obtain it only from an active consensus height;
+   15:  * Script preparation requires the network-selected activation flag. No wire
+   16:  * field, wallet record or public-network option enables activation. */
+   17: class IsolatedExecution final {
+   18:     const B32 m_genesis;
+   19:     explicit IsolatedExecution(B32 genesis) : m_genesis(genesis) {}
+   20:     friend class ProductionPathTestAccess;
+   21:     friend class GroupContext;
+   22: public:
+   23:     const B32& Genesis() const { return m_genesis; }
+   24:     static std::shared_ptr<const IsolatedExecution> ForConsensus(const Consensus::Params&, int height);
+   25: };
+   26:
+   27: /** Group-only authorization. Non-v3 inputs MUST still execute ordinary Script.
+   28:  * Owns all data needed by asynchronous jobs; no view pointers, wallet objects,
+   29:  * callbacks, mutable proof flags or cross-transaction cache entries. */
+   30: class GroupContext final {
+   31:     const CTransactionRef m_tx;
+   32:     const std::vector<CTxOut> m_spent;
+   33:     const B32 m_genesis;
+   34:     const script_verify_flags m_flags;
+   35:     const std::shared_ptr<const Authorization> m_groups;
+   36:     const Statistics m_statistics;
+   37:     const std::vector<bool> m_authorized;
+   38:     PrecomputedTransactionData m_native;
+   39:
+   40:     GroupContext(const CTransaction&, std::vector<CTxOut>, B32,
+   41:                  script_verify_flags, const Result&);
+   42: public:
+   43:     static std::shared_ptr<const GroupContext> Prepare(
+   44:         const IsolatedExecution&, const CTransaction&, std::vector<CTxOut>,
+   45:         script_verify_flags, const uint256& genesis, std::optional<Error>& error,
+   46:         Statistics* work = nullptr);
+   47:     /** Caller selects flags from the authoritative candidate-height rules. */
+   48:     static std::shared_ptr<const GroupContext> PrepareActivated(
+   49:         const CTransaction&, std::vector<CTxOut>, script_verify_flags,
+   50:         const uint256& genesis, std::optional<Error>& error, Statistics* work = nullptr);
+   51:
+   52:     const CTransaction& Transaction() const { return *m_tx; }
+   53:     const std::vector<CTxOut>& Spent() const { return m_spent; }
+   54:     const PrecomputedTransactionData& Native() const { return m_native; }
+   55:     const Statistics& Work() const { return m_statistics; }
+   56:     bool Authorize(unsigned int, const CScriptWitness&, const Bytes& program,
+   57:                    script_verify_flags, bool is_p2sh) const;
+   58:     bool Matches(const CTransaction&, const std::vector<CTxOut>&,
+   59:                  script_verify_flags, const uint256& genesis) const;
+   60:     bool MatchesJob(const CTransaction*, const PrecomputedTransactionData*,
+   61:                     unsigned int, const CTxOut&, script_verify_flags,
+   62:                     std::optional<uint256>) const;
+   63: };
+   64: } // namespace mercaweave
+   65: #endif // BITCOIN_SCRIPT_PQGROUP_CONTEXT_H
+
+========================================================================
+SOURCE: src/script/pqgroup_psbt.h
+========================================================================
+
+    1: // Copyright (c) 2026 The Mercatura Core developers
+    2: // Distributed under the MIT software license, see the accompanying file COPYING.
+    3: #ifndef BITCOIN_SCRIPT_PQGROUP_PSBT_H
+    4: #define BITCOIN_SCRIPT_PQGROUP_PSBT_H
+    5: #include <psbt.h>
+    6: #include <script/pqgroup_context.h>
+    7:
+    8: namespace mercaweave::psbt {
+    9: bool HasGroupInputs(const PartiallySignedTransaction&);
+   10: /** Local coordinator policy, not an additional consensus transaction limit. */
+   11: bool Supported(const PartiallySignedTransaction&);
+   12: struct InputRecord { PublicKey pk; B32 nonce; uint8_t witness_version{3}; };
+   13: struct Inspection {
+   14:     CMutableTransaction tx;
+   15:     std::vector<CTxOut> spent;
+   16:     Mapping mapping;
+   17:     Hashes hashes;
+   18:     std::vector<bool> complete;
+   19:     size_t verified_groups{0}, verified_native{0};
+   20: };
+   21: PSBTProprietary Field(uint64_t, std::span<const unsigned char>);
+   22: const Bytes* Get(const PSBTInput&, uint64_t);
+   23: void Put(PSBTInput&, uint64_t, std::span<const unsigned char>);
+   24: PartiallySignedTransaction Create(const CMutableTransaction&, std::span<const CTxOut>,
+   25:                                 std::span<const InputRecord>, const IsolatedExecution&);
+   26: // Spent outputs MUST come from a trustworthy chain/wallet source in vin order.
+   27: // witness_utxo and the complete previous transaction are compared to that source.
+   28: Inspection Inspect(const PartiallySignedTransaction&, std::span<const CTxOut>, const IsolatedExecution&);
+   29: bool VerifyNative(const CMutableTransaction&, const std::vector<CTxOut>&,
+   30:                   const B32&, uint32_t, const PrecomputedTransactionData&);
+   31: }
+   32:
+   33: // Explicit execution-domain overloads. RPC callers must obtain their domain
+   34: // from authoritative activated chain parameters; no PSBT field activates it.
+   35: bool FinalizePSBT(PartiallySignedTransaction&, const mercaweave::IsolatedExecution&,
+   36:                   std::span<const CTxOut>);
+   37: bool FinalizeAndExtractPSBT(PartiallySignedTransaction&, CMutableTransaction&,
+   38:                            const mercaweave::IsolatedExecution&, std::span<const CTxOut>);
+   39: bool CombinePSBTs(PartiallySignedTransaction&, const std::vector<PartiallySignedTransaction>&,
+   40:                   const mercaweave::IsolatedExecution&, std::span<const CTxOut>);
+   41: #endif // BITCOIN_SCRIPT_PQGROUP_PSBT_H
+
+========================================================================
+SOURCE: src/key_io.h
+========================================================================
+
+    1: // Copyright (c) 2009-2010 Satoshi Nakamoto
+    2: // Copyright (c) 2009-present The Bitcoin Core developers
+    3: // Distributed under the MIT software license, see the accompanying
+    4: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    5:
+    6: #ifndef BITCOIN_KEY_IO_H
+    7: #define BITCOIN_KEY_IO_H
+    8:
+    9: #include <addresstype.h>
+   10: #include <chainparams.h>
+   11: #include <key.h>
+   12: #include <pubkey.h>
+   13:
+   14: #include <string>
+   15:
+   16: CKey DecodeSecret(const std::string& str);
+   17: std::string EncodeSecret(const CKey& key);
+   18:
+   19: CExtKey DecodeExtKey(const std::string& str);
+   20: std::string EncodeExtKey(const CExtKey& extkey);
+   21: CExtPubKey DecodeExtPubKey(const std::string& str);
+   22: std::string EncodeExtPubKey(const CExtPubKey& extpubkey);
+   23:
+   24: std::string EncodeDestination(const CTxDestination& dest);
+   25: CTxDestination DecodeDestination(const std::string& str);
+   26: CTxDestination DecodeDestination(const std::string& str, std::string& error_msg, std::vector<int>* error_locations = nullptr);
+   27: bool IsValidDestinationString(const std::string& str);
+   28: bool IsValidDestinationString(const std::string& str, const CChainParams& params);
+   29:
+   30: #endif // BITCOIN_KEY_IO_H
+
+========================================================================
+SOURCE: src/bech32.h
+========================================================================
+
+    1: // Copyright (c) 2017, 2021 Pieter Wuille
+    2: // Copyright (c) 2021-present The Bitcoin Core developers
+    3: // Distributed under the MIT software license, see the accompanying
+    4: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    5:
+    6: // Bech32 and Bech32m are string encoding formats used in newer
+    7: // address types. The outputs consist of a human-readable part
+    8: // (alphanumeric), a separator character (1), and a base32 data
+    9: // section, the last 6 characters of which are a checksum. The
+   10: // module is namespaced under bech32 for historical reasons.
+   11: //
+   12: // For more information, see BIP 173 and BIP 350.
+   13:
+   14: #ifndef BITCOIN_BECH32_H
+   15: #define BITCOIN_BECH32_H
+   16:
+   17: #include <cstdint>
+   18: #include <string>
+   19: #include <vector>
+   20:
+   21: namespace bech32
+   22: {
+   23:
+   24: static constexpr size_t CHECKSUM_SIZE = 6;
+   25: static constexpr char SEPARATOR = '1';
+   26:
+   27: enum class Encoding {
+   28:     INVALID, //!< Failed decoding
+   29:
+   30:     BECH32,  //!< Bech32 encoding as defined in BIP173
+   31:     BECH32M, //!< Bech32m encoding as defined in BIP350
+   32: };
+   33:
+   34: /** Character limits for Bech32(m) encoded strings. Character limits are how we provide error location guarantees.
+   35:  *  These values should never exceed 2^31 - 1 (max value for a 32-bit int), since there are places where we may need to
+   36:  *  convert the CharLimit::VALUE to an int. In practice, this should never happen since this CharLimit applies to an address encoding
+   37:  *  and we would never encode an address with such a massive value */
+   38: enum CharLimit : size_t {
+   39:     BECH32 = 90,            //!< BIP173/350 imposed character limit for Bech32(m) encoded addresses. This guarantees finding up to 4 errors.
+   40: };
+   41:
+   42: /** Encode a Bech32 or Bech32m string. If hrp contains uppercase characters, this will cause an
+   43:  *  assertion error. Encoding must be one of BECH32 or BECH32M. */
+   44: std::string Encode(Encoding encoding, const std::string& hrp, const std::vector<uint8_t>& values);
+   45:
+   46: struct DecodeResult
+   47: {
+   48:     Encoding encoding;         //!< What encoding was detected in the result; Encoding::INVALID if failed.
+   49:     std::string hrp;           //!< The human readable part
+   50:     std::vector<uint8_t> data; //!< The payload (excluding checksum)
+   51:
+   52:     DecodeResult() : encoding(Encoding::INVALID) {}
+   53:     DecodeResult(Encoding enc, std::string&& h, std::vector<uint8_t>&& d) : encoding(enc), hrp(std::move(h)), data(std::move(d)) {}
+   54: };
+   55:
+   56: /** Decode a Bech32 or Bech32m string. */
+   57: DecodeResult Decode(const std::string& str, CharLimit limit = CharLimit::BECH32);
+   58:
+   59: /** Return the positions of errors in a Bech32 string. */
+   60: std::pair<std::string, std::vector<int>> LocateErrors(const std::string& str, CharLimit limit = CharLimit::BECH32);
+   61:
+   62: } // namespace bech32
+   63:
+   64: #endif // BITCOIN_BECH32_H
+
+========================================================================
+SOURCE: src/policy/feerate.h
+========================================================================
+
+    1: // Copyright (c) 2009-2010 Satoshi Nakamoto
+    2: // Copyright (c) 2009-present The Bitcoin Core developers
+    3: // Distributed under the MIT software license, see the accompanying
+    4: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    5:
+    6: #ifndef BITCOIN_POLICY_FEERATE_H
+    7: #define BITCOIN_POLICY_FEERATE_H
+    8:
+    9: #include <consensus/amount.h>
+   10: #include <serialize.h>
+   11: #include <util/feefrac.h>
+   12: #include <util/fees.h>
+   13:
+   14:
+   15: #include <cstdint>
+   16: #include <string>
+   17: #include <type_traits>
+   18:
+   19: const std::string CURRENCY_UNIT = "MCA"; // One formatted unit
+   20: const std::string CURRENCY_ATOM = "cent"; // One indivisible minimum value unit
+   21:
+   22: enum class FeeRateFormat {
+   23:     BTC_KVB, //!< Use BTC/kvB fee rate unit
+   24:     SAT_VB,  //!< Use sat/vB fee rate unit
+   25: };
+   26:
+   27: /**
+   28:  * Fee rate in Mercatura base units per virtual byte: CAmount / vB
+   29:  * the feerate is represented internally as FeeFrac
+   30:  */
+   31: class CFeeRate
+   32: {
+   33: private:
+   34:     /** Fee rate in cents/vB (Mercatura base units per N virtual bytes) */
+   35:     FeePerVSize m_feerate;
+   36:
+   37: public:
+   38:     /** Fee rate of 0 Mercatura base units per 0 vB */
+   39:     CFeeRate() = default;
+   40:     template<std::integral I> // Disallow silent float -> int conversion
+   41:     explicit CFeeRate(const I m_feerate_kvb) : m_feerate(FeePerVSize(m_feerate_kvb, 1000)) {}
+   42:
+   43:     /**
+   44:      * Construct a fee rate from a fee in Mercatura base units and a vsize in vB.
+   45:      *
+   46:      * Passing any virtual_bytes less than or equal to 0 will result in 0 fee rate per 0 size.
+   47:      */
+   48:     CFeeRate(const CAmount& nFeePaid, int32_t virtual_bytes);
+   49:
+   50:     /**
+   51:      * Return the fee in Mercatura base units for the given vsize in virtual bytes.
+   52:      * If the calculated fee would have fractional base units, then the
+   53:      * returned fee will always be rounded up to the nearest base unit.
+   54:      */
+   55:     CAmount GetFee(int32_t virtual_bytes) const;
+   56:
+   57:     FeePerVSize GetFeePerVSize() const { return m_feerate; }
+   58:
+   59:     /**
+   60:      * Return the fee in Mercatura base units for a vsize of 1000 virtual bytes
+   61:      */
+   62:     CAmount GetFeePerK() const { return CAmount(m_feerate.EvaluateFeeDown(1000)); }
+   63:     friend std::weak_ordering operator<=>(const CFeeRate& a, const CFeeRate& b) noexcept
+   64:     {
+   65:         return FeeRateCompare(a.m_feerate, b.m_feerate);
+   66:     }
+   67:     friend bool operator==(const CFeeRate& a, const CFeeRate& b) noexcept
+   68:     {
+   69:         return FeeRateCompare(a.m_feerate, b.m_feerate) == std::weak_ordering::equivalent;
+   70:     }
+   71:     CFeeRate& operator+=(const CFeeRate& a) {
+   72:         m_feerate = FeePerVSize(GetFeePerK() + a.GetFeePerK(), 1000);
+   73:         return *this;
+   74:     }
+   75:     std::string ToString(FeeRateFormat fee_rate_format = FeeRateFormat::BTC_KVB) const;
+   76:     friend CFeeRate operator*(const CFeeRate& f, int a) { return CFeeRate(a * f.m_feerate.fee, f.m_feerate.size); }
+   77:     friend CFeeRate operator*(int a, const CFeeRate& f) { return CFeeRate(a * f.m_feerate.fee, f.m_feerate.size); }
+   78:
+   79:     SERIALIZE_METHODS(CFeeRate, obj) { READWRITE(obj.m_feerate.fee, obj.m_feerate.size); }
+   80: };
+   81:
+   82: #endif // BITCOIN_POLICY_FEERATE_H
+
+========================================================================
+SOURCE: src/rpc/protocol.h
+========================================================================
+
+    1: // Copyright (c) 2010 Satoshi Nakamoto
+    2: // Copyright (c) 2009-present The Bitcoin Core developers
+    3: // Distributed under the MIT software license, see the accompanying
+    4: // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+    5:
+    6: #ifndef BITCOIN_RPC_PROTOCOL_H
+    7: #define BITCOIN_RPC_PROTOCOL_H
+    8:
+    9: //! HTTP status codes
+   10: enum HTTPStatusCode
+   11: {
+   12:     HTTP_OK                    = 200,
+   13:     HTTP_NO_CONTENT            = 204,
+   14:     HTTP_BAD_REQUEST           = 400,
+   15:     HTTP_UNAUTHORIZED          = 401,
+   16:     HTTP_FORBIDDEN             = 403,
+   17:     HTTP_NOT_FOUND             = 404,
+   18:     HTTP_BAD_METHOD            = 405,
+   19:     HTTP_INTERNAL_SERVER_ERROR = 500,
+   20:     HTTP_SERVICE_UNAVAILABLE   = 503,
+   21: };
+   22:
+   23: //! Bitcoin RPC error codes
+   24: enum RPCErrorCode
+   25: {
+   26:     //! Standard JSON-RPC 2.0 errors
+   27:     // RPC_INVALID_REQUEST is internally mapped to HTTP_BAD_REQUEST (400).
+   28:     // It should not be used for application-layer errors.
+   29:     RPC_INVALID_REQUEST  = -32600,
+   30:     // RPC_METHOD_NOT_FOUND is internally mapped to HTTP_NOT_FOUND (404).
+   31:     // It should not be used for application-layer errors.
+   32:     RPC_METHOD_NOT_FOUND = -32601,
+   33:     RPC_INVALID_PARAMS   = -32602,
+   34:     // RPC_INTERNAL_ERROR should only be used for genuine errors in bitcoind
+   35:     // (for example datadir corruption).
+   36:     RPC_INTERNAL_ERROR   = -32603,
+   37:     RPC_PARSE_ERROR      = -32700,
+   38:
+   39:     //! General application defined errors
+   40:     RPC_MISC_ERROR                  = -1,  //!< std::exception thrown in command handling
+   41:     RPC_TYPE_ERROR                  = -3,  //!< Unexpected type was passed as parameter
+   42:     RPC_INVALID_ADDRESS_OR_KEY      = -5,  //!< Invalid address or key
+   43:     RPC_OUT_OF_MEMORY               = -7,  //!< Ran out of memory during operation
+   44:     RPC_INVALID_PARAMETER           = -8,  //!< Invalid, missing or duplicate parameter
+   45:     RPC_DATABASE_ERROR              = -20, //!< Database error
+   46:     RPC_DESERIALIZATION_ERROR       = -22, //!< Error parsing or validating structure in raw format
+   47:     RPC_VERIFY_ERROR                = -25, //!< General error during transaction or block submission
+   48:     RPC_VERIFY_REJECTED             = -26, //!< Transaction or block was rejected by network rules
+   49:     RPC_VERIFY_ALREADY_IN_UTXO_SET  = -27, //!< Transaction already in utxo set
+   50:     RPC_IN_WARMUP                   = -28, //!< Client still warming up
+   51:     RPC_METHOD_DEPRECATED           = -32, //!< RPC method is deprecated
+   52:
+   53:     //! Aliases for backward compatibility
+   54:     RPC_TRANSACTION_ERROR           = RPC_VERIFY_ERROR,
+   55:     RPC_TRANSACTION_REJECTED        = RPC_VERIFY_REJECTED,
+   56:
+   57:     //! P2P client errors
+   58:     RPC_CLIENT_NOT_CONNECTED        = -9,  //!< Bitcoin is not connected
+   59:     RPC_CLIENT_IN_INITIAL_DOWNLOAD  = -10, //!< Still downloading initial blocks
+   60:     RPC_CLIENT_NODE_ALREADY_ADDED   = -23, //!< Node is already added
+   61:     RPC_CLIENT_NODE_NOT_ADDED       = -24, //!< Node has not been added before
+   62:     RPC_CLIENT_NODE_NOT_CONNECTED   = -29, //!< Node to disconnect not found in connected nodes
+   63:     RPC_CLIENT_INVALID_IP_OR_SUBNET = -30, //!< Invalid IP/Subnet
+   64:     RPC_CLIENT_P2P_DISABLED         = -31, //!< No valid connection manager instance found
+   65:     RPC_CLIENT_NODE_CAPACITY_REACHED= -34, //!< Max number of outbound or block-relay connections already open
+   66:
+   67:     //! Chain errors
+   68:     RPC_CLIENT_MEMPOOL_DISABLED     = -33, //!< No mempool instance found
+   69:
+   70:     //! Wallet errors
+   71:     RPC_WALLET_ERROR                = -4,  //!< Unspecified problem with wallet (key not found etc.)
+   72:     RPC_WALLET_INSUFFICIENT_FUNDS   = -6,  //!< Not enough funds in wallet or account
+   73:     RPC_WALLET_INVALID_LABEL_NAME   = -11, //!< Invalid label name
+   74:     RPC_WALLET_KEYPOOL_RAN_OUT      = -12, //!< Keypool ran out, call keypoolrefill first
+   75:     RPC_WALLET_UNLOCK_NEEDED        = -13, //!< Enter the wallet passphrase with walletpassphrase first
+   76:     RPC_WALLET_PASSPHRASE_INCORRECT = -14, //!< The wallet passphrase entered was incorrect
+   77:     RPC_WALLET_WRONG_ENC_STATE      = -15, //!< Command given in wrong wallet encryption state (encrypting an encrypted wallet etc.)
+   78:     RPC_WALLET_ENCRYPTION_FAILED    = -16, //!< Failed to encrypt the wallet
+   79:     RPC_WALLET_ALREADY_UNLOCKED     = -17, //!< Wallet is already unlocked
+   80:     RPC_WALLET_NOT_FOUND            = -18, //!< Invalid wallet specified
+   81:     RPC_WALLET_NOT_SPECIFIED        = -19, //!< No wallet specified (error when there are multiple wallets loaded)
+   82:     RPC_WALLET_ALREADY_LOADED       = -35, //!< This same wallet is already loaded
+   83:     RPC_WALLET_ALREADY_EXISTS       = -36, //!< There is already a wallet with the same name
+   84:
+   85:     //! Backwards compatible aliases
+   86:     RPC_WALLET_INVALID_ACCOUNT_NAME = RPC_WALLET_INVALID_LABEL_NAME,
+   87:
+   88:     //! Unused reserved codes, kept around for backwards compatibility. Do not reuse.
+   89:     RPC_FORBIDDEN_BY_SAFE_MODE      = -2,  //!< Server is in safe mode, and command is not allowed in safe mode
+   90: };
+   91:
+   92: #endif // BITCOIN_RPC_PROTOCOL_H
+
+========================================================================
+EXTRACTION SUMMARY
+========================================================================
+Requested files: 15
+Extracted files: 15
+Missing files: 0

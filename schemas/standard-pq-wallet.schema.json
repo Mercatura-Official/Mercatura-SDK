@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura Standard PQ wallet metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scheme",
+    "network",
+    "genesis_hash",
+    "wallet_mode",
+    "accounts",
+    "recovery_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "scheme": {
+      "const": "STANDARD_PQ"
+    },
+    "network": {
+      "enum": [
+        "mainnet",
+        "testnet",
+        "signet",
+        "regtest"
+      ]
+    },
+    "genesis_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "wallet_mode": {
+      "enum": [
+        "PRIVATE",
+        "WATCH_ONLY"
+      ]
+    },
+    "accounts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/account"
+      }
+    },
+    "recovery_state": {
+      "enum": [
+        "UNKNOWN",
+        "PENDING",
+        "RECONCILIATION_REQUIRED",
+        "COMPLETE"
+      ]
+    }
+  },
+  "$defs": {
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "account",
+        "receive_next_index",
+        "change_next_index"
+      ],
+      "properties": {
+        "account": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "receive_next_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967296
+        },
+        "change_next_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967296
+        }
+      }
+    }
+  }
+}

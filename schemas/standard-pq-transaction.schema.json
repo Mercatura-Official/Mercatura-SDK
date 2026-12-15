@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mercatura Standard PQ authorization metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scheme",
+    "genesis_hash",
+    "input_index",
+    "authorization_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "scheme": {
+      "const": "STANDARD_PQ"
+    },
+    "genesis_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "txid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "wtxid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "commitment": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "public_key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{3904}$"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{6618}$"
+    },
+    "authorization_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{96}$"
+    },
+    "authorization_state": {
+      "enum": [
+        "UNSIGNED",
+        "PARTIAL",
+        "CANDIDATE",
+        "CRYPTOGRAPHICALLY_VERIFIED",
+        "INVALID"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "authorization_state": {
+            "const": "CRYPTOGRAPHICALLY_VERIFIED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "txid",
+          "commitment",
+          "public_key",
+          "signature",
+          "authorization_digest"
+        ]
+      }
+    }
+  ]
+}

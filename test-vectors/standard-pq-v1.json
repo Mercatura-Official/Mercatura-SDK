@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "qualification": "reference_only",
+  "hkdf": [
+    {
+      "master_seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "genesis_raw_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "account": 0,
+      "branch": 0,
+      "index": 0,
+      "expected_prk_hex": "0fa61af4e2a7c9a572bcf5b67443566a9c367a2e4148295e515964c105d44b8c0354aa88d98c9f2a3a548d6288f5dc01",
+      "expected_child_hex": "0be624be1e03a6fd1e078d25352115a74aca5696e332ab7e23e5dd019b784484"
+    }
+  ],
+  "pqh384": [
+    {
+      "tag": "Mercatura/PQAuth/v1/Final",
+      "data_hex": "",
+      "expected": "d2b6410b6f3aea2e8d19a4977df6157276a9315696f66f8ee5ef02c508a20519b7d6e3924327f75ce66e3be92baf4183"
+    },
+    {
+      "tag": "Mercatura/PQAuth/v1/Final",
+      "data_hex": "616263",
+      "expected": "cdb60738dab477602d0059fcc32d5b3551652da673bc92a11790cb8a31092f3c6a1f4bc7af0beef8a9f944e426108b62"
+    },
+    {
+      "tag": "Mercatura/PQAuth/v1/Prevouts",
+      "data_hex": "00010203040506070809",
+      "expected": "5e41196066f64833aa0b3bc9de1bf6db11973d17481db744a7773609f3bc5e37225f48078a13040a0ccecbfeda44d95e"
+    },
+    {
+      "tag": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "data_hex": "616263",
+      "expected": "7cb2fbb1a2cf1e4fc7616c9e51a52ed97d50dd065d2231a1c148730d721ad30796ddc19b39ba9557f1f60d3810123b07"
+    }
+  ],
+  "branches": [
+    {
+      "value": -1,
+      "valid": false
+    },
+    {
+      "value": 0,
+      "valid": true
+    },
+    {
+      "value": 1,
+      "valid": true
+    },
+    {
+      "value": 2,
+      "valid": false
+    },
+    {
+      "value": 3,
+      "valid": false
+    },
+    {
+      "value": 255,
+      "valid": false
+    },
+    {
+      "value": 256,
+      "valid": false
+    }
+  ],
+  "indexes": [
+    {
+      "value": -1,
+      "valid": false
+    },
+    {
+      "value": 0,
+      "valid": true
+    },
+    {
+      "value": 1,
+      "valid": true
+    },
+    {
+      "value": 2147483647,
+      "valid": true
+    },
+    {
+      "value": 2147483648,
+      "valid": true
+    },
+    {
+      "value": 4294967294,
+      "valid": true
+    },
+    {
+      "value": 4294967295,
+      "valid": true
+    },
+    {
+      "value": 4294967296,
+      "valid": false
+    }
+  ],
+  "issuance_indexes": [
+    {
+      "value": -1,
+      "valid": false
+    },
+    {
+      "value": 0,
+      "valid": true
+    },
+    {
+      "value": 1,
+      "valid": true
+    },
+    {
+      "value": 4294967295,
+      "valid": true
+    },
+    {
+      "value": 4294967296,
+      "valid": true
+    },
+    {
+      "value": 4294967297,
+      "valid": false
+    }
+  ],
+  "witness_dimensions": [
+    {
+      "elements": 2,
+      "signature_bytes": 3309,
+      "public_key_bytes": 1952,
+      "valid": true
+    },
+    {
+      "elements": 0,
+      "signature_bytes": 3309,
+      "public_key_bytes": 1952,
+      "valid": false
+    },
+    {
+      "elements": 1,
+      "signature_bytes": 3309,
+      "public_key_bytes": 1952,
+      "valid": false
+    },
+    {
+      "elements": 3,
+      "signature_bytes": 3309,
+      "public_key_bytes": 1952,
+      "valid": false
+    },
+    {
+      "elements": 2,
+      "signature_bytes": 3308,
+      "public_key_bytes": 1952,
+      "valid": false
+    },
+    {
+      "elements": 2,
+      "signature_bytes": 3310,
+      "public_key_bytes": 1952,
+      "valid": false
+    },
+    {
+      "elements": 2,
+      "signature_bytes": 3309,
+      "public_key_bytes": 1951,
+      "valid": false
+    },
+    {
+      "elements": 2,
+      "signature_bytes": 3309,
+      "public_key_bytes": 1953,
+      "valid": false
+    },
+    {
+      "elements": 2,
+      "signature_bytes": 1952,
+      "public_key_bytes": 3309,
+      "valid": false
+    },
+    {
+      "elements": 2,
+      "signature_bytes": 0,
+      "public_key_bytes": 1952,
+      "valid": false
+    }
+  ],
+  "psbt_fields": [
+    {
+      "subtype": 1,
+      "value_bytes": 1952,
+      "key_data_bytes": 0,
+      "valid": true
+    },
+    {
+      "subtype": 2,
+      "value_bytes": 3309,
+      "key_data_bytes": 0,
+      "valid": true
+    },
+    {
+      "subtype": 1,
+      "value_bytes": 1951,
+      "key_data_bytes": 0,
+      "valid": false
+    },
+    {
+      "subtype": 1,
+      "value_bytes": 1953,
+      "key_data_bytes": 0,
+      "valid": false
+    },
+    {
+      "subtype": 2,
+      "value_bytes": 3308,
+      "key_data_bytes": 0,
+      "valid": false
+    },
+    {
+      "subtype": 2,
+      "value_bytes": 3310,
+      "key_data_bytes": 0,
+      "valid": false
+    },
+    {
+      "subtype": 1,
+      "value_bytes": 1952,
+      "key_data_bytes": 1,
+      "valid": false
+    },
+    {
+      "subtype": 2,
+      "value_bytes": 3309,
+      "key_data_bytes": 1,
+      "valid": false
+    }
+  ],
+  "sighash": [
+    {
+      "value": null,
+      "valid": true
+    },
+    {
+      "value": 0,
+      "valid": true
+    },
+    {
+      "value": 1,
+      "valid": false
+    },
+    {
+      "value": 2,
+      "valid": false
+    },
+    {
+      "value": 3,
+      "valid": false
+    },
+    {
+      "value": 128,
+      "valid": false
+    },
+    {
+      "value": 129,
+      "valid": false
+    },
+    {
+      "value": 255,
+      "valid": false
+    }
+  ],
+  "output_dimensions": [
+    {
+      "version": 2,
+      "program_bytes": 32,
+      "standard_pq": true
+    },
+    {
+      "version": 2,
+      "program_bytes": 31,
+      "standard_pq": false
+    },
+    {
+      "version": 2,
+      "program_bytes": 33,
+      "standard_pq": false
+    },
+    {
+      "version": 2,
+      "program_bytes": 20,
+      "standard_pq": false
+    },
+    {
+      "version": 3,
+      "program_bytes": 32,
+      "standard_pq": false
+    },
+    {
+      "version": 1,
+      "program_bytes": 32,
+      "standard_pq": false
+    },
+    {
+      "version": 0,
+      "program_bytes": 32,
+      "standard_pq": false
+    }
+  ],
+  "compactsize": [
+    {
+      "value": 0,
+      "expected": "00"
+    },
+    {
+      "value": 1,
+      "expected": "01"
+    },
+    {
+      "value": 252,
+      "expected": "fc"
+    },
+    {
+      "value": 253,
+      "expected": "fdfd00"
+    },
+    {
+      "value": 1952,
+      "expected": "fda007"
+    },
+    {
+      "value": 3309,
+      "expected": "fded0c"
+    },
+    {
+      "value": 65535,
+      "expected": "fdffff"
+    },
+    {
+      "value": 65536,
+      "expected": "fe00000100"
+    },
+    {
+      "value": 4294967296,
+      "expected": "ff0000000001000000"
+    }
+  ]
+}

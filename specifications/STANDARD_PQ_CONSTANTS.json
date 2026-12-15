@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "specification_version": "1.0",
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "scheme": "STANDARD_PQ",
+  "authorization_version": 1,
+  "derivation_version": 1,
+  "master_seed_bytes": 32,
+  "child_seed_bytes": 32,
+  "hkdf_prk_bytes": 48,
+  "public_key_bytes": 1952,
+  "expanded_secret_key_bytes": 4032,
+  "signature_bytes": 3309,
+  "signing_randomness_bytes": 32,
+  "digest_bytes": 48,
+  "commitment_bytes": 32,
+  "witness_version": 2,
+  "script_prefix_hex": "5220",
+  "script_bytes": 34,
+  "witness_elements": 2,
+  "serialized_witness_bytes": 5268,
+  "verification_cost_per_input": 4,
+  "derivation": {
+    "algorithm": "HKDF-HMAC-SHA3-384",
+    "salt": "Mercatura/PQWalletMaster/v1",
+    "info_tag": "Mercatura/MLDSA65Key/v1",
+    "separator_hex": "00",
+    "account_encoding": "uint32_le",
+    "index_encoding": "uint32_le",
+    "genesis_encoding": "canonical_raw_32",
+    "branches": {
+      "receive": 0,
+      "change": 1
+    },
+    "maximum_index": 4294967295,
+    "exhausted_next_index": 4294967296,
+    "public_derivation": false
+  },
+  "commitment": {
+    "algorithm": "tagged_sha256",
+    "tag": "Mercatura/PQKeyCommitment/v1"
+  },
+  "authorization": {
+    "algorithm": "SHA3-384",
+    "domain_encoding": "compactsize_length_then_ascii",
+    "context": "Mercatura/PQAuth/v1",
+    "component_domains": [
+      "Mercatura/PQAuth/v1/Prevouts",
+      "Mercatura/PQAuth/v1/Amounts",
+      "Mercatura/PQAuth/v1/ScriptPubKeys",
+      "Mercatura/PQAuth/v1/Sequences",
+      "Mercatura/PQAuth/v1/Outputs"
+    ],
+    "final_domain": "Mercatura/PQAuth/v1/Final",
+    "final_payload_bytes": 300,
+    "final_fields": [
+      {
+        "name": "version",
+        "bytes": 4,
+        "offset": 0
+      },
+      {
+        "name": "locktime",
+        "bytes": 4,
+        "offset": 4
+      },
+      {
+        "name": "input_count",
+        "bytes": 8,
+        "offset": 8
+      },
+      {
+        "name": "output_count",
+        "bytes": 8,
+        "offset": 16
+      },
+      {
+        "name": "genesis",
+        "bytes": 32,
+        "offset": 24
+      },
+      {
+        "name": "prevouts",
+        "bytes": 48,
+        "offset": 56
+      },
+      {
+        "name": "amounts",
+        "bytes": 48,
+        "offset": 104
+      },
+      {
+        "name": "scripts",
+        "bytes": 48,
+        "offset": 152
+      },
+      {
+        "name": "sequences",
+        "bytes": 48,
+        "offset": 200
+      },
+      {
+        "name": "outputs",
+        "bytes": 48,
+        "offset": 248
+      },
+      {
+        "name": "input_index",
+        "bytes": 4,
+        "offset": 296
+      }
+    ]
+  },
+  "psbt": {
+    "version": 0,
+    "identifier": "Mercatura",
+    "proprietary_type": 252,
+    "public_key_subtype": 1,
+    "signature_subtype": 2,
+    "key_data_bytes": 0,
+    "public_key_key_hex": "fc094d657263617475726101",
+    "signature_key_hex": "fc094d657263617475726102",
+    "sighash_default": 0,
+    "appended_sighash_byte": false,
+    "reject_conflicting_fields": true,
+    "verify_before_finalization": true
+  },
+  "address_hrps": {
+    "mainnet": "mca",
+    "testnet": "tmca",
+    "signet": "tmca",
+    "regtest": "mcrt"
+  },
+  "qualification": {
+    "architecture_reference": true,
+    "native_crypto_qualified": false,
+    "wallet_qualified": false,
+    "production_ready": false
+  }
+}

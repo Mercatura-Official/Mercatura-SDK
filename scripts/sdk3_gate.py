@@ -41,7 +41,7 @@ def gate():
             raise RuntimeError('Core binary mismatch')
     run(['git','diff','--check'])
     print('PASS: implementation suite, 110 baseline hashes, unchanged historical inputs/validators, Core integrity')
-    print('Historical evidence reused: SDK3.2, 3840 passing checks; rerun mandatory at SDK3.8/14/15/16.')
+    print('Historical evidence: SDK3.8, 3840 passing checks; rerun mandatory at SDK3.14/15/16.')
 
 
 if __name__=='__main__': gate()

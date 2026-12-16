@@ -10,3 +10,6 @@ __all__ += ['Endpoint', 'Credentials', 'CredentialProvider', 'StaticCredentials'
 
 from .transport import HTTPTransport, Transport, TransportResponse
 __all__ += ['HTTPTransport', 'Transport', 'TransportResponse']
+
+from .client import RPCClient, ConnectionState
+__all__ += ['RPCClient', 'ConnectionState']

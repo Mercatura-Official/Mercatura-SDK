@@ -21,6 +21,7 @@ class TransportResponse:
 class Transport(Protocol):
     def request(self, payload: bytes, credentials: Credentials, *, path: str | None = None,
                 deadline: float | None = None, cancel: threading.Event | None = None) -> TransportResponse: ...
+    def set_connection_verifier(self, verifier) -> None: ...
     def close(self) -> None: ...
 
 
@@ -42,7 +43,13 @@ class HTTPTransport:
         self.max_connections=max_connections; self.max_queued=max_queued
         self.request_limit=request_limit; self.response_limit=response_limit
         self._condition=threading.Condition(); self._closed=False; self._active=0; self._queued=0
-        self._idle=[]; self._connections=set()
+        self._idle=[]; self._connections=set(); self._connection_verifier=None
+
+    def set_connection_verifier(self, verifier) -> None:
+        with self._condition:
+            if self._active or self._connections or self._connection_verifier is not None or not callable(verifier):
+                raise ValueError('connection verifier must be installed once before use')
+            self._connection_verifier=verifier
 
     def _check(self, deadline, cancel, submitted=False):
         state=ExecutionState.AMBIGUOUS if submitted else ExecutionState.NOT_SUBMITTED
@@ -84,7 +91,7 @@ class HTTPTransport:
         if type(endpoint_path) is not str or len(endpoint_path)>4096 or not (endpoint_path=='/' or endpoint_path.startswith('/wallet/')) or any(c in endpoint_path for c in '\r\n?#') or not endpoint_path.isascii():
             raise ValueError('invalid explicit RPC path')
         if self.endpoint.wallet is not None and endpoint_path!=self.endpoint.path: raise ValueError('wallet fallback prohibited')
-        end=min(deadline if deadline is not None else float('inf'),time.monotonic()+self.total_timeout)
+        end=deadline if deadline is not None else time.monotonic()+self.total_timeout
         connection=self._acquire(end,cancel); reusable=False; submitted=False
         try:
             self._check(end,cancel)
@@ -97,6 +104,8 @@ class HTTPTransport:
                     self._check(end,cancel)
                     self._connections.add(connection)
                 connection.connect()
+                if self._connection_verifier is not None:
+                    self._connection_verifier(connection,end,cancel)
             self._check(end,cancel)
             current_socket=connection.sock
             if current_socket is None: raise TransportError(1006,execution_state=ExecutionState.AMBIGUOUS if submitted else ExecutionState.NOT_SUBMITTED)

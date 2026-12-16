@@ -5,8 +5,8 @@ Original SDK code is MIT licensed. There are no third-party runtime dependencies
 
 The root exports `mercatura.__version__`. SDK3.2 adds `mercatura.network`
 with explicit network profiles and immutable protocol constants. SDK3.3 adds exact monetary
-arithmetic in `mercatura.amounts`. RPC and cryptographic interfaces are not yet
-implemented. Importing requires no Core installation,
+arithmetic in `mercatura.amounts`. RPC infrastructure is implemented; financial transaction and independent
+cryptographic workflows remain pending. Importing requires no Core installation,
 credentials or native library, and starts no connections or background workers.
 
 Root `VERSION` is the authoritative distribution version; Setuptools normalizes
@@ -45,7 +45,7 @@ retry. Ambiguous financial errors require reconciliation.
 `mercatura.rpc.JSONRPCCodec` encodes bounded JSON-RPC 2.0 and correlates replies.
 It accepts exact `Amount`/`Decimal` values and rejects floats, duplicate keys and
 nonstandard numbers. Batch codec support does not authorize mutation batching;
-execution policy belongs to the subsequent RPC client. HTTP transport is available; RPC client verification follows in SDK3.8.
+execution policy belongs to the subsequent RPC client. HTTP transport and verified RPC client are available.
 
 `Endpoint` requires a network profile. Credentials are separate lazy providers,
 never URL components. `private_tunnel=True` is an explicit application assertion
@@ -66,3 +66,16 @@ interrupted by this synchronous implementation; total deadlines and cancellation
 are cooperative, not hard wall-clock guarantees. Closing a client does not reverse
 Core execution. Idle connections expire on subsequent pool acquisition. No Windows
 or macOS runtime transport qualification is claimed.
+
+`RPCClient` verifies chain, genesis and Core 1.0.4 before application RPCs on each
+new connection. `READY`, synchronization and financial readiness are separate.
+Read-only retries are bounded; unknown/financial mutations remain unavailable until
+journal-backed transaction workflows are implemented. Qualified admin mutations
+require `authorize_mutation=True`. Closing a wallet-scoped client preserves parent
+resources. Node synchronization is a cached observation, not an atomic live snapshot.
+
+Read-only regtest smoke (explicit local cookie path and port):
+
+```sh
+.venv/bin/python scripts/sdk_rpc_smoke.py --network regtest --rpc-port 29776 --cookie /path/to/regtest/.cookie
+```

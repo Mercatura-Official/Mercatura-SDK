@@ -3,10 +3,9 @@
 SDK2 starting commit: a774a53994a798c2a8c2775647551bc64cd1f732.
 Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 
-SDK3.1 completed: b15ede8a71e60e6640b5dff3fbaaa81b51c97295. Push succeeded
-and remote main equality was verified both before and after server restart.
-SDK3.2 local acceptance gates passed; the containing SDK3.2 commit becomes the
-completed checkpoint after verified remote main equality. SDK3.3 and SDK3.4 evidence follows below. SDK3.5 evidence below; SDK3.6 evidence below; SDK3.7 evidence below; SDK3.8–SDK3.16 unimplemented.
+SDK3.1 through SDK3.7 completed and synchronized. SDK3.8 local gates passed;
+containing SDK3.8 commit is completed after verified remote main equality.
+SDK3.9–SDK3.16 remain unimplemented. Evidence and prior checkpoint hashes below.
 
 SDK3.1 evidence (2026-12-15):
 
@@ -119,3 +118,25 @@ Hard wall-clock deadlines are not claimed; resolver and stdlib internal read-loo
 limitations and cooperative cancellation are documented in Python README.
 Containing SDK3.7 commit completed after verified push equality. Cumulative SDK3
 35%; overall estimate 18.5%. Next SDK3.8 public RPC client and full historical rerun.
+
+## SDK3.8 evidence
+
+SDK3.7 synchronized checkpoint: 0ef75368c524037126b0a16f077008fd4b6ba6a5.
+Public RPCClient, separate connectivity/synchronization/financial states, pinned
+Core version and explicit network verification before application RPC on each new
+HTTP connection, minimal explicit method classifications, bounded read-only retries,
+wallet scopes sharing resources, read-only batches, method timeout overrides,
+cooperative cancellation, definitive cookie rejection refresh and explicit admin
+mutation authorization. Unknown and financial mutations fail closed until the
+journal-backed SDK3.12 workflows exist; they are not advertised as operational.
+
+Six new controlled client tests; accumulated 45 unit tests passed. Reproducible
+read-only existing-regtest smoke passed (height 0, READY, unsynchronized, financially
+not ready). Existing node/data unchanged. Complete 16 historical validators rerun:
+3840 passed, zero failed. Separate durable historical evidence JSON records validator
+hashes/environment. All 110 baseline hashes and Core integrity passed. Wheel inventory
+18 files; no runtime dependencies added. TLS/deadline platform limits remain as
+previously documented. No Windows/macOS execution qualification claimed.
+
+Cumulative SDK3 planning progress after synchronization: 44%; overall estimate 19.4%.
+Next SDK3.9 typed methods/models, runtime capabilities and schema qualification.

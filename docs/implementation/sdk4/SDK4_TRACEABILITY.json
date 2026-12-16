@@ -1,0 +1,1482 @@
+{
+  "schema_version": 1,
+  "sdk3_baseline": "e3f942e6174fec9a3d54f209ec517f6b0a3ac431",
+  "master_source": "SDK4_MASTER_WORK_ORDER.md",
+  "subphases": [
+    {
+      "id": "SDK4.1",
+      "title": "Exchange architecture and foundation",
+      "weight": 3,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
+    },
+    {
+      "id": "SDK4.2",
+      "title": "Exchange wallet management",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.3",
+      "title": "Deposit address allocation",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.4",
+      "title": "Deposit detection and monitoring",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.5",
+      "title": "Confirmation and settlement policy",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.6",
+      "title": "Exchange accounting and reconciliation",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.7",
+      "title": "Withdrawal authorization and lifecycle",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.8",
+      "title": "Ordered transaction construction",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.9",
+      "title": "Batched withdrawals",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.10",
+      "title": "Fee management and allocation",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.11",
+      "title": "MercaWeave optimization",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.12",
+      "title": "Deposit consolidation and sweeping",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.13",
+      "title": "Hot and cold wallet management",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.14",
+      "title": "Reorganizations and failure recovery",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.15",
+      "title": "Operational monitoring and security",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.16",
+      "title": "Exchange integration documentation",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.17",
+      "title": "Integrated exchange qualification",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    },
+    {
+      "id": "SDK4.18",
+      "title": "Final audit and completion",
+      "weight": 2,
+      "status": "NOT_STARTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "SDK4.1.A",
+      "source_line": 160,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+    },
+    {
+      "id": "SDK4.1.B",
+      "source_line": 162,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+    },
+    {
+      "id": "SDK4.1.C",
+      "source_line": 164,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+    },
+    {
+      "id": "SDK4.1.D",
+      "source_line": 166,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+    },
+    {
+      "id": "SDK4.1.E",
+      "source_line": 168,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+    },
+    {
+      "id": "SDK4.1.F",
+      "source_line": 170,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+    },
+    {
+      "id": "SDK4.1.G",
+      "source_line": 172,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+    },
+    {
+      "id": "SDK4.1.H",
+      "source_line": 174,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+    },
+    {
+      "id": "SDK4.1.I",
+      "source_line": 176,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+    },
+    {
+      "id": "SDK4.1.J",
+      "source_line": 178,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+    },
+    {
+      "id": "SDK4.1.K",
+      "source_line": 180,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+    },
+    {
+      "id": "SDK4.1.L",
+      "source_line": 182,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+    },
+    {
+      "id": "SDK4.2.A",
+      "source_line": 196,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.2.B",
+      "source_line": 198,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.2.C",
+      "source_line": 200,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.2.D",
+      "source_line": 202,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.2.E",
+      "source_line": 204,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.2.F",
+      "source_line": 206,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.2.G",
+      "source_line": 208,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.2.H",
+      "source_line": 210,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.2.I",
+      "source_line": 212,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.2.J",
+      "source_line": 214,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.2.K",
+      "source_line": 216,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.2.L",
+      "source_line": 218,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.A",
+      "source_line": 232,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.B",
+      "source_line": 234,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.C",
+      "source_line": 236,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.D",
+      "source_line": 238,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.E",
+      "source_line": 240,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.F",
+      "source_line": 242,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.G",
+      "source_line": 244,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.H",
+      "source_line": 246,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.I",
+      "source_line": 248,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.J",
+      "source_line": 250,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.K",
+      "source_line": 252,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.L",
+      "source_line": 254,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.3.M",
+      "source_line": 256,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.A",
+      "source_line": 270,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.B",
+      "source_line": 272,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.C",
+      "source_line": 274,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.D",
+      "source_line": 276,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.E",
+      "source_line": 278,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.F",
+      "source_line": 280,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.G",
+      "source_line": 282,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.H",
+      "source_line": 284,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.I",
+      "source_line": 286,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.J",
+      "source_line": 288,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.K",
+      "source_line": 290,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.L",
+      "source_line": 292,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.M",
+      "source_line": 294,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.4.N",
+      "source_line": 296,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.A",
+      "source_line": 308,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.B",
+      "source_line": 310,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.C",
+      "source_line": 312,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.D",
+      "source_line": 314,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.E",
+      "source_line": 316,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.F",
+      "source_line": 318,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.G",
+      "source_line": 320,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.H",
+      "source_line": 322,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.I",
+      "source_line": 324,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.J",
+      "source_line": 326,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.K",
+      "source_line": 328,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.L",
+      "source_line": 330,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.5.M",
+      "source_line": 332,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.A",
+      "source_line": 346,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.B",
+      "source_line": 348,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.C",
+      "source_line": 350,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.D",
+      "source_line": 352,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.E",
+      "source_line": 354,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.F",
+      "source_line": 356,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.G",
+      "source_line": 358,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.H",
+      "source_line": 360,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.I",
+      "source_line": 362,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.J",
+      "source_line": 364,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.K",
+      "source_line": 366,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.L",
+      "source_line": 368,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.M",
+      "source_line": 370,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.N",
+      "source_line": 372,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.6.O",
+      "source_line": 374,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.A",
+      "source_line": 388,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.B",
+      "source_line": 390,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.C",
+      "source_line": 392,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.D",
+      "source_line": 394,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.E",
+      "source_line": 396,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.F",
+      "source_line": 398,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.G",
+      "source_line": 400,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.H",
+      "source_line": 402,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.I",
+      "source_line": 404,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.J",
+      "source_line": 406,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.K",
+      "source_line": 408,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.L",
+      "source_line": 410,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.M",
+      "source_line": 412,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.N",
+      "source_line": 414,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.7.O",
+      "source_line": 416,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.A",
+      "source_line": 436,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.B",
+      "source_line": 438,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.C",
+      "source_line": 440,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.D",
+      "source_line": 442,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.E",
+      "source_line": 444,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.F",
+      "source_line": 446,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.G",
+      "source_line": 448,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.H",
+      "source_line": 450,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.I",
+      "source_line": 452,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.J",
+      "source_line": 454,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.K",
+      "source_line": 456,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.L",
+      "source_line": 458,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.M",
+      "source_line": 460,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.N",
+      "source_line": 462,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.8.O",
+      "source_line": 464,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.A",
+      "source_line": 492,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.B",
+      "source_line": 494,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.C",
+      "source_line": 496,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.D",
+      "source_line": 498,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.E",
+      "source_line": 500,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.F",
+      "source_line": 502,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.G",
+      "source_line": 504,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.H",
+      "source_line": 506,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.I",
+      "source_line": 508,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.J",
+      "source_line": 510,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.K",
+      "source_line": 512,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.L",
+      "source_line": 514,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.M",
+      "source_line": 516,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.N",
+      "source_line": 518,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.9.O",
+      "source_line": 520,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.A",
+      "source_line": 534,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.B",
+      "source_line": 536,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.C",
+      "source_line": 538,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.D",
+      "source_line": 540,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.E",
+      "source_line": 542,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.F",
+      "source_line": 544,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.G",
+      "source_line": 546,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.H",
+      "source_line": 548,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.I",
+      "source_line": 550,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.J",
+      "source_line": 552,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.K",
+      "source_line": 554,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.L",
+      "source_line": 556,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.M",
+      "source_line": 558,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.N",
+      "source_line": 560,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.10.O",
+      "source_line": 562,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.A",
+      "source_line": 582,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.B",
+      "source_line": 584,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.C",
+      "source_line": 586,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.D",
+      "source_line": 588,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.E",
+      "source_line": 590,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.F",
+      "source_line": 592,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.G",
+      "source_line": 594,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.H",
+      "source_line": 596,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.I",
+      "source_line": 598,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.J",
+      "source_line": 600,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.K",
+      "source_line": 602,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.L",
+      "source_line": 604,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.M",
+      "source_line": 606,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.N",
+      "source_line": 608,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.O",
+      "source_line": 610,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.P",
+      "source_line": 612,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.Q",
+      "source_line": 614,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.11.R",
+      "source_line": 616,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.A",
+      "source_line": 638,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.B",
+      "source_line": 640,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.C",
+      "source_line": 642,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.D",
+      "source_line": 644,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.E",
+      "source_line": 646,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.F",
+      "source_line": 648,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.G",
+      "source_line": 650,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.H",
+      "source_line": 652,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.I",
+      "source_line": 654,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.J",
+      "source_line": 656,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.K",
+      "source_line": 658,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.L",
+      "source_line": 660,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.12.M",
+      "source_line": 662,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.A",
+      "source_line": 674,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.B",
+      "source_line": 676,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.C",
+      "source_line": 678,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.D",
+      "source_line": 680,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.E",
+      "source_line": 682,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.F",
+      "source_line": 684,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.G",
+      "source_line": 686,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.H",
+      "source_line": 688,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.I",
+      "source_line": 690,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.J",
+      "source_line": 692,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.K",
+      "source_line": 694,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.L",
+      "source_line": 696,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.13.M",
+      "source_line": 698,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.A",
+      "source_line": 714,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.B",
+      "source_line": 716,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.C",
+      "source_line": 718,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.D",
+      "source_line": 720,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.E",
+      "source_line": 722,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.F",
+      "source_line": 724,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.G",
+      "source_line": 726,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.H",
+      "source_line": 728,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.I",
+      "source_line": 730,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.J",
+      "source_line": 732,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.K",
+      "source_line": 734,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.L",
+      "source_line": 736,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.M",
+      "source_line": 738,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.N",
+      "source_line": 740,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.O",
+      "source_line": 742,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.14.P",
+      "source_line": 744,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.A",
+      "source_line": 767,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.B",
+      "source_line": 769,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.C",
+      "source_line": 771,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.D",
+      "source_line": 773,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.E",
+      "source_line": 775,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.F",
+      "source_line": 777,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.G",
+      "source_line": 779,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.H",
+      "source_line": 781,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.I",
+      "source_line": 783,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.J",
+      "source_line": 785,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.K",
+      "source_line": 787,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.L",
+      "source_line": 789,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.M",
+      "source_line": 791,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.N",
+      "source_line": 793,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.O",
+      "source_line": 795,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.15.P",
+      "source_line": 797,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.A",
+      "source_line": 811,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.B",
+      "source_line": 813,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.C",
+      "source_line": 815,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.D",
+      "source_line": 817,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.E",
+      "source_line": 819,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.F",
+      "source_line": 821,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.G",
+      "source_line": 823,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.H",
+      "source_line": 825,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.I",
+      "source_line": 827,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.J",
+      "source_line": 829,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.K",
+      "source_line": 831,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.L",
+      "source_line": 833,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.M",
+      "source_line": 835,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.N",
+      "source_line": 837,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.O",
+      "source_line": 839,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.P",
+      "source_line": 841,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.Q",
+      "source_line": 843,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.R",
+      "source_line": 845,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.16.S",
+      "source_line": 847,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.A",
+      "source_line": 909,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.B",
+      "source_line": 911,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.C",
+      "source_line": 913,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.D",
+      "source_line": 915,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.E",
+      "source_line": 917,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.F",
+      "source_line": 919,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.G",
+      "source_line": 921,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.H",
+      "source_line": 923,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.I",
+      "source_line": 925,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.J",
+      "source_line": 927,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.K",
+      "source_line": 929,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.L",
+      "source_line": 931,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.M",
+      "source_line": 933,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.N",
+      "source_line": 935,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.O",
+      "source_line": 937,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.P",
+      "source_line": 939,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.Q",
+      "source_line": 941,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.R",
+      "source_line": 943,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.S",
+      "source_line": 945,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.17.T",
+      "source_line": 947,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.A",
+      "source_line": 967,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.B",
+      "source_line": 969,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.C",
+      "source_line": 971,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.D",
+      "source_line": 973,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.E",
+      "source_line": 975,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.F",
+      "source_line": 977,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.G",
+      "source_line": 979,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.H",
+      "source_line": 981,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.I",
+      "source_line": 983,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.J",
+      "source_line": 985,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.K",
+      "source_line": 987,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.L",
+      "source_line": 989,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.M",
+      "source_line": 991,
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SDK4.18.N",
+      "source_line": 993,
+      "status": "NOT_IMPLEMENTED"
+    }
+  ]
+}

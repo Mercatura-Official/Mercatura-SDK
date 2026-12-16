@@ -1,0 +1,46 @@
+# SDK4.1 storage and lifecycle contract
+
+SQLite application ID 0x4d455843 identifies exchange databases. Schema version 1 is
+created transactionally from an empty private file. Other application IDs, unknown
+versions, foreign tables or changed table definitions fail closed. An initialization
+failure rolls back all DDL/version changes; no destructive reset or inferred migration
+occurs. Future migrations must be explicit, versioned and qualified before adoption.
+
+Tables: ex_instances binds an instance ID to network/genesis/activation/signet/Core
+identity; ex_nodes binds (instance,node) to an exact root endpoint; ex_operations
+keys (instance,operation) with immutable node/kind/details, state and hashed owner;
+ex_history appends state transitions with ordered sequence/timestamps. Foreign keys
+enforce node/instance ownership. Reusing IDs with changed details or endpoint/profile
+substitution is rejected. Separate exchange namespaces may use the same operation ID
+without sharing lifecycle ownership. These tables contain no external trading ledger.
+
+All state writes and claims use BEGIN IMMEDIATE with SQLite FULL synchronization,
+DELETE journal mode, foreign keys and transactional compare/update. SQL is parameterized.
+SQLite write locking coordinates processes; a process RLock coordinates its shared
+connection. Busy waits are bounded at five seconds. Database pages are capped at
+262144, instance/node/operation counts at 1000 / 100 per instance / 100000 per instance.
+Structured metadata rejects floats, arbitrary objects, excessive depth/node counts
+and oversized payloads. Claim tokens and details are hidden in representations.
+
+Only local configuration/observation operations are available in SDK4.1. Their
+REQUESTED -> CLAIMED -> COMPLETED or RECONCILIATION_REQUIRED transitions describe local
+work, not Core submission or financial execution. Atomic claims use random opaque
+tokens; another process cannot reclaim a CLAIMED record merely because its owner
+exited or a timeout elapsed. Nonce ownership is checked for transitions. Withdrawal
+and external-ledger lifecycles are introduced only in their approved later subphases.
+
+ExchangeStore is the replaceable structural interface. Its implementation must
+preserve the same atomicity, uniqueness, identity and failure semantics. Supplied
+stores/RPC clients remain caller-owned. Exchange.open explicitly creates the default
+SQLite store (or an explicit factory) and closes that store on context exit or binding
+failure; it never closes a caller-supplied RPC client. Constructors contact no Core
+node and never create/load/unlock wallets. observe/observe_async reuse SDK3 verified
+transport and return read-only Core connectivity/sync context; financial readiness
+remains false. No financial automation or native cryptography exists in foundation.
+
+The local backend requires a trusted owner-only POSIX directory and regular 0600
+file owned by the user. Symlink files and non-private paths fail closed. Directory
+creation persistence and FULL-sync commits are requested; hardware/filesystem power
+loss and non-POSIX ACL behavior are not claimed qualified. Never put wallet seeds,
+RPC secrets, credentials or unnecessary customer identifying information in metadata.
+Durability is not distributed atomicity across Core and an external exchange ledger.

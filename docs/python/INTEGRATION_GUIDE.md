@@ -96,8 +96,13 @@ Default retained ancestry is 2048 blocks, pending backlog 4096, retrieval 100 (m
 1000), payload 256 KiB and polling interval five seconds. Tracked wallet IDs are bounded
 at 4096. Deep forks, unavailable history and capacity limits require explicit recovery;
 no records are silently dropped. Block disconnections descend, connections ascend,
-and threshold eligibility can be lost. The default confirmation threshold is six,
-separate from maturity. Explicit acknowledged-only pruning retains at least 30 days.
+and threshold eligibility can be lost. The generic SDK3 event threshold is six,
+separate from maturity. The approved SDK4 exchange policy supersedes the old exchange
+default with **24 confirmations** (about 60 minutes at target timing after prompt
+inclusion), with zero-confirmation settlement disabled. Exchange integrations must
+use that explicit policy, not inherit generic event defaults. Higher-value thresholds
+are configurable and nondecreasing. See the [current policy supersession](../implementation/sdk4/SDK4_CURRENT_EXCHANGE_REQUIREMENTS.md).
+Explicit acknowledged-only pruning retains at least 30 days.
 Actual ZMQ transport is unavailable/unimplemented; polling is mandatory and qualified.
 
 Transport cancellation/deadlines are cooperative, with bounded inactivity and operation

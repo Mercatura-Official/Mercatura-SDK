@@ -34,7 +34,7 @@ def qualify():
             licenses+=1
     result=dict(versions=expected,installed_record_files_verified=files,license_files_verified=licenses,
         provenance='Existing exact hash-pinned qualification records retained; installed RECORD and license digests reverified; no upgrade or new dependency',
-        runtime_dependencies=[],security_disposition='SDK3-BUILD-001 MEDIUM restricted-build disposition retained with exact 32-file wheel allowlist; previous component security/provenance evidence reused for unchanged versions')
+        runtime_dependencies=[],security_disposition=build['security']['finding']['disposition'])
     print('PASS:',len(expected),'installed dependency versions;',files,'RECORD files;',licenses,'qualified license digests')
     return result
 

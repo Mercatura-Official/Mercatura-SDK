@@ -22,6 +22,8 @@ del REFERENCE
 # Additional pinned source: src/node/protocol_version.h and primitives/transaction.h.
 PROTOCOL_VERSION = 70017
 CURRENT_TRANSACTION_VERSION = 2
+# Pinned Core src/kernel/chainparams.cpp, default SigNetParams authority script.
+DEFAULT_SIGNET_CHALLENGE = bytes.fromhex('5220a61fde7ab59366186f3270da2f342cd7d05ea76b11c885d6711d55c2ae21a997')
 
 
 class Network(str, Enum):
@@ -80,6 +82,12 @@ class NetworkParameters:
                 raise ValueError('invalid explicit signet challenge')
 
     @property
+    def expected_signet_challenge(self) -> bytes | None:
+        """Configured identity evidence; never learned from an RPC response."""
+        if self.network != Network.SIGNET:return None
+        return DEFAULT_SIGNET_CHALLENGE if self.signet_challenge is None else self.signet_challenge
+
+    @property
     def defaults(self) -> Mapping[str, object]:
         """Immutable defaults; configured activations are separate dataclass fields."""
         return PROTOCOL['networks'][self.network.value]
@@ -119,8 +127,9 @@ class NetworkParameters:
         _hash(genesis_hash)
         if rpc_chain != self.rpc_chain or genesis_hash != self.genesis_hash:
             raise ValueError('node network identity mismatch')
-        if self.signet_challenge is not None and signet_challenge != self.signet_challenge:
-            raise ValueError('custom signet challenge evidence missing or inconsistent')
+        expected=self.expected_signet_challenge
+        if expected is not None and (type(signet_challenge) is not bytes or signet_challenge != expected):
+            raise ValueError('signet challenge evidence missing or inconsistent')
 
     def activation(self, feature: str, height: int) -> bool:
         _height(height)

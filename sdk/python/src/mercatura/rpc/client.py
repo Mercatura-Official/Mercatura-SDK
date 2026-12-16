@@ -4,6 +4,7 @@ from enum import Enum
 from contextlib import contextmanager
 import math
 import random
+import re
 import threading
 import time
 from .codec import JSONRPCCodec, RPCRequest
@@ -88,8 +89,8 @@ class RPCClient:
             node=query('getnetworkinfo',[])
             if type(chain) is not dict or type(node) is not dict:raise ProtocolError(3003)
             challenge=chain.get('signet_challenge')
-            if self.endpoint.network.signet_challenge is not None:
-                if not isinstance(challenge,str) or len(challenge)>20000:raise CompatibilityError(5010)
+            if self.endpoint.network.expected_signet_challenge is not None:
+                if type(challenge) is not str or len(challenge)>20000 or len(challenge)%2 or re.fullmatch('[0-9a-fA-F]+',challenge) is None:raise CompatibilityError(5010)
                 try:challenge=bytes.fromhex(challenge)
                 except ValueError:raise CompatibilityError(5010) from None
             try:self.endpoint.network.verify_identity(chain.get('chain'),genesis,signet_challenge=challenge)

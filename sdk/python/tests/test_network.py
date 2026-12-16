@@ -20,7 +20,7 @@ class NetworkTests(unittest.TestCase):
     def test_default_identities(self):
         for network in Network:
             p = network_parameters(network)
-            p.verify_identity(p.rpc_chain, p.genesis_hash)
+            p.verify_identity(p.rpc_chain, p.genesis_hash, signet_challenge=p.expected_signet_challenge)
             self.assertEqual(p.genesis_bytes[::-1].hex(), p.genesis_hash)
             with self.assertRaises(ValueError): p.verify_identity('unknown', p.genesis_hash)
             with self.assertRaises(ValueError): p.verify_identity(p.rpc_chain, '0'*64)
@@ -89,3 +89,24 @@ class NetworkTests(unittest.TestCase):
         transaction = subprocess.check_output(['git', '-C', str(core), 'show', ref+':src/primitives/transaction.h'], text=True)
         self.assertIn('PROTOCOL_VERSION = '+str(PROTOCOL_VERSION)+';', protocol)
         self.assertIn('CURRENT_VERSION{'+str(CURRENT_TRANSACTION_VERSION)+'}', transaction)
+
+    def test_default_signet_rejects_custom_challenge(self):
+        profile=network_parameters('signet')
+        with self.assertRaises(ValueError):
+            profile.verify_identity(profile.rpc_chain,profile.genesis_hash,signet_challenge=b'\x51')
+
+    def test_default_challenge_source_and_strict_evidence(self):
+        import re
+        p=network_parameters('signet')
+        ref=PROTOCOL['core_reference']['commit']
+        source=subprocess.check_output(['git','-C',str(ROOT.parent/'mercatura'),'show',ref+':src/kernel/chainparams.cpp'],text=True)
+        section=source[source.index('class SigNetParams'):source.index('class CRegTestParams')]
+        expected=bytes.fromhex(re.search(r'bin = "([0-9a-f]+)"_hex_v_u8;',section).group(1))
+        self.assertEqual(p.expected_signet_challenge,expected)
+        p.verify_identity(p.rpc_chain,p.genesis_hash,signet_challenge=expected)
+        self.assertEqual(p.message_start,bytes.fromhex('cefa22d1'))
+        for invalid in (None,b'',b'\x51','51',bytearray(expected)):
+            with self.assertRaises(ValueError):p.verify_identity(p.rpc_chain,p.genesis_hash,signet_challenge=invalid)
+        custom=dataclasses.replace(p,signet_challenge=b'\x51')
+        custom.verify_identity(custom.rpc_chain,custom.genesis_hash,signet_challenge=b'\x51')
+        with self.assertRaises(ValueError):custom.verify_identity(custom.rpc_chain,custom.genesis_hash,signet_challenge=expected)

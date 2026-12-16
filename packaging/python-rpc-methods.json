@@ -1,0 +1,421 @@
+[
+  {
+    "schema_version": 1,
+    "method": "getblockchaininfo",
+    "category": "blockchain",
+    "description": "Typed SDK subset of pinned Core contract; optional unwrapped parameters remain available through controlled low-level RPC.",
+    "visibility": "public",
+    "wallet_scope": "node",
+    "execution_class": "read_only",
+    "parameters": [],
+    "result": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "chain",
+          "blocks",
+          "headers",
+          "bestblockhash",
+          "initialblockdownload",
+          "pruned"
+        ],
+        "properties": {
+          "chain": {
+            "enum": [
+              "main",
+              "test",
+              "signet",
+              "regtest"
+            ]
+          },
+          "blocks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "headers": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bestblockhash": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          },
+          "initialblockdownload": {
+            "type": "boolean"
+          },
+          "pruned": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "nullable": false,
+      "allow_unknown_fields": true
+    },
+    "compatibility": {
+      "reference_core_version": "1.0.4",
+      "reference_core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+      "required_capabilities": [
+        "getblockchaininfo"
+      ],
+      "qualification": "QUALIFIED_WITH_RESTRICTIONS"
+    },
+    "manual_wrapper_required": true
+  },
+  {
+    "schema_version": 1,
+    "method": "getnetworkinfo",
+    "category": "network",
+    "description": "Typed SDK subset of pinned Core contract; optional unwrapped parameters remain available through controlled low-level RPC.",
+    "visibility": "public",
+    "wallet_scope": "node",
+    "execution_class": "read_only",
+    "parameters": [],
+    "result": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "version",
+          "subversion",
+          "protocolversion",
+          "networkactive",
+          "connections"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "subversion": {
+            "type": "string"
+          },
+          "protocolversion": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "networkactive": {
+            "type": "boolean"
+          },
+          "connections": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": true
+      },
+      "nullable": false,
+      "allow_unknown_fields": true
+    },
+    "compatibility": {
+      "reference_core_version": "1.0.4",
+      "reference_core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+      "required_capabilities": [
+        "getnetworkinfo"
+      ],
+      "qualification": "QUALIFIED_WITH_RESTRICTIONS"
+    },
+    "manual_wrapper_required": true
+  },
+  {
+    "schema_version": 1,
+    "method": "getblockhash",
+    "category": "blockchain",
+    "description": "Typed SDK subset of pinned Core contract; optional unwrapped parameters remain available through controlled low-level RPC.",
+    "visibility": "public",
+    "wallet_scope": "node",
+    "execution_class": "read_only",
+    "parameters": [
+      {
+        "name": "height",
+        "position": 0,
+        "required": true,
+        "nullable": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "semantic_type": "BlockHeight"
+      }
+    ],
+    "result": {
+      "schema": {
+        "type": "string",
+        "pattern": "^[0-9a-fA-F]{64}$"
+      },
+      "nullable": false,
+      "allow_unknown_fields": true
+    },
+    "compatibility": {
+      "reference_core_version": "1.0.4",
+      "reference_core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+      "required_capabilities": [
+        "getblockhash"
+      ],
+      "qualification": "QUALIFIED_WITH_RESTRICTIONS"
+    },
+    "manual_wrapper_required": true
+  },
+  {
+    "schema_version": 1,
+    "method": "getblockheader",
+    "category": "blockchain",
+    "description": "Typed SDK subset of pinned Core contract; optional unwrapped parameters remain available through controlled low-level RPC.",
+    "visibility": "public",
+    "wallet_scope": "node",
+    "execution_class": "read_only",
+    "parameters": [
+      {
+        "name": "blockhash",
+        "position": 0,
+        "required": true,
+        "nullable": false,
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "semantic_type": "BlockHash"
+      },
+      {
+        "name": "verbose",
+        "position": 1,
+        "required": false,
+        "nullable": false,
+        "schema": {
+          "type": "boolean"
+        }
+      }
+    ],
+    "result": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "hash",
+          "confirmations",
+          "height"
+        ],
+        "properties": {
+          "hash": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          },
+          "confirmations": {
+            "type": "integer",
+            "minimum": -1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": true
+      },
+      "nullable": false,
+      "allow_unknown_fields": true
+    },
+    "compatibility": {
+      "reference_core_version": "1.0.4",
+      "reference_core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+      "required_capabilities": [
+        "getblockheader"
+      ],
+      "qualification": "QUALIFIED_WITH_RESTRICTIONS"
+    },
+    "manual_wrapper_required": true
+  },
+  {
+    "schema_version": 1,
+    "method": "gettxout",
+    "category": "blockchain",
+    "description": "Typed SDK subset of pinned Core contract; optional unwrapped parameters remain available through controlled low-level RPC.",
+    "visibility": "public",
+    "wallet_scope": "node",
+    "execution_class": "read_only",
+    "parameters": [
+      {
+        "name": "txid",
+        "position": 0,
+        "required": true,
+        "nullable": false,
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "semantic_type": "TxId"
+      },
+      {
+        "name": "n",
+        "position": 1,
+        "required": true,
+        "nullable": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      {
+        "name": "include_mempool",
+        "position": 2,
+        "required": false,
+        "nullable": false,
+        "schema": {
+          "type": "boolean"
+        }
+      }
+    ],
+    "result": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "bestblock",
+          "confirmations",
+          "value",
+          "coinbase",
+          "scriptPubKey"
+        ],
+        "properties": {
+          "bestblock": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          },
+          "confirmations": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "coinbase": {
+            "type": "boolean"
+          },
+          "scriptPubKey": {
+            "type": "object",
+            "required": [
+              "hex"
+            ],
+            "properties": {
+              "hex": {
+                "type": "string",
+                "pattern": "^(?:[0-9a-fA-F]{2})*$"
+              }
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "nullable": true,
+      "allow_unknown_fields": true
+    },
+    "compatibility": {
+      "reference_core_version": "1.0.4",
+      "reference_core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+      "required_capabilities": [
+        "gettxout"
+      ],
+      "qualification": "QUALIFIED_WITH_RESTRICTIONS"
+    },
+    "manual_wrapper_required": true
+  },
+  {
+    "schema_version": 1,
+    "method": "getwalletinfo",
+    "category": "wallet",
+    "description": "Typed SDK subset of pinned Core contract; optional unwrapped parameters remain available through controlled low-level RPC.",
+    "visibility": "public",
+    "wallet_scope": "wallet_required",
+    "execution_class": "read_only",
+    "parameters": [],
+    "result": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "walletname",
+          "walletversion"
+        ],
+        "properties": {
+          "walletname": {
+            "type": "string"
+          },
+          "walletversion": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true
+      },
+      "nullable": false,
+      "allow_unknown_fields": true
+    },
+    "compatibility": {
+      "reference_core_version": "1.0.4",
+      "reference_core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+      "required_capabilities": [
+        "getwalletinfo"
+      ],
+      "qualification": "QUALIFIED_WITH_RESTRICTIONS"
+    },
+    "manual_wrapper_required": true
+  },
+  {
+    "schema_version": 1,
+    "method": "gettransaction",
+    "category": "wallet",
+    "description": "Typed SDK subset of pinned Core contract; optional unwrapped parameters remain available through controlled low-level RPC.",
+    "visibility": "public",
+    "wallet_scope": "wallet_required",
+    "execution_class": "read_only",
+    "parameters": [
+      {
+        "name": "txid",
+        "position": 0,
+        "required": true,
+        "nullable": false,
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "semantic_type": "TxId"
+      }
+    ],
+    "result": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "txid",
+          "amount",
+          "confirmations"
+        ],
+        "properties": {
+          "txid": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "confirmations": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true
+      },
+      "nullable": false,
+      "allow_unknown_fields": true
+    },
+    "compatibility": {
+      "reference_core_version": "1.0.4",
+      "reference_core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+      "required_capabilities": [
+        "gettransaction"
+      ],
+      "qualification": "QUALIFIED_WITH_RESTRICTIONS"
+    },
+    "manual_wrapper_required": true
+  }
+]

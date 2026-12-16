@@ -5,7 +5,8 @@ Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 
 SDK3-RPC-001 resolved by separately committed correction; SDK3.8 acceptance
 restored. SDK3.1–SDK3.8 complete (44% SDK3 planning progress, overall 19.4%).
-SDK3.9 partial work is preserved and active; SDK3.10–SDK3.16 not started.
+SDK3.9 local acceptance passed; containing SDK3.9 commit completes its checkpoint
+after remote equality verification. SDK3.10–SDK3.16 not started.
 The blocked checkpoint below is historical and superseded by resolution evidence.
 
 SDK3.1 evidence (2026-12-15):
@@ -189,3 +190,27 @@ Clean corrective SDK3.8 wheel passed 46 tests; complete current workspace passed
 pinned Core and read-only isolated-regtest smoke passed. No Core modifications.
 Security finding register now records RESOLVED with verified evidence; no waiver.
 Resume SDK3.9 immediately using preserved source and dependency qualifications.
+
+## SDK3.9 evidence
+
+SDK3-RPC-001 corrective commit ddfc1a5 and resolution commit 6862121 pushed and
+verified separately before resuming. Preserved SDK3.9 source was reused intact.
+Generated public catalogue metadata covers 160 Core methods; hidden methods are
+excluded. Explicit execution/domain/wallet classifications retain conservative
+unknown handling. Unsafe/unqualified financial methods are not operational APIs.
+Typed requests, node/block/UTXO/wallet response models, exact field-level monetary
+validation, forward fields, missing/null distinction, capability detection and Core
+error mapping implemented. TypedCall provides a typed extension boundary sharing
+the same execution gate; custom decoders do not imply SDK qualification.
+Seven built-in typed method contracts have qualified metadata; subsequent interface
+phases extend their domain coverage. Unknown methods cannot bypass execution safety.
+
+Six new model tests; 52 accumulated tests passed. Eight typed Core integrations and
+seven result-schema instances passed on pinned temporary isolated regtest (fixture
+wallet and one block only); temporary daemon/datadir removed. Schema qualification:
+21 metaschemas, 124 SDK error instances, seven method definitions passed offline.
+Six exact hash-pinned development-only schema dependencies qualified; no SDK runtime
+requirements added. Platform qualification limited to Linux CPython 3.10.12.
+All 110 historical hashes and Core integrity pass; fresh full 3840/0 historical
+remediation evidence reused under owner policy. Wheel allowlist now 21 files.
+Cumulative SDK3 planning progress 52%; overall estimate 20.2%. Next SDK3.10.

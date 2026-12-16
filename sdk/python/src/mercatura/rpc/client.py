@@ -23,6 +23,9 @@ READ_ONLY = frozenset(('getblockchaininfo','getnetworkinfo','getblockhash','getb
 ADMIN_MUTATIONS=frozenset(('ping','setnetworkactive'))
 
 
+from .methods import method_registry
+METHODS=method_registry(READ_ONLY,ADMIN_MUTATIONS)
+
 class ConnectionState(str,Enum):
     DISCONNECTED='DISCONNECTED'
     CONNECTING='CONNECTING'
@@ -125,6 +128,10 @@ class RPCClient:
     def call(self,method: str,params=None,*,authorize_mutation: bool = False,timeout: float | None = None,cancel=None):
         self._check()
         request=RPCRequest(method,[] if params is None else params)
+        metadata=METHODS.get(method)
+        if metadata is not None and metadata.wallet_scope=='wallet_required' and self.endpoint.wallet is None:
+            from mercatura.errors import WalletError
+            raise WalletError(6001,execution_state=ExecutionState.NOT_SUBMITTED)
         readonly=method in READ_ONLY
         if not readonly:
             # Financial and unknown operations remain unavailable until journal-backed
@@ -165,7 +172,8 @@ class RPCClient:
 
     def batch(self, requests: list[RPCRequest], *, timeout: float | None = None,cancel=None):
         self._check()
-        if type(requests) is not list or any(type(r) is not RPCRequest or r.method not in READ_ONLY for r in requests):
+        if type(requests) is not list or any(type(r) is not RPCRequest or r.method not in READ_ONLY or
+                (METHODS[r.method].wallet_scope=='wallet_required' and self.endpoint.wallet is None) for r in requests):
             raise CompatibilityError(5009,execution_state=ExecutionState.NOT_SUBMITTED)
         payload=self.codec.encode_batch(requests)
         budget=self.timeout if timeout is None else timeout

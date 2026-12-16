@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "base_commit": "ca9ca1ba63385fac2916de8406825bd5ddc1cf5b",
-  "status": "SDK3.9 partial work preserved uncommitted; do not reset or discard",
+  "status": "Historical pre-remediation SDK3.9 snapshot; original hashes retained. Files preserved, then intentionally evolved under approved remediation and resumed implementation.",
   "files": {
     "packaging/python-rpc-methods.json": "53e76ebd21d699b715307fa3dd0e76a0c20b9d22dea1b87c8b24a48ed00931aa",
     "packaging/python-schema-qualification.json": "346a273ab0da3013e2ff224c4bb733cbbe282c9c27683c0fce1b01480049d628",

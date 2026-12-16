@@ -39,6 +39,12 @@ def gate():
     for name,record in json.loads((ROOT/'specifications/CORE_COMPATIBILITY_BASELINE.json').read_text())['binaries'].items():
         if hashlib.sha256((CORE/'build-v1.0.4-release/bin'/name).read_bytes()).hexdigest()!=record['sha256']:
             raise RuntimeError('Core binary mismatch')
+    for path in (ROOT/'docs/implementation').glob('*SECURITY_FINDING.json'):
+        finding=json.loads(path.read_text())
+        if finding['severity'] in ('CRITICAL','HIGH','UNKNOWN') and finding['state']!='RESOLVED':
+            raise RuntimeError('blocking security finding: '+finding['finding_id'])
+    for generator in ('sdk_protocol_generate.py','sdk_errors_generate.py','sdk_rpc_registry_generate.py'):
+        run([sys.executable,'scripts/'+generator,'--check'])
     run(['git','diff','--check'])
     print('PASS: implementation suite, 110 baseline hashes, unchanged historical inputs/validators, Core integrity')
     print('Historical evidence: SDK3.8, 3840 passing checks; rerun mandatory at SDK3.14/15/16.')

@@ -79,3 +79,15 @@ Read-only regtest smoke (explicit local cookie path and port):
 ```sh
 .venv/bin/python scripts/sdk_rpc_smoke.py --network regtest --rpc-port 29776 --cookie /path/to/regtest/.cookie
 ```
+
+`TypedRPC` supplies validated chain/network/header/UTXO/wallet response models and
+explicit request types. Additional fields are preserved; missing, null and invalid
+values remain distinct. `TypedCall[T]` lets later interfaces share the execution
+gate with their own decoder; it does not qualify arbitrary custom models.
+The 160-entry Core catalogue is metadata, not a promise that every method is an
+operational SDK API. Hidden methods are excluded and unknown execution fails closed.
+Wallet-required calls require explicit wallet scope, including low-level calls.
+Runtime method registration, wallet availability and financial readiness are separate.
+
+Schema tooling uses development-only pins in `packaging/python-schema-requirements.txt`.
+Run `scripts/sdk_schema_qualify.py` offline after installing qualified artifacts.

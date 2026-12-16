@@ -7,6 +7,7 @@ import socket
 import ssl
 import threading
 import time
+import sys
 from typing import Protocol
 from .config import Endpoint, Credentials
 from mercatura.errors import TransportError, HTTPError, ResourceError, ExecutionState, MercaturaError
@@ -30,12 +31,13 @@ class HTTPTransport:
                  response_timeout: float = 30, total_timeout: float = 60,
                  pool_timeout: float = 5, idle_timeout: float = 60,
                  max_connections: int = 4, max_queued: int = 256,
-                 request_limit: int = 16777216, response_limit: int = 67108864):
+                 request_limit: int = 16777216, response_limit: int = 67108864, allow_large_response: bool = False):
         if type(endpoint) is not Endpoint: raise ValueError('Endpoint required')
         for value in (connection_timeout,response_timeout,total_timeout,pool_timeout,idle_timeout):
             if type(value) not in (int,float) or not math.isfinite(value) or value<=0:
                 raise ValueError('finite positive transport timeouts required')
-        for value,maximum in ((max_connections,4),(max_queued,256),(request_limit,16777216),(response_limit,67108864)):
+        if type(allow_large_response) is not bool:raise ValueError("explicit response authorization required")
+        for value,maximum in ((max_connections,4),(max_queued,256),(request_limit,16777216),(response_limit,sys.maxsize if allow_large_response else 67108864)):
             if type(value) is not int or not 1<=value<=maximum: raise ValueError('invalid transport resource limit')
         self.endpoint=endpoint
         self.connection_timeout=connection_timeout; self.response_timeout=response_timeout

@@ -5,6 +5,7 @@ from decimal import Decimal, InvalidOperation
 import json
 import re
 import uuid
+import sys
 from mercatura.amounts import Amount
 from mercatura.errors import ProtocolError, ResourceError, CoreRPCError, ExecutionState
 
@@ -49,9 +50,11 @@ class JSONRPCCodec:
     depth_limit: int = 64
     numeric_limit: int = 256
     batch_limit: int = 100
+    allow_large_response: bool = False
 
     def __post_init__(self):
-        for value,maximum in ((self.request_limit,16777216),(self.response_limit,67108864),
+        if type(self.allow_large_response) is not bool:raise ValueError("explicit response authorization required")
+        for value,maximum in ((self.request_limit,16777216),(self.response_limit,sys.maxsize if self.allow_large_response else 67108864),
                               (self.depth_limit,64),(self.numeric_limit,256),(self.batch_limit,100)):
             if type(value) is not int or not 1 <= value <= maximum:
                 raise ValueError('codec limits must be positive and within approved ceilings')

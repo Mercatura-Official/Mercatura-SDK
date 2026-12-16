@@ -23,7 +23,7 @@ classifiers = [
 Repository = "https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK"
 
 [tool.setuptools]
-packages = ["mercatura", "mercatura.network", "mercatura.amounts", "mercatura.errors", "mercatura.rpc"]
+packages = ["mercatura", "mercatura.network", "mercatura.amounts", "mercatura.errors", "mercatura.rpc", "mercatura.blockchain"]
 package-dir = {"" = "sdk/python/src"}
 include-package-data = false
 

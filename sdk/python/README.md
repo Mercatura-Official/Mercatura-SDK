@@ -91,3 +91,15 @@ Runtime method registration, wallet availability and financial readiness are sep
 
 Schema tooling uses development-only pins in `packaging/python-schema-requirements.txt`.
 Run `scripts/sdk_schema_qualify.py` offline after installing qualified artifacts.
+
+`mercatura.blockchain.BlockchainClient` provides chain inspection, raw/decoded
+blocks, statistics, emission and checked confirmation observations. Block-range
+iteration is bounded and client-side. Multi-call tip checks detect observed chain
+changes but are not atomic snapshots or finality guarantees. Historical availability
+is reported with chain context; an expected body is not proof it remains retrievable.
+Emission RPC values use integer base units and remain Core-authoritative.
+
+Large-block readers can explicitly set `RPCClient(max_response_bytes=...)` to a
+finite platform-sized budget above the ordinary 64 MiB response default. This
+changes resource authorization, not consensus limits; callers must provision memory
+for JSON and decoded copies. Large scheduled block sizes are not runtime qualified.

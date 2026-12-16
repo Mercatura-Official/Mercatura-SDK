@@ -6,7 +6,7 @@ Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 SDK3-RPC-001 resolved by separately committed correction; SDK3.8 acceptance
 restored. SDK3.1–SDK3.8 complete (44% SDK3 planning progress, overall 19.4%).
 SDK3.9 local acceptance passed; containing SDK3.9 commit completes its checkpoint
-after remote equality verification. SDK3.10–SDK3.16 not started.
+after remote equality verification. SDK3.10 evidence below; SDK3.11–SDK3.16 not started.
 The blocked checkpoint below is historical and superseded by resolution evidence.
 
 SDK3.1 evidence (2026-12-15):
@@ -214,3 +214,25 @@ requirements added. Platform qualification limited to Linux CPython 3.10.12.
 All 110 historical hashes and Core integrity pass; fresh full 3840/0 historical
 remediation evidence reused under owner policy. Wheel allowlist now 21 files.
 Cumulative SDK3 planning progress 52%; overall estimate 20.2%. Next SDK3.10.
+
+## SDK3.10 evidence
+
+SDK3.9 synchronized checkpoint: bd4556b4ab3760685c1471820faa96a2cc46ccfc.
+BlockchainClient adds typed chain observations, height/hash/header/raw/decoded block
+retrieval, statistics, difficulty/chainwork, active membership and confirmations,
+synchronization/pruning context, peer/mempool/mining/deployment inspection, bounded
+range iteration and authoritative getemissioninfo subsidy (integer base units).
+Multi-call observations carry tip context and explicitly do not claim atomicity;
+changed tips fail closed. Native activation/capacity calculations identify their
+configured-profile source. Historical BODY_EXPECTED is not proof of availability.
+Explicit max_response_bytes enables larger finite operator-selected response budgets;
+ordinary 64 MiB defaults, JSON nesting/numeric bounds and secure reconnection remain.
+
+Three new unit tests; accumulated 55 passed. One dedicated isolated Core blockchain
+inspection scenario passed, including raw/decoded verbosity 0–3, emission, mining,
+one fixture block and confirmations. Temporary resources cleaned; existing SDK node
+unchanged. Historical 110 hashes and Core integrity pass; full 3840/0 evidence reused.
+Wheel inventory 22 files; no mandatory runtime dependencies. Large scheduled block
+sizes and non-Linux execution are not runtime qualified; bounds remain explicit.
+Containing SDK3.10 commit completes after verified push equality. Cumulative SDK3
+planning 58%; overall estimate 20.8%. Next SDK3.11 addresses and UTXOs.

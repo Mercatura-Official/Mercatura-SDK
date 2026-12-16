@@ -20,7 +20,7 @@ def hash_identifier(value: str) -> str:
 
 
 def hex_bytes(value: str, *, maximum_bytes: int = 16777216) -> bytes:
-    if type(maximum_bytes) is not int or not 0<=maximum_bytes<=67108864:raise ValueError('invalid binary limit')
+    if type(maximum_bytes) is not int or not 0<=maximum_bytes<=1073741824:raise ValueError('invalid binary limit')
     if type(value) is not str or len(value)>2*maximum_bytes or len(value)%2 or re.fullmatch(r'[0-9a-fA-F]*',value) is None:
         raise ValidationError(4018)
     return bytes.fromhex(value)

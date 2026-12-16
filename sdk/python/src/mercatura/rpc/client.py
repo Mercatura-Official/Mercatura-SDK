@@ -19,7 +19,7 @@ READ_ONLY = frozenset(('getblockchaininfo','getnetworkinfo','getblockhash','getb
     'gettxout','getrawtransaction','decoderawtransaction','decodepsbt','analyzepsbt',
     'getwalletinfo','getbalances','getbalance','listunspent','listtransactions',
     'gettransaction','getaddressinfo','validateaddress','estimatesmartfee','listwallets',
-    'listwalletdir','getdeploymentinfo','getzmqnotifications','help'))
+    'listwalletdir','getemissioninfo','getdeploymentinfo','getzmqnotifications','help'))
 ADMIN_MUTATIONS=frozenset(('ping','setnetworkactive'))
 
 
@@ -37,16 +37,16 @@ class ConnectionState(str,Enum):
 
 class RPCClient:
     def __init__(self, endpoint: Endpoint, credentials: CredentialProvider, *, transport=None,
-                 timeout: float = 60, maximum_retries: int = 2):
+                 timeout: float = 60, maximum_retries: int = 2, max_response_bytes: int = 67108864):
         if type(endpoint) is not Endpoint or endpoint.wallet is not None: raise ValueError('root Endpoint required')
         if type(timeout) not in (int,float) or not math.isfinite(timeout) or timeout<=0: raise ValueError('positive finite timeout required')
         if type(maximum_retries) is not int or not 0<=maximum_retries<=2: raise ValueError('maximum retries must be 0..2')
         if not callable(getattr(credentials,'get_credentials',None)): raise ValueError('credential provider required')
-        self.endpoint=endpoint;self.credentials=credentials;self.codec=JSONRPCCodec()
+        self.endpoint=endpoint;self.credentials=credentials;self.codec=JSONRPCCodec(response_limit=max_response_bytes,allow_large_response=type(max_response_bytes) is int and max_response_bytes>67108864)
         self.timeout=timeout;self.maximum_retries=maximum_retries
         self._root=self;self._closed=False;self._state=ConnectionState.DISCONNECTED
         self._lock=threading.RLock();self._chain=None;self._node=None
-        self.transport=transport if transport is not None else HTTPTransport(endpoint)
+        self.transport=transport if transport is not None else HTTPTransport(endpoint,response_limit=max_response_bytes,allow_large_response=max_response_bytes>67108864)
         try:self.transport.set_connection_verifier(self._verify_connection)
         except (AttributeError,ValueError):raise CompatibilityError(5009,execution_state=ExecutionState.NOT_SUBMITTED) from None
 

@@ -46,3 +46,11 @@ retry. Ambiguous financial errors require reconciliation.
 It accepts exact `Amount`/`Decimal` values and rejects floats, duplicate keys and
 nonstandard numbers. Batch codec support does not authorize mutation batching;
 execution policy belongs to the subsequent RPC client. No transport exists yet.
+
+`Endpoint` requires a network profile. Credentials are separate lazy providers,
+never URL components. `private_tunnel=True` is an explicit application assertion
+that nonloopback plaintext travels through an externally secured private tunnel.
+TLS uses certificate and hostname verification with optional private CA trust.
+Cookie authentication is qualified only on POSIX; other platforms fail closed
+until ACL checks are qualified. Static/environment/application providers remain
+available. Credential rotation does not authorize request replay.

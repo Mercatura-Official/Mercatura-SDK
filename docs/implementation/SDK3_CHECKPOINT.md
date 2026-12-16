@@ -6,7 +6,7 @@ Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 SDK3.1 completed: b15ede8a71e60e6640b5dff3fbaaa81b51c97295. Push succeeded
 and remote main equality was verified both before and after server restart.
 SDK3.2 local acceptance gates passed; the containing SDK3.2 commit becomes the
-completed checkpoint after verified remote main equality. SDK3.3 and SDK3.4 evidence follows below. SDK3.5 evidence below; SDK3.6–SDK3.16 unimplemented.
+completed checkpoint after verified remote main equality. SDK3.3 and SDK3.4 evidence follows below. SDK3.5 evidence below; SDK3.6 evidence below; SDK3.7–SDK3.16 unimplemented.
 
 SDK3.1 evidence (2026-12-15):
 
@@ -87,3 +87,19 @@ Wheel inventory 15 files; historical hashes/input stability and Core gates pass;
 3840 prior historical passing checks reused. No runtime dependency additions.
 Containing SDK3.5 commit is completed after verified remote equality.
 Cumulative SDK3 planning progress 22%; overall estimate 17.2%. Next SDK3.6 auth.
+
+## SDK3.6 evidence
+
+SDK3.5 synchronized checkpoint: 7722379c9a133ef567451fa1b911d4211111223f.
+Immutable explicit Endpoint, root/wallet routing, URL credential rejection,
+verified TLS context, private-CA configuration and explicit tunnel assertion.
+Lazy static, environment, application and cookie credential providers with
+redacted representations; bounded POSIX cookie permissions/type checks and rotation.
+Non-POSIX cookie providers fail closed pending ACL qualification; other providers
+remain portable. No credentials accessed or connections made during construction.
+Five new tests, accumulated 31 passed, zero skipped on this Linux environment.
+Wheel inventory 16 files; historical integrity and Core gates passed; 3840 prior
+historical checks reused. No runtime dependencies. HTTP redirects and credential
+forwarding will be controlled by transport in SDK3.7; no transport yet advertised.
+Containing SDK3.6 commit completed after push equality. Cumulative SDK3 27%;
+overall estimate 17.7%. Next SDK3.7 HTTP transport.

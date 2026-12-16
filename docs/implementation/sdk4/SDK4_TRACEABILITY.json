@@ -22,7 +22,7 @@
       "id": "SDK4.2",
       "title": "Exchange wallet management",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
       "evidence": [
         "sdk/python/src/mercatura/exchange/wallets.py",
@@ -30,14 +30,23 @@
         "scripts/sdk4_wallet_qualify.py",
         "SDK4_2_PACKAGE_QUALIFICATION.json",
         "docs/exchange/WALLETS.md"
-      ]
+      ],
+      "commit": "0ba3a86a4921c4fa2947bc7d12108d6cf9d1db42"
     },
     {
       "id": "SDK4.3",
       "title": "Deposit address allocation",
       "weight": 5,
-      "status": "NOT_STARTED",
-      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4",
@@ -209,127 +218,231 @@
     {
       "id": "SDK4.2.A",
       "source_line": 196,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+      "status": "ACCEPTED"
     },
     {
       "id": "SDK4.2.B",
       "source_line": 198,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+      "status": "ACCEPTED"
     },
     {
       "id": "SDK4.2.C",
       "source_line": 200,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+      "status": "ACCEPTED"
     },
     {
       "id": "SDK4.2.D",
       "source_line": 202,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+      "status": "ACCEPTED"
     },
     {
       "id": "SDK4.2.E",
       "source_line": 204,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+      "status": "ACCEPTED"
     },
     {
       "id": "SDK4.2.F",
       "source_line": 206,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+      "status": "ACCEPTED"
     },
     {
       "id": "SDK4.2.G",
       "source_line": 208,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+      "status": "ACCEPTED"
     },
     {
       "id": "SDK4.2.H",
       "source_line": 210,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+      "status": "ACCEPTED"
     },
     {
       "id": "SDK4.2.I",
       "source_line": 212,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+      "status": "ACCEPTED"
     },
     {
       "id": "SDK4.2.J",
       "source_line": 214,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+      "status": "ACCEPTED"
     },
     {
       "id": "SDK4.2.K",
       "source_line": 216,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+      "status": "ACCEPTED"
     },
     {
       "id": "SDK4.2.L",
       "source_line": 218,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH"
+      "status": "ACCEPTED"
     },
     {
       "id": "SDK4.3.A",
       "source_line": 232,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.3.B",
       "source_line": 234,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.3.C",
       "source_line": 236,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.3.D",
       "source_line": 238,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.3.E",
       "source_line": 240,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.3.F",
       "source_line": 242,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.3.G",
       "source_line": 244,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.3.H",
       "source_line": 246,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.3.I",
       "source_line": 248,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.3.J",
       "source_line": 250,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.3.K",
       "source_line": 252,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.3.L",
       "source_line": 254,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.3.M",
       "source_line": 256,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/addresses.py",
+        "sdk/python/tests/test_exchange_addresses.py",
+        "scripts/sdk4_address_qualify.py",
+        "SDK4_3_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ADDRESSES.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.A",

@@ -44,3 +44,23 @@ creation persistence and FULL-sync commits are requested; hardware/filesystem po
 loss and non-POSIX ACL behavior are not claimed qualified. Never put wallet seeds,
 RPC secrets, credentials or unnecessary customer identifying information in metadata.
 Durability is not distributed atomicity across Core and an external exchange ledger.
+
+## Schema 2 and 3 extensions
+
+Schema 2 adds immutable wallet alias/node/name/public-anchor/roles/custody bindings
+and reverified backup metadata. Schema 3 adds allocation requests, allocation records
+and customer-current-address pointers. Explicit transactional migrations accept only
+the exact qualified prior definitions and preserve operations, history and wallets.
+
+Allocation requests have immutable canonical details and a target allocation. A
+preallocation parent has no target; children have individually journaled issuance.
+Allocation states RESERVED -> GENERATED -> READY are durable before the next external
+boundary. BEGIN IMMEDIATE coordinates customer/pool reservation. An uncertain customer
+reservation cannot be displaced by rotation or another request. A pool address changes
+from unassigned to one customer atomically and never becomes unassigned again. Rotation
+changes only the current pointer; historical customer associations remain intact.
+UNIQUE(genesis,script) rejects duplicate scripts even across instances sharing a store.
+Allocation/request caps are 100000/200000 per instance, respectively. Backup plans are
+persisted before Core backup and cannot change during recovery. Financial crediting
+is not implemented by these records. Remote mutation and local persistence remain
+non-atomic, requiring explicit label-based reconciliation rather than retries.

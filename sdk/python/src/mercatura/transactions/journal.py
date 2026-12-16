@@ -137,6 +137,23 @@ class SubmissionJournal:
                     if changed!=1:raise FinancialSafetyError(8008)
             except sqlite3.Error:raise ResourceError(9011) from None
 
+    def _reconcile_address_issuance(self,operation_id,scope,method):
+        """SDK4 calls only after durable association and unique Core-label proof.
+
+        This cannot reconcile a signing/broadcast/backup or other wallet mutation.
+        No financial mutation or automatic address recreation is performed.
+        """
+        if method not in ('getnewaddress','getnewmercaweaveaddress'):raise FinancialSafetyError(8008)
+        with self._lock:
+            evidence=self.evidence(operation_id)
+            if (evidence is None or evidence['kind']!='wallet_mutation' or evidence['evidence'].get('scope')!=scope
+                    or evidence['evidence'].get('method')!=method):raise FinancialSafetyError(8008)
+            if evidence['state'] in ('COMPLETED','RECONCILED'):return
+            if evidence['state'] not in ('PREPARED','AMBIGUOUS','RPC_ERROR'):raise FinancialSafetyError(8008)
+            try:
+                with self._db:self._db.execute("UPDATE operations SET state='RECONCILED' WHERE id=?",(operation_id,))
+            except sqlite3.Error:raise ResourceError(9011) from None
+
     def close(self):
         with self._lock:
             if not self._closed:self._db.close();self._closed=True

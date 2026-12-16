@@ -15,11 +15,12 @@ subphases, weights and 268 letter requirements. Current exchange requirements re
 the explicit 24-confirmation supersession without changing SDK2 artifacts.
 
 SDK4.1 complete and synchronized at 0178b76851657ea5985ef9cce20b76f8fdbc930f.
-SDK4.2 in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
+SDK4.2 complete and synchronized at 0ba3a86a4921c4fa2947bc7d12108d6cf9d1db42.
+SDK4.3 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
 identities, local operation claims and SDK3-backed read-only observations. No financial
 operation is enabled in foundation. Subsequent phases not started. No SDK5 work.
 
-Verified SDK4 progress: 3%; overall SDK: 25.24%. Count progress only after each required
+Verified SDK4 progress: 8%; overall SDK: 25.64%. Count progress only after each required
 test/audit/commit/push/equality gate passes. Mandatory full historical reruns at
 SDK4.8/.14/.17/.18 and whenever relevant inputs/environment change. Accumulated units,
 historical hashes and Core integrity at every numbered boundary. Preserve medium
@@ -96,3 +97,37 @@ misrepresented as a full restoration proof; an actual fixture restore separately
 passed. No automated unlocking/spending, Core changes or unrelated file/process changes.
 After audited push/equality, SDK4.2 accepted: SDK4 8%, overall 25.64%. Immediately
 continue SDK4.3 customer allocation/rotation/preallocation and recovery-safe distribution.
+
+
+## SDK4.3 qualification complete locally
+
+Durable address requests, opaque operation labels, permanent customer associations,
+explicit rotation and one-time preallocation are implemented over schema 3. Core
+issuance is never retried. Distribution requires unique owned-script evidence,
+qualified authenticated MercaWeave metadata where applicable, durable association
+and a new verified local Core backup. Explicit lost-reply reconciliation can release
+only the matching address-issuance journal claim after association; it cannot release
+signing, broadcasting, backup or other mutations. Missing labels remain UNKNOWN and
+reserved. Interrupted/ambiguous backups hold distribution; no inferred non-execution.
+Shared local Core filesystem is required for this qualified allocation backup path.
+
+Five added units cover reservation/reopen/conflict/rotation, pool non-reassignment,
+concurrent customer reservation, version-2 migration and address-only reconciliation.
+102 accumulated source and isolated installed-wheel tests passed; targeted migration
+preservation rerun passed after strengthening its existing-wallet fixture. Live Core
+Standard PQ/MercaWeave issuance, authenticated group records, permanent lookup,
+rotation, pool consumption, lost actual RPC reply, failed post-RPC local persistence,
+explicit reconciliation, unknown-label hold and database reopening all passed. No
+skips or substituted mocks in the live fixture. All temporary resources cleaned.
+
+Exact expanded wheel inventory: 37 files. Seven pins / 494 RECORD files / 21 license
+digests reverified; zero runtime dependencies; MEDIUM builder restrictions retained.
+110 historical baseline hashes, unchanged historical inputs, Core source/binaries
+and immutable 139-file SDK3 snapshot passed. Unchanged 3840-check historical evidence
+reused. Reviewed current diff and package inventory; frozen SDK2 artifacts unchanged.
+Address guide includes role-specific MercaWeave economics, groups, UTXOs/batching,
+issued-range backup/recovery and operational limits. SDK5 not started.
+
+Containing commit is accepted only after push and origin equality. Then SDK4.3 is
+13% cumulative SDK4 / 26.04% overall. Immediately proceed to SDK4.4 deposit detection
+with durable output identity, historical recovery and fail-closed monitoring.

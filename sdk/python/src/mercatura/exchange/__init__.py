@@ -52,3 +52,6 @@ __all__=['Exchange','ExchangeIdentity','ExchangePolicy','ExchangeStore','SQLiteE
 
 from .wallets import WalletRegistry,WalletHealth,ExchangeBalances,UnlockPolicy,BackupEvidence,BackupVerifier,LocalBackupVerifier
 __all__+=['WalletRegistry','WalletHealth','ExchangeBalances','UnlockPolicy','BackupEvidence','BackupVerifier','LocalBackupVerifier']
+
+from .addresses import AddressPolicy,AddressAllocation,AddressAllocator
+__all__+=['AddressPolicy','AddressAllocation','AddressAllocator']

@@ -20,7 +20,7 @@ READ_ONLY = frozenset(('getblockchaininfo','getnetworkinfo','getblockhash','getb
     'gettxout','getrawtransaction','decoderawtransaction','decodepsbt','analyzepsbt',
     'getwalletinfo','getbalances','getbalance','listunspent','listtransactions',
     'gettransaction','getaddressinfo','validateaddress','estimatesmartfee','listwallets',
-    'listwalletdir','listlockunspent','listsinceblock','gettxoutsetinfo','getemissioninfo','getdeploymentinfo','getzmqnotifications','help'))
+    'listwalletdir','listlockunspent','listsinceblock','getaddressesbylabel','gettxoutsetinfo','getemissioninfo','getdeploymentinfo','getzmqnotifications','help'))
 ADMIN_MUTATIONS=frozenset(('ping','setnetworkactive','scantxoutset'))
 
 

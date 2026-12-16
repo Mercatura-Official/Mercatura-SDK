@@ -15,7 +15,7 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=2
+SCHEMA_VERSION=3
 
 
 class ExchangeStore(Protocol):
@@ -30,6 +30,13 @@ class ExchangeStore(Protocol):
     def bind_wallet(self,instance_id,alias,node_id,wallet,anchor,roles,custody):...
     def wallets(self,instance_id,alias=None):...
     def record_backup(self,instance_id,alias,evidence):...
+    def allocation(self,instance,request):...
+    def customer_allocation(self,instance,customer):...
+    def preallocation_request(self,instance,request,details):...
+    def reserve_allocation(self,instance,request,details,label):...
+    def associate_allocation(self,instance,allocation,address,script,groups):...
+    def plan_allocation_backup(self,instance,allocation,plan):...
+    def finish_allocation(self,instance,allocation,backup):...
     def close(self):...
 
 
@@ -40,8 +47,13 @@ class SQLiteExchangeStore:
         'CREATE TABLE ex_operations (instance TEXT NOT NULL, id TEXT NOT NULL, node TEXT NOT NULL, kind TEXT NOT NULL, details TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, PRIMARY KEY(instance,id), FOREIGN KEY(instance,node) REFERENCES ex_nodes(instance,node))',
         'CREATE TABLE ex_history (sequence INTEGER PRIMARY KEY, instance TEXT NOT NULL, operation TEXT NOT NULL, previous TEXT, current TEXT NOT NULL, timestamp INTEGER NOT NULL, FOREIGN KEY(instance,operation) REFERENCES ex_operations(instance,id))',
     )
-    _schema=_schema_v1+(
+    _schema_v2=_schema_v1+(
         'CREATE TABLE ex_wallets (instance TEXT NOT NULL, alias TEXT NOT NULL, node TEXT NOT NULL, wallet TEXT NOT NULL, anchor TEXT NOT NULL, roles TEXT NOT NULL, custody TEXT NOT NULL, endpoint TEXT NOT NULL, backup TEXT, PRIMARY KEY(instance,alias), UNIQUE(endpoint,wallet), FOREIGN KEY(instance,node) REFERENCES ex_nodes(instance,node))',
+    )
+    _schema=_schema_v2+(
+        'CREATE TABLE ex_allocations (instance TEXT NOT NULL, id TEXT NOT NULL, alias TEXT NOT NULL, customer TEXT, policy TEXT NOT NULL, label TEXT NOT NULL, state TEXT NOT NULL, genesis TEXT NOT NULL, script TEXT, address TEXT, groups TEXT, backup TEXT, PRIMARY KEY(instance,id), UNIQUE(genesis,script), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))',
+        'CREATE TABLE ex_allocation_requests (instance TEXT NOT NULL, id TEXT NOT NULL, details TEXT NOT NULL, target TEXT, PRIMARY KEY(instance,id), FOREIGN KEY(instance,target) REFERENCES ex_allocations(instance,id))',
+        'CREATE TABLE ex_customer_addresses (instance TEXT NOT NULL, customer TEXT NOT NULL, allocation TEXT NOT NULL, PRIMARY KEY(instance,customer), FOREIGN KEY(instance,allocation) REFERENCES ex_allocations(instance,id))',
     )
     def __init__(self,path):
         self._lock=threading.RLock();self._closed=False;self._db=None
@@ -65,7 +77,7 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -74,6 +86,10 @@ class SQLiteExchangeStore:
                 elif version==1:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v1}:raise CompatibilityError(5009)
                     for statement in self._schema[len(self._schema_v1):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==2:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v2}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v2):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
@@ -189,6 +205,93 @@ class SQLiteExchangeStore:
         payload=canonical(evidence)
         with self._atomic() as db:
             if db.execute('UPDATE ex_wallets SET backup=? WHERE instance=? AND alias=?',(payload,instance_id,alias)).rowcount!=1:raise CompatibilityError(5009)
+
+    @staticmethod
+    def _allocation_row(db,instance,allocation):
+        row=db.execute('SELECT id,alias,customer,policy,label,state,genesis,script,address,groups,backup FROM ex_allocations WHERE instance=? AND id=?',(instance,allocation)).fetchone()
+        if row is None:return None
+        result=dict(zip(('id','alias','customer','policy','label','state','genesis','script','address','groups','backup'),row))
+        for name in ('groups','backup'):result[name]=None if result[name] is None else json.loads(result[name])
+        return result
+
+    def allocation(self,instance,request):
+        with self._atomic() as db:
+            row=db.execute('SELECT target FROM ex_allocation_requests WHERE instance=? AND id=?',(instance,request)).fetchone()
+            return None if row is None or row[0] is None else self._allocation_row(db,instance,row[0])
+
+    def preallocation_request(self,instance,request,details):
+        payload=canonical(details)
+        with self._atomic() as db:
+            old=db.execute('SELECT details,target FROM ex_allocation_requests WHERE instance=? AND id=?',(instance,request)).fetchone()
+            if old is not None:
+                if old!=(payload,None):raise FinancialSafetyError(8009)
+                return
+            if db.execute('SELECT count(*) FROM ex_allocation_requests WHERE instance=?',(instance,)).fetchone()[0]>=200000:raise ResourceError(9011)
+            db.execute('INSERT INTO ex_allocation_requests VALUES (?,?,?,NULL)',(instance,request,payload))
+
+    def reserve_allocation(self,instance,request,details,label):
+        payload=canonical(details);alias=details['alias'];customer=details['customer'];policy=details['policy']
+        with self._atomic() as db:
+            prior=db.execute('SELECT details,target FROM ex_allocation_requests WHERE instance=? AND id=?',(instance,request)).fetchone()
+            if prior is not None:
+                if prior[0]!=payload or prior[1] is None:raise FinancialSafetyError(8009)
+                return self._allocation_row(db,instance,prior[1]),False
+            wallet=db.execute('SELECT node FROM ex_wallets WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            if wallet is None or wallet[0]!=details['node']:raise CompatibilityError(5001)
+            if db.execute('SELECT count(*) FROM ex_allocation_requests WHERE instance=?',(instance,)).fetchone()[0]>=200000:raise ResourceError(9011)
+            current=None
+            if customer is not None:
+                previous=db.execute('SELECT allocation FROM ex_customer_addresses WHERE instance=? AND customer=?',(instance,customer)).fetchone()
+                if previous:current=self._allocation_row(db,instance,previous[0])
+                if current and current['state']!='READY':raise FinancialSafetyError(8008)
+                if current and not details['rotate']:
+                    if current['alias']!=alias or current['policy']!=policy:raise FinancialSafetyError(8009)
+                    db.execute('INSERT INTO ex_allocation_requests VALUES (?,?,?,?)',(instance,request,payload,current['id']))
+                    return current,False
+            if details['use_preallocated']:
+                row=db.execute("SELECT id FROM ex_allocations WHERE instance=? AND alias=? AND policy=? AND customer IS NULL AND state='READY' ORDER BY id LIMIT 1",(instance,alias,policy)).fetchone()
+                if row is None:raise ResourceError(9008)
+                target=row[0]
+                if customer is None:raise ValidationError(4005)
+                if db.execute('UPDATE ex_allocations SET customer=? WHERE instance=? AND id=? AND customer IS NULL',(customer,instance,target)).rowcount!=1:raise FinancialSafetyError(8009)
+            else:
+                if db.execute('SELECT count(*) FROM ex_allocations WHERE instance=?',(instance,)).fetchone()[0]>=100000:raise ResourceError(9011)
+                scope=db.execute('SELECT identity FROM ex_instances WHERE id=?',(instance,)).fetchone()
+                if scope is None:raise CompatibilityError(5001)
+                target=request;genesis=json.loads(scope[0])['genesis']
+                db.execute("INSERT INTO ex_allocations VALUES (?,?,?,?,?,?,'RESERVED',?,NULL,NULL,NULL,NULL)",(instance,target,alias,customer,policy,label,genesis))
+            db.execute('INSERT INTO ex_allocation_requests VALUES (?,?,?,?)',(instance,request,payload,target))
+            if customer is not None:db.execute('INSERT INTO ex_customer_addresses VALUES (?,?,?) ON CONFLICT(instance,customer) DO UPDATE SET allocation=excluded.allocation',(instance,customer,target))
+            return self._allocation_row(db,instance,target),not details['use_preallocated']
+
+    def associate_allocation(self,instance,allocation,address,script,groups):
+        payload=canonical(groups)
+        with self._atomic() as db:
+            old=self._allocation_row(db,instance,allocation)
+            if old is None:raise FinancialSafetyError(8008)
+            if old['address'] is not None:
+                if (old['address'],old['script'],canonical(old['groups']))!=(address,script,payload):raise FinancialSafetyError(8009)
+                return
+            try:db.execute("UPDATE ex_allocations SET address=?,script=?,groups=?,state='GENERATED' WHERE instance=? AND id=? AND state='RESERVED'",(address,script,payload,instance,allocation))
+            except sqlite3.IntegrityError:raise FinancialSafetyError(8009) from None
+
+    def finish_allocation(self,instance,allocation,backup):
+        with self._atomic() as db:
+            if db.execute("UPDATE ex_allocations SET state='READY',backup=? WHERE instance=? AND id=? AND state='GENERATED'",(canonical(backup),instance,allocation)).rowcount!=1:raise FinancialSafetyError(8008)
+
+    def customer_allocation(self,instance,customer):
+        with self._atomic() as db:
+            row=db.execute('SELECT allocation FROM ex_customer_addresses WHERE instance=? AND customer=?',(instance,customer)).fetchone()
+            return None if row is None else self._allocation_row(db,instance,row[0])
+
+    def plan_allocation_backup(self,instance,allocation,plan):
+        with self._atomic() as db:
+            old=self._allocation_row(db,instance,allocation)
+            if old is None or old['state']!='GENERATED':raise FinancialSafetyError(8008)
+            if old['backup'] is not None:
+                if old['backup']!=plan:raise FinancialSafetyError(8009)
+                return
+            db.execute('UPDATE ex_allocations SET backup=? WHERE instance=? AND id=?',(canonical(plan),instance,allocation))
 
     def close(self):
         with self._lock:

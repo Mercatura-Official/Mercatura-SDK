@@ -19,11 +19,12 @@ SDK4.2 complete and synchronized at 0ba3a86a4921c4fa2947bc7d12108d6cf9d1db42.
 SDK4.3 complete and synchronized at 9f7442c56a270af0b1a35b7fd265dfa4e80a2b9f.
 SDK4.4 complete and synchronized at d4cf8d38ee3a0497e439ddf2606e1cfdf9f968a3.
 SDK4.5 accepted and synchronized at 0321ef60721b3bf466c88455c1129a13d21fd540.
-SDK4.6 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
+SDK4.6 complete and synchronized at 6e3bc0a21f3b418a1768238adead1405e3e56394.
+SDK4.7 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
 identities, local operation claims and SDK3-backed read-only observations. No financial
 operation is enabled in foundation. Subsequent phases not started. No SDK5 work.
 
-Verified SDK4 progress: 25%; overall SDK: 27.00%. Count progress only after each required
+Verified SDK4 progress: 32%; overall SDK: 27.56%. Count progress only after each required
 test/audit/commit/push/equality gate passes. Mandatory full historical reruns at
 SDK4.8/.14/.17/.18 and whenever relevant inputs/environment change. Accumulated units,
 historical hashes and Core integrity at every numbered boundary. Preserve medium
@@ -271,3 +272,67 @@ overall27.56%. Immediately resume SDK4.7 explicit withdrawal authorization, immu
 approved details, atomic claims/input+fund reservations and separated SDK3-backed
 construct/fund/sign/verify/durable submission/broadcast/reconciliation APIs. Do not
 release claims/reservations on timeout or recreate ambiguous submissions.
+
+
+## SDK4.7 partial implementation inventory
+
+Uncommitted schema7 adds immutable withdrawal settings/approvals, claim-owned lifecycle,
+exact reserved input/fund records and durable state history. withdrawals.py delegates
+construct/fund/sign/verify/broadcast to SDK3 in explicit steps. Signed raw identity,
+output mapping and SUBMISSION_PREPARED persist before send; ambiguous execution holds
+inputs/claims and cannot be cancelled/recreated. Explicit Core-presence reconciliation
+verifies exact signed identity, active confirmation evidence and no automatic resend.
+Input reservations persist after broadcast/confirmation; only known pre-send cancellation
+releases them. Claims have no automatic timeout recovery. External approval adapter gets
+immutable details and returns distinct authenticated approver references; only a digest
+of bounded evidence is stored. Instance-wide limits/policy settings are immutable.
+
+WithdrawalService requires AccountingService for the same registry/wallet, refreshes
+Core-backed reconciliation before spending and checks Core wallet/backup readiness.
+Qualified current pattern combines deposit/hot roles; dedicated hot funding provenance
+is completed through later treasury workflows rather than silently accepting unexplained
+funds. Change currently uses the registered owned Standard PQ public anchor, avoiding
+new unbacked group issuance during funding. Resource/input/fee safety stays in SDK3.
+Five SQL lifecycle/claim/reservation/cancellation/migration tests initially passed.
+Live fixture sdk4_withdrawal_qualify.py in progress; approval-input immutability guard
+added during review, requiring final live/source/wheel qualification. No SDK4.7 gate
+or progress claimed yet. Final docs, audit, traceability, commit/push remain.
+
+
+## SDK4.7 qualification complete locally (supersedes partial inventory)
+
+Six withdrawal units plus final accumulated suite:124 source and124 freshly installed
+wheel tests passed. Schema6 migration, immutable settings, exclusive durable worker
+claims, concurrent claim contention, unique input reservations, aggregate exposure,
+known pre-send cancellation, signed identity before submission and ambiguity retaining
+claims/inputs/evidence passed. Approval adapter receives immutable request/evidence;
+raw external evidence is not stored. Default explicit authorization and external
+multi-person authenticated-provider contracts are distinct and documented.
+
+Final actual isolated Core fixture passed Standard PQ and MercaWeave recipients and
+spending inputs, verified external two-approver contract, immutable payout guard,
+explicit construct/fund/sign/validate/broadcast, exact recipient/change/input/fee
+verification, signed raw/txid/wtxid/output mapping persistence, cancellation after
+signing before send, exactly one send with dropped actual successful Core reply,
+held cancellation/recreation, presence reconciliation, confirmation, reorg hold and
+reattachment without recreation. Core wallet accounting reconciled after three actual
+withdrawals. External approver authentication is explicitly fixture-owned/synthetic,
+not claimed SDK identity cryptography. All temporary resources cleaned. Final live
+rerun covers the immutable adapter guard; no skipped/unexecuted tests counted.
+
+Exact wheel41 files, zero runtime dependencies; seven pins /494 RECORD files /21
+license digests reverified. Restricted-build MEDIUM controls retained.110 baseline
+hashes, unchanged historical inputs/validators, pinned Core source/binaries and SDK3
+139-file snapshot passed. Unchanged3840 historical checks reused; complete rerun is
+mandatory at SDK4.8 next. Reviewed financial diff and withdrawal/MercaWeave guide.
+No SDK5/Core/frozen SDK2 change. Current change is the registered Standard PQ anchor;
+current complete role pattern combines deposit/hot with proven incoming provenance.
+Later treasury workflows qualify dedicated hot funding rather than guessing opening
+balances. No automatic unlocking, retries, lease expiry or financial compensation.
+
+Containing commit awaits authoritative push/equality. Then SDK4.7 cumulative39%,
+overall28.12%. Immediately start SDK4.8 reusable ordered unsigned raw construction,
+qualified funding/raw signing and Core PSBT conversion/processing/finalization with
+repeated identical/different/multiple/mixed outputs and exact index mapping. Keep the
+primitive outside exchange-specific code. Do not close repeated-destination backlog
+until dedicated actual raw+PSBT qualification and full historical suite pass.

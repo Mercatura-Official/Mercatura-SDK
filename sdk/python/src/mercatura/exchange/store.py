@@ -15,7 +15,7 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=6
+SCHEMA_VERSION=7
 
 
 class ExchangeStore(Protocol):
@@ -48,6 +48,16 @@ class ExchangeStore(Protocol):
     def record_settlements(self,instance,alias,evaluations,tip):...
     def settlements(self,instance,alias):...
     def suspend_settlements(self,instance,alias):...
+    def bind_withdrawal_settings(self,instance,settings):...
+    def verify_withdrawal_claim(self,row,claim,expected):...
+    def withdrawal(self,instance,operation):...
+    def authorize_withdrawal(self,instance,operation,approved):...
+    def claim_withdrawal(self,instance,operation):...
+    def reserve_withdrawal(self,instance,claim,candidates,required,aggregate_limit):...
+    def transition_withdrawal(self,instance,claim,expected,current,**updates):...
+    def hold_withdrawal(self,instance,claim):...
+    def cancel_withdrawal(self,instance,claim):...
+    def accounting_gate(self,instance,alias):...
     def financial_reversal_receipt(self,instance,operation,receipt):...
     def financial_operations(self,instance,alias):...
     def record_financial_operation(self,instance,alias,operation,kind,details,customer_charge=0):...
@@ -84,13 +94,19 @@ class SQLiteExchangeStore:
         'CREATE TABLE ex_settlement_policies (instance TEXT NOT NULL, alias TEXT NOT NULL, policy TEXT NOT NULL, PRIMARY KEY(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_monitors(instance,alias))',
         'CREATE TABLE ex_settlements (instance TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, evaluation TEXT NOT NULL, tip TEXT, PRIMARY KEY(instance,genesis,txid,vout), FOREIGN KEY(genesis,txid,vout) REFERENCES ex_deposits(genesis,txid,vout))',
     )
-    _schema=_schema_v5+(
+    _schema_v6=_schema_v5+(
         'CREATE TABLE ex_financial_ops (instance TEXT NOT NULL, id TEXT NOT NULL, alias TEXT NOT NULL, kind TEXT NOT NULL, details TEXT NOT NULL, state TEXT NOT NULL, receipt TEXT, txid TEXT, network_fee INTEGER NOT NULL DEFAULT 0, customer_charge INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(instance,id), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))',
         'CREATE TABLE ex_credit_requests (instance TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, operation TEXT NOT NULL, PRIMARY KEY(genesis,txid,vout), FOREIGN KEY(instance,operation) REFERENCES ex_financial_ops(instance,id), FOREIGN KEY(genesis,txid,vout) REFERENCES ex_deposits(genesis,txid,vout))',
         'CREATE TABLE ex_credit_aliases (instance TEXT NOT NULL, id TEXT NOT NULL, operation TEXT NOT NULL, PRIMARY KEY(instance,id), FOREIGN KEY(instance,operation) REFERENCES ex_financial_ops(instance,id))',
         'CREATE TABLE ex_accounting_gates (instance TEXT NOT NULL, alias TEXT NOT NULL, status TEXT NOT NULL, report TEXT NOT NULL, PRIMARY KEY(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))',
         'CREATE TABLE ex_event_consumers (instance TEXT NOT NULL REFERENCES ex_instances(id), id TEXT NOT NULL, PRIMARY KEY(instance,id))',
         'CREATE TABLE ex_event_delivery (instance TEXT NOT NULL, consumer TEXT NOT NULL, event TEXT NOT NULL REFERENCES ex_deposit_events(id), acknowledged INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(instance,consumer,event), FOREIGN KEY(instance,consumer) REFERENCES ex_event_consumers(instance,id))',
+    )
+    _schema=_schema_v6+(
+        'CREATE TABLE ex_withdrawal_settings (instance TEXT PRIMARY KEY REFERENCES ex_instances(id), settings TEXT NOT NULL)',
+        'CREATE TABLE ex_withdrawals (instance TEXT NOT NULL, operation TEXT NOT NULL, approved TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, inputs TEXT, reserved_units INTEGER NOT NULL DEFAULT 0, raw TEXT, fee INTEGER, change_position INTEGER, mapping TEXT, txid TEXT, wtxid TEXT, submission TEXT, PRIMARY KEY(instance,operation), FOREIGN KEY(instance,operation) REFERENCES ex_financial_ops(instance,id))',
+        'CREATE TABLE ex_input_reservations (genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, instance TEXT NOT NULL, operation TEXT NOT NULL, PRIMARY KEY(genesis,txid,vout), FOREIGN KEY(instance,operation) REFERENCES ex_withdrawals(instance,operation))',
+        'CREATE TABLE ex_withdrawal_history (sequence INTEGER PRIMARY KEY, instance TEXT NOT NULL, operation TEXT NOT NULL, previous TEXT, current TEXT NOT NULL, timestamp INTEGER NOT NULL, FOREIGN KEY(instance,operation) REFERENCES ex_withdrawals(instance,operation))',
     )
     def __init__(self,path):
         self._lock=threading.RLock();self._closed=False;self._db=None
@@ -114,7 +130,7 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -139,6 +155,10 @@ class SQLiteExchangeStore:
                 elif version==5:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v5}:raise CompatibilityError(5009)
                     for statement in self._schema[len(self._schema_v5):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==6:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v6}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v6):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
@@ -562,6 +582,121 @@ class SQLiteExchangeStore:
             if db.execute('UPDATE ex_event_delivery SET acknowledged=1 WHERE instance=? AND consumer=? AND event=?',(instance,consumer,event)).rowcount!=1:raise FinancialSafetyError(8009)
             outstanding=db.execute('SELECT 1 FROM ex_event_consumers c LEFT JOIN ex_event_delivery d ON c.instance=d.instance AND c.id=d.consumer AND d.event=? WHERE c.instance=? AND (d.acknowledged IS NULL OR d.acknowledged=0) LIMIT 1',(event,instance)).fetchone()
             if outstanding is None:db.execute('UPDATE ex_deposit_events SET acknowledged=1 WHERE instance=? AND id=?',(instance,event))
+
+    @staticmethod
+    def _withdrawal_row(db,instance,operation):
+        row=db.execute('SELECT operation,approved,state,owner,inputs,reserved_units,raw,fee,change_position,mapping,txid,wtxid,submission FROM ex_withdrawals WHERE instance=? AND operation=?',(instance,operation)).fetchone()
+        if row is None:return None
+        result=dict(zip(('operation_id','approved','state','owner','inputs','reserved_units','raw','fee','change_position','mapping','txid','wtxid','submission'),row))
+        for name in ('approved','inputs','mapping'):result[name]=None if result[name] is None else json.loads(result[name])
+        return result
+
+    def withdrawal(self,instance,operation):
+        with self._atomic() as db:return self._withdrawal_row(db,instance,operation)
+
+    @staticmethod
+    def _withdrawal_history(db,instance,operation,previous,current):
+        db.execute('INSERT INTO ex_withdrawal_history(instance,operation,previous,current,timestamp) VALUES (?,?,?,?,?)',(instance,operation,previous,current,int(time.time())))
+
+    @staticmethod
+    def _withdrawal_owner(row,claim,expected):
+        if type(claim) is not OperationClaim or row is None or row['operation_id']!=claim.operation_id or row['state'] not in expected or row['owner']!=hashlib.sha256(claim.token.encode()).hexdigest():raise FinancialSafetyError(8009)
+
+    def bind_withdrawal_settings(self,instance,settings):
+        payload=canonical(settings)
+        with self._atomic() as db:
+            old=db.execute('SELECT settings FROM ex_withdrawal_settings WHERE instance=?',(instance,)).fetchone()
+            if old and old[0]!=payload:raise FinancialSafetyError(8009)
+            db.execute('INSERT OR IGNORE INTO ex_withdrawal_settings VALUES (?,?)',(instance,payload))
+
+    def verify_withdrawal_claim(self,row,claim,expected):
+        self._withdrawal_owner(row,claim,expected)
+
+    def authorize_withdrawal(self,instance,operation,approved):
+        payload=canonical(approved)
+        with self._atomic() as db:
+            financial=self._financial_row(db,instance,operation)
+            if financial is None or financial['kind']!='WITHDRAWAL' or financial['state']!='PENDING':raise FinancialSafetyError(8009)
+            prior=self._withdrawal_row(db,instance,operation)
+            if prior:
+                if canonical(prior['approved'])!=payload:raise FinancialSafetyError(8009)
+                return prior
+            db.execute("INSERT INTO ex_withdrawals(instance,operation,approved,state) VALUES (?,?,?,'AUTHORIZED')",(instance,operation,payload))
+            self._withdrawal_history(db,instance,operation,None,'AUTHORIZED')
+            return self._withdrawal_row(db,instance,operation)
+
+    def claim_withdrawal(self,instance,operation):
+        token=uuid.uuid4().hex
+        with self._atomic() as db:
+            if db.execute("UPDATE ex_withdrawals SET state='CLAIMED',owner=? WHERE instance=? AND operation=? AND state='AUTHORIZED'",(hashlib.sha256(token.encode()).hexdigest(),instance,operation)).rowcount!=1:raise FinancialSafetyError(8009)
+            self._withdrawal_history(db,instance,operation,'AUTHORIZED','CLAIMED')
+            return OperationClaim(operation,token)
+
+    def reserve_withdrawal(self,instance,claim,candidates,required,aggregate_limit):
+        if type(required) is not int or required<=0 or type(aggregate_limit) is not int or aggregate_limit<required or type(candidates) is not list or len(candidates)>1000:raise ValidationError(4005)
+        from mercatura.amounts import Amount
+        from mercatura.blockchain.utxo import OutPoint
+        from mercatura.rpc.models import hex_bytes
+        points=set()
+        for candidate in candidates:
+            if type(candidate) is not dict or set(candidate)!=set(('txid','vout','units','script')):raise ValidationError(4005)
+            point=OutPoint(candidate['txid'],candidate['vout']);Amount(candidate['units'])
+            if candidate['units']==0 or point in points or len(hex_bytes(candidate['script'],maximum_bytes=34))!=34:raise ValidationError(4005)
+            points.add(point)
+        with self._atomic() as db:
+            row=self._withdrawal_row(db,instance,claim.operation_id);self._withdrawal_owner(row,claim,('CLAIMED',))
+            if db.execute('SELECT coalesce(sum(reserved_units),0) FROM ex_withdrawals WHERE instance=?',(instance,)).fetchone()[0]+required>aggregate_limit:raise FinancialSafetyError(8007)
+            genesis=row['approved']['genesis'];selected=[];total=0;seen=set()
+            for candidate in sorted(candidates,key=lambda c:(-c['units'],c['txid'],c['vout'])):
+                point=(candidate['txid'],candidate['vout'])
+                if point in seen:raise FinancialSafetyError(8005)
+                seen.add(point)
+                if db.execute('SELECT 1 FROM ex_input_reservations WHERE genesis=? AND txid=? AND vout=?',(genesis,*point)).fetchone():continue
+                selected.append(candidate);total+=candidate['units']
+                if total>=required:break
+            if total<required:raise FinancialSafetyError(8006)
+            for candidate in selected:db.execute('INSERT INTO ex_input_reservations VALUES (?,?,?,?,?)',(genesis,candidate['txid'],candidate['vout'],instance,claim.operation_id))
+            db.execute("UPDATE ex_withdrawals SET state='RESERVED',inputs=?,reserved_units=? WHERE instance=? AND operation=?",(canonical(selected),required,instance,claim.operation_id))
+            self._withdrawal_history(db,instance,claim.operation_id,'CLAIMED','RESERVED')
+            return self._withdrawal_row(db,instance,claim.operation_id)
+
+    def transition_withdrawal(self,instance,claim,expected,current,**updates):
+        allowed={('RESERVED','CONSTRUCTED'),('CONSTRUCTED','FUNDED'),('FUNDED','SIGNED'),('SIGNED','VALIDATED'),('VALIDATED','SUBMISSION_PREPARED'),('SUBMISSION_PREPARED','SUBMITTED'),('SUBMITTED','CONFIRMED'),('RECONCILIATION_REQUIRED','SUBMITTED'),('RECONCILIATION_REQUIRED','CONFIRMED'),('SUBMISSION_PREPARED','CONFIRMED')}
+        if any((state,current) not in allowed for state in expected) or not set(updates)<=set(('raw','fee','change_position','mapping','txid','wtxid','submission')):raise ValidationError(4005)
+        with self._atomic() as db:
+            row=self._withdrawal_row(db,instance,claim.operation_id);self._withdrawal_owner(row,claim,expected)
+            assignments=['state=?'];values=[current]
+            for name,value in updates.items():assignments.append(name+'=?');values.append(canonical(value) if name=='mapping' else value)
+            db.execute('UPDATE ex_withdrawals SET '+','.join(assignments)+' WHERE instance=? AND operation=?',(*values,instance,claim.operation_id))
+            self._withdrawal_history(db,instance,claim.operation_id,row['state'],current)
+            if current in ('SUBMITTED','CONFIRMED'):
+                db.execute("UPDATE ex_financial_ops SET txid=?,network_fee=?,state=? WHERE instance=? AND id=?",(updates.get('txid',row['txid']),updates.get('fee',row['fee']),'SETTLED' if current=='CONFIRMED' else 'PENDING',instance,claim.operation_id))
+            if current=='CONFIRMED':db.execute('UPDATE ex_withdrawals SET reserved_units=0 WHERE instance=? AND operation=?',(instance,claim.operation_id))
+            return self._withdrawal_row(db,instance,claim.operation_id)
+
+    def hold_withdrawal(self,instance,claim):
+        with self._atomic() as db:
+            row=self._withdrawal_row(db,instance,claim.operation_id)
+            self._withdrawal_owner(row,claim,('CLAIMED','RESERVED','CONSTRUCTED','FUNDED','SIGNED','VALIDATED','SUBMISSION_PREPARED','SUBMITTED','CONFIRMED','RECONCILIATION_REQUIRED'))
+            if row['state']!='RECONCILIATION_REQUIRED':
+                db.execute("UPDATE ex_withdrawals SET state='RECONCILIATION_REQUIRED' WHERE instance=? AND operation=?",(instance,claim.operation_id))
+                self._withdrawal_history(db,instance,claim.operation_id,row['state'],'RECONCILIATION_REQUIRED')
+            db.execute("UPDATE ex_financial_ops SET state='RECONCILIATION_REQUIRED' WHERE instance=? AND id=?",(instance,claim.operation_id))
+
+    def cancel_withdrawal(self,instance,claim):
+        with self._atomic() as db:
+            row=self._withdrawal_row(db,instance,claim.operation_id)
+            self._withdrawal_owner(row,claim,('CLAIMED','RESERVED','CONSTRUCTED','FUNDED','SIGNED','VALIDATED'))
+            if row['submission'] is not None:raise FinancialSafetyError(8008)
+            db.execute("UPDATE ex_withdrawals SET state='CANCELLED',reserved_units=0 WHERE instance=? AND operation=?",(instance,claim.operation_id))
+            db.execute('DELETE FROM ex_input_reservations WHERE instance=? AND operation=?',(instance,claim.operation_id))
+            db.execute("UPDATE ex_financial_ops SET state='CANCELLED' WHERE instance=? AND id=?",(instance,claim.operation_id))
+            self._withdrawal_history(db,instance,claim.operation_id,row['state'],'CANCELLED')
+
+    def accounting_gate(self,instance,alias):
+        with self._atomic() as db:
+            row=db.execute('SELECT status,report FROM ex_accounting_gates WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            return None if row is None else dict(status=row[0],report=json.loads(row[1]))
 
     def close(self):
         with self._lock:

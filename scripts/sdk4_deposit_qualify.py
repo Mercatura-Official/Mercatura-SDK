@@ -13,7 +13,7 @@ from mercatura.events import SQLiteEventStore
 from mercatura.exchange import Exchange,ExchangeIdentity,SQLiteExchangeStore,WalletRegistry,AddressAllocator,AddressPolicy,DepositMonitor
 
 
-def main(*,qualify_settlement=False,qualify_accounting=False):
+def main(*,qualify_settlement=False,qualify_accounting=False,qualify_withdrawals=False):
     with isolated_core(maximum_retries=2,mercaweave=True) as (rpc,cli),tempfile.TemporaryDirectory(prefix='sdk44-') as directory:
         root=Path(directory)
         with SQLiteExchangeStore(root/'exchange') as store,SubmissionJournal(root/'journal') as journal:
@@ -118,6 +118,78 @@ def main(*,qualify_settlement=False,qualify_accounting=False):
                     assert all(not r['eligible'] for r in store.settlements('fixture','deposit'))
                     assert all(r['eligible'] for r in eligible_first())
                     print('PASS: actual 23/24/25 confirmations, amount tiers/minimum exactness, two-block reorganization across settlement and accounting suspension/recovery')
+                    if qualify_withdrawals:
+                        from mercatura.exchange import AccountingService,WithdrawalService,WithdrawalLimits
+                        from mercatura.errors import TransportError,ExecutionState
+                        accounting=AccountingService(engine)
+                        class TwoApprovers:
+                            policy_id='fixture-verified-approvals-v1'
+                            minimum_approvers=2
+                            def approvers(self,details,evidence):
+                                try:details['units']=1
+                                except TypeError:pass
+                                else:raise AssertionError('approval adapter could mutate payout')
+                                return tuple(evidence or ())
+                        service=WithdrawalService(registry,accounting=accounting,limits=WithdrawalLimits(Amount(200),Amount(500)),approval_policy=TwoApprovers())
+                        limits=FeeLimits(Amount(100),FeeRate(10,1))
+                        try:service.authorize('unauthorized',wallet_alias='deposit',destination=mining,amount=Amount(100),fee_limits=limits)
+                        except FinancialSafetyError:pass
+                        else:raise AssertionError('withdrawal authorized without explicit permission')
+                        try:service.authorize('insufficient-approval',wallet_alias='deposit',destination=mining,amount=Amount(100),fee_limits=limits,approval_evidence=('one',),authorize=True)
+                        except FinancialSafetyError:pass
+                        else:raise AssertionError('multi-person approval count bypassed')
+                        def authorize_withdraw(op,recipient):
+                            return service.authorize(op,wallet_alias='deposit',destination=recipient,amount=Amount(100),fee_limits=limits,approval_evidence=('verified-a','verified-b'),authorize=True)
+                        def prepare_withdraw(op,recipient):
+                            authorize_withdraw(op,recipient)
+                            claim=service.claim(op);service.reserve(claim);service.construct(claim)
+                            service.fund(claim,rate=FeeRate(1,1000),authorize=True)
+                            service.sign(claim,authorize=True);service.validate(claim)
+                            row=store.withdrawal('fixture',op)
+                            assert row['state']=='VALIDATED' and row['raw'] and row['txid'] and row['wtxid'] and len(row['mapping'])==1
+                            return claim
+                        first_claim=prepare_withdraw('withdraw-standard',mining)
+                        first_submission=service.broadcast(first_claim,authorize=True)
+                        assert first_submission.state=='SUBMITTED'
+                        block=cli('generatetoaddress','1',mining.text)[0]
+                        assert service.reconcile(first_claim).state=='CONFIRMED'
+                        recipient=sender.receive(operation_id='withdraw-grouped-recipient',mercaweave=True,authorize=True)
+                        grouped_claim=prepare_withdraw('withdraw-grouped',recipient)
+                        assert service.broadcast(grouped_claim,authorize=True).state=='SUBMITTED'
+                        cli('generatetoaddress','1',mining.text)
+                        assert service.reconcile(grouped_claim).state=='CONFIRMED'
+                        # Signed but never submitted: owner may cancel with intact pre-send proof.
+                        cancelled=prepare_withdraw('withdraw-cancel',mining)
+                        assert service.cancel(cancelled,authorize=True).state=='CANCELLED'
+                        ambiguous=prepare_withdraw('withdraw-lost',mining)
+                        original=rpc.transport.request;attempts=[0]
+                        def lose_send_reply(payload,*args,**kwargs):
+                            import json
+                            response=original(payload,*args,**kwargs)
+                            if json.loads(payload).get('method')=='sendrawtransaction':
+                                attempts[0]+=1
+                                raise TransportError(1005,execution_state=ExecutionState.AMBIGUOUS)
+                            return response
+                        rpc.transport.request=lose_send_reply
+                        try:
+                            try:service.broadcast(ambiguous,authorize=True)
+                            except TransportError:pass
+                            else:raise AssertionError('lost broadcast reply was accepted')
+                        finally:rpc.transport.request=original
+                        assert attempts[0]==1 and store.withdrawal('fixture','withdraw-lost')['state']=='RECONCILIATION_REQUIRED'
+                        try:service.cancel(ambiguous,authorize=True)
+                        except FinancialSafetyError:pass
+                        else:raise AssertionError('ambiguous withdrawal was cancelled')
+                        assert service.reconcile(ambiguous).state=='SUBMITTED'
+                        final_block=cli('generatetoaddress','1',mining.text)[0]
+                        assert service.reconcile(ambiguous).state=='CONFIRMED'
+                        cli('invalidateblock',final_block)
+                        assert service.reconcile(ambiguous).state=='RECONCILIATION_REQUIRED'
+                        cli('reconsiderblock',final_block)
+                        assert service.reconcile(ambiguous).state=='CONFIRMED'
+                        assert accounting.reconcile().ready
+                        assert len([op for op in store.financial_operations('fixture','deposit') if op['txid']])==3
+                        print('PASS: actual Standard PQ/MercaWeave withdrawals, external multi-person approval contract, exact input/fund reservations, signed evidence/output mapping, pre-send cancellation, one ambiguous send, reconciliation and reorg without recreation')
                     if qualify_accounting:
                         from mercatura.exchange import AccountingService
                         accounting=AccountingService(engine)

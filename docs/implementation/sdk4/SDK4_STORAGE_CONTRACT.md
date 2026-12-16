@@ -107,3 +107,20 @@ is released only after every registered consumer acknowledges. Registering anoth
 consumer reopens retained delivery obligations. SQL state changes and acknowledgement
 are local atomic operations, never atomic with an external ledger. No automatic
 balance correction, external credit retry or financial reversal is implemented.
+
+## Schema 7: authorized withdrawal claims and reservations
+
+Schema 6 migrates explicitly to add immutable instance withdrawal settings, approved
+withdrawal lifecycles, globally unique genesis/outpoint reservations and append-only
+state history. Owner tokens are hashed; compare/update requires the same claim and
+expected state. No automatic lease expiry, owner adoption or input release exists.
+Reservation selection and aggregate exposure checks commit atomically. SQL uniqueness
+prevents competing input claims. Approved details bind wallet/node/network, amount,
+recipient, change anchor, fee limits and authenticated external approval references.
+
+Signed bytes, txid/wtxid and exact recipient-vout mapping persist before submission.
+SUBMISSION_PREPARED precedes SDK3 journal preparation/send. Missing completion never
+proves non-execution. Ambiguity retains claims, inputs and evidence. Only known
+pre-submission cancellation releases input reservations. Confirmation releases pending
+fund exposure but retains original input ownership for reorganization safety. Core
+presence reconciliation advances the same operation, never creates another payment.

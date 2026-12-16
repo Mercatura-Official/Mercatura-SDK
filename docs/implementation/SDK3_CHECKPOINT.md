@@ -45,9 +45,18 @@ hashes, pinned Core HEAD, tracked-file integrity and binary hashes passed.
 Wheel inventory expanded to ten files and checked; build qualification disposition
 updated for the explicit package inventory. No runtime dependency additions.
 
-Next: SDK3.3, consult SDK_MONETARY_SPECIFICATION.md, monetary-v1.json and the
-monetary reference validator. Preserve historical artifacts; do not reread index.
+## SDK3.3 evidence
 
-Section 28 execution checkpoint: remaining execution budget is insufficient to
-implement and qualify SDK3.3 safely in this run. No design, Core or security
-blocker is asserted. Resume at SDK3.3; no acceptance gates are waived.
+SDK3.2 checkpoint: edcf1b7a9900ac253e90577ccf0b69fff21fcf2c, synchronized.
+SDK3.3 implements Amount/SignedAmount, exact RPC decoding, rational FeeRate,
+FeeSize/FeeQuote, checked Balance/accounting, FeeLimits and bounded historical
+aggregation. All 183 permanent monetary vectors exercised through production
+code; 3 new unit tests with subtests, 15 accumulated tests passed. Wheel inventory
+11 files passed. All 110 historical hashes and unchanged historical validator
+inputs verified; reuse SDK3.2's 3840 passing checks under revised owner policy.
+Pinned Core, tracked files and binary hashes passed. No runtime dependencies.
+
+Containing SDK3.3 commit is checkpoint after verified push equality. Cumulative
+SDK3 planning progress: 12%; overall estimate 16.2%. Next: SDK3.4 structured errors.
+Owner revision: continue immediately after each checkpoint; resource stops must
+identify a genuine observable limitation, not anticipated next-subphase effort.

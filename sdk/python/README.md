@@ -4,8 +4,9 @@ Distribution: `mercatura-sdk`. Import: `mercatura`. Requires Python 3.10+.
 Original SDK code is MIT licensed. There are no third-party runtime dependencies.
 
 The root exports `mercatura.__version__`. SDK3.2 adds `mercatura.network`
-with explicit network profiles and immutable protocol constants. RPC, financial
-and cryptographic interfaces are not yet implemented. Importing requires no Core installation,
+with explicit network profiles and immutable protocol constants. SDK3.3 adds exact monetary
+arithmetic in `mercatura.amounts`. RPC and cryptographic interfaces are not yet
+implemented. Importing requires no Core installation,
 credentials or native library, and starts no connections or background workers.
 
 Root `VERSION` is the authoritative distribution version; Setuptools normalizes
@@ -31,3 +32,7 @@ MercaHash V2 and mining-stress genesis configurations with consistent activation
 settings. Unsupported activation overrides are rejected. Policy defaults remain
 separate from consensus constants in `PROTOCOL`. The isolated SDK node uses
 explicit port 29776; the protocol regtest RPC default remains 27773.
+
+`Amount(123)` means 123 base units; `Amount.parse("1.23")` is explicit MCA
+parsing. RPC parsing is separate and preserves exact decimal tokens. `FeeLimits`
+requires explicit absolute and rational rate limits; no spending defaults exist.

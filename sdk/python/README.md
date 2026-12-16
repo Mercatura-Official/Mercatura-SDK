@@ -3,8 +3,9 @@
 Distribution: `mercatura-sdk`. Import: `mercatura`. Requires Python 3.10+.
 Original SDK code is MIT licensed. There are no third-party runtime dependencies.
 
-SDK3.1 exports `mercatura.__version__` only. RPC, financial and cryptographic
-interfaces are not yet implemented. Importing requires no Core installation,
+The root exports `mercatura.__version__`. SDK3.2 adds `mercatura.network`
+with explicit network profiles and immutable protocol constants. RPC, financial
+and cryptographic interfaces are not yet implemented. Importing requires no Core installation,
 credentials or native library, and starts no connections or background workers.
 
 Root `VERSION` is the authoritative distribution version; Setuptools normalizes
@@ -21,3 +22,12 @@ With the qualified build artifact available in a local wheelhouse:
 
 Run these commands from the repository root. Build tools are development-only.
 No stable release or cross-platform qualification is claimed.
+
+Select profiles with `network_parameters("regtest")`; there is no default network.
+`verify_identity` checks supplied RPC chain and genesis evidence; it makes no RPC
+calls and does not establish synchronization or financial readiness. Custom signet
+profiles require exact challenge evidence. Regtest supports the pinned default,
+MercaHash V2 and mining-stress genesis configurations with consistent activation
+settings. Unsupported activation overrides are rejected. Policy defaults remain
+separate from consensus constants in `PROTOCOL`. The isolated SDK node uses
+explicit port 29776; the protocol regtest RPC default remains 27773.

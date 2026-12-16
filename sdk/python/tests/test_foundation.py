@@ -50,6 +50,7 @@ os.getenv = forbidden
 os.environ.__class__.__getitem__ = forbidden
 threading.Thread.start = forbidden
 import mercatura
+import mercatura.network
 assert mercatura.__version__ == '1.0.0.dev0'
 assert threading.active_count() == before
 '''

@@ -5,8 +5,9 @@ Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 
 SDK3.1 completed: b15ede8a71e60e6640b5dff3fbaaa81b51c97295. Push succeeded
 and remote main equality was verified both before and after server restart.
-SDK3 progress: 3%; estimated overall roadmap progress: 15.3%.
-SDK3.2 audit begun; no production implementation. SDK3.3–SDK3.16 not started.
+SDK3.2 local acceptance gates passed; the containing SDK3.2 commit becomes the
+completed checkpoint after verified remote main equality. SDK3.3–SDK3.16 remain
+unimplemented. Cumulative SDK3 weight after synchronization: 7% (overall 15.7%).
 
 SDK3.1 evidence (2026-12-15):
 
@@ -30,18 +31,23 @@ SDK3.1 evidence (2026-12-15):
 - Temporary logs and build tools: /tmp/mercatura-sdk3-audit and
   /tmp/mercatura-sdk3-build. No daemon started; .regtest untouched.
 
-Resume by checking git status/log and remote checkpoint before SDK3.2. Do not
-repeat the specification index read; consult PROTOCOL_CONSTANTS.json and
-SDK_PROTOCOL_SPECIFICATION.md for SDK3.2.
+## SDK3.2 evidence
 
-## Execution stop and resume
+Immutable Network and NetworkParameters profiles, recursively immutable generated
+protocol reference, explicit identity verification, canonical genesis bytes,
+custom signet challenge verification/message-start derivation, supported regtest
+profiles, activation predicates and bounded capacity calculations implemented.
+Consensus and policy namespaces remain distinct. No consensus engine implemented.
 
-Stopped under work-order section 28: insufficient remaining execution budget to
-implement and qualify the next numbered subphase safely. No specification or
-Core defect is asserted. No acceptance requirement is waived.
+Eight new network unit tests; full suite 12 passed. Generation drift check passed.
+All 16 historical validators passed (3,840 checks, zero failures); all 110 baseline
+hashes, pinned Core HEAD, tracked-file integrity and binary hashes passed.
+Wheel inventory expanded to ten files and checked; build qualification disposition
+updated for the explicit package inventory. No runtime dependency additions.
 
-SDK3.2 audit read SDK_PROTOCOL_SPECIFICATION.md and PROTOCOL_CONSTANTS.json.
-All four default genesis hashes have 64 hex characters. Still required: complete
-SDK3.2 implementation, custom-identity verification, protocol version evidence,
-activation/capacity boundaries, parity tests and all mandatory repository gates.
-Continue from SDK3.2 using these authoritative files; do not restart SDK3.1.
+Next: SDK3.3, consult SDK_MONETARY_SPECIFICATION.md, monetary-v1.json and the
+monetary reference validator. Preserve historical artifacts; do not reread index.
+
+Section 28 execution checkpoint: remaining execution budget is insufficient to
+implement and qualify SDK3.3 safely in this run. No design, Core or security
+blocker is asserted. Resume at SDK3.3; no acceptance gates are waived.

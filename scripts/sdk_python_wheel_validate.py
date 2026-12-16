@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Check the SDK3.1 wheel allowlist; revise when qualified APIs are added."""
+"""Check the SDK3.2 wheel allowlist; revise when qualified APIs are added."""
 import email
 import pathlib
 import sys
@@ -11,7 +11,8 @@ def validate(path):
     with zipfile.ZipFile(path) as wheel:
         names = wheel.namelist()
         prefix = "mercatura_sdk-1.0.0.dev0.dist-info/"
-        expected = {"mercatura/__init__.py", "mercatura/_version.py", "mercatura/py.typed"}
+        expected = {"mercatura/__init__.py", "mercatura/_version.py", "mercatura/py.typed",
+                    "mercatura/network/__init__.py", "mercatura/network/_reference.py"}
         expected.update(prefix + name for name in
                         ("METADATA", "WHEEL", "top_level.txt", "RECORD", "licenses/LICENSE"))
         if len(names) != len(expected) or set(names) != expected:

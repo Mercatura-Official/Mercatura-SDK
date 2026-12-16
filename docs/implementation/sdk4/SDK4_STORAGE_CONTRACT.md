@@ -64,3 +64,15 @@ Allocation/request caps are 100000/200000 per instance, respectively. Backup pla
 persisted before Core backup and cannot change during recovery. Financial crediting
 is not implemented by these records. Remote mutation and local persistence remain
 non-atomic, requiring explicit label-based reconciliation rather than retries.
+
+## Schema 4: deposit recognition
+
+Explicit schema-3 migration adds monitor policy/status/scan checkpoints, output-level
+deposits and notification outbox. Each deposit has a unique genesis/txid/vout key;
+allocation, alias, amount and coinbase identity cannot change on observation updates.
+Deposit insert/update and outbox insert commit atomically or roll back together,
+including resource-cap failures. Repeated identical observations create no new event.
+Changed status creates a durable unique event identifier. Customer allocation foreign
+keys preserve ownership. Monitor state is held RECONCILING before external polling
+and RECONCILIATION_REQUIRED on failure; completed bounded scans retain their digest
+and cursor. Notifications are durable before delivery, without distributed atomicity.

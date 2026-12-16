@@ -16,11 +16,12 @@ the explicit 24-confirmation supersession without changing SDK2 artifacts.
 
 SDK4.1 complete and synchronized at 0178b76851657ea5985ef9cce20b76f8fdbc930f.
 SDK4.2 complete and synchronized at 0ba3a86a4921c4fa2947bc7d12108d6cf9d1db42.
-SDK4.3 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
+SDK4.3 complete and synchronized at 9f7442c56a270af0b1a35b7fd265dfa4e80a2b9f.
+SDK4.4 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
 identities, local operation claims and SDK3-backed read-only observations. No financial
 operation is enabled in foundation. Subsequent phases not started. No SDK5 work.
 
-Verified SDK4 progress: 8%; overall SDK: 25.64%. Count progress only after each required
+Verified SDK4 progress: 13%; overall SDK: 26.04%. Count progress only after each required
 test/audit/commit/push/equality gate passes. Mandatory full historical reruns at
 SDK4.8/.14/.17/.18 and whenever relevant inputs/environment change. Accumulated units,
 historical hashes and Core integrity at every numbered boundary. Preserve medium
@@ -131,3 +132,41 @@ issued-range backup/recovery and operational limits. SDK5 not started.
 Containing commit is accepted only after push and origin equality. Then SDK4.3 is
 13% cumulative SDK4 / 26.04% overall. Immediately proceed to SDK4.4 deposit detection
 with durable output identity, historical recovery and fail-closed monitoring.
+
+
+## SDK4.4 qualification complete locally
+
+Schema 4 and DepositMonitor implement durable genesis/txid/vout recognition, exact
+amounts, retained customer allocation linkage and an atomic notification outbox over
+SDK3 durable RPC polling. Confirmation/active-chain checks, conflict/replacement
+metadata, UNKNOWN vs absence distinction, bounded catch-up/revisit checkpoints,
+pruning/synchronization/recovery gates, duplicate suppression and conservative monitor
+status are implemented. Pool assignment changes trigger a bounded history revisit.
+No external ledger credit or financial mutation is performed. Current qualified
+history starts at genesis; nonzero/pruned starts fail closed rather than inventing
+allocation birth-height evidence. Documented caps: 4096 SDK3 tracked wallet txs,
+2048 recent headers, 128 exchange events/history revisit txs per call, 10000 outputs
+per transaction, 100000 deposits and 4096 pending notifications. Cap failure suspends
+monitoring and preserves records for reconciliation.
+
+106 accumulated source tests and 106 fresh isolated-wheel tests passed. Four new
+deposit units cover output identity/exactness/status deduplication, actual SQL outbox
+fault rollback, monitor policy/reopen/suspension and schema-3 migration preservation.
+Schema-2 migration fixture adjusted to remove all later tables before replaying its
+migration; no historical source change. Live isolated Core passed mixed Standard PQ/
+MercaWeave multi-output deposits, mempool detection, repeated address payments,
+confirmation loss/reconsideration, injected read-only UNKNOWN status, held readiness,
+durable reopen and downtime recovery. An initial fixture idle connection failed after
+mining; fixture now uses the already-qualified bounded read-only retry setting of 2.
+Controlled financial mutations still never retry. Final live fixture passed and
+cleaned only its own temporary resources.
+
+Exact wheel inventory 38 files; zero runtime dependencies; 7 pins / 494 RECORD files /
+21 licenses reverified. Restricted-build MEDIUM controls retained. All 110 historical
+hashes, unchanged historical inputs, Core source/binaries and SDK3 139-file snapshot
+passed; unchanged 3840-check historical result reused. Reviewed current diff and
+role-specific MercaWeave monitoring guide. No SDK5, Core or frozen SDK2 changes.
+
+Containing commit awaits push/equality. Once synchronized: SDK4.4 cumulative 20%,
+overall 26.60%. Immediately continue SDK4.5 confirmation/settlement eligibility,
+24-confirmation default and exact minimum/tier/coinbase distinctions.

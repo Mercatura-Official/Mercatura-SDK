@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Deposit output identity and polling recovery on an owned isolated Core fixture."""
+from pathlib import Path
+import tempfile
+from sdk_core_model_qualify import isolated_core
+from mercatura.addresses import Address
+from mercatura.amounts import Amount,FeeLimits,FeeRate
+from mercatura.errors import CoreRPCError,FinancialSafetyError
+from mercatura.transactions import SubmissionJournal,TransactionClient,TransactionOutput
+from mercatura.wallet import WalletClient
+from mercatura.events import SQLiteEventStore
+from mercatura.exchange import Exchange,ExchangeIdentity,SQLiteExchangeStore,WalletRegistry,AddressAllocator,AddressPolicy,DepositMonitor
+
+
+def main():
+    with isolated_core(maximum_retries=2,mercaweave=True) as (rpc,cli),tempfile.TemporaryDirectory(prefix='sdk44-') as directory:
+        root=Path(directory)
+        with SQLiteExchangeStore(root/'exchange') as store,SubmissionJournal(root/'journal') as journal:
+            exchange=Exchange(ExchangeIdentity('fixture',rpc.endpoint.network),store,rpc,node_id='node')
+            registry=WalletRegistry(exchange,journal)
+            registry.create('deposit44',operation_id='create-deposit',authorize=True)
+            registry.create('sender44',operation_id='create-sender',authorize=True)
+            cli('generatetoaddress','1',Address(rpc.endpoint.network,2,bytes(32)).text)
+            wallet=WalletClient(rpc.for_wallet('deposit44'),journal)
+            anchor=wallet.receive(operation_id='anchor44',authorize=True)
+            registry.register('deposit','deposit44',anchor,roles=('deposit','hot'),authorize=True)
+            allocator=AddressAllocator(registry)
+            def allocate(customer,policy):return allocator.allocate(customer,'deposit',policy=policy,operation_id=customer,backup_path=str(root/(customer+'.dat')),authorize=True)
+            standard=allocate('standard',AddressPolicy.STANDARD_PQ)
+            grouped=allocate('grouped',AddressPolicy.MERCAWEAVE)
+            sender=WalletClient(rpc.for_wallet('sender44'),journal)
+            mining=sender.receive(operation_id='sender-address',authorize=True)
+            change=sender.receive(operation_id='sender-change',authorize=True)
+            cli('generatetoaddress','101',mining.text,rpc_timeout=600)
+            tx=TransactionClient(sender.rpc,journal);limits=FeeLimits(Amount(10000),FeeRate(10,1))
+            def send(outputs,op):
+                raw=tx.construct((),tuple(TransactionOutput(address,Amount(units)) for address,units in outputs))
+                funded=tx.fund(raw,change=change,rate=FeeRate(1,1000),limits=limits,operation_id=op+'-fund',authorize=True,add_inputs=True)
+                signed=tx.sign(funded.transaction.raw,limits=limits,operation_id=op+'-sign',authorize=True)
+                return tx.broadcast(signed.transaction.raw,limits=limits,operation_id=op+'-submit',authorize=True).value
+            identity=DepositMonitor.event_identity(registry,'deposit')
+            with SQLiteEventStore(root/'events',identity) as events:
+                monitor=DepositMonitor(registry,'deposit',events)
+                def catch_up():
+                    for _ in range(20):
+                        result=monitor.poll()
+                        if result['status']=='READY':return
+                    raise AssertionError('monitor did not finish bounded catch-up')
+                first=send(((standard.address,100),(grouped.address,200)),'first')
+                catch_up();deposits=store.deposits('fixture','deposit')
+                assert len(deposits)==2 and sum(d['units'] for d in deposits)==300
+                assert all(d['observation']['status']=='UNCONFIRMED' for d in deposits)
+                event_count=len(store.deposit_events('fixture',1000));catch_up()
+                assert len(store.deposit_events('fixture',1000))==event_count
+                block=cli('generatetoaddress','1',mining.text)[0];catch_up()
+                assert all(d['observation']['confirmations']==1 for d in store.deposits('fixture','deposit'))
+                cli('invalidateblock',block);catch_up()
+                assert all(d['observation']['confirmations']==0 for d in store.deposits('fixture','deposit'))
+                cli('reconsiderblock',block);catch_up()
+                # Core status loss is UNKNOWN, not confirmed absence or permission to credit.
+                original=monitor.rpc.call
+                def missing(method,params=None,**kwargs):
+                    if method=='gettransaction' and params[0]==first:raise CoreRPCError(-5)
+                    return original(method,params,**kwargs)
+                monitor.rpc.call=missing;monitor.poller.rpc=monitor.rpc
+                try:
+                    try:monitor.poll()
+                    except FinancialSafetyError:pass
+                    else:raise AssertionError('unknown transaction did not suspend recognition')
+                finally:monitor.rpc.call=original
+                assert store.monitor('fixture','deposit')['status']=='RECONCILIATION_REQUIRED'
+                assert all(d['observation']['status']=='UNKNOWN' for d in store.deposits('fixture','deposit'))
+                catch_up()
+                # Repeated payment to the permanent address while the monitor is stopped.
+                monitor.close()
+                send(((standard.address,123),),'later')
+                cli('generatetoaddress','2',mining.text,rpc_timeout=600)
+            with SQLiteEventStore(root/'events',identity) as events:
+                monitor=DepositMonitor(registry,'deposit',events);catch_up()
+                assert len(store.deposits('fixture','deposit'))==3
+                assert sum(d['units'] for d in store.deposits('fixture','deposit'))==423
+                assert all(d['observation']['confirmations']>0 for d in store.deposits('fixture','deposit'))
+        print('PASS: live Standard PQ/MercaWeave multi-output deposits, exact identities, duplicate suppression, confirmation loss, unknown status suspension, durable reopen and downtime recovery')
+
+
+if __name__=='__main__':main()

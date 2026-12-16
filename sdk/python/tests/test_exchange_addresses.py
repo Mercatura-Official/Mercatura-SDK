@@ -82,7 +82,7 @@ class ExchangeAddressTests(unittest.TestCase):
             path=Path(d)/'exchange'
             with SQLiteExchangeStore(path) as store:self.bind(store)
             with sqlite3.connect(path) as db:
-                for table in ('ex_customer_addresses','ex_allocation_requests','ex_allocations'):db.execute('DROP TABLE '+table)
+                for statement in reversed(SQLiteExchangeStore._schema[len(SQLiteExchangeStore._schema_v2):]):db.execute('DROP TABLE '+statement.split()[2])
                 db.execute('PRAGMA user_version=2')
             with SQLiteExchangeStore(path) as store:
                 self.bind(store)

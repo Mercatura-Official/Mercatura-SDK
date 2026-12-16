@@ -37,7 +37,7 @@
       "id": "SDK4.3",
       "title": "Deposit address allocation",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
@@ -46,14 +46,23 @@
         "SDK4_3_PACKAGE_QUALIFICATION.json",
         "docs/exchange/ADDRESSES.md",
         "SDK4_STORAGE_CONTRACT.md"
-      ]
+      ],
+      "commit": "9f7442c56a270af0b1a35b7fd265dfa4e80a2b9f"
     },
     {
       "id": "SDK4.4",
       "title": "Deposit detection and monitoring",
       "weight": 7,
-      "status": "NOT_STARTED",
-      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.5",
@@ -278,7 +287,7 @@
     {
       "id": "SDK4.3.A",
       "source_line": 232,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -291,7 +300,7 @@
     {
       "id": "SDK4.3.B",
       "source_line": 234,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -304,7 +313,7 @@
     {
       "id": "SDK4.3.C",
       "source_line": 236,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -317,7 +326,7 @@
     {
       "id": "SDK4.3.D",
       "source_line": 238,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -330,7 +339,7 @@
     {
       "id": "SDK4.3.E",
       "source_line": 240,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -343,7 +352,7 @@
     {
       "id": "SDK4.3.F",
       "source_line": 242,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -356,7 +365,7 @@
     {
       "id": "SDK4.3.G",
       "source_line": 244,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -369,7 +378,7 @@
     {
       "id": "SDK4.3.H",
       "source_line": 246,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -382,7 +391,7 @@
     {
       "id": "SDK4.3.I",
       "source_line": 248,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -395,7 +404,7 @@
     {
       "id": "SDK4.3.J",
       "source_line": 250,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -408,7 +417,7 @@
     {
       "id": "SDK4.3.K",
       "source_line": 252,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -421,7 +430,7 @@
     {
       "id": "SDK4.3.L",
       "source_line": 254,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -434,7 +443,7 @@
     {
       "id": "SDK4.3.M",
       "source_line": 256,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/addresses.py",
         "sdk/python/tests/test_exchange_addresses.py",
@@ -447,72 +456,184 @@
     {
       "id": "SDK4.4.A",
       "source_line": 270,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.B",
       "source_line": 272,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.C",
       "source_line": 274,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.D",
       "source_line": 276,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.E",
       "source_line": 278,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.F",
       "source_line": 280,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.G",
       "source_line": 282,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.H",
       "source_line": 284,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.I",
       "source_line": 286,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.J",
       "source_line": 288,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.K",
       "source_line": 290,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.L",
       "source_line": 292,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.M",
       "source_line": 294,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.4.N",
       "source_line": 296,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/deposits.py",
+        "sdk/python/tests/test_exchange_deposits.py",
+        "scripts/sdk4_deposit_qualify.py",
+        "SDK4_4_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/DEPOSITS.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.5.A",

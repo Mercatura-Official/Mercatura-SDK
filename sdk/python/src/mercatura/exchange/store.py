@@ -15,7 +15,7 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=3
+SCHEMA_VERSION=4
 
 
 class ExchangeStore(Protocol):
@@ -37,6 +37,13 @@ class ExchangeStore(Protocol):
     def associate_allocation(self,instance,allocation,address,script,groups):...
     def plan_allocation_backup(self,instance,allocation,plan):...
     def finish_allocation(self,instance,allocation,backup):...
+    def assigned_scripts(self,instance,alias):...
+    def bind_monitor(self,instance,alias,policy):...
+    def monitor(self,instance,alias):...
+    def update_monitor(self,instance,alias,**kwargs):...
+    def recognize_deposit(self,instance,alias,allocation,txid,vout,units,coinbase,observation):...
+    def deposits(self,instance,alias,txid=None):...
+    def deposit_events(self,instance,limit=100):...
     def close(self):...
 
 
@@ -50,10 +57,15 @@ class SQLiteExchangeStore:
     _schema_v2=_schema_v1+(
         'CREATE TABLE ex_wallets (instance TEXT NOT NULL, alias TEXT NOT NULL, node TEXT NOT NULL, wallet TEXT NOT NULL, anchor TEXT NOT NULL, roles TEXT NOT NULL, custody TEXT NOT NULL, endpoint TEXT NOT NULL, backup TEXT, PRIMARY KEY(instance,alias), UNIQUE(endpoint,wallet), FOREIGN KEY(instance,node) REFERENCES ex_nodes(instance,node))',
     )
-    _schema=_schema_v2+(
+    _schema_v3=_schema_v2+(
         'CREATE TABLE ex_allocations (instance TEXT NOT NULL, id TEXT NOT NULL, alias TEXT NOT NULL, customer TEXT, policy TEXT NOT NULL, label TEXT NOT NULL, state TEXT NOT NULL, genesis TEXT NOT NULL, script TEXT, address TEXT, groups TEXT, backup TEXT, PRIMARY KEY(instance,id), UNIQUE(genesis,script), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))',
         'CREATE TABLE ex_allocation_requests (instance TEXT NOT NULL, id TEXT NOT NULL, details TEXT NOT NULL, target TEXT, PRIMARY KEY(instance,id), FOREIGN KEY(instance,target) REFERENCES ex_allocations(instance,id))',
         'CREATE TABLE ex_customer_addresses (instance TEXT NOT NULL, customer TEXT NOT NULL, allocation TEXT NOT NULL, PRIMARY KEY(instance,customer), FOREIGN KEY(instance,allocation) REFERENCES ex_allocations(instance,id))',
+    )
+    _schema=_schema_v3+(
+        'CREATE TABLE ex_monitors (instance TEXT NOT NULL, alias TEXT NOT NULL, policy TEXT NOT NULL, status TEXT NOT NULL, tip TEXT, scan_digest TEXT, scan_after TEXT NOT NULL, PRIMARY KEY(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))',
+        'CREATE TABLE ex_deposits (instance TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, alias TEXT NOT NULL, allocation TEXT NOT NULL, units INTEGER NOT NULL, coinbase INTEGER NOT NULL, observation TEXT NOT NULL, PRIMARY KEY(genesis,txid,vout), FOREIGN KEY(instance,allocation) REFERENCES ex_allocations(instance,id))',
+        'CREATE TABLE ex_deposit_events (id TEXT PRIMARY KEY, instance TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL, acknowledged INTEGER NOT NULL DEFAULT 0, FOREIGN KEY(genesis,txid,vout) REFERENCES ex_deposits(genesis,txid,vout))',
     )
     def __init__(self,path):
         self._lock=threading.RLock();self._closed=False;self._db=None
@@ -77,7 +89,7 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,2,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -90,6 +102,10 @@ class SQLiteExchangeStore:
                 elif version==2:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v2}:raise CompatibilityError(5009)
                     for statement in self._schema[len(self._schema_v2):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==3:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v3}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v3):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
@@ -292,6 +308,62 @@ class SQLiteExchangeStore:
                 if old['backup']!=plan:raise FinancialSafetyError(8009)
                 return
             db.execute('UPDATE ex_allocations SET backup=? WHERE instance=? AND id=?',(canonical(plan),instance,allocation))
+
+    def assigned_scripts(self,instance,alias):
+        with self._atomic() as db:
+            return tuple(dict(id=r[0],customer=r[1],script=r[2],state=r[3]) for r in db.execute('SELECT id,customer,script,state FROM ex_allocations WHERE instance=? AND alias=? AND customer IS NOT NULL AND script IS NOT NULL ORDER BY id',(instance,alias)))
+
+    def bind_monitor(self,instance,alias,policy):
+        payload=canonical(policy)
+        with self._atomic() as db:
+            row=db.execute('SELECT policy FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            if row and row[0]!=payload:raise FinancialSafetyError(8009)
+            db.execute("INSERT OR IGNORE INTO ex_monitors VALUES (?,?,?,'RECONCILING',NULL,NULL,'')",(instance,alias,payload))
+
+    def monitor(self,instance,alias):
+        with self._atomic() as db:
+            row=db.execute('SELECT status,tip,scan_digest,scan_after FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            if row is None:raise CompatibilityError(5009)
+            return dict(zip(('status','tip','scan_digest','scan_after'),row))
+
+    def update_monitor(self,instance,alias,*,status,tip=None,scan_digest=None,scan_after=''):
+        if status not in ('READY','RECONCILING','RECONCILIATION_REQUIRED'):raise ValidationError(4005)
+        with self._atomic() as db:
+            if db.execute('UPDATE ex_monitors SET status=?,tip=?,scan_digest=?,scan_after=? WHERE instance=? AND alias=?',(status,tip,scan_digest,scan_after,instance,alias)).rowcount!=1:raise CompatibilityError(5009)
+
+    def recognize_deposit(self,instance,alias,allocation,txid,vout,units,coinbase,observation):
+        from mercatura.rpc.models import hash_identifier
+        from mercatura.amounts import Amount
+        hash_identifier(txid);Amount(units)
+        if type(vout) is not int or not 0<=vout<=100000 or type(coinbase) is not bool:raise ValidationError(4005)
+        payload=canonical(observation)
+        with self._atomic() as db:
+            owner=self._allocation_row(db,instance,allocation)
+            if owner is None or owner['alias']!=alias or owner['customer'] is None:raise CompatibilityError(5001)
+            genesis=owner['genesis']
+            prior=db.execute('SELECT instance,alias,allocation,units,coinbase,observation FROM ex_deposits WHERE genesis=? AND txid=? AND vout=?',(genesis,txid,vout)).fetchone()
+            immutable=(instance,alias,allocation,units,int(coinbase))
+            if prior is not None:
+                if prior[:5]!=immutable:raise FinancialSafetyError(8009)
+                if prior[5]==payload:return
+                db.execute('UPDATE ex_deposits SET observation=? WHERE genesis=? AND txid=? AND vout=?',(payload,genesis,txid,vout));kind='DEPOSIT_STATUS_CHANGED'
+            else:
+                if db.execute('SELECT count(*) FROM ex_deposits WHERE instance=?',(instance,)).fetchone()[0]>=100000:raise ResourceError(9011)
+                db.execute('INSERT INTO ex_deposits VALUES (?,?,?,?,?,?,?,?,?)',(instance,genesis,txid,vout,alias,allocation,units,int(coinbase),payload));kind='DEPOSIT_DETECTED'
+            if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=4096:raise ResourceError(9011)
+            event=dict(genesis=genesis,txid=txid,vout=vout,allocation=allocation,customer=owner['customer'],units=units,coinbase=coinbase,observation=observation)
+            db.execute('INSERT INTO ex_deposit_events(id,instance,genesis,txid,vout,kind,payload) VALUES (?,?,?,?,?,?,?)',(uuid.uuid4().hex,instance,genesis,txid,vout,kind,canonical(event)))
+
+    def deposits(self,instance,alias,txid=None):
+        with self._atomic() as db:
+            rows=db.execute('SELECT genesis,txid,vout,allocation,units,coinbase,observation FROM ex_deposits WHERE instance=? AND alias=?'+(' AND txid=?' if txid is not None else '')+' ORDER BY txid,vout LIMIT 100001',(instance,alias,*(() if txid is None else (txid,)))).fetchall()
+            if len(rows)>100000:raise ResourceError(9011)
+            return tuple(dict(genesis=r[0],txid=r[1],vout=r[2],allocation=r[3],units=r[4],coinbase=bool(r[5]),observation=json.loads(r[6])) for r in rows)
+
+    def deposit_events(self,instance,limit=100):
+        if type(limit) is not int or not 1<=limit<=1000:raise ValidationError(4005)
+        with self._atomic() as db:
+            return tuple(dict(event_id=r[0],kind=r[1],payload=json.loads(r[2])) for r in db.execute('SELECT id,kind,payload FROM ex_deposit_events WHERE instance=? AND acknowledged=0 ORDER BY rowid LIMIT ?',(instance,limit)))
 
     def close(self):
         with self._lock:

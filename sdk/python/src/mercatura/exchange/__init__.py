@@ -55,3 +55,6 @@ __all__+=['WalletRegistry','WalletHealth','ExchangeBalances','UnlockPolicy','Bac
 
 from .addresses import AddressPolicy,AddressAllocation,AddressAllocator
 __all__+=['AddressPolicy','AddressAllocation','AddressAllocator']
+
+from .deposits import DepositMonitor
+__all__+=['DepositMonitor']

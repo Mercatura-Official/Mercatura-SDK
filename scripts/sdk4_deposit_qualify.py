@@ -13,7 +13,7 @@ from mercatura.events import SQLiteEventStore
 from mercatura.exchange import Exchange,ExchangeIdentity,SQLiteExchangeStore,WalletRegistry,AddressAllocator,AddressPolicy,DepositMonitor
 
 
-def main(*,qualify_settlement=False):
+def main(*,qualify_settlement=False,qualify_accounting=False):
     with isolated_core(maximum_retries=2,mercaweave=True) as (rpc,cli),tempfile.TemporaryDirectory(prefix='sdk44-') as directory:
         root=Path(directory)
         with SQLiteExchangeStore(root/'exchange') as store,SubmissionJournal(root/'journal') as journal:
@@ -118,6 +118,48 @@ def main(*,qualify_settlement=False):
                     assert all(not r['eligible'] for r in store.settlements('fixture','deposit'))
                     assert all(r['eligible'] for r in eligible_first())
                     print('PASS: actual 23/24/25 confirmations, amount tiers/minimum exactness, two-block reorganization across settlement and accounting suspension/recovery')
+                    if qualify_accounting:
+                        from mercatura.exchange import AccountingService
+                        accounting=AccountingService(engine)
+                        report=accounting.reconcile()
+                        assert report.ready and report.value['actual_wallet_units']==423 and report.value['difference_units']==0
+                        assert '"customer":' not in report.to_json()
+                        deposit=next(d for d in store.deposits('fixture','deposit') if d['units']==100)
+                        request=accounting.request_credit(first,deposit['vout'],operation_id='credit-live',authorize=True)
+                        assert accounting.request_credit(first,deposit['vout'],operation_id='credit-live-alias',authorize=True).operation_id==request.operation_id
+                        accounting.subscribe('fixture-ledger');accounting.subscribe('fixture-audit')
+                        # Explicit synthetic external consumer: it stores the request ID before effects.
+                        customer_ledger={}
+                        def accept(event):
+                            if event['kind']=='CREDIT_REQUESTED':
+                                details=event['payload'];customer_ledger.setdefault(details['operation_id'],details['units'])
+                        delivery=accounting.events('fixture-ledger',1000)
+                        for event in delivery:accept(event)
+                        for event in accounting.events('fixture-ledger',1000):accept(event)
+                        assert sum(customer_ledger.values())==100
+                        receipt=accounting.record_credit_receipt('credit-live',receipt_id='fixture-external-receipt',amount=Amount(100),authorize=True)
+                        assert receipt.state=='SETTLED'
+                        for event in delivery:accounting.acknowledge('fixture-ledger',event['event_id'])
+                        assert accounting.events('fixture-ledger')==()
+                        for event in accounting.events('fixture-audit',1000):accounting.acknowledge('fixture-audit',event['event_id'])
+                        cli('invalidateblock',boundary)
+                        accounting.reconcile()
+                        op=next(op for op in store.financial_operations('fixture','deposit') if op['kind']=='DEPOSIT_CREDIT')
+                        assert op['state']=='RECONCILIATION_REQUIRED' and op['receipt']['units']==100
+                        assert sum(customer_ledger.values())==100  # No assumed recovery of external funds.
+                        cli('reconsiderblock',boundary)
+                        assert accounting.reconcile().ready
+                        assert store.financial_operations('fixture','deposit')[0]['state']=='RECONCILIATION_REQUIRED'
+                        # An unallocated, owned anchor payment is an unexpected flow, never an adjustment.
+                        send(((anchor,10),),'unexpected')
+                        cli('generatetoaddress','1',mining.text)
+                        held=accounting.reconcile()
+                        assert not held.ready and held.value['difference_units']==10 and held.value['unexpected_count']==1
+                        try:accounting.request_credit(first,deposit['vout'],operation_id='forbidden-new-credit',authorize=True)
+                        except FinancialSafetyError:pass
+                        else:raise AssertionError('discrepancy permitted credit request')
+                        assert sum(customer_ledger.values())==100
+                        print('PASS: live Core balance/history reconciliation, unique credit request, explicit synthetic idempotent consumer/receipt, independent acknowledgements, credited-deposit reorg hold and unexpected-flow suspension')
         print('PASS: live Standard PQ/MercaWeave multi-output deposits, exact identities, duplicate suppression, confirmation loss, unknown status suspension, durable reopen and downtime recovery')
 
 

@@ -15,7 +15,7 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=5
+SCHEMA_VERSION=6
 
 
 class ExchangeStore(Protocol):
@@ -48,6 +48,15 @@ class ExchangeStore(Protocol):
     def record_settlements(self,instance,alias,evaluations,tip):...
     def settlements(self,instance,alias):...
     def suspend_settlements(self,instance,alias):...
+    def financial_reversal_receipt(self,instance,operation,receipt):...
+    def financial_operations(self,instance,alias):...
+    def record_financial_operation(self,instance,alias,operation,kind,details,customer_charge=0):...
+    def credit_request(self,instance,alias,operation,deposit,details):...
+    def financial_receipt(self,instance,operation,receipt,*,reconciliation_ready=False):...
+    def record_accounting_report(self,instance,alias,report):...
+    def subscribe_accounting(self,instance,consumer):...
+    def accounting_events(self,instance,consumer,limit=100):...
+    def acknowledge_accounting(self,instance,consumer,event):...
     def close(self):...
 
 
@@ -71,9 +80,17 @@ class SQLiteExchangeStore:
         'CREATE TABLE ex_deposits (instance TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, alias TEXT NOT NULL, allocation TEXT NOT NULL, units INTEGER NOT NULL, coinbase INTEGER NOT NULL, observation TEXT NOT NULL, PRIMARY KEY(genesis,txid,vout), FOREIGN KEY(instance,allocation) REFERENCES ex_allocations(instance,id))',
         'CREATE TABLE ex_deposit_events (id TEXT PRIMARY KEY, instance TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL, acknowledged INTEGER NOT NULL DEFAULT 0, FOREIGN KEY(genesis,txid,vout) REFERENCES ex_deposits(genesis,txid,vout))',
     )
-    _schema=_schema_v4+(
+    _schema_v5=_schema_v4+(
         'CREATE TABLE ex_settlement_policies (instance TEXT NOT NULL, alias TEXT NOT NULL, policy TEXT NOT NULL, PRIMARY KEY(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_monitors(instance,alias))',
         'CREATE TABLE ex_settlements (instance TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, evaluation TEXT NOT NULL, tip TEXT, PRIMARY KEY(instance,genesis,txid,vout), FOREIGN KEY(genesis,txid,vout) REFERENCES ex_deposits(genesis,txid,vout))',
+    )
+    _schema=_schema_v5+(
+        'CREATE TABLE ex_financial_ops (instance TEXT NOT NULL, id TEXT NOT NULL, alias TEXT NOT NULL, kind TEXT NOT NULL, details TEXT NOT NULL, state TEXT NOT NULL, receipt TEXT, txid TEXT, network_fee INTEGER NOT NULL DEFAULT 0, customer_charge INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(instance,id), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))',
+        'CREATE TABLE ex_credit_requests (instance TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, operation TEXT NOT NULL, PRIMARY KEY(genesis,txid,vout), FOREIGN KEY(instance,operation) REFERENCES ex_financial_ops(instance,id), FOREIGN KEY(genesis,txid,vout) REFERENCES ex_deposits(genesis,txid,vout))',
+        'CREATE TABLE ex_credit_aliases (instance TEXT NOT NULL, id TEXT NOT NULL, operation TEXT NOT NULL, PRIMARY KEY(instance,id), FOREIGN KEY(instance,operation) REFERENCES ex_financial_ops(instance,id))',
+        'CREATE TABLE ex_accounting_gates (instance TEXT NOT NULL, alias TEXT NOT NULL, status TEXT NOT NULL, report TEXT NOT NULL, PRIMARY KEY(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))',
+        'CREATE TABLE ex_event_consumers (instance TEXT NOT NULL REFERENCES ex_instances(id), id TEXT NOT NULL, PRIMARY KEY(instance,id))',
+        'CREATE TABLE ex_event_delivery (instance TEXT NOT NULL, consumer TEXT NOT NULL, event TEXT NOT NULL REFERENCES ex_deposit_events(id), acknowledged INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(instance,consumer,event), FOREIGN KEY(instance,consumer) REFERENCES ex_event_consumers(instance,id))',
     )
     def __init__(self,path):
         self._lock=threading.RLock();self._closed=False;self._db=None
@@ -97,7 +114,7 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -118,6 +135,10 @@ class SQLiteExchangeStore:
                 elif version==4:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v4}:raise CompatibilityError(5009)
                     for statement in self._schema[len(self._schema_v4):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==5:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v5}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v5):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
@@ -423,6 +444,124 @@ class SQLiteExchangeStore:
         for row in rows:
             evaluation=json.loads(row[0]);evaluation.update(state='SUSPENDED',eligible=False)
             with self._atomic() as db:self._settlement(db,instance,alias,evaluation,None)
+
+    @staticmethod
+    def _financial_row(db,instance,operation):
+        row=db.execute('SELECT id,alias,kind,details,state,receipt,txid,network_fee,customer_charge FROM ex_financial_ops WHERE instance=? AND id=?',(instance,operation)).fetchone()
+        if row is None:return None
+        return dict(operation_id=row[0],alias=row[1],kind=row[2],details=json.loads(row[3]),state=row[4],receipt=None if row[5] is None else json.loads(row[5]),txid=row[6],network_fee=row[7],customer_charge=row[8])
+
+    def financial_operations(self,instance,alias):
+        with self._atomic() as db:
+            return tuple(self._financial_row(db,instance,row[0]) for row in db.execute('SELECT id FROM ex_financial_ops WHERE instance=? AND alias=? ORDER BY id',(instance,alias)).fetchall())
+
+    def record_financial_operation(self,instance,alias,operation,kind,details,customer_charge=0):
+        identifier(operation);payload=canonical(details)
+        if kind not in ('DEPOSIT_CREDIT','WITHDRAWAL'):raise ValidationError(4005)
+        with self._atomic() as db:
+            old=self._financial_row(db,instance,operation)
+            if old:
+                if old['alias']!=alias or old['kind']!=kind or canonical(old['details'])!=payload or old['customer_charge']!=customer_charge:raise FinancialSafetyError(8009)
+                return old
+            if db.execute('SELECT 1 FROM ex_credit_aliases WHERE instance=? AND id=?',(instance,operation)).fetchone():raise FinancialSafetyError(8009)
+            if db.execute('SELECT count(*) FROM ex_financial_ops WHERE instance=?',(instance,)).fetchone()[0]>=100000:raise ResourceError(9011)
+            db.execute("INSERT INTO ex_financial_ops(instance,id,alias,kind,details,state,customer_charge) VALUES (?,?,?,?,?,'PENDING',?)",(instance,operation,alias,kind,payload,customer_charge))
+            return self._financial_row(db,instance,operation)
+
+    def credit_request(self,instance,alias,operation,deposit,details):
+        identifier(operation)
+        with self._atomic() as db:
+            genesis,txid,vout=(deposit[k] for k in ('genesis','txid','vout'))
+            existing_alias=db.execute('SELECT operation FROM ex_credit_aliases WHERE instance=? AND id=?',(instance,operation)).fetchone()
+            old_credit=db.execute('SELECT operation FROM ex_credit_requests WHERE genesis=? AND txid=? AND vout=?',(genesis,txid,vout)).fetchone()
+            if existing_alias and (not old_credit or old_credit[0]!=existing_alias[0]):raise FinancialSafetyError(8009)
+            if old_credit:
+                old=self._financial_row(db,instance,old_credit[0])
+                if old is None or old['alias']!=alias or canonical(old['details'])!=canonical(details):raise FinancialSafetyError(8009)
+                occupied=self._financial_row(db,instance,operation)
+                if occupied and occupied['operation_id']!=old_credit[0]:raise FinancialSafetyError(8009)
+                db.execute('INSERT OR IGNORE INTO ex_credit_aliases VALUES (?,?,?)',(instance,operation,old_credit[0]))
+                return old
+            if self._financial_row(db,instance,operation) is not None:raise FinancialSafetyError(8009)
+            policy=db.execute('SELECT evaluation FROM ex_settlements WHERE instance=? AND genesis=? AND txid=? AND vout=?',(instance,genesis,txid,vout)).fetchone()
+            monitor=db.execute('SELECT status FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            gate=db.execute('SELECT status FROM ex_accounting_gates WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            if not policy or json.loads(policy[0]).get('eligible') is not True or monitor!=('READY',) or gate!=('READY',):raise FinancialSafetyError(8011)
+            if db.execute('SELECT count(*) FROM ex_financial_ops WHERE instance=?',(instance,)).fetchone()[0]>=100000:raise ResourceError(9011)
+            if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=4096:raise ResourceError(9011)
+            db.execute("INSERT INTO ex_financial_ops(instance,id,alias,kind,details,state) VALUES (?,?,?,'DEPOSIT_CREDIT',?,'PENDING')",(instance,operation,alias,canonical(details)))
+            db.execute('INSERT INTO ex_credit_requests VALUES (?,?,?,?,?)',(instance,genesis,txid,vout,operation))
+            db.execute('INSERT INTO ex_credit_aliases VALUES (?,?,?)',(instance,operation,operation))
+            db.execute("INSERT INTO ex_deposit_events(id,instance,genesis,txid,vout,kind,payload) VALUES (?,?,?,?,?,'CREDIT_REQUESTED',?)",(uuid.uuid4().hex,instance,genesis,txid,vout,canonical(dict(operation_id=operation,**details))))
+            return self._financial_row(db,instance,operation)
+
+    def financial_receipt(self,instance,operation,receipt,*,reconciliation_ready=False):
+        payload=canonical(receipt)
+        with self._atomic() as db:
+            alias=db.execute('SELECT operation FROM ex_credit_aliases WHERE instance=? AND id=?',(instance,operation)).fetchone()
+            operation=alias[0] if alias else operation
+            old=self._financial_row(db,instance,operation)
+            if old is None or old['kind']!='DEPOSIT_CREDIT':raise FinancialSafetyError(8009)
+            if old['receipt'] is not None:
+                if canonical({k:v for k,v in old['receipt'].items() if k!='reversal'})!=payload:raise FinancialSafetyError(8009)
+                return old
+            if receipt['units']!=old['details']['units']:raise FinancialSafetyError(8006)
+            gate=db.execute('SELECT status FROM ex_accounting_gates WHERE instance=? AND alias=?',(instance,old['alias'])).fetchone()
+            d=old['details'];eligibility=db.execute('SELECT evaluation FROM ex_settlements WHERE instance=? AND genesis=? AND txid=? AND vout=?',(instance,d['genesis'],d['txid'],d['vout'])).fetchone()
+            monitor=db.execute('SELECT status FROM ex_monitors WHERE instance=? AND alias=?',(instance,old['alias'])).fetchone()
+            state='SETTLED' if reconciliation_ready is True and monitor==('READY',) and gate==('READY',) and eligibility and json.loads(eligibility[0])['eligible'] and old['state']=='PENDING' else 'RECONCILIATION_REQUIRED'
+            db.execute('UPDATE ex_financial_ops SET receipt=?,state=? WHERE instance=? AND id=?',(payload,state,instance,operation))
+            return self._financial_row(db,instance,operation)
+
+    def financial_reversal_receipt(self,instance,operation,receipt):
+        payload=canonical(receipt)
+        with self._atomic() as db:
+            alias=db.execute('SELECT operation FROM ex_credit_aliases WHERE instance=? AND id=?',(instance,operation)).fetchone()
+            operation=alias[0] if alias else operation
+            old=self._financial_row(db,instance,operation)
+            if old is None or old['kind']!='DEPOSIT_CREDIT' or old['receipt'] is None:raise FinancialSafetyError(8009)
+            if receipt['units']!=old['details']['units']:raise FinancialSafetyError(8006)
+            if 'reversal' in old['receipt']:
+                if canonical(old['receipt']['reversal'])!=payload:raise FinancialSafetyError(8009)
+                return old
+            db.execute("UPDATE ex_financial_ops SET receipt=?,state='REVERSED' WHERE instance=? AND id=?",(canonical(dict(old['receipt'],reversal=receipt)),instance,operation))
+            return self._financial_row(db,instance,operation)
+
+    def record_accounting_report(self,instance,alias,report):
+        payload=canonical(report);status=report['status']
+        if status not in ('READY','RECONCILIATION_REQUIRED'):raise ValidationError(4005)
+        with self._atomic() as db:
+            db.execute('INSERT INTO ex_accounting_gates VALUES (?,?,?,?) ON CONFLICT(instance,alias) DO UPDATE SET status=excluded.status,report=excluded.report',(instance,alias,status,payload))
+            if status!='READY':db.execute("UPDATE ex_financial_ops SET state='RECONCILIATION_REQUIRED' WHERE instance=? AND alias=? AND state IN ('PENDING','SETTLED')",(instance,alias))
+            # Previously credited funds are never assumed recoverable after eligibility loss.
+            for row in db.execute("SELECT f.id,f.details,s.evaluation FROM ex_financial_ops f JOIN ex_credit_requests c ON f.instance=c.instance AND f.id=c.operation JOIN ex_settlements s ON c.instance=s.instance AND c.genesis=s.genesis AND c.txid=s.txid AND c.vout=s.vout WHERE f.instance=? AND f.alias=? AND f.state!='REVERSED'",(instance,alias)).fetchall():
+                if not json.loads(row[2])['eligible']:db.execute("UPDATE ex_financial_ops SET state='RECONCILIATION_REQUIRED' WHERE instance=? AND id=?",(instance,row[0]))
+
+    def subscribe_accounting(self,instance,consumer):
+        identifier(consumer)
+        with self._atomic() as db:
+            if db.execute('SELECT 1 FROM ex_event_consumers WHERE instance=? AND id=?',(instance,consumer)).fetchone():return
+            if db.execute('SELECT count(*) FROM ex_event_consumers WHERE instance=?',(instance,)).fetchone()[0]>=1000:raise ResourceError(9011)
+            db.execute('INSERT INTO ex_event_consumers VALUES (?,?)',(instance,consumer))
+            db.execute('UPDATE ex_deposit_events SET acknowledged=0 WHERE instance=?',(instance,))
+
+    def accounting_events(self,instance,consumer,limit=100):
+        if type(limit) is not int or not 1<=limit<=1000:raise ValidationError(4005)
+        with self._atomic() as db:
+            if not db.execute('SELECT 1 FROM ex_event_consumers WHERE instance=? AND id=?',(instance,consumer)).fetchone():raise CompatibilityError(5009)
+            rows=db.execute('SELECT e.id,e.kind,e.payload FROM ex_deposit_events e LEFT JOIN ex_event_delivery d ON e.instance=d.instance AND e.id=d.event AND d.consumer=? WHERE e.instance=? AND (d.acknowledged IS NULL OR d.acknowledged=0) ORDER BY e.rowid LIMIT ?',(consumer,instance,limit)).fetchall()
+            events=[]
+            for row in rows:
+                replay=db.execute('SELECT 1 FROM ex_event_delivery WHERE instance=? AND consumer=? AND event=?',(instance,consumer,row[0])).fetchone() is not None
+                db.execute('INSERT OR IGNORE INTO ex_event_delivery(instance,consumer,event) VALUES (?,?,?)',(instance,consumer,row[0]))
+                events.append(dict(event_id=row[0],kind=row[1],payload=json.loads(row[2]),replay=replay))
+            return tuple(events)
+
+    def acknowledge_accounting(self,instance,consumer,event):
+        with self._atomic() as db:
+            if db.execute('UPDATE ex_event_delivery SET acknowledged=1 WHERE instance=? AND consumer=? AND event=?',(instance,consumer,event)).rowcount!=1:raise FinancialSafetyError(8009)
+            outstanding=db.execute('SELECT 1 FROM ex_event_consumers c LEFT JOIN ex_event_delivery d ON c.instance=d.instance AND c.id=d.consumer AND d.event=? WHERE c.instance=? AND (d.acknowledged IS NULL OR d.acknowledged=0) LIMIT 1',(event,instance)).fetchone()
+            if outstanding is None:db.execute('UPDATE ex_deposit_events SET acknowledged=1 WHERE instance=? AND id=?',(instance,event))
 
     def close(self):
         with self._lock:

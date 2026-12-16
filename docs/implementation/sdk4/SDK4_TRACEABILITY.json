@@ -69,7 +69,7 @@
       "id": "SDK4.5",
       "title": "Confirmation and settlement policy",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
@@ -79,14 +79,23 @@
         "SDK4_5_PACKAGE_QUALIFICATION.json",
         "docs/exchange/SETTLEMENT.md",
         "SDK4_STORAGE_CONTRACT.md"
-      ]
+      ],
+      "commit": "0321ef60721b3bf466c88455c1129a13d21fd540"
     },
     {
       "id": "SDK4.6",
       "title": "Exchange accounting and reconciliation",
       "weight": 7,
-      "status": "NOT_STARTED",
-      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.7",
@@ -648,7 +657,7 @@
     {
       "id": "SDK4.5.A",
       "source_line": 308,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -662,7 +671,7 @@
     {
       "id": "SDK4.5.B",
       "source_line": 310,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -676,7 +685,7 @@
     {
       "id": "SDK4.5.C",
       "source_line": 312,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -690,7 +699,7 @@
     {
       "id": "SDK4.5.D",
       "source_line": 314,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -704,7 +713,7 @@
     {
       "id": "SDK4.5.E",
       "source_line": 316,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -718,7 +727,7 @@
     {
       "id": "SDK4.5.F",
       "source_line": 318,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -732,7 +741,7 @@
     {
       "id": "SDK4.5.G",
       "source_line": 320,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -746,7 +755,7 @@
     {
       "id": "SDK4.5.H",
       "source_line": 322,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -760,7 +769,7 @@
     {
       "id": "SDK4.5.I",
       "source_line": 324,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -774,7 +783,7 @@
     {
       "id": "SDK4.5.J",
       "source_line": 326,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -788,7 +797,7 @@
     {
       "id": "SDK4.5.K",
       "source_line": 328,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -802,7 +811,7 @@
     {
       "id": "SDK4.5.L",
       "source_line": 330,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -816,7 +825,7 @@
     {
       "id": "SDK4.5.M",
       "source_line": 332,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/settlement.py",
         "sdk/python/tests/test_exchange_settlement.py",
@@ -830,77 +839,197 @@
     {
       "id": "SDK4.6.A",
       "source_line": 346,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.B",
       "source_line": 348,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.C",
       "source_line": 350,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.D",
       "source_line": 352,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.E",
       "source_line": 354,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.F",
       "source_line": 356,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.G",
       "source_line": 358,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.H",
       "source_line": 360,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.I",
       "source_line": 362,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.J",
       "source_line": 364,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.K",
       "source_line": 366,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.L",
       "source_line": 368,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.M",
       "source_line": 370,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.N",
       "source_line": 372,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.6.O",
       "source_line": 374,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/accounting.py",
+        "sdk/python/tests/test_exchange_accounting.py",
+        "scripts/sdk4_accounting_qualify.py",
+        "SDK4_6_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/ACCOUNTING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.7.A",

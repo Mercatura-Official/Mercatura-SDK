@@ -89,3 +89,21 @@ causes effective queries to return SUSPENDED/eligible=false, even if full outbox
 backpressure prevents an individual durable notification transition. The global
 durable monitor gate closes before suspension notifications are attempted. Such
 backpressure requires reconciliation and never authorizes external crediting.
+
+## Schema 6: integration accounting and delivery
+
+Schema 5 migrates explicitly to add immutable financial operations, unique deposit
+credit requests and operation aliases, accounting gates, event consumers and delivery
+acknowledgements. Credit request insertion, uniqueness associations and notification
+commit atomically. A deposit cannot gain a second credit request across operation IDs;
+aliases preserve the original identity. Pending/settled/reversed/reconciliation-required
+states and exact original/reversal receipts record external facts without executing
+external mutations. Separate fee/charge columns never change approved deposit amounts.
+Withdrawal records are intents until the later reservation/execution schema qualifies.
+
+Consumer deliveries record stable event IDs before returning them; unacknowledged
+events replay. Each consumer acknowledges independently. Global outbox backpressure
+is released only after every registered consumer acknowledges. Registering another
+consumer reopens retained delivery obligations. SQL state changes and acknowledgement
+are local atomic operations, never atomic with an external ledger. No automatic
+balance correction, external credit retry or financial reversal is implemented.

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "blocker_id": "SDK3-GIT-AUTH-003",
+  "classification": "OPERATIONAL_BLOCKER",
+  "security_severity": "NOT_A_SECURITY_FINDING",
+  "state": "OPEN",
+  "subphase": "SDK3.12 repository checkpoint",
+  "requirements": [
+    "Master work order Section 26: push only git push origin main and verify local/remote equality",
+    "Master work order Section 26: do not begin next subphase until mandatory gate passes",
+    "Master work order Section 28: mandatory acceptance gate cannot be completed"
+  ],
+  "observed_at_utc": "2026-12-16T06:10:50.006465+00:00",
+  "local_implementation_commit": "b301b79270d5300009bd5efb31ac11cfbf4901c4",
+  "remote_main": "aa1196334a73ce4f38e2232396e21d0069d7b5c4",
+  "authorized_remote": "https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK",
+  "evidence": [
+    "Authorized git push origin main failed: could not read Password for HTTPS remote; no terminal authentication device",
+    "Configured credential helper: cache; credential.useHttpPath=true; no askpass configured",
+    "Noninteractive credential fill returned 128 and no available password; credential values were not displayed",
+    "Remote main subsequently verified unchanged at aa11963"
+  ],
+  "passed_qualification": {
+    "accumulated_unit_tests": 72,
+    "installed_wheel_tests": 72,
+    "wheel_inventory_files": 29,
+    "isolated_transaction_scenario": "PASS: Standard PQ raw/PSBT lifecycle, ordered batching/change, two-input MercaWeave raw/PSBT, authorization, submission evidence and reconciliation",
+    "historical_hashes": 110,
+    "historical_checks_reused": 3840,
+    "historical_failures": 0,
+    "pinned_core_source_and_binaries": "UNCHANGED"
+  },
+  "impact": "SDK3.12 code is locally committed and qualified, but its push/equality checkpoint is incomplete. SDK3.13\u201316 have not begun. No SDK4 work.",
+  "progress": {
+    "completed_subphases": "SDK3.1\u2013SDK3.11",
+    "sdk3_weighted_percent": 63,
+    "overall_sdk_weighted_percent": 21.3,
+    "sdk3_percent_after_sdk312_sync": 73
+  },
+  "preservation": "All partial SDK3.12 work preserved and completed into local implementation commit; resumption inventory is SDK3_12_RESUME_INVENTORY.json. No reset, Core modification, external push, force push or credential-file search. Temporary nodes/datadirs removed.",
+  "smallest_corrective_action": "Restore authentication for the existing authorized self-hosted origin using the owner\u2019s trusted credential setup, then push existing commits with git push origin main, verify exact equality and cleanliness, mark this blocker resolved, and resume SDK3.13. Do not send credentials in chat.",
+  "synchronization_limitation": "This blocker record and checkpoint can be committed locally; they cannot be synchronized while the same push authentication remains unavailable."
+}

@@ -6,7 +6,9 @@ Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 SDK3-NET-002 and SDK3-RPC-001 are RESOLVED with verified corrections.
 SDK3.2/SDK3.8 acceptance restored. SDK3.1–SDK3.11 complete and synchronized
 at aa1196334a73ce4f38e2232396e21d0069d7b5c4 (63% SDK3; overall estimate 21.3%).
-SDK3.12 qualified locally; containing implementation commit completes after verified push equality.
+SDK3.12 implementation qualified and committed locally as b301b79; repository checkpoint
+BLOCKED by missing self-hosted HTTPS authentication (SDK3-GIT-AUTH-003).
+Remote main remains aa11963. Weighted completion stays 63% until verified push equality.
 Preserved partial files are inventoried in SDK3_12_RESUME_INVENTORY.json.
 SDK3.13–SDK3.16 not started. Original master order recovered in SDK3_MASTER_WORK_ORDER.md;
 later policy decisions are recorded in SDK3_MAINTAINED_REQUIREMENTS.md.
@@ -365,3 +367,26 @@ Core limitation and SDK4 batching implications documented. Deferred Core wallet
 maturity review and mandatory all-role MercaWeave guide acceptance recorded separately
 from SDK2. Python developer documentation now includes applicable MercaWeave guidance.
 After verified push: SDK3 73%, overall estimate 22.3%. Next SDK3.13 wallet interfaces.
+
+
+## Section 28 stop — SDK3-GIT-AUTH-003
+
+SDK3.12 implementation commit: b301b79270d5300009bd5efb31ac11cfbf4901c4.
+`git push origin main` failed because Git could not obtain an HTTPS password.
+The configured cache helper has no available password and no askpass is configured.
+No credentials were displayed or searched for in unrelated files. Remote main was
+verified unchanged at aa1196334a73ce4f38e2232396e21d0069d7b5c4 after failure.
+Local implementation tree was clean after commit. No security finding is inferred;
+this is a blocking repository-access/acceptance-gate failure.
+
+Section 26 prohibits beginning the next subphase before the push/equality checkpoint
+passes. SDK3.13–16 therefore remain unstarted. Completion is SDK3 63%, overall
+estimate 21.3%; SDK3.12 will raise those to 73%/22.3% only after synchronization.
+The exact evidence, qualification results, preservation and minimal corrective action
+are in SDK3_GIT_AUTH_BLOCKER.json. Restore the existing origin's authentication via
+the owner's trusted credential setup, push these existing commits without rewriting
+history, verify equality, record resolution and immediately resume SDK3.13. No need
+to repeat qualified SDK3.12 tests unless underlying inputs or environment change.
+
+This checkpoint is committed locally. Synchronization itself remains blocked by
+that same unavailable credential; no alternate remote or transport was substituted.

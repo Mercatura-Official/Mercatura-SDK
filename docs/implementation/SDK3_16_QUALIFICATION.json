@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "phase": "SDK3.16",
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "sdk_version": "1.0.0.dev0",
+  "core_version": "1.0.4",
+  "logs": "/tmp/mercatura-sdk3-integrated-h4c0z9_n",
+  "started_at_utc": "2026-12-16T07:00:41Z",
+  "unit_tests": {
+    "run": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "properties": {
+    "generator": "stdlib random.Random(315), deterministic generated properties; not Hypothesis",
+    "properties": 4,
+    "cases_per_property": 1000,
+    "total_property_cases": 4000,
+    "elapsed_seconds": 5.366913787000158,
+    "peak_traced_bytes": 167167,
+    "performance_scope": "1000 combined monetary/fee/address/codec iterations under line tracing and tracemalloc; diagnostic baseline, no performance target"
+  },
+  "integration_scenarios": {
+    "sdk_core_model_qualify": {
+      "status": "PASS",
+      "elapsed_seconds": 3.9485385389998555,
+      "details": null
+    },
+    "sdk_blockchain_qualify": {
+      "status": "PASS",
+      "elapsed_seconds": 3.546843656999954,
+      "details": null
+    },
+    "sdk_address_utxo_qualify": {
+      "status": "PASS",
+      "elapsed_seconds": 43.479549341000165,
+      "details": null
+    },
+    "sdk_transaction_qualify": {
+      "status": "PASS",
+      "elapsed_seconds": 45.72389971799976,
+      "details": null
+    },
+    "sdk_wallet_qualify": {
+      "status": "PASS",
+      "elapsed_seconds": 10.329909448999388,
+      "details": null
+    },
+    "sdk_event_qualify": {
+      "status": "PASS",
+      "elapsed_seconds": 6.912689785000111,
+      "details": {
+        "event_envelope_instances": 40,
+        "checkpoint_instances": 1,
+        "zmq_runtime": "UNAVAILABLE",
+        "abrupt_process_exit": 17
+      }
+    },
+    "sdk_signet_identity_qualify": {
+      "status": "PASS",
+      "elapsed_seconds": 2.3609750010000425,
+      "details": null
+    },
+    "sdk_examples_qualify": {
+      "status": "PASS",
+      "elapsed_seconds": 2.4589345190006497,
+      "details": {
+        "examples": 2,
+        "core_height_before_and_after": 1,
+        "event_first_delivery": 2,
+        "event_replay_after_ack": 0
+      }
+    }
+  },
+  "schemas": {
+    "metaschemas": 21,
+    "error_instances": 124,
+    "method_instances": 7,
+    "typed_live_rpc_result_instances": 7,
+    "event_instances": {
+      "event_envelope_instances": 40,
+      "checkpoint_instances": 1,
+      "zmq_runtime": "UNAVAILABLE",
+      "abrupt_process_exit": 17
+    }
+  },
+  "coverage": {
+    "scope": "Python line coverage in this process across unit, property and all integration scenarios; excludes generated registries, subprocess import audit and native/Core internals; no branch-coverage claim",
+    "executable_lines": 2783,
+    "executed_lines": 2666,
+    "percent": 95.8,
+    "modules": {
+      "sdk/python/src/mercatura/__init__.py": {
+        "executable_lines": 3,
+        "executed_lines": 3,
+        "percent": 100.0
+      },
+      "sdk/python/src/mercatura/_version.py": {
+        "executable_lines": 2,
+        "executed_lines": 2,
+        "percent": 100.0
+      },
+      "sdk/python/src/mercatura/addresses/__init__.py": {
+        "executable_lines": 99,
+        "executed_lines": 98,
+        "percent": 98.99
+      },
+      "sdk/python/src/mercatura/amounts/__init__.py": {
+        "executable_lines": 191,
+        "executed_lines": 185,
+        "percent": 96.86
+      },
+      "sdk/python/src/mercatura/blockchain/__init__.py": {
+        "executable_lines": 170,
+        "executed_lines": 167,
+        "percent": 98.24
+      },
+      "sdk/python/src/mercatura/blockchain/utxo.py": {
+        "executable_lines": 162,
+        "executed_lines": 154,
+        "percent": 95.06
+      },
+      "sdk/python/src/mercatura/errors/__init__.py": {
+        "executable_lines": 74,
+        "executed_lines": 71,
+        "percent": 95.95
+      },
+      "sdk/python/src/mercatura/events/__init__.py": {
+        "executable_lines": 151,
+        "executed_lines": 137,
+        "percent": 90.73
+      },
+      "sdk/python/src/mercatura/events/store.py": {
+        "executable_lines": 144,
+        "executed_lines": 138,
+        "percent": 95.83
+      },
+      "sdk/python/src/mercatura/network/__init__.py": {
+        "executable_lines": 124,
+        "executed_lines": 117,
+        "percent": 94.35
+      },
+      "sdk/python/src/mercatura/rpc/__init__.py": {
+        "executable_lines": 14,
+        "executed_lines": 14,
+        "percent": 100.0
+      },
+      "sdk/python/src/mercatura/rpc/client.py": {
+        "executable_lines": 181,
+        "executed_lines": 174,
+        "percent": 96.13
+      },
+      "sdk/python/src/mercatura/rpc/codec.py": {
+        "executable_lines": 170,
+        "executed_lines": 169,
+        "percent": 99.41
+      },
+      "sdk/python/src/mercatura/rpc/config.py": {
+        "executable_lines": 135,
+        "executed_lines": 132,
+        "percent": 97.78
+      },
+      "sdk/python/src/mercatura/rpc/methods.py": {
+        "executable_lines": 118,
+        "executed_lines": 110,
+        "percent": 93.22
+      },
+      "sdk/python/src/mercatura/rpc/models.py": {
+        "executable_lines": 129,
+        "executed_lines": 126,
+        "percent": 97.67
+      },
+      "sdk/python/src/mercatura/rpc/transport.py": {
+        "executable_lines": 154,
+        "executed_lines": 149,
+        "percent": 96.75
+      },
+      "sdk/python/src/mercatura/transactions/__init__.py": {
+        "executable_lines": 313,
+        "executed_lines": 296,
+        "percent": 94.57
+      },
+      "sdk/python/src/mercatura/transactions/journal.py": {
+        "executable_lines": 116,
+        "executed_lines": 104,
+        "percent": 89.66
+      },
+      "sdk/python/src/mercatura/transactions/models.py": {
+        "executable_lines": 137,
+        "executed_lines": 131,
+        "percent": 95.62
+      },
+      "sdk/python/src/mercatura/transactions/readiness.py": {
+        "executable_lines": 48,
+        "executed_lines": 46,
+        "percent": 95.83
+      },
+      "sdk/python/src/mercatura/wallet/__init__.py": {
+        "executable_lines": 148,
+        "executed_lines": 143,
+        "percent": 96.62
+      }
+    }
+  },
+  "historical": {
+    "passed": 3840,
+    "failed": 0,
+    "suites": {
+      "scripts/sdk_blockchain_validate.py": 145,
+      "scripts/sdk_event_validate.py": 205,
+      "scripts/sdk_exchange_validate.py": 197,
+      "scripts/sdk_language_binding_validate.py": 214,
+      "scripts/sdk_licensing_dependency_validate.py": 286,
+      "scripts/sdk_mercaweave_validate.py": 95,
+      "scripts/sdk_merchant_validate.py": 138,
+      "scripts/sdk_monetary_validate.py": 183,
+      "scripts/sdk_native_crypto_validate.py": 171,
+      "scripts/sdk_protocol_validate.py": 219,
+      "scripts/sdk_rpc_schema_validate.py": 192,
+      "scripts/sdk_rpc_transport_validate.py": 150,
+      "scripts/sdk_security_testing_validate.py": 307,
+      "scripts/sdk_specification_validate.py": 1076,
+      "scripts/sdk_standard_pq_validate.py": 157,
+      "scripts/sdk_wallet_recovery_validate.py": 105
+    },
+    "validator_sha256": {
+      "scripts/sdk_blockchain_validate.py": "375240b72a33102d0daa755dab62bbafed5dd5a3bcb713dacfd0c43381a621e1",
+      "scripts/sdk_event_validate.py": "18199b3379da5439b3bc62995ea75595fe2e1803afdae3fe21a76edf74899d3e",
+      "scripts/sdk_exchange_validate.py": "cde860431aa069b5be9225cc70914ce3a09959d6d37b21aecbcd9ed757ae802d",
+      "scripts/sdk_language_binding_validate.py": "e0388f6c6c734d289a1fc837f6f1f62d71e3dd74b424a0bf8d066829b6ef9552",
+      "scripts/sdk_licensing_dependency_validate.py": "65c975cfec0a7cf2dbd8dece1a0d05dfc1b3d85bfb37984127bd62aeb7ef86f1",
+      "scripts/sdk_mercaweave_validate.py": "47dfbf27abe64681d8fab677338383d31f0357738bd2601a5989454ce7274081",
+      "scripts/sdk_merchant_validate.py": "04234522ff4e76a83eb3f80b41aeb888f8c09512ce8d67c5344a75411bc413ba",
+      "scripts/sdk_monetary_validate.py": "9f2a42f206a92367b96a58df000870ca247aaf8679e81d3b54d09da4d80c8e7b",
+      "scripts/sdk_native_crypto_validate.py": "88c41080f8485944493b3ab35d88c8e0fae1c85b244baeb6b3ca372c64e776db",
+      "scripts/sdk_protocol_validate.py": "8045fdece0892e9326653af70d47506eb8c99fc6d7abca9164d33f034cfa088a",
+      "scripts/sdk_rpc_schema_validate.py": "e9e740661c1c547261e400a54de85f886aac20cb65656c372283903f9081f84d",
+      "scripts/sdk_rpc_transport_validate.py": "e47e3324e028bebeec60ac848303fb567e75ed7af83cb9691098599cb5c99f39",
+      "scripts/sdk_security_testing_validate.py": "f1fd73cb1a8b45977b213d247eb474005a41ffd58017806e9702b7bfaf582d33",
+      "scripts/sdk_specification_validate.py": "1595235a9fe3bc0c349786b5a8fc2a2ba7f505f070149445245b9da35fc57f86",
+      "scripts/sdk_standard_pq_validate.py": "7459bcffafbd6e0d6af8d7d8a5b89cadbb00e91db69870e59e897c385c6c9f3f",
+      "scripts/sdk_wallet_recovery_validate.py": "f98c63bff6bb7b6bc595b0c3d50a4c4390d24713901112bb91676fa612eefa9c"
+    }
+  },
+  "dependencies": {
+    "setuptools": "84.2.1",
+    "jsonschema": "4.26.0",
+    "attrs": "25.4.0",
+    "referencing": "0.37.0",
+    "rpds-py": "0.30.0",
+    "jsonschema-specifications": "2025.9.1",
+    "typing_extensions": "4.15.0"
+  },
+  "dependency_reverification": {
+    "versions": {
+      "setuptools": "84.2.1",
+      "jsonschema": "4.26.0",
+      "attrs": "25.4.0",
+      "referencing": "0.37.0",
+      "jsonschema-specifications": "2025.9.1",
+      "rpds-py": "0.30.0",
+      "typing-extensions": "4.15.0"
+    },
+    "installed_record_files_verified": 494,
+    "license_files_verified": 21,
+    "provenance": "Existing exact hash-pinned qualification records retained; installed RECORD and license digests reverified; no upgrade or new dependency",
+    "runtime_dependencies": [],
+    "security_disposition": "SDK3-BUILD-001 MEDIUM restricted-build disposition retained with exact 32-file wheel allowlist; previous component security/provenance evidence reused for unchanged versions"
+  },
+  "security_and_fault_injection": {
+    "unit_subset_count": 46,
+    "unit_subset_ids": [
+      "test_client.ClientTests.test_verification_readiness_and_wallet_sharing",
+      "test_client.ClientTests.test_mismatch_and_incompatible_version",
+      "test_client.ClientTests.test_readonly_retry_and_reverification",
+      "test_client.ClientTests.test_controlled_financial_submission_has_no_retry",
+      "test_client.ClientTests.test_mutation_unknown_and_batch_safety",
+      "test_client.ClientTests.test_no_protocol_retry_and_cancel",
+      "test_client.ClientTests.test_definitive_cookie_refresh",
+      "test_client.ClientTests.test_closed_socket_cannot_reconnect_without_verification",
+      "test_codec.CodecTests.test_request_vectors",
+      "test_codec.CodecTests.test_response_vectors",
+      "test_codec.CodecTests.test_exact_values",
+      "test_codec.CodecTests.test_batch_vectors",
+      "test_codec.CodecTests.test_preparser_limits_and_utf8",
+      "test_codec.CodecTests.test_unique_concurrent_ids",
+      "test_codec.CodecTests.test_forward_fields_and_secret_redaction",
+      "test_config.ConfigTests.test_defaults_and_wallet_routing",
+      "test_config.ConfigTests.test_endpoint_negative_cases",
+      "test_config.ConfigTests.test_credentials_and_providers",
+      "test_config.ConfigTests.test_cookie_rotation_permissions_and_types",
+      "test_config.ConfigTests.test_tls_verification",
+      "test_events.EventTests.test_restart_replay_callback_failure_and_ack_contiguity",
+      "test_events.EventTests.test_backpressure_does_not_advance_checkpoint",
+      "test_events.EventTests.test_deep_reorg_requires_reconciliation",
+      "test_events.EventTests.test_changed_tip_does_not_publish_partial_observation",
+      "test_events.EventTests.test_storage_failure_does_not_publish_or_advance",
+      "test_signet_identity.SignetIdentityTests.test_correct_default_and_explicit_custom",
+      "test_signet_identity.SignetIdentityTests.test_cross_challenge_rejection",
+      "test_signet_identity.SignetIdentityTests.test_missing_malformed_and_unavailable_fail_closed",
+      "test_signet_identity.SignetIdentityTests.test_reconnect_reverifies_expected_challenge",
+      "test_transactions.TransactionTests.test_exact_wire_hash_and_metrics",
+      "test_transactions.TransactionTests.test_draft_authorization_duplicates_and_network",
+      "test_transactions.TransactionTests.test_durable_ambiguity_blocks_new_operation_after_restart",
+      "test_transactions.TransactionTests.test_journal_claim_is_atomic_and_does_not_log_evidence",
+      "test_transactions.TransactionTests.test_post_execution_read_failure_remains_ambiguous",
+      "test_transactions.TransactionTests.test_missing_readiness_fails_closed",
+      "test_transactions.TransactionTests.test_abrupt_process_exit_preserves_prepared_claim",
+      "test_transport.TransportTests.test_connection_reuse_and_cleanup",
+      "test_transport.TransportTests.test_http_rejections_and_ambiguity",
+      "test_transport.TransportTests.test_response_and_request_limits",
+      "test_transport.TransportTests.test_timeouts_and_cancellation",
+      "test_transport.TransportTests.test_pool_and_concurrency",
+      "test_transport.TransportTests.test_idle_expiry_and_wallet_guard",
+      "test_transport.TransportTests.test_tls_local_private_ca_and_hostname",
+      "test_transport.TransportTests.test_cancellation_and_close_after_submission",
+      "test_wallet.WalletTests.test_explicit_authorization_and_secret_excluded_from_evidence",
+      "test_wallet.WalletTests.test_restore_gate_survives_restart_and_blocks_financial_mutation"
+    ],
+    "included_in_unit_total": true,
+    "live_cases": [
+      "accepted-broadcast reply loss and original transaction reconciliation",
+      "abrupt event-delivery process exit",
+      "live reorganization and threshold loss",
+      "default/custom signet identity verification"
+    ],
+    "included_in_integration_scenarios": true
+  },
+  "packaging": {
+    "wheel_sha256": "da9fc6e0aef06ab7be34baae676f74f4cb874e47ffabc16294531f3c0954572e",
+    "inventory_files": 32,
+    "installed_tests": 88,
+    "install_mode": "new venv, no pip/setuptools/runtime test dependencies, isolated -I outside source tree",
+    "runtime_dependencies": []
+  },
+  "result": "PASS",
+  "completed_at_utc": "2026-12-16T07:03:22Z"
+}

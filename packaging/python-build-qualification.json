@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "SDK3.14 Linux CPython 3.10.12 build only; no third-party SDK runtime dependencies",
+  "scope": "SDK3.16 Linux CPython 3.10.12 build only; no third-party SDK runtime dependencies",
   "artifact": {
     "name": "setuptools",
     "version": "84.2.1",

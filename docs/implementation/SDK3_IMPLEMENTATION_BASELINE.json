@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "scope": "SDK3_VERSIONED_IMPLEMENTATION_SNAPSHOT",
+  "sdk_version": "1.0.0-dev",
+  "distribution_version": "1.0.0.dev0",
+  "historical_sdk_commit": "a774a53994a798c2a8c2775647551bc64cd1f732",
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "semantics": "Validate files from the first containing Git commit by default. Future working-file changes are legitimate; --workspace is an explicit current-state audit. No stable release or Core binary redistribution.",
+  "exclusions": [
+    "This manifest (self-reference)",
+    "Mutable SDK3_CHECKPOINT.md",
+    "Build/install/cache/datadir artifacts",
+    "Core source/binaries outside SDK repository; separately pinned and tested"
+  ],
+  "subphases": {
+    "SDK3.1": {
+      "implementation_commit": "b15ede8a71e60e6640b5dff3fbaaa81b51c97295"
+    },
+    "SDK3.2": {
+      "implementation_commit": "edcf1b7a9900ac253e90577ccf0b69fff21fcf2c"
+    },
+    "SDK3.3": {
+      "implementation_commit": "ce25f6eb0c505f74638b7a1e0a5368ed8d035c1a"
+    },
+    "SDK3.4": {
+      "implementation_commit": "8fc0ed6e8477c182bcfdddc274aa38d1fdec7d60"
+    },
+    "SDK3.5": {
+      "implementation_commit": "7722379c9a133ef567451fa1b911d4211111223f"
+    },
+    "SDK3.6": {
+      "implementation_commit": "38b5c14a4c71fb95495ffba58626f1fc6aedd6f7"
+    },
+    "SDK3.7": {
+      "implementation_commit": "0ef75368c524037126b0a16f077008fd4b6ba6a5"
+    },
+    "SDK3.8": {
+      "implementation_commit": "ca9ca1ba63385fac2916de8406825bd5ddc1cf5b"
+    },
+    "SDK3.9": {
+      "implementation_commit": "bd4556b4ab3760685c1471820faa96a2cc46ccfc"
+    },
+    "SDK3.10": {
+      "implementation_commit": "f32c1593b79280b4f1ac4282933c2b5aaa41db32"
+    },
+    "SDK3.11": {
+      "implementation_commit": "aa1196334a73ce4f38e2232396e21d0069d7b5c4"
+    },
+    "SDK3.12": {
+      "implementation_commit": "b301b79270d5300009bd5efb31ac11cfbf4901c4"
+    },
+    "SDK3.13": {
+      "implementation_commit": "6eb7fb84e51243a4fb6e3d8c1a01b2a70385a550"
+    },
+    "SDK3.14": {
+      "implementation_commit": "7561b4521f2dcd2f14585e17e6faa23f88f821ee"
+    },
+    "SDK3.15": {
+      "implementation_commit": "231c1ca5a69a2cd992d6388e50532ebc644e9ccf"
+    },
+    "SDK3.16": {
+      "implementation_commit_selector": "first commit adding this manifest; SDK3.16 containing commit"
+    }
+  },
+  "files": {
+    ".gitignore": "3230c043f449528e761a8d9c9984147d2ead826282ac603e7d2e7a52a9c74d90",
+    "LICENSE": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc",
+    "README.md": "4565613016142ef989cabc33e0c80c775d5b2dbe80763c122509c06a7974a6d3",
+    "THIRD_PARTY_NOTICES.md": "abef7d4eb041b89ea09dcae4944887bc0a3810853045351fb7095729d76f3650",
+    "VERSION": "9e3b8d80f5ddda660212f445712dd3f71f5b449004f53a269d987da26ae8d7db",
+    "docs/implementation/SDK3_11_BLOCKED_WORKTREE.json": "287d2040c72eaeb8e3fb7fa268fa1a4944cb9ceaf88f8b1cc8f19fdca4c75f5b",
+    "docs/implementation/SDK3_12_RESUME_INVENTORY.json": "9be42aba44cdfe46e4633d288daf883d0856eb4e0396d2524848c13ac1c76b0a",
+    "docs/implementation/SDK3_14_HISTORICAL_VALIDATION.json": "0733b71579e48a5cac57b1e1560cdd4800112fc1c074e1632ae589bc4832410e",
+    "docs/implementation/SDK3_15_QUALIFICATION.json": "b44b53acc2280c84f115738ff79ca1215708cbb51bb9ddc9d2c4dcab6f06afa5",
+    "docs/implementation/SDK3_16_QUALIFICATION.json": "698b8aefc613a9e818cbfb359b82944559a5ea877eb8d93fbff77e4500c0dff8",
+    "docs/implementation/SDK3_BLOCKED_WORKTREE.json": "4cb9174572e485507776cb3c09af1ee6e972e8df71868822e195b41d94e42ce1",
+    "docs/implementation/SDK3_COMPATIBILITY_AUDIT.md": "bc730bcf9f02ede55a0f77cbe61a224f7f2c9a614b4ddd00e533bce086b801ce",
+    "docs/implementation/SDK3_COMPLETION_REPORT.md": "2c6ff320e7b36bcd9e87753fa8ebed22e725d5dd78bf8564ce39f96c6daf4d2e",
+    "docs/implementation/SDK3_GIT_AUTH_BLOCKER.json": "845dc011ecc0e603b23066d1c47249956af0e9900198426b4c066c47b42663cf",
+    "docs/implementation/SDK3_HISTORICAL_VALIDATION.json": "71c2f069210cd849ff66ce5a468cb1848b2d08bfe6fce66409279c750241482f",
+    "docs/implementation/SDK3_INTEGRATED_QUALIFICATION.md": "078b9c24087786ad3e4cd8985707501634404341f9130f45fed2ac194fffca83",
+    "docs/implementation/SDK3_MAINTAINED_REQUIREMENTS.md": "3fb2c1ff600da3ee72c094b2ffb6b8cb3bad1d058b56572e4700c74cf88974b5",
+    "docs/implementation/SDK3_MASTER_WORK_ORDER.md": "8f88323ecd64452c6c20e234d83c69b2a7941d73f740498cd79d9506c3b06554",
+    "docs/implementation/SDK3_PUBLIC_API.json": "27f94af94c30b7e86fe3ec06d72ca4666572f81ce6f2a242c970125491cc4497",
+    "docs/implementation/SDK3_REQUIREMENTS_TRACEABILITY.json": "0097cbe7f9470c8a8b4edb639ef6d314597fd88a669ba2a35483336b3248fefe",
+    "docs/implementation/SDK3_RPC_SECURITY_FINDING.json": "5d72b7f4f1e9bb89eed5e8176465a21912c8f90ae758e77cb3ce1e99589161cd",
+    "docs/implementation/SDK3_SIGNET_SECURITY_FINDING.json": "17a99147185052ac5dc04df3db7946ad5a331af38bfcb66dfee26394dfc67d07",
+    "docs/implementation/SDK3_TRANSACTION_LIMITATIONS.md": "7c2b7609d844c79bd0b22eba3a6aa89ccff8eae4dc4255d71f9f206534a05779",
+    "docs/python/INTEGRATION_GUIDE.md": "a5c6ea88a7118e7e19163c95c936294415890a4cc958bd6cb3a2a297945ca8c5",
+    "examples/python_regtest_events.py": "c867b1af41d144e1bc34f66f88cf9e4632a838cf46295699da886b439baaf3ac",
+    "examples/python_regtest_read.py": "e2175f14f4741506ba6aa0be6fd1ca338cea3e61281b086caca11e934510f074",
+    "packaging/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "packaging/python-build-qualification.json": "2ea18883952ad4cfdbb0b1baa2c03d3ae9482e3e916fd68e7b4a0b61e1923aea",
+    "packaging/python-build-requirements.txt": "4557c58737cd050a0a946630d09bfb3f930c808f1c7d6bcc888722f99747ebdb",
+    "packaging/python-rpc-methods.json": "53e76ebd21d699b715307fa3dd0e76a0c20b9d22dea1b87c8b24a48ed00931aa",
+    "packaging/python-schema-qualification.json": "346a273ab0da3013e2ff224c4bb733cbbe282c9c27683c0fce1b01480049d628",
+    "packaging/python-schema-requirements.txt": "0127af14b1ddfd4dd10a22329ece8d7a0ed9661bcc74eb1e814402f9c8e5c454",
+    "pyproject.toml": "ab55833eeac01b1ca4b5e4b0d4d56389e75df7ce746b9e29d2e214ea65dc6a9b",
+    "scripts/sdk3_completion_validate.py": "7946c4c15a44205ca8911adeb19cbaf3bc601c63486c200ce1d638af18b6ba28",
+    "scripts/sdk3_gate.py": "f563c3732e4318b48c1b84c14b7594853132ad74b1e0a8a986428bafe85fc0f7",
+    "scripts/sdk_address_utxo_qualify.py": "8655cd0039195f06476460eff0268747e3522f8601faee67afac988c767542ad",
+    "scripts/sdk_blockchain_qualify.py": "93589be58958c00c3dd60b558222297aad0e76c8bd96e018aa9d241955346928",
+    "scripts/sdk_blockchain_validate.py": "375240b72a33102d0daa755dab62bbafed5dd5a3bcb713dacfd0c43381a621e1",
+    "scripts/sdk_compatibility_baseline.py": "d4f8a1ef5a790915089f73eec1e1ec2f23af15640f98fc1bc34b73d3245890c2",
+    "scripts/sdk_core_implementations.py": "d3aec34d7d57f5c8d2a2d596a43283bb2e3d682bda1cc927aa7918aa65c69139",
+    "scripts/sdk_core_interfaces.py": "4cfbb534e747cb654d627b7ed3779262f2709911aff2cb7ce996cca87b43fb8a",
+    "scripts/sdk_core_inventory.py": "f6d1bb0ea9da16760b6a49ad59d4058c0627f7384e5a0c5b7d71e6bbaa7f54e4",
+    "scripts/sdk_core_model_qualify.py": "d45910fd92f3cbcf4e62b0ff5ee3e03e991dcc00a6c8b6d3930f5663d0024663",
+    "scripts/sdk_core_rpc_compare.py": "ac782c559ae3bdd7665ec1587fb9adc4665be2fbfca56d21a8cb992a867a246b",
+    "scripts/sdk_core_rpc_help.py": "244d284cf85f5b95e78aa8e9222b5078f070b0d084a3cc1025a21c1ba170ac37",
+    "scripts/sdk_core_rpc_inventory.py": "954efaa4e4d0e163a5a26307bd185e89b971d19a8125999c1701ea18869bfa1b",
+    "scripts/sdk_dependency_qualify.py": "f19e9f29770f78099ec5993a3161c7da845ace254424534766d0b2913f200ac8",
+    "scripts/sdk_errors_generate.py": "105ced2e4e69b3d0a1fe1a61c666fc4bd54f4363d6fef430401e202368b5fb75",
+    "scripts/sdk_event_qualify.py": "88bd5b21358e6b17249e99a05cd623c71ff3c6db8bc7d7004a10f662f8f84c52",
+    "scripts/sdk_event_validate.py": "18199b3379da5439b3bc62995ea75595fe2e1803afdae3fe21a76edf74899d3e",
+    "scripts/sdk_examples_qualify.py": "ac5a6494cbb84bccee546ad99a2ef9332525436b2412dc7b195dc300ca53ebe2",
+    "scripts/sdk_exchange_validate.py": "cde860431aa069b5be9225cc70914ce3a09959d6d37b21aecbcd9ed757ae802d",
+    "scripts/sdk_integrated_qualify.py": "0097c63a2bd653435b1539d0c09a24fb82f77b202512fd3f0641b6ac19aa2117",
+    "scripts/sdk_language_binding_validate.py": "e0388f6c6c734d289a1fc837f6f1f62d71e3dd74b424a0bf8d066829b6ef9552",
+    "scripts/sdk_licensing_dependency_validate.py": "65c975cfec0a7cf2dbd8dece1a0d05dfc1b3d85bfb37984127bd62aeb7ef86f1",
+    "scripts/sdk_mercaweave_validate.py": "47dfbf27abe64681d8fab677338383d31f0357738bd2601a5989454ce7274081",
+    "scripts/sdk_merchant_validate.py": "04234522ff4e76a83eb3f80b41aeb888f8c09512ce8d67c5344a75411bc413ba",
+    "scripts/sdk_monetary_validate.py": "9f2a42f206a92367b96a58df000870ca247aaf8679e81d3b54d09da4d80c8e7b",
+    "scripts/sdk_native_crypto_validate.py": "88c41080f8485944493b3ab35d88c8e0fae1c85b244baeb6b3ca372c64e776db",
+    "scripts/sdk_protocol_generate.py": "2b38f6621761fe96a355549986c5b6518eee696aa914478f74fe41c39ae12d29",
+    "scripts/sdk_protocol_validate.py": "8045fdece0892e9326653af70d47506eb8c99fc6d7abca9164d33f034cfa088a",
+    "scripts/sdk_python_wheel_validate.py": "963ecfb6f3e1b254f7b2cfed40bb48b38277168c2d49b1c876b41f70b1a42f17",
+    "scripts/sdk_rpc_registry_generate.py": "052dec9a4a83ece981f55b2d2054aa4482dd7ba4ba9b8d9faa887ed1fd82f862",
+    "scripts/sdk_rpc_schema_validate.py": "e9e740661c1c547261e400a54de85f886aac20cb65656c372283903f9081f84d",
+    "scripts/sdk_rpc_smoke.py": "5dde916baa01ab2c37eb90aedbd63aa0309b9510ebffc40a2ed1c6c3f8feec4a",
+    "scripts/sdk_rpc_transport_validate.py": "e47e3324e028bebeec60ac848303fb567e75ed7af83cb9691098599cb5c99f39",
+    "scripts/sdk_schema_qualify.py": "28efadf5b1c2f9c348ea967a9a92085c1cc79a74c42a1f7397f152e6f942af34",
+    "scripts/sdk_security_testing_validate.py": "f1fd73cb1a8b45977b213d247eb474005a41ffd58017806e9702b7bfaf582d33",
+    "scripts/sdk_signet_identity_qualify.py": "3c004dff0c4c7f050973e2b7d926608e105bd8d9a22f07a0f9b80db83b7197e8",
+    "scripts/sdk_specification_validate.py": "1595235a9fe3bc0c349786b5a8fc2a2ba7f505f070149445245b9da35fc57f86",
+    "scripts/sdk_standard_pq_validate.py": "7459bcffafbd6e0d6af8d7d8a5b89cadbb00e91db69870e59e897c385c6c9f3f",
+    "scripts/sdk_transaction_qualify.py": "b203a8702be12a0802c4697aadb623f4da03c9f8e1f633f33030005ff31c0753",
+    "scripts/sdk_wallet_qualify.py": "16028e3158184e050d7723c603ae2831f7beb0208a906868ff1ab654f583886a",
+    "scripts/sdk_wallet_recovery_validate.py": "f98c63bff6bb7b6bc595b0c3d50a4c4390d24713901112bb91676fa612eefa9c",
+    "sdk/python/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/BECH32_LICENSE.txt": "46b71a311ea1ecf22cba1c5594949f0f5d120d5780236fdcecda2e3bc572479b",
+    "sdk/python/README.md": "d67f52e64998e029980cec00118e586124d015e1dbae16e719788898b68f2b3a",
+    "sdk/python/src/mercatura/__init__.py": "c67d36fcba64c5b37e3e5409c9456d568ce76be88df6c3d45daab9bda4089bf4",
+    "sdk/python/src/mercatura/_native/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/_version.py": "b8f7e6d64a7f1f39c7afe814f080a05339da8e58992a244fbe72f0051b4f56ee",
+    "sdk/python/src/mercatura/addresses/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/addresses/__init__.py": "8512fc91471a44ea2ddda61fe68e1e6002ffb2f460958c4a7188d76a60ff7ba8",
+    "sdk/python/src/mercatura/amounts/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/amounts/__init__.py": "1e437c5710282998671c980f0c16fbe09596140861ccfd08b1197f7aa40f33d5",
+    "sdk/python/src/mercatura/blockchain/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/blockchain/__init__.py": "210e1f9be756c056132876171af82440b8801ed34afef898abb4d0b72c957f7a",
+    "sdk/python/src/mercatura/blockchain/utxo.py": "eb654dc5a4e1cd223356c9b1a516b048f274faf239c39d663b3a4e0009d8bf6e",
+    "sdk/python/src/mercatura/crypto/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/errors/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/errors/__init__.py": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
+    "sdk/python/src/mercatura/errors/_registry.py": "0130f6c5773c8b273cf2791ce1c105b8225396a6997ddb8b9b0f4884430f0636",
+    "sdk/python/src/mercatura/events/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/events/__init__.py": "f2b4431acf3440a2d1e42b86345cf9778c3142516c567c34897b2a0f1649003b",
+    "sdk/python/src/mercatura/events/store.py": "03259a2edc5c7814f97b654898141eb8417f6481ca071b431e1df9105c5e6512",
+    "sdk/python/src/mercatura/exchange/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/mercaweave/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/merchant/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/mining/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/network/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/network/__init__.py": "d6292483ac0f943d9200aafe91344c94cc6cdb2dcfb2d2c378ddd5771367358a",
+    "sdk/python/src/mercatura/network/_reference.py": "d9fe530efba5585a3dd47a7b8640b3efd2682779a2f2fc99523ae7a30094805d",
+    "sdk/python/src/mercatura/psbt/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/recovery/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/rpc/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/rpc/__init__.py": "56d61e666a059d0be56d9dd64b442431564a455d329f0ecf3588a4e93ab423b3",
+    "sdk/python/src/mercatura/rpc/_catalogue.py": "931d34cd182a1640a89db2450e6e006888e979a8bd244670487f97d64ce7506f",
+    "sdk/python/src/mercatura/rpc/client.py": "06975c1f08da36eedd7f7af3c625ebee449bf0ad090892b9825ebad62fafda09",
+    "sdk/python/src/mercatura/rpc/codec.py": "fb9edb8309fd57ea80530009cafb90f8cf7bea93c8fa6ed139806fd7c4777e79",
+    "sdk/python/src/mercatura/rpc/config.py": "1e69d263a353e11bf0fc14725b3c3feb673c88ae782d3531b950f7f55d708e17",
+    "sdk/python/src/mercatura/rpc/methods.py": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
+    "sdk/python/src/mercatura/rpc/models.py": "fe1279c29603208aa5ebd7816fdb65b5b041bb5141b272be3991602a268dcc52",
+    "sdk/python/src/mercatura/rpc/transport.py": "af43dd2d279d6bd1fe312cf463f14a78d1c750e303e49191e6be82a13d020a8f",
+    "sdk/python/src/mercatura/transactions/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/transactions/__init__.py": "54ad0558cfaace38fafa9737141575a8b0ff4918b7cecc6f99ebf2d06f77c40e",
+    "sdk/python/src/mercatura/transactions/journal.py": "c067c93beea5edb93ad9a582744c4a18846a141937682a0a9488338bbe1937fe",
+    "sdk/python/src/mercatura/transactions/models.py": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
+    "sdk/python/src/mercatura/transactions/readiness.py": "ae6bd887da61f40eb59e3f42918edffffdf9a27eb5684ce1598d7709297d4f63",
+    "sdk/python/src/mercatura/wallet/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/src/mercatura/wallet/__init__.py": "849516e38f0974cc73ec2a828f6a67a7237c19a9e1ff68d43bdb7ffcd94171c9",
+    "sdk/python/tests/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/python/tests/test_addresses_utxo.py": "ac3bd7930b711572baea0a2a7b41e0a42ae94d01a93a7454dae81a965f1ca682",
+    "sdk/python/tests/test_amounts.py": "a1b49e04ceb15b2865a15055c406ec89a57e73fb6bd12049959d7a4dcd394481",
+    "sdk/python/tests/test_blockchain.py": "21813c1fe026238819748b3bfad73859e5ce5d71a5abd86268abfd12cbf16dce",
+    "sdk/python/tests/test_client.py": "69b1702ea3afeed19caf6e7cdb23e33fb1e57a10fa3998216f4d4d7cca7f57b7",
+    "sdk/python/tests/test_codec.py": "3bf0f358f847f8b0bd74fb01bc0ff06a68084307965e3018c73735552b36714f",
+    "sdk/python/tests/test_config.py": "cf22de4cd16bc6844a80cfacd4c2b0776cbdcdb895c8db048a53dae13694aaa3",
+    "sdk/python/tests/test_errors.py": "f2ae2cad6bd7f4ecbe250dd480d645ed4d166b55a0ea4688d8170b868cfc408d",
+    "sdk/python/tests/test_events.py": "59264514bc57d1a0ed058aa3ed3ffe0433ff910b09dddfc08ac8249f694275a3",
+    "sdk/python/tests/test_foundation.py": "968a6e5e9762e51afde7ba84c09bfdbadcfe565f8b31151ad26d897046913ef3",
+    "sdk/python/tests/test_models.py": "338b3817fdf0a152a0db92f44cec889b04239871e0676a0c4a4dc2688e43c134",
+    "sdk/python/tests/test_network.py": "27bd41e261b30228e43054016242d27331fb0dff86f3a0bbf1aa8c6b9371fc52",
+    "sdk/python/tests/test_signet_identity.py": "05850b61eeddbd07f9fa15f2ea506ff28e6e36d4f1c83a3fc02b2aa222a3acaf",
+    "sdk/python/tests/test_transactions.py": "f0cdab6b5194047c5ca957af9718416955cb8a9257024d73bfc16dfebaa62e88",
+    "sdk/python/tests/test_transport.py": "df2c43d4e7221b0e9394696deb84c7e2114189c12b3abd9ccc3998f1392a04dc",
+    "sdk/python/tests/test_wallet.py": "f2679dadbdd4c61254e6fdc61bbc72f34cf13a881c64f84fddccea6d0e56acce",
+    "specifications/CORE_COMPATIBILITY_BASELINE.json": "5e2ab29c3d4deb3188a22d6dd56c136f8c2b3b3d6dd26ff6aaf58f1aeebbec7a",
+    "specifications/CORE_REFERENCE_COMMIT": "bd1ba123a18c2f73e7f70ab3d1cdd8312812c8b5f39ca34057fa9d25f7cac7c7",
+    "specifications/SDK_SPECIFICATION_BASELINE.sha256": "df1858587f13c24fa819d79311791cd555d8e247088f8b0dc7aa4de9e121e4e7"
+  }
+}

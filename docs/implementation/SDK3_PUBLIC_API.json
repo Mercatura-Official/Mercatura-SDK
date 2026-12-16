@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "scope": "Explicit exported Python development API, not a stable compatibility guarantee",
+  "modules": {
+    "mercatura": [
+      "__version__"
+    ],
+    "mercatura.network": [
+      "Network",
+      "NetworkParameters",
+      "network_parameters",
+      "PROTOCOL",
+      "PROTOCOL_VERSION",
+      "CURRENT_TRANSACTION_VERSION"
+    ],
+    "mercatura.amounts": [
+      "Amount",
+      "SignedAmount",
+      "FeeRate",
+      "FeeSize",
+      "FeeQuote",
+      "FeeLimits",
+      "Balance",
+      "checked_total",
+      "transaction_balance",
+      "historical_total",
+      "rpc_units",
+      "authorization_witness_size",
+      "authorization_cost",
+      "MAX_MONEY"
+    ],
+    "mercatura.errors": [
+      "MercaturaError",
+      "TransportError",
+      "HTTPError",
+      "AuthenticationError",
+      "SecurityError",
+      "ProtocolError",
+      "CoreRPCError",
+      "ValidationError",
+      "CompatibilityError",
+      "WalletError",
+      "RecoveryError",
+      "CryptographyError",
+      "FinancialSafetyError",
+      "ResourceError",
+      "InternalError",
+      "ExecutionState",
+      "ErrorCode",
+      "REGISTRY"
+    ],
+    "mercatura.rpc": [
+      "RPCRequest",
+      "RPCResponse",
+      "JSONRPCCodec",
+      "Endpoint",
+      "Credentials",
+      "CredentialProvider",
+      "StaticCredentials",
+      "CookieCredentials",
+      "EnvironmentCredentials",
+      "ApplicationCredentials",
+      "HTTPTransport",
+      "Transport",
+      "TransportResponse",
+      "RPCClient",
+      "ConnectionState",
+      "TypedRPC",
+      "RPCMethod",
+      "ExecutionClass",
+      "Capability",
+      "BlockHashRequest",
+      "BlockHeaderRequest",
+      "TxOutRequest",
+      "ChainInfo",
+      "NetworkInfo",
+      "BlockHeader",
+      "UTXOInfo",
+      "WalletInfo",
+      "WalletTransaction",
+      "hash_identifier",
+      "hex_bytes",
+      "MISSING",
+      "TypedCall",
+      "RPCDomain"
+    ],
+    "mercatura.blockchain": [
+      "BlockchainClient",
+      "ChainObservation",
+      "ConfirmationObservation",
+      "DecodedBlock",
+      "HistoricalAvailability",
+      "EmissionInfo"
+    ],
+    "mercatura.blockchain.utxo": [
+      "OutPoint",
+      "UTXOState",
+      "UTXOObservation",
+      "WalletUTXO",
+      "UTXOClient",
+      "coinbase_mature",
+      "observation_state"
+    ],
+    "mercatura.addresses": [
+      "Address",
+      "AddressKind",
+      "ScriptPubKey",
+      "AddressObservation",
+      "AddressClient",
+      "recognize"
+    ],
+    "mercatura.transactions": [
+      "TransactionClient",
+      "SubmissionJournal",
+      "WalletReadiness",
+      "TransactionID",
+      "WitnessTransactionID",
+      "TransactionState",
+      "TransactionInput",
+      "TransactionOutput",
+      "Transaction",
+      "SpentOutput",
+      "TransactionStatus",
+      "FundedTransaction",
+      "SigningResult",
+      "PSBTResult"
+    ],
+    "mercatura.wallet": [
+      "WalletClient",
+      "WalletBalances",
+      "WalletHistoryEntry",
+      "WalletReadiness"
+    ],
+    "mercatura.events": [
+      "SQLiteEventStore",
+      "CheckpointStore",
+      "EventCheckpoint",
+      "EventPoller",
+      "NotificationTransport",
+      "stream_identity"
+    ]
+  }
+}

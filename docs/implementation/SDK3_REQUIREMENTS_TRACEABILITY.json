@@ -1,0 +1,2619 @@
+{
+  "schema_version": 1,
+  "historical_sdk_commit": "a774a53994a798c2a8c2775647551bc64cd1f732",
+  "scope": "SDK3-only maintained traceability; no claim of later-phase completion",
+  "master_requirements": [
+    {
+      "id": "SDK3.1.A",
+      "source_line": 296,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.B",
+      "source_line": 298,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.C",
+      "source_line": 300,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.D",
+      "source_line": 302,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.E",
+      "source_line": 304,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.F",
+      "source_line": 306,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.G",
+      "source_line": 308,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.H",
+      "source_line": 310,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.I",
+      "source_line": 312,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.J",
+      "source_line": 314,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.K",
+      "source_line": 316,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.L",
+      "source_line": 318,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.M",
+      "source_line": 320,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.N",
+      "source_line": 322,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.O",
+      "source_line": 324,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.1.P",
+      "source_line": 326,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.A",
+      "source_line": 349,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.B",
+      "source_line": 351,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.C",
+      "source_line": 353,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.D",
+      "source_line": 355,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.E",
+      "source_line": 357,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.F",
+      "source_line": 359,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.G",
+      "source_line": 361,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.H",
+      "source_line": 363,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.I",
+      "source_line": 365,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.J",
+      "source_line": 367,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.K",
+      "source_line": 369,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.L",
+      "source_line": 371,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.M",
+      "source_line": 373,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.N",
+      "source_line": 375,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.O",
+      "source_line": 377,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.2.P",
+      "source_line": 379,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.A",
+      "source_line": 399,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.B",
+      "source_line": 401,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.C",
+      "source_line": 403,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.D",
+      "source_line": 405,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.E",
+      "source_line": 407,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.F",
+      "source_line": 409,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.G",
+      "source_line": 411,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.H",
+      "source_line": 413,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.I",
+      "source_line": 415,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.J",
+      "source_line": 417,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.K",
+      "source_line": 419,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.L",
+      "source_line": 421,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.M",
+      "source_line": 423,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.N",
+      "source_line": 425,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.O",
+      "source_line": 427,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.P",
+      "source_line": 429,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.Q",
+      "source_line": 431,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.R",
+      "source_line": 433,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.S",
+      "source_line": 435,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.3.T",
+      "source_line": 437,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.A",
+      "source_line": 457,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.B",
+      "source_line": 459,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.C",
+      "source_line": 461,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.D",
+      "source_line": 463,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.E",
+      "source_line": 465,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.F",
+      "source_line": 467,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.G",
+      "source_line": 469,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.H",
+      "source_line": 471,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.I",
+      "source_line": 473,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.J",
+      "source_line": 475,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.K",
+      "source_line": 477,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.L",
+      "source_line": 479,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.M",
+      "source_line": 481,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.N",
+      "source_line": 483,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.O",
+      "source_line": 485,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.P",
+      "source_line": 487,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.Q",
+      "source_line": 489,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.4.R",
+      "source_line": 491,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.A",
+      "source_line": 515,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.B",
+      "source_line": 517,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.C",
+      "source_line": 519,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.D",
+      "source_line": 521,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.E",
+      "source_line": 523,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.F",
+      "source_line": 525,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.G",
+      "source_line": 527,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.H",
+      "source_line": 529,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.I",
+      "source_line": 531,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.J",
+      "source_line": 533,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.K",
+      "source_line": 535,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.L",
+      "source_line": 537,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.M",
+      "source_line": 539,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.N",
+      "source_line": 541,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.O",
+      "source_line": 543,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.P",
+      "source_line": 545,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.Q",
+      "source_line": 547,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.R",
+      "source_line": 549,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.5.S",
+      "source_line": 551,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.A",
+      "source_line": 569,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.B",
+      "source_line": 571,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.C",
+      "source_line": 573,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.D",
+      "source_line": 575,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.E",
+      "source_line": 577,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.F",
+      "source_line": 579,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.G",
+      "source_line": 581,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.H",
+      "source_line": 583,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.I",
+      "source_line": 585,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.J",
+      "source_line": 587,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.K",
+      "source_line": 589,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.L",
+      "source_line": 591,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.M",
+      "source_line": 593,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.N",
+      "source_line": 595,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.O",
+      "source_line": 597,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.P",
+      "source_line": 599,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.Q",
+      "source_line": 601,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.R",
+      "source_line": 603,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.S",
+      "source_line": 605,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.6.T",
+      "source_line": 607,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.A",
+      "source_line": 629,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.B",
+      "source_line": 631,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.C",
+      "source_line": 633,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.D",
+      "source_line": 635,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.E",
+      "source_line": 637,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.F",
+      "source_line": 639,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.G",
+      "source_line": 641,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.H",
+      "source_line": 643,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.I",
+      "source_line": 645,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.J",
+      "source_line": 647,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.K",
+      "source_line": 649,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.L",
+      "source_line": 651,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.M",
+      "source_line": 653,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.N",
+      "source_line": 655,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.O",
+      "source_line": 657,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.P",
+      "source_line": 659,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.Q",
+      "source_line": 661,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.R",
+      "source_line": 663,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.S",
+      "source_line": 665,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.T",
+      "source_line": 667,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.7.U",
+      "source_line": 669,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.A",
+      "source_line": 689,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.B",
+      "source_line": 691,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.C",
+      "source_line": 693,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.D",
+      "source_line": 695,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.E",
+      "source_line": 697,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.F",
+      "source_line": 699,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.G",
+      "source_line": 701,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.H",
+      "source_line": 703,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.I",
+      "source_line": 705,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.J",
+      "source_line": 707,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.K",
+      "source_line": 709,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.L",
+      "source_line": 711,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.M",
+      "source_line": 713,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.N",
+      "source_line": 715,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.O",
+      "source_line": 717,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.P",
+      "source_line": 719,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.Q",
+      "source_line": 721,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.R",
+      "source_line": 723,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.S",
+      "source_line": 725,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.T",
+      "source_line": 727,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.U",
+      "source_line": 729,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.8.V",
+      "source_line": 731,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.A",
+      "source_line": 755,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.B",
+      "source_line": 757,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.C",
+      "source_line": 759,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.D",
+      "source_line": 761,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.E",
+      "source_line": 763,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.F",
+      "source_line": 765,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.G",
+      "source_line": 767,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.H",
+      "source_line": 769,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.I",
+      "source_line": 771,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.J",
+      "source_line": 773,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.K",
+      "source_line": 775,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.L",
+      "source_line": 777,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.M",
+      "source_line": 779,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.N",
+      "source_line": 781,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.O",
+      "source_line": 783,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.P",
+      "source_line": 785,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.Q",
+      "source_line": 787,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.R",
+      "source_line": 789,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.9.S",
+      "source_line": 791,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.A",
+      "source_line": 811,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.B",
+      "source_line": 813,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.C",
+      "source_line": 815,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.D",
+      "source_line": 817,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.E",
+      "source_line": 819,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.F",
+      "source_line": 821,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.G",
+      "source_line": 823,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.H",
+      "source_line": 825,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.I",
+      "source_line": 827,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.J",
+      "source_line": 829,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.K",
+      "source_line": 831,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.L",
+      "source_line": 833,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.M",
+      "source_line": 835,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.N",
+      "source_line": 837,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.O",
+      "source_line": 839,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.P",
+      "source_line": 841,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.Q",
+      "source_line": 843,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.R",
+      "source_line": 845,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.S",
+      "source_line": 847,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.10.T",
+      "source_line": 849,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.A",
+      "source_line": 869,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.B",
+      "source_line": 871,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.C",
+      "source_line": 873,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.D",
+      "source_line": 875,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.E",
+      "source_line": 877,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.F",
+      "source_line": 879,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.G",
+      "source_line": 881,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.H",
+      "source_line": 883,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.I",
+      "source_line": 885,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.J",
+      "source_line": 887,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.K",
+      "source_line": 889,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.L",
+      "source_line": 891,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.M",
+      "source_line": 893,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.N",
+      "source_line": 895,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.O",
+      "source_line": 897,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.P",
+      "source_line": 899,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.Q",
+      "source_line": 901,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.11.R",
+      "source_line": 903,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.A",
+      "source_line": 923,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.B",
+      "source_line": 925,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.C",
+      "source_line": 927,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.D",
+      "source_line": 929,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.E",
+      "source_line": 931,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.F",
+      "source_line": 933,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.G",
+      "source_line": 935,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.H",
+      "source_line": 937,
+      "status": "QUALIFIED_WITH_EXPLICIT_CORE_LIMITATION",
+      "limitation_or_condition": "Distinct destinations preserve identity/order; repeated destinations disabled per owner-directed limitation handling."
+    },
+    {
+      "id": "SDK3.12.I",
+      "source_line": 939,
+      "status": "QUALIFIED_WITH_EXPLICIT_CORE_LIMITATION",
+      "limitation_or_condition": "Distinct destinations preserve identity/order; repeated destinations disabled per owner-directed limitation handling."
+    },
+    {
+      "id": "SDK3.12.J",
+      "source_line": 941,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.K",
+      "source_line": 943,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.L",
+      "source_line": 945,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.M",
+      "source_line": 947,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.N",
+      "source_line": 949,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.O",
+      "source_line": 951,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.P",
+      "source_line": 953,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.Q",
+      "source_line": 955,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.R",
+      "source_line": 957,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.S",
+      "source_line": 959,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.T",
+      "source_line": 961,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.U",
+      "source_line": 963,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.V",
+      "source_line": 965,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.W",
+      "source_line": 967,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.X",
+      "source_line": 969,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.Y",
+      "source_line": 971,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.12.Z",
+      "source_line": 973,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.A",
+      "source_line": 1001,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.B",
+      "source_line": 1003,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.C",
+      "source_line": 1005,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.D",
+      "source_line": 1007,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.E",
+      "source_line": 1009,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.F",
+      "source_line": 1011,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.G",
+      "source_line": 1013,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.H",
+      "source_line": 1015,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.I",
+      "source_line": 1017,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.J",
+      "source_line": 1019,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.K",
+      "source_line": 1021,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.L",
+      "source_line": 1023,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.M",
+      "source_line": 1025,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.N",
+      "source_line": 1027,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.O",
+      "source_line": 1029,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.P",
+      "source_line": 1031,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.Q",
+      "source_line": 1033,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.R",
+      "source_line": 1035,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.S",
+      "source_line": 1037,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.T",
+      "source_line": 1039,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.U",
+      "source_line": 1041,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.13.V",
+      "source_line": 1043,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.A",
+      "source_line": 1067,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.B",
+      "source_line": 1069,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.C",
+      "source_line": 1071,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.D",
+      "source_line": 1073,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.E",
+      "source_line": 1075,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.F",
+      "source_line": 1077,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.G",
+      "source_line": 1079,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.H",
+      "source_line": 1081,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.I",
+      "source_line": 1083,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.J",
+      "source_line": 1085,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.K",
+      "source_line": 1087,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.L",
+      "source_line": 1089,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.M",
+      "source_line": 1091,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.N",
+      "source_line": 1093,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.O",
+      "source_line": 1095,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.P",
+      "source_line": 1097,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.Q",
+      "source_line": 1099,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.R",
+      "source_line": 1101,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.S",
+      "source_line": 1103,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.T",
+      "source_line": 1105,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.U",
+      "source_line": 1107,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.V",
+      "source_line": 1109,
+      "status": "OPTIONAL_TRANSPORT_CONDITIONAL",
+      "limitation_or_condition": "Discovery and hint protocol qualified; unavailable actual ZMQ transport not implemented or counted as passing."
+    },
+    {
+      "id": "SDK3.14.W",
+      "source_line": 1111,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.14.X",
+      "source_line": 1113,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.A",
+      "source_line": 1143,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.B",
+      "source_line": 1145,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.C",
+      "source_line": 1147,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.D",
+      "source_line": 1149,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.E",
+      "source_line": 1151,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.F",
+      "source_line": 1153,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.G",
+      "source_line": 1155,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.H",
+      "source_line": 1157,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.I",
+      "source_line": 1159,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.J",
+      "source_line": 1161,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.K",
+      "source_line": 1163,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.L",
+      "source_line": 1165,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.M",
+      "source_line": 1167,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.N",
+      "source_line": 1169,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.O",
+      "source_line": 1171,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.P",
+      "source_line": 1173,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.Q",
+      "source_line": 1175,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.R",
+      "source_line": 1177,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.S",
+      "source_line": 1179,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.T",
+      "source_line": 1181,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.U",
+      "source_line": 1183,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.V",
+      "source_line": 1185,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.W",
+      "source_line": 1187,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.X",
+      "source_line": 1189,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.Y",
+      "source_line": 1191,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.15.Z",
+      "source_line": 1193,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.A",
+      "source_line": 1230,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.B",
+      "source_line": 1232,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.C",
+      "source_line": 1234,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.D",
+      "source_line": 1236,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.E",
+      "source_line": 1238,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.F",
+      "source_line": 1240,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.G",
+      "source_line": 1242,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.H",
+      "source_line": 1244,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.I",
+      "source_line": 1246,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.J",
+      "source_line": 1248,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.K",
+      "source_line": 1250,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.L",
+      "source_line": 1252,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.M",
+      "source_line": 1254,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.N",
+      "source_line": 1256,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.O",
+      "source_line": 1258,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.P",
+      "source_line": 1260,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.Q",
+      "source_line": 1262,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.R",
+      "source_line": 1264,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.S",
+      "source_line": 1266,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.T",
+      "source_line": 1268,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.U",
+      "source_line": 1270,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.V",
+      "source_line": 1272,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    },
+    {
+      "id": "SDK3.16.W",
+      "source_line": 1274,
+      "status": "FINAL_OWNER_ACCEPTANCE_PENDING",
+      "limitation_or_condition": "Implementation execution complete; final project-owner acceptance remains required."
+    },
+    {
+      "id": "SDK3.16.X",
+      "source_line": 1276,
+      "status": "COMPLETES_AFTER_FINAL_PUSH_EQUALITY",
+      "limitation_or_condition": "Containing SDK3.16 commit must be pushed and equality/cleanliness verified before completion is reported."
+    },
+    {
+      "id": "SDK3.16.Y",
+      "source_line": 1278,
+      "status": "SDK3_SCOPE_QUALIFIED"
+    }
+  ],
+  "historical_major_requirements": [
+    {
+      "id": "ARCH-001",
+      "title": "Layered architecture",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.1",
+        "SDK3.9"
+      ],
+      "evidence": [
+        "pyproject.toml",
+        "sdk/python/src/mercatura/__init__.py",
+        "sdk/python/src/mercatura/rpc/methods.py",
+        "sdk/python/src/mercatura/rpc/models.py"
+      ],
+      "remaining_phases": [
+        "SDK5",
+        "SDK9",
+        "SDK10"
+      ]
+    },
+    {
+      "id": "ARCH-002",
+      "title": "Repository and package separation",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.1",
+        "SDK3.15"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_15_QUALIFICATION.json",
+        "pyproject.toml",
+        "scripts/sdk_integrated_qualify.py",
+        "sdk/python/src/mercatura/__init__.py"
+      ],
+      "remaining_phases": [
+        "SDK5",
+        "SDK9",
+        "SDK10",
+        "SDK12"
+      ]
+    },
+    {
+      "id": "NET-001",
+      "title": "Explicit network identity",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.2",
+        "SDK3.8"
+      ],
+      "evidence": [
+        "sdk/python/src/mercatura/network/__init__.py",
+        "sdk/python/src/mercatura/rpc/client.py"
+      ],
+      "remaining_phases": [
+        "SDK5",
+        "SDK6",
+        "SDK7"
+      ]
+    },
+    {
+      "id": "NET-002",
+      "title": "Protocol and activation constants",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.2"
+      ],
+      "evidence": [
+        "sdk/python/src/mercatura/network/__init__.py"
+      ],
+      "remaining_phases": [
+        "SDK5",
+        "SDK6",
+        "SDK7"
+      ]
+    },
+    {
+      "id": "MONEY-001",
+      "title": "Exact monetary arithmetic",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.3",
+        "SDK3.5",
+        "SDK3.12"
+      ],
+      "evidence": [
+        "sdk/python/src/mercatura/amounts/__init__.py",
+        "sdk/python/src/mercatura/rpc/codec.py",
+        "sdk/python/src/mercatura/transactions/__init__.py",
+        "sdk/python/src/mercatura/transactions/journal.py",
+        "sdk/python/src/mercatura/transactions/models.py"
+      ],
+      "remaining_phases": [
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10"
+      ]
+    },
+    {
+      "id": "MONEY-002",
+      "title": "Deterministic fee accounting",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.3",
+        "SDK3.12"
+      ],
+      "evidence": [
+        "sdk/python/src/mercatura/amounts/__init__.py",
+        "sdk/python/src/mercatura/transactions/__init__.py",
+        "sdk/python/src/mercatura/transactions/journal.py",
+        "sdk/python/src/mercatura/transactions/models.py"
+      ],
+      "remaining_phases": [
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8"
+      ]
+    },
+    {
+      "id": "RPC-001",
+      "title": "Authenticated bounded RPC transport",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.6",
+        "SDK3.7",
+        "SDK3.8"
+      ],
+      "evidence": [
+        "sdk/python/src/mercatura/rpc/client.py",
+        "sdk/python/src/mercatura/rpc/config.py",
+        "sdk/python/src/mercatura/rpc/transport.py"
+      ],
+      "remaining_phases": [
+        "SDK9",
+        "SDK10"
+      ]
+    },
+    {
+      "id": "RPC-002",
+      "title": "Financial execution uncertainty",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.8",
+        "SDK3.12",
+        "SDK3.13"
+      ],
+      "evidence": [
+        "sdk/python/src/mercatura/rpc/client.py",
+        "sdk/python/src/mercatura/transactions/__init__.py",
+        "sdk/python/src/mercatura/transactions/journal.py",
+        "sdk/python/src/mercatura/transactions/models.py",
+        "sdk/python/src/mercatura/wallet/__init__.py"
+      ],
+      "remaining_phases": [
+        "SDK4",
+        "SDK8"
+      ]
+    },
+    {
+      "id": "RPC-003",
+      "title": "Typed schemas and errors",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.4",
+        "SDK3.5",
+        "SDK3.9"
+      ],
+      "evidence": [
+        "sdk/python/src/mercatura/errors/__init__.py",
+        "sdk/python/src/mercatura/rpc/codec.py",
+        "sdk/python/src/mercatura/rpc/methods.py",
+        "sdk/python/src/mercatura/rpc/models.py"
+      ],
+      "remaining_phases": [
+        "SDK9",
+        "SDK10"
+      ]
+    },
+    {
+      "id": "CHAIN-001",
+      "title": "Blockchain and transaction interfaces",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.10",
+        "SDK3.11",
+        "SDK3.12"
+      ],
+      "evidence": [
+        "sdk/python/src/mercatura/addresses/__init__.py",
+        "sdk/python/src/mercatura/blockchain/__init__.py",
+        "sdk/python/src/mercatura/blockchain/utxo.py",
+        "sdk/python/src/mercatura/transactions/__init__.py",
+        "sdk/python/src/mercatura/transactions/journal.py",
+        "sdk/python/src/mercatura/transactions/models.py"
+      ],
+      "remaining_phases": [
+        "SDK6",
+        "SDK7"
+      ]
+    },
+    {
+      "id": "CHAIN-002",
+      "title": "Separate transaction lifecycle stages",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.12"
+      ],
+      "evidence": [
+        "sdk/python/src/mercatura/transactions/__init__.py",
+        "sdk/python/src/mercatura/transactions/journal.py",
+        "sdk/python/src/mercatura/transactions/models.py"
+      ],
+      "remaining_phases": [
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8"
+      ]
+    },
+    {
+      "id": "EX-001",
+      "title": "Durable deposit accounting",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK4"
+      ]
+    },
+    {
+      "id": "EX-002",
+      "title": "Withdrawal journaling and batching",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK4"
+      ]
+    },
+    {
+      "id": "NATIVE-001",
+      "title": "Shared native C ABI",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK5",
+        "SDK9",
+        "SDK10"
+      ]
+    },
+    {
+      "id": "NATIVE-002",
+      "title": "Secure native cryptography",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK5"
+      ]
+    },
+    {
+      "id": "PQ-001",
+      "title": "Standard PQ key derivation",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK5",
+        "SDK6"
+      ]
+    },
+    {
+      "id": "PQ-002",
+      "title": "Standard PQ transaction authorization",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK5",
+        "SDK6"
+      ]
+    },
+    {
+      "id": "MW-001",
+      "title": "MercaWeave grouped authorization",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK5",
+        "SDK7"
+      ]
+    },
+    {
+      "id": "MW-002",
+      "title": "MercaWeave recovery and PSBT",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK7"
+      ]
+    },
+    {
+      "id": "WALLET-001",
+      "title": "Encrypted independent wallet storage",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK6"
+      ]
+    },
+    {
+      "id": "WALLET-002",
+      "title": "Complete wallet recovery",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK6",
+        "SDK7"
+      ]
+    },
+    {
+      "id": "MERCHANT-001",
+      "title": "Direct merchant payments",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK8"
+      ]
+    },
+    {
+      "id": "MERCHANT-002",
+      "title": "Refund and webhook safety",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK8"
+      ]
+    },
+    {
+      "id": "EVENT-001",
+      "title": "Durable normalized events",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.14"
+      ],
+      "evidence": [
+        "sdk/python/src/mercatura/events/__init__.py",
+        "sdk/python/src/mercatura/events/store.py"
+      ],
+      "remaining_phases": [
+        "SDK4",
+        "SDK8"
+      ]
+    },
+    {
+      "id": "EVENT-002",
+      "title": "Reorganization reconciliation",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.14"
+      ],
+      "evidence": [
+        "sdk/python/src/mercatura/events/__init__.py",
+        "sdk/python/src/mercatura/events/store.py"
+      ],
+      "remaining_phases": [
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8"
+      ]
+    },
+    {
+      "id": "LANG-001",
+      "title": "Python binding",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.1",
+        "SDK3.15"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_15_QUALIFICATION.json",
+        "pyproject.toml",
+        "scripts/sdk_integrated_qualify.py",
+        "sdk/python/src/mercatura/__init__.py"
+      ],
+      "remaining_phases": [
+        "SDK5",
+        "SDK6",
+        "SDK7"
+      ]
+    },
+    {
+      "id": "LANG-002",
+      "title": "TypeScript binding",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK9"
+      ]
+    },
+    {
+      "id": "LANG-003",
+      "title": "Go binding",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK10"
+      ]
+    },
+    {
+      "id": "SEC-001",
+      "title": "Continuous security qualification",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.6",
+        "SDK3.7",
+        "SDK3.8",
+        "SDK3.12",
+        "SDK3.13",
+        "SDK3.14",
+        "SDK3.15"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_15_QUALIFICATION.json",
+        "scripts/sdk_integrated_qualify.py",
+        "sdk/python/src/mercatura/events/__init__.py",
+        "sdk/python/src/mercatura/events/store.py",
+        "sdk/python/src/mercatura/rpc/client.py",
+        "sdk/python/src/mercatura/rpc/config.py",
+        "sdk/python/src/mercatura/rpc/transport.py",
+        "sdk/python/src/mercatura/transactions/__init__.py",
+        "sdk/python/src/mercatura/transactions/journal.py",
+        "sdk/python/src/mercatura/transactions/models.py",
+        "sdk/python/src/mercatura/wallet/__init__.py"
+      ],
+      "remaining_phases": [
+        "SDK4",
+        "SDK5",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11"
+      ]
+    },
+    {
+      "id": "SEC-002",
+      "title": "Mandatory release gates",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK11",
+        "SDK12"
+      ]
+    },
+    {
+      "id": "LIC-001",
+      "title": "MIT and inherited attribution",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK5",
+        "SDK12"
+      ]
+    },
+    {
+      "id": "DEP-001",
+      "title": "Dependency provenance and qualification",
+      "sdk3_status": "SDK3_PORTION_QUALIFIED_FUTURE_PORTIONS_DEFERRED",
+      "subphases": [
+        "SDK3.1",
+        "SDK3.9",
+        "SDK3.15"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_15_QUALIFICATION.json",
+        "pyproject.toml",
+        "scripts/sdk_integrated_qualify.py",
+        "sdk/python/src/mercatura/__init__.py",
+        "sdk/python/src/mercatura/rpc/methods.py",
+        "sdk/python/src/mercatura/rpc/models.py"
+      ],
+      "remaining_phases": [
+        "SDK4",
+        "SDK5",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11",
+        "SDK12"
+      ]
+    },
+    {
+      "id": "REL-001",
+      "title": "Joint Core and SDK compatibility",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK11",
+        "SDK12"
+      ]
+    },
+    {
+      "id": "REL-002",
+      "title": "Authenticated release artifacts",
+      "sdk3_status": "OUTSIDE_SDK3_IMPLEMENTATION_SCOPE",
+      "subphases": [],
+      "evidence": [],
+      "remaining_phases": [
+        "SDK12"
+      ]
+    }
+  ],
+  "historical_deferred_requirements": [
+    {
+      "id": "DEF-001",
+      "title": "Python package and build manifest",
+      "responsible_phase": "SDK3",
+      "sdk3_disposition": "SDK3_SCOPE_QUALIFIED",
+      "evidence": [
+        "docs/implementation/SDK3_15_QUALIFICATION.json"
+      ],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-002",
+      "title": "Python development dependency pins",
+      "responsible_phase": "SDK3",
+      "sdk3_disposition": "SDK3_SCOPE_QUALIFIED",
+      "evidence": [
+        "docs/implementation/SDK3_15_QUALIFICATION.json"
+      ],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-003",
+      "title": "Full JSON Schema validation",
+      "responsible_phase": "SDK3",
+      "sdk3_disposition": "SDK3_SCOPE_QUALIFIED",
+      "evidence": [
+        "docs/implementation/SDK3_15_QUALIFICATION.json"
+      ],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-004",
+      "title": "RPC implementation and runtime parity",
+      "responsible_phase": "SDK3",
+      "sdk3_disposition": "SDK3_SCOPE_QUALIFIED",
+      "evidence": [
+        "docs/implementation/SDK3_15_QUALIFICATION.json"
+      ],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-005",
+      "title": "Exchange persistence and crash recovery",
+      "responsible_phase": "SDK4",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-006",
+      "title": "Native C ABI exact signatures",
+      "responsible_phase": "SDK5",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-007",
+      "title": "mldsa-native source qualification",
+      "responsible_phase": "SDK5",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-008",
+      "title": "Core source transfer inventory",
+      "responsible_phase": "SDK5",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-009",
+      "title": "Native CMake build configuration",
+      "responsible_phase": "SDK5",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-010",
+      "title": "Wallet encryption dependency selection",
+      "responsible_phase": "SDK6",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-011",
+      "title": "Argon2id resource parameters",
+      "responsible_phase": "SDK6",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-012",
+      "title": "Wallet encryption envelope and associated data",
+      "responsible_phase": "SDK6",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-013",
+      "title": "Wallet database schema and migration",
+      "responsible_phase": "SDK6",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-014",
+      "title": "Wallet rescan and accounting recovery",
+      "responsible_phase": "SDK6",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-015",
+      "title": "MercaWeave group recovery integration",
+      "responsible_phase": "SDK7",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-016",
+      "title": "Merchant webhook exact wire contract",
+      "responsible_phase": "SDK8",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-017",
+      "title": "Node.js runtime and TypeScript tooling",
+      "responsible_phase": "SDK9",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-018",
+      "title": "TypeScript package and Node-API integration",
+      "responsible_phase": "SDK9",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-019",
+      "title": "Go runtime and module dependencies",
+      "responsible_phase": "SDK10",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-020",
+      "title": "Go cgo and RPC-only builds",
+      "responsible_phase": "SDK10",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-021",
+      "title": "Cross-platform and cross-language qualification",
+      "responsible_phase": "SDK11",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-022",
+      "title": "Independent binary provenance",
+      "responsible_phase": "SDK11",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-023",
+      "title": "Comprehensive security qualification",
+      "responsible_phase": "SDK11",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-024",
+      "title": "Release signing infrastructure",
+      "responsible_phase": "SDK12",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-025",
+      "title": "Production SBOM and package notices",
+      "responsible_phase": "SDK12",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-026",
+      "title": "Reproducible release qualification",
+      "responsible_phase": "SDK12",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-027",
+      "title": "Joint Core and SDK release qualification",
+      "responsible_phase": "SDK12",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-028",
+      "title": "Browser-native cryptographic support",
+      "responsible_phase": "FUTURE",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-029",
+      "title": "Legacy JSON-RPC and notifications",
+      "responsible_phase": "FUTURE",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    },
+    {
+      "id": "DEF-030",
+      "title": "Merchant platform-specific integrations",
+      "responsible_phase": "FUTURE",
+      "sdk3_disposition": "REMAINS_DEFERRED",
+      "evidence": [],
+      "note": "RPC-backed subsets do not close independent/native/release requirements. Historical SDK2 register is unchanged."
+    }
+  ],
+  "additional_maintained_requirements": [
+    {
+      "id": "CORE-WALLET-MATURITY-REVIEW",
+      "status": "DEFERRED_SEPARATE_CORE_WORK_ORDER",
+      "joint_core_sdk_audit_required_if_changed": true
+    },
+    {
+      "id": "DOC-MERCAWEAVE-ALL-ROLES",
+      "status": "SDK3_GUIDES_SATISFIED_FUTURE_GUIDES_REQUIRED",
+      "evidence": [
+        "docs/python/INTEGRATION_GUIDE.md",
+        "sdk/python/README.md"
+      ]
+    },
+    {
+      "id": "SDK3-TX-REPEATED-DESTINATION",
+      "status": "CORE_LIMITATION_AFFECTED_PATH_DISABLED",
+      "evidence": [
+        "docs/implementation/SDK3_TRANSACTION_LIMITATIONS.md"
+      ]
+    }
+  ],
+  "master_source": "docs/implementation/SDK3_MASTER_WORK_ORDER.md",
+  "subphase_evidence": {
+    "SDK3.1": {
+      "implementation": [
+        "pyproject.toml",
+        "sdk/python/src/mercatura/__init__.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.2": {
+      "implementation": [
+        "sdk/python/src/mercatura/network/__init__.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.3": {
+      "implementation": [
+        "sdk/python/src/mercatura/amounts/__init__.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.4": {
+      "implementation": [
+        "sdk/python/src/mercatura/errors/__init__.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.5": {
+      "implementation": [
+        "sdk/python/src/mercatura/rpc/codec.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.6": {
+      "implementation": [
+        "sdk/python/src/mercatura/rpc/config.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.7": {
+      "implementation": [
+        "sdk/python/src/mercatura/rpc/transport.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.8": {
+      "implementation": [
+        "sdk/python/src/mercatura/rpc/client.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.9": {
+      "implementation": [
+        "sdk/python/src/mercatura/rpc/methods.py",
+        "sdk/python/src/mercatura/rpc/models.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.10": {
+      "implementation": [
+        "sdk/python/src/mercatura/blockchain/__init__.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.11": {
+      "implementation": [
+        "sdk/python/src/mercatura/addresses/__init__.py",
+        "sdk/python/src/mercatura/blockchain/utxo.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.12": {
+      "implementation": [
+        "sdk/python/src/mercatura/transactions/__init__.py",
+        "sdk/python/src/mercatura/transactions/models.py",
+        "sdk/python/src/mercatura/transactions/journal.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.13": {
+      "implementation": [
+        "sdk/python/src/mercatura/wallet/__init__.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.14": {
+      "implementation": [
+        "sdk/python/src/mercatura/events/__init__.py",
+        "sdk/python/src/mercatura/events/store.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_CHECKPOINT.md"
+      ]
+    },
+    "SDK3.15": {
+      "implementation": [
+        "docs/implementation/SDK3_15_QUALIFICATION.json",
+        "scripts/sdk_integrated_qualify.py"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_15_QUALIFICATION.json"
+      ]
+    },
+    "SDK3.16": {
+      "implementation": [
+        "docs/implementation/SDK3_COMPLETION_REPORT.md",
+        "docs/implementation/SDK3_16_QUALIFICATION.json",
+        "scripts/sdk3_completion_validate.py",
+        "docs/python/INTEGRATION_GUIDE.md"
+      ],
+      "evidence": [
+        "docs/implementation/SDK3_16_QUALIFICATION.json",
+        "docs/implementation/SDK3_COMPATIBILITY_AUDIT.md"
+      ]
+    }
+  }
+}

@@ -256,3 +256,14 @@ of apparent signature count. Wallet operators must preserve issued-range backups
 and authenticated recovery state when collecting group-aware UTXOs for later
 batching. The MercaWeave and recovery specifications linked above describe full
 eligibility, backup, compatibility and operational constraints.
+
+For exchanges and payment processors, eligible same-key MercaWeave input batches
+reduce repeated authorizations, fees and congestion, while each withdrawal/customer
+output retains its exact identity and amount. For merchants, efficient later spending
+of receipts/change does not replace settlement or refund authorization. Mining pools
+can use explicit mining-purpose v3 issuance and group-aware payout planning, while
+preserving the qualified maturity distinction. These roles must retain issued-range
+backups and recovery evidence; no grouping benefit permits cross-key assumptions,
+silent destination merging or ambiguous-payment recreation. The complete
+[role-specific Python integration guide](../../docs/python/INTEGRATION_GUIDE.md)
+covers all integrator roles and the supported language boundary.

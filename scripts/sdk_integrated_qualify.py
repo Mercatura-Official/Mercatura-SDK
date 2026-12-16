@@ -103,6 +103,7 @@ def main():
         report['properties']=properties();print('PASS: 4000 generated property cases',flush=True)
         names=('sdk_core_model_qualify','sdk_blockchain_qualify','sdk_address_utxo_qualify',
                'sdk_transaction_qualify','sdk_wallet_qualify','sdk_event_qualify','sdk_signet_identity_qualify')
+        if args.phase=='SDK3.16':names+=('sdk_examples_qualify',)
         integrations={}
         for name in names:
             start=time.perf_counter()

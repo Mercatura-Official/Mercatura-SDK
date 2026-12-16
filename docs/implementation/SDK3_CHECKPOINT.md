@@ -3,17 +3,17 @@
 SDK2 starting commit: a774a53994a798c2a8c2775647551bc64cd1f732.
 Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 
-SDK3-NET-002 and SDK3-RPC-001 are RESOLVED with verified corrections.
-SDK3.2/SDK3.8 acceptance restored. SDK3.1–SDK3.11 complete and synchronized
-at aa1196334a73ce4f38e2232396e21d0069d7b5c4 (63% SDK3; overall estimate 21.3%).
-SDK3.12 complete and synchronized at 9e86ebae70ac644161833415124c6b98f5dd6b47.
-SDK3-GIT-AUTH-003 RESOLVED; SDK3 weighted completion 73%, overall estimate 22.3%.
-Preserved partial files are inventoried in SDK3_12_RESUME_INVENTORY.json.
-SDK3.13 complete and synchronized at 6eb7fb84e51243a4fb6e3d8c1a01b2a70385a550.
-SDK3.14 complete and synchronized at 7561b4521f2dcd2f14585e17e6faa23f88f821ee.
-SDK3.15 qualified locally; containing commit completes after verified push equality.
-SDK3.16 not started. Original master order recovered in SDK3_MASTER_WORK_ORDER.md;
-later policy decisions are recorded in SDK3_MAINTAINED_REQUIREMENTS.md.
+SDK3.1–SDK3.16 implementation and qualification complete; final containing-commit
+push/equality verification is required before reporting the execution checkpoint done.
+Final project-owner acceptance remains pending. SDK3 weighted completion 100%;
+overall SDK planning completion 25% after that verified final synchronization.
+SDK3-NET-002 / SDK3-RPC-001 RESOLVED. SDK3-GIT-AUTH-003 RESOLVED.
+Latest report: SDK3_COMPLETION_REPORT.md; final machine evidence:
+SDK3_16_QUALIFICATION.json. Preserve this versioned SDK3 snapshot; do not begin SDK4.
+Original master order and later decisions remain in SDK3_MASTER_WORK_ORDER.md and
+SDK3_MAINTAINED_REQUIREMENTS.md. SDK3.12 partial-work preservation inventory remains
+SDK3_12_RESUME_INVENTORY.json. Historical progress/stop entries below are superseded
+by the final audit evidence and the restored gates.
 Historical blocked records below are superseded by the resolution evidence.
 
 SDK3.1 evidence (2026-12-15):
@@ -523,3 +523,71 @@ reverification and exact security/fault subset classification, separately checke
 against the successful run without repeating unchanged Core workflows. No production
 implementation changed during this subphase. After verified push: SDK3 97%, overall
 estimate 24.7%. Next SDK3.16 final audit/completion; do not begin SDK4.
+
+
+## SDK3.16 audit in progress
+
+SDK3.15 equality verified at 231c1ca before proceeding. Final combined regression
+is running with the unchanged production implementation plus the two documented
+non-production examples. Role-specific MercaWeave guidance covers every required
+integrator type in docs/python/INTEGRATION_GUIDE.md, with Python README context.
+Joint development compatibility review is SDK3_COMPATIBILITY_AUDIT.md; frozen SDK2
+matrix remains unchanged. SDK3 public API inventory and maintained traceability cover
+332 master letter requirements, 34 historical major mappings and 30 deferred records.
+Only DEF-001–004 are qualified in their SDK3 scope; later independent/native/release
+work remains deferred. Snapshot validator defaults to historical committed blobs,
+so future legitimate implementation changes will not invalidate SDK3 evidence.
+The manifest/completion report will be finalized after the mandatory combined run.
+No SDK3.16 completion or SDK4 authorization is claimed in this in-progress entry.
+
+
+## SDK3.16 final evidence / project-owner acceptance checkpoint
+
+SDK3.15 synchronized at 231c1ca before final audit. All sixteen subphases reviewed
+against the original master order, pinned source, historical baseline, public API,
+financial boundaries, dependency/license records and security dispositions.
+Maintained traceability covers 332 master letter requirements, 34 historical major
+requirements and all 30 deferred records. SDK3-only scope complete; native, independent
+wallet, exchange/merchant business logic, TypeScript/Go and release work remain deferred.
+DEF-001–004 qualified in SDK3 scope; remaining deferred records retained. Core maturity
+alignment remains a separate maintenance review requiring a joint audit if changed.
+Mandatory all-role MercaWeave documentation is maintained and satisfied by the new
+Python guide and README; future guides retain the same requirement.
+
+Final combined gate PASS: 88 accumulated units and the same 88 installed-wheel units,
+zero failures/skips; 4000 generated property cases; eight isolated integration/example
+scripts including lost accepted-broadcast reply, encrypted full recovery, live fork,
+abrupt process exit/replay and five signet scenarios; 21 metaschemas / 124 errors /
+7 methods / 7 live RPC results / 40 event envelopes / 1 checkpoint. Full historical
+rerun: 3840/0, all 16 suites. 110 historical hashes and pinned Core source/binaries
+intact. Two non-production examples passed without changing Core state. Exact
+32-file wheel, zero third-party Python runtime requirements, seven tool versions,
+494 installed RECORD hashes and 21 license digests passed. Final line coverage:
+2666/2783 hand-maintained production lines, 95.80%, with documented exclusions and
+no branch-coverage claim. All temporary fixture nodes/datadirs cleaned.
+
+New completion report, API/requirements inventories, joint development compatibility
+audit, role-specific guide/examples, versioned implementation manifest and completion
+validator establish the SDK3 development baseline. Validator defaults to immutable
+historical Git blobs, not perpetual freezing of future mutable working files.
+This execution checkpoint and the manifest itself are excluded from its digest scope.
+A current workspace/live-integrity audit is explicit and used before final staging.
+
+No unresolved critical/high/unknown finding; MEDIUM restricted-build disposition
+retained with inventory controls. Construction duplicate-destination path remains
+disabled and documented for SDK4; no merging or Core modification. POSIX durability,
+cooperative deadlines, bounded event/history/tracked-wallet resources, unavailable
+ZMQ and unqualified platform/release limits remain explicit. SDK3 is not a stable
+or production-ready complete SDK release. No SDK4 work began.
+
+The containing SDK3.16 commit must be pushed with git push origin main and exact
+local/origin/authoritative equality plus clean working tree verified. On resumption,
+verify that condition rather than repeating qualified work. Once verified, stop for
+final project-owner acceptance at SDK3 100%, overall SDK planning 25%.
+
+Final completion validator positive current-workspace/live-integrity audit passed:
+139 implementation file digests, all 16 phases, exact 332 master requirements,
+34/30 traceability dispositions, final qualification and 110 historical hashes.
+A separate tampered temporary manifest was rejected; the repository manifest was
+not altered. Final staged paths/whitespace were audited; only intended SDK3 artifacts
+are included. Default historical-snapshot validation is repeated after the commit.

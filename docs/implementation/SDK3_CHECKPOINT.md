@@ -6,7 +6,7 @@ Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 SDK3.1 completed: b15ede8a71e60e6640b5dff3fbaaa81b51c97295. Push succeeded
 and remote main equality was verified both before and after server restart.
 SDK3.2 local acceptance gates passed; the containing SDK3.2 commit becomes the
-completed checkpoint after verified remote main equality. SDK3.3 and SDK3.4 evidence follows below. SDK3.5–SDK3.16 unimplemented.
+completed checkpoint after verified remote main equality. SDK3.3 and SDK3.4 evidence follows below. SDK3.5 evidence below; SDK3.6–SDK3.16 unimplemented.
 
 SDK3.1 evidence (2026-12-15):
 
@@ -72,3 +72,18 @@ Wheel allowlist expanded to 13 files. Baseline 110 hashes and Core integrity pas
 unchanged historical evidence reused (3840 passing checks). No dependencies added.
 Containing SDK3.4 commit is completed after push equality verification.
 Cumulative SDK3 planning progress 16%; overall estimate 16.6%. Next SDK3.5 codec.
+
+## SDK3.5 evidence
+
+SDK3.4 synchronized checkpoint: 8fc0ed6e8477c182bcfdddc274aa38d1fdec7d60.
+Standalone JSONRPCCodec with exact monetary emission, Decimal decoding, strict
+UTF-8/duplicate-key/protocol checks, null-result distinction, pre-parser nesting
+and numeric bounds, request/response limits, correlated bounded batches and UUID
+request IDs. Unknown remote error data is retained as an explicit redaction marker;
+raw message/data never enter diagnostic exceptions. Forward top-level fields kept.
+Seven new tests, accumulated 26 passed, including applicable permanent codec
+vectors, concurrent identifier generation and bounded malformed-input cases.
+Wheel inventory 15 files; historical hashes/input stability and Core gates pass;
+3840 prior historical passing checks reused. No runtime dependency additions.
+Containing SDK3.5 commit is completed after verified remote equality.
+Cumulative SDK3 planning progress 22%; overall estimate 17.2%. Next SDK3.6 auth.

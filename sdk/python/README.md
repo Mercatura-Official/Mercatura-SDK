@@ -41,3 +41,8 @@ requires explicit absolute and rational rate limits; no spending defaults exist.
 state metadata. Remote messages are omitted from diagnostic serialization.
 Retry metadata requires explicit read-only classification and never performs a
 retry. Ambiguous financial errors require reconciliation.
+
+`mercatura.rpc.JSONRPCCodec` encodes bounded JSON-RPC 2.0 and correlates replies.
+It accepts exact `Amount`/`Decimal` values and rejects floats, duplicate keys and
+nonstandard numbers. Batch codec support does not authorize mutation batching;
+execution policy belongs to the subsequent RPC client. No transport exists yet.

@@ -6,7 +6,7 @@ Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 SDK3.1 completed: b15ede8a71e60e6640b5dff3fbaaa81b51c97295. Push succeeded
 and remote main equality was verified both before and after server restart.
 SDK3.2 local acceptance gates passed; the containing SDK3.2 commit becomes the
-completed checkpoint after verified remote main equality. SDK3.3 and SDK3.4 evidence follows below. SDK3.5 evidence below; SDK3.6 evidence below; SDK3.7–SDK3.16 unimplemented.
+completed checkpoint after verified remote main equality. SDK3.3 and SDK3.4 evidence follows below. SDK3.5 evidence below; SDK3.6 evidence below; SDK3.7 evidence below; SDK3.8–SDK3.16 unimplemented.
 
 SDK3.1 evidence (2026-12-15):
 
@@ -103,3 +103,19 @@ historical checks reused. No runtime dependencies. HTTP redirects and credential
 forwarding will be controlled by transport in SDK3.7; no transport yet advertised.
 Containing SDK3.6 commit completed after push equality. Cumulative SDK3 27%;
 overall estimate 17.7%. Next SDK3.7 HTTP transport.
+
+## SDK3.7 evidence
+
+SDK3.6 synchronized checkpoint: 38b5c14a4c71fb95495ffba58626f1fc6aedd6f7.
+Injectable HTTP transport protocol and http.client implementation: verified TLS,
+4-connection/256-queue ceilings, persistent reuse/idle expiration, size limits,
+connection/inactivity/pool/overall budgets, cooperative cancellation, no redirects,
+no retries and conservative execution uncertainty. Context manager and close tested.
+Eight local transport tests; accumulated suite 39 tests. Tests require elevated
+loopback socket permission in this sandbox. TLS fixture uses existing Ubuntu-patched
+OpenSSL; package provenance/security scope recorded in build qualification JSON.
+No system packages installed or changed. Temporary TLS resources cleaned by tests.
+Hard wall-clock deadlines are not claimed; resolver and stdlib internal read-loop
+limitations and cooperative cancellation are documented in Python README.
+Containing SDK3.7 commit completed after verified push equality. Cumulative SDK3
+35%; overall estimate 18.5%. Next SDK3.8 public RPC client and full historical rerun.

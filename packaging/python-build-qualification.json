@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "SDK3.6 Linux CPython 3.10.12 build only; no SDK runtime dependencies",
+  "scope": "SDK3.7 Linux CPython 3.10.12 build only; no SDK runtime dependencies",
   "artifact": {
     "name": "setuptools",
     "version": "84.2.1",
@@ -165,7 +165,7 @@
       "cve": "CVE-2026-145817",
       "severity": "MEDIUM",
       "source": "https://osv.dev/vulnerability/DEBIAN-CVE-2026-145817",
-      "disposition": "Restricted local build use: explicit package list, include-package-data=false, only py.typed as data, exact sixteen-file wheel allowlist verified. No reliance on exclusion patterns. Requalify for any package inventory change; no public release authorized."
+      "disposition": "Restricted local build use: explicit package list, include-package-data=false, only py.typed as data, exact seventeen-file wheel allowlist verified. No reliance on exclusion patterns. Requalify for any package inventory change; no public release authorized."
     }
   },
   "license_review": {
@@ -182,5 +182,18 @@
     "setuptools": "59.6.0 (Ubuntu security-patched source observed)",
     "wheel": "not installed in venv"
   },
-  "installed_change": "Only Setuptools replaced by hash-pinned artifact; pip unchanged; no third-party test dependencies installed."
+  "installed_change": "Only Setuptools replaced by hash-pinned artifact; pip unchanged; no third-party test dependencies installed.",
+  "system_tls_qualification": {
+    "scope": "Linux CPython ssl and local temporary TLS fixture only",
+    "packages": {
+      "openssl": "3.0.2-0ubuntu1.31",
+      "libssl3:amd64": "3.0.2-0ubuntu1.31"
+    },
+    "openssl_cli_sha256": "ca36048642c95117f5eefdf9949e6fe48d261d5916a4a23b56797bb97917f164",
+    "provenance": "Existing Ubuntu packages; dpkg -V openssl libssl3 produced no mismatches. No installation or upgrade performed.",
+    "license": "Apache-2.0; system copyright file retained; no OpenSSL binary redistributed by SDK",
+    "security_source": "https://ubuntu.com/security/notices/USN-9466-1",
+    "security_disposition": "Installed revision matches Ubuntu Jammy fixed revision for this notice. Not an exhaustive independent cryptographic audit.",
+    "tests": "Local private CA accepted; untrusted CA and mismatched hostname rejected. Certificate/private key generated in TemporaryDirectory and removed after test."
+  }
 }

@@ -7,3 +7,6 @@ from .config import (Endpoint, Credentials, CredentialProvider, StaticCredential
                      CookieCredentials, EnvironmentCredentials, ApplicationCredentials)
 __all__ += ['Endpoint', 'Credentials', 'CredentialProvider', 'StaticCredentials',
             'CookieCredentials', 'EnvironmentCredentials', 'ApplicationCredentials']
+
+from .transport import HTTPTransport, Transport, TransportResponse
+__all__ += ['HTTPTransport', 'Transport', 'TransportResponse']

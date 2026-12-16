@@ -12,7 +12,7 @@ def validate(path):
         names = wheel.namelist()
         prefix = "mercatura_sdk-1.0.0.dev0.dist-info/"
         expected = {"mercatura/__init__.py", "mercatura/_version.py", "mercatura/py.typed",
-                    "mercatura/network/__init__.py", "mercatura/network/_reference.py", "mercatura/amounts/__init__.py", "mercatura/errors/__init__.py", "mercatura/errors/_registry.py", "mercatura/rpc/__init__.py", "mercatura/rpc/codec.py", "mercatura/rpc/config.py"}
+                    "mercatura/network/__init__.py", "mercatura/network/_reference.py", "mercatura/amounts/__init__.py", "mercatura/errors/__init__.py", "mercatura/errors/_registry.py", "mercatura/rpc/__init__.py", "mercatura/rpc/codec.py", "mercatura/rpc/config.py", "mercatura/rpc/transport.py"}
         expected.update(prefix + name for name in
                         ("METADATA", "WHEEL", "top_level.txt", "RECORD", "licenses/LICENSE"))
         if len(names) != len(expected) or set(names) != expected:

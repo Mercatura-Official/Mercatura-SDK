@@ -45,7 +45,7 @@ retry. Ambiguous financial errors require reconciliation.
 `mercatura.rpc.JSONRPCCodec` encodes bounded JSON-RPC 2.0 and correlates replies.
 It accepts exact `Amount`/`Decimal` values and rejects floats, duplicate keys and
 nonstandard numbers. Batch codec support does not authorize mutation batching;
-execution policy belongs to the subsequent RPC client. No transport exists yet.
+execution policy belongs to the subsequent RPC client. HTTP transport is available; RPC client verification follows in SDK3.8.
 
 `Endpoint` requires a network profile. Credentials are separate lazy providers,
 never URL components. `private_tunnel=True` is an explicit application assertion
@@ -54,3 +54,15 @@ TLS uses certificate and hostname verification with optional private CA trust.
 Cookie authentication is qualified only on POSIX; other platforms fail closed
 until ACL checks are qualified. Static/environment/application providers remain
 available. Credential rotation does not authorize request replay.
+
+`HTTPTransport` uses a bounded pool, never retries requests or follows redirects,
+and never changes origin. Close it explicitly or use a context manager. Cancellation
+and connection failure after transmission leave execution ambiguous.
+
+Timeout qualification: overall monotonic budgets are checked before/after blocking
+operations and between response reads. Socket timeouts bound inactivity. Python's
+platform resolver and `http.client` header/internal read loops cannot be forcibly
+interrupted by this synchronous implementation; total deadlines and cancellation
+are cooperative, not hard wall-clock guarantees. Closing a client does not reverse
+Core execution. Idle connections expire on subsequent pool acquisition. No Windows
+or macOS runtime transport qualification is claimed.

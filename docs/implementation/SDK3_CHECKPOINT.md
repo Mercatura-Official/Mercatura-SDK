@@ -3,13 +3,11 @@
 SDK2 starting commit: a774a53994a798c2a8c2775647551bc64cd1f732.
 Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 
-BLOCKED at SDK3.11 by separate HIGH finding SDK3-NET-002 (Section 28).
-SDK3-RPC-001 remains RESOLVED; its corrective and resolution commits were pushed.
-SDK3.9 (bd4556b) and SDK3.10 (f32c159) completed and synchronized this run.
-Default-signet acceptance in SDK3.2 and SDK3.8 is reopened by the new finding.
-Verified unaffected checkpoint weight: 45% (58% minus reopened 4% and 9%);
-overall planning estimate 19.5%. SDK3.11 partial; SDK3.12–SDK3.16 not started.
-Historical completion reports below are superseded by this current status.
+SDK3-NET-002 and SDK3-RPC-001 are RESOLVED with verified corrections.
+SDK3.2/SDK3.8 acceptance restored. SDK3.1–SDK3.10 complete and synchronized
+subject to the corrective push checkpoint below (58% SDK3; overall estimate 20.8%).
+SDK3.11 preserved partial work is active; SDK3.12–SDK3.16 not started.
+Historical blocked records below are superseded by the resolution evidence.
 
 SDK3.1 evidence (2026-12-15):
 
@@ -268,3 +266,17 @@ packaging changes. No SDK3.11 implementation commit or completion is claimed.
 
 Continue with the new security correction and SDK3.11 after the Section 28 stop
 is addressed. Do not redo completed SDK3.9/10 work or discard pending files.
+
+## Approved SDK3-NET-002 correction
+
+Security correction commit: f7dfd46e06f52c0b38191227519b9b1aead079e7. SDK3.11 implementation was not
+mixed into this commit; only network/client verification and dedicated tests/fixture.
+All eight original inventoried files were verified before changes; pending work
+was preserved and the security-related regression was committed with the fix.
+Pinned default challenge and explicit custom expectations are never learned from
+the connected node. Strict evidence is required on every new signet connection.
+Default fixed message-start and custom-derived behavior remain unchanged.
+Clean corrective wheel: 61 tests passed; current workspace: 64 passed. Five real
+signet scenarios and live regtest smoke passed. Full historical rerun: 3840/0;
+110 hashes and pinned Core source/binaries intact. Temporary fixtures cleaned.
+Resume SDK3.11 immediately; no approval pause or risk waiver.

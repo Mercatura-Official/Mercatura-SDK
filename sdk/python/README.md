@@ -36,3 +36,8 @@ explicit port 29776; the protocol regtest RPC default remains 27773.
 `Amount(123)` means 123 base units; `Amount.parse("1.23")` is explicit MCA
 parsing. RPC parsing is separate and preserves exact decimal tokens. `FeeLimits`
 requires explicit absolute and rational rate limits; no spending defaults exist.
+
+`mercatura.errors` provides stable SDK codes, separate Core codes and execution
+state metadata. Remote messages are omitted from diagnostic serialization.
+Retry metadata requires explicit read-only classification and never performs a
+retry. Ambiguous financial errors require reconciliation.

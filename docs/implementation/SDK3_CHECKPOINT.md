@@ -6,8 +6,7 @@ Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 SDK3.1 completed: b15ede8a71e60e6640b5dff3fbaaa81b51c97295. Push succeeded
 and remote main equality was verified both before and after server restart.
 SDK3.2 local acceptance gates passed; the containing SDK3.2 commit becomes the
-completed checkpoint after verified remote main equality. SDK3.3–SDK3.16 remain
-unimplemented. Cumulative SDK3 weight after synchronization: 7% (overall 15.7%).
+completed checkpoint after verified remote main equality. SDK3.3 and SDK3.4 evidence follows below. SDK3.5–SDK3.16 unimplemented.
 
 SDK3.1 evidence (2026-12-15):
 
@@ -60,3 +59,16 @@ Containing SDK3.3 commit is checkpoint after verified push equality. Cumulative
 SDK3 planning progress: 12%; overall estimate 16.2%. Next: SDK3.4 structured errors.
 Owner revision: continue immediately after each checkpoint; resource stops must
 identify a genuine observable limitation, not anticipated next-subphase effort.
+
+## SDK3.4 evidence
+
+SDK3.3 synchronized checkpoint: ce25f6eb0c505f74638b7a1e0a5368ed8d035c1a.
+Generated registry covers all 124 approved codes. Implemented category exception
+hierarchy, separate Core codes, execution metadata, explicit retry constraints,
+financial reconciliation semantics and sanitized machine-readable serialization.
+Untrusted messages are discarded. Four new tests; accumulated suite 19 passed.
+Schema shape checked with stdlib; full metaschema qualification remains SDK3.9/15.
+Wheel allowlist expanded to 13 files. Baseline 110 hashes and Core integrity pass;
+unchanged historical evidence reused (3840 passing checks). No dependencies added.
+Containing SDK3.4 commit is completed after push equality verification.
+Cumulative SDK3 planning progress 16%; overall estimate 16.6%. Next SDK3.5 codec.

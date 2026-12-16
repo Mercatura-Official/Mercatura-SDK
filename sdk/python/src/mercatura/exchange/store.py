@@ -15,7 +15,7 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=4
+SCHEMA_VERSION=5
 
 
 class ExchangeStore(Protocol):
@@ -44,6 +44,10 @@ class ExchangeStore(Protocol):
     def recognize_deposit(self,instance,alias,allocation,txid,vout,units,coinbase,observation):...
     def deposits(self,instance,alias,txid=None):...
     def deposit_events(self,instance,limit=100):...
+    def bind_settlement_policy(self,instance,alias,policy):...
+    def record_settlements(self,instance,alias,evaluations,tip):...
+    def settlements(self,instance,alias):...
+    def suspend_settlements(self,instance,alias):...
     def close(self):...
 
 
@@ -62,10 +66,14 @@ class SQLiteExchangeStore:
         'CREATE TABLE ex_allocation_requests (instance TEXT NOT NULL, id TEXT NOT NULL, details TEXT NOT NULL, target TEXT, PRIMARY KEY(instance,id), FOREIGN KEY(instance,target) REFERENCES ex_allocations(instance,id))',
         'CREATE TABLE ex_customer_addresses (instance TEXT NOT NULL, customer TEXT NOT NULL, allocation TEXT NOT NULL, PRIMARY KEY(instance,customer), FOREIGN KEY(instance,allocation) REFERENCES ex_allocations(instance,id))',
     )
-    _schema=_schema_v3+(
+    _schema_v4=_schema_v3+(
         'CREATE TABLE ex_monitors (instance TEXT NOT NULL, alias TEXT NOT NULL, policy TEXT NOT NULL, status TEXT NOT NULL, tip TEXT, scan_digest TEXT, scan_after TEXT NOT NULL, PRIMARY KEY(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))',
         'CREATE TABLE ex_deposits (instance TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, alias TEXT NOT NULL, allocation TEXT NOT NULL, units INTEGER NOT NULL, coinbase INTEGER NOT NULL, observation TEXT NOT NULL, PRIMARY KEY(genesis,txid,vout), FOREIGN KEY(instance,allocation) REFERENCES ex_allocations(instance,id))',
         'CREATE TABLE ex_deposit_events (id TEXT PRIMARY KEY, instance TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL, acknowledged INTEGER NOT NULL DEFAULT 0, FOREIGN KEY(genesis,txid,vout) REFERENCES ex_deposits(genesis,txid,vout))',
+    )
+    _schema=_schema_v4+(
+        'CREATE TABLE ex_settlement_policies (instance TEXT NOT NULL, alias TEXT NOT NULL, policy TEXT NOT NULL, PRIMARY KEY(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_monitors(instance,alias))',
+        'CREATE TABLE ex_settlements (instance TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, evaluation TEXT NOT NULL, tip TEXT, PRIMARY KEY(instance,genesis,txid,vout), FOREIGN KEY(genesis,txid,vout) REFERENCES ex_deposits(genesis,txid,vout))',
     )
     def __init__(self,path):
         self._lock=threading.RLock();self._closed=False;self._db=None
@@ -89,7 +97,7 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -106,6 +114,10 @@ class SQLiteExchangeStore:
                 elif version==3:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v3}:raise CompatibilityError(5009)
                     for statement in self._schema[len(self._schema_v3):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==4:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v4}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v4):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
@@ -364,6 +376,53 @@ class SQLiteExchangeStore:
         if type(limit) is not int or not 1<=limit<=1000:raise ValidationError(4005)
         with self._atomic() as db:
             return tuple(dict(event_id=r[0],kind=r[1],payload=json.loads(r[2])) for r in db.execute('SELECT id,kind,payload FROM ex_deposit_events WHERE instance=? AND acknowledged=0 ORDER BY rowid LIMIT ?',(instance,limit)))
+
+    def bind_settlement_policy(self,instance,alias,policy):
+        payload=canonical(policy)
+        with self._atomic() as db:
+            old=db.execute('SELECT policy FROM ex_settlement_policies WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            if old and old[0]!=payload:raise FinancialSafetyError(8009)
+            db.execute('INSERT OR IGNORE INTO ex_settlement_policies VALUES (?,?,?)',(instance,alias,payload))
+
+    def _settlement(self,db,instance,alias,evaluation,tip):
+        genesis=evaluation['genesis'];txid=evaluation['txid'];vout=evaluation['vout']
+        deposit=db.execute('SELECT allocation,units,coinbase FROM ex_deposits WHERE instance=? AND alias=? AND genesis=? AND txid=? AND vout=?',(instance,alias,genesis,txid,vout)).fetchone()
+        if deposit is None or evaluation['units']!=deposit[1] or evaluation['coinbase']!=bool(deposit[2]):raise FinancialSafetyError(8009)
+        old=db.execute('SELECT evaluation FROM ex_settlements WHERE instance=? AND genesis=? AND txid=? AND vout=?',(instance,genesis,txid,vout)).fetchone()
+        payload=canonical(evaluation)
+        if old and old[0]==payload:
+            db.execute('UPDATE ex_settlements SET tip=? WHERE instance=? AND genesis=? AND txid=? AND vout=?',(tip,instance,genesis,txid,vout));return
+        if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=4096:raise ResourceError(9011)
+        db.execute('INSERT INTO ex_settlements VALUES (?,?,?,?,?,?) ON CONFLICT(instance,genesis,txid,vout) DO UPDATE SET evaluation=excluded.evaluation,tip=excluded.tip',(instance,genesis,txid,vout,payload,tip))
+        kind='DEPOSIT_ELIGIBILITY_REVOKED' if old and json.loads(old[0])['eligible'] and not evaluation['eligible'] else 'DEPOSIT_ELIGIBILITY_CHANGED'
+        db.execute('INSERT INTO ex_deposit_events(id,instance,genesis,txid,vout,kind,payload) VALUES (?,?,?,?,?,?,?)',(uuid.uuid4().hex,instance,genesis,txid,vout,kind,payload))
+
+    def record_settlements(self,instance,alias,evaluations,tip):
+        if type(evaluations) is not list or len(evaluations)>100000:raise ValidationError(4005)
+        with self._atomic() as db:
+            monitor=db.execute('SELECT status,tip FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            if monitor!=('READY',tip):raise FinancialSafetyError(8011)
+            for evaluation in evaluations:self._settlement(db,instance,alias,evaluation,tip)
+
+    def settlements(self,instance,alias):
+        with self._atomic() as db:
+            rows=db.execute('SELECT s.evaluation,s.tip FROM ex_settlements s JOIN ex_deposits d ON s.instance=d.instance AND s.genesis=d.genesis AND s.txid=d.txid AND s.vout=d.vout WHERE s.instance=? AND d.alias=? ORDER BY s.txid,s.vout',(instance,alias)).fetchall()
+            monitor=db.execute('SELECT status FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            values=[]
+            for row in rows:
+                value=dict(**json.loads(row[0]),observed_tip=row[1])
+                if monitor!=('READY',):value.update(state='SUSPENDED',eligible=False)
+                values.append(value)
+            return tuple(values)
+
+    def suspend_settlements(self,instance,alias):
+        with self._atomic() as db:
+            rows=db.execute('SELECT s.evaluation FROM ex_settlements s JOIN ex_deposits d ON s.instance=d.instance AND s.genesis=d.genesis AND s.txid=d.txid AND s.vout=d.vout WHERE s.instance=? AND d.alias=?',(instance,alias)).fetchall()
+            # Even full outbox backpressure must durably close the readiness gate.
+            db.execute("UPDATE ex_monitors SET status='RECONCILIATION_REQUIRED' WHERE instance=? AND alias=?",(instance,alias))
+        for row in rows:
+            evaluation=json.loads(row[0]);evaluation.update(state='SUSPENDED',eligible=False)
+            with self._atomic() as db:self._settlement(db,instance,alias,evaluation,None)
 
     def close(self):
         with self._lock:

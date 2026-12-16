@@ -76,3 +76,16 @@ Changed status creates a durable unique event identifier. Customer allocation fo
 keys preserve ownership. Monitor state is held RECONCILING before external polling
 and RECONCILIATION_REQUIRED on failure; completed bounded scans retain their digest
 and cursor. Notifications are durable before delivery, without distributed atomicity.
+
+## Schema 5: settlement eligibility
+
+Schema 4 migrates transactionally to add immutable wallet settlement policy bindings
+and output-keyed eligibility observations, separately from deposits and external
+ledger records. Eligibility updates and notification insertion share an atomic local
+transaction. Immutable deposit amount and coinbase identity are checked. Loss of
+eligibility emits a revocation event. Records retain threshold, amount, observed
+confirmations, minimum status and separate 100/101 coinbase facts. A held monitor
+causes effective queries to return SUSPENDED/eligible=false, even if full outbox
+backpressure prevents an individual durable notification transition. The global
+durable monitor gate closes before suspension notifications are attempted. Such
+backpressure requires reconciliation and never authorizes external crediting.

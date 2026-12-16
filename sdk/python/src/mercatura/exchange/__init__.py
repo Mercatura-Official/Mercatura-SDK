@@ -58,3 +58,6 @@ __all__+=['AddressPolicy','AddressAllocation','AddressAllocator']
 
 from .deposits import DepositMonitor
 __all__+=['DepositMonitor']
+
+from .settlement import ConfirmationTier,ConfirmationPolicy,SettlementEngine
+__all__+=['ConfirmationTier','ConfirmationPolicy','SettlementEngine']

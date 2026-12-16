@@ -17,11 +17,12 @@ the explicit 24-confirmation supersession without changing SDK2 artifacts.
 SDK4.1 complete and synchronized at 0178b76851657ea5985ef9cce20b76f8fdbc930f.
 SDK4.2 complete and synchronized at 0ba3a86a4921c4fa2947bc7d12108d6cf9d1db42.
 SDK4.3 complete and synchronized at 9f7442c56a270af0b1a35b7fd265dfa4e80a2b9f.
-SDK4.4 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
+SDK4.4 complete and synchronized at d4cf8d38ee3a0497e439ddf2606e1cfdf9f968a3.
+SDK4.5 qualified locally, pending containing commit/push. Foundation: private versioned SQLite exchange storage, bound instance/node
 identities, local operation claims and SDK3-backed read-only observations. No financial
 operation is enabled in foundation. Subsequent phases not started. No SDK5 work.
 
-Verified SDK4 progress: 13%; overall SDK: 26.04%. Count progress only after each required
+Verified SDK4 progress: 20%; overall SDK: 26.60%. Count progress only after each required
 test/audit/commit/push/equality gate passes. Mandatory full historical reruns at
 SDK4.8/.14/.17/.18 and whenever relevant inputs/environment change. Accumulated units,
 historical hashes and Core integrity at every numbered boundary. Preserve medium
@@ -170,3 +171,39 @@ role-specific MercaWeave monitoring guide. No SDK5, Core or frozen SDK2 changes.
 Containing commit awaits push/equality. Once synchronized: SDK4.4 cumulative 20%,
 overall 26.60%. Immediately continue SDK4.5 confirmation/settlement eligibility,
 24-confirmation default and exact minimum/tier/coinbase distinctions.
+
+
+## SDK4.5 qualification complete locally
+
+ConfirmationPolicy and SettlementEngine separate detection, current eligibility and
+external customer-ledger crediting. Ordinary default24, strictly increasing amount
+tiers with nondecreasing confirmations, zero-confirmation rejection, configurable
+exact minimum, retained below-minimum units, active-chain checks and suspension on
+unreliable accounting are implemented. Coinbase records independently expose100
+next-candidate consensus eligibility and101 normal wallet selection; default credit
+eligibility conservatively requires at least101 (and any higher amount tier).
+No Core behavior or compatibility baseline change. Schema5 migrates from4 and adds
+immutable settlement policy plus output-keyed eligibility. Updates/outbox are atomic;
+revocation events identify eligibility loss. Effective queries return suspended when
+the durable monitor gate is held, including full-outbox backpressure. No external
+ledger credit, financial reversal or exactly-once/distributed-atomicity claim.
+
+112 accumulated source and112 freshly installed wheel tests passed. Four policy
+units and two durable eligibility/migration units added. Actual isolated Core fixture
+passed23/24/25 ordinary boundaries, exact minimum/amount-tier evaluation of live
+deposits, two-block reorganization below settlement, durable revocation, reattachment,
+incomplete-accounting suspension and recovery. It reuses the qualified deposit fixture
+rather than duplicating mining/setup code. Coinbase100/101 policy units supplement
+the unchanged prior actual Core maturity evidence. No test skipped or marked passed
+without execution. All owned temporary Core processes/datadirs cleaned.
+
+Exact wheel39 files, zero runtime dependencies, seven pins /494 RECORD files /21
+license digests reverified. MEDIUM restricted-build conditions retained.110 baseline
+hashes, unchanged historical inputs, pinned Core source/binaries and SDK3 immutable
+139-file snapshot passed.3840 unchanged historical checks reused. Reviewed diff and
+role-specific MercaWeave settlement guide: grouping does not change confirmations,
+finality or recovery gates. No SDK5 or frozen SDK2 changes.
+
+Containing commit awaits authoritative push/equality. Then SDK4.5 cumulative25%,
+overall27.00%. Immediately continue SDK4.6 exact accounting, idempotent external
+credit requests, durable event acknowledgements and Core reconciliation reports.

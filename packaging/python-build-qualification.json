@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "SDK4.4 Linux CPython 3.10.12 restricted build; zero third-party Python runtime dependencies",
+  "scope": "SDK4.5 Linux CPython 3.10.12 restricted build; zero third-party Python runtime dependencies",
   "artifact": {
     "name": "setuptools",
     "version": "84.2.1",
@@ -165,7 +165,7 @@
       "cve": "CVE-2026-145817",
       "severity": "MEDIUM",
       "source": "https://osv.dev/vulnerability/DEBIAN-CVE-2026-145817",
-      "disposition": "Restricted local build use: explicit package list, include-package-data=false, only py.typed as data, exact 38-file wheel allowlist requalified. No reliance on exclusion patterns. Requalify every package inventory change; no public release or source-distribution qualification."
+      "disposition": "Restricted local build use: explicit package list, include-package-data=false, only py.typed as data, exact 39-file wheel allowlist requalified. No reliance on exclusion patterns. Requalify every package inventory change; no public release or source-distribution qualification."
     }
   },
   "license_review": {

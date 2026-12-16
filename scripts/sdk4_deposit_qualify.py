@@ -13,7 +13,7 @@ from mercatura.events import SQLiteEventStore
 from mercatura.exchange import Exchange,ExchangeIdentity,SQLiteExchangeStore,WalletRegistry,AddressAllocator,AddressPolicy,DepositMonitor
 
 
-def main():
+def main(*,qualify_settlement=False):
     with isolated_core(maximum_retries=2,mercaweave=True) as (rpc,cli),tempfile.TemporaryDirectory(prefix='sdk44-') as directory:
         root=Path(directory)
         with SQLiteExchangeStore(root/'exchange') as store,SubmissionJournal(root/'journal') as journal:
@@ -81,6 +81,43 @@ def main():
                 assert len(store.deposits('fixture','deposit'))==3
                 assert sum(d['units'] for d in store.deposits('fixture','deposit'))==423
                 assert all(d['observation']['confirmations']>0 for d in store.deposits('fixture','deposit'))
+                if qualify_settlement:
+                    from mercatura.exchange import SettlementEngine,ConfirmationPolicy,ConfirmationTier
+                    engine=SettlementEngine(monitor)
+                    current=wallet.rpc.call('gettransaction',[first])['confirmations']
+                    cli('generatetoaddress',str(23-current),mining.text,rpc_timeout=600)
+                    def eligible_first():return [r for r in engine.poll() if r['txid']==first]
+                    assert all(not r['eligible'] and r['observed_confirmations']==23 for r in eligible_first())
+                    boundary=cli('generatetoaddress','1',mining.text)[0]
+                    assert all(r['eligible'] and r['observed_confirmations']==24 for r in eligible_first())
+                    cli('generatetoaddress','1',mining.text)
+                    assert all(r['eligible'] and r['observed_confirmations']==25 for r in eligible_first())
+                    # A configured larger-amount threshold uses actual deposit observations.
+                    large=next(d for d in store.deposits('fixture','deposit') if d['units']==200)
+                    tiered=ConfirmationPolicy(tiers=(ConfirmationTier(Amount(200),48),))
+                    assert not tiered.evaluate(Amount(200),large['observation'],accounting_ready=True)['eligible']
+                    minimum=ConfirmationPolicy(minimum_deposit=Amount(201))
+                    small=minimum.evaluate(Amount(200),large['observation'],accounting_ready=True)
+                    assert small['below_minimum'] and small['units']==200
+                    cli('invalidateblock',boundary)
+                    assert all(not r['eligible'] and r['observed_confirmations']==23 for r in eligible_first())
+                    assert any(e['kind']=='DEPOSIT_ELIGIBILITY_REVOKED' for e in store.deposit_events('fixture',1000))
+                    cli('reconsiderblock',boundary)
+                    assert all(r['eligible'] for r in eligible_first())
+                    original=monitor.rpc.call
+                    def incomplete(method,params=None,**kwargs):
+                        value=original(method,params,**kwargs)
+                        if method=='getwalletinfo':return dict(value,accounting_complete=False)
+                        return value
+                    monitor.rpc.call=incomplete
+                    try:
+                        try:engine.poll()
+                        except FinancialSafetyError:pass
+                        else:raise AssertionError('incomplete accounting did not suspend settlement')
+                    finally:monitor.rpc.call=original
+                    assert all(not r['eligible'] for r in store.settlements('fixture','deposit'))
+                    assert all(r['eligible'] for r in eligible_first())
+                    print('PASS: actual 23/24/25 confirmations, amount tiers/minimum exactness, two-block reorganization across settlement and accounting suspension/recovery')
         print('PASS: live Standard PQ/MercaWeave multi-output deposits, exact identities, duplicate suppression, confirmation loss, unknown status suspension, durable reopen and downtime recovery')
 
 

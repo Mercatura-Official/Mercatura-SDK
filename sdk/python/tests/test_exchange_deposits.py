@@ -69,5 +69,45 @@ class ExchangeDepositTests(unittest.TestCase):
                 self.recognize(store)
                 self.assertEqual(len(store.deposit_events('exchange')),1)
 
+    def test_durable_eligibility_revocation_and_policy_identity(self):
+        from mercatura.exchange import ConfirmationPolicy
+        from mercatura.amounts import Amount
+        with tempfile.TemporaryDirectory() as d,SQLiteExchangeStore(Path(d)/'exchange') as store:
+            self.setup_store(store)
+            store.bind_monitor('exchange','deposit',dict(start_height=0))
+            policy=ConfirmationPolicy();store.bind_settlement_policy('exchange','deposit',policy.to_dict())
+            with self.assertRaises(FinancialSafetyError):store.bind_settlement_policy('exchange','deposit',ConfirmationPolicy(48).to_dict())
+            observation=dict(status='CONFIRMED',confirmations=24,active_chain=True)
+            self.recognize(store,observation=observation)
+            def evaluate():
+                deposit=store.deposits('exchange','deposit')[0]
+                return dict(genesis=deposit['genesis'],txid=deposit['txid'],vout=deposit['vout'],**policy.evaluate(Amount(100),deposit['observation'],accounting_ready=True))
+            with self.assertRaises(FinancialSafetyError):store.record_settlements('exchange','deposit',[evaluate()],'b'*64)
+            store.update_monitor('exchange','deposit',status='READY',tip='b'*64)
+            store.record_settlements('exchange','deposit',[evaluate()],'b'*64)
+            self.assertTrue(store.settlements('exchange','deposit')[0]['eligible'])
+            count=len(store.deposit_events('exchange'))
+            store.record_settlements('exchange','deposit',[evaluate()],'b'*64)
+            self.assertEqual(len(store.deposit_events('exchange')),count)
+            self.recognize(store,observation=dict(status='CONFIRMED',confirmations=23,active_chain=True))
+            store.record_settlements('exchange','deposit',[evaluate()],'b'*64)
+            self.assertEqual(store.deposit_events('exchange')[-1]['kind'],'DEPOSIT_ELIGIBILITY_REVOKED')
+            store.suspend_settlements('exchange','deposit')
+            self.assertEqual(store.settlements('exchange','deposit')[0]['state'],'SUSPENDED')
+
+    def test_version_four_migration_preserves_monitor_and_deposits(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'exchange'
+            with SQLiteExchangeStore(path) as store:
+                self.setup_store(store);self.recognize(store)
+                store.bind_monitor('exchange','deposit',dict(start_height=0))
+            with sqlite3.connect(path) as db:
+                for statement in reversed(SQLiteExchangeStore._schema[len(SQLiteExchangeStore._schema_v4):]):db.execute('DROP TABLE '+statement.split()[2])
+                db.execute('PRAGMA user_version=4')
+            with SQLiteExchangeStore(path) as store:
+                self.assertEqual(store.monitor('exchange','deposit')['status'],'RECONCILING')
+                self.assertEqual(len(store.deposits('exchange','deposit')),1)
+                self.assertEqual(len(store.deposit_events('exchange')),1)
+
 
 if __name__=='__main__':unittest.main()

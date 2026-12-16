@@ -6,7 +6,8 @@ Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 SDK3-NET-002 and SDK3-RPC-001 are RESOLVED with verified corrections.
 SDK3.2/SDK3.8 acceptance restored. SDK3.1–SDK3.10 complete and synchronized
 subject to the corrective push checkpoint below (58% SDK3; overall estimate 20.8%).
-SDK3.11 preserved partial work is active; SDK3.12–SDK3.16 not started.
+SDK3.11 local gate evidence follows below; containing implementation commit completes
+after verified push equality. SDK3.12–SDK3.16 not started.
 Historical blocked records below are superseded by the resolution evidence.
 
 SDK3.1 evidence (2026-12-15):
@@ -280,3 +281,26 @@ Clean corrective wheel: 61 tests passed; current workspace: 64 passed. Five real
 signet scenarios and live regtest smoke passed. Full historical rerun: 3840/0;
 110 hashes and pinned Core source/binaries intact. Temporary fixtures cleaned.
 Resume SDK3.11 immediately; no approval pause or risk waiver.
+
+## SDK3.11 evidence
+
+Security correction f7dfd46 and resolution 75d2d1b were pushed separately before
+resuming preserved work. Native address/script types, canonical outpoints,
+source-aware UTXO observations, candidate maturity, conservative wallet eligibility,
+wallet locks, bounded enumeration/aggregation, set statistics and explicit Core
+scan controls implemented. Unknown outputs never become proven spent or zero funds.
+Coinbase maturity and Core wallet policy remain separate: candidate maturity at
+100 confirmations; normal pinned Core wallet selection observed at 101. SDK uses
+Core's selection evidence instead of overriding that policy. Core source evidence:
+src/wallet/wallet.cpp GetTxBlocksToMaturity; src/wallet/spend.cpp AvailableCoins.
+
+Four address/UTXO unit tests (including permanent maturity/state/recognition vectors);
+accumulated suite 65 passed at the final gate. One isolated Core scenario passed:
+native address parity/uppercase/negative checksum, observed UTXOs, scanning, wallet
+bounds, actual lock observations and 100/101 maturity/selection boundary. Fixture
+mining has explicit 600-second timeout and approved read-only retries for stale
+idle connections; no mutation retries added. Temporary resources cleaned.
+Core encoding attribution and MIT license notice packaged; no new runtime deps.
+All historical hashes/Core integrity remain mandatory; unchanged 3840/0 evidence
+reused. Wheel allowlist 25 files. Cumulative SDK3 progress after synchronization:
+63%; overall estimate 21.3%. Next SDK3.12 controlled transaction lifecycle.

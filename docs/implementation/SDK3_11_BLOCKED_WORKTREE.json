@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "base_commit": "f32c1593b79280b4f1ac4282933c2b5aaa41db32",
-  "status": "SDK3.11 partial work and new regression preserved uncommitted; do not reset or discard",
+  "status": "Historical SDK3.11 pre-remediation inventory; original hashes retained. Work preserved, then evolved under approved correction and resumed qualification.",
   "files": {
     "sdk/python/BECH32_LICENSE.txt": "46b71a311ea1ecf22cba1c5594949f0f5d120d5780236fdcecda2e3bc572479b",
     "sdk/python/src/mercatura/addresses/__init__.py": "8512fc91471a44ea2ddda61fe68e1e6002ffb2f460958c4a7188d76a60ff7ba8",

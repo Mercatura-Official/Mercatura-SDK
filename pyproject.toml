@@ -9,7 +9,7 @@ description = "Mercatura Python RPC and blockchain foundation"
 readme = "sdk/python/README.md"
 requires-python = ">=3.10"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "sdk/python/BECH32_LICENSE.txt"]
 authors = [{name = "The Mercatura Core developers"}]
 dependencies = []
 classifiers = [
@@ -23,7 +23,7 @@ classifiers = [
 Repository = "https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK"
 
 [tool.setuptools]
-packages = ["mercatura", "mercatura.network", "mercatura.amounts", "mercatura.errors", "mercatura.rpc", "mercatura.blockchain"]
+packages = ["mercatura", "mercatura.network", "mercatura.amounts", "mercatura.errors", "mercatura.rpc", "mercatura.blockchain", "mercatura.addresses"]
 package-dir = {"" = "sdk/python/src"}
 include-package-data = false
 

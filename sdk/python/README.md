@@ -103,3 +103,18 @@ Large-block readers can explicitly set `RPCClient(max_response_bytes=...)` to a
 finite platform-sized budget above the ordinary 64 MiB response default. This
 changes resource authorization, not consensus limits; callers must provision memory
 for JSON and decoded copies. Large scheduled block sizes are not runtime qualified.
+
+`mercatura.addresses` encodes/decodes Standard PQ witness-v2 and MercaWeave
+witness-v3 Bech32m addresses. Network context is explicit; shared testnet/signet
+formats do not prove identity. Address validity does not establish ownership,
+activation or spendability. Encoding attribution is included in the distribution.
+
+`mercatura.blockchain.utxo` provides canonical outpoints, source-aware observations,
+bounded wallet enumeration and explicit Core scanning. Missing `gettxout` results
+remain UNKNOWN. Coinbase candidate maturity is separate from Core wallet selection:
+the pinned wallet keeps an additional confirmation, and SDK wallet eligibility
+uses Core's normal selection results. Unknown, locked and immature observations are
+not eligible spending authorizations. Totals describe observed value, not available
+balance. Scan start/abort is explicit and never automatically retried; use a separate
+client for concurrent scan control. Enumeration raises on overflow rather than
+silently truncating or inventing server pagination.

@@ -18,7 +18,7 @@ BIN=ROOT.parent/'mercatura/build-v1.0.4-release/bin'
 
 
 @contextmanager
-def isolated_core():
+def isolated_core(*,maximum_retries=0):
     baseline=json.loads((ROOT/'specifications/CORE_COMPATIBILITY_BASELINE.json').read_text())
     for name in ('mercaturad','mercatura-cli'):
         if hashlib.sha256((BIN/name).read_bytes()).hexdigest()!=baseline['binaries'][name]['sha256']:
@@ -31,9 +31,9 @@ def isolated_core():
             '-server','-listen=0','-connect=0','-dnsseed=0','-rpcbind=127.0.0.1',
             '-rpcallowip=127.0.0.1','-rpcport='+str(port),'-txindex=1','-printtoconsole=0'],
             stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-        def cli(*args):
+        def cli(*args,rpc_timeout=15):
             result=subprocess.run([str(BIN/'mercatura-cli'),'-regtest','-datadir='+directory,
-                                   '-rpcport='+str(port),*args],capture_output=True,text=True,timeout=15)
+                                   '-rpcport='+str(port),*args],capture_output=True,text=True,timeout=rpc_timeout)
             if result.returncode:raise RuntimeError('isolated Core fixture RPC failed: '+args[0])
             if not result.stdout.strip():return None
             try:return json.loads(result.stdout)
@@ -44,7 +44,7 @@ def isolated_core():
             while not cookie.is_file():
                 if daemon.poll() is not None or time.monotonic()>deadline:raise RuntimeError('isolated Core startup failed')
                 time.sleep(.1)
-            with RPCClient(Endpoint(network_parameters('regtest'),port=port),CookieCredentials(cookie),maximum_retries=0) as client:
+            with RPCClient(Endpoint(network_parameters('regtest'),port=port),CookieCredentials(cookie),maximum_retries=maximum_retries) as client:
                 while True:
                     try:client.call('getblockcount');break
                     except Exception:

@@ -20,8 +20,8 @@ READ_ONLY = frozenset(('getblockchaininfo','getnetworkinfo','getblockhash','getb
     'gettxout','getrawtransaction','decoderawtransaction','decodepsbt','analyzepsbt',
     'getwalletinfo','getbalances','getbalance','listunspent','listtransactions',
     'gettransaction','getaddressinfo','validateaddress','estimatesmartfee','listwallets',
-    'listwalletdir','getemissioninfo','getdeploymentinfo','getzmqnotifications','help'))
-ADMIN_MUTATIONS=frozenset(('ping','setnetworkactive'))
+    'listwalletdir','listlockunspent','gettxoutsetinfo','getemissioninfo','getdeploymentinfo','getzmqnotifications','help'))
+ADMIN_MUTATIONS=frozenset(('ping','setnetworkactive','scantxoutset'))
 
 
 from .methods import method_registry

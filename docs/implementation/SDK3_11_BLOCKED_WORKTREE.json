@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "base_commit": "f32c1593b79280b4f1ac4282933c2b5aaa41db32",
+  "status": "SDK3.11 partial work and new regression preserved uncommitted; do not reset or discard",
+  "files": {
+    "sdk/python/BECH32_LICENSE.txt": "46b71a311ea1ecf22cba1c5594949f0f5d120d5780236fdcecda2e3bc572479b",
+    "sdk/python/src/mercatura/addresses/__init__.py": "8512fc91471a44ea2ddda61fe68e1e6002ffb2f460958c4a7188d76a60ff7ba8",
+    "sdk/python/src/mercatura/blockchain/utxo.py": "344c288470fabdfe1c2a3a2d7d1b4ee816fdaa2facd76a2c1347a9b17d1b420c",
+    "sdk/python/tests/test_addresses_utxo.py": "154fc2cf53ba7b96b8c38f1734fb9ee2450504473b0d63a406dd8ebd6589b4dc",
+    "pyproject.toml": "77c59149d0f423a4392f5dd7d717ac70e437684e939dd631764e173c3b744745",
+    "scripts/sdk_python_wheel_validate.py": "4ca0400a1f0b2417dc4d9c84f7ed01eaf971e3c1073be15c7ce51a7005fb27ce",
+    "sdk/python/src/mercatura/rpc/client.py": "dbb822fbe78a96b243d22596becfa6a44fff6ea6ab23a055632a261a20586bc1",
+    "sdk/python/tests/test_network.py": "50543db35ac7b784d7a427e38b40e6f1281b92e1c84c0f4b131bbf621ec79a3d"
+  },
+  "qualification": {
+    "new_address_utxo_unit_tests": 3,
+    "accumulated_tests": 59,
+    "passed": 58,
+    "failed": 1,
+    "failure": "test_default_signet_rejects_custom_challenge"
+  },
+  "temporary_resources": "Custom-signet probe stopped; temporary datadir removed. Existing SDK regtest untouched by mutations."
+}

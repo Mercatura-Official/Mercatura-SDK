@@ -3,11 +3,13 @@
 SDK2 starting commit: a774a53994a798c2a8c2775647551bc64cd1f732.
 Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 
-SDK3-RPC-001 resolved by separately committed correction; SDK3.8 acceptance
-restored. SDK3.1–SDK3.8 complete (44% SDK3 planning progress, overall 19.4%).
-SDK3.9 local acceptance passed; containing SDK3.9 commit completes its checkpoint
-after remote equality verification. SDK3.10 evidence below; SDK3.11–SDK3.16 not started.
-The blocked checkpoint below is historical and superseded by resolution evidence.
+BLOCKED at SDK3.11 by separate HIGH finding SDK3-NET-002 (Section 28).
+SDK3-RPC-001 remains RESOLVED; its corrective and resolution commits were pushed.
+SDK3.9 (bd4556b) and SDK3.10 (f32c159) completed and synchronized this run.
+Default-signet acceptance in SDK3.2 and SDK3.8 is reopened by the new finding.
+Verified unaffected checkpoint weight: 45% (58% minus reopened 4% and 9%);
+overall planning estimate 19.5%. SDK3.11 partial; SDK3.12–SDK3.16 not started.
+Historical completion reports below are superseded by this current status.
 
 SDK3.1 evidence (2026-12-15):
 
@@ -236,3 +238,33 @@ Wheel inventory 22 files; no mandatory runtime dependencies. Large scheduled blo
 sizes and non-Linux execution are not runtime qualified; bounds remain explicit.
 Containing SDK3.10 commit completes after verified push equality. Cumulative SDK3
 planning 58%; overall estimate 20.8%. Next SDK3.11 addresses and UTXOs.
+
+## SDK3.11 stop / SDK3-NET-002
+
+Default signet identity accepts a custom challenge. Pinned Core uses the same
+signet genesis independently of challenge selection, while SDK default profile
+leaves signet_challenge=None and RPCClient verifies challenge only when non-null.
+A temporary loopback-only Core custom-signet node reached READY under the default
+SDK signet profile. No funds, wallet creation, mining or external peers were used.
+The process was stopped and its temporary datadir removed.
+
+New regression test_default_signet_rejects_custom_challenge fails. Full current
+suite: 59 tests, 58 passed, 1 failed. All 110 SDK2 hashes match; Core remains pinned
+and tracked files unmodified. SDK3-RPC-001 remains fixed and its regression passes.
+
+Proposed minimum correction, not applied: pin the authoritative default signet
+challenge from Core; require matching RPC challenge for default and custom signet;
+decode evidence for every signet connection. Preserve Core's fixed default message
+start and separately derived custom message start. Validate positive default/custom
+connections and cross-challenge rejection before restoring acceptance.
+
+Eight pending source/test/metadata files are preserved and hashed in
+SDK3_11_BLOCKED_WORKTREE.json. Partial SDK3.11 includes native Bech32m addresses,
+script/outpoint/UTXO types, conservative maturity/eligibility, wallet lock observations,
+bounded wallet UTXO retrieval and explicitly authorized Core scan wrappers. Three
+new static unit tests pass; Core address/UTXO parity and full SDK3.11 qualification
+have NOT been completed. Encoding attribution/license notice is preserved alongside
+packaging changes. No SDK3.11 implementation commit or completion is claimed.
+
+Continue with the new security correction and SDK3.11 after the Section 28 stop
+is addressed. Do not redo completed SDK3.9/10 work or discard pending files.

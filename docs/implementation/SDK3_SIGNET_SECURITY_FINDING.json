@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "finding_id": "SDK3-NET-002",
+  "component": "Default signet NetworkParameters and RPCClient identity verification",
+  "summary": "The default signet profile does not require its pinned default challenge. A temporary pinned Core instance configured with a custom challenge reached READY under default SDK signet configuration. Genesis and RPC chain names do not distinguish these signet configurations.",
+  "severity": "HIGH",
+  "state": "FIX_PENDING",
+  "source_commit": "f32c1593b79280b4f1ac4282933c2b5aaa41db32",
+  "verification_evidence": [
+    "Pinned Core src/kernel/chainparams.cpp:422-439 defines the default challenge separately from custom options; genesis is shared.",
+    "Controlled temporary custom-signet node with challenge 51 was accepted as READY under network_parameters(signet).",
+    "Only read-only RPCs; no peers, wallet creation, mining or financial mutations. Temporary process and datadir cleaned.",
+    "Current complete suite: 59 tests, 58 passed, 1 failed; 110 historical hashes and Core tracked-file integrity preserved."
+  ],
+  "regression_evidence": [
+    "sdk/python/tests/test_network.py::NetworkTests.test_default_signet_rejects_custom_challenge",
+    "/tmp/sdk311-blocked-suite.log",
+    "Local primitive also accepts supplied custom challenge instead of rejecting it."
+  ],
+  "disposition": "Section 28 stop; default-signet acceptance in SDK3.2/SDK3.8 reopened. Proposed correction: pin the Core default challenge, verify challenge evidence for every signet connection, and preserve fixed default versus derived custom message-start rules. No fix or risk waiver applied.",
+  "restricted": true
+}

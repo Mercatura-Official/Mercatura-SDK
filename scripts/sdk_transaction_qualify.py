@@ -7,7 +7,7 @@ from sdk_core_model_qualify import isolated_core
 from mercatura.addresses import Address
 from mercatura.amounts import Amount,FeeRate,FeeLimits
 from mercatura.blockchain.utxo import OutPoint
-from mercatura.errors import CoreRPCError,FinancialSafetyError
+from mercatura.errors import CoreRPCError,FinancialSafetyError,TransportError,ExecutionState
 from mercatura.transactions import (TransactionClient,SubmissionJournal,TransactionInput,
     TransactionOutput,TransactionState,WalletReadiness)
 
@@ -77,10 +77,29 @@ def main():
             assert type(signed_psbt.complete) is bool
             final=tx.psbt_finalize(signed_psbt.psbt)
             assert final.complete and tx.test_acceptance(final.transaction.raw,limits=limits)['allowed']
-            tx.broadcast(final.transaction.raw,limits=limits,operation_id='psbt-broadcast',authorize=True)
+            class DroppedReplyRPC:
+                attempts=0
+                def __getattr__(self,name):return getattr(scoped,name)
+                def _controlled_call(self,method,params):
+                    value=scoped._controlled_call(method,params)
+                    if method=='sendrawtransaction':
+                        self.attempts+=1
+                        # Core has executed; only its successful reply is lost.
+                        raise TransportError(1005,execution_state=ExecutionState.AMBIGUOUS)
+                    return value
+            dropped=DroppedReplyRPC();uncertain=TransactionClient(dropped,journal)
+            try:uncertain.broadcast(final.transaction.raw,limits=limits,operation_id='psbt-broadcast',authorize=True)
+            except TransportError:pass
+            else:raise AssertionError('lost reply did not remain ambiguous')
+            assert dropped.attempts==1 and journal.evidence('psbt-broadcast')['state']=='AMBIGUOUS'
+            try:journal.prepare('forbidden-recreation','broadcast',{})
+            except FinancialSafetyError:pass
+            else:raise AssertionError('ambiguous operation did not block another mutation')
         # Durable evidence survives closing/reopening; no implicit replay.
         with SubmissionJournal(directory+'/submission.sqlite') as journal:
-            assert journal.evidence('psbt-broadcast')['state']=='COMPLETED'
+            assert journal.evidence('psbt-broadcast')['state']=='AMBIGUOUS'
+            assert TransactionClient(scoped,journal).reconcile('psbt-broadcast')==TransactionState.MEMPOOL_OBSERVED
+            assert journal.evidence('psbt-broadcast')['state']=='RECONCILED'
         print('PASS: isolated Standard PQ raw lifecycle, ordered batch/change, grouped MercaWeave spend, PSBT lifecycle, explicit authorization, durable evidence and reconciliation')
 
 

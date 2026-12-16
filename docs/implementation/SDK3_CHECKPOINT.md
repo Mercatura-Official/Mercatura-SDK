@@ -10,8 +10,9 @@ SDK3.12 complete and synchronized at 9e86ebae70ac644161833415124c6b98f5dd6b47.
 SDK3-GIT-AUTH-003 RESOLVED; SDK3 weighted completion 73%, overall estimate 22.3%.
 Preserved partial files are inventoried in SDK3_12_RESUME_INVENTORY.json.
 SDK3.13 complete and synchronized at 6eb7fb84e51243a4fb6e3d8c1a01b2a70385a550.
-SDK3.14 locally qualified; containing commit completes after verified push equality.
-SDK3.15–SDK3.16 not started. Original master order recovered in SDK3_MASTER_WORK_ORDER.md;
+SDK3.14 complete and synchronized at 7561b4521f2dcd2f14585e17e6faa23f88f821ee.
+SDK3.15 qualified locally; containing commit completes after verified push equality.
+SDK3.16 not started. Original master order recovered in SDK3_MASTER_WORK_ORDER.md;
 later policy decisions are recorded in SDK3_MAINTAINED_REQUIREMENTS.md.
 Historical blocked records below are superseded by the resolution evidence.
 
@@ -468,3 +469,57 @@ benefits, grouping limits, exact identities, recovery and comprehensive links.
 Tracked wallet IDs capped at 4096; deep or capacity-exceeding reconciliation requires
 an explicit operator recovery plan, never silent history/data loss. After verified
 push: SDK3 90%, overall estimate 24.0%. Next SDK3.15 integrated qualification.
+
+
+## SDK3.15 qualification in progress
+
+SDK3.14 remote equality verified at 7561b45. Reusable integrated qualification
+runner adds deterministic generated properties, line coverage and resource baselines,
+all isolated integration scripts, full historical validators, schemas, dependency
+inventory and fresh wheel-only venv tests. Import-safety audit now includes every
+implemented namespace. New abrupt-process-exit journal regression passes; accumulated
+suite is 88 tests. Controlled live transaction fixture now drops a successful Core
+broadcast reply and requires durable ambiguity/restart reconciliation; event fixture
+adds abrupt child exit after durable delivery. No production implementation change
+is mixed into this qualification subphase. Full integrated gate is running; no
+SDK3.15 completion or progress increment is claimed until all results are recorded
+and its commit is synchronized.
+
+
+## SDK3.15 evidence
+
+Integrated gate passed on Linux WSL2 x86-64 / CPython 3.10.12. Accumulated and fresh
+wheel-only isolated-venv suites each passed the same 88 tests, zero skips/failures.
+Four generated properties x 1000 cases passed (4000 cases, counted separately).
+Seven isolated scenario scripts passed: typed RPC/schema parity, blockchain, address/
+UTXO and 100/101 maturity boundaries, Standard PQ/MercaWeave raw/PSBT lifecycle,
+encrypted wallet recovery, live event reorganization/crash/replay, and five default/
+custom signet identity scenarios. Live accepted-broadcast reply loss was submitted
+once, persisted as AMBIGUOUS, blocked further mutation and reconciled the original
+transaction after journal restart. Abrupt PREPARED and delivered-event process exits
+preserved claims/identities. Existing TLS/auth/redaction, bounds, network mismatch,
+concurrency and reconnect regressions pass. Security/fault unit subset is 46 of 88,
+not 46 additional tests. All temporary nodes/datadirs cleaned.
+
+Schemas: 21 metaschemas, 124 errors, 7 method contracts, 7 live RPC results, 40 event
+envelopes and 1 checkpoint. Full historical rerun: 3840/0, all 16 validators; 110
+hashes and pinned Core source/binaries passed. Exact 32-file wheel, MIT notices and
+zero third-party Python runtime requirements passed. Seven installed dependency
+versions, 494 RECORD files and 21 qualified license digests verified; unchanged
+provenance/security qualifications reused. MEDIUM restricted-build disposition
+retained; HIGH findings remain resolved. No unresolved blocker accepted or waived.
+
+Line coverage: 2664/2783 hand-maintained production executable lines, 95.72%; excludes
+generated registries, subprocess imports and Core/native internals, with no branch
+coverage claim. Diagnostic property resource baseline: 5.47 seconds / 183410 peak
+traced Python bytes under instrumentation, no invented performance target. ZMQ runtime
+UNAVAILABLE; optional delivery not implemented or claimed. Non-Linux execution,
+hardware power-loss, scheduled maximum-size blocks and hard wall-clock transport
+deadlines remain unqualified, as documented.
+
+Full machine evidence: SDK3_15_QUALIFICATION.json; consolidated scope/limitations:
+SDK3_INTEGRATED_QUALIFICATION.md. Reproduction runner includes post-run dependency
+reverification and exact security/fault subset classification, separately checked
+against the successful run without repeating unchanged Core workflows. No production
+implementation changed during this subphase. After verified push: SDK3 97%, overall
+estimate 24.7%. Next SDK3.16 final audit/completion; do not begin SDK4.

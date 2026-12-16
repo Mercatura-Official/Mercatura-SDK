@@ -16,8 +16,7 @@ def run(args):
     return subprocess.check_output(args, cwd=ROOT, text=True).strip()
 
 
-def gate():
-    subprocess.run([sys.executable,'-m','unittest','discover','-s','sdk/python/tests','-q'],cwd=ROOT,check=True)
+def integrity():
     entries=(ROOT/'specifications/SDK_SPECIFICATION_BASELINE.sha256').read_text().splitlines()
     for line in entries:
         digest,name=line.split(maxsplit=1)
@@ -46,8 +45,12 @@ def gate():
     for generator in ('sdk_protocol_generate.py','sdk_errors_generate.py','sdk_rpc_registry_generate.py'):
         run([sys.executable,'scripts/'+generator,'--check'])
     run(['git','diff','--check'])
-    print('PASS: implementation suite, 110 baseline hashes, unchanged historical inputs/validators, Core integrity')
-    print('Historical evidence: SDK3.8, 3840 passing checks; rerun mandatory at SDK3.14/15/16.')
+    print('PASS: 110 baseline hashes, unchanged historical inputs/validators, pinned Core and resolved security findings')
+
+
+def gate():
+    subprocess.run([sys.executable,'-m','unittest','discover','-s','sdk/python/tests','-q'],cwd=ROOT,check=True)
+    integrity()
 
 
 if __name__=='__main__': gate()

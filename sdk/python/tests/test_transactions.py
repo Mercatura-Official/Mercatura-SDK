@@ -2,6 +2,8 @@
 from decimal import Decimal
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
 import unittest
 from mercatura.addresses import Address
 from mercatura.amounts import Amount,FeeLimits,FeeRate
@@ -81,6 +83,16 @@ class TransactionTests(unittest.TestCase):
     def test_missing_readiness_fails_closed(self):
         self.assertFalse(WalletReadiness.evaluate({},{}).ready)
         self.assertFalse(WalletReadiness.evaluate(None,None).ready)
+
+    def test_abrupt_process_exit_preserves_prepared_claim(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'journal'
+            result=subprocess.run([sys.executable,'-c',
+                "import sys,os;from mercatura.transactions import SubmissionJournal;j=SubmissionJournal(sys.argv[1]);j.prepare('interrupted','broadcast',{'txid':'1'*64});os._exit(17)",str(path)],capture_output=True,timeout=20)
+            self.assertEqual(result.returncode,17)
+            with SubmissionJournal(path) as journal:
+                self.assertEqual(journal.evidence('interrupted')['state'],'PREPARED')
+                with self.assertRaises(FinancialSafetyError):journal.prepare('new-payment','broadcast',{})
 
 
 if __name__=='__main__':unittest.main()

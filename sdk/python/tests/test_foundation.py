@@ -54,6 +54,11 @@ import mercatura.network
 import mercatura.amounts
 import mercatura.errors
 import mercatura.rpc
+import mercatura.addresses
+import mercatura.blockchain
+import mercatura.transactions
+import mercatura.wallet
+import mercatura.events
 assert mercatura.__version__ == '1.0.0.dev0'
 assert threading.active_count() == before
 '''

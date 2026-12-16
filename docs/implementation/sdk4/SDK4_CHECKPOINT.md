@@ -20,11 +20,12 @@ SDK4.3 complete and synchronized at 9f7442c56a270af0b1a35b7fd265dfa4e80a2b9f.
 SDK4.4 complete and synchronized at d4cf8d38ee3a0497e439ddf2606e1cfdf9f968a3.
 SDK4.5 accepted and synchronized at 0321ef60721b3bf466c88455c1129a13d21fd540.
 SDK4.6 complete and synchronized at 6e3bc0a21f3b418a1768238adead1405e3e56394.
-SDK4.7 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
+SDK4.7 complete and synchronized at 7302bca5daa719f8db46136a9a519572394fb186.
+SDK4.8 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
 identities, local operation claims and SDK3-backed read-only observations. No financial
 operation is enabled in foundation. Subsequent phases not started. No SDK5 work.
 
-Verified SDK4 progress: 32%; overall SDK: 27.56%. Count progress only after each required
+Verified SDK4 progress: 39%; overall SDK: 28.12%. Count progress only after each required
 test/audit/commit/push/equality gate passes. Mandatory full historical reruns at
 SDK4.8/.14/.17/.18 and whenever relevant inputs/environment change. Accumulated units,
 historical hashes and Core integrity at every numbered boundary. Preserve medium
@@ -336,3 +337,65 @@ qualified funding/raw signing and Core PSBT conversion/processing/finalization w
 repeated identical/different/multiple/mixed outputs and exact index mapping. Keep the
 primitive outside exchange-specific code. Do not close repeated-destination backlog
 until dedicated actual raw+PSBT qualification and full historical suite pass.
+
+
+## SDK4.8 partial implementation inventory
+
+transactions/ordered.py provides bounded ordered unsigned native wire serialization
+without independent cryptography, repeated outputs preserved, plus exact final/funded
+recipient index verification. TransactionClient.construct_ordered delegates Core decode;
+psbt_convert uses Core converttopsbt (signature data forbidden), then explicitly
+non-signing walletprocesspsbt metadata enrichment with a journal record tagged sign=false.
+Normal SDK3 PSBT processing/finalization and fee/acceptance/broadcast gates remain.
+No joinpsbts, standalone utility or Core modification. Two initial serializer units
+passed. Dedicated actual raw+PSBT repeated-destination/mixed input+output/change-index
+fixture running; full3840 historical gate running. Final source/wheel qualification,
+expanded42-file inventory, documentation, closure of backlog only after proof, final
+audit/traceability/commit/push remain. No SDK4.8 acceptance/progress claimed yet.
+
+
+## SDK4.8 qualification complete locally (supersedes partial inventory)
+
+Reusable ordered_unsigned/construct_ordered and verify_ordered_outputs live outside
+exchange abstractions. Every requested output remains separate and ordered, including
+identical/different repeated destination amounts. Core funding validates exact inputs,
+recipients/change/fees; direct Core raw signing or converttopsbt plus explicitly
+non-signing walletprocesspsbt metadata enrichment feeds existing Core PSBT processing/
+finalization. PSBT conversion rejects existing signatures, zero/excessive inputs and
+excessive outputs before wallet processing. Journal evidence tags metadata enrichment
+sign=false; no independent cryptography, signature discard, automatic mutation retry,
+joinpsbts ordering, standalone utility, Core change or silent output merging.
+
+128 accumulated source and128 fresh isolated installed-wheel tests passed. Four
+ordered units cover exact repeated integer outputs, input/sequence/locktime, duplicate/
+signed/coinbase/wrong-network/resource rejection and early PSBT conversion guards.
+Final exact source actual-Core fixture passed four raw+PSBT cases: identical outputs,
+different repeated amounts, multiple repeated destinations, mixed Standard PQ/MercaWeave
+inputs+outputs, change at beginning/middle/end and exact caller-vout mapping. Both
+raw and PSBT broadcasts were confirmed. Changed recipient amounts and incorrect change
+mapping were rejected. Metadata-only PSBTs remained unfinalizable until explicit Core
+signing. Initial mixed-case fixture reused a Standard PQ UTXO spent by an earlier
+case; missing-prevout rejection correctly held the journal. Isolated fixture lock
+now protects that dedicated input until its case, then explicitly unlocks it. No
+SDK financial validation was weakened. Final rerun after the resource guard passed.
+All owned temporary resources cleaned; no skipped/unexecuted cases counted.
+
+Mandatory complete historical rerun passed3840 checks /16 suites /0 failures;
+SDK4_8_HISTORICAL_QUALIFICATION.json records validator hashes and private logs.110
+historical hashes, unchanged frozen inputs/validators, Core source/binaries and SDK3
+139-file snapshot passed. Exact wheel42 files, no runtime dependencies; seven pins /
+494 RECORD files /21 licenses reverified. Restricted-build MEDIUM remains mitigated
+open; source distributions/public publication remain unqualified/unauthorized.
+
+Current patch register records repeated-destination runtime resolution: restriction
+is Core RPC ParseOutputs, not consensus. Original SDK3 RPC constructors retain their
+restriction; new ordered API is explicit. Historical SDK3 report/SDK2 baseline remain
+unchanged. Compatibility matrix and role-specific exchange ordered/MercaWeave guide
+record current qualification and economic/recovery limits. Coinbase100/101 and deferred
+Core review remain unchanged. Reviewed final financial diff and exact inventory.
+
+Containing commit awaits authoritative push/equality. Then SDK4.8 cumulative45%,
+overall28.60%. Immediately resume SDK4.9 batched withdrawals with durable immutable
+membership, separate repeated outputs, exact operation-vout mappings, shared safety
+primitives, explicit batching enablement and no replanning after ambiguous submission.
+Do not begin SDK5. Mandatory next full historical rerun at SDK4.14 (and17/18).

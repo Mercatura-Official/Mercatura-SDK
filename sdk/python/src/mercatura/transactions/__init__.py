@@ -121,6 +121,35 @@ class TransactionClient:
         hex_bytes(raw,maximum_bytes=MAX_RAW_BYTES)
         return Transaction.from_rpc(self.rpc.call('decoderawtransaction',[raw]),raw)
 
+    def construct_ordered(self,inputs,outputs,*,locktime=0):
+        from .ordered import ordered_unsigned
+        raw=ordered_unsigned(self.rpc.endpoint.network,inputs,outputs,locktime=locktime)
+        transaction=self.decode(raw)
+        if (transaction.inputs!=inputs or transaction.locktime!=locktime or transaction.version!=2
+                or [(o.amount,o.script) for o in transaction.outputs]!=[(o.amount,o.address.script_pub_key) for o in outputs]):raise FinancialSafetyError(8006)
+        return raw
+
+    def psbt_convert(self,raw,*,limits,operation_id,authorize=False):
+        """Core conversion and wallet metadata enrichment explicitly without signing."""
+        _authorize(authorize)
+        original=self.decode(raw)
+        if not 1<=len(original.inputs)<=1000 or not 1<=len(original.outputs)<=1000 or any(i.script_sig or i.witness or i.coinbase for i in original.inputs):raise ValidationError(4005)
+        balance=self._limits(original,limits)
+        require_ready(self.rpc,mercaweave=self._mercaweave(original))
+        psbt=_psbt(self.rpc._controlled_call('converttopsbt',[raw,False,False]))
+        before=field_value(self.rpc.call('decodepsbt',[psbt]),'tx',dict)
+        if Transaction.from_rpc(before,raw).txid!=original.txid:raise FinancialSafetyError(8006)
+        def validate(value):
+            result=_psbt(field_value(value,'psbt',str));complete=field_value(value,'complete',bool)
+            decoded=self.rpc.call('decodepsbt',[result])
+            if field_value(decoded,'tx',dict)!=before:raise FinancialSafetyError(8006)
+            after,_=self._psbt_accounting(decoded,limits)
+            if after!=balance:raise FinancialSafetyError(8006)
+            return PSBTResult(result,complete=complete,fee=balance.fee)
+        # Existing journal processing category; evidence explicitly distinguishes
+        # metadata-only enrichment from signing. No automatic mutation retry.
+        return self._operation('walletprocesspsbt',[psbt,False,'DEFAULT',True,False],operation_id,'psbt_sign',dict(psbt=psbt,sign=False,raw=raw),validate)
+
     def raw_transaction(self,txid: TransactionID,*,block_hash=None):
         if type(txid) is not TransactionID:raise ValidationError(4013)
         params=[txid.value,False]
@@ -372,3 +401,6 @@ class TransactionClient:
 __all__=['TransactionClient','SubmissionJournal','WalletReadiness','TransactionID',
          'WitnessTransactionID','TransactionState','TransactionInput','TransactionOutput',
          'Transaction','SpentOutput','TransactionStatus','FundedTransaction','SigningResult','PSBTResult']
+
+from .ordered import ordered_unsigned,verify_ordered_outputs
+__all__+=['ordered_unsigned','verify_ordered_outputs']

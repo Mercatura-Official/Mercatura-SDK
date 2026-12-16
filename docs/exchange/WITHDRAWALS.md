@@ -87,9 +87,10 @@ there is no automatic recreation or compensating payment. Lost process ownership
 requires the controlled recovery procedure qualified in SDK4.14, not a guessed lease
 expiry. SDK4.7 alone is not unrestricted production deployment qualification.
 
-Single Standard PQ and MercaWeave destinations are supported. Repeated-destination
-construction remains restricted until SDK4.8 qualifies ordered raw and PSBT paths;
-never merge recipients or use joinpsbts as an ordering mechanism.
+Single Standard PQ and MercaWeave destinations are supported here. SDK4.8 supplies
+qualified [ordered raw/PSBT construction](ORDERED_TRANSACTIONS.md) for separate repeated
+outputs; SDK4.9 integrates batching. Legacy RPC constructors retain their restriction.
+Never merge recipients or use joinpsbts as an ordering mechanism.
 
 ## MercaWeave for exchange withdrawal operators
 

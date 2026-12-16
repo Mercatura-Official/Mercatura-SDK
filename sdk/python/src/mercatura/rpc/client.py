@@ -131,7 +131,7 @@ class RPCClient:
 
     def _controlled_call(self,method,params,*,timeout=None,cancel=None):
         # Internal one-shot boundary for explicitly authorized, journal-backed APIs.
-        if method not in ('createrawtransaction','fundrawtransaction','createpsbt',
+        if method not in ('createrawtransaction','fundrawtransaction','createpsbt','converttopsbt',
                           'walletcreatefundedpsbt','walletprocesspsbt','finalizepsbt',
                           'signrawtransactionwithwallet','testmempoolaccept','sendrawtransaction',
                           'createwallet','loadwallet','unloadwallet','getnewaddress','getnewmercaweaveaddress',

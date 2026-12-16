@@ -45,9 +45,10 @@ customer identifiers are excluded from ordinary representations/diagnostics.
   data and exact wheel allowlist with duplicate/unexpected entry rejection. Qualify
   each inventory revision, not an obsolete numerical count. Source distributions
   remain separately unqualified. No unapproved builder upgrade or public release.
-- Repeated destinations: affected SDK3 constructor remains disabled until SDK4.8
-  qualifies ordered external construction plus complete raw/PSBT Core workflows.
-  joinpsbts cannot preserve order; no unqualified standalone utility or Core change.
+- Repeated destinations: SDK4.8 qualifies explicit ordered construction plus complete
+  Core raw/PSBT workflows, subject to containing commit/push acceptance. Legacy SDK3
+  RPC constructors retain their parser restriction. The current patch register records
+  verified closure; no silent merging, joinpsbts ordering, standalone utility or Core change.
 - Coinbase policy discrepancy: preserve 100/101 and defer Core changes, not a blocker.
 
 ## Mandatory MercaWeave education

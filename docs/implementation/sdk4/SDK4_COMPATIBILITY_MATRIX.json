@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "distribution_version": "1.0.0.dev0",
+  "core_version": "1.0.4",
+  "core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "core_modified": false,
+  "python_minimum": "3.10",
+  "qualified_environment": "Linux CPython 3.10.12; private POSIX SQLite storage",
+  "runtime_dependencies": [],
+  "qualification_scope": "Current completed SDK4 subphases and accepted SDK3 baseline; no unrestricted production or public distribution approval",
+  "current_features": [
+    {
+      "feature": "Standard PQ and MercaWeave RPC-backed wallet/address/deposit/single withdrawal lifecycle",
+      "status": "QUALIFIED_SDK4.1_TO_7",
+      "environment": "isolated synthetic regtest with pinned activation profile"
+    },
+    {
+      "feature": "Ordered repeated destination raw and Core PSBT workflows",
+      "status": "SDK4.8_RUNTIME_QUALIFIED_CONTAINING_COMMIT_AWAITING_PUSH",
+      "evidence": "scripts/sdk4_ordered_qualify.py"
+    },
+    {
+      "feature": "Ordinary exchange settlement",
+      "default_confirmations": 24,
+      "finality_guarantee": false
+    },
+    {
+      "feature": "Coinbase distinction",
+      "consensus_next_candidate": 100,
+      "normal_wallet_selection": 101,
+      "exchange_credit_minimum": 101
+    },
+    {
+      "feature": "Storage schemas",
+      "current_version": 7,
+      "explicit_migrations_from": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "power_loss_hardware_qualification": false
+    },
+    {
+      "feature": "Dedicated hot/cold treasury provenance and offline workflow",
+      "status": "PENDING_LATER_APPROVED_SDK4_SUBPHASES"
+    },
+    {
+      "feature": "Public package/source-distribution/stable release",
+      "status": "NOT_AUTHORIZED_NOT_QUALIFIED"
+    }
+  ]
+}

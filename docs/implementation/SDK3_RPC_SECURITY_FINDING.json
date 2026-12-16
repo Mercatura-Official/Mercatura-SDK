@@ -4,18 +4,23 @@
   "component": "Python HTTP transport / RPCClient connection verification",
   "summary": "A connection closed immediately before request transmission can be implicitly reopened by http.client without invoking the SDK connection verifier. A controlled local regression observed an application RPC proceeding after the fixture node identity changed. This violates the mandatory network identity boundary.",
   "severity": "HIGH",
-  "state": "FIX_PENDING",
+  "state": "RESOLVED",
   "source_commit": "ca9ca1ba63385fac2916de8406825bd5ddc1cf5b",
   "verification_evidence": [
-    "Controlled loopback fixture only; no production or external target tested.",
-    "Full current suite: 51 tests, 1 failure; the other 50 tests passed.",
-    "Temporary Core model qualification daemon and datadir cleaned; existing SDK regtest unchanged."
+    "Original failing closed-socket regression now passes.",
+    "Clean SDK3.8 corrective wheel: 46 tests passed; no partial SDK3.9 implementation included.",
+    "Current accumulated workspace: 51 tests passed, including partial SDK3.9 tests.",
+    "Initial connection, explicit reconnect/retry, identity mismatch, TLS, concurrent close and cancellation tests passed.",
+    "All 16 historical validators rerun: 3840 passed, zero failed; 110 baseline hashes and pinned Core integrity passed.",
+    "Read-only existing isolated-regtest smoke passed: READY, height 0, financially_ready false."
   ],
   "regression_evidence": [
     "sdk/python/tests/test_client.py::ClientTests.test_closed_socket_cannot_reconnect_without_verification",
     "/tmp/sdk39-blocked-suite.log",
     "Current regression source digest recorded in SDK3_BLOCKED_WORKTREE.json."
   ],
-  "disposition": "Section 28 stop. SDK3.9 incomplete; SDK3.8 identity-verification acceptance reopened. Smallest proposed remediation: disable HTTPConnection implicit auto-open so reconnection must pass the explicit verifier, then rerun the regression, accumulated suite and regtest gates. No risk waiver or fix is recorded.",
-  "restricted": true
+  "disposition": "Implicit auto-open disabled; explicit connection establishment still performs mandatory identity verification. Approved read-only retries, pooling and conservative execution states preserved. Financial mutation retries remain prohibited. SDK3.8 acceptance restored; no risk waiver.",
+  "restricted": true,
+  "fix_commit": "ddfc1a5e02fd8e48111c8f257ecbec67f2ad931c",
+  "reviewer": "Codex implementation/regression verification; not an independent security audit"
 }

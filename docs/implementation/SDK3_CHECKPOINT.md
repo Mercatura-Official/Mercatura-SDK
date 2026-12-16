@@ -3,12 +3,10 @@
 SDK2 starting commit: a774a53994a798c2a8c2775647551bc64cd1f732.
 Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 
-BLOCKED at SDK3.9 by confirmed HIGH finding SDK3-RPC-001 (Section 28).
-SDK3.1–SDK3.7 completed and synchronized. SDK3.8 was committed/pushed at
-ca9ca1ba63385fac2916de8406825bd5ddc1cf5b, but its connection-identity acceptance
-is reopened by the regression below. Verified completion weight is conservatively
-35% (overall roadmap estimate 18.5%) until that acceptance gate is restored.
-SDK3.9 is partial and uncommitted; SDK3.10–SDK3.16 not started.
+SDK3-RPC-001 resolved by separately committed correction; SDK3.8 acceptance
+restored. SDK3.1–SDK3.8 complete (44% SDK3 planning progress, overall 19.4%).
+SDK3.9 partial work is preserved and active; SDK3.10–SDK3.16 not started.
+The blocked checkpoint below is historical and superseded by resolution evidence.
 
 SDK3.1 evidence (2026-12-15):
 
@@ -180,3 +178,14 @@ corrected and the complete integration rerun passed. No Core files were changed.
 Security finding record: SDK3_RPC_SECURITY_FINDING.json. Only checkpoint/evidence
 documents are committed at this stop; partial production/test work remains intact
 and uncommitted. Continue with remediation and SDK3.9, not a restart of SDK3.1–7.
+
+## Approved security remediation / restored SDK3.8
+
+Correction commit: ddfc1a5e02fd8e48111c8f257ecbec67f2ad931c. Only transport auto_open=0 and the
+17-line regression were committed; no SDK3.9 implementation was mixed into it.
+All 14 inventoried files matched their original hashes before this commit.
+Clean corrective SDK3.8 wheel passed 46 tests; complete current workspace passed
+51 tests. All 16 historical validators passed 3840 checks, zero failures; 110 hashes,
+pinned Core and read-only isolated-regtest smoke passed. No Core modifications.
+Security finding register now records RESOLVED with verified evidence; no waiver.
+Resume SDK3.9 immediately using preserved source and dependency qualifications.

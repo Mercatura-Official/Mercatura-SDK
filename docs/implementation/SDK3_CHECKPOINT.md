@@ -3,9 +3,10 @@
 SDK2 starting commit: a774a53994a798c2a8c2775647551bc64cd1f732.
 Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 
-SDK3.1 implementation and local gates passed. The containing SDK3.1 commit is
-the repository checkpoint; completion requires its verified equality with remote
-main. SDK3.2–SDK3.16 not started. SDK3.1 carries 3% SDK3 planning weight.
+SDK3.1 completed: b15ede8a71e60e6640b5dff3fbaaa81b51c97295. Push succeeded
+and remote main equality was verified both before and after server restart.
+SDK3 progress: 3%; estimated overall roadmap progress: 15.3%.
+SDK3.2 audit begun; no production implementation. SDK3.3–SDK3.16 not started.
 
 SDK3.1 evidence (2026-12-15):
 
@@ -32,3 +33,15 @@ SDK3.1 evidence (2026-12-15):
 Resume by checking git status/log and remote checkpoint before SDK3.2. Do not
 repeat the specification index read; consult PROTOCOL_CONSTANTS.json and
 SDK_PROTOCOL_SPECIFICATION.md for SDK3.2.
+
+## Execution stop and resume
+
+Stopped under work-order section 28: insufficient remaining execution budget to
+implement and qualify the next numbered subphase safely. No specification or
+Core defect is asserted. No acceptance requirement is waived.
+
+SDK3.2 audit read SDK_PROTOCOL_SPECIFICATION.md and PROTOCOL_CONSTANTS.json.
+All four default genesis hashes have 64 hex characters. Still required: complete
+SDK3.2 implementation, custom-identity verification, protocol version evidence,
+activation/capacity boundaries, parity tests and all mandatory repository gates.
+Continue from SDK3.2 using these authoritative files; do not restart SDK3.1.

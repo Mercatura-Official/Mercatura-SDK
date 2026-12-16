@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Qualify typed RPC models on a temporary isolated pinned Core instance."""
 from contextlib import contextmanager
+from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
@@ -18,7 +19,7 @@ BIN=ROOT.parent/'mercatura/build-v1.0.4-release/bin'
 
 
 @contextmanager
-def isolated_core(*,maximum_retries=0):
+def isolated_core(*,maximum_retries=0,mercaweave=False):
     baseline=json.loads((ROOT/'specifications/CORE_COMPATIBILITY_BASELINE.json').read_text())
     for name in ('mercaturad','mercatura-cli'):
         if hashlib.sha256((BIN/name).read_bytes()).hexdigest()!=baseline['binaries'][name]['sha256']:
@@ -29,7 +30,8 @@ def isolated_core(*,maximum_retries=0):
             probe.bind(('127.0.0.1',0));port=probe.getsockname()[1]
         daemon=subprocess.Popen([str(BIN/'mercaturad'),'-regtest','-datadir='+directory,
             '-server','-listen=0','-connect=0','-dnsseed=0','-rpcbind=127.0.0.1',
-            '-rpcallowip=127.0.0.1','-rpcport='+str(port),'-txindex=1','-printtoconsole=0'],
+            '-rpcallowip=127.0.0.1','-rpcport='+str(port),'-txindex=1','-printtoconsole=0']+
+            (['-mercaweaveheight=0'] if mercaweave else []),
             stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         def cli(*args,rpc_timeout=15):
             result=subprocess.run([str(BIN/'mercatura-cli'),'-regtest','-datadir='+directory,
@@ -44,7 +46,9 @@ def isolated_core(*,maximum_retries=0):
             while not cookie.is_file():
                 if daemon.poll() is not None or time.monotonic()>deadline:raise RuntimeError('isolated Core startup failed')
                 time.sleep(.1)
-            with RPCClient(Endpoint(network_parameters('regtest'),port=port),CookieCredentials(cookie),maximum_retries=maximum_retries) as client:
+            profile=network_parameters('regtest')
+            if mercaweave:profile=replace(profile,mercaweave_height=0)
+            with RPCClient(Endpoint(profile,port=port),CookieCredentials(cookie),maximum_retries=maximum_retries) as client:
                 while True:
                     try:client.call('getblockcount');break
                     except Exception:

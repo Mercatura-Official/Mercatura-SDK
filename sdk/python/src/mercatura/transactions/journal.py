@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: MIT
+"""Explicit SQLite operation evidence; no wallet keys or automatic resubmission."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import stat
+import threading
+from mercatura.errors import FinancialSafetyError,ResourceError
+
+
+class SubmissionJournal:
+    """One process or many may claim an operation ID once using an atomic insert.
+
+    Use a dedicated private directory on a local filesystem with working fsync.
+    Signed bytes are retained as evidence, hidden from representations/diagnostics.
+    Existing untrusted databases must never be opened. Durability depends on the
+    filesystem honoring SQLite FULL synchronization, not on this API alone.
+    """
+    def __init__(self,path):
+        self._lock=threading.RLock();self._closed=False
+        path=Path(path).absolute()
+        parent=path.parent
+        if os.name!='posix':raise ResourceError(9011)  # ACL qualification required.
+        metadata=parent.lstat()
+        if not stat.S_ISDIR(metadata.st_mode) or metadata.st_uid!=os.getuid() or metadata.st_mode&0o077:
+            raise ResourceError(9011)
+        try:
+            fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
+        except FileExistsError:
+            metadata=path.lstat()
+            if not stat.S_ISREG(metadata.st_mode) or metadata.st_uid!=os.getuid() or metadata.st_mode&0o077:
+                raise ResourceError(9011) from None
+        else:
+            os.fsync(fd);os.close(fd)
+            fd=os.open(parent,os.O_RDONLY);os.fsync(fd);os.close(fd)
+        try:
+            self._db=sqlite3.connect(path,timeout=5,check_same_thread=False)
+            self._db.execute('PRAGMA trusted_schema=OFF')
+            self._db.execute('PRAGMA journal_mode=DELETE')
+            self._db.execute('PRAGMA synchronous=FULL')
+            self._db.execute('PRAGMA max_page_count=262144')
+            version=self._db.execute('PRAGMA user_version').fetchone()[0]
+            if version not in (0,1):raise ResourceError(9011)
+            self._db.execute('CREATE TABLE IF NOT EXISTS operations (id TEXT PRIMARY KEY, kind TEXT NOT NULL, evidence TEXT NOT NULL, digest TEXT NOT NULL, state TEXT NOT NULL)')
+            self._db.execute('PRAGMA user_version=1');self._db.commit()
+        except (sqlite3.Error,OSError):raise ResourceError(9011) from None
+
+    def _check(self):
+        if self._closed:raise ResourceError(9011)
+
+    def prepare(self,operation_id,kind,evidence):
+        if type(operation_id) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',operation_id) is None:
+            raise ValueError('invalid operation identity')
+        if kind not in ('fund','sign','psbt_fund','psbt_sign','broadcast'):raise ValueError('unknown journal operation')
+        if type(evidence) is not dict:raise ValueError('structured evidence required')
+        try:payload=json.dumps(evidence,ensure_ascii=True,allow_nan=False,sort_keys=True,separators=(',',':'))
+        except (ValueError,TypeError):raise ValueError('invalid journal evidence') from None
+        if len(payload)>17*1024*1024:raise ValueError('journal evidence limit exceeded')
+        digest=hashlib.sha256(payload.encode('ascii')).hexdigest()
+        with self._lock:
+            self._check()
+            try:
+                with self._db:
+                    self._db.execute('BEGIN IMMEDIATE')
+                    if self._db.execute("SELECT 1 FROM operations WHERE state IN ('PREPARED','AMBIGUOUS','RPC_ERROR') LIMIT 1").fetchone():
+                        raise FinancialSafetyError(8008)
+                    if self._db.execute('SELECT count(*) FROM operations').fetchone()[0]>=100000:raise ResourceError(9011)
+                    self._db.execute('INSERT INTO operations VALUES (?,?,?,?,?)',(operation_id,kind,payload,digest,'PREPARED'))
+            except sqlite3.IntegrityError:raise FinancialSafetyError(8009) from None
+            except sqlite3.Error:raise ResourceError(9011) from None
+
+    def record(self,operation_id,state):
+        if state not in ('COMPLETED','AMBIGUOUS','RPC_ERROR','NOT_SUBMITTED','REJECTED'):
+            raise ValueError('invalid operation state')
+        with self._lock:
+            self._check()
+            try:
+                with self._db:
+                    changed=self._db.execute('UPDATE operations SET state=? WHERE id=? AND state=?',(state,operation_id,'PREPARED')).rowcount
+                    if changed!=1:raise FinancialSafetyError(8009)
+            except sqlite3.Error:raise ResourceError(9011) from None
+
+    def evidence(self,operation_id):
+        with self._lock:
+            self._check()
+            try:row=self._db.execute('SELECT kind,evidence,digest,state FROM operations WHERE id=?',(operation_id,)).fetchone()
+            except sqlite3.Error:raise ResourceError(9011) from None
+            if row is None:return None
+            if len(row[1])>17*1024*1024 or hashlib.sha256(row[1].encode('ascii')).hexdigest()!=row[2]:raise ResourceError(9011)
+            try:value=json.loads(row[1])
+            except (ValueError,TypeError):raise ResourceError(9011) from None
+            return dict(kind=row[0],evidence=value,state=row[3])
+
+    def reconcile_broadcast(self,operation_id):
+        """Called only after current Core evidence establishes transaction presence."""
+        with self._lock:
+            self._check()
+            try:
+                with self._db:
+                    changed=self._db.execute("UPDATE operations SET state='RECONCILED' WHERE id=? AND kind='broadcast'",(operation_id,)).rowcount
+                    if changed!=1:raise FinancialSafetyError(8008)
+            except sqlite3.Error:raise ResourceError(9011) from None
+
+    def close(self):
+        with self._lock:
+            if not self._closed:self._db.close();self._closed=True
+    def __enter__(self):self._check();return self
+    def __exit__(self,*args):self.close()

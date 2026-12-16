@@ -127,6 +127,17 @@ class RPCClient:
         finally:self._lock.release()
 
     def call(self,method: str,params=None,*,authorize_mutation: bool = False,timeout: float | None = None,cancel=None):
+        return self._invoke(method,params,authorize_mutation=authorize_mutation,timeout=timeout,cancel=cancel)
+
+    def _controlled_call(self,method,params,*,timeout=None,cancel=None):
+        # Internal one-shot boundary for explicitly authorized, journal-backed APIs.
+        if method not in ('createrawtransaction','fundrawtransaction','createpsbt',
+                          'walletcreatefundedpsbt','walletprocesspsbt','finalizepsbt',
+                          'signrawtransactionwithwallet','testmempoolaccept','sendrawtransaction'):
+            raise CompatibilityError(5009,execution_state=ExecutionState.NOT_SUBMITTED)
+        return self._invoke(method,params,timeout=timeout,cancel=cancel,controlled=True)
+
+    def _invoke(self,method,params,*,authorize_mutation=False,timeout=None,cancel=None,controlled=False):
         self._check()
         request=RPCRequest(method,[] if params is None else params)
         metadata=METHODS.get(method)
@@ -134,7 +145,7 @@ class RPCClient:
             from mercatura.errors import WalletError
             raise WalletError(6001,execution_state=ExecutionState.NOT_SUBMITTED)
         readonly=method in READ_ONLY
-        if not readonly:
+        if not readonly and not controlled:
             # Financial and unknown operations remain unavailable until journal-backed
             # transaction workflows are installed; raw RPC cannot bypass this boundary.
             if method not in ADMIN_MUTATIONS:raise CompatibilityError(5009,execution_state=ExecutionState.NOT_SUBMITTED)
@@ -156,6 +167,10 @@ class RPCClient:
                     if method=='getblockchaininfo':self._root._chain=decoded.result
                     return decoded.result
                 except MercaturaError as error:
+                    if controlled:
+                        error.retryable=False
+                        if error.execution_state in (ExecutionState.AMBIGUOUS,ExecutionState.RPC_ERROR):
+                            error.reconciliation_required=True
                     if isinstance(error,TransportError):self._root._state=ConnectionState.DEGRADED
                     if (readonly and isinstance(self.credentials,CookieCredentials) and isinstance(error,HTTPError)
                             and error.sdk_code==2002 and error.execution_state==ExecutionState.REJECTED
@@ -164,7 +179,7 @@ class RPCClient:
                         cookie_refreshed=True
                         continue
                     transient=isinstance(error,TransportError) and error.sdk_code in (1001,1002,1003,1004,1005,1008)
-                    if not readonly or not transient or attempt>=self.maximum_retries:raise
+                    if controlled or not readonly or not transient or attempt>=self.maximum_retries:raise
                     delay=min(5,.5*(2**attempt)*random.uniform(.8,1.2))
                     if time.monotonic()+delay>=deadline:raise
                     if cancel is not None:

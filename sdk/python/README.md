@@ -69,8 +69,8 @@ or macOS runtime transport qualification is claimed.
 
 `RPCClient` verifies chain, genesis and Core 1.0.4 before application RPCs on each
 new connection. `READY`, synchronization and financial readiness are separate.
-Read-only retries are bounded; unknown/financial mutations remain unavailable until
-journal-backed transaction workflows are implemented. Qualified admin mutations
+Read-only retries are bounded; raw unknown/financial mutations remain unavailable.
+Use the explicitly authorized journal-backed transaction workflows. Qualified admin mutations
 require `authorize_mutation=True`. Closing a wallet-scoped client preserves parent
 resources. Node synchronization is a cached observation, not an atomic live snapshot.
 
@@ -118,3 +118,59 @@ not eligible spending authorizations. Totals describe observed value, not availa
 balance. Scan start/abort is explicit and never automatically retried; use a separate
 client for concurrent scan control. Enumeration raises on overflow rather than
 silently truncating or inventing server pagination.
+
+`mercatura.transactions.TransactionClient` keeps construction, funding, signing,
+policy testing and broadcasting separate. Pass exact `Amount` values, network-bound
+`Address` objects, explicit change addresses, rational `FeeRate`, `FeeLimits`, a
+private local `SubmissionJournal` and unique operation IDs. Funding, signing and
+broadcast require `authorize=True`; no workflow automatically retries these calls.
+Core performs signing and cryptographic validation. A partial signature or successful
+policy test is not confirmation. Transaction IDs and witness IDs are distinct.
+Raw bytes are independently correlated with Core's decoded container and hashes.
+PSBT creation, inspection, funding, processing and finalization are separate APIs.
+
+Store the submission journal in a dedicated owner-only directory on a local
+filesystem that honors SQLite FULL synchronization. Signed bytes and identities are
+committed before broadcast. Retain and protect this database as financial evidence.
+An ambiguous operation blocks further mutations in that journal, including after
+restart. `reconcile(operation_id)` observes the existing transaction; absence stays
+UNKNOWN and never authorizes a replacement payment. Sign/fund ambiguities require
+operator investigation; this API does not automatically resolve them. Applications
+must coordinate journals and operation identities across their own workers; creating
+another journal is not a reconciliation procedure. POSIX journal permissions are
+qualified here; other platforms fail closed pending filesystem/ACL qualification.
+
+Distinct destination batches preserve exact amounts and output ordering, with an
+explicit recorded change position. Repeated destinations fail explicitly; see
+[Core construction limits](../../docs/implementation/SDK3_TRANSACTION_LIMITATIONS.md).
+Fee limits are checked conservatively using current authoritative prevouts; missing
+prevouts fail closed. Unsigned-size checks may be stricter than a final signed-size
+fee-rate check. No implicit fee estimate fallback is selected.
+
+For Python RPC application and wallet developers, MercaWeave is Mercatura's native
+witness-v3 grouped authorization scheme alongside Standard PQ witness-v2. Eligible
+inputs with the same authenticated group key share one ML-DSA authorization anchor;
+members reference that anchor. This reduces repeated public-key/signature overhead,
+transaction fees, block-space use and congestion pressure when spending multiple
+eligible inputs. Savings depend on the actual group layout and Core's effective
+fee-size policy; different keys do not become one group just because they share a
+wallet or transaction.
+
+Use Core-issued v3 addresses only on an activated network with recovery-complete
+wallet evidence. `TransactionClient.fund(..., spending_mode='v3')` requests v3 input
+selection, while `automatic` permits the qualified Core policy and `v2` selects
+Standard PQ inputs. Recipient and change types are explicit and independent of
+input selection. Sign, process PSBTs, test acceptance and broadcast through the same
+authorized journal-backed stages. Keep UTXO group information when planning batches;
+address recognition and witness shape alone do not prove grouping eligibility.
+Core remains responsible for commitment checks and transaction-bound authorization.
+
+Core deterministic allocation rotates group keys after 64 issued addresses; that
+allocation rule differs from consensus group limits. Preserve full wallet backups,
+issued-range records and authenticated ownership/recovery metadata. A seed alone
+does not establish complete historical accounting, and uncertain issuance must not
+cause address/index reuse. Never bypass pending authentication, catch-up, scanning
+or accounting gates to obtain fee savings. Do not log keys, seeds or PSBT contents.
+Independent native derivation and signing remain later SDK work. See the complete
+[MercaWeave specification](../../specifications/SDK_MERCAWEAVE_SPECIFICATION.md) and
+[backup and recovery specification](../../specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md).

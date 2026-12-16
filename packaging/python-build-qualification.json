@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "SDK3.11 Linux CPython 3.10.12 build only; no SDK runtime dependencies",
+  "scope": "SDK3.12 Linux CPython 3.10.12 build only; no third-party SDK runtime dependencies",
   "artifact": {
     "name": "setuptools",
     "version": "84.2.1",
@@ -165,7 +165,7 @@
       "cve": "CVE-2026-145817",
       "severity": "MEDIUM",
       "source": "https://osv.dev/vulnerability/DEBIAN-CVE-2026-145817",
-      "disposition": "Restricted local build use: explicit package list, include-package-data=false, only py.typed as data, exact twenty-five-file wheel allowlist verified. No reliance on exclusion patterns. Requalify for any package inventory change; no public release authorized."
+      "disposition": "Restricted local build use: explicit package list, include-package-data=false, only py.typed as data, exact twenty-nine-file wheel allowlist verified. No reliance on exclusion patterns. Requalify for any package inventory change; no public release authorized."
     }
   },
   "license_review": {
@@ -195,5 +195,22 @@
     "security_source": "https://ubuntu.com/security/notices/USN-9466-1",
     "security_disposition": "Installed revision matches Ubuntu Jammy fixed revision for this notice. Not an exhaustive independent cryptographic audit.",
     "tests": "Local private CA accepted; untrusted CA and mismatched hostname rejected. Certificate/private key generated in TemporaryDirectory and removed after test."
+  },
+  "system_sqlite_qualification": {
+    "scope": "Standard-library SQLite submission journal on private trusted local POSIX filesystem only",
+    "runtime": "3.37.2",
+    "packages": {
+      "libsqlite3-0": "3.37.2-2ubuntu0.10",
+      "libpython3.10-stdlib": "3.10.12-1~22.04.19"
+    },
+    "provenance": "Existing Ubuntu packages; dpkg -V for both produced no mismatches; no installation or upgrade",
+    "sha256": {
+      "libsqlite3.so.0.8.6": "80f2dcdb46bca270633ca0438ba5d6a18fea3baa67246c3d7a1cedafd95f6d96",
+      "_sqlite3.cpython-310-x86_64-linux-gnu.so": "7e48549dcd4dbe0e91a07c47159e968436d2efffb9e592fab5769c47155c76c6"
+    },
+    "license": "SQLite upstream public domain; CPython PSF license; OS copyright records retained. No system binary or Debian packaging redistributed in SDK wheel.",
+    "security_evidence": "Installed Debian changelog records Jammy security patches through 2026-12-03 including CVE-2026-119371/119372/119373/119375/119376/119378/119379/119586. Scoped installed-package review, not an exhaustive independent vulnerability audit.",
+    "controls": "No untrusted databases, trusted_schema=OFF, parameterized statements, bounded operation/evidence count and pages, private directory/file checks, DELETE journaling, FULL sync and atomic operation claim",
+    "limitations": "Actual power-loss behavior and Windows/macOS ACL/filesystem durability not qualified; non-POSIX journal fails closed."
   }
 }

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "checkpoint_commit": "aa1196334a73ce4f38e2232396e21d0069d7b5c4",
+  "status": "SDK3.12 interrupted partial implementation; preserved before resumed edits",
+  "files": {
+    "pyproject.toml": "9118f974172cb76ab2933eba5690a01aacc59022e0deb1745e95e73d81a2a30e",
+    "scripts/sdk_python_wheel_validate.py": "352a73ea2902d7e56a7090a11ccbbe4c4fa6d76ad5ed4aa7b9d00c210771ea5c",
+    "sdk/python/src/mercatura/rpc/client.py": "44e7a234febc0dbe8db49c544e5b7c55128e7b806ff044bda741f2793eef3c5f",
+    "sdk/python/src/mercatura/transactions/__init__.py": "ddd25f161628c05366094c4a31067b0803255c910e34f482287536b262e677ed",
+    "sdk/python/src/mercatura/transactions/journal.py": "973be228e0ce5ec0f1b07a11545274bf941c9daf3c3cd5b651599839bdc34709",
+    "sdk/python/src/mercatura/transactions/models.py": "96a7dc48438f25bdee794f984a89d09b213a45ace29592ef68e4cf08fb549b15",
+    "sdk/python/src/mercatura/transactions/readiness.py": "ae6bd887da61f40eb59e3f42918edffffdf9a27eb5684ce1598d7709297d4f63"
+  }
+}

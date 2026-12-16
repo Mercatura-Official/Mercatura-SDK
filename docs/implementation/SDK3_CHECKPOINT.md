@@ -4,10 +4,12 @@ SDK2 starting commit: a774a53994a798c2a8c2775647551bc64cd1f732.
 Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 
 SDK3-NET-002 and SDK3-RPC-001 are RESOLVED with verified corrections.
-SDK3.2/SDK3.8 acceptance restored. SDK3.1–SDK3.10 complete and synchronized
-subject to the corrective push checkpoint below (58% SDK3; overall estimate 20.8%).
-SDK3.11 local gate evidence follows below; containing implementation commit completes
-after verified push equality. SDK3.12–SDK3.16 not started.
+SDK3.2/SDK3.8 acceptance restored. SDK3.1–SDK3.11 complete and synchronized
+at aa1196334a73ce4f38e2232396e21d0069d7b5c4 (63% SDK3; overall estimate 21.3%).
+SDK3.12 qualified locally; containing implementation commit completes after verified push equality.
+Preserved partial files are inventoried in SDK3_12_RESUME_INVENTORY.json.
+SDK3.13–SDK3.16 not started. Original master order recovered in SDK3_MASTER_WORK_ORDER.md;
+later policy decisions are recorded in SDK3_MAINTAINED_REQUIREMENTS.md.
 Historical blocked records below are superseded by the resolution evidence.
 
 SDK3.1 evidence (2026-12-15):
@@ -304,3 +306,62 @@ Core encoding attribution and MIT license notice packaged; no new runtime deps.
 All historical hashes/Core integrity remain mandatory; unchanged 3840/0 evidence
 reused. Wheel allowlist 25 files. Cumulative SDK3 progress after synchronization:
 63%; overall estimate 21.3%. Next SDK3.12 controlled transaction lifecycle.
+
+## SDK3.12 resumption in progress
+
+Remote main verified equal to aa11963 before any resumed edits. All 65 existing
+tests, 110 baseline hashes and pinned source/binary checks passed. Preserved partial
+work adds four transaction modules, controlled internal RPC calls and packaging.
+Original prompt history supplied the complete approved work order; no subphase
+design has been restarted. New owner documentation and deferred maturity decisions
+are maintained separately from the frozen historical baseline.
+
+Six transaction unit tests and one controlled one-shot client regression added.
+Initial live Standard PQ funding/signing/policy/broadcast and mempool reconciliation
+passed. Expanded fixture passed Standard PQ plus grouped MercaWeave spends; PSBT
+signing initially used ALL, which native Core explicitly rejects. Corrected to
+the authoritative DEFAULT mode (src/psbt.cpp); full fixture rerun in progress.
+The first grouped fixture also required explicit regtest activation; fixture now
+sets -mercaweaveheight=0 and the identical explicit SDK profile. No Core changes.
+One misplaced assertion in the new test was corrected; no historical test removed.
+
+Repeated destination RPC construction remains disabled. Investigated ParseOutputs
+and alternative joinpsbts; the latter shuffles outputs. Exact limitation and SDK4
+implications are recorded in SDK3_TRANSACTION_LIMITATIONS.md. No silent merging,
+ordering relaxation or independent constructor was introduced. No completion gate
+or SDK3.12 implementation commit is yet claimed.
+
+
+## SDK3.12 acceptance evidence
+
+Typed transaction/witness identities, independently correlated wire/hash container,
+spent-output/metrics/status observations, explicit ordered construction and change,
+exact fee gates, Core signing, PSBT creation/funding/processing/finalization,
+policy testing, durable SQLite operation evidence and conservative reconciliation
+implemented. Scripts/witnesses and coinbase distinction are preserved. One-shot
+controlled RPC boundaries never retry financial operations. Post-execution decoder
+or follow-up read failure remains ambiguous and blocks subsequent journal mutations.
+No transaction recreation/replacement or silent destination coalescing occurs.
+
+Seven new tests (six transaction tests plus client no-retry regression); accumulated
+72 passed. Isolated installed wheel also passed all 72 tests from outside the source
+tree; exact 29-file wheel inventory/runtime dependency/license gate passed. Existing
+qualified build dependencies reused; standard-library system SQLite qualification
+added to packaging record. Non-POSIX journal use remains fail-closed pending ACL and
+filesystem qualification; actual hardware power-loss testing is not claimed.
+
+One complete isolated transaction scenario passed, including Standard PQ raw lifecycle,
+ordered three-output batch/change, grouped two-input MercaWeave raw and PSBT signing,
+Standard PQ PSBT processing/finalization/broadcast, current acceptance, confirmation,
+authorization rejection, persisted bytes and restart evidence. Explicit temporary
+regtest MercaWeave activation matched SDK profile; all fixture resources cleaned.
+Native PQ PSBT signing uses Core's required DEFAULT mode. Core's complete=False
+under finalize=False is retained; extraction is a separate finalization result.
+
+Historical 110 hashes/unchanged validator inputs and pinned Core source/binary gates
+passed; unchanged 3840/0 historical evidence reused. Existing SDK regtest untouched.
+Repeated destination construction path is explicitly unavailable with its exact
+Core limitation and SDK4 batching implications documented. Deferred Core wallet
+maturity review and mandatory all-role MercaWeave guide acceptance recorded separately
+from SDK2. Python developer documentation now includes applicable MercaWeave guidance.
+After verified push: SDK3 73%, overall estimate 22.3%. Next SDK3.13 wallet interfaces.

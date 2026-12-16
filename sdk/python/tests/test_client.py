@@ -32,7 +32,7 @@ class RPCHandler(BaseHTTPRequestHandler):
             return dict(jsonrpc='2.0',id=item['id'],result=value)
         if type(request) is list:response=[result(item) for item in request][::-1]
         else:
-            if request['method'] in ('getblockcount','ping') and RPCHandler.failures:
+            if request['method'] in ('getblockcount','ping','sendrawtransaction') and RPCHandler.failures:
                 RPCHandler.calls.append(request['method']);RPCHandler.failures-=1
                 self.connection.shutdown(socket.SHUT_RDWR);self.connection.close();return
             response=result(request)
@@ -79,6 +79,16 @@ class ClientTests(unittest.TestCase):
             self.assertEqual(client.call('getblockcount'),0)
         self.assertEqual(RPCHandler.calls.count('getblockcount'),2)
         self.assertEqual(RPCHandler.calls.count('getnetworkinfo'),2)
+
+    def test_controlled_financial_submission_has_no_retry(self):
+        RPCHandler.failures=1
+        with RPCClient(self.endpoint,self.credentials) as client:
+            with self.assertRaises(MercaturaError) as caught:
+                client._controlled_call('sendrawtransaction',['00'])
+            self.assertEqual(caught.exception.execution_state,ExecutionState.AMBIGUOUS)
+            self.assertTrue(caught.exception.reconciliation_required)
+            self.assertFalse(caught.exception.retryable)
+        self.assertEqual(RPCHandler.calls.count('sendrawtransaction'),1)
 
     def test_mutation_unknown_and_batch_safety(self):
         with RPCClient(self.endpoint,self.credentials) as client:

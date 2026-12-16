@@ -111,6 +111,13 @@ class SubmissionJournal:
                 (json.dumps(scope,sort_keys=True,separators=(',',':')),)).fetchone() is not None
             except sqlite3.Error:raise ResourceError(9011) from None
 
+    def has_unresolved(self):
+        """An open claim/uncertain RPC blocks all mutations in this journal."""
+        with self._lock:
+            self._check()
+            try:return self._db.execute("SELECT 1 FROM operations WHERE state IN ('PREPARED','AMBIGUOUS','RPC_ERROR') LIMIT 1").fetchone() is not None
+            except sqlite3.Error:raise ResourceError(9011) from None
+
     def _complete_recovery(self,scope):
         # Only the wallet API calls this after a successful full Core rescan.
         with self._lock:

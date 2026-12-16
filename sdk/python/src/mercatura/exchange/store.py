@@ -15,7 +15,7 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=1
+SCHEMA_VERSION=2
 
 
 class ExchangeStore(Protocol):
@@ -27,15 +27,21 @@ class ExchangeStore(Protocol):
     def suspend(self,instance_id,claim):...
     def complete_local(self,instance_id,claim):...
     def history(self,instance_id,operation_id):...
+    def bind_wallet(self,instance_id,alias,node_id,wallet,anchor,roles,custody):...
+    def wallets(self,instance_id,alias=None):...
+    def record_backup(self,instance_id,alias,evidence):...
     def close(self):...
 
 
 class SQLiteExchangeStore:
-    _schema=(
+    _schema_v1=(
         'CREATE TABLE ex_instances (id TEXT PRIMARY KEY, identity TEXT NOT NULL)',
         'CREATE TABLE ex_nodes (instance TEXT NOT NULL REFERENCES ex_instances(id), node TEXT NOT NULL, endpoint TEXT NOT NULL, PRIMARY KEY(instance,node))',
         'CREATE TABLE ex_operations (instance TEXT NOT NULL, id TEXT NOT NULL, node TEXT NOT NULL, kind TEXT NOT NULL, details TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, PRIMARY KEY(instance,id), FOREIGN KEY(instance,node) REFERENCES ex_nodes(instance,node))',
         'CREATE TABLE ex_history (sequence INTEGER PRIMARY KEY, instance TEXT NOT NULL, operation TEXT NOT NULL, previous TEXT, current TEXT NOT NULL, timestamp INTEGER NOT NULL, FOREIGN KEY(instance,operation) REFERENCES ex_operations(instance,id))',
+    )
+    _schema=_schema_v1+(
+        'CREATE TABLE ex_wallets (instance TEXT NOT NULL, alias TEXT NOT NULL, node TEXT NOT NULL, wallet TEXT NOT NULL, anchor TEXT NOT NULL, roles TEXT NOT NULL, custody TEXT NOT NULL, endpoint TEXT NOT NULL, backup TEXT, PRIMARY KEY(instance,alias), UNIQUE(endpoint,wallet), FOREIGN KEY(instance,node) REFERENCES ex_nodes(instance,node))',
     )
     def __init__(self,path):
         self._lock=threading.RLock();self._closed=False;self._db=None
@@ -59,11 +65,15 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
                     db.execute('PRAGMA application_id='+str(APPLICATION_ID))
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==1:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v1}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v1):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
@@ -147,6 +157,38 @@ class SQLiteExchangeStore:
 
     def history(self,instance_id,operation_id):
         with self._atomic() as db:return tuple(db.execute('SELECT previous,current,timestamp FROM ex_history WHERE instance=? AND operation=? ORDER BY sequence',(instance_id,operation_id)))
+
+    def bind_wallet(self,instance_id,alias,node_id,wallet,anchor,roles,custody):
+        for value in (instance_id,alias,node_id):identifier(value)
+        from mercatura.wallet import _name
+        _name(wallet)
+        if type(anchor) is not str or len(anchor)>90 or type(roles) is not tuple or not roles or any(r not in ('deposit','hot','cold','monitoring') for r in roles):raise ValidationError(4005)
+        if custody not in ('online_signer','watch_only','separately_controlled_online'):raise ValidationError(4005)
+        payload=canonical(sorted(set(roles)))
+        with self._atomic() as db:
+            endpoint=db.execute('SELECT endpoint FROM ex_nodes WHERE instance=? AND node=?',(instance_id,node_id)).fetchone()
+            if endpoint is None:raise CompatibilityError(5001)
+            expected=(node_id,wallet,anchor,payload,custody,endpoint[0])
+            existing=db.execute('SELECT node,wallet,anchor,roles,custody,endpoint FROM ex_wallets WHERE instance=? AND alias=?',(instance_id,alias)).fetchone()
+            if existing is not None:
+                if existing!=expected:raise FinancialSafetyError(8009)
+                return
+            if db.execute('SELECT count(*) FROM ex_wallets WHERE instance=?',(instance_id,)).fetchone()[0]>=1000:raise ResourceError(9011)
+            try:db.execute('INSERT INTO ex_wallets VALUES (?,?,?,?,?,?,?,?,NULL)',(instance_id,alias,*expected))
+            except sqlite3.IntegrityError:raise FinancialSafetyError(8009) from None
+
+    def wallets(self,instance_id,alias=None):
+        with self._atomic() as db:
+            sql='SELECT alias,node,wallet,anchor,roles,custody,backup FROM ex_wallets WHERE instance=?'
+            params=[instance_id]
+            if alias is not None:sql+=' AND alias=?';params.append(alias)
+            rows=db.execute(sql+' ORDER BY alias',params).fetchall()
+            return tuple(dict(alias=r[0],node_id=r[1],wallet=r[2],anchor=r[3],roles=tuple(json.loads(r[4])),custody=r[5],backup=None if r[6] is None else json.loads(r[6])) for r in rows)
+
+    def record_backup(self,instance_id,alias,evidence):
+        payload=canonical(evidence)
+        with self._atomic() as db:
+            if db.execute('UPDATE ex_wallets SET backup=? WHERE instance=? AND alias=?',(payload,instance_id,alias)).rowcount!=1:raise CompatibilityError(5009)
 
     def close(self):
         with self._lock:

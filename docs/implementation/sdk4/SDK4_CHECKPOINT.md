@@ -14,11 +14,12 @@ Original SDK4 order recorded verbatim. SDK4_TRACEABILITY.json tracks all 18 appr
 subphases, weights and 268 letter requirements. Current exchange requirements record
 the explicit 24-confirmation supersession without changing SDK2 artifacts.
 
-SDK4.1 locally qualified, pending verified push: private versioned SQLite exchange storage, bound instance/node
+SDK4.1 complete and synchronized at 0178b76851657ea5985ef9cce20b76f8fdbc930f.
+SDK4.2 in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
 identities, local operation claims and SDK3-backed read-only observations. No financial
 operation is enabled in foundation. Subsequent phases not started. No SDK5 work.
 
-Verified SDK4 progress: 0%; overall SDK: 25%. Count progress only after each required
+Verified SDK4 progress: 3%; overall SDK: 25.24%. Count progress only after each required
 test/audit/commit/push/equality gate passes. Mandatory full historical reruns at
 SDK4.8/.14/.17/.18 and whenever relevant inputs/environment change. Accumulated units,
 historical hashes and Core integrity at every numbered boundary. Preserve medium
@@ -51,3 +52,47 @@ SDK4 ordinary exchange settlement at 24; frozen SDK2 artifacts remain unchanged.
 Traceability SDK4.1.A–L locally qualified. Containing implementation commit completes
 only after audited push/equality. Then SDK4 3%, overall 25.24%; immediately resume
 SDK4.2 wallet roles, identity, recovery and health. SDK5 remains prohibited.
+
+
+## SDK4.2 implementation/qualification in progress
+
+Schema 2 adds immutable wallet role/anchor bindings with transactional version-1
+migration and cross-instance same-endpoint/wallet exclusion. WalletRegistry delegates
+explicit Core create/load/lock/unlock/backup to SDK3, uses Standard PQ public anchors
+for locked-wallet identity checks, supports combined/multiple roles, reports exact
+confirmed/pending/immature/locked/eligible balances and conservative recovery/backup/
+journal readiness. Cold role labels never claim offline isolation. Local backup
+preflight/permission/header/hash checks and health-time re-verification are bounded;
+external backup attestation is an explicitly unqualified application extension.
+SDK3 journal gains a read-only has_unresolved query; no retry or claim-release rule
+is changed. New journal visibility regression plus three wallet tests: current
+accumulated units 97 passed. The first fixture attempted restore into an existing
+wallet directory; corrected to a distinct name without deletion/overwrite. A complete
+fixture pass covers encrypted roles, identity rejection, explicit unlock policy,
+backup/restore and 100/101-policy eligible vs immature/locked balances. Final updated
+fixture adds missing-backup and pending-journal suspension; live rerun and final
+installed-wheel qualification are underway. No SDK4.2 acceptance/progress claimed yet.
+
+
+## SDK4.2 qualification complete locally
+
+Final live fixture passed encrypted create/load, multiple/combined roles, wrong-wallet
+anchor rejection, default-denied/bounded explicit unlocks, backup preflight/hash,
+missing-backup suspension, restored-wallet rescan gate, mature/immature/locked/available
+balances, and pending submission-journal suspension. All disposable resources cleaned.
+Three exchange-wallet units plus one journal visibility unit added: accumulated source
+and freshly installed isolated-wheel suites each passed 97 tests, zero skips/failures.
+Schema 1->2 migration preserves existing operations and history; initial migration
+failure/unknown schema regressions still pass. Expanded inventory exactly 36 files;
+no new dependencies. Seven pins / 494 RECORD files / 21 licenses reverified. All 110
+historical hashes, pinned Core source/binaries and immutable 139-file SDK3 snapshot
+passed; unchanged 3840/0 historical evidence reused.
+
+Guide docs/exchange/WALLETS.md explains Core's absent native UUID, v2 public ownership
+anchor scope/limits, no cold-isolation inference, exact overlapping balance categories,
+local vs externally attested backup verification, MercaWeave economics/group eligibility,
+backup/recovery and the 24 vs 100/101 policy distinction. The backup hash is not
+misrepresented as a full restoration proof; an actual fixture restore separately
+passed. No automated unlocking/spending, Core changes or unrelated file/process changes.
+After audited push/equality, SDK4.2 accepted: SDK4 8%, overall 25.64%. Immediately
+continue SDK4.3 customer allocation/rotation/preallocation and recovery-safe distribution.

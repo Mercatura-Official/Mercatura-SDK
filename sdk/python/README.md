@@ -286,3 +286,11 @@ information, issued-range backups and complete recovery evidence; never merge
 customer outputs or bypass explicit authorization to obtain compression. See the
 [comprehensive MercaWeave specification](../../specifications/SDK_MERCAWEAVE_SPECIFICATION.md)
 and [current SDK4 requirements](../../docs/implementation/sdk4/SDK4_CURRENT_EXCHANGE_REQUIREMENTS.md).
+
+SDK4 wallet roles use `WalletRegistry`, explicit role/alias selection, a public
+Standard PQ identity anchor and bounded manual `UnlockPolicy`. Exact balance classes
+remain separate; unresolved journal claims, incomplete recovery or unverified/lost
+backups suspend withdrawal readiness. Hash verification and actual restore testing
+are distinct. A cold role label never proves offline isolation. See the
+[exchange wallet guide](../../docs/exchange/WALLETS.md) for MercaWeave capability,
+group-aware UTXO planning, issued-range backups, policy and qualified limitations.

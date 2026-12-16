@@ -84,6 +84,14 @@ class TransactionTests(unittest.TestCase):
         self.assertFalse(WalletReadiness.evaluate({},{}).ready)
         self.assertFalse(WalletReadiness.evaluate(None,None).ready)
 
+    def test_unresolved_claim_visibility_does_not_release_it(self):
+        with tempfile.TemporaryDirectory() as directory,SubmissionJournal(Path(directory)/'journal') as journal:
+            self.assertFalse(journal.has_unresolved())
+            journal.prepare('uncertain','broadcast',{})
+            self.assertTrue(journal.has_unresolved())
+            with self.assertRaises(FinancialSafetyError):journal.prepare('another','broadcast',{})
+            journal.record('uncertain','AMBIGUOUS');self.assertTrue(journal.has_unresolved())
+
     def test_abrupt_process_exit_preserves_prepared_claim(self):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'journal'

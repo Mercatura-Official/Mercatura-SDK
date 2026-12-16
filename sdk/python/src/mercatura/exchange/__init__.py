@@ -49,3 +49,6 @@ class Exchange:
 
 __all__=['Exchange','ExchangeIdentity','ExchangePolicy','ExchangeStore','SQLiteExchangeStore',
     'Operation','OperationClaim','NodeObservation']
+
+from .wallets import WalletRegistry,WalletHealth,ExchangeBalances,UnlockPolicy,BackupEvidence,BackupVerifier,LocalBackupVerifier
+__all__+=['WalletRegistry','WalletHealth','ExchangeBalances','UnlockPolicy','BackupEvidence','BackupVerifier','LocalBackupVerifier']

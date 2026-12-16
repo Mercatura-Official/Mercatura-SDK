@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Check the SDK3.1 wheel allowlist; revise when qualified APIs are added."""
+import email
+import pathlib
+import sys
+import zipfile
+
+
+def validate(path):
+    with zipfile.ZipFile(path) as wheel:
+        names = wheel.namelist()
+        prefix = "mercatura_sdk-1.0.0.dev0.dist-info/"
+        expected = {"mercatura/__init__.py", "mercatura/_version.py", "mercatura/py.typed"}
+        expected.update(prefix + name for name in
+                        ("METADATA", "WHEEL", "top_level.txt", "RECORD", "licenses/LICENSE"))
+        if len(names) != len(expected) or set(names) != expected:
+            raise ValueError("wheel inventory differs from qualified allowlist")
+        metadata = email.message_from_bytes(wheel.read(prefix + "METADATA"))
+        if metadata["Name"] != "mercatura-sdk" or metadata["Version"] != "1.0.0.dev0":
+            raise ValueError("incorrect distribution identity")
+        if metadata.get_all("Requires-Dist"):
+            raise ValueError("unexpected runtime dependencies")
+        license_text = pathlib.Path(__file__).resolve().parents[1].joinpath("LICENSE").read_bytes()
+        if wheel.read(prefix + "licenses/LICENSE") != license_text:
+            raise ValueError("incorrect license contents")
+    print("PASS: exact wheel inventory, identity, license and runtime dependency checks")
+
+
+if __name__ == "__main__":
+    validate(sys.argv[1])

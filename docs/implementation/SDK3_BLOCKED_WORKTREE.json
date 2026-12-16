@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "base_commit": "ca9ca1ba63385fac2916de8406825bd5ddc1cf5b",
+  "status": "SDK3.9 partial work preserved uncommitted; do not reset or discard",
+  "files": {
+    "packaging/python-rpc-methods.json": "53e76ebd21d699b715307fa3dd0e76a0c20b9d22dea1b87c8b24a48ed00931aa",
+    "packaging/python-schema-qualification.json": "346a273ab0da3013e2ff224c4bb733cbbe282c9c27683c0fce1b01480049d628",
+    "packaging/python-schema-requirements.txt": "0127af14b1ddfd4dd10a22329ece8d7a0ed9661bcc74eb1e814402f9c8e5c454",
+    "scripts/sdk_core_model_qualify.py": "bc73fbd1875a66f605e8c9381607a5959d1c01bdd7a3ea499ed58a2db8f36a25",
+    "scripts/sdk_rpc_registry_generate.py": "052dec9a4a83ece981f55b2d2054aa4482dd7ba4ba9b8d9faa887ed1fd82f862",
+    "scripts/sdk_schema_qualify.py": "28efadf5b1c2f9c348ea967a9a92085c1cc79a74c42a1f7397f152e6f942af34",
+    "sdk/python/src/mercatura/rpc/_catalogue.py": "931d34cd182a1640a89db2450e6e006888e979a8bd244670487f97d64ce7506f",
+    "sdk/python/src/mercatura/rpc/methods.py": "4d815f44469363f9c1324d2f7c1ed0906ca7f5499496f84de7198b13261aba40",
+    "sdk/python/src/mercatura/rpc/models.py": "a877df50b2aae875592a7a1841a29497156c4a26e53bb07cdaad7ca9f498ff2a",
+    "sdk/python/tests/test_models.py": "a4c88dd5d5de155ebb1cb82db98b328bb349b2f0321421857e7c2dd2b23e8113",
+    "scripts/sdk_python_wheel_validate.py": "e7a31fb27ad4d8b99d64571ee664b1eee96d164d36a897a31282ec261960c8eb",
+    "sdk/python/src/mercatura/rpc/__init__.py": "42e4098a7158b5569957be57aa3843772a4f5df187ae185f1d1692160a3040f9",
+    "sdk/python/src/mercatura/rpc/client.py": "ff20e325e735be78a90512313f9c95787700e3ad0d68bd0e7f170c5177b3d6df",
+    "sdk/python/tests/test_client.py": "bd65e42e8423ce550da51af8717ad78a9458b104ff58079ff9f9819fbec24b1f"
+  },
+  "development_environment_change": "Added six hash-pinned schema-qualification dependencies listed in packaging/python-schema-requirements.txt; no existing dependencies upgraded; no SDK runtime dependency added.",
+  "qualification_logs": [
+    "/tmp/sdk39-core-models.log",
+    "/tmp/sdk39-blocked-suite.log"
+  ],
+  "regression_summary": {
+    "tests": 51,
+    "passed": 50,
+    "failed": 1,
+    "failure": "test_closed_socket_cannot_reconnect_without_verification"
+  }
+}

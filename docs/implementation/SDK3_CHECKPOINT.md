@@ -3,9 +3,12 @@
 SDK2 starting commit: a774a53994a798c2a8c2775647551bc64cd1f732.
 Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 
-SDK3.1 through SDK3.7 completed and synchronized. SDK3.8 local gates passed;
-containing SDK3.8 commit is completed after verified remote main equality.
-SDK3.9–SDK3.16 remain unimplemented. Evidence and prior checkpoint hashes below.
+BLOCKED at SDK3.9 by confirmed HIGH finding SDK3-RPC-001 (Section 28).
+SDK3.1–SDK3.7 completed and synchronized. SDK3.8 was committed/pushed at
+ca9ca1ba63385fac2916de8406825bd5ddc1cf5b, but its connection-identity acceptance
+is reopened by the regression below. Verified completion weight is conservatively
+35% (overall roadmap estimate 18.5%) until that acceptance gate is restored.
+SDK3.9 is partial and uncommitted; SDK3.10–SDK3.16 not started.
 
 SDK3.1 evidence (2026-12-15):
 
@@ -140,3 +143,40 @@ previously documented. No Windows/macOS execution qualification claimed.
 
 Cumulative SDK3 planning progress after synchronization: 44%; overall estimate 19.4%.
 Next SDK3.9 typed methods/models, runtime capabilities and schema qualification.
+
+## SDK3.9 blocked checkpoint / SDK3-RPC-001
+
+Stop reason: confirmed HIGH network-identity verification defect. A local test
+closes the HTTP connection immediately before send; http.client silently reopens
+it without the SDK connection verifier. The application RPC proceeds against a
+fixture with changed chain identity. Regression fails on the current implementation.
+No external system was targeted and no financial mutation was enabled.
+
+Current complete implementation suite: 51 tests, 50 passed, 1 failed. Failure:
+ClientTests.test_closed_socket_cannot_reconnect_without_verification. Historical
+integrity: all 110 hashes pass; SDK3.8 full reference evidence remains 3840/0.
+Core HEAD unchanged and no tracked Core modifications. Existing .regtest preserved.
+
+Proposed smallest fix (not applied): disable implicit auto-open on HTTP connections
+so every reconnect enters the explicit verified path. Qualify the race regression,
+all accumulated tests, lifecycle checks and isolated Core interoperability before
+restoring SDK3.8 acceptance or completing SDK3.9. Do not silently accept the risk.
+
+Partial SDK3.9 work remains in the working tree and is inventoried with SHA-256
+in SDK3_BLOCKED_WORKTREE.json. It includes generated public catalogue metadata,
+explicit wallet-scope checks, typed request/response models, capability/error mapping,
+schema qualification scripts, and the failing regression. No SDK3.9 completion or
+implementation commit is claimed. Six development-only schema dependencies were
+qualified and installed offline from exact hash-verified artifacts; records and pins
+are preserved in packaging/python-schema-qualification.json and requirements file.
+
+Local qualifications before stop: 21 metaschemas, 124 error instances, 7 method
+metadata instances; 8 typed Core model integrations and 7 result-schema instances
+passed in a dedicated temporary regtest datadir (including one mined fixture block
+and explicitly created fixture wallet). All temporary daemons/datadirs cleaned.
+The CLI fixture initially mishandled plain-text strings; that fixture defect was
+corrected and the complete integration rerun passed. No Core files were changed.
+
+Security finding record: SDK3_RPC_SECURITY_FINDING.json. Only checkpoint/evidence
+documents are committed at this stop; partial production/test work remains intact
+and uncommitted. Continue with remediation and SDK3.9, not a restart of SDK3.1–7.

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "finding_id": "SDK3-RPC-001",
+  "component": "Python HTTP transport / RPCClient connection verification",
+  "summary": "A connection closed immediately before request transmission can be implicitly reopened by http.client without invoking the SDK connection verifier. A controlled local regression observed an application RPC proceeding after the fixture node identity changed. This violates the mandatory network identity boundary.",
+  "severity": "HIGH",
+  "state": "FIX_PENDING",
+  "source_commit": "ca9ca1ba63385fac2916de8406825bd5ddc1cf5b",
+  "verification_evidence": [
+    "Controlled loopback fixture only; no production or external target tested.",
+    "Full current suite: 51 tests, 1 failure; the other 50 tests passed.",
+    "Temporary Core model qualification daemon and datadir cleaned; existing SDK regtest unchanged."
+  ],
+  "regression_evidence": [
+    "sdk/python/tests/test_client.py::ClientTests.test_closed_socket_cannot_reconnect_without_verification",
+    "/tmp/sdk39-blocked-suite.log",
+    "Current regression source digest recorded in SDK3_BLOCKED_WORKTREE.json."
+  ],
+  "disposition": "Section 28 stop. SDK3.9 incomplete; SDK3.8 identity-verification acceptance reopened. Smallest proposed remediation: disable HTTPConnection implicit auto-open so reconnection must pass the explicit verifier, then rerun the regression, accumulated suite and regtest gates. No risk waiver or fix is recorded.",
+  "restricted": true
+}

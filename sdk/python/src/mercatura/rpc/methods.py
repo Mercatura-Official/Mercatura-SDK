@@ -57,7 +57,7 @@ class RPCMethod:
 
 
 def method_registry(read_only,admin_mutations) -> Mapping[str,RPCMethod]:
-    node_wallet_methods={'listwallets','listwalletdir','createwallet','loadwallet','unloadwallet'}
+    node_wallet_methods={'listwallets','listwalletdir','createwallet','loadwallet','unloadwallet','restorewallet'}
     typed={'getblockchaininfo','getnetworkinfo','getblockhash','getblockheader','gettxout','getwalletinfo','gettransaction'}
     financial={'signrawtransactionwithwallet','walletprocesspsbt','fundrawtransaction','walletcreatefundedpsbt',
                'sendtoaddress','sendmany','send','bumpfee','psbtbumpfee'}

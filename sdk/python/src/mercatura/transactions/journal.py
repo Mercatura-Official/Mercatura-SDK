@@ -43,9 +43,10 @@ class SubmissionJournal:
             self._db.execute('PRAGMA synchronous=FULL')
             self._db.execute('PRAGMA max_page_count=262144')
             version=self._db.execute('PRAGMA user_version').fetchone()[0]
-            if version not in (0,1):raise ResourceError(9011)
+            if version not in (0,1,2):raise ResourceError(9011)
             self._db.execute('CREATE TABLE IF NOT EXISTS operations (id TEXT PRIMARY KEY, kind TEXT NOT NULL, evidence TEXT NOT NULL, digest TEXT NOT NULL, state TEXT NOT NULL)')
-            self._db.execute('PRAGMA user_version=1');self._db.commit()
+            self._db.execute('CREATE TABLE IF NOT EXISTS wallet_recovery (scope TEXT PRIMARY KEY)')
+            self._db.execute('PRAGMA user_version=2');self._db.commit()
         except (sqlite3.Error,OSError):raise ResourceError(9011) from None
 
     def _check(self):
@@ -54,7 +55,7 @@ class SubmissionJournal:
     def prepare(self,operation_id,kind,evidence):
         if type(operation_id) is not str or re.fullmatch(r'[A-Za-z0-9._:-]{1,128}',operation_id) is None:
             raise ValueError('invalid operation identity')
-        if kind not in ('fund','sign','psbt_fund','psbt_sign','broadcast'):raise ValueError('unknown journal operation')
+        if kind not in ('fund','sign','psbt_fund','psbt_sign','broadcast','wallet_mutation'):raise ValueError('unknown journal operation')
         if type(evidence) is not dict:raise ValueError('structured evidence required')
         try:payload=json.dumps(evidence,ensure_ascii=True,allow_nan=False,sort_keys=True,separators=(',',':'))
         except (ValueError,TypeError):raise ValueError('invalid journal evidence') from None
@@ -65,10 +66,19 @@ class SubmissionJournal:
             try:
                 with self._db:
                     self._db.execute('BEGIN IMMEDIATE')
+                    recovery=self._db.execute('SELECT scope FROM wallet_recovery').fetchall()
+                    scope=json.dumps(evidence.get('scope'),sort_keys=True,separators=(',',':'))
+                    if recovery and not (kind=='wallet_mutation' and evidence.get('method') in
+                            ('walletpassphrase','walletlock','rescanblockchain') and (scope,) in recovery):
+                        raise FinancialSafetyError(8011)
                     if self._db.execute("SELECT 1 FROM operations WHERE state IN ('PREPARED','AMBIGUOUS','RPC_ERROR') LIMIT 1").fetchone():
                         raise FinancialSafetyError(8008)
                     if self._db.execute('SELECT count(*) FROM operations').fetchone()[0]>=100000:raise ResourceError(9011)
                     self._db.execute('INSERT INTO operations VALUES (?,?,?,?,?)',(operation_id,kind,payload,digest,'PREPARED'))
+                    if kind=='wallet_mutation' and evidence.get('method')=='restorewallet':
+                        target=dict(evidence['scope'],wallet=evidence['wallet'])
+                        self._db.execute('INSERT INTO wallet_recovery VALUES (?)',
+                            (json.dumps(target,sort_keys=True,separators=(',',':')),))
             except sqlite3.IntegrityError:raise FinancialSafetyError(8009) from None
             except sqlite3.Error:raise ResourceError(9011) from None
 
@@ -93,6 +103,22 @@ class SubmissionJournal:
             try:value=json.loads(row[1])
             except (ValueError,TypeError):raise ResourceError(9011) from None
             return dict(kind=row[0],evidence=value,state=row[3])
+
+    def recovery_required(self,scope):
+        with self._lock:
+            self._check()
+            try:return self._db.execute('SELECT 1 FROM wallet_recovery WHERE scope=?',
+                (json.dumps(scope,sort_keys=True,separators=(',',':')),)).fetchone() is not None
+            except sqlite3.Error:raise ResourceError(9011) from None
+
+    def _complete_recovery(self,scope):
+        # Only the wallet API calls this after a successful full Core rescan.
+        with self._lock:
+            self._check()
+            try:
+                with self._db:self._db.execute('DELETE FROM wallet_recovery WHERE scope=?',
+                    (json.dumps(scope,sort_keys=True,separators=(',',':')),))
+            except sqlite3.Error:raise ResourceError(9011) from None
 
     def reconcile_broadcast(self,operation_id):
         """Called only after current Core evidence establishes transaction presence."""

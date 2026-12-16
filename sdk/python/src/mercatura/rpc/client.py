@@ -133,7 +133,9 @@ class RPCClient:
         # Internal one-shot boundary for explicitly authorized, journal-backed APIs.
         if method not in ('createrawtransaction','fundrawtransaction','createpsbt',
                           'walletcreatefundedpsbt','walletprocesspsbt','finalizepsbt',
-                          'signrawtransactionwithwallet','testmempoolaccept','sendrawtransaction'):
+                          'signrawtransactionwithwallet','testmempoolaccept','sendrawtransaction',
+                          'createwallet','loadwallet','unloadwallet','getnewaddress','getnewmercaweaveaddress',
+                          'walletlock','walletpassphrase','backupwallet','restorewallet','rescanblockchain','abortrescan'):
             raise CompatibilityError(5009,execution_state=ExecutionState.NOT_SUBMITTED)
         return self._invoke(method,params,timeout=timeout,cancel=cancel,controlled=True)
 

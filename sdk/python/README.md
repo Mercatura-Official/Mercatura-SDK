@@ -174,3 +174,39 @@ or accounting gates to obtain fee savings. Do not log keys, seeds or PSBT conten
 Independent native derivation and signing remain later SDK work. See the complete
 [MercaWeave specification](../../specifications/SDK_MERCAWEAVE_SPECIFICATION.md) and
 [backup and recovery specification](../../specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md).
+
+`mercatura.wallet.WalletClient` provides explicit wallet inventory, creation,
+loading/unloading, typed information, exact balances, bounded history, address
+information, readiness, issuance, lock/unlock, rescan and full Core backup/restore.
+Obtain a scoped client with `for_wallet(name)`; constructors do not contact Core.
+Every mutation requires a unique journal operation ID and `authorize=True`.
+Passphrases are sent only to Core, excluded from durable evidence, and never logged
+by the SDK. Python cannot guarantee erasure of managed passphrase copies.
+
+Balances distinguish confirmed amounts, Core's trusted amount (which can include
+unconfirmed change), untrusted pending amounts and immature coinbase amounts.
+Incomplete accounting returns unavailable amounts as `None`; it never reports zero
+funds or authorizes spending. A ready wallet is a fresh multi-call observation,
+not a lock on future chain state. Current issuance conservatively requires wallet
+and chain readiness. Missing evidence fails closed.
+
+For Core-backed wallet and custody integrations using MercaWeave, explicitly select
+`receive(mercaweave=True, ...)` and retain group-aware UTXO/batch information for the
+authorization and fee savings described above. Standard PQ remains the default.
+Call Core's full `backup(node_path, ...)` after grouped issuance and before sharing
+addresses externally. Paths refer to the Core host. Restoring an older backup can
+omit issued ranges and repeat addresses even after a rescan; `restore` requires an
+explicit `issued_ranges_reconciled=True` assertion after operator reconciliation.
+Recheck accounting, authentication and catch-up readiness after recovery. Full-wallet
+backup/restore is the qualified SDK3 recovery interface; seed and child-key export
+are not operational SDK3 APIs. See the comprehensive MercaWeave and recovery links
+above. Preserve the qualified 100-confirmation consensus/101-confirmation wallet
+selection distinction; a later Core policy change requires the deferred joint audit.
+
+Restore durably sets a journal recovery gate before requesting Core execution.
+Balances remain unavailable and mutation submission is blocked until an explicitly
+authorized full `rescan(start=0, ...)` reaches the current tip with ready Core
+evidence. Unlock, lock and rescan operations for the recovering wallet remain
+available. Keep the same journal across recovery and subsequent transactions; a
+new journal cannot establish that history was recovered. Journal schema 2 migrates
+schema 1 in place; older SDK code rejects schema 2 rather than ignoring its gates.

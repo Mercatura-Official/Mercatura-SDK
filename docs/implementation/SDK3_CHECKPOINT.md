@@ -9,7 +9,8 @@ at aa1196334a73ce4f38e2232396e21d0069d7b5c4 (63% SDK3; overall estimate 21.3%).
 SDK3.12 complete and synchronized at 9e86ebae70ac644161833415124c6b98f5dd6b47.
 SDK3-GIT-AUTH-003 RESOLVED; SDK3 weighted completion 73%, overall estimate 22.3%.
 Preserved partial files are inventoried in SDK3_12_RESUME_INVENTORY.json.
-SDK3.13–SDK3.16 not started. Original master order recovered in SDK3_MASTER_WORK_ORDER.md;
+SDK3.13 locally qualified; containing commit completes after verified push equality.
+SDK3.14–SDK3.16 not started. Original master order recovered in SDK3_MASTER_WORK_ORDER.md;
 later policy decisions are recorded in SDK3_MAINTAINED_REQUIREMENTS.md.
 Historical blocked records below are superseded by the resolution evidence.
 
@@ -399,3 +400,31 @@ hashes and pinned Core source/binaries reverified unchanged. The 72 passing unit
 and installed-wheel tests and live Standard PQ/MercaWeave raw/PSBT qualification
 remain valid; underlying implementation inputs have not changed. SDK3-GIT-AUTH-003
 is RESOLVED. SDK3.12 accepted after synchronization; resume SDK3.13 immediately.
+
+
+## SDK3.13 evidence
+
+SDK3.12 restoration c8859aa synchronized before implementation. Explicit scoped
+WalletClient adds inventory, create/load/unload, typed info and capabilities,
+confirmed/trusted/pending/immature/unavailable balances, bounded signed history,
+Standard PQ and opt-in recovery-ready MercaWeave issuance, address info, readiness,
+lock/unlock, full Core backup/restore and explicit rescan/progress/abort. No private
+key export or independent wallet storage. Passphrases excluded from journal evidence.
+All wallet mutations are one-shot, explicitly authorized and durably journaled.
+
+Restore sets a durable recovery gate before RPC execution. Core key-accounting
+completeness does not prove ordinary historical rescan completion: restored encrypted
+fixture balances recovered only after explicit unlock and full rescan. Until then
+SDK balances remain unavailable, readiness false and financial mutations blocked.
+Gate survives restart; scoped unlock/lock/rescan remain possible. Schema 2 migrates
+existing submission journals and makes older implementations reject the new schema.
+Root restorewallet metadata corrected when enabling its previously unavailable API.
+
+Five new wallet tests, accumulated 77 passed. Isolated encrypted Core wallet scenario
+passed inventory, lifecycle, exact immature/confirmed balances, Standard PQ/v3 issuance,
+lock/readiness, history, backup, restore and full rescans; all temporary resources
+cleaned. 30-file wheel allowlist passed; no new dependencies. Historical 110 hashes
+and pinned source/binary checks passed; unchanged 3840/0 evidence reused. Python
+wallet/custody documentation covers group-aware usage, issuance backups, recovery,
+benefits, limits and comprehensive MercaWeave links. Deferred maturity review intact.
+After verified synchronization: SDK3 81%, overall estimate 23.1%. Next SDK3.14.

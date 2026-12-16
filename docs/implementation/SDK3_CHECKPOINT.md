@@ -9,8 +9,9 @@ at aa1196334a73ce4f38e2232396e21d0069d7b5c4 (63% SDK3; overall estimate 21.3%).
 SDK3.12 complete and synchronized at 9e86ebae70ac644161833415124c6b98f5dd6b47.
 SDK3-GIT-AUTH-003 RESOLVED; SDK3 weighted completion 73%, overall estimate 22.3%.
 Preserved partial files are inventoried in SDK3_12_RESUME_INVENTORY.json.
-SDK3.13 locally qualified; containing commit completes after verified push equality.
-SDK3.14–SDK3.16 not started. Original master order recovered in SDK3_MASTER_WORK_ORDER.md;
+SDK3.13 complete and synchronized at 6eb7fb84e51243a4fb6e3d8c1a01b2a70385a550.
+SDK3.14 locally qualified; containing commit completes after verified push equality.
+SDK3.15–SDK3.16 not started. Original master order recovered in SDK3_MASTER_WORK_ORDER.md;
 later policy decisions are recorded in SDK3_MAINTAINED_REQUIREMENTS.md.
 Historical blocked records below are superseded by the resolution evidence.
 
@@ -428,3 +429,42 @@ and pinned source/binary checks passed; unchanged 3840/0 evidence reused. Python
 wallet/custody documentation covers group-aware usage, issuance backups, recovery,
 benefits, limits and comprehensive MercaWeave links. Deferred maturity review intact.
 After verified synchronization: SDK3 81%, overall estimate 23.1%. Next SDK3.14.
+
+
+## SDK3.14 evidence
+
+SDK3.13 synchronized at 6eb7fb8 before starting. RPC polling, normalized envelopes,
+network/source/wallet-bound streams, replaceable CheckpointStore, SQLite checkpoints,
+atomic event/checkpoint commits, durable IDs/uint64 decimal sequences, subscription
+lifecycle, contiguous acknowledgements, callback outcomes, at-least-once replay,
+30-day acknowledged-only pruning, bounded queues/batches/payloads and synchronous/
+asynchronous scheduling implemented. Ordered disconnections/connections use retained
+verified ancestry. Same-height/shorter/deep forks, reversible confirmation thresholds,
+wallet cursors, unknown/conflicted observations and changed-tip detection fail closed.
+Initial catch-up chunks preserve the original wallet cursor. No financial mutations
+or exchange/merchant business events. Optional ZMQ discovery/hint protocol only;
+actual ZMQ transport not implemented or claimed. Without the shared submission
+journal, wallet accounting remains conservatively false in checkpoints.
+
+Ten new event tests, accumulated 87 passed. Tests cover replay/restart, callback
+failure, acknowledgement continuity, duplicate suppression, backpressure, deep forks,
+threshold loss/recovery, uint64 exhaustion, initial cursor preservation, changed tips,
+async shutdown, identity rejection and atomic storage-failure rollback. Sandbox
+asyncio wakeups require the same local socket/thread permissions as transport tests;
+full qualified gate passed with those permissions; two stalled restricted test
+processes were stopped, without touching unrelated processes.
+
+One live isolated Core event scenario passed reorganization [3,2] disconnects and
+[2,3,4] connects, wallet threshold loss, checkpoint/envelope schemas, restart/replay
+and duplicate suppression. Replacement coinbases use a distinct destination so the
+fixture actually exercises transaction confirmation loss rather than identical
+coinbase transactions reappearing on the new branch. Temporary resources cleaned.
+
+All 16 historical validators rerun: 3840 passed, zero failed; per-suite and validator
+hash evidence in SDK3_14_HISTORICAL_VALIDATION.json. All 110 historical hashes and
+pinned Core integrity passed. Wheel exact 32-file allowlist passed; no dependencies
+added. Python event/monitoring/explorer guidance includes applicable MercaWeave
+benefits, grouping limits, exact identities, recovery and comprehensive links.
+Tracked wallet IDs capped at 4096; deep or capacity-exceeding reconciliation requires
+an explicit operator recovery plan, never silent history/data loss. After verified
+push: SDK3 90%, overall estimate 24.0%. Next SDK3.15 integrated qualification.

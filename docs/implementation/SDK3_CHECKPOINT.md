@@ -6,9 +6,8 @@ Core reference: a2e485bfa85c621a9dbace3e6a587544ac3fafdd (v1.0.4).
 SDK3-NET-002 and SDK3-RPC-001 are RESOLVED with verified corrections.
 SDK3.2/SDK3.8 acceptance restored. SDK3.1–SDK3.11 complete and synchronized
 at aa1196334a73ce4f38e2232396e21d0069d7b5c4 (63% SDK3; overall estimate 21.3%).
-SDK3.12 implementation qualified and committed locally as b301b79; repository checkpoint
-BLOCKED by missing self-hosted HTTPS authentication (SDK3-GIT-AUTH-003).
-Remote main remains aa11963. Weighted completion stays 63% until verified push equality.
+SDK3.12 complete and synchronized at 9e86ebae70ac644161833415124c6b98f5dd6b47.
+SDK3-GIT-AUTH-003 RESOLVED; SDK3 weighted completion 73%, overall estimate 22.3%.
 Preserved partial files are inventoried in SDK3_12_RESUME_INVENTORY.json.
 SDK3.13–SDK3.16 not started. Original master order recovered in SDK3_MASTER_WORK_ORDER.md;
 later policy decisions are recorded in SDK3_MAINTAINED_REQUIREMENTS.md.
@@ -390,3 +389,13 @@ to repeat qualified SDK3.12 tests unless underlying inputs or environment change
 
 This checkpoint is committed locally. Synchronization itself remains blocked by
 that same unavailable credential; no alternate remote or transport was substituted.
+
+
+## Git authentication resolution and SDK3.12 restoration
+
+Noninteractive fetch and authoritative ls-remote confirm exact equality at
+9e86ebae70ac644161833415124c6b98f5dd6b47; working tree clean. All 110 historical
+hashes and pinned Core source/binaries reverified unchanged. The 72 passing unit
+and installed-wheel tests and live Standard PQ/MercaWeave raw/PSBT qualification
+remain valid; underlying implementation inputs have not changed. SDK3-GIT-AUTH-003
+is RESOLVED. SDK3.12 accepted after synchronization; resume SDK3.13 immediately.

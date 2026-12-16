@@ -114,3 +114,20 @@ class ClientTests(unittest.TestCase):
                     self.assertEqual(client.call('getblockcount'),0)
                     self.assertEqual(client.state,ConnectionState.READY)
             finally:RPCHandler.cookie_path=None
+
+    def test_closed_socket_cannot_reconnect_without_verification(self):
+        with RPCClient(self.endpoint,self.credentials) as client:
+            client.call('getblockcount')
+            connection=client.transport._idle[0][0]
+            original=connection.request
+            closed=False
+            def close_before_send(*args,**kwargs):
+                nonlocal closed
+                if not closed:
+                    closed=True
+                    connection.close()
+                    RPCHandler.chain='main'
+                return original(*args,**kwargs)
+            connection.request=close_before_send
+            with self.assertRaises(MercaturaError):client.call('getblockcount')
+            self.assertEqual(RPCHandler.calls.count('getblockcount'),1)

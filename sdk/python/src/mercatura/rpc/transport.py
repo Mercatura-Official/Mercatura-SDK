@@ -100,6 +100,9 @@ class HTTPTransport:
                 if self.endpoint.scheme=='https':
                     connection=http.client.HTTPSConnection(self.endpoint.host,self.endpoint.port,timeout=timeout,context=self.endpoint.tls_context())
                 else:connection=http.client.HTTPConnection(self.endpoint.host,self.endpoint.port,timeout=timeout)
+                # Only the explicit connect/verify path may open a socket.
+                # http.client otherwise reconnects inside send() after a close race.
+                connection.auto_open=0
                 with self._condition:
                     self._check(end,cancel)
                     self._connections.add(connection)

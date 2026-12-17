@@ -9,7 +9,8 @@ it to mainnet financial operations during development qualification.
 
 The current qualified pattern explicitly combines deposit and hot roles so every
 incoming funding transaction has recognized accounting provenance. Dedicated hot
-funding/treasury provenance is integrated in the later treasury subphases. An existing
+funding uses the separately qualified [consolidation](CONSOLIDATION.md) and
+[treasury](TREASURY.md) provenance workflows. An existing
 unexplained balance never substitutes for complete reconciliation. Each service is
 bound to the same registry/wallet as its AccountingService. Every spending step
 refreshes Core-backed reconciliation, identity, synchronization, backup, recovery and

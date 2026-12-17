@@ -1,0 +1,11 @@
+{
+  "url": "https://explorer.mercaturacore.com/?network=mainnet",
+  "verified_date": "2026-12-17",
+  "method": "Read-only HTTPS web retrieval of the primary explorer landing page",
+  "title": "Mercatura Explorer",
+  "observed_capability": "Search interface advertises block height/hash, transaction or V2/V3 address",
+  "source_authority": "URL also occurs in the pinned Core README",
+  "scope": "Optional human-facing explorer link only; not a settlement, finality, ownership, API, security or availability-SLA qualification",
+  "sdk_dependency": false,
+  "network_stats_not_used": true
+}

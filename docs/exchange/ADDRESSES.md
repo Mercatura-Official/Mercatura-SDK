@@ -55,8 +55,9 @@ Allocation verifies Core's active, authenticated group state and exact public
 metadata before distribution. Backups must preserve generated group state and issued
 address ranges; never bypass this gate to improve compression or issuance throughput.
 Keep public grouping metadata private where possible because it can reveal operational
-relationships. Group-aware UTXO selection, economic comparisons, consolidation and
-withdrawal batching are qualified in later SDK4 subphases, not enabled by allocation.
+relationships. Group-aware UTXO selection, [economic comparisons](MERCAWEAVE.md),
+[consolidation](CONSOLIDATION.md) and [withdrawal batching](BATCHING.md) have separate
+qualified interfaces; allocation alone does not execute them.
 Standard PQ remains supported when grouping is unavailable or uneconomical.
 See the comprehensive [MercaWeave specification](../../specifications/SDK_MERCAWEAVE_SPECIFICATION.md) and
 [SDK3 operational guide](../python/INTEGRATION_GUIDE.md) for compatibility and recovery.

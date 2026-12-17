@@ -69,8 +69,8 @@ records REVERSED. It does not perform the reversal. A later matching Core balanc
 does not automatically clear an operation's reconciliation hold.
 
 `register_withdrawal` durably records immutable destination/network/amount/maximum
-network fee and a separate customer charge, under explicit authorization. At this
-subphase it records intent only: it neither reserves nor spends funds. SDK4.7 supplies
+network fee and a separate customer charge, under explicit authorization. This API
+records intent only: it neither reserves nor spends funds. SDK4.7 supplies
 the qualified authorization, reservation and execution lifecycle. Do not execute a
 pending accounting record through an alternative raw RPC path.
 

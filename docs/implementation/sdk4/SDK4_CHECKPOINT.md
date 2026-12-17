@@ -1362,3 +1362,22 @@ Partial16 documentation(16 files) saved locally in git stash
 See SDK4_OWNER_PAUSE.json and rewritten SDK4_RESUME.md. STORAGE001 remains OPEN by17;
 BUILD001 restricted MEDIUM and deferred Core100/101 review preserved. No active
 owned Core/test jobs. Pause/checkpoint changes only; no more implementation or tests.
+
+
+## Owner reauthorization: SDK4.16 documentation only
+
+Latest scope explicitly permits16 only; stop after synchronized16 acceptance. No17/18
+implementation or qualification. Preserved stash326a263 restored with apply, not
+dropped; all valid draft work retained. SDK4.15 remains last accepted until16 sync.
+22 exchange guides,182 local links,3 examples, current API/listing inventories audit
+PASS. Five new actual-signature/financial-boundary example tests PASS; fresh installed
+5 tests/exact51 wheel files/7 pins494 RECORD21 licenses PASS. Small owned one-block
+actual Core allocation(PQ/MercaWeave), backup, monitor/accounting/claim handoff and
+unfunded-abort qualification PASS4.830s; zero transfers. Prior13/14 happy-path
+financial and SDK3 unchanged read/event example evidence reused explicitly, not
+counted as freshly rerun. No mature chain or large capacity fixture repeated.
+Accumulated source gate session66098; log/tmp/sdk416-source-gate.log must collect
+before final audit/trace/commit/push. No runtime SDK or pinned Core change.
+STORAGE001 OPEN, mandatory17 bounded live histories/settlement/Core reconciliation
+and truthful bounded UTXO accounting. BUILD001 restricted MEDIUM persists.
+After16 synchronized acceptance91%,32.28%original/38.20%owner-revised, STOP.

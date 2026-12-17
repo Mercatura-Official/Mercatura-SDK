@@ -1,0 +1,18 @@
+{
+  "scope": "SDK4.16 DOCUMENTATION ONLY",
+  "authorization": "Owner explicitly reauthorized completing only SDK4.16 after the recorded pause.",
+  "requirements": "All approved SDK4.16 A\u2013S, role-specific MercaWeave, example/interface validation, documentation audit, applicable regression and synchronization gates",
+  "stop": "Stop after SDK4.16 accepted and synchronized. Do not begin SDK4.17 or SDK4.18.",
+  "storage": "SDK4-STORAGE-001 remains OPEN with mandatory SDK4.17 closure; no premature closure or capacity benchmark repetition",
+  "progress_upon_acceptance": {
+    "sdk4_percent": 91,
+    "original_overall_sdk_percent": 32.28,
+    "revised_overall_sdk_percent": 38.2,
+    "revised_basis": "Owner-provided SDK4.16 milestone; original master weights retained separately"
+  },
+  "constraints": [
+    "No SDK/Core runtime implementation changes",
+    "No new dependency/backend/archive implementation",
+    "No Core modifications, release/tag/package publication, GitHub push or SDK5"
+  ]
+}

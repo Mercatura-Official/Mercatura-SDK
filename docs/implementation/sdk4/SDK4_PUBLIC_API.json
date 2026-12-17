@@ -1,0 +1,1164 @@
+{
+  "schema_version": 1,
+  "module": "mercatura.exchange",
+  "exports": {
+    "AccountingOperation": {
+      "module": "mercatura.exchange.accounting",
+      "signature": "(operation_id: str, kind: str, state: str, details: object, receipt: object, network_fee: mercatura.amounts.Amount, customer_charge: mercatura.amounts.Amount) -> None",
+      "methods": {
+        "from_row": "(row)"
+      }
+    },
+    "AccountingService": {
+      "module": "mercatura.exchange.accounting",
+      "signature": "(settlement_engine)",
+      "methods": {
+        "acknowledge": "(self, consumer, event_id)",
+        "acknowledge_batch": "(self, consumer, event_ids)",
+        "events": "(self, consumer, limit=100)",
+        "fees": "(self, operation_id)",
+        "reconcile": "(self)",
+        "record_credit_receipt": "(self, operation_id, *, receipt_id, amount, authorize=False)",
+        "record_credit_reversal_receipt": "(self, operation_id, *, receipt_id, amount, authorize=False)",
+        "register_withdrawal": "(self, operation_id, *, wallet_alias, destination, amount, maximum_network_fee, customer_charge=Amount(units=0), authorize=False)",
+        "request_credit": "(self, txid, vout, *, operation_id, authorize=False)",
+        "require_ready": "(self)",
+        "subscribe": "(self, consumer)"
+      }
+    },
+    "AddressAllocation": {
+      "module": "mercatura.exchange.addresses",
+      "signature": "(allocation_id: str, customer_id: str | None, wallet_alias: str, policy: mercatura.exchange.addresses.AddressPolicy, _address: mercatura.addresses.Address, group_info: object) -> None",
+      "methods": {}
+    },
+    "AddressAllocator": {
+      "module": "mercatura.exchange.addresses",
+      "signature": "(registry)",
+      "methods": {
+        "allocate": "(self, customer_id, alias, *, policy, operation_id, backup_path, authorize=False, rotate=False, use_preallocated=False)",
+        "preallocate": "(self, alias, *, policy, operation_id, count, backup_directory, authorize=False)",
+        "reconcile": "(self, operation_id, *, backup_path, authorize=False)"
+      }
+    },
+    "AddressPolicy": {
+      "module": "mercatura.exchange.addresses",
+      "signature": "(value, names=None, *, module=None, qualname=None, type=None, start=1)",
+      "methods": {}
+    },
+    "BackupEvidence": {
+      "module": "mercatura.exchange.wallets",
+      "signature": "(status: str, digest: str | None = None, bytes_verified: int = 0) -> None",
+      "methods": {}
+    },
+    "BackupVerifier": {
+      "module": "mercatura.exchange.wallets",
+      "signature": "(*args, **kwargs)",
+      "methods": {
+        "preflight": "(self, node_path: str)",
+        "verify": "(self, node_path: str) -> mercatura.exchange.wallets.BackupEvidence"
+      }
+    },
+    "BatchPolicy": {
+      "module": "mercatura.exchange.batches",
+      "signature": "(maximum_size: int = 64, interval_seconds: int = 60, maximum_serialized_bytes: int = 400000, maximum_verification_cost: int = 16000, maximum_weight: int = 400000) -> None",
+      "methods": {}
+    },
+    "BatchWithdrawalService": {
+      "module": "mercatura.exchange.batches",
+      "signature": "(registry, *, accounting, policy=None, limits=None, approval_policy=None)",
+      "methods": {
+        "authorize": "(self, operation_id, *, wallet_alias, destination, amount, fee_limits, customer_charge=Amount(units=0), fee_policy=None, approval_evidence=None, authorize=False)",
+        "authorize_batch": "(self, batch_id, operation_ids, *, fee_limits, approval_evidence=None, authorize=False)",
+        "broadcast": "(self, claim, *, authorize=False)",
+        "cancel": "(self, claim, *, authorize=False)",
+        "claim": "(self, operation_id)",
+        "construct": "(self, claim)",
+        "enqueue": "(self, operation_id, *, urgent=False, authorize=False)",
+        "fund": "(self, claim, *, rate, authorize=False)",
+        "members": "(self, batch_id)",
+        "preview": "(self, *, now=None, maximum_size=None)",
+        "reconcile": "(self, claim)",
+        "reconfigure": "(self, policy, *, operation_id, authorize=False)",
+        "recover_submission": "(self, operation_id, *, authorize=False)",
+        "reserve": "(self, claim)",
+        "sign": "(self, claim, *, authorize=False)",
+        "validate": "(self, claim)"
+      }
+    },
+    "ConfiguredOfflineVerifier": {
+      "module": "mercatura.exchange.treasury",
+      "signature": "(expected_digest, *, operator_id, recovery_test_id, assert_offline_isolation_verified=False)",
+      "methods": {
+        "verify": "(self, manifest)"
+      }
+    },
+    "ConfirmationPolicy": {
+      "module": "mercatura.exchange.settlement",
+      "signature": "(confirmations: int = 24, tiers: tuple[mercatura.exchange.settlement.ConfirmationTier, ...] = (), minimum_deposit: mercatura.amounts.Amount = Amount(units=0)) -> None",
+      "methods": {
+        "evaluate": "(self, amount, observation, *, coinbase=False, accounting_ready=False)",
+        "required": "(self, amount, *, coinbase=False)",
+        "to_dict": "(self)"
+      }
+    },
+    "ConfirmationTier": {
+      "module": "mercatura.exchange.settlement",
+      "signature": "(minimum_amount: mercatura.amounts.Amount, confirmations: int) -> None",
+      "methods": {}
+    },
+    "ConsolidationPlanner": {
+      "module": "mercatura.exchange.consolidation",
+      "signature": "(registry, source_alias, target_alias, *, policy=None)",
+      "methods": {
+        "preview": "(self, *, rate, fee_limits)"
+      }
+    },
+    "ConsolidationPolicy": {
+      "module": "mercatura.exchange.consolidation",
+      "signature": "(minimum_inputs: int = 2, maximum_inputs: int = 100, minimum_eligible_balance: mercatura.amounts.Amount = Amount(units=0), minimum_output: mercatura.amounts.Amount = Amount(units=1), interval_seconds: int = 86400, maximum_serialized_bytes: int = 400000, maximum_weight: int = 400000, maximum_verification_cost: int = 16000, automatic_sweeping: bool = False) -> None",
+      "methods": {}
+    },
+    "ConsolidationPreview": {
+      "module": "mercatura.exchange.consolidation",
+      "signature": "(source_alias: str, target_alias: str, observed_tip: str, destination: mercatura.addresses.Address, inputs: tuple, input_total: mercatura.amounts.Amount, estimated_fee: mercatura.amounts.Amount, estimated_receive: mercatura.amounts.Amount, estimates: object) -> None",
+      "methods": {}
+    },
+    "ConsolidationService": {
+      "module": "mercatura.exchange.consolidation",
+      "signature": "(registry, *, accounting, target_accounting, policy=None, limits=None, approval_policy=None)",
+      "methods": {
+        "authorize": "(self, operation_id, *, preview, fee_limits, approval_evidence=None, not_before=None, authorize=False)",
+        "broadcast": "(self, claim, *, authorize=False)",
+        "cancel": "(self, claim, *, authorize=False)",
+        "claim": "(self, operation_id)",
+        "construct": "(self, claim)",
+        "due": "(self, *, limit=64)",
+        "fund": "(self, claim, *, rate, authorize=False)",
+        "reconcile": "(self, claim)",
+        "recover_submission": "(self, operation_id, *, authorize=False)",
+        "reserve": "(self, claim)",
+        "run_scheduled": "(self, operation_id, *, rate, authorize=False)",
+        "sign": "(self, claim, *, authorize=False)",
+        "validate": "(self, claim)"
+      }
+    },
+    "DepositMonitor": {
+      "module": "mercatura.exchange.deposits",
+      "signature": "(registry, alias, event_store, *, start_height=0, maximum_transactions=128, wallet_role='deposit')",
+      "methods": {
+        "close": "(self)",
+        "event_identity": "(registry, alias, *, wallet_role='deposit')",
+        "poll": "(self)",
+        "poll_async": "(self)"
+      }
+    },
+    "Exchange": {
+      "module": "mercatura.exchange",
+      "signature": "(identity: mercatura.exchange.models.ExchangeIdentity, store: mercatura.exchange.store.ExchangeStore, rpc: mercatura.rpc.client.RPCClient, *, node_id, policy=None)",
+      "methods": {
+        "close": "(self)",
+        "observe": "(self)",
+        "observe_async": "(self)",
+        "open": "(identity, path, rpc, *, node_id, policy=None, store_factory=<class 'mercatura.exchange.store.SQLiteExchangeStore'>)",
+        "record_local_operation": "(self, operation_id, kind, details)"
+      }
+    },
+    "ExchangeBalances": {
+      "module": "mercatura.exchange.wallets",
+      "signature": "(confirmed: mercatura.amounts.Amount | None, trusted: mercatura.amounts.Amount | None, unconfirmed_pending: mercatura.amounts.Amount | None, unconfirmed_observed: mercatura.amounts.Amount | None, immature: mercatura.amounts.Amount | None, locked: mercatura.amounts.Amount | None, available: mercatura.amounts.Amount | None) -> None",
+      "methods": {}
+    },
+    "ExchangeIdentity": {
+      "module": "mercatura.exchange.models",
+      "signature": "(instance_id: str, network: mercatura.network.NetworkParameters) -> None",
+      "methods": {}
+    },
+    "ExchangePolicy": {
+      "module": "mercatura.exchange.models",
+      "signature": "(deposit_confirmations: int = 24, enable_batching: bool = False, automatic_sweeping: bool = False, automatic_replenishment: bool = False, automatic_cold_transfers: bool = False) -> None",
+      "methods": {}
+    },
+    "ExchangeStore": {
+      "module": "mercatura.exchange.store",
+      "signature": "(*args, **kwargs)",
+      "methods": {
+        "accounting_events": "(self, instance, consumer, limit=100)",
+        "accounting_gate": "(self, instance, alias)",
+        "acknowledge_accounting": "(self, instance, consumer, event)",
+        "acknowledge_accounting_batch": "(self, instance, consumer, events)",
+        "advance_source_reconciliation": "(self, instance, alias, maximum_rows, contribution)",
+        "allocation": "(self, instance, request)",
+        "assigned_scripts": "(self, instance, alias)",
+        "associate_allocation": "(self, instance, allocation, address, script, groups)",
+        "authorize_internal_transfer": "(self, instance, operation, approved)",
+        "authorize_treasury": "(self, instance, operation, approved)",
+        "authorize_withdrawal": "(self, instance, operation, approved)",
+        "batch_member_rows": "(self, instance, batch)",
+        "batch_selection": "(self, instance, batch)",
+        "begin_source_reconciliation": "(self, instance, alias)",
+        "bind_batch_policy": "(self, instance, policy)",
+        "bind_custody_profile": "(self, instance, record, verification)",
+        "bind_instance": "(self, identity)",
+        "bind_monitor": "(self, instance, alias, policy)",
+        "bind_node": "(self, instance_id, node_id, endpoint)",
+        "bind_settlement_policy": "(self, instance, alias, policy)",
+        "bind_wallet": "(self, instance_id, alias, node_id, wallet, anchor, roles, custody)",
+        "bind_withdrawal_settings": "(self, instance, settings)",
+        "cancel_withdrawal": "(self, instance, claim)",
+        "claim": "(self, instance_id, operation_id)",
+        "claim_withdrawal": "(self, instance, operation)",
+        "close": "(self)",
+        "complete_local": "(self, instance_id, claim)",
+        "consolidation_deadline": "(self, instance, alias)",
+        "create_batch": "(self, instance, batch, alias, details, approved, member_digests)",
+        "credit_request": "(self, instance, alias, operation, deposit, details)",
+        "custody_profile": "(self, instance, custody_id)",
+        "customer_allocation": "(self, instance, customer)",
+        "deposit_events": "(self, instance, limit=100)",
+        "deposits": "(self, instance, alias, txid=None)",
+        "due_consolidations": "(self, instance, alias, now, limit=64)",
+        "enqueue_batch": "(self, instance, operation, priority)",
+        "execution_control": "(self, instance)",
+        "financial_hold_exists": "(self, instance, alias)",
+        "financial_operation": "(self, instance, operation)",
+        "financial_operations": "(self, instance, alias)",
+        "financial_receipt": "(self, instance, operation, receipt, *, reconciliation_ready=False)",
+        "financial_reversal_receipt": "(self, instance, operation, receipt)",
+        "finish_allocation": "(self, instance, allocation, backup)",
+        "history": "(self, instance_id, operation_id)",
+        "hold_withdrawal": "(self, instance, claim)",
+        "member_batch": "(self, instance, operation)",
+        "monitor": "(self, instance, alias)",
+        "observe_internal_receipt": "(self, instance, claim, txid, observation)",
+        "operation": "(self, instance_id, operation_id)",
+        "operational_backlog": "(self, instance, alias, limit=100)",
+        "page": "(self, kind, instance, alias=None, *, after=None, limit=None)",
+        "plan_allocation_backup": "(self, instance, allocation, plan)",
+        "preallocation_request": "(self, instance, request, details)",
+        "protect_internal_destination": "(self, instance, alias, destination)",
+        "queued_batches": "(self, instance, alias)",
+        "recognize_deposit": "(self, instance, alias, allocation, txid, vout, units, coinbase, observation)",
+        "record_accounting_report": "(self, instance, alias, report)",
+        "record_backup": "(self, instance_id, alias, evidence)",
+        "record_batch_selection": "(self, instance, batch, evidence)",
+        "record_financial_operation": "(self, instance, alias, operation, kind, details, customer_charge=0)",
+        "record_operation": "(self, instance_id, node_id, operation_id, kind, details)",
+        "record_settlements": "(self, instance, alias, evaluations, tip)",
+        "record_treasury_receipt": "(self, instance, claim, proof)",
+        "recover_submission_claim": "(self, instance, row)",
+        "recovery_page": "(self, instance, alias, after='', limit=100)",
+        "require_execution_enabled": "(self, instance)",
+        "reserve_allocation": "(self, instance, request, details, label)",
+        "reserve_exact_inputs": "(self, instance, claim, candidates, aggregate_limit)",
+        "reserve_withdrawal": "(self, instance, claim, candidates, required, aggregate_limit)",
+        "revise_batch_policy": "(self, instance, node, operation, expected, policy)",
+        "set_execution_suspension": "(self, instance, operation, suspended, *, actor, reason, expected_generation=None)",
+        "settlement": "(self, instance, alias, txid, vout)",
+        "settlements": "(self, instance, alias)",
+        "source_reconciliation_state": "(self, instance, alias)",
+        "storage_status": "(self)",
+        "subscribe_accounting": "(self, instance, consumer)",
+        "suspend": "(self, instance_id, claim)",
+        "suspend_settlements": "(self, instance, alias)",
+        "transition_withdrawal": "(self, instance, claim, expected, current, **updates)",
+        "unreserved_candidates": "(self, genesis, candidates)",
+        "update_monitor": "(self, instance, alias, **kwargs)",
+        "verify_batch_membership": "(self, instance, batch, approved)",
+        "verify_withdrawal_claim": "(self, row, claim, expected)",
+        "wallets": "(self, instance_id, alias=None)",
+        "withdrawal": "(self, instance, operation)"
+      }
+    },
+    "ExecutionControl": {
+      "module": "mercatura.exchange.monitoring",
+      "signature": "(exchange)",
+      "methods": {
+        "resume": "(self, operation_id, *, actor, expected_generation, authorize=False)",
+        "status": "(self)",
+        "suspend": "(self, operation_id, *, actor, reason='OPERATOR_REQUEST', authorize=False)"
+      }
+    },
+    "ExplicitApprovalPolicy": {
+      "module": "mercatura.exchange.withdrawals",
+      "signature": "()",
+      "methods": {
+        "approvers": "(self, immutable_details, evidence)"
+      }
+    },
+    "ExternalApprovalPolicy": {
+      "module": "mercatura.exchange.withdrawals",
+      "signature": "(*args, **kwargs)",
+      "methods": {
+        "approvers": "(self, immutable_details, evidence)"
+      }
+    },
+    "FeeManager": {
+      "module": "mercatura.exchange.fees",
+      "signature": "(rpc)",
+      "methods": {
+        "measure_signed": "(self, client, raw, *, limits)",
+        "quote": "(self, serialized_bytes, verification_cost, *, limits, confirmation_target=6, rate=None)"
+      }
+    },
+    "FeeMeasurement": {
+      "module": "mercatura.exchange.fees",
+      "signature": "(serialized_bytes: int, authorization_witness_bytes: int, verification_cost: int, fee_size: int, network_fee: mercatura.amounts.Amount, signatures: int, authorization_groups: int, source: str = 'Core-validated signed candidate; fee encoded, not proof of payment') -> None",
+      "methods": {}
+    },
+    "FeePolicy": {
+      "module": "mercatura.exchange.fees",
+      "signature": "(payer: str = 'exchange', allocation: str = 'proportional', fixed_charge: mercatura.amounts.Amount = Amount(units=0)) -> None",
+      "methods": {
+        "to_dict": "(self)"
+      }
+    },
+    "FeeQuote": {
+      "module": "mercatura.exchange.fees",
+      "signature": "(available: bool, rate: mercatura.amounts.FeeRate | None, minimum_relay_rate: mercatura.amounts.FeeRate, serialized_bytes: int, verification_cost: int, fee_size: int, network_fee: mercatura.amounts.Amount | None, source: str) -> None",
+      "methods": {}
+    },
+    "GroupInventory": {
+      "module": "mercatura.exchange.mercaweave",
+      "signature": "(scheme: str, group_id: str | None, inputs: tuple, units: int, estimated_signatures: int, estimated_authorization_bytes: int) -> None",
+      "methods": {}
+    },
+    "IdempotentLedgerConsumer": {
+      "module": "mercatura.exchange.accounting",
+      "signature": "(*args, **kwargs)",
+      "methods": {
+        "accept": "(self, event)"
+      }
+    },
+    "InputPlan": {
+      "module": "mercatura.exchange.mercaweave",
+      "signature": "(wallet_alias: str, observed_tip: str, inputs: tuple, estimates: object, financial_authorization: bool = False) -> None",
+      "methods": {}
+    },
+    "LiquidityMonitor": {
+      "module": "mercatura.exchange.treasury",
+      "signature": "(registry, alias, policy)",
+      "methods": {
+        "observe": "(self)"
+      }
+    },
+    "LiquidityObservation": {
+      "module": "mercatura.exchange.treasury",
+      "signature": "(wallet_alias: str, status: str, available: mercatura.amounts.Amount | None, target: mercatura.amounts.Amount) -> None",
+      "methods": {}
+    },
+    "LiquidityPolicy": {
+      "module": "mercatura.exchange.treasury",
+      "signature": "(minimum: mercatura.amounts.Amount, target: mercatura.amounts.Amount, maximum: mercatura.amounts.Amount) -> None",
+      "methods": {}
+    },
+    "LocalBackupVerifier": {
+      "module": "mercatura.exchange.wallets",
+      "signature": "(*, assert_local_core=False, maximum_bytes=268435456)",
+      "methods": {
+        "preflight": "(self, node_path)",
+        "verify": "(self, node_path)"
+      }
+    },
+    "MercaWeaveOptimizer": {
+      "module": "mercatura.exchange.mercaweave",
+      "signature": "(registry, wallet_alias)",
+      "methods": {
+        "consolidation_candidates": "(self, *, minimum_inputs=2)",
+        "inventory": "(self)",
+        "plan_inputs": "(self, amount, *, maximum_fee=Amount(units=0), maximum_inputs=1000)"
+      }
+    },
+    "MonitoringPolicy": {
+      "module": "mercatura.exchange.monitoring",
+      "signature": "(maximum_backlog_sample: int = 100, stale_monitor_seconds: int = 600, pending_warning_records: int = 100, latency_warning_microseconds: int = 5000000) -> None",
+      "methods": {}
+    },
+    "NodeObservation": {
+      "module": "mercatura.exchange.models",
+      "signature": "(node_id: str, connected: bool, synchronized: bool, tip: str, height: int) -> None",
+      "methods": {}
+    },
+    "OfflineCoreSigner": {
+      "module": "mercatura.exchange.treasury",
+      "signature": "(wallet, *, allowed_hot_destinations=(), assert_offline_operator=False)",
+      "methods": {
+        "export_manifest": "(self, custody_id, anchor, addresses, *, backup_path, recovery_test_id, operation_id, authorize=False)",
+        "sign_replenishment": "(self, request, manifest, *, rate, backup_path, input_addresses=None, authorize=False)"
+      }
+    },
+    "OfflineCustodyManifest": {
+      "module": "mercatura.exchange.treasury",
+      "signature": "(custody_id: str, owner_anchor: mercatura.addresses.Address, addresses: tuple[mercatura.addresses.Address, ...], backup_sha256: str, recovery_test_id: str, snapshot_tip: str, snapshot_height: int) -> None",
+      "methods": {
+        "to_dict": "(self)"
+      }
+    },
+    "Operation": {
+      "module": "mercatura.exchange.models",
+      "signature": "(operation_id: str, node_id: str, kind: str, state: str, details: object) -> None",
+      "methods": {
+        "from_row": "(row)"
+      }
+    },
+    "OperationClaim": {
+      "module": "mercatura.exchange.models",
+      "signature": "(operation_id: str, token: str) -> None",
+      "methods": {}
+    },
+    "OperationalMonitor": {
+      "module": "mercatura.exchange.monitoring",
+      "signature": "(accounting, *, policy=None, liquidity=None)",
+      "methods": {
+        "close": "(self)",
+        "collect": "(self)",
+        "collect_async": "(self)"
+      }
+    },
+    "OperationalSnapshot": {
+      "module": "mercatura.exchange.monitoring",
+      "signature": "(value: object) -> None",
+      "methods": {
+        "to_dict": "(self)",
+        "to_json": "(self)"
+      }
+    },
+    "ReconciliationReport": {
+      "module": "mercatura.exchange.accounting",
+      "signature": "(value: object) -> None",
+      "methods": {
+        "to_json": "(self)"
+      }
+    },
+    "RecoveryReview": {
+      "module": "mercatura.exchange.recovery",
+      "signature": "(records: tuple, next_after: str | None, financial_hold: bool, journal_hold: bool) -> None",
+      "methods": {}
+    },
+    "RecoveryService": {
+      "module": "mercatura.exchange.recovery",
+      "signature": "(withdrawal_service)",
+      "methods": {
+        "reconcile": "(self, claim)",
+        "recover_submission": "(self, operation_id, *, authorize=False)",
+        "review": "(self, *, after='', maximum_records=100)"
+      }
+    },
+    "SQLiteExchangeStore": {
+      "module": "mercatura.exchange.store",
+      "signature": "(path, *, policy=None)",
+      "methods": {
+        "accounting_events": "(self, instance, consumer, limit=100)",
+        "accounting_gate": "(self, instance, alias)",
+        "acknowledge_accounting": "(self, instance, consumer, event)",
+        "acknowledge_accounting_batch": "(self, instance, consumer, events)",
+        "advance_source_reconciliation": "(self, instance, alias, maximum_rows, contribute)",
+        "allocation": "(self, instance, request)",
+        "assigned_scripts": "(self, instance, alias)",
+        "associate_allocation": "(self, instance, allocation, address, script, groups)",
+        "authorize_internal_transfer": "(self, instance, operation, approved)",
+        "authorize_treasury": "(self, instance, operation, approved)",
+        "authorize_withdrawal": "(self, instance, operation, approved)",
+        "batch_member_rows": "(self, instance, batch)",
+        "batch_selection": "(self, instance, batch)",
+        "begin_source_reconciliation": "(self, instance, alias)",
+        "bind_batch_policy": "(self, instance, policy)",
+        "bind_custody_profile": "(self, instance, record, verification)",
+        "bind_instance": "(self, identity)",
+        "bind_monitor": "(self, instance, alias, policy)",
+        "bind_node": "(self, instance_id, node_id, endpoint)",
+        "bind_settlement_policy": "(self, instance, alias, policy)",
+        "bind_wallet": "(self, instance_id, alias, node_id, wallet, anchor, roles, custody)",
+        "bind_withdrawal_settings": "(self, instance, settings)",
+        "cancel_withdrawal": "(self, instance, claim)",
+        "claim": "(self, instance_id, operation_id)",
+        "claim_withdrawal": "(self, instance, operation)",
+        "close": "(self)",
+        "complete_local": "(self, instance_id, claim)",
+        "consolidation_deadline": "(self, instance, alias)",
+        "create_batch": "(self, instance, batch, alias, details, approved, member_digests)",
+        "credit_request": "(self, instance, alias, operation, deposit, details)",
+        "custody_profile": "(self, instance, custody_id)",
+        "customer_allocation": "(self, instance, customer)",
+        "deposit_events": "(self, instance, limit=100)",
+        "deposits": "(self, instance, alias, txid=None)",
+        "due_consolidations": "(self, instance, alias, now, limit=64)",
+        "enqueue_batch": "(self, instance, operation, priority)",
+        "execution_control": "(self, instance)",
+        "financial_hold_exists": "(self, instance, alias)",
+        "financial_operation": "(self, instance, operation)",
+        "financial_operations": "(self, instance, alias)",
+        "financial_receipt": "(self, instance, operation, receipt, *, reconciliation_ready=False)",
+        "financial_reversal_receipt": "(self, instance, operation, receipt)",
+        "finish_allocation": "(self, instance, allocation, backup)",
+        "history": "(self, instance_id, operation_id)",
+        "hold_withdrawal": "(self, instance, claim)",
+        "member_batch": "(self, instance, operation)",
+        "monitor": "(self, instance, alias)",
+        "observe_internal_receipt": "(self, instance, claim, txid, observation)",
+        "operation": "(self, instance_id, operation_id)",
+        "operational_backlog": "(self, instance, alias, limit=100)",
+        "page": "(self, kind, instance, alias=None, *, after=None, limit=None)",
+        "plan_allocation_backup": "(self, instance, allocation, plan)",
+        "preallocation_request": "(self, instance, request, details)",
+        "protect_internal_destination": "(self, instance, alias, destination)",
+        "queued_batches": "(self, instance, alias)",
+        "recognize_deposit": "(self, instance, alias, allocation, txid, vout, units, coinbase, observation)",
+        "record_accounting_report": "(self, instance, alias, report)",
+        "record_backup": "(self, instance_id, alias, evidence)",
+        "record_batch_selection": "(self, instance, batch, evidence)",
+        "record_financial_operation": "(self, instance, alias, operation, kind, details, customer_charge=0)",
+        "record_operation": "(self, instance_id, node_id, operation_id, kind, details)",
+        "record_settlements": "(self, instance, alias, evaluations, tip)",
+        "record_treasury_receipt": "(self, instance, claim, proof)",
+        "recover_submission_claim": "(self, instance, row)",
+        "recovery_page": "(self, instance, alias, after='', limit=100)",
+        "require_execution_enabled": "(self, instance)",
+        "reserve_allocation": "(self, instance, request, details, label)",
+        "reserve_exact_inputs": "(self, instance, claim, candidates, aggregate_limit)",
+        "reserve_withdrawal": "(self, instance, claim, candidates, required, aggregate_limit)",
+        "revise_batch_policy": "(self, instance, node, operation, expected, policy)",
+        "set_execution_suspension": "(self, instance, operation, suspended, *, actor, reason, expected_generation=None)",
+        "settlement": "(self, instance, alias, txid, vout)",
+        "settlements": "(self, instance, alias)",
+        "source_reconciliation_state": "(self, instance, alias)",
+        "storage_status": "(self)",
+        "subscribe_accounting": "(self, instance, consumer)",
+        "suspend": "(self, instance_id, claim)",
+        "suspend_settlements": "(self, instance, alias)",
+        "transition_withdrawal": "(self, instance, claim, expected, current, **updates)",
+        "unreserved_candidates": "(self, genesis, candidates)",
+        "update_monitor": "(self, instance, alias, *, status, tip=None, scan_digest=None, scan_after='')",
+        "verify_batch_membership": "(self, instance, batch, approved)",
+        "verify_withdrawal_claim": "(self, row, claim, expected)",
+        "wallets": "(self, instance_id, alias=None)",
+        "withdrawal": "(self, instance, operation)"
+      }
+    },
+    "SettlementEngine": {
+      "module": "mercatura.exchange.settlement",
+      "signature": "(monitor, *, policy=None)",
+      "methods": {
+        "poll": "(self)"
+      }
+    },
+    "SourceReconciliation": {
+      "module": "mercatura.exchange.reconciliation",
+      "signature": "(store, instance, alias)",
+      "methods": {
+        "advance": "(self, *, maximum_rows=128)"
+      }
+    },
+    "SourceReconciliationState": {
+      "module": "mercatura.exchange.reconciliation",
+      "signature": "(phase: str, pending: int, revision: int, local_complete: bool, totals: object) -> None",
+      "methods": {}
+    },
+    "StoragePolicy": {
+      "module": "mercatura.exchange.store",
+      "signature": "(page_size: int = 256, maximum_page_size: int = 4096, maximum_materialized: int = 4096, maximum_pending_events: int = 4096, maximum_batch_queue: int = 4096, maximum_database_bytes: int | None = None, minimum_free_bytes: int = 67108864, warning_used_percent: int = 80, critical_used_percent: int = 95, busy_timeout_ms: int = 5000, cache_kib: int = 8192, maximum_instances: int = 1000, maximum_nodes_per_instance: int = 100, maximum_wallets_per_instance: int = 1000, maximum_consumers_per_instance: int = 1000, record_quotas: tuple = ()) -> None",
+      "methods": {}
+    },
+    "TreasuryEnvelope": {
+      "module": "mercatura.exchange.treasury",
+      "signature": "(value: object) -> None",
+      "methods": {
+        "from_json": "(text)",
+        "get": "(self, key, default=None)",
+        "items": "(self)",
+        "keys": "(self)",
+        "to_dict": "(self)",
+        "to_json": "(self)",
+        "values": "(self)"
+      }
+    },
+    "TreasuryService": {
+      "module": "mercatura.exchange.treasury",
+      "signature": "(registry, *, accounting, custody_verifier, allowed_destinations, liquidity_policy, limits=None, approval_policy=None)",
+      "methods": {
+        "authorize": "(self, operation_id, *, custody_id, destination, amount, fee_limits, approval_evidence=None, authorize=False)",
+        "broadcast": "(self, claim, *, authorize=False)",
+        "broadcast_replenishment": "(self, claim, *, authorize=False)",
+        "cancel": "(self, claim, *, authorize=False)",
+        "claim": "(self, operation_id)",
+        "claim_replenishment": "(self, operation_id)",
+        "construct": "(self, claim)",
+        "fund": "(self, claim, *, rate, authorize=False)",
+        "import_replenishment": "(self, claim, artifact, *, authorize=False)",
+        "reconcile": "(self, claim)",
+        "recover_replenishment": "(self, operation_id, *, authorize=False)",
+        "recover_submission": "(self, operation_id, *, authorize=False)",
+        "register_custody": "(self, manifest, *, authorize=False)",
+        "request_replenishment": "(self, operation_id, *, custody_id, amount, fee_limits, approval_evidence=None, authorize=False)",
+        "reserve": "(self, claim)",
+        "sign": "(self, claim, *, authorize=False)",
+        "validate": "(self, claim)"
+      }
+    },
+    "UnlockPolicy": {
+      "module": "mercatura.exchange.wallets",
+      "signature": "(allow_unlock: bool = False, maximum_seconds: int = 300) -> None",
+      "methods": {}
+    },
+    "WalletHealth": {
+      "module": "mercatura.exchange.wallets",
+      "signature": "(alias: str, monitoring_ready: bool, core_signer_ready: bool, withdrawal_ready: bool, backup_status: str, cold_isolation_proven: bool, reasons: tuple[str, ...], balances: mercatura.exchange.wallets.ExchangeBalances, capabilities: object) -> None",
+      "methods": {}
+    },
+    "WalletRegistry": {
+      "module": "mercatura.exchange.wallets",
+      "signature": "(exchange, journal: mercatura.transactions.journal.SubmissionJournal, *, unlock_policy=None)",
+      "methods": {
+        "backup": "(self, alias, node_path, *, operation_id, authorize=False, verifier=None)",
+        "create": "(self, name, *, operation_id, authorize=False, passphrase=None)",
+        "health": "(self, alias, *, mercaweave=False, maximum_outputs=1000, backup_verifier=None)",
+        "load": "(self, name, *, operation_id, authorize=False)",
+        "lock": "(self, alias, *, operation_id, authorize=False)",
+        "register": "(self, alias, name, anchor: mercatura.addresses.Address, *, roles, custody='online_signer', authorize=False)",
+        "select": "(self, role, alias)",
+        "unlock": "(self, alias, passphrase, *, seconds, operation_id, authorize=False)",
+        "wallets_for_role": "(self, role)"
+      }
+    },
+    "WithdrawalLimits": {
+      "module": "mercatura.exchange.withdrawals",
+      "signature": "(maximum_transaction: mercatura.amounts.Amount = Amount(units=999999999999999999), maximum_pending: mercatura.amounts.Amount = Amount(units=999999999999999999)) -> None",
+      "methods": {}
+    },
+    "WithdrawalObservation": {
+      "module": "mercatura.exchange.withdrawals",
+      "signature": "(operation_id: str, state: str, txid: str | None, fee: mercatura.amounts.Amount | None, output_mapping: object) -> None",
+      "methods": {}
+    },
+    "WithdrawalService": {
+      "module": "mercatura.exchange.withdrawals",
+      "signature": "(registry, *, accounting, limits=None, approval_policy=None)",
+      "methods": {
+        "authorize": "(self, operation_id, *, wallet_alias, destination, amount, fee_limits, customer_charge=Amount(units=0), fee_policy=None, approval_evidence=None, authorize=False)",
+        "broadcast": "(self, claim, *, authorize=False)",
+        "cancel": "(self, claim, *, authorize=False)",
+        "claim": "(self, operation_id)",
+        "construct": "(self, claim)",
+        "fund": "(self, claim, *, rate, authorize=False)",
+        "reconcile": "(self, claim)",
+        "recover_submission": "(self, operation_id, *, authorize=False)",
+        "reserve": "(self, claim)",
+        "sign": "(self, claim, *, authorize=False)",
+        "validate": "(self, claim)"
+      }
+    },
+    "allocate_network_fee": {
+      "module": "mercatura.exchange.fees",
+      "signature": "(total, members, method='proportional')",
+      "methods": {}
+    },
+    "compare_fee_outcomes": {
+      "module": "mercatura.exchange.fees",
+      "signature": "(standard, grouped)",
+      "methods": {}
+    },
+    "proportional_allocation": {
+      "module": "mercatura.exchange.fees",
+      "signature": "(total, weights)",
+      "methods": {}
+    }
+  },
+  "errors": {
+    "1001": {
+      "name": "CONNECTION_FAILED",
+      "category": "transport"
+    },
+    "1002": {
+      "name": "CONNECTION_TIMEOUT",
+      "category": "transport"
+    },
+    "1003": {
+      "name": "RESPONSE_TIMEOUT",
+      "category": "transport"
+    },
+    "1004": {
+      "name": "REQUEST_DEADLINE_EXCEEDED",
+      "category": "transport"
+    },
+    "1005": {
+      "name": "CONNECTION_LOST",
+      "category": "transport"
+    },
+    "1006": {
+      "name": "CLIENT_CLOSED",
+      "category": "transport"
+    },
+    "1007": {
+      "name": "REQUEST_CANCELLED",
+      "category": "transport"
+    },
+    "1008": {
+      "name": "POOL_ACQUISITION_TIMEOUT",
+      "category": "transport"
+    },
+    "1009": {
+      "name": "TRANSPORT_UNAVAILABLE",
+      "category": "transport"
+    },
+    "1010": {
+      "name": "AMBIGUOUS_EXECUTION",
+      "category": "transport"
+    },
+    "2001": {
+      "name": "HTTP_ERROR",
+      "category": "http_authentication"
+    },
+    "2002": {
+      "name": "AUTHENTICATION_FAILED",
+      "category": "http_authentication"
+    },
+    "2003": {
+      "name": "AUTHORIZATION_FAILED",
+      "category": "http_authentication"
+    },
+    "2004": {
+      "name": "CREDENTIALS_UNAVAILABLE",
+      "category": "http_authentication"
+    },
+    "2005": {
+      "name": "INVALID_COOKIE",
+      "category": "http_authentication"
+    },
+    "2006": {
+      "name": "INSECURE_CREDENTIAL_STORAGE",
+      "category": "http_authentication"
+    },
+    "2007": {
+      "name": "TLS_VALIDATION_FAILED",
+      "category": "http_authentication"
+    },
+    "2008": {
+      "name": "INSECURE_TRANSPORT",
+      "category": "http_authentication"
+    },
+    "2009": {
+      "name": "REDIRECT_REJECTED",
+      "category": "http_authentication"
+    },
+    "2010": {
+      "name": "CREDENTIAL_PROVIDER_FAILED",
+      "category": "http_authentication"
+    },
+    "3001": {
+      "name": "INVALID_JSON",
+      "category": "protocol"
+    },
+    "3002": {
+      "name": "INVALID_JSONRPC_VERSION",
+      "category": "protocol"
+    },
+    "3003": {
+      "name": "INVALID_RPC_RESPONSE",
+      "category": "protocol"
+    },
+    "3004": {
+      "name": "RESPONSE_ID_MISMATCH",
+      "category": "protocol"
+    },
+    "3005": {
+      "name": "DUPLICATE_JSON_KEY",
+      "category": "protocol"
+    },
+    "3006": {
+      "name": "INVALID_RPC_ERROR",
+      "category": "protocol"
+    },
+    "3007": {
+      "name": "MISSING_BATCH_RESPONSE",
+      "category": "protocol"
+    },
+    "3008": {
+      "name": "DUPLICATE_RESPONSE_ID",
+      "category": "protocol"
+    },
+    "3009": {
+      "name": "UNEXPECTED_RESPONSE_ID",
+      "category": "protocol"
+    },
+    "3010": {
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol"
+    },
+    "3011": {
+      "name": "INVALID_BATCH_RESPONSE",
+      "category": "protocol"
+    },
+    "3012": {
+      "name": "INVALID_RPC_REQUEST",
+      "category": "protocol"
+    },
+    "4001": {
+      "name": "INVALID_PARAMETER",
+      "category": "validation"
+    },
+    "4002": {
+      "name": "MISSING_PARAMETER",
+      "category": "validation"
+    },
+    "4003": {
+      "name": "UNEXPECTED_PARAMETER",
+      "category": "validation"
+    },
+    "4004": {
+      "name": "INVALID_PARAMETER_TYPE",
+      "category": "validation"
+    },
+    "4005": {
+      "name": "INVALID_RESPONSE_FIELD",
+      "category": "validation"
+    },
+    "4006": {
+      "name": "MISSING_RESPONSE_FIELD",
+      "category": "validation"
+    },
+    "4007": {
+      "name": "INVALID_AMOUNT",
+      "category": "validation"
+    },
+    "4008": {
+      "name": "AMOUNT_OUT_OF_RANGE",
+      "category": "validation"
+    },
+    "4009": {
+      "name": "PRECISION_LOSS",
+      "category": "validation"
+    },
+    "4010": {
+      "name": "ARITHMETIC_OVERFLOW",
+      "category": "validation"
+    },
+    "4011": {
+      "name": "INVALID_FEE_RATE",
+      "category": "validation"
+    },
+    "4012": {
+      "name": "INVALID_ADDRESS",
+      "category": "validation"
+    },
+    "4013": {
+      "name": "INVALID_HASH",
+      "category": "validation"
+    },
+    "4014": {
+      "name": "INVALID_TRANSACTION",
+      "category": "validation"
+    },
+    "4015": {
+      "name": "INVALID_PSBT",
+      "category": "validation"
+    },
+    "4016": {
+      "name": "INVALID_BLOCK_HEIGHT",
+      "category": "validation"
+    },
+    "4017": {
+      "name": "INVALID_WALLET_NAME",
+      "category": "validation"
+    },
+    "4018": {
+      "name": "INVALID_ENCODING",
+      "category": "validation"
+    },
+    "4019": {
+      "name": "INVALID_OUTPOINT",
+      "category": "validation"
+    },
+    "4020": {
+      "name": "INVALID_CONFIGURATION",
+      "category": "validation"
+    },
+    "5001": {
+      "name": "NETWORK_MISMATCH",
+      "category": "compatibility"
+    },
+    "5002": {
+      "name": "GENESIS_MISMATCH",
+      "category": "compatibility"
+    },
+    "5003": {
+      "name": "UNSUPPORTED_CORE_VERSION",
+      "category": "compatibility"
+    },
+    "5004": {
+      "name": "CAPABILITY_UNAVAILABLE",
+      "category": "compatibility"
+    },
+    "5005": {
+      "name": "UNSUPPORTED_RPC_METHOD",
+      "category": "compatibility"
+    },
+    "5006": {
+      "name": "UNSUPPORTED_SCHEMA_VERSION",
+      "category": "compatibility"
+    },
+    "5007": {
+      "name": "NATIVE_ABI_MISMATCH",
+      "category": "compatibility"
+    },
+    "5008": {
+      "name": "FEATURE_NOT_ACTIVE",
+      "category": "compatibility"
+    },
+    "5009": {
+      "name": "UNQUALIFIED_COMPATIBILITY",
+      "category": "compatibility"
+    },
+    "5010": {
+      "name": "NETWORK_CONFIGURATION_MISMATCH",
+      "category": "compatibility"
+    },
+    "6001": {
+      "name": "WALLET_REQUIRED",
+      "category": "wallet_recovery"
+    },
+    "6002": {
+      "name": "WALLET_NOT_FOUND",
+      "category": "wallet_recovery"
+    },
+    "6003": {
+      "name": "WALLET_NOT_LOADED",
+      "category": "wallet_recovery"
+    },
+    "6004": {
+      "name": "WALLET_LOCKED",
+      "category": "wallet_recovery"
+    },
+    "6005": {
+      "name": "WALLET_NOT_SYNCHRONIZED",
+      "category": "wallet_recovery"
+    },
+    "6006": {
+      "name": "RECOVERY_INCOMPLETE",
+      "category": "wallet_recovery"
+    },
+    "6007": {
+      "name": "ACCOUNTING_INCOMPLETE",
+      "category": "wallet_recovery"
+    },
+    "6008": {
+      "name": "INVALID_RECOVERY_RECORD",
+      "category": "wallet_recovery"
+    },
+    "6009": {
+      "name": "RECOVERY_AUTHENTICATION_FAILED",
+      "category": "wallet_recovery"
+    },
+    "6010": {
+      "name": "RECOVERY_NETWORK_MISMATCH",
+      "category": "wallet_recovery"
+    },
+    "6011": {
+      "name": "RECOVERY_RECORD_CONFLICT",
+      "category": "wallet_recovery"
+    },
+    "6012": {
+      "name": "RECOVERY_RANGE_EXCEEDED",
+      "category": "wallet_recovery"
+    },
+    "6013": {
+      "name": "ISSUANCE_RECONCILIATION_REQUIRED",
+      "category": "wallet_recovery"
+    },
+    "6014": {
+      "name": "WALLET_CAPABILITY_UNAVAILABLE",
+      "category": "wallet_recovery"
+    },
+    "6015": {
+      "name": "BACKUP_FAILED",
+      "category": "wallet_recovery"
+    },
+    "6016": {
+      "name": "RECOVERY_HISTORY_UNAVAILABLE",
+      "category": "wallet_recovery"
+    },
+    "7001": {
+      "name": "NATIVE_LIBRARY_UNAVAILABLE",
+      "category": "cryptography"
+    },
+    "7002": {
+      "name": "SECURE_RANDOMNESS_UNAVAILABLE",
+      "category": "cryptography"
+    },
+    "7003": {
+      "name": "KEY_GENERATION_FAILED",
+      "category": "cryptography"
+    },
+    "7004": {
+      "name": "KEY_DERIVATION_FAILED",
+      "category": "cryptography"
+    },
+    "7005": {
+      "name": "INVALID_PUBLIC_KEY",
+      "category": "cryptography"
+    },
+    "7006": {
+      "name": "INVALID_PRIVATE_KEY",
+      "category": "cryptography"
+    },
+    "7007": {
+      "name": "INVALID_SIGNATURE",
+      "category": "cryptography"
+    },
+    "7008": {
+      "name": "SIGNING_FAILED",
+      "category": "cryptography"
+    },
+    "7009": {
+      "name": "SIGNATURE_VERIFICATION_FAILED",
+      "category": "cryptography"
+    },
+    "7010": {
+      "name": "KEY_COMMITMENT_MISMATCH",
+      "category": "cryptography"
+    },
+    "7011": {
+      "name": "AUTHORIZATION_DIGEST_FAILED",
+      "category": "cryptography"
+    },
+    "7012": {
+      "name": "UNSUPPORTED_WITNESS_VERSION",
+      "category": "cryptography"
+    },
+    "7013": {
+      "name": "INVALID_GROUP_MANIFEST",
+      "category": "cryptography"
+    },
+    "7014": {
+      "name": "INVALID_GROUP_REFERENCE",
+      "category": "cryptography"
+    },
+    "7015": {
+      "name": "INCOMPLETE_AUTHORIZATION",
+      "category": "cryptography"
+    },
+    "7016": {
+      "name": "CRYPTOGRAPHIC_OPERATION_FAILED",
+      "category": "cryptography"
+    },
+    "8001": {
+      "name": "AMBIGUOUS_BROADCAST",
+      "category": "financial_safety"
+    },
+    "8002": {
+      "name": "FEE_LIMIT_EXCEEDED",
+      "category": "financial_safety"
+    },
+    "8003": {
+      "name": "INSUFFICIENT_FUNDS",
+      "category": "financial_safety"
+    },
+    "8004": {
+      "name": "MISSING_PREVOUT",
+      "category": "financial_safety"
+    },
+    "8005": {
+      "name": "DUPLICATE_INPUT",
+      "category": "financial_safety"
+    },
+    "8006": {
+      "name": "INVALID_TRANSACTION_BALANCE",
+      "category": "financial_safety"
+    },
+    "8007": {
+      "name": "SPENDING_LIMIT_EXCEEDED",
+      "category": "financial_safety"
+    },
+    "8008": {
+      "name": "RECONCILIATION_REQUIRED",
+      "category": "financial_safety"
+    },
+    "8009": {
+      "name": "DUPLICATE_OPERATION",
+      "category": "financial_safety"
+    },
+    "8010": {
+      "name": "CHAIN_NOT_SYNCHRONIZED",
+      "category": "financial_safety"
+    },
+    "8011": {
+      "name": "FINANCIAL_READINESS_FAILED",
+      "category": "financial_safety"
+    },
+    "8012": {
+      "name": "TRANSACTION_NOT_FULLY_SIGNED",
+      "category": "financial_safety"
+    },
+    "8013": {
+      "name": "TRANSACTION_POLICY_REJECTED",
+      "category": "financial_safety"
+    },
+    "8014": {
+      "name": "OPERATION_JOURNAL_FAILED",
+      "category": "financial_safety"
+    },
+    "8015": {
+      "name": "CONFIRMATION_REQUIREMENT_NOT_MET",
+      "category": "financial_safety"
+    },
+    "8016": {
+      "name": "REORGANIZATION_DETECTED",
+      "category": "financial_safety"
+    },
+    "8017": {
+      "name": "AMBIGUOUS_PAYMENT",
+      "category": "financial_safety"
+    },
+    "8018": {
+      "name": "OPERATION_ID_CONFLICT",
+      "category": "financial_safety"
+    },
+    "9001": {
+      "name": "REQUEST_SIZE_LIMIT_EXCEEDED",
+      "category": "resource_internal"
+    },
+    "9002": {
+      "name": "RESPONSE_SIZE_LIMIT_EXCEEDED",
+      "category": "resource_internal"
+    },
+    "9003": {
+      "name": "JSON_DEPTH_LIMIT_EXCEEDED",
+      "category": "resource_internal"
+    },
+    "9004": {
+      "name": "NUMERIC_TOKEN_LIMIT_EXCEEDED",
+      "category": "resource_internal"
+    },
+    "9005": {
+      "name": "BATCH_LIMIT_EXCEEDED",
+      "category": "resource_internal"
+    },
+    "9006": {
+      "name": "QUEUE_LIMIT_EXCEEDED",
+      "category": "resource_internal"
+    },
+    "9007": {
+      "name": "MEMORY_ALLOCATION_FAILED",
+      "category": "resource_internal"
+    },
+    "9008": {
+      "name": "RESOURCE_LIMIT_EXCEEDED",
+      "category": "resource_internal"
+    },
+    "9009": {
+      "name": "INTERNAL_ERROR",
+      "category": "resource_internal"
+    },
+    "9010": {
+      "name": "UNIMPLEMENTED_FEATURE",
+      "category": "resource_internal"
+    },
+    "9011": {
+      "name": "STORAGE_ERROR",
+      "category": "resource_internal"
+    },
+    "9012": {
+      "name": "DEPENDENCY_UNAVAILABLE",
+      "category": "resource_internal"
+    }
+  },
+  "note": "Current SDK4 interfaces; null signature denotes an inherited/builtin interface without inspectable signature. No financial retry or authorization is implied."
+}

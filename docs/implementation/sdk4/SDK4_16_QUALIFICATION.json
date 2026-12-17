@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "phase": "SDK4.16",
+  "status": "QUALIFIED_PENDING_SYNC",
+  "scope": "Documentation/examples/qualification only; SDK and Core runtime unchanged",
+  "source": {
+    "tests": 250,
+    "seconds": 97.432,
+    "status": "PASS",
+    "log": "/tmp/sdk416-source-gate.log"
+  },
+  "installed": {
+    "tests": 5,
+    "scope": "FOCUSED_NEW_EXAMPLE",
+    "inventory": 51,
+    "evidence": "SDK4_16_FOCUSED_PACKAGE_QUALIFICATION.json",
+    "unchanged_sdk4_15_tests_reused": 46,
+    "runtime_dependencies": []
+  },
+  "documentation": {
+    "exchange_guides": 22,
+    "maintained_all_role_python_guides": 1,
+    "local_links": 182,
+    "python_snippets": 3,
+    "sdk_snippet_call_signatures": 14,
+    "example_scripts": 3,
+    "public_exports": 64,
+    "network_identities": 4,
+    "evidence": "SDK4_16_DOCUMENTATION_AUDIT.json"
+  },
+  "live_core": {
+    "evidence": "SDK4_16_LIVE_EXAMPLE_QUALIFICATION.json",
+    "seconds": 4.8303162200027145,
+    "blocks": 1,
+    "financial_transfers": 0,
+    "scope": "Actual documented Standard PQ/MercaWeave allocation/backups, monitor/accounting, claim handoff and safe unfunded abort; unchanged full financial paths reuse13/14 evidence; no fresh happy-payment/sample CLI claim"
+  },
+  "historical": {
+    "baseline_hashes": 110,
+    "sdk3_snapshot_files": 139,
+    "pinned_core": "PASS",
+    "semantic_checks_reused": 3840,
+    "semantic_evidence": "SDK4_14_HISTORICAL_QUALIFICATION.json",
+    "reason": "Unchanged historical inputs/validators verified; complete mandatory next17/18"
+  },
+  "requirements": {
+    "A": "QUICKSTART.md",
+    "B": "CORE_SETUP.md; exact pinned binary identity/provenance and isolated configuration",
+    "C": "PYTHON_SETUP.md; actual qualified Linux/Python/POSIX scope and restricted installation",
+    "D": "ADDRESSES.md; WALLETS.md",
+    "E": "DEPOSITS.md; SETTLEMENT.md;24 confirmations and100/101 maturity distinction",
+    "F": "WITHDRAWALS.md; ORDERED_TRANSACTIONS.md",
+    "G": "BATCHING.md; repeated outputs and immutable membership",
+    "H": "FEES.md; exact integer largest remainders and payout preservation",
+    "I": "TREASURY.md; WALLETS.md; offline Core PSBT boundaries",
+    "J": "RECOVERY.md; ACCOUNTING.md",
+    "K": "SECURITY_OPERATIONS.md; LISTING.md production checklist",
+    "L": "python_exchange_workflow.py; two unchanged SDK3 examples and existing owned live qualification drivers",
+    "M": "API.md; SDK4_PUBLIC_API.json; structured errors and explicit mutation boundaries",
+    "N": "TROUBLESHOOTING.md",
+    "O": "22 distinct role-specific MercaWeave guide reviews plus maintained Python all-role guidance",
+    "P": "MERCAWEAVE.md; existing verified19-input101012/6923 bytes and102/7 base-unit fee comparisons",
+    "Q": "BACKUP_RECOVERY.md; native group state/issued ranges/offline recovery",
+    "R": "LISTING.md; PYTHON_SETUP.md; STORAGE.md; no unrestricted production claim",
+    "S": "LISTING.md; SDK4_LISTING_FACTS.json;4 exact pinned network identities and scoped optional explorer link"
+  },
+  "outstanding": [
+    "SDK4-STORAGE-001 OPEN; mandatory bounded live-history/settlement/full Core accounting/UTXO closure by17",
+    "SDK3-BUILD-001 MEDIUM mitigated restricted build; no public/sdist/stable distribution",
+    "Deferred Core coinbase wallet-policy100/101 review; joint Core/SDK audit required for future change"
+  ],
+  "production": "Applicable SDK11 security/platform/recovery qualification and SDK12 production docs/package signing/checksums/provenance/joint audit must be brought forward before exchange production release",
+  "inventory": {
+    "docs/exchange/ACCOUNTING.md": "a351b149640b2123a4d3081f09bc20a0d8488b74175483fba6d5625b10b787cc",
+    "docs/exchange/ADDRESSES.md": "74c87b27f6cf96e4a6d8ea528d1b482d54d4462a40e1658fb555b8b9c0fe49af",
+    "docs/exchange/API.md": "626355e3cce625e4865d66649b7e736d8bb2d2a8b574c83abc95661ca0c2b25c",
+    "docs/exchange/BACKUP_RECOVERY.md": "dc785585efcc7e033ab0d9efede32488973b2b6c9112546166226cc4c7a18b3f",
+    "docs/exchange/BATCHING.md": "0ddd38ae771e72a5d900b270ab384f9e87ebb2b8409ac5aa1163ac73850f8f71",
+    "docs/exchange/CONSOLIDATION.md": "31fafc9a77573f438c0a86de8feec883c1679c90005248dde495368b4b7ac480",
+    "docs/exchange/CORE_SETUP.md": "bfc1cef7b91ca7c1def9d533b242b45a09a316197f22ecae138391c65a037c6e",
+    "docs/exchange/DEPOSITS.md": "d1a07dadb9976ae48b25229c1e027ac6d297cd2bad6c3138dddc86fc49b7e7cb",
+    "docs/exchange/FEES.md": "88802c0266dfbc6dc333c8d8ea1306e23cbafb2f77237fe317b19cfbb6340e7d",
+    "docs/exchange/LISTING.md": "c5264b3992e2f9c6632af4948450eb0d8e45da59a842a09174b7c60b855e6d63",
+    "docs/exchange/MERCAWEAVE.md": "50b66e19f20e9819505c5f91cb583505581bd568935130a852cb4c4d885f3a71",
+    "docs/exchange/ORDERED_TRANSACTIONS.md": "95343884397fa90c5ce6e91069db8fb0a68fc0afba35578aaa420049162fab8b",
+    "docs/exchange/PYTHON_SETUP.md": "d1877c3870e1ee42c291fe47b510eb4b8121214ee1b7dcea6d4f8e2bdbad75b0",
+    "docs/exchange/QUICKSTART.md": "80385e9eca762d4df1590e93f3ec1146837cd3c2f73b5fe9914cef052f2fe5f8",
+    "docs/exchange/RECOVERY.md": "fe86c40acd5b2ec9379181855dc718c85bffb077cf4e66222d3d6ca3b5ab97d7",
+    "docs/exchange/SECURITY_OPERATIONS.md": "e24bfab997d1c061f845eb9c60c51b1305eabf064b531dc615ebb868eecee2c8",
+    "docs/exchange/SETTLEMENT.md": "ec04f0b29dfe557bd5f5a9aa9a88698d32e0adbbc5060eda5ebd5bcaf8cca26d",
+    "docs/exchange/STORAGE.md": "7b52556562a8edcf8962b483ec4afeddbb00eab7b9099ff3cbcc23f4f5b4f66f",
+    "docs/exchange/TREASURY.md": "2254b28b586ba98911103d9573d9ddcef8992480e63281524d898c7a9fab15b2",
+    "docs/exchange/TROUBLESHOOTING.md": "dde4c35b34e3fa65fa758e4c3c6376901eda4999340ec8dd7c167600bba48d04",
+    "docs/exchange/WALLETS.md": "5f90ad06a9e429b278605df7022f65020e572de01ad87d2a97a3231945a0fba4",
+    "docs/exchange/WITHDRAWALS.md": "a6f960057d67962bd75e6e8e35b9cfaa40cbfc3e628daf86d537142adea8edac"
+  }
+}

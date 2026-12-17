@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "project": "Mercatura",
+  "ticker": "MCA",
+  "decimal_places": 2,
+  "base_units_per_coin": 100,
+  "target_block_seconds": 150,
+  "ordinary_exchange_confirmations": 24,
+  "nominal_confirmation_seconds": 3600,
+  "irreversible_finality": false,
+  "coinbase_consensus_next_candidate_confirmations": 100,
+  "coinbase_normal_wallet_confirmations": 101,
+  "sdk_version": "1.0.0-dev",
+  "stable_target": "1.0.0",
+  "python_minimum": "3.10",
+  "mandatory_runtime_dependencies": [],
+  "core": {
+    "version": "1.0.4",
+    "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd"
+  },
+  "binaries": {
+    "mercatura-cli": "a60b9f4c40d05be2f90bad04b9d5dc82157548831325123d937dd2203575b739",
+    "mercaturad": "283cb22238939e0d32a06e2607ff3e13397bc2417a6ec6328224af9cdf940b28"
+  },
+  "native_addresses": {
+    "native_encoding": "bech32m",
+    "bech32m_checksum_constant": 734539939,
+    "checksum_characters": 6,
+    "charset": "qpzry9x8gf2tvdw0s3jn54khce6mua7l",
+    "native_program_bytes": 32,
+    "native_script_bytes": 34,
+    "standard_pq_witness_version": 2,
+    "mercaweave_witness_version": 3,
+    "standard_pq_script_prefix_hex": "5220",
+    "mercaweave_script_prefix_hex": "5320"
+  },
+  "signature_algorithm": "ML-DSA-65",
+  "ownership": "Native post-quantum Standard PQ v2 and MercaWeave v3; no inherited Bitcoin ECDSA/Schnorr ownership authorization",
+  "networks": {
+    "mainnet": {
+      "rpc_chain": "main",
+      "genesis_hash": "e10822155d7901d42232ed8a75eff88ab6016a8aac7805d6fa9012ccb952f3e3",
+      "bech32_hrp": "mca",
+      "p2p_port": 27777,
+      "rpc_port": 27776,
+      "mercahash_v2_height": 0,
+      "mercaweave_height": 0,
+      "witness_resource_height": 0
+    },
+    "testnet": {
+      "rpc_chain": "test",
+      "genesis_hash": "b3fc707c9a89dc45d1cf6a837284b22ad2b6fd41b99af601079db9dcbeff6920",
+      "bech32_hrp": "tmca",
+      "p2p_port": 27778,
+      "rpc_port": 27775,
+      "mercahash_v2_height": 17000,
+      "mercaweave_height": 23000,
+      "witness_resource_height": null
+    },
+    "signet": {
+      "rpc_chain": "signet",
+      "genesis_hash": "eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b",
+      "bech32_hrp": "tmca",
+      "p2p_port": 27779,
+      "rpc_port": 27774,
+      "mercahash_v2_height": null,
+      "mercaweave_height": null,
+      "witness_resource_height": null
+    },
+    "regtest": {
+      "rpc_chain": "regtest",
+      "genesis_hash": "8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685",
+      "bech32_hrp": "mcrt",
+      "p2p_port": 27780,
+      "rpc_port": 27773,
+      "mercahash_v2_height": null,
+      "mercaweave_height": null,
+      "witness_resource_height": null
+    }
+  },
+  "explorer": {
+    "url": "https://explorer.mercaturacore.com/?network=mainnet",
+    "verification_date": "2026-12-17",
+    "evidence": "SDK4_EXPLORER_VERIFICATION.json",
+    "optional": true,
+    "settlement_authority": false,
+    "availability_sla_qualified": false
+  },
+  "live_sdk4_qualification": "Owned isolated synthetic regtest; explicit MercaWeave activation override0; not a mainnet financial/deployment qualification",
+  "restrictions": [
+    "SDK4-STORAGE-001 remains open during SDK4.16; closure required before17/18 acceptance",
+    "SDK3-BUILD-001 restricted local build only; exact artifact inventory/provenance; sdist/public distribution unqualified",
+    "No stable production release, automatic financial mutation retry, native independent cryptography or mandatory hosted service"
+  ]
+}

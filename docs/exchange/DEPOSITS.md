@@ -24,7 +24,8 @@ trigger a bounded historical revisit so payments preceding assignment are recogn
 Recognition and its notification are one SQLite transaction. `deposit_events`
 returns durable event IDs and exact integer amounts; repeated recognition does not
 create another detection event. Delivery is at least once. A recipient must retain
-event IDs and apply its own idempotent ledger contract. SDK4.6 adds explicit delivery
+event IDs and apply its own idempotent ledger contract. The accounting layer provides
+explicit delivery
 acknowledgements and accounting reconciliation; this monitor does not credit an
 external ledger or claim distributed atomicity.
 
@@ -44,9 +45,12 @@ headers and tracks at most 4096 wallet transactions. The exchange processes at m
 128 stream events and 128 historical revisit transactions per call (configurable
 downward). Deep reorganizations, exceeded bounds and incomplete history require
 operator reconciliation, not silent cursor advancement. Transaction decoding is
-bounded to 10000 outputs here. Deposits are capped at 100000 per instance and pending
-notifications at 4096; backpressure rolls recognition back atomically. Provision
-independent wallet/store instances for explicitly separate operational domains.
+bounded to 10000 outputs here. There is no default lifetime deposit-record ceiling.
+Configurable storage budgets
+and pending notifications (default 4096) apply; backpressure rolls recognition back
+atomically. The remaining live 4096-history restriction is tracked by
+[SDK4-STORAGE-001](STORAGE.md) and must be resolved before final SDK4 qualification.
+Provision independent wallet/store instances for explicitly separate operational domains.
 
 Ordinary deposit settlement policy is 24 confirmations, about 60 minutes at the
 150-second target interval assuming prompt inclusion. Detection and confirmation
@@ -69,8 +73,8 @@ keep the allocation's Core-qualified group metadata with the deposit's allocatio
 identifier. The monitor recognizes Standard PQ and MercaWeave scripts equally and
 never assumes that every MercaWeave input shares a group. It does not perform an
 independent cryptographic ownership check or choose spending inputs. Core remains
-the authority. Economic optimization and measured grouping comparisons are qualified
-in their later SDK4 phases.
+the authority. Use the qualified [optimizer and measured comparisons](MERCAWEAVE.md),
+[batching](BATCHING.md) and [consolidation](CONSOLIDATION.md) interfaces.
 
 Preserve issued ranges, group state, allocation records and durable event cursors
 in recovery procedures. Restore wallets with an explicit rescan and reconcile all

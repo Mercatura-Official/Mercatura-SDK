@@ -1,5 +1,5 @@
 {
-  "status": "PAUSED_BY_OWNER",
+  "status": "SUPERSEDED_BY_SDK4_16_ONLY_AUTHORIZATION",
   "instruction": "Stop after SDK4.14; supersedes autonomous continuation. No further SDK4.15/16 implementation or qualification without renewed owner authorization.",
   "requested_stop_boundary": "SDK4.14",
   "sdk4_14": {
@@ -43,5 +43,6 @@
     "Core coinbase100/101 wallet-policy maintenance deferred; future change requires joint compatibility audit"
   ],
   "continuation": "Only upon renewed owner authorization: do not restart SDK4.15, whose qualified implementation/evidence is already synchronized. Review preserved unaccepted SDK4.16 documentation stash against current HEAD, then resume from its first unfinished requirement. Do not apply/drop stash automatically, close storage finding early, modify Core or begin SDK5.",
-  "owned_background_jobs": "No active owned qualification/Core jobs; all completed evidence recovered"
+  "owned_background_jobs": "No active owned qualification/Core jobs; all completed evidence recovered",
+  "superseded_by": "SDK4_16_OWNER_AUTHORIZATION.json"
 }

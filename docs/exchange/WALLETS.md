@@ -27,7 +27,8 @@ bounded maximum duration; each unlock also needs authorize=True and its own oper
 ID. Monitoring-only and separately controlled custody cannot be unlocked through this
 policy. Passphrases stay in the Core request, never exchange records or diagnostics.
 Changing a label to cold does not create physical isolation: cold_isolation_proven
-remains false; actual offline/external custody qualification belongs to SDK4.13.
+remains false; the separately qualified [offline custody workflow](TREASURY.md)
+requires operator provisioning and does not claim physical isolation certification.
 
 Health distinguishes monitoring, Core signer and exchange withdrawal readiness.
 Missing/synchronizing/scanning/incomplete recovery evidence fails closed. Unresolved
@@ -37,8 +38,8 @@ Amounts are exact base units. Confirmed, trusted, untrusted-pending, observed
 unconfirmed, immature, locked and available balances are separate. Locked/immature/
 confirmed categories overlap; do not add/subtract them as disjoint assets. Available
 is bounded eligible UTXO value only after hot-role, signer, recovery, backup and
-journal gates pass. Unavailable is None, not zero. Future reservation gates further
-constrain this amount before any actual withdrawal is permitted.
+journal gates pass. Unavailable is None, not zero. Durable withdrawal reservations
+and custody-script exclusions further constrain actual available spending candidates.
 
 Core backup without a verifier reports COPY_REPORTED only. The default qualified
 LocalBackupVerifier requires an explicit assertion that the SDK sees Core's local
@@ -67,8 +68,9 @@ later economical selection. Roles do not determine group membership. Never bypas
 authentication, catch-up, accounting, backup or spending limits for compression.
 Preserve issued-range backups after grouped issuance and before distributing addresses;
 a seed alone does not establish complete grouped accounting or prevent range reuse.
-Actual address distribution, group-aware batches and measured economics are qualified
-in their numbered SDK4 subphases, not advertised by this wallet layer prematurely.
+Use the separately qualified [address distribution](ADDRESSES.md),
+[group-aware batches](BATCHING.md) and [measured economics](MERCAWEAVE.md); wallet
+health alone does not authorize those operations.
 
 See the complete [MercaWeave specification](../../specifications/SDK_MERCAWEAVE_SPECIFICATION.md)
 and [backup/recovery requirements](../../specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md).

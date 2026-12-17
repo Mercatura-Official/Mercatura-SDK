@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "stable sequence and bounded replay correction; parent SDK4-STORAGE-001 OPEN",
+  "source_tests": 165,
+  "source_seconds": 43.387,
+  "installed_tests": 165,
+  "focused_replay_tests": 11,
+  "wheel_inventory_count": 46,
+  "source_sha256": "1d19227c952c3792d3dcafe63e777f8600fec839865d460efefc68842d3e9886",
+  "historical_baseline_hashes": 110,
+  "sdk3_snapshot_hashes": 139,
+  "pinned_core_integrity": "PASS_UNCHANGED",
+  "historical_full_suite": "unchanged3840 SDK4.8 evidence reused",
+  "historical_evidence": "SDK4_8_HISTORICAL_QUALIFICATION.json",
+  "large_event_replay": "SDK4_STORAGE_REPLAY_QUALIFICATION.json",
+  "installed_wheel": "SDK4_STORAGE_001_REPLAY_PACKAGE_QUALIFICATION.json",
+  "failed_attempts": "SDK4_STORAGE_REPLAY_TEST_FAILURES.json",
+  "production_scope": "No complete live financial reconciliation, archival or unrestricted production readiness claimed"
+}

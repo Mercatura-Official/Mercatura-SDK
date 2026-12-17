@@ -159,3 +159,5 @@ class AccountingService:
     def subscribe(self,consumer):self.store.subscribe_accounting(self.instance,consumer)
     def events(self,consumer,limit=100):return self.store.accounting_events(self.instance,consumer,limit)
     def acknowledge(self,consumer,event_id):self.store.acknowledge_accounting(self.instance,consumer,event_id)
+
+    def acknowledge_batch(self,consumer,event_ids):self.store.acknowledge_accounting_batch(self.instance,consumer,event_ids)

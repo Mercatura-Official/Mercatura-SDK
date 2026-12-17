@@ -132,3 +132,49 @@ records. Never merge repeated withdrawal destinations or customer accounting rec
 to imitate blockchain compression. Follow the [allocation recovery](ADDRESSES.md),
 [batching](BATCHING.md) and [wallet backup](WALLETS.md) guidance. Core remains the
 cryptographic authority; this storage module implements no native PQ cryptography.
+
+
+## Stable financial event sequences and consumer recovery
+
+Schema10 retains existing UUID `event_id` values and adds explicit positive SQLite
+INTEGER PRIMARY KEY AUTOINCREMENT positions. Public events also expose `sequence`.
+Position allocation, event insert, counter updates and high-water advancement share
+the same durable transaction. Sequence records cannot be updated/deleted through the
+supported database schema; no history eviction is implemented. Positions survive
+VACUUM, explicit schema migration and restart. Signed63-bit sequence exhaustion
+rejects the complete affected transaction; it never wraps or reuses an old value.
+Do not infer financial non-execution or recreate a withdrawal from a storage error.
+
+Each consumer owns a durable cursor and accidental-corruption checksum plus retained
+delivery/acknowledgement records. The checksum detects accidental cursor damage; it
+is not authentication against a database owner. New subscriptions replay retained
+events without rewriting historical ack flags. Delivery advances an indexed cursor
+atomically with pending records. Unacknowledged events are redelivered before newer
+work, with `replay=True`; this is intentional at-least-once delivery. Persist UUID
+event IDs idempotently in the external consumer before any effect. No external
+exactly-once execution or distributed transaction is promised.
+
+Use `AccountingService.acknowledge_batch(consumer, tuple_of_event_ids)` for bounded
+atomic local acknowledgements. A batch cannot exceed the configured maximum page
+size; an unrelated/undelivered event rejects the entire batch. Duplicate acknowledgements
+are idempotent. Never acknowledge by a guessed sequence or another consumer's ID.
+A process exit before ack commit leaves redelivery pending; exit after commit
+preserves the acknowledgement. Header/chain and customer-ledger reconciliation
+remain separate requirements; successful replay does not prove a financial ledger.
+
+Constant-size metadata/index boundary checks fail closed on detected missing position
+records, bad high-water evidence or invalid cursor boundaries. Per-consumer cursor
+checksums are verified before delivery/ack. Detected sequence inconsistency blocks
+financial storage operations and records a reconciliation-required guard where safe.
+Stop affected processing and preserve the original database/evidence for operator
+recovery; never repair counts, reset cursors or delete records just to reopen a gate.
+Complete checkpointed historical mapping/financial audit is still part of the open
+coordinated correction; these bounded probes do not claim full physical corruption
+validation or protection against an administrator rewriting a database.
+
+For high-volume MercaWeave exchanges, a grouped blockchain authorization still
+represents individual customer deposits, withdrawals and output mappings. Retain
+their separate stable event IDs and recovery evidence even when batching/consolidation
+saves signatures, fees and block space. Event-sequence compaction is not MercaWeave
+compression. Follow the group/backup and economic guidance above and in the
+[exchange MercaWeave guide](MERCAWEAVE.md).

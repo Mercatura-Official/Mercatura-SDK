@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "retained synthetic SQLite historical events; no live Core throughput, financial reconciliation or external ledger execution",
+  "fixture_source": "SDK4_STORAGE_CAPACITY_QUALIFICATION.json",
+  "page_rows": 256,
+  "points": [
+    {
+      "historical_seed_events": 100,
+      "event_records": 103,
+      "total_database_records": 7000519,
+      "database_bytes": 2605363200,
+      "additional_event_insertion_seconds": 0.02519038900209125,
+      "additional_replay_processing_seconds": 0.057610037008998916,
+      "replay_page_median_seconds": 0.012116105994209647,
+      "replay_page_maximum_seconds": 0.023813348991097882,
+      "acknowledgement_batch_median_seconds": 0.02867390599567443,
+      "maximum_page_rows": 103,
+      "resumed_processing": false,
+      "cumulative_events_delivered": 103,
+      "exact_units": 5071,
+      "last_sequence": 103,
+      "process_peak_rss_kib": 27364,
+      "query_plan": [
+        "SEARCH p USING INDEX ex_event_sequence (instance=? AND sequence>?)",
+        "SEARCH e USING COVERING INDEX sqlite_autoindex_ex_deposit_events_1 (id=?)"
+      ],
+      "independent_consumers": "PASS",
+      "restart_redelivery": "PASS"
+    },
+    {
+      "historical_seed_events": 250,
+      "event_records": 253,
+      "total_database_records": 7000969,
+      "database_bytes": 2605363200,
+      "additional_event_insertion_seconds": 0.027796726004453376,
+      "additional_replay_processing_seconds": 0.048821136995684355,
+      "replay_page_median_seconds": 0.012324169008934405,
+      "replay_page_maximum_seconds": 0.024225651010056026,
+      "acknowledgement_batch_median_seconds": 0.024114709987770766,
+      "maximum_page_rows": 150,
+      "resumed_processing": false,
+      "cumulative_events_delivered": 253,
+      "exact_units": 11396,
+      "last_sequence": 253,
+      "process_peak_rss_kib": 27620,
+      "query_plan": [
+        "SEARCH p USING INDEX ex_event_sequence (instance=? AND sequence>?)",
+        "SEARCH e USING COVERING INDEX sqlite_autoindex_ex_deposit_events_1 (id=?)"
+      ],
+      "independent_consumers": "PASS",
+      "restart_redelivery": "PASS"
+    },
+    {
+      "historical_seed_events": 100000,
+      "event_records": 100003,
+      "total_database_records": 7300219,
+      "database_bytes": 2655227904,
+      "additional_event_insertion_seconds": 15.852378249997855,
+      "additional_replay_processing_seconds": 25.870983222994255,
+      "replay_page_median_seconds": 0.03045244600798469,
+      "replay_page_maximum_seconds": 0.7833765270042932,
+      "acknowledgement_batch_median_seconds": 0.031011197497718967,
+      "maximum_page_rows": 256,
+      "resumed_processing": true,
+      "cumulative_events_delivered": 100003,
+      "exact_units": 5050021,
+      "last_sequence": 100003,
+      "process_peak_rss_kib": 36444,
+      "query_plan": [
+        "SEARCH p USING INDEX ex_event_sequence (instance=? AND sequence>?)",
+        "SEARCH e USING COVERING INDEX sqlite_autoindex_ex_deposit_events_1 (id=?)"
+      ],
+      "independent_consumers": "PASS",
+      "restart_redelivery": "PASS"
+    },
+    {
+      "historical_seed_events": 250000,
+      "event_records": 250003,
+      "total_database_records": 7750219,
+      "database_bytes": 2778140672,
+      "additional_event_insertion_seconds": 28.333313205992454,
+      "additional_replay_processing_seconds": 38.76183027100342,
+      "replay_page_median_seconds": 0.030672769993543625,
+      "replay_page_maximum_seconds": 0.7164835129951825,
+      "acknowledgement_batch_median_seconds": 0.03099206500337459,
+      "maximum_page_rows": 256,
+      "resumed_processing": true,
+      "cumulative_events_delivered": 250003,
+      "exact_units": 12625021,
+      "last_sequence": 250003,
+      "process_peak_rss_kib": 36444,
+      "query_plan": [
+        "SEARCH p USING INDEX ex_event_sequence (instance=? AND sequence>?)",
+        "SEARCH e USING COVERING INDEX sqlite_autoindex_ex_deposit_events_1 (id=?)"
+      ],
+      "independent_consumers": "PASS",
+      "restart_redelivery": "PASS"
+    },
+    {
+      "historical_seed_events": 1000000,
+      "event_records": 1000003,
+      "total_database_records": 10000219,
+      "database_bytes": 3392622592,
+      "additional_event_insertion_seconds": 132.70298057599575,
+      "additional_replay_processing_seconds": 201.5763352990034,
+      "replay_page_median_seconds": 0.030776176005019806,
+      "replay_page_maximum_seconds": 0.5319916949956678,
+      "acknowledgement_batch_median_seconds": 0.031118084487388842,
+      "maximum_page_rows": 256,
+      "resumed_processing": true,
+      "cumulative_events_delivered": 1000003,
+      "exact_units": 50500021,
+      "last_sequence": 1000003,
+      "process_peak_rss_kib": 36444,
+      "query_plan": [
+        "SEARCH p USING INDEX ex_event_sequence (instance=? AND sequence>?)",
+        "SEARCH e USING COVERING INDEX sqlite_autoindex_ex_deposit_events_1 (id=?)"
+      ],
+      "independent_consumers": "PASS",
+      "restart_redelivery": "PASS"
+    }
+  ],
+  "implementation_sha256": "1d19227c952c3792d3dcafe63e777f8600fec839865d460efefc68842d3e9886",
+  "large_vacuum": "NOT_RUN_SMOKE_ONLY",
+  "large_vacuum_seconds": 259.27403298800346,
+  "maintenance_preserved_identifiers_and_cursors": true,
+  "retention": "all original customer/deposit/withdrawal/submission/audit rows retained; no eviction or archive backend",
+  "financial_reconciliation": "NOT_QUALIFIED_BY_THIS_STORAGE_EVENT_BENCHMARK"
+}

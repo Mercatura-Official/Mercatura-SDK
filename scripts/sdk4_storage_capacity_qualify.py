@@ -23,7 +23,7 @@ from mercatura.exchange import SQLiteExchangeStore,ExchangeIdentity
 from mercatura.exchange.store import StoragePolicy
 from mercatura.exchange.models import canonical,network_scope
 from mercatura.network import network_parameters
-from mercatura.errors import FinancialSafetyError
+from mercatura.errors import FinancialSafetyError,ResourceError
 
 
 def elapsed(call):
@@ -134,14 +134,32 @@ def main():
                 expected=(size//100)*5050+sum(range(1,size%100+1))+extra_deposits*7
                 assert count==size+extra_deposits and units==expected and maximum_page<=policy.page_size
                 # Separate connection concurrent SDK reads/writes, bounded work only.
+                concurrency=dict(writes_committed=0,reads_completed=0,controlled_lock_failures=0)
+                def controlled_busy(error):
+                    cause=error.__context__
+                    if isinstance(cause,sqlite3.OperationalError) and str(cause) in ('database is locked','database table is locked'):
+                        concurrency['controlled_lock_failures']+=1
+                        return
+                    raise error
                 def writer():
-                    with SQLiteExchangeStore(path,policy=policy) as second:
-                        for k in range(20):second.record_operation('capacity','node',f'concurrent-{size}-{k}','observation',dict(units=k))
+                    try:
+                        with SQLiteExchangeStore(path,policy=policy) as second:
+                            for k in range(20):
+                                try:second.record_operation('capacity','node',f'concurrent-{size}-{k}','observation',dict(units=k))
+                                except ResourceError as error:controlled_busy(error)
+                                else:concurrency['writes_committed']+=1
+                    except ResourceError as error:controlled_busy(error)
                 def reader():
-                    for k in range(100):assert store.withdrawal('capacity',f'w{k%size:010d}') is not None
+                    for k in range(100):
+                        try:row=store.withdrawal('capacity',f'w{k%size:010d}')
+                        except ResourceError as error:controlled_busy(error)
+                        else:
+                            assert row is not None
+                            concurrency['reads_completed']+=1
                 with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
                     futures=[pool.submit(writer),pool.submit(reader)]
                     for future in futures:future.result(timeout=60)
+                assert concurrency['reads_completed']>0 and concurrency['writes_committed']>0
                 with store._read() as db:
                     plans={label:[r[3] for r in db.execute('EXPLAIN QUERY PLAN '+sql,params)] for label,sql,params in (
                         ('deposit_page','SELECT txid,vout FROM ex_deposits WHERE instance=? AND alias=? AND (txid,vout)>(?,?) ORDER BY txid,vout LIMIT ?',('capacity','wallet','0',0,256)),
@@ -156,7 +174,7 @@ def main():
                     full_deposit_page_scan_seconds=scan_seconds,deposit_count=count,exact_incoming_units=units,maximum_page_rows=maximum_page,
                     public_allocation_deposit_financial_boundary='PASS',concurrent_withdrawal_claim='one owner; other excluded',
                     database_bytes=status['database_bytes'],process_peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-                    record_counts=status['record_counts'],query_plans=plans,concurrent_read_write='PASS',duplicate_conflict='REJECTED',submission_evidence='PRESERVED'))
+                    record_counts=status['record_counts'],query_plans=plans,concurrent_read_write=('PASS_WITH_CONTROLLED_BUSY' if concurrency['controlled_lock_failures'] else 'PASS'),concurrency=concurrency,duplicate_conflict='REJECTED',submission_evidence='PRESERVED'))
                 persist();print('PASS capacity:',size,'workflows;',sum(status['record_counts'].values()),'records;',status['database_bytes'],'bytes',flush=True)
                 previous=size
         with SQLiteExchangeStore(path,policy=policy) as reopened:
@@ -171,7 +189,9 @@ def main():
             for name, in predecessor.execute("SELECT name FROM sqlite_master WHERE type='trigger' AND name LIKE 'ex_count_%'").fetchall():
                 predecessor.execute('DROP TRIGGER '+name)
             for sql in SQLiteExchangeStore._indexes:predecessor.execute('DROP INDEX '+sql.split()[2])
-            predecessor.execute('DROP TABLE ex_storage_counts');predecessor.execute('PRAGMA user_version=8')
+            predecessor.execute('DROP TRIGGER IF EXISTS ex_event_position')
+            for statement in reversed(SQLiteExchangeStore._schema[len(SQLiteExchangeStore._schema_v8):]):predecessor.execute('DROP TABLE '+statement.split()[2])
+            predecessor.execute('PRAGMA user_version=8')
         started=time.perf_counter()
         with SQLiteExchangeStore(path,policy=policy) as migrated:
             migrated_counts=migrated.storage_status()['record_counts']

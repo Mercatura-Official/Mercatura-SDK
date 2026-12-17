@@ -1,0 +1,32 @@
+{
+  "scope": "Qualification attempts explicitly not counted as passes",
+  "source_sha256": "1d19227c952c3792d3dcafe63e777f8600fec839865d460efefc68842d3e9886",
+  "attempts": [
+    {
+      "kind": "fresh installed wheel165",
+      "result": "TIMEOUT",
+      "timeout_seconds": 180,
+      "concurrent_activity": "large3.39GB VACUUM and source tests",
+      "counted_pass": false
+    },
+    {
+      "kind": "source165",
+      "result": "FAILED",
+      "tests_run": 165,
+      "errors": 1,
+      "seconds": 277.181,
+      "case": "test_concurrent_initialization_and_atomic_worker_claim",
+      "error": "sanitized ResourceError9011 during concurrent store initialization",
+      "cause_disposition": "Heavy concurrent disk I/O is a suspected cause; underlying sanitized SQLite cause was not retained. Reproduce on quiescent environment before attributing cause definitively.",
+      "counted_pass": false
+    }
+  ],
+  "next_gate": "unchanged default5s busy policy; rerun focused initialization and complete source/wheel after maintenance, no acceptance weakening",
+  "resolution": {
+    "unchanged_source_quiescent_tests": 165,
+    "installed_quiescent_tests": 165,
+    "focused_initialization_tests": 5,
+    "acceptance_criteria": "UNCHANGED",
+    "finding": "No demonstrated integrity loss; default busy budget remains5s; workload contention attribution is inferred, not a retained SQLite cause from the original failure."
+  }
+}

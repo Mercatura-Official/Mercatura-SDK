@@ -34,7 +34,7 @@
     },
     {
       "feature": "Storage schemas",
-      "current_version": 8,
+      "current_version": 10,
       "explicit_migrations_from": [
         1,
         2,
@@ -42,9 +42,12 @@
         4,
         5,
         6,
-        7
+        7,
+        8,
+        9
       ],
-      "power_loss_hardware_qualification": false
+      "power_loss_hardware_qualification": false,
+      "status": "SCHEMA10_SOURCE_WHEEL_LARGE_REPLAY_QUALIFIED_PENDING_COMMIT_PUSH"
     },
     {
       "feature": "Dedicated hot/cold treasury provenance and offline workflow",
@@ -63,14 +66,15 @@
     },
     {
       "feature": "Exact Core-backed fee management, equal/proportional allocation and explicit payer/service-charge policy",
-      "status": "SDK4.10_QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "SDK4.10_ACCEPTED",
       "source_and_installed_tests": 147,
       "generated_allocation_cases": 1000,
-      "live_evidence": "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      "live_evidence": "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+      "commit": "1f9461fbf672540df672a61205ce3c3db9a2b7f4"
     },
     {
       "feature": "Core-backed MercaWeave group inventory/economic inputs/consolidation previews and matched fragmented-UTXO benchmarks",
-      "status": "SDK4.11_QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "SDK4.11_ACCEPTED",
       "new_live_workloads": [
         1,
         2,
@@ -79,7 +83,8 @@
       ],
       "reused_verified_workload": 19,
       "consolidation_execution": "SDK4.12",
-      "no_native_cryptography": true
+      "no_native_cryptography": true,
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     }
   ]
 }

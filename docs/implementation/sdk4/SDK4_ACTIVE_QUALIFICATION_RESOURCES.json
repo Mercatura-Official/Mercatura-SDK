@@ -16,6 +16,15 @@
       "inode": 784494,
       "status": "COMPLETED_PASS; original process exited and temporary source directory cleaned; retained fixture ready",
       "completed_report": "SDK4_STORAGE_CAPACITY_QUALIFICATION.json"
+    },
+    {
+      "pid": 47566,
+      "start_ticks": 7611858,
+      "script": "scripts/sdk4_storage_replay_qualify.py",
+      "status": "COMPLETED_PASS; retained schema10 synthetic fixture ready; original PID exited0",
+      "owned_database": "/tmp/sdk4-storage-retained-tq0n3h15/exchange.sqlite",
+      "report": "SDK4_STORAGE_REPLAY_QUALIFICATION.json",
+      "session_id": 66443
     }
   ]
 }

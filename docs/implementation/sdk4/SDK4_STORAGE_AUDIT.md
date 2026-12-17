@@ -100,3 +100,41 @@ ExchangeStore is structural and backend-neutral. StoragePolicy is SQLite-specifi
 page and point-lookup semantics do not expose SQLite connections. SQLite remains the
 only supported implementation; PostgreSQL and hosted services are not introduced.
 This does not claim horizontal scaling or unlimited SQLite write concurrency.
+
+
+## Additional shared SDK3 storage dependency found during continuation
+
+SubmissionJournal still enforces100000 operations and262144 pages in
+sdk/python/src/mercatura/transactions/journal.py. SQLiteEventStore composes that
+private storage, so the page cap also affects retained SDK3 event streams. Journal
+prepare counts all historical operations before each new operation and scans wallet
+recovery scopes; unresolved-state probes need indexing review. These are now explicit
+remaining SDK4-STORAGE-001 obligations, not accepted production capacity. Preserve
+durable signed/submission evidence, operation uniqueness, recovery holds, explicit
+authorization and no-retry behavior while replacing lifetime caps with optional
+operator budgets and indexed bounded paths. Historical SDK3 reports/snapshots remain
+unchanged; any current SDK3 primitive correction needs separate coherent qualification
+and commit. Do not close the coordinated finding while this dependency remains capped.
+
+
+Other follow-up call bounds: per-operation local/withdrawal histories can grow through
+repeated reconciliation/reorganization cycles and need deterministic history pages;
+list-returning compatibility adapters must reject oversize rather than materialize.
+Wallet role lists have explicit configurable control-plane fan-out budgets. UTXO
+selection must request bounded qualified Core results, not first download an
+unbounded wallet list before applying the SDK1000-input guard. Core-supported query
+options must be verified before use; never fabricate group metadata or globally
+optimal selection from a bounded sample. These are concrete remaining coordinated
+audit obligations, not claims of qualified scalable live exchange operation.
+
+
+UTXO follow-up verified: SDK3 blockchain/utxo.py already sends Core maximumCount=
+maximum_outputs+1, so RPC response bounding is implemented; do not redo that work.
+The strict wallet_unspent completeness API then rejects overflow above its maximum
+(up to1000). Exchange callers requiring complete eligible balances/inventory or input
+planning therefore need a qualified bounded sample/partition/continuation strategy
+without treating samples as complete wallet accounting. Pinned Core coins.cpp
+listunspent exposes maximumCount; this is supported RPC behavior, not a Core-change
+request. Preserve exact Core validation, maturity/locks/reservations and honest
+estimated group counts. This is a remaining operational capacity review, not evidence
+of an existing unbounded listunspent response download.

@@ -56,6 +56,16 @@ fixtures where required. Current storage-only million-workflow benchmark does no
 satisfy live Core/accounting throughput. Repeat expensive unchanged tests only when
 their inputs actually change. Register coherent correction commits, push/equality.
 
+8. SubmissionJournal has its own100000-operation/262144-page ceiling, shared by
+SQLiteEventStore. Replace mandatory lifetime guards with qualified configurable
+resource budgets, indexed unresolved/recovery probes and retained submission evidence;
+qualify migration, exhaustion, duplicate identity and no-retry protections. Preserve
+the existing GLOBAL any-wallet-recovery hold: only the explicitly permitted lock/
+unlock/rescan methods on an exactly matching recovery scope may proceed. Replace
+full scope enumeration with an any-row probe plus an exact-scope probe, not a
+scope-only test that accidentally releases other wallets. This
+shared dependency is part of the coordinated correction, not an exemption.
+
 Then continue SDK4.12 consolidation and sweeping with exact internal asset provenance,
 source/target wallet identity, retained customer accounting and common transaction
 safety; schema versions must advance from the now version9 storage foundation.

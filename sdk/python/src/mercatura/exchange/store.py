@@ -17,7 +17,7 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=9
+SCHEMA_VERSION=10
 
 
 @dataclass(frozen=True)
@@ -122,6 +122,7 @@ class ExchangeStore(Protocol):
     def subscribe_accounting(self,instance,consumer):...
     def accounting_events(self,instance,consumer,limit=100):...
     def acknowledge_accounting(self,instance,consumer,event):...
+    def acknowledge_accounting_batch(self,instance,consumer,events):...
     def storage_status(self):...
     def page(self,kind,instance,alias=None,*,after=None,limit=None):...
     def financial_operation(self,instance,operation):...
@@ -172,10 +173,20 @@ class SQLiteExchangeStore:
         'CREATE TABLE ex_batch_policy (instance TEXT PRIMARY KEY REFERENCES ex_instances(id), policy TEXT NOT NULL)',
         'CREATE TABLE ex_batch_selection (instance TEXT NOT NULL, batch TEXT NOT NULL, evidence TEXT NOT NULL, PRIMARY KEY(instance,batch), FOREIGN KEY(instance,batch) REFERENCES ex_withdrawals(instance,operation))',
     )
-    _schema=_schema_v8+(
+    _schema_v9=_schema_v8+(
         'CREATE TABLE ex_storage_counts (name TEXT PRIMARY KEY, records INTEGER NOT NULL CHECK(records>=0))',
     )
+    _schema=_schema_v9+(
+        "CREATE TABLE ex_event_sequence_guard (id INTEGER PRIMARY KEY CHECK(id=1), high_water INTEGER NOT NULL CHECK(high_water>=0), status TEXT NOT NULL CHECK(status IN ('READY','RECONCILIATION_REQUIRED')))",
+        'CREATE TABLE ex_event_positions (sequence INTEGER PRIMARY KEY AUTOINCREMENT CHECK(sequence>0), event TEXT NOT NULL UNIQUE REFERENCES ex_deposit_events(id), instance TEXT NOT NULL REFERENCES ex_instances(id))',
+        'CREATE TABLE ex_consumer_offsets (instance TEXT NOT NULL, consumer TEXT NOT NULL, cursor INTEGER NOT NULL CHECK(cursor>=0), digest TEXT NOT NULL, PRIMARY KEY(instance,consumer), FOREIGN KEY(instance,consumer) REFERENCES ex_event_consumers(instance,id))',
+        'CREATE TABLE ex_replay_pending (instance TEXT NOT NULL, event TEXT NOT NULL REFERENCES ex_deposit_events(id), event_sequence INTEGER NOT NULL, deliveries INTEGER NOT NULL CHECK(deliveries>0), PRIMARY KEY(instance,event), UNIQUE(instance,event_sequence))',
+    )
     _indexes=(
+        'CREATE INDEX ex_event_sequence ON ex_event_positions(instance,sequence)',
+        'CREATE INDEX ex_cursor_boundary ON ex_consumer_offsets(cursor)',
+        'CREATE INDEX ex_consumer_cursor ON ex_consumer_offsets(instance,cursor)',
+        'CREATE INDEX ex_delivery_pending ON ex_event_delivery(instance,consumer,acknowledged,event)',
         'CREATE INDEX ex_allocation_pool ON ex_allocations(instance,alias,policy,state,id) WHERE customer IS NULL',
         'CREATE INDEX ex_allocation_wallet ON ex_allocations(instance,alias,id)',
         'CREATE INDEX ex_deposit_wallet ON ex_deposits(instance,alias,txid,vout)',
@@ -197,6 +208,7 @@ class SQLiteExchangeStore:
         self.policy=StoragePolicy() if policy is None else policy
         if type(self.policy) is not StoragePolicy:raise ValidationError(4005)
         self._failures=0;self._transactions=0;self._last_seconds=0;self._maximum_seconds=0
+        self._event_checks=False
         self._lock=threading.RLock();self._closed=False;self._db=None
         try:
             path=Path(path).absolute();parent=path.parent;meta=parent.lstat()
@@ -221,7 +233,7 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,9,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -259,6 +271,10 @@ class SQLiteExchangeStore:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v8}:raise CompatibilityError(5009)
                     for statement in self._schema[len(self._schema_v8):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==9:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v9}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v9):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
                 actual=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
@@ -268,9 +284,10 @@ class SQLiteExchangeStore:
                     old=db.execute("SELECT sql FROM sqlite_master WHERE type='index' AND name=?",(name,)).fetchone()
                     if old is None:db.execute(statement)
                     elif old!=(statement,):raise CompatibilityError(5009)
-                for statement in self._schema_v8:
+                for statement in self._schema:
                     name=statement.split()[2]
-                    if version<SCHEMA_VERSION:
+                    if name=='ex_storage_counts':continue
+                    if version<9 or (version==9 and name in ('ex_event_sequence_guard','ex_event_positions','ex_consumer_offsets','ex_replay_pending')):
                         db.execute('INSERT INTO ex_storage_counts VALUES (?,(SELECT count(*) FROM '+name+'))',(name,))
                     elif db.execute('SELECT 1 FROM ex_storage_counts WHERE name=?',(name,)).fetchone() is None:raise CompatibilityError(5009)
                     for action,delta in (('INSERT','+1'),('DELETE','-1')):
@@ -279,16 +296,45 @@ class SQLiteExchangeStore:
                         old=db.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND name=?",(trigger,)).fetchone()
                         if old is None:db.execute(sql)
                         elif old!=(sql,):raise CompatibilityError(5009)
+                if version<10:db.execute("INSERT INTO ex_event_sequence_guard VALUES (1,0,'READY')")
+                sequence_triggers=(
+                    "CREATE TRIGGER ex_sequence_no_update BEFORE UPDATE ON ex_event_positions BEGIN SELECT RAISE(ABORT,'immutable event sequence'); END",
+                    "CREATE TRIGGER ex_sequence_no_delete BEFORE DELETE ON ex_event_positions BEGIN SELECT RAISE(ABORT,'retained event sequence'); END",
+                    "CREATE TRIGGER ex_sequence_allocate AFTER INSERT ON ex_event_positions BEGIN SELECT CASE WHEN NEW.sequence<=(SELECT high_water FROM ex_event_sequence_guard WHERE id=1) OR NEW.instance!=(SELECT instance FROM ex_deposit_events WHERE id=NEW.event) THEN RAISE(ABORT,'invalid event sequence') END; UPDATE ex_event_sequence_guard SET high_water=NEW.sequence WHERE id=1; END",
+                    "CREATE TRIGGER ex_guard_no_delete BEFORE DELETE ON ex_event_sequence_guard BEGIN SELECT RAISE(ABORT,'retained sequence guard'); END",
+                    "CREATE TRIGGER ex_guard_monotonic BEFORE UPDATE OF high_water ON ex_event_sequence_guard WHEN NEW.high_water<OLD.high_water BEGIN SELECT RAISE(ABORT,'invalid sequence high water'); END",
+                )
+                for sql in sequence_triggers:
+                    name=sql.split()[2]
+                    prior=db.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND name=?",(name,)).fetchone()
+                    if prior is None:db.execute(sql)
+                    elif prior!=(sql,):raise CompatibilityError(5009)
+                position_trigger='CREATE TRIGGER ex_event_position AFTER INSERT ON ex_deposit_events BEGIN INSERT INTO ex_event_positions(event,instance) VALUES (NEW.id,NEW.instance); END'
+                prior=db.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND name='ex_event_position'").fetchone()
+                if prior is None:db.execute(position_trigger)
+                elif prior!=(position_trigger,):raise CompatibilityError(5009)
+                if version<10:
+                    db.execute('INSERT INTO ex_event_positions(sequence,event,instance) SELECT rowid,id,instance FROM ex_deposit_events ORDER BY rowid')
+                    # Old delivery always selected an oldest-first prefix. Verify the
+                    # prefix before adopting its maximum as a durable continuation.
+                    offsets=db.execute("SELECT c.instance,c.id,coalesce(max(p.sequence),0) FROM ex_event_consumers c LEFT JOIN ex_event_delivery d ON c.instance=d.instance AND c.id=d.consumer LEFT JOIN ex_event_positions p ON d.event=p.event GROUP BY c.instance,c.id").fetchall()
+                    for instance,consumer,cursor in offsets:
+                        gap=db.execute('SELECT 1 FROM ex_event_positions p LEFT JOIN ex_event_delivery d ON p.instance=d.instance AND p.event=d.event AND d.consumer=? WHERE p.instance=? AND p.sequence<=? AND d.event IS NULL LIMIT 1',(consumer,instance,cursor)).fetchone()
+                        if gap:raise CompatibilityError(5009)
+                        db.execute('INSERT INTO ex_consumer_offsets VALUES (?,?,?,?)',(instance,consumer,cursor,self._cursor_digest(instance,consumer,cursor)))
+                    db.execute('INSERT INTO ex_replay_pending SELECT d.instance,d.event,p.sequence,count(*) FROM ex_event_delivery d JOIN ex_event_positions p ON d.event=p.event WHERE d.acknowledged=0 GROUP BY d.instance,d.event,p.sequence')
             self._db.execute('PRAGMA journal_mode=DELETE')
             size=self._db.execute('PRAGMA page_size').fetchone()[0]
             pages=self._db.execute('PRAGMA page_count').fetchone()[0]
             maximum=4294967294 if self.policy.maximum_database_bytes is None else min(4294967294,self.policy.maximum_database_bytes//size)
             if pages>maximum:raise ResourceError(9011)
             self._db.execute('PRAGMA max_page_count='+str(maximum))
+            self._event_checks=True
+            with self._atomic():pass
         except Exception as error:
             if self._db is not None:self._db.close()
             self._closed=True
-            if isinstance(error,(ResourceError,CompatibilityError)):raise
+            if isinstance(error,(ResourceError,CompatibilityError,FinancialSafetyError)):raise
             raise ResourceError(9011) from None
 
     @contextmanager
@@ -302,6 +348,10 @@ class SQLiteExchangeStore:
                     raise ResourceError(9011)
                 with self._db:
                     self._db.execute('BEGIN IMMEDIATE')
+                    if self._event_checks and not self._event_integrity(self._db):
+                        self._db.execute("UPDATE ex_event_sequence_guard SET status='RECONCILIATION_REQUIRED' WHERE id=1")
+                        self._db.commit()
+                        raise FinancialSafetyError(8011)
                     yield self._db
             except sqlite3.Error:
                 self._failures+=1
@@ -319,6 +369,7 @@ class SQLiteExchangeStore:
             try:
                 with self._db:
                     self._db.execute('BEGIN')
+                    if self._event_checks and not self._event_integrity(self._db):raise FinancialSafetyError(8011)
                     yield self._db
             except sqlite3.Error:
                 self._failures+=1
@@ -326,6 +377,33 @@ class SQLiteExchangeStore:
             finally:
                 self._last_seconds=time.monotonic()-started;self._transactions+=1
                 self._maximum_seconds=max(self._maximum_seconds,self._last_seconds)
+
+    @staticmethod
+    def _cursor_digest(instance,consumer,cursor):
+        # Accidental-corruption detection, not authentication against a database owner.
+        return hashlib.sha256(canonical([instance,consumer,cursor]).encode()).hexdigest()
+
+    def _consumer_cursor(self,db,instance,consumer):
+        row=db.execute('SELECT cursor,digest FROM ex_consumer_offsets WHERE instance=? AND consumer=?',(instance,consumer)).fetchone()
+        if row is None:raise CompatibilityError(5009)
+        if type(row[0]) is not int or row[0]<0 or row[1]!=self._cursor_digest(instance,consumer,row[0]):raise FinancialSafetyError(8011)
+        return row
+
+    @staticmethod
+    def _event_integrity(db):
+        # Constant-size metadata and indexed boundary probes. Full historical mapping
+        # validation belongs to the separately checkpointed audit, not every call.
+        counts=dict(db.execute("SELECT name,records FROM ex_storage_counts WHERE name IN ('ex_deposit_events','ex_event_positions','ex_event_consumers','ex_consumer_offsets')"))
+        if set(counts)!=set(('ex_deposit_events','ex_event_positions','ex_event_consumers','ex_consumer_offsets')):return False
+        if counts.get('ex_deposit_events')!=counts.get('ex_event_positions') or counts.get('ex_event_consumers')!=counts.get('ex_consumer_offsets'):return False
+        guard=db.execute('SELECT high_water,status FROM ex_event_sequence_guard WHERE id=1').fetchone()
+        maximum=db.execute('SELECT coalesce(max(sequence),0) FROM ex_event_positions').fetchone()[0]
+        minimum=db.execute('SELECT min(sequence) FROM ex_event_positions').fetchone()[0]
+        if guard is None or guard[1]!='READY' or guard[0]!=maximum or (minimum is not None and minimum<=0):return False
+        allocated=db.execute("SELECT seq FROM sqlite_sequence WHERE name='ex_event_positions'").fetchone()
+        if allocated is None and maximum!=0:return False
+        if allocated is not None and (type(allocated[0]) is not int or allocated[0]<maximum):return False
+        return db.execute('SELECT 1 FROM ex_consumer_offsets WHERE cursor>? LIMIT 1',(maximum,)).fetchone() is None
 
     def _capacity(self,db,table):
         limit=dict(self.policy.record_quotas).get(table)
@@ -642,7 +720,13 @@ class SQLiteExchangeStore:
     def deposit_events(self,instance,limit=100):
         if type(limit) is not int or not 1<=limit<=1000:raise ValidationError(4005)
         with self._read() as db:
-            return tuple(dict(event_id=r[0],kind=r[1],payload=json.loads(r[2])) for r in db.execute('SELECT id,kind,payload FROM ex_deposit_events WHERE instance=? AND acknowledged=0 ORDER BY rowid LIMIT ?',(instance,limit)))
+            cursor=db.execute('SELECT min(cursor) FROM ex_consumer_offsets WHERE instance=?',(instance,)).fetchone()[0]
+            rows=list(db.execute('SELECT p.sequence,e.id,e.kind,e.payload FROM ex_deposit_events e JOIN ex_event_positions p ON e.id=p.event WHERE e.instance=? AND e.acknowledged=0 ORDER BY p.sequence LIMIT ?',(instance,limit)))
+            if cursor is not None:
+                rows.extend(db.execute('SELECT p.sequence,e.id,e.kind,e.payload FROM ex_event_positions p JOIN ex_deposit_events e ON p.event=e.id WHERE p.instance=? AND p.sequence>? ORDER BY p.sequence LIMIT ?',(instance,cursor,limit)))
+            rows.extend(db.execute('SELECT p.event_sequence,e.id,e.kind,e.payload FROM ex_replay_pending p JOIN ex_deposit_events e ON p.event=e.id WHERE p.instance=? ORDER BY p.event_sequence LIMIT ?',(instance,limit)))
+            unique={row[0]:row for row in rows}
+            return tuple(dict(event_id=row[1],sequence=row[0],kind=row[2],payload=json.loads(row[3])) for row in sorted(unique.values())[:limit])
 
     def bind_settlement_policy(self,instance,alias,policy):
         payload=canonical(policy)
@@ -792,25 +876,45 @@ class SQLiteExchangeStore:
             if db.execute('SELECT 1 FROM ex_event_consumers WHERE instance=? AND id=?',(instance,consumer)).fetchone():return
             if db.execute('SELECT count(*) FROM ex_event_consumers WHERE instance=?',(instance,)).fetchone()[0]>=self.policy.maximum_consumers_per_instance:raise ResourceError(9011)
             db.execute('INSERT INTO ex_event_consumers VALUES (?,?)',(instance,consumer))
-            db.execute('UPDATE ex_deposit_events SET acknowledged=0 WHERE instance=?',(instance,))
+            db.execute('INSERT INTO ex_consumer_offsets VALUES (?,?,0,?)',(instance,consumer,self._cursor_digest(instance,consumer,0)))
 
     def accounting_events(self,instance,consumer,limit=100):
         if type(limit) is not int or not 1<=limit<=1000:raise ValidationError(4005)
         with self._atomic() as db:
-            if not db.execute('SELECT 1 FROM ex_event_consumers WHERE instance=? AND id=?',(instance,consumer)).fetchone():raise CompatibilityError(5009)
-            rows=db.execute('SELECT e.id,e.kind,e.payload FROM ex_deposit_events e LEFT JOIN ex_event_delivery d ON e.instance=d.instance AND e.id=d.event AND d.consumer=? WHERE e.instance=? AND (d.acknowledged IS NULL OR d.acknowledged=0) ORDER BY e.rowid LIMIT ?',(consumer,instance,limit)).fetchall()
-            events=[]
+            cursor=self._consumer_cursor(db,instance,consumer)
+            pending=db.execute('SELECT p.sequence,e.id,e.kind,e.payload FROM ex_event_delivery d JOIN ex_deposit_events e ON d.event=e.id JOIN ex_event_positions p ON e.id=p.event WHERE d.instance=? AND d.consumer=? AND d.acknowledged=0 ORDER BY p.sequence LIMIT ?',(instance,consumer,limit)).fetchall()
+            if pending:return tuple(dict(event_id=r[1],sequence=r[0],kind=r[2],payload=json.loads(r[3]),replay=True) for r in pending)
+            rows=db.execute('SELECT p.sequence,e.id,e.kind,e.payload FROM ex_event_positions p JOIN ex_deposit_events e ON p.event=e.id WHERE p.instance=? AND p.sequence>? ORDER BY p.sequence LIMIT ?',(instance,cursor[0],limit)).fetchall()
             for row in rows:
-                replay=db.execute('SELECT 1 FROM ex_event_delivery WHERE instance=? AND consumer=? AND event=?',(instance,consumer,row[0])).fetchone() is not None
-                db.execute('INSERT OR IGNORE INTO ex_event_delivery(instance,consumer,event) VALUES (?,?,?)',(instance,consumer,row[0]))
-                events.append(dict(event_id=row[0],kind=row[1],payload=json.loads(row[2]),replay=replay))
-            return tuple(events)
+                db.execute('INSERT INTO ex_event_delivery(instance,consumer,event) VALUES (?,?,?)',(instance,consumer,row[1]))
+                db.execute('INSERT INTO ex_replay_pending VALUES (?,?,?,1) ON CONFLICT(instance,event) DO UPDATE SET deliveries=deliveries+1',(instance,row[1],row[0]))
+            if rows:db.execute('UPDATE ex_consumer_offsets SET cursor=?,digest=? WHERE instance=? AND consumer=?',(rows[-1][0],self._cursor_digest(instance,consumer,rows[-1][0]),instance,consumer))
+            return tuple(dict(event_id=r[1],sequence=r[0],kind=r[2],payload=json.loads(r[3]),replay=False) for r in rows)
 
     def acknowledge_accounting(self,instance,consumer,event):
+        return self.acknowledge_accounting_batch(instance,consumer,(event,))
+
+    def acknowledge_accounting_batch(self,instance,consumer,events):
+        if type(events) is not tuple or not 1<=len(events)<=self.policy.maximum_page_size:raise ValidationError(4005)
+        for event in events:identifier(event)
+        if len(set(events))!=len(events):raise ValidationError(4005)
         with self._atomic() as db:
-            if db.execute('UPDATE ex_event_delivery SET acknowledged=1 WHERE instance=? AND consumer=? AND event=?',(instance,consumer,event)).rowcount!=1:raise FinancialSafetyError(8009)
-            outstanding=db.execute('SELECT 1 FROM ex_event_consumers c LEFT JOIN ex_event_delivery d ON c.instance=d.instance AND c.id=d.consumer AND d.event=? WHERE c.instance=? AND (d.acknowledged IS NULL OR d.acknowledged=0) LIMIT 1',(event,instance)).fetchone()
-            if outstanding is None:db.execute('UPDATE ex_deposit_events SET acknowledged=1 WHERE instance=? AND id=?',(instance,event))
+            self._consumer_cursor(db,instance,consumer)
+            for event in events:self._acknowledge_event(db,instance,consumer,event)
+
+    @staticmethod
+    def _acknowledge_event(db,instance,consumer,event):
+        delivery=db.execute('SELECT acknowledged FROM ex_event_delivery WHERE instance=? AND consumer=? AND event=?',(instance,consumer,event)).fetchone()
+        if delivery is None:raise FinancialSafetyError(8009)
+        if delivery==(1,):return
+        db.execute('UPDATE ex_event_delivery SET acknowledged=1 WHERE instance=? AND consumer=? AND event=?',(instance,consumer,event))
+        count=db.execute('SELECT deliveries FROM ex_replay_pending WHERE instance=? AND event=?',(instance,event)).fetchone()
+        if count is None:raise FinancialSafetyError(8008)
+        if count==(1,):db.execute('DELETE FROM ex_replay_pending WHERE instance=? AND event=?',(instance,event))
+        else:db.execute('UPDATE ex_replay_pending SET deliveries=deliveries-1 WHERE instance=? AND event=?',(instance,event))
+        outstanding=db.execute('SELECT 1 FROM ex_event_consumers c LEFT JOIN ex_event_delivery d ON c.instance=d.instance AND c.id=d.consumer AND d.event=? WHERE c.instance=? AND (d.acknowledged IS NULL OR d.acknowledged=0) LIMIT 1',(event,instance)).fetchone()
+        if outstanding is None:db.execute('UPDATE ex_deposit_events SET acknowledged=1 WHERE instance=? AND id=?',(instance,event))
+
 
     @staticmethod
     def _withdrawal_row(db,instance,operation):

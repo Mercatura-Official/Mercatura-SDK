@@ -26,9 +26,8 @@ SDK4.9 accepted and synchronized at7fb8b401f0892b094625bd5a1c122cc6aa2b766b.
 SDK4-BATCH-001 accepted/synchronized at44a2debe75400765736ddd9f4a7be880be3494ad.
 SDK4.10 accepted/synchronized at1f9461fbf672540df672a61205ce3c3db9a2b7f4.
 SDK4.11 accepted/synchronized at4fec2cff5d181c322c5179b0018afdc5fd092263.
-SDK4-STORAGE-001 owner-approved correction in progress before SDK4.12. Foundation: private versioned SQLite exchange storage, bound instance/node
-identities, local operation claims and SDK3-backed read-only observations. No financial
-operation is enabled in foundation. Subsequent phases not started. No SDK5 work.
+SDK4-STORAGE-001 owner-approved correction in progress before SDK4.12. Current interrupted work is the owner-approved storage correction before SDK4.12.
+SDK4.1–11 implementations are retained; SDK4.12–18 remain pending. No SDK5 work.
 
 Verified SDK4 progress: 65%; overall SDK: 30.20%. Count progress only after each required
 test/audit/commit/push/equality gate passes. Mandatory full historical reruns at
@@ -771,3 +770,100 @@ audit. Capacity foundation evidence0e765ff is independently complete and may be
 committed separately. Overall storage finding remains OPEN because bounded live
 monitor/settlement/accounting reconciliation and complete historical audit are not
 implemented/qualified yet. Do not start SDK4.12 until coherent correction closure.
+
+
+## Latest owned benchmark/process and source status
+
+Capacity evidence/checkpoint commit389ec88afc64acc5de38829886ac6751969193c6 pushed;
+HEAD=origin/main verified. Final replay source164 and installed-wheel164 passed;
+46-file inventory,7 pins/494 RECORD/21 licenses and integrity preserved. These do not
+close the overall finding. Live large replay session66443 has passed100000/250000
+historical events, exact cumulative100003/250003 sequential deliveries, bounded256
+row pages, independent consumers and durable restart;1m/final VACUUM still running.
+Owned PID/start ticks and retained DB/report in active-resources manifest. Never
+reseed or reset its cursors; script resumes deterministic seeds/durable acknowledgements.
+
+Additional audit found SDK3 SubmissionJournal100000-operation and262144-page caps
+(shared event storage), historical operation counts and recovery-scope enumeration.
+Must correct/qualify these as part of SDK4-STORAGE-001 before resolution. Audit and
+continuation note updated. Preserve all journal submission/claim/recovery/no-retry
+semantics; don't change frozen SDK3 reports/SDK2 or Core. Stable replay code/tests,
+benchmark scripts/reports and audit updates remain valid uncommitted work pending
+large-fixture completion and final diff/commit/push. AcceptedSDK4 remains65%/30.20%.
+
+
+## Large replay complete; maintenance/final165 gate pending
+
+Large fixture reached1000000 historical seed events and1000003 exact sequential
+deliveries,50500021 units,10000219 linked DB records,3392622592 allocated bytes,
+36444KiB peak replay RSS. Additional750000-event processing201.576s; report remains
+INCOMPLETE while final large VACUUM runs, so do not mark final PASS yet. Session66443
+active; preserve owned retained DB and durable consumer checkpoints.
+
+Eleventh focused replay test adds actual0/-1/fractional sequence insertion rejection
+with whole-event/counter rollback: focused11 passed. Final accumulated165 source run
+session20995 still active. Installed-wheel165 session31321 failed by harness180s
+TimeoutExpired during heavy host I/O; no final165 pass counted. Earlier164 source/
+wheel results remain valid for their executed tests and unchanged SDK source. Let
+maintenance finish, inspect owned leftovers, then rerun installed165 with original
+criteria on the quiescent fixture environment. Preserve timeout evidence; do not
+misreport165 tests or relax financial/security acceptance. No unexpected user changes.
+
+Additional source audit confirms SDK3 listunspent already has Core maximumCount
+response bound; avoid reimplementing it. Strict1000-UTXO completeness overflow still
+needs an exchange-scalable bounded/partitioned strategy, without inventing full
+wallet balances or group metadata from samples. Update in storage audit.
+
+
+## Stable replay large qualification PASS; final gate retry status
+
+SDK4_STORAGE_REPLAY_QUALIFICATION.json now PASS, exact current SDK store source hash.
+1000000 seed events/1000003 ordered deliveries,50500021 exact units,10000219 total
+linked records,3392622592 allocated bytes,36444KiB peak replay RSS;259.274s large
+VACUUM preserved stable sequence high water, cursor checksums and independent replay.
+Original process session66443 exited0; owned retained schema10 fixture remains for
+subsequent safe qualification. No archival/eviction/production or live Core claims.
+
+Final source165 attempt FAILED one concurrent-init ResourceError during overlapping
+VACUUM; wheel165 initial attempt timed out180s. Both failures explicitly preserved in
+SDK4_STORAGE_REPLAY_TEST_FAILURES.json and not counted as passes. Focused original
+five foundation tests then passed2.501s after maintenance. Fresh isolated-wheel165
+rerun PASSED with unchanged acceptance/timeouts,46 files,7 pins/494 RECORD/21 licenses.
+Full source165 rerun session71739 active on quiescent environment; require final pass
+plus integrity before commit. No source acceptance criteria were weakened.
+
+Eleven focused replay tests passed, covering invalid0/-1/fractional sequence values
+and atomic rollback in addition to concurrency/migration/VACUUM/corruption/exhaustion/
+process exits/ack identity/idempotency. Documentation, compatibility and traceability
+updates still pending final acceptance wording/diff/commit. Existing SDK4 source/
+reports beyond this coherent replay correction remain open, particularly SDK3 journal
+lifetime guards and bounded live accounting/history paths. Do not close parent finding.
+
+
+## Stable event sequence and bounded consumer replay qualified (latest checkpoint)
+
+Final source165 PASS43.387s, fresh installed165 PASS,11 focused replay tests; exact46
+wheel files,7 pins/494 RECORD/21 licenses,110 baseline hashes,139-file SDK3 snapshot
+and pinned Core integrity passed. Failed overloaded165/timeout attempts retained and
+not counted. Original5 initialization tests passed2.501s quiescent, no criteria or
+default5s busy budget changes. Current schema10 helper capacity smoke25/50 PASS,
+including explicit8->10 migration and current guards; source inputs unchanged.
+
+Stable sequence/replay large qualification PASS:1000003 retained events,1000003 exact
+ordered primary deliveries,50500021 units,10000219 linked records,3392622592 bytes,
+36444KiB peak replay RSS; large VACUUM259.274s preserved IDs/cursors. Source hashes
+match current SDK implementation; metadata/sequence/cursor guards, related-event ack,
+exhaustion/invalid-value rollback, real process-exit/ack recovery and independent
+consumers qualified. Tables/UUID financial identities/evidence retained.
+
+Containing coherent replay commit awaits push/equality. This accepts only stable
+sequence and consumer replay portions, not SDK4-STORAGE-001 closure or a numbered
+SDK4 subphase. Continue immediately with SubmissionJournal lifetime/page/counted-scan
+correction (global recovery hold unchanged), then bounded live monitor/settlement/
+accounting/complete historical reconciliation and remaining call-budget audit. Reuse
+retained schema10 synthetic fixture and report, do not reseed/replay unchanged
+expensive qualification. Data path/owner markers in active-resources manifest.
+
+SDK4.11 remains last accepted numbered phase; accepted65%/overall30.20%. SDK4.12–18
+remain authorized but pending coordinated correction; no SDK5. Current journal source
+and Core are unchanged. No active Core fixture or large benchmark remains.

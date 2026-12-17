@@ -2855,7 +2855,7 @@
     },
     "event_sequence_extension": {
       "owner_authorized": true,
-      "status": "IMPLEMENTATION_IN_PROGRESS",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "requirements": [
         "Explicit immutable non-reused durable sequence IDs and transactional concurrent allocation",
         "Independent durable cursors across VACUUM/maintenance/migration/restart/recovery",
@@ -2864,7 +2864,12 @@
         "Concurrent creation, interrupted acknowledgement, process termination, duplicate delivery and large-data continuation qualification"
       ],
       "partial_evidence": "sdk/python/tests/test_exchange_replay.py",
-      "acceptance": "No resolution until all sequence/replay/live-reconciliation and applicable qualification gates pass"
+      "acceptance": "No resolution until all sequence/replay/live-reconciliation and applicable qualification gates pass",
+      "source_tests": 165,
+      "installed_tests": 165,
+      "large_fixture": "SDK4_STORAGE_REPLAY_QUALIFICATION.json",
+      "actual_vacuum_seconds": 259.27403298800346,
+      "archival": "RETAIN_ALL; no eviction/archive backend implemented"
     }
   }
 }

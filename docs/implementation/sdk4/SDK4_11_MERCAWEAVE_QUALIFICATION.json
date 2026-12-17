@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "isolated Core synthetic fragmented UTXOs; serialized/fee measurements, not production throughput guarantees",
+  "core_version": "1.0.4",
+  "workloads": {
+    "1": {
+      "standard": {
+        "serialized_bytes": 5407,
+        "authorization_witness_bytes": 5268,
+        "verification_cost": 4,
+        "fee_size": 5407,
+        "signatures": 1,
+        "authorization_groups": 0,
+        "source": "Core-validated signed candidate; fee encoded, not proof of payment",
+        "network_fee_units": 8,
+        "inputs": 1,
+        "confirmed": true,
+        "estimated_signatures": 1,
+        "estimated_group_count": 0,
+        "elapsed_seconds": 10.407415278008557
+      },
+      "grouped": {
+        "serialized_bytes": 5440,
+        "authorization_witness_bytes": 5301,
+        "verification_cost": 5,
+        "fee_size": 5440,
+        "signatures": 1,
+        "authorization_groups": 1,
+        "source": "Core-validated signed candidate; fee encoded, not proof of payment",
+        "network_fee_units": 8,
+        "inputs": 1,
+        "confirmed": true,
+        "estimated_signatures": 1,
+        "estimated_group_count": 1,
+        "elapsed_seconds": 11.618338542000856,
+        "serialized_byte_savings": -33,
+        "network_fee_savings_units": 0
+      }
+    },
+    "2": {
+      "standard": {
+        "serialized_bytes": 10716,
+        "authorization_witness_bytes": 10536,
+        "verification_cost": 8,
+        "fee_size": 10716,
+        "signatures": 2,
+        "authorization_groups": 0,
+        "source": "Core-validated signed candidate; fee encoded, not proof of payment",
+        "network_fee_units": 16,
+        "inputs": 2,
+        "confirmed": true,
+        "estimated_signatures": 2,
+        "estimated_group_count": 0,
+        "elapsed_seconds": 12.245780489000026
+      },
+      "grouped": {
+        "serialized_bytes": 5563,
+        "authorization_witness_bytes": 5340,
+        "verification_cost": 6,
+        "fee_size": 5563,
+        "signatures": 1,
+        "authorization_groups": 1,
+        "source": "Core-validated signed candidate; fee encoded, not proof of payment",
+        "network_fee_units": 6,
+        "inputs": 2,
+        "confirmed": true,
+        "estimated_signatures": 1,
+        "estimated_group_count": 1,
+        "elapsed_seconds": 8.202555609008414,
+        "serialized_byte_savings": 5153,
+        "network_fee_savings_units": 10
+      }
+    },
+    "8": {
+      "standard": {
+        "serialized_bytes": 42613,
+        "authorization_witness_bytes": 42144,
+        "verification_cost": 32,
+        "fee_size": 42613,
+        "signatures": 8,
+        "authorization_groups": 0,
+        "source": "Core-validated signed candidate; fee encoded, not proof of payment",
+        "network_fee_units": 43,
+        "inputs": 8,
+        "confirmed": true,
+        "estimated_signatures": 8,
+        "estimated_group_count": 0,
+        "elapsed_seconds": 9.085418599002878
+      },
+      "grouped": {
+        "serialized_bytes": 6043,
+        "authorization_witness_bytes": 5574,
+        "verification_cost": 12,
+        "fee_size": 6043,
+        "signatures": 1,
+        "authorization_groups": 1,
+        "source": "Core-validated signed candidate; fee encoded, not proof of payment",
+        "network_fee_units": 7,
+        "inputs": 8,
+        "confirmed": true,
+        "estimated_signatures": 1,
+        "estimated_group_count": 1,
+        "elapsed_seconds": 11.021050972005469,
+        "serialized_byte_savings": 36570,
+        "network_fee_savings_units": 36
+      }
+    },
+    "64": {
+      "standard": {
+        "serialized_bytes": 339917,
+        "authorization_witness_bytes": 337152,
+        "verification_cost": 256,
+        "fee_size": 339917,
+        "signatures": 64,
+        "authorization_groups": 0,
+        "source": "Core-validated signed candidate; fee encoded, not proof of payment",
+        "network_fee_units": 340,
+        "inputs": 64,
+        "confirmed": true,
+        "estimated_signatures": 64,
+        "estimated_group_count": 0,
+        "elapsed_seconds": 22.862450059998082
+      },
+      "grouped": {
+        "serialized_bytes": 10523,
+        "authorization_witness_bytes": 7758,
+        "verification_cost": 68,
+        "fee_size": 10523,
+        "signatures": 1,
+        "authorization_groups": 1,
+        "source": "Core-validated signed candidate; fee encoded, not proof of payment",
+        "network_fee_units": 11,
+        "inputs": 64,
+        "confirmed": true,
+        "estimated_signatures": 1,
+        "estimated_group_count": 1,
+        "elapsed_seconds": 20.016433547003544,
+        "serialized_byte_savings": 329394,
+        "network_fee_savings_units": 329
+      }
+    }
+  },
+  "reused_19_input_evidence": {
+    "path": "docs/implementation/sdk4/SDK4_10_LIVE_FEE_QUALIFICATION.json",
+    "sha256": "09cb6020994ecb9bffc882b9350ad51000f1563147acbdedba9e095a746cec90",
+    "comparison": {
+      "scope": "measured Core-validated signed candidates",
+      "serialized_byte_savings": 94089,
+      "verification_cost_savings": 53,
+      "network_fee_savings_units": 95,
+      "guaranteed_future_savings": false
+    }
+  },
+  "independent_cryptography": false,
+  "financial_automation": false,
+  "elapsed_seconds": 173.1187670310028
+}

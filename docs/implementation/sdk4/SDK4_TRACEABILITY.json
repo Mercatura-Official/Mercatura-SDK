@@ -155,7 +155,7 @@
       "id": "SDK4.10",
       "title": "Fee management and allocation",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
@@ -164,14 +164,24 @@
         "SDK4_10_LIVE_FEE_QUALIFICATION.json",
         "SDK4_10_PACKAGE_QUALIFICATION.json",
         "docs/exchange/FEES.md"
-      ]
+      ],
+      "commit": "1f9461fbf672540df672a61205ce3c3db9a2b7f4"
     },
     {
       "id": "SDK4.11",
       "title": "MercaWeave optimization",
       "weight": 8,
-      "status": "NOT_STARTED",
-      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.12",
@@ -1735,7 +1745,7 @@
     {
       "id": "SDK4.10.A",
       "source_line": 534,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1748,7 +1758,7 @@
     {
       "id": "SDK4.10.B",
       "source_line": 536,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1761,7 +1771,7 @@
     {
       "id": "SDK4.10.C",
       "source_line": 538,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1774,7 +1784,7 @@
     {
       "id": "SDK4.10.D",
       "source_line": 540,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1787,7 +1797,7 @@
     {
       "id": "SDK4.10.E",
       "source_line": 542,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1800,7 +1810,7 @@
     {
       "id": "SDK4.10.F",
       "source_line": 544,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1813,7 +1823,7 @@
     {
       "id": "SDK4.10.G",
       "source_line": 546,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1826,7 +1836,7 @@
     {
       "id": "SDK4.10.H",
       "source_line": 548,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1839,7 +1849,7 @@
     {
       "id": "SDK4.10.I",
       "source_line": 550,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1852,7 +1862,7 @@
     {
       "id": "SDK4.10.J",
       "source_line": 552,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1865,7 +1875,7 @@
     {
       "id": "SDK4.10.K",
       "source_line": 554,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1878,7 +1888,7 @@
     {
       "id": "SDK4.10.L",
       "source_line": 556,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1891,7 +1901,7 @@
     {
       "id": "SDK4.10.M",
       "source_line": 558,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1904,7 +1914,7 @@
     {
       "id": "SDK4.10.N",
       "source_line": 560,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1917,7 +1927,7 @@
     {
       "id": "SDK4.10.O",
       "source_line": 562,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/fees.py",
         "sdk/python/tests/test_exchange_fees.py",
@@ -1930,92 +1940,254 @@
     {
       "id": "SDK4.11.A",
       "source_line": 582,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.B",
       "source_line": 584,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.C",
       "source_line": 586,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.D",
       "source_line": 588,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.E",
       "source_line": 590,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.F",
       "source_line": 592,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.G",
       "source_line": 594,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.H",
       "source_line": 596,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.I",
       "source_line": 598,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.J",
       "source_line": 600,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.K",
       "source_line": 602,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.L",
       "source_line": 604,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.M",
       "source_line": 606,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.N",
       "source_line": 608,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.O",
       "source_line": 610,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.P",
       "source_line": 612,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.Q",
       "source_line": 614,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.11.R",
       "source_line": 616,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/mercaweave.py",
+        "sdk/python/tests/test_exchange_mercaweave.py",
+        "scripts/sdk4_mercaweave_qualify.py",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+        "SDK4_11_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/MERCAWEAVE.md",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SDK4.12.A",

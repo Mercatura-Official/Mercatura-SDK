@@ -24,11 +24,12 @@ SDK4.7 complete and synchronized at 7302bca5daa719f8db46136a9a519572394fb186.
 SDK4.8 complete and synchronized at 295a748841d0bf0669f519bb457678788c0ca52f.
 SDK4.9 accepted and synchronized at7fb8b401f0892b094625bd5a1c122cc6aa2b766b.
 SDK4-BATCH-001 accepted/synchronized at44a2debe75400765736ddd9f4a7be880be3494ad.
-SDK4.10 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
+SDK4.10 accepted/synchronized at1f9461fbf672540df672a61205ce3c3db9a2b7f4.
+SDK4.11 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
 identities, local operation claims and SDK3-backed read-only observations. No financial
 operation is enabled in foundation. Subsequent phases not started. No SDK5 work.
 
-Verified SDK4 progress: 52%; overall SDK: 29.16%. Count progress only after each required
+Verified SDK4 progress: 57%; overall SDK: 29.56%. Count progress only after each required
 test/audit/commit/push/equality gate passes. Mandatory full historical reruns at
 SDK4.8/.14/.17/.18 and whenever relevant inputs/environment change. Accumulated units,
 historical hashes and Core integrity at every numbered boundary. Preserve medium
@@ -585,3 +586,62 @@ compatibility diff and role-specific fee/MercaWeave guide. No SDK5/Core/frozen S
 changes. Containing commit awaits authoritative push/equality. Then SDK4.10 cumulative
 57%, overall29.56%. Immediately continue SDK4.11 expanded MercaWeave optimization,
 qualified group/input plans, measured matched workloads and recovery/economic limits.
+
+
+## SDK4.11 partial implementation inventory
+
+Uncommitted mercaweave.py exposes Core-qualified group/UTXO inventory, economic input
+plans and beneficial group consolidation previews, preserving wallet identity, backup,
+signer/accounting/recovery/journal, locked/immature/local reservation gates. It reuses
+existing Core metadata proofs, selection and witness/cost arithmetic; no native crypto
+or financial mutation/authorization occurs. Inputs/estimates are immutable and hidden
+from ordinary representations. Batch economic planning/measured authorization already
+qualified in9/10 remains the execution foundation. No arbitrary group membership claims.
+
+Two focused preview/gate units passed. Live sdk4_mercaweave_qualify.py running matched
+fragmented UTXO workloads1/2/8/64 for Standard PQ and MercaWeave, eight actual confirmed
+batches with exact size/signature/cost/fee measurement and wallet reconciliation; the
+unchanged verified19-input SDK4.10 result will be reused with file hash, not recounted
+as newly executed. Separate group inventories, backups and safe previews are exercised.
+Final accumulated/wheel tests, expanded46-file inventory, economic/backup/limitations
+guide, audit, traceability/commit/push remain. SDK4.11 not accepted. SDK4.12+ unstarted;
+no SDK5. Accepted57% /29.56% overall retained.
+
+
+## SDK4.11 qualification complete locally (supersedes partial inventory)
+
+MercaWeaveOptimizer provides authenticated Core group inventory, exact eligible UTXO
+and economical input previews, beneficial group consolidation candidates and immutable
+estimates. It preserves identity, confirmed/native wallet selection, locked/immature/
+unsafe/local reservations, backup/recovery/accounting/signer/journal gates. It does
+not authorize, reserve or move funds. Actual group-aware execution uses the existing
+qualified withdrawal/batch path; consolidation execution is the next approved SDK4.12
+subphase. Core remains cryptographic authority; no grouping is inferred from arbitrary
+v3 labels or unavailable metadata, and no native crypto was implemented.
+
+149 accumulated source and149 fresh isolated-wheel tests passed. Two optimizer units
+cover backup/signer/accounting/journal gates, authenticated matching-group previews,
+economic consolidation, input limits and immutable/non-authorizing plans. Existing
+selection tests prove a cheaper Standard PQ input wins over unconditional MercaWeave
+preference and distinct/unknown groups are not silently combined. Mixed input/output
+raw/PSBT Core evidence from SDK4.8 remains unchanged and qualified.
+
+Actual pinned Core matched fragmented-UTXO workloads1/2/8/64 passed eight signed,
+broadcast, confirmed and wallet-reconciled batches, with per-wallet backup, group
+inventory, economic previews and measured exact serialization/signatures/cost/fees.
+One input: PQ5407 bytes/1sig/4cost/8fee vs MW5440/1/5/8 (no fee benefit,33 bytes
+larger). Two:10716/2/8/16 vs5563/1/6/6. Eight:42613/8/32/43 vs6043/1/12/7.
+64:339917/64/256/340 vs10523/1/68/11. Fees are integer base units. The verified
+19-input SDK4.10 result is reused with its file SHA, explicitly not newly executed.
+Benchmark models controlled fragmented UTXOs, not production throughput/arrival rates;
+Core timing is diagnostic. Full results/limits in SDK4_11_MERCAWEAVE_QUALIFICATION.json.
+No skipped/unexecuted cases counted; all owned temporary resources cleaned.
+
+Exact46-file wheel qualified, zero runtime dependencies; seven pins/494 RECORD/21
+license digests reverified. Restricted-build MEDIUM retained.110 baseline hashes,
+Core source/binaries and SDK3 immutable snapshot passed; unchanged3840 full historical
+SDK4.8 result reused. Role-specific MercaWeave optimizer/economic/recovery/limitations
+guide reviewed. No Core/frozen SDK2/SDK5 changes. Containing commit awaits push/equality.
+Then SDK4.11 cumulative65%, overall30.20%. Immediately continue SDK4.12 explicit
+consolidation/sweeping policies and previews/execution over shared financial safety,
+exact internal asset provenance and unchanged customer deposit accounting.

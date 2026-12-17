@@ -67,6 +67,19 @@
       "source_and_installed_tests": 147,
       "generated_allocation_cases": 1000,
       "live_evidence": "SDK4_10_LIVE_FEE_QUALIFICATION.json"
+    },
+    {
+      "feature": "Core-backed MercaWeave group inventory/economic inputs/consolidation previews and matched fragmented-UTXO benchmarks",
+      "status": "SDK4.11_QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "new_live_workloads": [
+        1,
+        2,
+        8,
+        64
+      ],
+      "reused_verified_workload": 19,
+      "consolidation_execution": "SDK4.12",
+      "no_native_cryptography": true
     }
   ]
 }

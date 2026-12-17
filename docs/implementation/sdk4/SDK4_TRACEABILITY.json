@@ -171,7 +171,7 @@
       "id": "SDK4.11",
       "title": "MercaWeave optimization",
       "weight": 8,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
@@ -181,7 +181,8 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.12",
@@ -1940,7 +1941,7 @@
     {
       "id": "SDK4.11.A",
       "source_line": 582,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -1949,12 +1950,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.B",
       "source_line": 584,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -1963,12 +1965,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.C",
       "source_line": 586,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -1977,12 +1980,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.D",
       "source_line": 588,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -1991,12 +1995,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.E",
       "source_line": 590,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2005,12 +2010,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.F",
       "source_line": 592,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2019,12 +2025,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.G",
       "source_line": 594,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2033,12 +2040,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.H",
       "source_line": 596,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2047,12 +2055,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.I",
       "source_line": 598,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2061,12 +2070,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.J",
       "source_line": 600,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2075,12 +2085,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.K",
       "source_line": 602,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2089,12 +2100,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.L",
       "source_line": 604,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2103,12 +2115,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.M",
       "source_line": 606,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2117,12 +2130,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.N",
       "source_line": 608,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2131,12 +2145,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.O",
       "source_line": 610,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2145,12 +2160,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.P",
       "source_line": 612,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2159,12 +2175,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.Q",
       "source_line": 614,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2173,12 +2190,13 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.11.R",
       "source_line": 616,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/exchange/mercaweave.py",
         "sdk/python/tests/test_exchange_mercaweave.py",
@@ -2187,7 +2205,8 @@
         "SDK4_11_PACKAGE_QUALIFICATION.json",
         "docs/exchange/MERCAWEAVE.md",
         "SDK4_10_LIVE_FEE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
     },
     {
       "id": "SDK4.12.A",
@@ -2755,5 +2774,81 @@
       ],
       "commit": "44a2debe75400765736ddd9f4a7be880be3494ad"
     }
-  ]
+  ],
+  "storage_scalability_correction": {
+    "id": "SDK4-STORAGE-001",
+    "status": "IMPLEMENTATION_IN_PROGRESS",
+    "owner_authorized": true,
+    "acceptance_before": [
+      "SDK4.17",
+      "SDK4.18"
+    ],
+    "requirements_source": "SDK4_STORAGE_SCALABILITY_REQUIREMENTS.md",
+    "requirements": [
+      {
+        "id": "SDK4-STORAGE-001.A",
+        "requirement": "Audit every lifetime/resource guard and dependent lookup/enumeration/reconciliation, indexes/query plans, memory, locks, concurrency, migration and retention",
+        "status": "PENDING"
+      },
+      {
+        "id": "SDK4-STORAGE-001.B",
+        "requirement": "Configurable budgets without arbitrary mandatory lifetime record ceilings; preserve bounded per-operation work",
+        "status": "PENDING"
+      },
+      {
+        "id": "SDK4-STORAGE-001.C",
+        "requirement": "Indexed deterministic bounded keyset pages; avoid routine full historical scans/materialization",
+        "status": "PENDING"
+      },
+      {
+        "id": "SDK4-STORAGE-001.D",
+        "requirement": "Durable restartable bounded reconciliation with complete exact history and no starvation",
+        "status": "PENDING"
+      },
+      {
+        "id": "SDK4-STORAGE-001.E",
+        "requirement": "Retain permanent ownership, allocation/deposit/withdrawal identities, duplicate prevention, submission and audit evidence; qualify archives or explicitly disposition incomplete archival",
+        "status": "PENDING"
+      },
+      {
+        "id": "SDK4-STORAGE-001.F",
+        "requirement": "Storage size/count/free capacity/backlog/latency/resource/failure monitoring with configurable warning and critical thresholds and controlled exhaustion",
+        "status": "PENDING"
+      },
+      {
+        "id": "SDK4-STORAGE-001.G",
+        "requirement": "Replaceable backend contracts, SQLite default, no new mandatory dependency or backend",
+        "status": "PENDING"
+      },
+      {
+        "id": "SDK4-STORAGE-001.H",
+        "requirement": "Synthetic workflow capacity qualification at100000,250000,1000000 and multiple millions where practical; throughput,lookup,ownership,duplicates,retrieval,pages,reconciliation,concurrency,memory,growth,restart/exhaustion and exact finances",
+        "status": "PENDING"
+      },
+      {
+        "id": "SDK4-STORAGE-001.I",
+        "requirement": "Explicit versioned migration; financial identity/accounting preservation; interrupted/failed migration recovery",
+        "status": "PENDING"
+      },
+      {
+        "id": "SDK4-STORAGE-001.J",
+        "requirement": "Preserve byte/weight/fee-size/cost distinctions and44a2deb regression/evidence; restricted build, Core and historical integrity",
+        "status": "PENDING"
+      },
+      {
+        "id": "SDK4-STORAGE-001.K",
+        "requirement": "Coherent audited correction commits, source/wheel/adjacent regression, authoritative push/equality; no SDK5 or releases",
+        "status": "PENDING"
+      }
+    ],
+    "foundation": {
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
+      "schema_version": 9,
+      "source_tests": 154,
+      "installed_tests": 154,
+      "wheel_inventory_count": 46,
+      "full_correction_status": "OPEN",
+      "remaining": "SDK4_STORAGE_CONTINUATION_DESIGN.md"
+    }
+  }
 }

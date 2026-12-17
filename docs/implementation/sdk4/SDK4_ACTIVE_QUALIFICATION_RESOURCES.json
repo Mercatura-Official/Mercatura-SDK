@@ -1,0 +1,15 @@
+{
+  "scope": "Only currently owned qualification jobs; verify PID start_ticks and executable before any cleanup",
+  "resources": [
+    {
+      "pid": 45158,
+      "script": "scripts/sdk4_storage_capacity_qualify.py",
+      "state": "D",
+      "start_ticks": 7460782,
+      "owned_fixture_files": [
+        "/tmp/sdk4-storage-capacity-yj3055co/exchange.sqlite",
+        "/tmp/sdk4-storage-capacity-yj3055co/exchange.sqlite-journal"
+      ]
+    }
+  ]
+}

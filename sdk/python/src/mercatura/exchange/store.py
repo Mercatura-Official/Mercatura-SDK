@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 """Versioned exchange records, deliberately separate from customer trading ledgers."""
 from contextlib import contextmanager
+from dataclasses import dataclass
+import shutil
 import hashlib
 import json
 import os
@@ -15,7 +17,49 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=8
+SCHEMA_VERSION=9
+
+
+@dataclass(frozen=True)
+class StoragePolicy:
+    """Local operational budgets; no default lifetime record or database-size ceiling.
+
+    Legacy materializing queries fail rather than silently truncate. Use keyset pages
+    for historical export. Optional record quotas are operator-owned capacity policy.
+    """
+    page_size: int=256
+    maximum_page_size: int=4096
+    maximum_materialized: int=4096
+    maximum_pending_events: int=4096
+    maximum_batch_queue: int=4096
+    maximum_database_bytes: int|None=None
+    minimum_free_bytes: int=67108864
+    warning_used_percent: int=80
+    critical_used_percent: int=95
+    busy_timeout_ms: int=5000
+    cache_kib: int=8192
+    maximum_instances: int=1000
+    maximum_nodes_per_instance: int=100
+    maximum_wallets_per_instance: int=1000
+    maximum_consumers_per_instance: int=1000
+    record_quotas: tuple=()
+
+    def __post_init__(self):
+        for value in (self.page_size,self.maximum_page_size,self.maximum_materialized,self.maximum_pending_events,self.maximum_batch_queue,self.maximum_instances,self.maximum_nodes_per_instance,self.maximum_wallets_per_instance,self.maximum_consumers_per_instance):
+            if type(value) is not int or not 1<=value<=65536:raise ValidationError(4005)
+        if self.page_size>self.maximum_page_size:raise ValidationError(4005)
+        if self.maximum_database_bytes is not None and (type(self.maximum_database_bytes) is not int or not 1048576<=self.maximum_database_bytes<=2**63-1):raise ValidationError(4005)
+        if type(self.minimum_free_bytes) is not int or self.minimum_free_bytes<0:raise ValidationError(4005)
+        if not (type(self.warning_used_percent) is int and type(self.critical_used_percent) is int and 0<self.warning_used_percent<self.critical_used_percent<=100):raise ValidationError(4005)
+        if type(self.busy_timeout_ms) is not int or not 0<=self.busy_timeout_ms<=60000:raise ValidationError(4005)
+        if type(self.cache_kib) is not int or not 256<=self.cache_kib<=1048576:raise ValidationError(4005)
+        if type(self.record_quotas) is not tuple:raise ValidationError(4005)
+        seen=set()
+        for entry in self.record_quotas:
+            if type(entry) is not tuple or len(entry)!=2:raise ValidationError(4005)
+            name,limit=entry
+            if name not in ('ex_operations','ex_allocations','ex_allocation_requests','ex_deposits','ex_financial_ops') or name in seen or type(limit) is not int or limit<1:raise ValidationError(4005)
+            seen.add(name)
 
 
 class ExchangeStore(Protocol):
@@ -78,6 +122,9 @@ class ExchangeStore(Protocol):
     def subscribe_accounting(self,instance,consumer):...
     def accounting_events(self,instance,consumer,limit=100):...
     def acknowledge_accounting(self,instance,consumer,event):...
+    def storage_status(self):...
+    def page(self,kind,instance,alias=None,*,after=None,limit=None):...
+    def financial_operation(self,instance,operation):...
     def close(self):...
 
 
@@ -119,13 +166,37 @@ class SQLiteExchangeStore:
         'CREATE TABLE ex_input_reservations (genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, instance TEXT NOT NULL, operation TEXT NOT NULL, PRIMARY KEY(genesis,txid,vout), FOREIGN KEY(instance,operation) REFERENCES ex_withdrawals(instance,operation))',
         'CREATE TABLE ex_withdrawal_history (sequence INTEGER PRIMARY KEY, instance TEXT NOT NULL, operation TEXT NOT NULL, previous TEXT, current TEXT NOT NULL, timestamp INTEGER NOT NULL, FOREIGN KEY(instance,operation) REFERENCES ex_withdrawals(instance,operation))',
     )
-    _schema=_schema_v7+(
+    _schema_v8=_schema_v7+(
         'CREATE TABLE ex_batch_members (instance TEXT NOT NULL, operation TEXT NOT NULL, batch TEXT NOT NULL, PRIMARY KEY(instance,operation), FOREIGN KEY(instance,operation) REFERENCES ex_withdrawals(instance,operation), FOREIGN KEY(instance,batch) REFERENCES ex_withdrawals(instance,operation))',
         'CREATE TABLE ex_batch_queue (instance TEXT NOT NULL, operation TEXT NOT NULL, priority INTEGER NOT NULL, created INTEGER NOT NULL, PRIMARY KEY(instance,operation), FOREIGN KEY(instance,operation) REFERENCES ex_withdrawals(instance,operation))',
         'CREATE TABLE ex_batch_policy (instance TEXT PRIMARY KEY REFERENCES ex_instances(id), policy TEXT NOT NULL)',
         'CREATE TABLE ex_batch_selection (instance TEXT NOT NULL, batch TEXT NOT NULL, evidence TEXT NOT NULL, PRIMARY KEY(instance,batch), FOREIGN KEY(instance,batch) REFERENCES ex_withdrawals(instance,operation))',
     )
-    def __init__(self,path):
+    _schema=_schema_v8+(
+        'CREATE TABLE ex_storage_counts (name TEXT PRIMARY KEY, records INTEGER NOT NULL CHECK(records>=0))',
+    )
+    _indexes=(
+        'CREATE INDEX ex_allocation_pool ON ex_allocations(instance,alias,policy,state,id) WHERE customer IS NULL',
+        'CREATE INDEX ex_allocation_wallet ON ex_allocations(instance,alias,id)',
+        'CREATE INDEX ex_deposit_wallet ON ex_deposits(instance,alias,txid,vout)',
+        'CREATE INDEX ex_financial_wallet ON ex_financial_ops(instance,alias,id)',
+        'CREATE INDEX ex_financial_state ON ex_financial_ops(instance,alias,state,id)',
+        'CREATE INDEX ex_financial_txid ON ex_financial_ops(instance,alias,txid)',
+        'CREATE INDEX ex_pending_global ON ex_deposit_events(acknowledged,instance)',
+        'CREATE INDEX ex_pending_events ON ex_deposit_events(instance,acknowledged)',
+        'CREATE INDEX ex_event_instance ON ex_deposit_events(instance)',
+        'CREATE INDEX ex_delivery_event ON ex_event_delivery(instance,event,acknowledged)',
+        'CREATE INDEX ex_history_operation ON ex_history(instance,operation,sequence)',
+        'CREATE INDEX ex_withdrawal_history_operation ON ex_withdrawal_history(instance,operation,sequence)',
+        'CREATE INDEX ex_batch_container ON ex_batch_members(instance,batch,operation)',
+        'CREATE INDEX ex_reserved_funds ON ex_withdrawals(instance,reserved_units) WHERE reserved_units>0',
+        'CREATE INDEX ex_credit_operation ON ex_credit_requests(instance,operation)',
+    )
+
+    def __init__(self,path,*,policy=None):
+        self.policy=StoragePolicy() if policy is None else policy
+        if type(self.policy) is not StoragePolicy:raise ValidationError(4005)
+        self._failures=0;self._transactions=0;self._last_seconds=0;self._maximum_seconds=0
         self._lock=threading.RLock();self._closed=False;self._db=None
         try:
             path=Path(path).absolute();parent=path.parent;meta=parent.lstat()
@@ -140,14 +211,17 @@ class SQLiteExchangeStore:
                 fd=os.open(parent,os.O_RDONLY)
                 try:os.fsync(fd)
                 finally:os.close(fd)
-            self._db=sqlite3.connect(path,timeout=5,check_same_thread=False)
+            self._path=path
+            self._db=sqlite3.connect(path,timeout=self.policy.busy_timeout_ms/1000,check_same_thread=False)
+            self._db.execute('PRAGMA cache_size=-'+str(self.policy.cache_kib))
+            self._db.execute('PRAGMA temp_store=FILE')
             self._db.execute('PRAGMA trusted_schema=OFF');self._db.execute('PRAGMA foreign_keys=ON')
             self._db.execute('PRAGMA synchronous=FULL')
             with self._atomic() as db:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -181,11 +255,36 @@ class SQLiteExchangeStore:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v7}:raise CompatibilityError(5009)
                     for statement in self._schema[len(self._schema_v7):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==8:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v8}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v8):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
                 actual=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
                 if actual!={statement.split()[2]:statement for statement in self._schema}:raise CompatibilityError(5009)
-            self._db.execute('PRAGMA journal_mode=DELETE');self._db.execute('PRAGMA max_page_count=262144')
+                for statement in self._indexes:
+                    name=statement.split()[2]
+                    old=db.execute("SELECT sql FROM sqlite_master WHERE type='index' AND name=?",(name,)).fetchone()
+                    if old is None:db.execute(statement)
+                    elif old!=(statement,):raise CompatibilityError(5009)
+                for statement in self._schema_v8:
+                    name=statement.split()[2]
+                    if version<SCHEMA_VERSION:
+                        db.execute('INSERT INTO ex_storage_counts VALUES (?,(SELECT count(*) FROM '+name+'))',(name,))
+                    elif db.execute('SELECT 1 FROM ex_storage_counts WHERE name=?',(name,)).fetchone() is None:raise CompatibilityError(5009)
+                    for action,delta in (('INSERT','+1'),('DELETE','-1')):
+                        trigger='ex_count_'+name+'_'+action.lower()
+                        sql='CREATE TRIGGER '+trigger+' AFTER '+action+' ON '+name+" BEGIN UPDATE ex_storage_counts SET records=records"+delta+" WHERE name='"+name+"'; END"
+                        old=db.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND name=?",(trigger,)).fetchone()
+                        if old is None:db.execute(sql)
+                        elif old!=(sql,):raise CompatibilityError(5009)
+            self._db.execute('PRAGMA journal_mode=DELETE')
+            size=self._db.execute('PRAGMA page_size').fetchone()[0]
+            pages=self._db.execute('PRAGMA page_count').fetchone()[0]
+            maximum=4294967294 if self.policy.maximum_database_bytes is None else min(4294967294,self.policy.maximum_database_bytes//size)
+            if pages>maximum:raise ResourceError(9011)
+            self._db.execute('PRAGMA max_page_count='+str(maximum))
         except Exception as error:
             if self._db is not None:self._db.close()
             self._closed=True
@@ -196,11 +295,115 @@ class SQLiteExchangeStore:
     def _atomic(self):
         with self._lock:
             if self._closed:raise ResourceError(9011)
+            started=time.monotonic()
             try:
+                if shutil.disk_usage(self._path.parent).free<self.policy.minimum_free_bytes:
+                    self._failures+=1
+                    raise ResourceError(9011)
                 with self._db:
                     self._db.execute('BEGIN IMMEDIATE')
                     yield self._db
-            except sqlite3.Error:raise ResourceError(9011) from None
+            except sqlite3.Error:
+                self._failures+=1
+                raise ResourceError(9011) from None
+            finally:
+                self._last_seconds=time.monotonic()-started;self._transactions+=1
+                self._maximum_seconds=max(self._maximum_seconds,self._last_seconds)
+
+    @contextmanager
+    def _read(self):
+        """Short read transaction; never upgrade to a write or hold across pages."""
+        with self._lock:
+            if self._closed:raise ResourceError(9011)
+            started=time.monotonic()
+            try:
+                with self._db:
+                    self._db.execute('BEGIN')
+                    yield self._db
+            except sqlite3.Error:
+                self._failures+=1
+                raise ResourceError(9011) from None
+            finally:
+                self._last_seconds=time.monotonic()-started;self._transactions+=1
+                self._maximum_seconds=max(self._maximum_seconds,self._last_seconds)
+
+    def _capacity(self,db,table):
+        limit=dict(self.policy.record_quotas).get(table)
+        if limit is not None and db.execute('SELECT records FROM ex_storage_counts WHERE name=?',(table,)).fetchone()[0]>=limit:
+            self._failures+=1
+            raise ResourceError(9011)
+        if shutil.disk_usage(self._path.parent).free<self.policy.minimum_free_bytes:
+            self._failures+=1
+            raise ResourceError(9011)
+
+    def storage_status(self):
+        """No secrets/identifiers; counts are transactional, latencies connection-local.
+
+        Filesystem availability is advisory: another process can consume it later.
+        SQLite FULL/IOERR still causes transaction rollback and a sanitized failure.
+        """
+        with self._read() as db:
+            page_size=db.execute('PRAGMA page_size').fetchone()[0]
+            pages=db.execute('PRAGMA page_count').fetchone()[0]
+            free_pages=db.execute('PRAGMA freelist_count').fetchone()[0]
+            maximum_pages=db.execute('PRAGMA max_page_count').fetchone()[0]
+            counts=dict(db.execute('SELECT name,records FROM ex_storage_counts ORDER BY name'))
+            pending=db.execute('SELECT count(*) FROM ex_deposit_events WHERE acknowledged=0').fetchone()[0]
+            backlog=dict(db.execute("SELECT status,count(*) FROM ex_monitors GROUP BY status"))
+        disk=shutil.disk_usage(self._path.parent)
+        allocated=pages*page_size
+        percent=100*allocated//self.policy.maximum_database_bytes if self.policy.maximum_database_bytes else 100*(disk.total-disk.free)//disk.total
+        quota_utilization={name:100*counts[name]//limit for name,limit in self.policy.record_quotas}
+        utilization=max([percent,*quota_utilization.values()])
+        status='CRITICAL' if utilization>=self.policy.critical_used_percent or disk.free<self.policy.minimum_free_bytes else ('WARNING' if utilization>=self.policy.warning_used_percent else 'OK')
+        return dict(schema_version=SCHEMA_VERSION,status=status,database_bytes=allocated,free_database_bytes=free_pages*page_size,
+            filesystem_free_bytes=disk.free,configured_maximum_bytes=self.policy.maximum_database_bytes,
+            sqlite_maximum_bytes=maximum_pages*page_size,used_percent=percent,record_counts=counts,record_quota_used_percent=quota_utilization,
+            unacknowledged_events=pending,monitor_backlog=backlog,failed_transactions=self._failures,
+            transactions=self._transactions,last_transaction_seconds=self._last_seconds,maximum_transaction_seconds=self._maximum_seconds,
+            page_size=self.policy.page_size,maximum_page_size=self.policy.maximum_page_size,
+            maximum_materialized=self.policy.maximum_materialized,cache_kib=self.policy.cache_kib,
+            archival='RETAIN_ALL; no deletion, pruning or completed archive backend')
+
+    def page(self,kind,instance,alias=None,*,after=None,limit=None):
+        """Indexed keyset page. Last row's cursor resumes without OFFSET.
+
+        Each page is a separate read snapshot. Financial reconciliation must use a
+        durable generation/revision protocol; this export primitive alone does not
+        certify a consistent multi-page financial snapshot. Concurrent inserts with
+        earlier keys appear on a subsequent complete scan, not necessarily this scan.
+        """
+        identifier(instance)
+        if alias is not None:identifier(alias)
+        limit=self.policy.page_size if limit is None else limit
+        if type(limit) is not int or not 1<=limit<=self.policy.maximum_page_size:raise ValidationError(4005)
+        definitions={
+            'operations':('ex_operations',('id',),'id,node,kind,details,state,owner',None),
+            'allocations':('ex_allocations',('id',),'id,alias,customer,policy,label,state,genesis,script,address,groups,backup','alias'),
+            'deposits':('ex_deposits',('txid','vout'),'txid,vout,genesis,alias,allocation,units,coinbase,observation','alias'),
+            'financial_operations':('ex_financial_ops',('id',),'id,alias,kind,details,state,receipt,txid,network_fee,customer_charge','alias'),
+        }
+        if kind not in definitions:raise ValidationError(4005)
+        table,keys,columns,wallet_column=definitions[kind]
+        if wallet_column is not None and alias is None:raise ValidationError(4005)
+        if wallet_column is None and alias is not None:raise ValidationError(4005)
+        sql='SELECT '+columns+' FROM '+table+' WHERE instance=?';params=[instance]
+        if wallet_column:sql+=' AND '+wallet_column+'=?';params.append(alias)
+        if after is not None:
+            if type(after) is not tuple or len(after)!=len(keys):raise ValidationError(4005)
+            if type(after[0]) is not str or len(after[0])>128:raise ValidationError(4005)
+            if len(keys)==2 and (type(after[1]) is not int or after[1]<0):raise ValidationError(4005)
+            sql+=' AND ('+','.join(keys)+')>('+','.join('?' for _ in keys)+')';params.extend(after)
+        sql+=' ORDER BY '+','.join(keys)+' LIMIT ?';params.append(limit)
+        with self._read() as db:
+            result=[]
+            for row in db.execute(sql,params):
+                value=dict(zip(columns.split(','),row));value['cursor']=tuple(value[key] for key in keys)
+                result.append(value)
+            return tuple(result)
+
+    def financial_operation(self,instance,operation):
+        with self._read() as db:return self._financial_row(db,instance,operation)
 
     def bind_instance(self,identity):
         if type(identity) is not ExchangeIdentity:raise ValidationError(4005)
@@ -208,7 +411,7 @@ class SQLiteExchangeStore:
         with self._atomic() as db:
             row=db.execute('SELECT identity FROM ex_instances WHERE id=?',(identity.instance_id,)).fetchone()
             if row and row[0]!=payload:raise CompatibilityError(5001)
-            if row is None and db.execute('SELECT count(*) FROM ex_instances').fetchone()[0]>=1000:raise ResourceError(9011)
+            if row is None and db.execute('SELECT count(*) FROM ex_instances').fetchone()[0]>=self.policy.maximum_instances:raise ResourceError(9011)
             db.execute('INSERT OR IGNORE INTO ex_instances VALUES (?,?)',(identity.instance_id,payload))
 
     def bind_node(self,instance_id,node_id,endpoint):
@@ -222,7 +425,7 @@ class SQLiteExchangeStore:
             if instance is None or instance[0]!=canonical(endpoint['scope']):raise CompatibilityError(5001)
             row=db.execute('SELECT endpoint FROM ex_nodes WHERE instance=? AND node=?',(instance_id,node_id)).fetchone()
             if row and row[0]!=payload:raise CompatibilityError(5001)
-            if row is None and db.execute('SELECT count(*) FROM ex_nodes WHERE instance=?',(instance_id,)).fetchone()[0]>=100:raise ResourceError(9011)
+            if row is None and db.execute('SELECT count(*) FROM ex_nodes WHERE instance=?',(instance_id,)).fetchone()[0]>=self.policy.maximum_nodes_per_instance:raise ResourceError(9011)
             db.execute('INSERT OR IGNORE INTO ex_nodes VALUES (?,?,?)',(instance_id,node_id,payload))
 
     def record_operation(self,instance_id,node_id,operation_id,kind,details):
@@ -234,13 +437,13 @@ class SQLiteExchangeStore:
             if row:
                 if row[1]!=node_id or row[2]!=kind or row[4]!=payload:raise FinancialSafetyError(8009)
                 return Operation.from_row(row)
-            if db.execute('SELECT count(*) FROM ex_operations WHERE instance=?',(instance_id,)).fetchone()[0]>=100000:raise ResourceError(9011)
+            self._capacity(db,'ex_operations')
             db.execute("INSERT INTO ex_operations VALUES (?,?,?,?,?,'REQUESTED',NULL)",(instance_id,operation_id,node_id,kind,payload))
             db.execute("INSERT INTO ex_history(instance,operation,previous,current,timestamp) VALUES (?,?,NULL,'REQUESTED',?)",(instance_id,operation_id,int(time.time())))
             return Operation(operation_id,node_id,kind,'REQUESTED',Operation.from_row((operation_id,node_id,kind,'REQUESTED',payload)).details)
 
     def operation(self,instance_id,operation_id):
-        with self._atomic() as db:
+        with self._read() as db:
             row=db.execute('SELECT id,node,kind,state,details FROM ex_operations WHERE instance=? AND id=?',(instance_id,operation_id)).fetchone()
             return None if row is None else Operation.from_row(row)
 
@@ -262,7 +465,7 @@ class SQLiteExchangeStore:
     def complete_local(self,instance_id,claim):self._finish(instance_id,claim,'COMPLETED')
 
     def history(self,instance_id,operation_id):
-        with self._atomic() as db:return tuple(db.execute('SELECT previous,current,timestamp FROM ex_history WHERE instance=? AND operation=? ORDER BY sequence',(instance_id,operation_id)))
+        with self._read() as db:return tuple(db.execute('SELECT previous,current,timestamp FROM ex_history WHERE instance=? AND operation=? ORDER BY sequence',(instance_id,operation_id)))
 
     def bind_wallet(self,instance_id,alias,node_id,wallet,anchor,roles,custody):
         for value in (instance_id,alias,node_id):identifier(value)
@@ -279,12 +482,12 @@ class SQLiteExchangeStore:
             if existing is not None:
                 if existing!=expected:raise FinancialSafetyError(8009)
                 return
-            if db.execute('SELECT count(*) FROM ex_wallets WHERE instance=?',(instance_id,)).fetchone()[0]>=1000:raise ResourceError(9011)
+            if db.execute('SELECT count(*) FROM ex_wallets WHERE instance=?',(instance_id,)).fetchone()[0]>=self.policy.maximum_wallets_per_instance:raise ResourceError(9011)
             try:db.execute('INSERT INTO ex_wallets VALUES (?,?,?,?,?,?,?,?,NULL)',(instance_id,alias,*expected))
             except sqlite3.IntegrityError:raise FinancialSafetyError(8009) from None
 
     def wallets(self,instance_id,alias=None):
-        with self._atomic() as db:
+        with self._read() as db:
             sql='SELECT alias,node,wallet,anchor,roles,custody,backup FROM ex_wallets WHERE instance=?'
             params=[instance_id]
             if alias is not None:sql+=' AND alias=?';params.append(alias)
@@ -305,7 +508,7 @@ class SQLiteExchangeStore:
         return result
 
     def allocation(self,instance,request):
-        with self._atomic() as db:
+        with self._read() as db:
             row=db.execute('SELECT target FROM ex_allocation_requests WHERE instance=? AND id=?',(instance,request)).fetchone()
             return None if row is None or row[0] is None else self._allocation_row(db,instance,row[0])
 
@@ -316,7 +519,7 @@ class SQLiteExchangeStore:
             if old is not None:
                 if old!=(payload,None):raise FinancialSafetyError(8009)
                 return
-            if db.execute('SELECT count(*) FROM ex_allocation_requests WHERE instance=?',(instance,)).fetchone()[0]>=200000:raise ResourceError(9011)
+            self._capacity(db,'ex_allocation_requests')
             db.execute('INSERT INTO ex_allocation_requests VALUES (?,?,?,NULL)',(instance,request,payload))
 
     def reserve_allocation(self,instance,request,details,label):
@@ -328,7 +531,7 @@ class SQLiteExchangeStore:
                 return self._allocation_row(db,instance,prior[1]),False
             wallet=db.execute('SELECT node FROM ex_wallets WHERE instance=? AND alias=?',(instance,alias)).fetchone()
             if wallet is None or wallet[0]!=details['node']:raise CompatibilityError(5001)
-            if db.execute('SELECT count(*) FROM ex_allocation_requests WHERE instance=?',(instance,)).fetchone()[0]>=200000:raise ResourceError(9011)
+            self._capacity(db,'ex_allocation_requests')
             current=None
             if customer is not None:
                 previous=db.execute('SELECT allocation FROM ex_customer_addresses WHERE instance=? AND customer=?',(instance,customer)).fetchone()
@@ -345,7 +548,7 @@ class SQLiteExchangeStore:
                 if customer is None:raise ValidationError(4005)
                 if db.execute('UPDATE ex_allocations SET customer=? WHERE instance=? AND id=? AND customer IS NULL',(customer,instance,target)).rowcount!=1:raise FinancialSafetyError(8009)
             else:
-                if db.execute('SELECT count(*) FROM ex_allocations WHERE instance=?',(instance,)).fetchone()[0]>=100000:raise ResourceError(9011)
+                self._capacity(db,'ex_allocations')
                 scope=db.execute('SELECT identity FROM ex_instances WHERE id=?',(instance,)).fetchone()
                 if scope is None:raise CompatibilityError(5001)
                 target=request;genesis=json.loads(scope[0])['genesis']
@@ -370,7 +573,7 @@ class SQLiteExchangeStore:
             if db.execute("UPDATE ex_allocations SET state='READY',backup=? WHERE instance=? AND id=? AND state='GENERATED'",(canonical(backup),instance,allocation)).rowcount!=1:raise FinancialSafetyError(8008)
 
     def customer_allocation(self,instance,customer):
-        with self._atomic() as db:
+        with self._read() as db:
             row=db.execute('SELECT allocation FROM ex_customer_addresses WHERE instance=? AND customer=?',(instance,customer)).fetchone()
             return None if row is None else self._allocation_row(db,instance,row[0])
 
@@ -384,8 +587,10 @@ class SQLiteExchangeStore:
             db.execute('UPDATE ex_allocations SET backup=? WHERE instance=? AND id=?',(canonical(plan),instance,allocation))
 
     def assigned_scripts(self,instance,alias):
-        with self._atomic() as db:
-            return tuple(dict(id=r[0],customer=r[1],script=r[2],state=r[3]) for r in db.execute('SELECT id,customer,script,state FROM ex_allocations WHERE instance=? AND alias=? AND customer IS NOT NULL AND script IS NOT NULL ORDER BY id',(instance,alias)))
+        with self._read() as db:
+            rows=db.execute('SELECT id,customer,script,state FROM ex_allocations WHERE instance=? AND alias=? AND customer IS NOT NULL AND script IS NOT NULL ORDER BY id LIMIT ?',(instance,alias,self.policy.maximum_materialized+1)).fetchall()
+            if len(rows)>self.policy.maximum_materialized:raise ResourceError(9011)
+            return tuple(dict(id=r[0],customer=r[1],script=r[2],state=r[3]) for r in rows)
 
     def bind_monitor(self,instance,alias,policy):
         payload=canonical(policy)
@@ -395,7 +600,7 @@ class SQLiteExchangeStore:
             db.execute("INSERT OR IGNORE INTO ex_monitors VALUES (?,?,?,'RECONCILING',NULL,NULL,'')",(instance,alias,payload))
 
     def monitor(self,instance,alias):
-        with self._atomic() as db:
+        with self._read() as db:
             row=db.execute('SELECT status,tip,scan_digest,scan_after FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()
             if row is None:raise CompatibilityError(5009)
             return dict(zip(('status','tip','scan_digest','scan_after'),row))
@@ -422,21 +627,21 @@ class SQLiteExchangeStore:
                 if prior[5]==payload:return
                 db.execute('UPDATE ex_deposits SET observation=? WHERE genesis=? AND txid=? AND vout=?',(payload,genesis,txid,vout));kind='DEPOSIT_STATUS_CHANGED'
             else:
-                if db.execute('SELECT count(*) FROM ex_deposits WHERE instance=?',(instance,)).fetchone()[0]>=100000:raise ResourceError(9011)
+                self._capacity(db,'ex_deposits')
                 db.execute('INSERT INTO ex_deposits VALUES (?,?,?,?,?,?,?,?,?)',(instance,genesis,txid,vout,alias,allocation,units,int(coinbase),payload));kind='DEPOSIT_DETECTED'
-            if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=4096:raise ResourceError(9011)
+            if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=self.policy.maximum_pending_events:raise ResourceError(9011)
             event=dict(genesis=genesis,txid=txid,vout=vout,allocation=allocation,customer=owner['customer'],units=units,coinbase=coinbase,observation=observation)
             db.execute('INSERT INTO ex_deposit_events(id,instance,genesis,txid,vout,kind,payload) VALUES (?,?,?,?,?,?,?)',(uuid.uuid4().hex,instance,genesis,txid,vout,kind,canonical(event)))
 
     def deposits(self,instance,alias,txid=None):
-        with self._atomic() as db:
-            rows=db.execute('SELECT genesis,txid,vout,allocation,units,coinbase,observation FROM ex_deposits WHERE instance=? AND alias=?'+(' AND txid=?' if txid is not None else '')+' ORDER BY txid,vout LIMIT 100001',(instance,alias,*(() if txid is None else (txid,)))).fetchall()
-            if len(rows)>100000:raise ResourceError(9011)
+        with self._read() as db:
+            rows=db.execute('SELECT genesis,txid,vout,allocation,units,coinbase,observation FROM ex_deposits WHERE instance=? AND alias=?'+(' AND txid=?' if txid is not None else '')+' ORDER BY txid,vout LIMIT ?',(instance,alias,*(() if txid is None else (txid,)),self.policy.maximum_materialized+1)).fetchall()
+            if len(rows)>self.policy.maximum_materialized:raise ResourceError(9011)
             return tuple(dict(genesis=r[0],txid=r[1],vout=r[2],allocation=r[3],units=r[4],coinbase=bool(r[5]),observation=json.loads(r[6])) for r in rows)
 
     def deposit_events(self,instance,limit=100):
         if type(limit) is not int or not 1<=limit<=1000:raise ValidationError(4005)
-        with self._atomic() as db:
+        with self._read() as db:
             return tuple(dict(event_id=r[0],kind=r[1],payload=json.loads(r[2])) for r in db.execute('SELECT id,kind,payload FROM ex_deposit_events WHERE instance=? AND acknowledged=0 ORDER BY rowid LIMIT ?',(instance,limit)))
 
     def bind_settlement_policy(self,instance,alias,policy):
@@ -454,7 +659,7 @@ class SQLiteExchangeStore:
         payload=canonical(evaluation)
         if old and old[0]==payload:
             db.execute('UPDATE ex_settlements SET tip=? WHERE instance=? AND genesis=? AND txid=? AND vout=?',(tip,instance,genesis,txid,vout));return
-        if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=4096:raise ResourceError(9011)
+        if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=self.policy.maximum_pending_events:raise ResourceError(9011)
         db.execute('INSERT INTO ex_settlements VALUES (?,?,?,?,?,?) ON CONFLICT(instance,genesis,txid,vout) DO UPDATE SET evaluation=excluded.evaluation,tip=excluded.tip',(instance,genesis,txid,vout,payload,tip))
         kind='DEPOSIT_ELIGIBILITY_REVOKED' if old and json.loads(old[0])['eligible'] and not evaluation['eligible'] else 'DEPOSIT_ELIGIBILITY_CHANGED'
         db.execute('INSERT INTO ex_deposit_events(id,instance,genesis,txid,vout,kind,payload) VALUES (?,?,?,?,?,?,?)',(uuid.uuid4().hex,instance,genesis,txid,vout,kind,payload))
@@ -467,8 +672,9 @@ class SQLiteExchangeStore:
             for evaluation in evaluations:self._settlement(db,instance,alias,evaluation,tip)
 
     def settlements(self,instance,alias):
-        with self._atomic() as db:
-            rows=db.execute('SELECT s.evaluation,s.tip FROM ex_settlements s JOIN ex_deposits d ON s.instance=d.instance AND s.genesis=d.genesis AND s.txid=d.txid AND s.vout=d.vout WHERE s.instance=? AND d.alias=? ORDER BY s.txid,s.vout',(instance,alias)).fetchall()
+        with self._read() as db:
+            rows=db.execute('SELECT s.evaluation,s.tip FROM ex_settlements s JOIN ex_deposits d ON s.instance=d.instance AND s.genesis=d.genesis AND s.txid=d.txid AND s.vout=d.vout WHERE s.instance=? AND d.alias=? ORDER BY s.txid,s.vout LIMIT ?',(instance,alias,self.policy.maximum_materialized+1)).fetchall()
+            if len(rows)>self.policy.maximum_materialized:raise ResourceError(9011)
             monitor=db.execute('SELECT status FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()
             values=[]
             for row in rows:
@@ -493,8 +699,10 @@ class SQLiteExchangeStore:
         return dict(operation_id=row[0],alias=row[1],kind=row[2],details=json.loads(row[3]),state=row[4],receipt=None if row[5] is None else json.loads(row[5]),txid=row[6],network_fee=row[7],customer_charge=row[8])
 
     def financial_operations(self,instance,alias):
-        with self._atomic() as db:
-            return tuple(self._financial_row(db,instance,row[0]) for row in db.execute('SELECT id FROM ex_financial_ops WHERE instance=? AND alias=? ORDER BY id',(instance,alias)).fetchall())
+        with self._read() as db:
+            rows=db.execute('SELECT id FROM ex_financial_ops WHERE instance=? AND alias=? ORDER BY id LIMIT ?',(instance,alias,self.policy.maximum_materialized+1)).fetchall()
+            if len(rows)>self.policy.maximum_materialized:raise ResourceError(9011)
+            return tuple(self._financial_row(db,instance,row[0]) for row in rows)
 
     def record_financial_operation(self,instance,alias,operation,kind,details,customer_charge=0):
         identifier(operation);payload=canonical(details)
@@ -505,7 +713,7 @@ class SQLiteExchangeStore:
                 if old['alias']!=alias or old['kind']!=kind or canonical(old['details'])!=payload or old['customer_charge']!=customer_charge:raise FinancialSafetyError(8009)
                 return old
             if db.execute('SELECT 1 FROM ex_credit_aliases WHERE instance=? AND id=?',(instance,operation)).fetchone():raise FinancialSafetyError(8009)
-            if db.execute('SELECT count(*) FROM ex_financial_ops WHERE instance=?',(instance,)).fetchone()[0]>=100000:raise ResourceError(9011)
+            self._capacity(db,'ex_financial_ops')
             db.execute("INSERT INTO ex_financial_ops(instance,id,alias,kind,details,state,customer_charge) VALUES (?,?,?,?,?,'PENDING',?)",(instance,operation,alias,kind,payload,customer_charge))
             return self._financial_row(db,instance,operation)
 
@@ -528,8 +736,8 @@ class SQLiteExchangeStore:
             monitor=db.execute('SELECT status FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()
             gate=db.execute('SELECT status FROM ex_accounting_gates WHERE instance=? AND alias=?',(instance,alias)).fetchone()
             if not policy or json.loads(policy[0]).get('eligible') is not True or monitor!=('READY',) or gate!=('READY',):raise FinancialSafetyError(8011)
-            if db.execute('SELECT count(*) FROM ex_financial_ops WHERE instance=?',(instance,)).fetchone()[0]>=100000:raise ResourceError(9011)
-            if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=4096:raise ResourceError(9011)
+            self._capacity(db,'ex_financial_ops')
+            if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=self.policy.maximum_pending_events:raise ResourceError(9011)
             db.execute("INSERT INTO ex_financial_ops(instance,id,alias,kind,details,state) VALUES (?,?,?,'DEPOSIT_CREDIT',?,'PENDING')",(instance,operation,alias,canonical(details)))
             db.execute('INSERT INTO ex_credit_requests VALUES (?,?,?,?,?)',(instance,genesis,txid,vout,operation))
             db.execute('INSERT INTO ex_credit_aliases VALUES (?,?,?)',(instance,operation,operation))
@@ -582,7 +790,7 @@ class SQLiteExchangeStore:
         identifier(consumer)
         with self._atomic() as db:
             if db.execute('SELECT 1 FROM ex_event_consumers WHERE instance=? AND id=?',(instance,consumer)).fetchone():return
-            if db.execute('SELECT count(*) FROM ex_event_consumers WHERE instance=?',(instance,)).fetchone()[0]>=1000:raise ResourceError(9011)
+            if db.execute('SELECT count(*) FROM ex_event_consumers WHERE instance=?',(instance,)).fetchone()[0]>=self.policy.maximum_consumers_per_instance:raise ResourceError(9011)
             db.execute('INSERT INTO ex_event_consumers VALUES (?,?)',(instance,consumer))
             db.execute('UPDATE ex_deposit_events SET acknowledged=0 WHERE instance=?',(instance,))
 
@@ -613,7 +821,7 @@ class SQLiteExchangeStore:
         return result
 
     def withdrawal(self,instance,operation):
-        with self._atomic() as db:return self._withdrawal_row(db,instance,operation)
+        with self._read() as db:return self._withdrawal_row(db,instance,operation)
 
     @staticmethod
     def _withdrawal_history(db,instance,operation,previous,current):
@@ -666,7 +874,7 @@ class SQLiteExchangeStore:
             points.add(point)
         with self._atomic() as db:
             row=self._withdrawal_row(db,instance,claim.operation_id);self._withdrawal_owner(row,claim,('CLAIMED',))
-            if db.execute('SELECT coalesce(sum(reserved_units),0) FROM ex_withdrawals WHERE instance=?',(instance,)).fetchone()[0]+required>aggregate_limit:raise FinancialSafetyError(8007)
+            if db.execute('SELECT coalesce(sum(reserved_units),0) FROM ex_withdrawals WHERE instance=? AND reserved_units>0',(instance,)).fetchone()[0]+required>aggregate_limit:raise FinancialSafetyError(8007)
             genesis=row['approved']['genesis'];selected=[];total=0;seen=set()
             for candidate in sorted(candidates,key=lambda c:(-c['units'],c['txid'],c['vout'])):
                 point=(candidate['txid'],candidate['vout'])
@@ -722,7 +930,7 @@ class SQLiteExchangeStore:
             db.execute('DELETE FROM ex_batch_members WHERE instance=? AND batch=?',(instance,claim.operation_id))
 
     def accounting_gate(self,instance,alias):
-        with self._atomic() as db:
+        with self._read() as db:
             row=db.execute('SELECT status,report FROM ex_accounting_gates WHERE instance=? AND alias=?',(instance,alias)).fetchone()
             return None if row is None else dict(status=row[0],report=json.loads(row[1]))
 
@@ -754,7 +962,7 @@ class SQLiteExchangeStore:
                 return
             if old is None or self._batch_policy_normalized(old[0])!=self._batch_policy_normalized(expected):raise FinancialSafetyError(8009)
             if db.execute("SELECT 1 FROM ex_withdrawals w JOIN ex_financial_ops f ON w.instance=f.instance AND w.operation=f.id WHERE w.instance=? AND f.kind='WITHDRAWAL_BATCH' AND w.state NOT IN ('CONFIRMED','CANCELLED') LIMIT 1",(instance,)).fetchone():raise FinancialSafetyError(8008)
-            if db.execute('SELECT count(*) FROM ex_operations WHERE instance=?',(instance,)).fetchone()[0]>=100000:raise ResourceError(9011)
+            self._capacity(db,'ex_operations')
             db.execute('UPDATE ex_batch_policy SET policy=? WHERE instance=?',(canonical(policy),instance))
             db.execute("INSERT INTO ex_operations(instance,id,node,kind,details,state) VALUES (?,?,?,'configuration',?,'COMPLETED')",(instance,operation,node,details))
             db.execute("INSERT INTO ex_history(instance,operation,previous,current,timestamp) VALUES (?,?,NULL,'COMPLETED',?)",(instance,operation,int(time.time())))
@@ -768,11 +976,11 @@ class SQLiteExchangeStore:
             if old:
                 if old[0]!=priority:raise FinancialSafetyError(8009)
                 return
-            if db.execute('SELECT count(*) FROM ex_batch_queue WHERE instance=?',(instance,)).fetchone()[0]>=4096:raise ResourceError(9011)
+            if db.execute('SELECT count(*) FROM ex_batch_queue WHERE instance=?',(instance,)).fetchone()[0]>=self.policy.maximum_batch_queue:raise ResourceError(9011)
             db.execute('INSERT INTO ex_batch_queue VALUES (?,?,?,?)',(instance,operation,priority,int(time.time())))
 
     def queued_batches(self,instance,alias):
-        with self._atomic() as db:
+        with self._read() as db:
             return tuple(dict(operation_id=r[0],priority=r[1],created=r[2]) for r in db.execute("SELECT q.operation,q.priority,q.created FROM ex_batch_queue q JOIN ex_withdrawals w ON q.instance=w.instance AND q.operation=w.operation JOIN ex_financial_ops f ON w.instance=f.instance AND w.operation=f.id WHERE q.instance=? AND f.alias=? AND w.state='AUTHORIZED' AND f.state='PENDING' ORDER BY q.priority DESC,q.created,q.operation LIMIT 4096",(instance,alias)))
 
     def create_batch(self,instance,batch,alias,details,approved,member_digests):
@@ -787,7 +995,7 @@ class SQLiteExchangeStore:
                 self._verify_batch_membership(db,instance,batch,approved)
                 return prior
             if self._financial_row(db,instance,batch) or db.execute('SELECT 1 FROM ex_credit_aliases WHERE instance=? AND id=?',(instance,batch)).fetchone():raise FinancialSafetyError(8009)
-            if db.execute('SELECT count(*) FROM ex_financial_ops WHERE instance=?',(instance,)).fetchone()[0]>=100000:raise ResourceError(9011)
+            self._capacity(db,'ex_financial_ops')
             for operation,digest in member_digests.items():
                 member=self._withdrawal_row(db,instance,operation);financial=self._financial_row(db,instance,operation)
                 if (member is None or member['state']!='AUTHORIZED' or 'members' in member['approved']
@@ -825,7 +1033,7 @@ class SQLiteExchangeStore:
         with self._atomic() as db:return self._verify_batch_membership(db,instance,batch,approved)
 
     def unreserved_candidates(self,genesis,candidates):
-        with self._atomic() as db:
+        with self._read() as db:
             return [c for c in candidates if not db.execute('SELECT 1 FROM ex_input_reservations WHERE genesis=? AND txid=? AND vout=?',(genesis,c['txid'],c['vout'])).fetchone()]
 
     def record_batch_selection(self,instance,batch,evidence):
@@ -834,17 +1042,17 @@ class SQLiteExchangeStore:
             db.execute('INSERT INTO ex_batch_selection VALUES (?,?,?) ON CONFLICT(instance,batch) DO UPDATE SET evidence=excluded.evidence',(instance,batch,payload))
 
     def member_batch(self,instance,operation):
-        with self._atomic() as db:
+        with self._read() as db:
             row=db.execute('SELECT batch FROM ex_batch_members WHERE instance=? AND operation=?',(instance,operation)).fetchone()
             return None if row is None else row[0]
 
     def batch_selection(self,instance,batch):
-        with self._atomic() as db:
+        with self._read() as db:
             row=db.execute('SELECT evidence FROM ex_batch_selection WHERE instance=? AND batch=?',(instance,batch)).fetchone()
             return None if row is None else json.loads(row[0])
 
     def batch_member_rows(self,instance,batch):
-        with self._atomic() as db:
+        with self._read() as db:
             return tuple(self._withdrawal_row(db,instance,r[0]) for r in db.execute('SELECT operation FROM ex_batch_members WHERE instance=? AND batch=? ORDER BY operation',(instance,batch)).fetchall())
 
     def _sync_batch_members(self,db,instance,batch,state):

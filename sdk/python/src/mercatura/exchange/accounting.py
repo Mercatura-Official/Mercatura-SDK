@@ -148,7 +148,7 @@ class AccountingService:
     def fees(self,operation_id):
         identifier(operation_id);row=self.store.withdrawal(self.instance,operation_id)
         if row is None or 'members' in row['approved']:raise ValidationError(4005)
-        financial=next((op for op in self.store.financial_operations(self.instance,row['approved']['wallet_alias']) if op['operation_id']==operation_id),None)
+        financial=self.store.financial_operation(self.instance,operation_id)
         if financial is None:raise FinancialSafetyError(8008)
         estimate=row['fee'];batch=self.store.member_batch(self.instance,operation_id)
         if estimate is None and batch is not None:

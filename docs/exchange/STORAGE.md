@@ -1,0 +1,134 @@
+# Exchange storage capacity, retention and operational budgets
+
+This guide covers exchange operators retaining customer ownership, deposit identities,
+withdrawal approvals and submission evidence in the default local SQLite backend.
+SDK4-STORAGE-001 remains open: bounded historical export and storage capacity do not
+yet establish scalable live monitoring/reconciliation or unrestricted production readiness.
+
+## Configure local budgets
+
+```python
+from mercatura.exchange import SQLiteExchangeStore, StoragePolicy
+
+# Use an existing private owner-only directory and a disposable development DB.
+policy = StoragePolicy(
+    page_size=256,
+    maximum_page_size=4096,
+    maximum_materialized=4096,
+    maximum_pending_events=4096,
+    maximum_batch_queue=4096,
+    maximum_database_bytes=None,  # Provision and monitor local filesystem capacity.
+    minimum_free_bytes=64 * 1024 * 1024,
+    warning_used_percent=80,
+    critical_used_percent=95,
+    busy_timeout_ms=5000,
+    cache_kib=8192,
+)
+# store = SQLiteExchangeStore(private_directory / 'exchange.sqlite', policy=policy)
+```
+
+There is no default lifetime row quota for operations, allocations, allocation
+requests, deposits or financial operations. Operators may explicitly set database-wide
+quotas, for example `record_quotas=(('ex_deposits', 2000000),)`. Quotas reject new
+records; they never delete existing records. Idempotent lookups remain available at
+a full quota. Quotas count all instances in this database, not individual customers.
+Changing connection policy is an operator provisioning action, not financial authority.
+All workers must use the intended shared operational policy. A local policy does not
+rewrite withdrawal approvals, batch budgets, ownership, fees or authorization limits.
+
+Control-plane defaults remain1000 instances,100 nodes per instance,1000 wallets per
+instance and1000 consumers per instance. Corresponding `maximum_*` policy fields are
+configurable with explicit bounded safety ceilings. They bound fan-out/configuration,
+not lifetime financial history. Page/materialization/event/control-plane budgets must
+be integer1..65536; page size must not exceed the configured maximum. Metadata and
+transaction bounds remain independently enforced. There are no monetary float values.
+
+## Indexed pages and point lookups
+
+`store.page('deposits', instance, alias, after=cursor, limit=256)` returns bounded,
+ordered stored rows. Each row carries a tuple `cursor=(txid,vout)`; resume after the
+last cursor, stopping on an empty page. `operations`, `allocations` and
+`financial_operations` support immutable-ID cursors. Wallet-scoped kinds require an
+alias; operation pages are instance-scoped. Pages preserve raw stored fields and
+JSON strings; they do not authorize execution or return private Core keys.
+
+`financial_operation(instance, operation)` and `withdrawal(instance, operation)` are
+indexed point queries. Customer address lookup continues to verify the permanent
+customer pointer/allocation, independent of historical counts. A duplicate financial
+operation is never made new by paging, restart or a new consumer.
+
+Pages have independent short read snapshots. They do not collectively prove an
+atomic historical financial snapshot: concurrent earlier-key inserts and updates
+require the separate durable reconciliation protocol. Do not replace that protocol
+with a partial page sum or mark incomplete accounting READY. Legacy list-returning
+APIs reject an over-budget result; they never silently truncate it.
+
+## Capacity signals and exhaustion
+
+`storage_status()` reports allocated database bytes, reusable pages, available
+filesystem bytes, configured/SQLite capacity, transactional per-table record counts,
+quota utilization, pending events, counts of monitor states and connection-local
+transaction latency/failure counters. Monitor-state counts are not a financial-record
+backlog measurement; durable reconciliation backlog metrics remain part of the open
+correction. `OK`, `WARNING` and `CRITICAL` use configured capacity-utilization
+thresholds and the minimum available-space reserve. With no byte cap, filesystem
+utilization is used. With explicit row quotas, their utilization also affects status.
+Metrics contain no customer IDs, RPC credentials, transaction bytes or claim tokens.
+
+The8MiB default SQLite cache is per connection, not a process-wide memory promise.
+Page memory also depends on bounded row metadata size. Temporary SQLite work uses
+files. Busy lock waits have a configurable bounded timeout. Reads use deferred read
+transactions; financial writes and claims retain FULL synchronization, DELETE journal,
+foreign keys and BEGIN IMMEDIATE. SQLite still serializes writers; no horizontal
+write-scaling claim is made.
+
+Preflight available space is advisory: another process can consume it afterward.
+SQLite FULL/IOERR and lock failures roll back local transactions and raise sanitized
+resource errors. Provision capacity and investigate before resuming. Never infer
+Core non-execution from a storage failure, expire a withdrawal claim into a retry,
+remove submission evidence or recreate an uncertain withdrawal. The source and
+installed-wheel tests include actual SQLITE_FULL rollback and migration interruption.
+
+## Retention, backup and future archival
+
+Current retention is RETAIN_ALL. Keep permanent customer/address associations,
+allocation/request identities, genesis/txid/vout records, financial operation/credit
+aliases, reservations and required signed/submission/audit evidence. Do not delete
+completed financial history or recycle deposit addresses to free capacity.
+
+Bounded export pages are an interface for audit/export, not a completed archive
+backend. No eviction/import/distributed uniqueness or verifiable archive manifest is
+qualified. A future archive must preserve discoverability and duplicate/ownership
+checks before any active-tier eviction. Until qualified, expand provisioned storage
+or suspend controlled writes while retaining existing data. Use qualified database
+backup/recovery procedures; copying a live DB file arbitrarily is not a backup proof.
+SQLite remains the supported default; the replaceable ExchangeStore contract does
+not require external services or third-party Python runtime dependencies.
+
+## MercaWeave considerations for exchange storage operators
+
+MercaWeave groups eligible post-quantum spending authorization, reducing repeated
+signature overhead. For eligible fragmented exchange inputs, measured group-aware
+withdrawals can use fewer bytes and signatures, lower verification cost and fees,
+and reduce block-space use and congestion pressure. A payment to a MercaWeave address
+does not by itself compress the current transaction's unrelated input authorizations.
+See [measured exchange examples and practical APIs](MERCAWEAVE.md) and the
+[comprehensive pinned MercaWeave specification](../../specifications/SDK_MERCAWEAVE_SPECIFICATION.md).
+
+Storage operators must retain authenticated authorization-group metadata and issued
+address-range recovery records alongside permanent deposit ownership. These records
+can be substantially larger than the small synthetic metadata used in a storage
+benchmark; provision and measure representative real metadata before predicting disk
+capacity. Do not infer that arbitrary addresses share one group, discard group
+information after consolidation, or distribute addresses before backup/recovery
+readiness. Use `MercaWeaveOptimizer.inventory`/`plan_inputs` and qualified batch APIs
+for eligible economic plans; a preview neither reserves nor spends funds. Consolidation
+execution has its own authorization and recovery gates. Retaining deposit identities
+remains mandatory even when many UTXOs are economically consolidated into one output.
+
+MercaWeave reduces blockchain authorization overhead, not the exchange's need to
+retain individual customer liabilities, output mappings and duplicate-prevention
+records. Never merge repeated withdrawal destinations or customer accounting records
+to imitate blockchain compression. Follow the [allocation recovery](ADDRESSES.md),
+[batching](BATCHING.md) and [wallet backup](WALLETS.md) guidance. Core remains the
+cryptographic authority; this storage module implements no native PQ cryptography.

@@ -4,7 +4,7 @@ import asyncio
 from mercatura.errors import CompatibilityError,ValidationError
 from mercatura.rpc import RPCClient,TypedRPC
 from .models import ExchangeIdentity,ExchangePolicy,Operation,OperationClaim,NodeObservation,identifier,network_scope
-from .store import SQLiteExchangeStore,ExchangeStore
+from .store import SQLiteExchangeStore,ExchangeStore,StoragePolicy
 
 
 class Exchange:
@@ -48,7 +48,7 @@ class Exchange:
 
 
 __all__=['Exchange','ExchangeIdentity','ExchangePolicy','ExchangeStore','SQLiteExchangeStore',
-    'Operation','OperationClaim','NodeObservation']
+    'Operation','OperationClaim','NodeObservation','StoragePolicy']
 
 from .wallets import WalletRegistry,WalletHealth,ExchangeBalances,UnlockPolicy,BackupEvidence,BackupVerifier,LocalBackupVerifier
 __all__+=['WalletRegistry','WalletHealth','ExchangeBalances','UnlockPolicy','BackupEvidence','BackupVerifier','LocalBackupVerifier']

@@ -58,6 +58,28 @@
         "SDK4_BATCH_001_PACKAGE_QUALIFICATION.json"
       ],
       "commit": "44a2debe75400765736ddd9f4a7be880be3494ad"
+    },
+    {
+      "id": "SDK4-STORAGE-001",
+      "severity": "MEDIUM",
+      "status": "OPEN_OWNER_APPROVED_CORRECTION",
+      "root_cause": "Arbitrary lifetime row guards and database cap coupled to historical full-table materialization/reconciliation; not demonstrated exchange capacity. No known record loss or duplicate execution.",
+      "impact": "Production-readiness capacity restriction; integrated/final acceptance require coordinated correction and measured qualification, not guard removal alone.",
+      "requirements": "SDK4_STORAGE_SCALABILITY_REQUIREMENTS.md",
+      "partial_resolution": "Locally qualified schema9 indexed storage foundation, optional quotas/capacity budgets, counters, bounded export pages, point lookup and metrics;154 source/wheel tests. Preliminary7-million-record fixture passed; final enhanced run ongoing. Bounded live history/reconciliation and consumer replay remain OPEN.",
+      "affected_acceptance_gates": [
+        "SDK4.17",
+        "SDK4.18"
+      ],
+      "retention": "Retain all permanent identity, financial evidence and audit records; no pruning or completed archival claim.",
+      "evidence": [
+        "SDK4_STORAGE_AUDIT.md",
+        "SDK4_STORAGE_CONTINUATION_DESIGN.md",
+        "SDK4_STORAGE_001_FOUNDATION_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CAPACITY_PRELIMINARY.json",
+        "scripts/sdk4_storage_capacity_qualify.py",
+        "sdk/python/tests/test_exchange_storage.py"
+      ]
     }
   ]
 }

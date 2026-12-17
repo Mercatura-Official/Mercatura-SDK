@@ -158,3 +158,26 @@ payers/service charges may differ. Actual network fees remain separate from serv
 charges and customer-ledger instructions. No recipient amount changes or external
 ledger effects occur. Unknown execution/reconciliation suppresses new debit instructions.
 No storage schema change was required.
+
+
+## Schema9 storage scalability foundation (SDK4-STORAGE-001 remains open)
+
+Supersedes earlier lifetime100000/200000 row ceilings and262144-page cap above.
+Explicit transactional8->9 migration preserves all version8 tables/identities and
+adds ex_storage_counts, transactional INSERT/DELETE counters and operational indexes.
+No financial records or original uniqueness/foreign keys are removed. Unknown/changed
+schemas, conflicting named indexes/triggers and failed migration remain fail-closed.
+Counter initialization scans historical tables once in the migration; routine reopen
+does not repeat those counts. Failed/interrupted migration preserves prior state.
+
+StoragePolicy removes mandatory lifetime history quotas, supports optional database-wide
+operator row quotas/database-byte cap, minimum disk reserve, connection cache/lock
+timeout and warning/critical thresholds. Control-plane fan-out budgets are configurable
+separately. Defaults and limitations are in docs/exchange/STORAGE.md. Materializing
+compatibility APIs have an explicit per-call budget, fail on excess and never truncate.
+New indexed keyset export pages and financial point lookup preserve backend abstraction;
+read-only methods use short deferred transactions. Financial writes retain FULL/DELETE/
+FK/BEGIN IMMEDIATE and claim/uniqueness semantics. Retention is RETAIN_ALL; export is
+not a qualified archive backend. SDK4_STORAGE_AUDIT.md inventories remaining live
+monitoring, settlement, reconciliation and consumer replay work. No production-scale
+financial workflow acceptance follows solely from a storage capacity benchmark.

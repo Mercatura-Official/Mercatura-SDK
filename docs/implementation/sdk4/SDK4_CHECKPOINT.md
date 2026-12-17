@@ -25,11 +25,12 @@ SDK4.8 complete and synchronized at 295a748841d0bf0669f519bb457678788c0ca52f.
 SDK4.9 accepted and synchronized at7fb8b401f0892b094625bd5a1c122cc6aa2b766b.
 SDK4-BATCH-001 accepted/synchronized at44a2debe75400765736ddd9f4a7be880be3494ad.
 SDK4.10 accepted/synchronized at1f9461fbf672540df672a61205ce3c3db9a2b7f4.
-SDK4.11 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
+SDK4.11 accepted/synchronized at4fec2cff5d181c322c5179b0018afdc5fd092263.
+SDK4-STORAGE-001 owner-approved correction in progress before SDK4.12. Foundation: private versioned SQLite exchange storage, bound instance/node
 identities, local operation claims and SDK3-backed read-only observations. No financial
 operation is enabled in foundation. Subsequent phases not started. No SDK5 work.
 
-Verified SDK4 progress: 57%; overall SDK: 29.56%. Count progress only after each required
+Verified SDK4 progress: 65%; overall SDK: 30.20%. Count progress only after each required
 test/audit/commit/push/equality gate passes. Mandatory full historical reruns at
 SDK4.8/.14/.17/.18 and whenever relevant inputs/environment change. Accumulated units,
 historical hashes and Core integrity at every numbered boundary. Preserve medium
@@ -645,3 +646,56 @@ guide reviewed. No Core/frozen SDK2/SDK5 changes. Containing commit awaits push/
 Then SDK4.11 cumulative65%, overall30.20%. Immediately continue SDK4.12 explicit
 consolidation/sweeping policies and previews/execution over shared financial safety,
 exact internal asset provenance and unchanged customer deposit accounting.
+
+
+## Owner-approved storage correction: recovered execution checkpoint
+
+Authenticated fetch confirms HEAD=origin/main=FETCH_HEAD at4fec2cff5d181c322c5179b0018afdc5fd092263; clean tree before this correction. SDK4.11 qualifies149 source/wheel tests,46-file wheel and its live workload report; accepted after verified push. SDK4.12 not started. Existing byte-budget correction44a2deb and101012-byte confirmation evidence retained unchanged. No owned interrupted test fixture found in targeted recovery inspection.
+
+SDK4-STORAGE-001 is OPEN, not accepted: additional owner requirements persisted in SDK4_STORAGE_SCALABILITY_REQUIREMENTS.md and traceability. Initial audit finds lifetime guards in local operations, allocations/requests, deposits and financial operations; full-history consumers in monitor, settlement, accounting, consumer replay and report updates; SDK3 event snapshot lifetime4096 also requires coordinated treatment. Removing SQL insertion guards alone cannot qualify scalable exchange operation.
+
+Partial implementation: schema9 transaction-maintained counts, secondary indexes, keyset export pages, optional operator record/database quotas, bounded legacy materialization, disk reserve/cache/busy-timeout/threshold policy, sanitized storage metrics. Need focused migration/error/cursor tests, representative progressive capacity benchmarks, bounded history/reconciliation consumers, retained event replay design, installed-wheel and accumulated gates, diff audit and correction commits/push. No completed archival feature is claimed. Retain all immutable identities and financial/submission evidence. Approved SDK4.12–18 remain pending and SDK5 prohibited. No increase in accepted weighted progress for partial correction.
+
+
+## SDK4-STORAGE-001 foundation qualified; coordinated correction still OPEN
+
+Schema9 indexed storage foundation is locally qualified:154 accumulated source tests
+and154 fresh isolated-wheel tests, exact46-file approved inventory;7 dependency pins,
+494 RECORD files and21 license digests verified. All110 baseline hashes, unchanged
+historical inputs/validators, pinned Core source/binaries and139-file SDK3 snapshot
+passed. Existing3840 full historical SDK4.8 result reused for unchanged historical
+inputs. Medium restricted builder controls remain; no dependency upgrades.
+
+Five added storage tests cover optional quota/idempotency/recovery, deterministic
+keyset pages/query plans, exact schema8 upgrade and failed-DDL rollback, actual child
+process exit before migration commit/hot-journal recovery, low-space preflight and
+actual SQLITE_FULL data/counter rollback with durable prior claim preserved. Adjacent
+exchange regression suite passed60 tests before the fifth new storage test was added;
+final accumulated154 source/wheel results include all five. No skipped tests counted.
+
+Frozen foundation capacity preliminary run passed100000/250000/1000000 synthetic
+workflows per affected table, up to7000130 linked records and2605645824 database bytes.
+This is SQL historical bulk loading plus public lookup/operation/duplicate checks,
+not live Core throughput. Final source-hashed fixture adds public allocation/deposit/
+financial insertion beyond each boundary, concurrent withdrawal ownership and largest
+dataset schema8 migration. It is currently RUNNING; do not count its unexecuted final
+gates as passed. Active owned PID/start ticks/temp files recorded in
+SDK4_ACTIVE_QUALIFICATION_RESOURCES.json. Poll the existing owned job rather than
+recreate/repeat completed datasets; persist final report and clean only its resources.
+
+No mandatory lifetime row/default database-byte cap remains for affected financial
+history tables. Explicit operator quotas and bounded page/materialization/backpressure/
+cache/lock/disk reserve policies are documented; counters/indexes preserve O(1) quota
+checks and indexed lookups. Legacy history consumers remain bounded/fail-closed, not
+production-scalable yet. No archival/eviction or complete capacity correction accepted.
+SDK4_STORAGE_AUDIT.md and SDK4_STORAGE_CONTINUATION_DESIGN.md give exact remaining
+monitoring/reconciliation/replay work. Source/wheel foundation inputs are frozen;
+future changes require appropriate new evidence. No Core/SDK2/SDK5 changes.
+
+Reviewed implementation/identity/transaction/migration/diff and transaction-size
+correction44a2deb unchanged; its confirmed101012-byte evidence report SHA256 is
+09cb6020994ecb9bffc882b9350ad51000f1563147acbdedba9e095a746cec90.
+
+Containing commit is an independently qualified FOUNDATION of SDK4-STORAGE-001, not
+its closure or a completed numbered subphase. Commit/push/equality next; continue
+remaining correction, then SDK4.12–18. Accepted SDK4 stays65%, overall30.20%.

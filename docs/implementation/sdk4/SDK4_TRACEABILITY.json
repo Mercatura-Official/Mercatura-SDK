@@ -2901,11 +2901,20 @@
       "commit": "8b71a54a50e8cd9187cb9e621e26b74702e4222a"
     },
     "backup_budget": {
-      "status": "FOCUSED_QUALIFIED_PENDING_COMMIT_PUSH",
+      "status": "ACCEPTED_COMPONENT",
       "source_installed": 4,
       "default_preserved": true,
       "streamed_hash_unchanged": true,
-      "large_performance": "NOT_REEXECUTED; validation-only change"
+      "large_performance": "NOT_REEXECUTED; validation-only change",
+      "commit": "366b62d1757be96c89120455e020ce22b41147c0"
+    },
+    "source_accumulation": {
+      "status": "LOCAL_FOCUSED_QUALIFIED_PENDING_COMMIT_PUSH",
+      "schema": 12,
+      "source_tests": 7,
+      "installed_tests": 34,
+      "generated_status_updates": 100,
+      "core_readiness": "NOT_ESTABLISHED_BY_THIS_COMPONENT"
     }
   }
 }

@@ -205,3 +205,26 @@ transaction, not a subsequent scan of all credits. Point settlement lookup avoid
 entire history list for a single credit request. These changes do not certify complete
 bounded live monitoring, settlement scans or exact incremental wallet reconciliation;
 those remain in the coordinated open correction.
+
+
+## Schema12: bounded local source reconciliation
+
+Four normalized tables hold per-wallet state, FIFO dirty work, per-source contributions
+and known-transaction reference counts. Version11 migration only creates metadata and
+initializes per-wallet UNINITIALIZED state; it does not scan financial history.
+Beginning SourceReconciliation enables lazy indexed DEPOSITS/FINANCIAL bootstrap,
+then COMPLETE state. Source changes after activation enqueue or refresh their unique
+work key while retaining its FIFO position. Processing deletes transient work, never
+financial identities or submission evidence. New keys before a saved cursor cannot
+be lost because their source triggers also enqueue them.
+
+A batch atomically commits contribution deltas, known-tx references, pending counters,
+source cursor, totals digest and processed revision. Restart/failed transaction
+resumes that exact state. Source updates invalidate local completeness until applied.
+The pure SDK classifier executes bounded arithmetic under the storage transaction;
+no Core RPC or external accounting effects are allowed there. Exact aggregate decimal
+strings are bounded at128 digits for memory/processing, with Python integer math.
+
+Local completeness never certifies Core history, active-chain membership, wallet
+balance agreement, external ledger state or financial authorization. Those remain
+mandatory integration gates. No archive/eviction backend is implemented.

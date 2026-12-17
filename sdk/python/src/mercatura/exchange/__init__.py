@@ -77,3 +77,6 @@ __all__+=['FeePolicy','FeeQuote','FeeMeasurement','FeeManager','allocate_network
 
 from .mercaweave import MercaWeaveOptimizer,GroupInventory,InputPlan
 __all__+=['MercaWeaveOptimizer','GroupInventory','InputPlan']
+
+from .reconciliation import SourceReconciliation,SourceReconciliationState
+__all__ += ['SourceReconciliation','SourceReconciliationState']

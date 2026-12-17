@@ -16,7 +16,7 @@
         "hash-pinned offline local build",
         "artifact/provenance review"
       ],
-      "current_wheel_inventory": 46,
+      "current_wheel_inventory": 47,
       "closure": "Qualify a verified upstream correction for both build_py.exclude_data_files and discovery._Filter; separately qualify source distributions. No automatic upgrade or public release."
     },
     {
@@ -117,12 +117,22 @@
         "commit": "8b71a54a50e8cd9187cb9e621e26b74702e4222a"
       },
       "backup_budget": {
-        "status": "FOCUSED_QUALIFIED_PENDING_COMMIT_PUSH",
+        "status": "ACCEPTED_COMPONENT",
         "default_bytes": 268435456,
         "configured_maximum": "positive signed64-bit, finite and explicit",
         "source_tests": 4,
         "installed_tests": 4,
-        "streaming_and_safety_checks": "UNCHANGED"
+        "streaming_and_safety_checks": "UNCHANGED",
+        "commit": "366b62d1757be96c89120455e020ce22b41147c0"
+      },
+      "source_accumulation": {
+        "status": "LOCAL_FOCUSED_QUALIFIED_PENDING_COMMIT_PUSH",
+        "schema": 12,
+        "source_tests": 7,
+        "installed_tests": 34,
+        "generated_status_updates": 100,
+        "financial_authorization": false,
+        "remaining": "Core history and financial reconciliation integration required"
       }
     }
   ]

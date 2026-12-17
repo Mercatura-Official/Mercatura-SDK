@@ -231,3 +231,21 @@ not complete the remaining bounded monitoring, settlement or full reconciliation
 pipeline. A grouped MercaWeave batch still retains each member's independent approval,
 output mapping and hold disposition; grouping never authorizes releasing unrelated
 customer operations or discarding old financial evidence.
+
+## Resumable local source totals
+
+`SourceReconciliation(store, instance, alias).advance(maximum_rows=128)` progresses
+local source totals without loading complete history. Each call handles at most128
+bootstrap records and128 queued contributions; both are bounded separately. Returned
+`local_complete` means source bookkeeping is caught up at its revision. It never
+means the wallet is financially ready: `financial_authorization` is always false.
+Core identity, recovery, complete history, active-chain and exact wallet-balance
+reconciliation remain required. The existing financial readiness service has not
+yet switched to this component while the coordinated storage correction is open.
+
+Totals use lossless base-unit decimal strings; use Python `int(...)` for arithmetic.
+FIFO dirty work, durable cursors and per-source deltas prevent repeated counting
+across updates, rollback or restart. New earlier-sorting records are still enqueued.
+Source and financial audit records are retained; only applied transient work is removed.
+For grouped MercaWeave activity, each deposit/output/withdrawal remains a distinct
+source contribution even when Core compresses authorization witnesses in one batch.

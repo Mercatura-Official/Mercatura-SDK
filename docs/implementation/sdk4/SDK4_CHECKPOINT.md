@@ -1,5 +1,8 @@
 # SDK4 execution checkpoint
 
+Read SDK4_RESUME.md first for current compact state; subsequent sections retain
+chronological evidence and superseded intermediate statuses.
+
 Starting/accepted SDK3 commit: e3f942e6174fec9a3d54f209ec517f6b0a3ac431.
 Pinned Core: a2e485bfa85c621a9dbace3e6a587544ac3fafdd, v1.0.4.
 Authoritative origin: https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK; main.
@@ -1024,7 +1027,7 @@ LocalBackupVerifier absolute1GiB configurable-budget ceiling removed; default256
 and all1MiB streaming/private file/no-symlink/header/stability/hash checks unchanged.
 Finite explicit operator budget up to signed64-bit file-size range.4 source wallet
 tests PASS0.373s; exact46-file restricted wheel4 FOCUSED installed tests PASS,7pins/
-494 RECORD/21 licenses preserved. No multi-gigabyte read/mining/restore repetition: 
+494 RECORD/21 licenses preserved. No multi-gigabyte read/mining/restore repetition:
 streaming algorithm unchanged, targeted test uses a small synthetic SQLite-header
 file with an explicit4GiB budget and confirms private-file rejection. No actual
 large-wallet throughput or new restore proof claimed. Component commit/push next.
@@ -1036,3 +1039,27 @@ candidate workflow instead of calling a sample a complete eligible balance. Pinn
 Core receive.cpp GetBalance does NOT exclude locked outputs; do not substitute its
 trusted total for exact eligible/available funds. Keep100/101 maturity and all
 selected-input Core proofs. No active benchmark or owned Core fixture; no SDK5.
+
+
+## Source reconciliation accumulator: focused qualification complete locally
+
+Uncommitted schema12 adds local reconciliation state, FIFO dirty work, per-source
+contributions and known-tx reference counts. Lazy indexed bootstrap handles old rows
+in configurable batches; changes before a saved cursor are captured by triggers.
+Each advance bounds source bootstrap and queued application independently (default
+128 per stage, maximum4096), with atomic progress/totals and no RPC under write lock.
+Per-source deltas and128-digit bounded decimal storage preserve exact Python integer
+accounting; the result is explicitly local_complete, financial_authorization=False.
+Existing AccountingService financial readiness has not been switched to this module.
+
+7 focused source tests PASS7.734s: exact/idempotent totals, restart and earlier-key
+insert, fee/charge separation, atomic fault rollback, corrupt-cursor fail-closed,
+actual process exit before progress commit,100 deterministic status-update cases.
+Fresh focused installed wheel34 tests PASS, exact47-file allowlist expanded explicitly
+for reconciliation.py,7 pins/494 RECORD/21 licenses, zero runtime dependencies.
+No million-data rebuild, full replay or full suite repeated.
+
+Parent SDK4-STORAGE-001 remains OPEN: bounded Core history/settlement/live accounting
+integration and full audit are not satisfied by this local accumulator. Inspect diff,
+update trace/compatibility, commit/push/equality current component, then continue.
+SDK4_RESUME.md summarizes remaining exact paths and preserved datasets. No SDK5.

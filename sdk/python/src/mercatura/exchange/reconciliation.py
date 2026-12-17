@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: MIT
+"""Bounded exact source accumulation. Local completeness is never Core readiness."""
+from dataclasses import dataclass,field
+import json
+from mercatura.amounts import Amount
+from mercatura.errors import FinancialSafetyError,ValidationError
+from mercatura.rpc.models import freeze,hash_identifier
+from .fees import approved_fee_policy
+from .models import identifier
+
+FIELDS=('incoming','outgoing','credits','network_fees','customer_charges','customer_network')
+ZERO=json.dumps({name:'0' for name in FIELDS},sort_keys=True,separators=(',',':'))
+
+
+def contribution(kind,record,approved):
+    result={name:0 for name in FIELDS}
+    if kind=='deposit':
+        amount=Amount(record['units']).units;observed=record['observation'];count=observed.get('confirmations')
+        if observed.get('status') in ('CONFIRMED','UNCONFIRMED') and type(count) is int and count>=0:result['incoming']=amount
+        txid=hash_identifier(record['txid'])
+    elif kind=='financial':
+        if record['kind'] not in ('DEPOSIT_CREDIT','WITHDRAWAL','WITHDRAWAL_BATCH'):raise FinancialSafetyError(8011)
+        txid=record['txid']
+        if txid is not None:hash_identifier(txid)
+        if record['kind']=='DEPOSIT_CREDIT':result['credits']=1
+        if record['kind']=='WITHDRAWAL':
+            fee=Amount(record['network_fee']).units;result['network_fees']=fee
+            result['customer_charges']=Amount(record['customer_charge']).units
+            if txid is not None:
+                result['outgoing']=Amount(record['details']['units']).units+fee
+                if approved is None:raise FinancialSafetyError(8011)
+                if approved_fee_policy(approved).payer=='customer':result['customer_network']=fee
+    else:raise FinancialSafetyError(8011)
+    return result,txid
+
+
+@dataclass(frozen=True)
+class SourceReconciliationState:
+    phase: str
+    pending: int
+    revision: int
+    local_complete: bool
+    totals: object=field(repr=False)
+    financial_authorization: bool=field(default=False,init=False)
+
+
+class SourceReconciliation:
+    """Resume source totals in bounded batches without authorizing financial work.
+
+    Core identity/accounting/history/chain evidence and exact wallet-balance
+    comparison remain mandatory before an exchange reports financial readiness.
+    """
+    def __init__(self,store,instance,alias):
+        self.store=store;self.instance=identifier(instance);self.alias=identifier(alias)
+        store.begin_source_reconciliation(instance,alias)
+    def advance(self,*,maximum_rows=128):
+        if type(maximum_rows) is not int or not 1<=maximum_rows<=4096:raise ValidationError(4005)
+        value=self.store.advance_source_reconciliation(self.instance,self.alias,maximum_rows,contribution)
+        return SourceReconciliationState(value['phase'],value['pending'],value['revision'],value['local_complete'],freeze(value['totals']))
+    @property
+    def state(self):
+        value=self.store.source_reconciliation_state(self.instance,self.alias)
+        return SourceReconciliationState(value['phase'],value['pending'],value['revision'],value['local_complete'],freeze(value['totals']))

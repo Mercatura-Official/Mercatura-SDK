@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "phase": "SDK4.14",
+  "status": "QUALIFIED_PENDING_SYNC",
+  "schema": 14,
+  "source_qualification": {
+    "focused_tests": 3,
+    "actual_process_exit_cases": 10,
+    "seconds": 10.179,
+    "log": "/tmp/sdk414-recovery-focused.log",
+    "accumulated_log": "/tmp/sdk414-source-gate.log",
+    "accumulated_tests": 238,
+    "accumulated_seconds": 147.675,
+    "accumulated_status": "PASS",
+    "sdk3_snapshot_files": 139,
+    "pinned_core_integrity": "PASS"
+  },
+  "installed_qualification": {
+    "status": "PASS",
+    "tests": 27,
+    "inventory": 50,
+    "evidence": "SDK4_14_FOCUSED_PACKAGE_QUALIFICATION.json",
+    "scope": "FOCUSED"
+  },
+  "live_core": {
+    "status": "PASS",
+    "evidence": "SDK4_14_LIVE_RECOVERY_QUALIFICATION.json",
+    "seconds": 95.12848775100429,
+    "actual_process_exit": 73,
+    "broadcasts": 1,
+    "fee_units": 6,
+    "reorg_original_transaction_only": true
+  },
+  "historical": {
+    "status": "PASS",
+    "checks": 3840,
+    "suites": 16,
+    "baseline_hashes": 110,
+    "evidence": "SDK4_14_HISTORICAL_QUALIFICATION.json"
+  },
+  "requirements": {
+    "A": "Preserved SDK3 durable event stream with original identities",
+    "B": "Existing poller disconnect/confirmation loss and actual Core invalidate/reconsider",
+    "C": "Bounded indexed financial identity review; existing per-deposit observations",
+    "D": "Actual23/24/25 and two-block settlement-boundary loss",
+    "E": "Durable eligibility reversal/reconciliation accounting events retained",
+    "F": "External reversal is operator receipt only; no automatic fund recovery",
+    "G": "Original withdrawal reorg enters hold and reconfirms without recreation",
+    "H": "Actual crash after one successful RPC; original journal/bytes reconciled",
+    "I": "Ten actual abrupt process exit boundary scenarios plus reopening integrity checks",
+    "J": "Explicit reconciliation-only claim rotation; reservations preserved; stale worker rejected",
+    "K": "No expiry/timeouts treated as non-execution; no generic retry API",
+    "L": "Independent consumer replay and before/after acknowledgement interruption",
+    "M": "Existing global submission/recovery holds plus review status",
+    "N": "Existing test_events deep-history fork test fails closed without reset",
+    "O": "Role-specific operator recovery guide and explicit review/recovery APIs",
+    "P": "Actual SQLite subprocess exits at recognition/ack/reservation/fund/sign/evidence/remote/local boundaries"
+  },
+  "qualification_distinction": "Ten database/crash cases use actual processes and SQLite; their remote IPC marker is simulated. Separate live Core case actually sends and kills after remote success, then verifies mempool/confirmation/reorganization.",
+  "processing": {
+    "default_records_per_review": 100,
+    "cursor": "indexed operation-ID keyset; bounded financial rows and point withdrawal joins",
+    "full_reconciliation_claim": false,
+    "retention": "All original financial, customer address and event identities retained; no archival implementation"
+  },
+  "restrictions": [
+    "SDK4-STORAGE-001 remains OPEN for bounded live history, settlement and complete Core accounting by17; existing overflow behavior fails closed",
+    "Lost pre-submission worker capability requires manual investigation; review never rotates it into an executable replacement",
+    "Review continuation is caller-owned durable orchestration; each operation reconciliation commits independently; restart scans to revisit earlier-key concurrent insertions and changes",
+    "No exactly-once external accounting, absolute finality, automatic customer-fund recovery or compensating transactions",
+    "SDK3-BUILD-001 restricted-build controls remain; no production release approval"
+  ],
+  "source_sha256": {
+    "sdk/python/src/mercatura/exchange/recovery.py": "844692d064e014ca67ed330b80ff585bdb550c8ab9574848f61d1c64bf0cfd20",
+    "sdk/python/src/mercatura/exchange/store.py": "f6105ce2869faa1c71fabfd1758ea2fdd927a974355911a5bf9bc9909191a9e2"
+  }
+}

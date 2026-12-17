@@ -13,7 +13,7 @@ from mercatura.events import SQLiteEventStore
 from mercatura.exchange import Exchange,ExchangeIdentity,SQLiteExchangeStore,WalletRegistry,AddressAllocator,AddressPolicy,DepositMonitor,ExchangePolicy
 
 
-def main(*,qualify_settlement=False,qualify_accounting=False,qualify_withdrawals=False,qualify_batches=False):
+def main(*,qualify_settlement=False,qualify_accounting=False,qualify_withdrawals=False,qualify_batches=False,qualify_recovery=False):
     with isolated_core(maximum_retries=2,mercaweave=True) as (rpc,cli),tempfile.TemporaryDirectory(prefix='sdk44-') as directory:
         root=Path(directory)
         with SQLiteExchangeStore(root/'exchange') as store,SubmissionJournal(root/'journal') as journal:
@@ -119,6 +119,9 @@ def main(*,qualify_settlement=False,qualify_accounting=False,qualify_withdrawals
                     assert all(not r['eligible'] for r in store.settlements('fixture','deposit'))
                     assert all(r['eligible'] for r in eligible_first())
                     print('PASS: actual 23/24/25 confirmations, amount tiers/minimum exactness, two-block reorganization across settlement and accounting suspension/recovery')
+                    if qualify_recovery:
+                        from sdk4_recovery_qualify import qualify_flow
+                        return qualify_flow(registry,engine,root,rpc,cli,mining)
                     if qualify_withdrawals:
                         from mercatura.exchange import AccountingService,WithdrawalService,WithdrawalLimits
                         from mercatura.errors import TransportError,ExecutionState

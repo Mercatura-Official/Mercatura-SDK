@@ -1,0 +1,4 @@
+{
+  "stage": "worker terminated after remote success; reconciling exact original transaction",
+  "scope": "owned synthetic Core only"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "actual_process_exit": 73,
+  "actual_broadcasts": 1,
+  "interrupted_boundary": "Core broadcast and SDK journal complete; local exchange state still SUBMISSION_PREPARED",
+  "original_signed_identity_preserved": true,
+  "stale_claim_rejected": true,
+  "recovered_claim_cannot_broadcast": true,
+  "mempool_reconciliation": true,
+  "confirmation_loss_hold": true,
+  "reconsidered_original_confirmed": true,
+  "exact_accounting": true,
+  "fee_units": 6,
+  "core_modified": false,
+  "reuse": "Existing deposit fixture also rechecks23/24/25 and two-block settlement loss, unknown history and restart recovery; no capacity benchmark",
+  "elapsed_seconds": 95.12848775100429
+}

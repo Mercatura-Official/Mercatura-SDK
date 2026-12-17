@@ -1,78 +1,44 @@
-# Current SDK4 resume summary
+# Current SDK4 resume checkpoint
 
-Authoritative main: https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK.
-SDK4.12 implementationd273f4796e8668963dc1eda2241c1735e3b0be1f pushed; equality verified.
-SDK4.1–12 accepted. SDK4 weighted70%; overall30.60%. SDK4.13 audit in progress. No SDK5, releases or mirrors.
+Last accepted numbered phase13; SDK4=75%, overallSDK=31.00%.
+Implementation7924baa6779533701ed2b35f549d49fee7731c32; acceptance1064799c51098d92729955972cf83271509ec624, both pushed to authorized origin/main.
+SDK4-RESCAN-0019267ddf separately qualified/pushed. SDK4.12 acceptedabe8782.
 
-SDK4.12: source/target internal accounting, distinct transfer/receipt identities,
-permanent internal anchors, schema13 explicit migration, fixed authorized inputs,
-common durable funding/signing/validation/submission, actual signed resource limits,
-claim-bound Core target proof, one-time schedules and explicit automation opt-ins.
-Submitted-claim recovery grants reconciliation only. Post-submission errors remain
-AMBIGUOUS/reconciliation-required, including local hold-write failure. Unverified
-source receipts and unresolved handoff records independently block new spending.
+SDK4.14 implementation complete; collected focused3 tests/10 actual abrupt process
+boundaries PASS, fresh installed27 tests/exact50 files PASS; full historical3840
+checks/16 suites PASS. Actual Core live recovery95.129s PASS: process exits73 after
+one completed Core send but before local advancement; original submission evidence
+retained, explicit reconciliation-only claim recovery, stale claim rejected, no
+rebroadcast, invalidate/reconsider hold and original confirmation, exact accounting.
+Read SDK4_14_QUALIFICATION.json and live/historical/package reports.
+Accumulated source gate is running/recently completed; recover session92225 and
+/tmp/sdk414-source-gate.log before any repetition. Then final diff/trace/checkpoint,
+commit14, push/equality verify, mark14 accepted82%/31.56%, immediately implement15.
+New files recovery.py, test_exchange_recovery.py, scripts/sdk4_recovery_qualify.py,
+docs/exchange/RECOVERY.md. Store recovery_page uses existing indexed keyset/point
+joins; schema14 unchanged; wheel allowlist reviewed50. No SDK5.
 
-Evidence: SDK4_12_QUALIFICATION.json; four actual Core cases PASS (PQ/MercaWeave,
-cross/self), fees17/6 base units.213 accumulated source tests before narrow fixes;
-current216-test inventory covered by reused unchanged evidence and focused reruns.
-63 unique focused installed checks across recorded reports, exact48-file wheel.
-No new complete installed suite claim.110 historical hashes/pinned Core/139-file
-SDK3 snapshot pass. Full3840 semantic checks reused unchanged from8, next mandatory14.
-No million-row reseed/replay/VACUUM repetition. Large synthetic fixtures retained via
-SDK4_ACTIVE_QUALIFICATION_RESOURCES.json; still11 unless explicitly opened later.
+SDK4-STORAGE-001 remains OPEN. Mandatory by17: bounded normalized live Core wallet
+history/deposit monitoring, bounded settlement and full Core accounting integration,
+complete resumable audit and truthful bounded UTXO candidates/readiness. Independent
+phases may continue under owner approval. No arbitrary default lifetime row ceilings;
+unchanged capacity evidence7,000,157 linked foundation rows and1,000,003 deliveries
+remains valid. Do not rerun million-row fixtures without material invalidation.
+Retain-all archival disposition; no archive/backend expansion.
 
-Last live supervisor57693 completed PASS; all owned Core/datadirs cleaned. Prior
-failed attempts preserved in SDK4_12_DEVELOPMENT_FINDINGS.json and private logs.
-No active Core fixture/benchmark. SDK3-BUILD-001 remains MEDIUM/restricted-build.
+Other retained restrictions: SDK3-BUILD-001 MEDIUM restricted build, no dependency
+changes/public distribution; default transaction bytes400000 distinct from Core
+weight/cost; confirmed101012byte evidence retained44a2deb. Default ordinary exchange
+settlement24; consensus coinbase100 vs wallet101 unchanged/deferred Core audit.
+All integration guides require role-specific MercaWeave explanations.
 
-SDK4-STORAGE-001 remains OPEN. Mandatory remaining: normalized bounded live Core
-history/deposit monitoring; bounded settlement and Core-backed accounting integration;
-complete durable historical audit; truthful bounded UTXO candidate/readiness path.
-Current finite guards fail closed; do not claim unrestricted production capacity.
-Local SourceReconciliation(schema12+) is not independently financial authorization.
-Retain-all archival disposition; no archive backend, other database or speculative
-infrastructure. Finish correction by SDK4.17 and preserve final acceptance gates.
+No active owned live Core fixture; supervisor66801 completed PASS and owned resources
+cleaned. Historical session25546 and focused29676 complete; package77115 complete.
+Collect source92225. Active resource register contains durable paths/PIDs/results.
+Pinned Core/binaries and historical artifacts unchanged. Proceed15–18; comprehensive
+source/fresh-wheel/coverage/storage closure17; mandatory full historical14/17/18.
+Do not stop at intermediate phase; no Core edits/dependencies/mirrors/releases/SDK5.
 
-Next: SDK4.13 hot/cold management (actual offline Core-backed PSBT and public monitoring
-capabilities, explicit allowances/limits, no private material online). Continue14–18
-with mandatory historical semantic suites at14/17/18 and complete source/wheel17/18.
-Owner permits independent implementation alongside storage work; dependent gates
-stay open. Do not stop at intermediate phases. Recover completed jobs before reruns.
-
-SDK4.13 active work: treasury.py/public manifests/offline Core signer/online treasury
-service; schema14 public custody profiles/address ownership and treasury accounting.
-Uncommitted, not accepted. Latest checkpoint inventories it; collect current focused
-unit results before live qualification. No treasury Core fixture started yet.
-
-
-## Latest: SDK4.13 qualification completed; final commit/sync pending
-
-SDK4-RESCAN-001 independently qualified19 source/19 isolated-wheel tests,
-48-file staged snapshot, actual native Core restore; pushed9267ddf. No mutation
-retries; finite read-only wait for scheduled catch-up, all readiness guards intact.
-SDK4.13 live3 treasury flows PASS111.486s: PQ replenishment520/fee17, hot-to-cold
-200/fee6, MercaWeave replenishment520/fee6; final hot834; no customer credits.
-Separate online/offline workers; actual native backup/restore; no cold credentials
-online. Functional same-host isolation is not physical airgap certification.
-Source233 PASS124.792s + final13 focused PASS (current235 unique inventory).
-110 baseline hashes, pinned Core, historical139-file SDK3 snapshot PASS.
-Fresh installed-wheel final31 focused tests PASS; exact49-file inventory.
-Schema14 preserves custody address ownership and financial evidence. Separate
-claim-bound receipts, immutable treasury terms and exact cold-input reservations.
-Read SDK4_13_QUALIFICATION.json; finish diff/commit/push then mark13 accepted75%,
-overall31.00%. Current accepted12=70%,30.60% until mandatory sync.
-No owned live Core fixture active. Storage001 stays OPEN; bounded monitoring,
-settlement and live accounting mandatory by17, independent14 implementation next.
-No old capacity benchmarks repeated; no Core/dependency changes or SDK5.
-
-
-## SDK4.13 accepted and synchronized
-
-Implementation7924baa6779533701ed2b35f549d49fee7731c32 pushed; HEAD/origin main
-equality verified.13 ACCEPTED75%, overall31.00%. Source233 accumulated +13final
-focused; fresh installed31; exact49 wheel files;3 live Core treasury workflows PASS.
-STORAGE001 remains OPEN, required by17; BUILD001 restricted-build MEDIUM retained.
-Immediately beginning14: audit existing reorg/cursor/hold primitives, add explicit
-operator recovery orchestration and process-interruption qualification at required
-boundaries. Mandatory complete3840-check historical suite due14. No active owned
-Core/tests, no unrelated resources touched, no SDK5.
+Final accumulated gate238 PASS147.675s, historical139-file SDK3 snapshot and
+110 baseline hashes/pinned Core PASS. All14 numbered qualification collected;
+final audited implementation commit/push pending, then accept82%,31.56%.

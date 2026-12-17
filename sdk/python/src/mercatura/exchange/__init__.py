@@ -88,3 +88,6 @@ from .treasury import (LiquidityPolicy,LiquidityMonitor,LiquidityObservation,Off
     ConfiguredOfflineVerifier,OfflineCoreSigner,TreasuryService,TreasuryEnvelope)
 __all__ += ['LiquidityPolicy','LiquidityMonitor','LiquidityObservation','OfflineCustodyManifest',
     'ConfiguredOfflineVerifier','OfflineCoreSigner','TreasuryService','TreasuryEnvelope']
+
+from .recovery import RecoveryService,RecoveryReview
+__all__ += ['RecoveryService','RecoveryReview']

@@ -137,6 +137,7 @@ class ExchangeStore(Protocol):
     def consolidation_deadline(self,instance,alias):...
     def due_consolidations(self,instance,alias,now,limit=64):...
     def recover_submission_claim(self,instance,row):...
+    def recovery_page(self,instance,alias,after='',limit=100):...
     def bind_custody_profile(self,instance,record,verification):...
     def custody_profile(self,instance,custody_id):...
     def authorize_treasury(self,instance,operation,approved):...
@@ -1371,6 +1372,21 @@ class SQLiteExchangeStore:
                 self._withdrawal_history(db,instance,claim.operation_id,row['state'],'RECONCILIATION_REQUIRED')
             db.execute("UPDATE ex_financial_ops SET state='RECONCILIATION_REQUIRED' WHERE instance=? AND id=?",(instance,claim.operation_id))
             self._sync_batch_members(db,instance,claim.operation_id,'RECONCILIATION_REQUIRED')
+
+    def recovery_page(self,instance,alias,after='',limit=100):
+        """Bounded keyset review of financial identities, never execution proof."""
+        identifier(instance);identifier(alias)
+        if after!='':identifier(after)
+        if type(limit) is not int or not 1<=limit<=self.policy.maximum_page_size:raise ValidationError(4005)
+        with self._read() as db:
+            rows=db.execute('''SELECT f.id,f.kind,f.state,w.state,w.txid,w.submission IS NOT NULL,
+                w.raw IS NOT NULL,w.owner IS NOT NULL,coalesce(w.reserved_units,0)
+                FROM ex_financial_ops AS f INDEXED BY ex_financial_wallet
+                LEFT JOIN ex_withdrawals AS w ON w.instance=f.instance AND w.operation=f.id
+                WHERE f.instance=? AND f.alias=? AND f.id>? ORDER BY f.id LIMIT ?''',(instance,alias,after,limit+1)).fetchall()
+            return dict(records=[dict(zip(('operation_id','kind','financial_state','execution_state','txid',
+                'submission_evidence_present','signed_artifact_present','worker_claim_present','reserved_units'),row)) for row in rows[:limit]],
+                next_after=rows[limit-1][0] if len(rows)>limit else None)
 
     def recover_submission_claim(self,instance,row):
         """Rotate ownership into reconciliation only; never re-enable submission."""

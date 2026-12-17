@@ -128,6 +128,19 @@
       "result": "/tmp/sdk413-finalized-wt0jr42q/result.json",
       "report": "/home/gwestcot/projects/Mercatura-SDK/docs/implementation/sdk4/SDK4_13_LIVE_TREASURY_QUALIFICATION.json",
       "exit_code": 0
+    },
+    {
+      "pid": 66801,
+      "start_ticks": "11045049",
+      "script": "/tmp/sdk414-recovery-rob42eta/supervisor.py",
+      "run_directory": "/tmp/sdk414-recovery-rob42eta",
+      "status": "COMPLETED_PASS; owned Core node/datadir cleaned",
+      "expected_seconds": "180\u2013360; one shared mature synthetic Core fixture",
+      "reason": "Mandatory14 actual process termination after successful Core send and before local advancement; new recovery service/claim rotation/reorg composition requires runtime qualification. No capacity benchmark.",
+      "logs": "/tmp/sdk414-recovery-rob42eta/run.log",
+      "result": "/tmp/sdk414-recovery-rob42eta/result.json",
+      "report": "/home/gwestcot/projects/Mercatura-SDK/docs/implementation/sdk4/SDK4_14_LIVE_RECOVERY_QUALIFICATION.json",
+      "exit_code": 0
     }
   ]
 }

@@ -124,3 +124,20 @@ proves non-execution. Ambiguity retains claims, inputs and evidence. Only known
 pre-submission cancellation releases input reservations. Confirmation releases pending
 fund exposure but retains original input ownership for reorganization safety. Core
 presence reconciliation advances the same operation, never creates another payment.
+
+## Schema 8: immutable batches and scheduling
+
+Schema 7 migrates explicitly to add unique active batch membership, a bounded pending
+queue, immutable batch policy and estimate/measurement evidence. Batch-container
+creation and all member attachments commit atomically. An orphan container cannot
+pass membership verification. Member approval hashes, original recipient/amount/fee
+details and wallet/network scope must match. Each member is excluded from standalone
+claims and other batches. Queue entries are removed on attachment, while immutable
+container approvals/history retain membership evidence after pre-send cancellation.
+
+The common withdrawal state machine handles construction/funding/signing/verification/
+durable preparation/broadcast/reconciliation. Shared submission transitions update
+members and proportional actual-fee shares atomically. WITHDRAWAL_BATCH containers are
+excluded from outgoing financial totals; member WITHDRAWAL amounts/fees are counted
+once. Ambiguous batches retain membership, inputs and signed evidence. Only controlled
+known pre-send cancellation releases members for explicit requeue/replanning.

@@ -15,7 +15,7 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=7
+SCHEMA_VERSION=8
 
 
 class ExchangeStore(Protocol):
@@ -57,6 +57,15 @@ class ExchangeStore(Protocol):
     def transition_withdrawal(self,instance,claim,expected,current,**updates):...
     def hold_withdrawal(self,instance,claim):...
     def cancel_withdrawal(self,instance,claim):...
+    def bind_batch_policy(self,instance,policy):...
+    def enqueue_batch(self,instance,operation,priority):...
+    def queued_batches(self,instance,alias):...
+    def create_batch(self,instance,batch,alias,details,approved,member_digests):...
+    def verify_batch_membership(self,instance,batch,approved):...
+    def unreserved_candidates(self,genesis,candidates):...
+    def record_batch_selection(self,instance,batch,evidence):...
+    def batch_selection(self,instance,batch):...
+    def batch_member_rows(self,instance,batch):...
     def accounting_gate(self,instance,alias):...
     def financial_reversal_receipt(self,instance,operation,receipt):...
     def financial_operations(self,instance,alias):...
@@ -102,11 +111,17 @@ class SQLiteExchangeStore:
         'CREATE TABLE ex_event_consumers (instance TEXT NOT NULL REFERENCES ex_instances(id), id TEXT NOT NULL, PRIMARY KEY(instance,id))',
         'CREATE TABLE ex_event_delivery (instance TEXT NOT NULL, consumer TEXT NOT NULL, event TEXT NOT NULL REFERENCES ex_deposit_events(id), acknowledged INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(instance,consumer,event), FOREIGN KEY(instance,consumer) REFERENCES ex_event_consumers(instance,id))',
     )
-    _schema=_schema_v6+(
+    _schema_v7=_schema_v6+(
         'CREATE TABLE ex_withdrawal_settings (instance TEXT PRIMARY KEY REFERENCES ex_instances(id), settings TEXT NOT NULL)',
         'CREATE TABLE ex_withdrawals (instance TEXT NOT NULL, operation TEXT NOT NULL, approved TEXT NOT NULL, state TEXT NOT NULL, owner TEXT, inputs TEXT, reserved_units INTEGER NOT NULL DEFAULT 0, raw TEXT, fee INTEGER, change_position INTEGER, mapping TEXT, txid TEXT, wtxid TEXT, submission TEXT, PRIMARY KEY(instance,operation), FOREIGN KEY(instance,operation) REFERENCES ex_financial_ops(instance,id))',
         'CREATE TABLE ex_input_reservations (genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, instance TEXT NOT NULL, operation TEXT NOT NULL, PRIMARY KEY(genesis,txid,vout), FOREIGN KEY(instance,operation) REFERENCES ex_withdrawals(instance,operation))',
         'CREATE TABLE ex_withdrawal_history (sequence INTEGER PRIMARY KEY, instance TEXT NOT NULL, operation TEXT NOT NULL, previous TEXT, current TEXT NOT NULL, timestamp INTEGER NOT NULL, FOREIGN KEY(instance,operation) REFERENCES ex_withdrawals(instance,operation))',
+    )
+    _schema=_schema_v7+(
+        'CREATE TABLE ex_batch_members (instance TEXT NOT NULL, operation TEXT NOT NULL, batch TEXT NOT NULL, PRIMARY KEY(instance,operation), FOREIGN KEY(instance,operation) REFERENCES ex_withdrawals(instance,operation), FOREIGN KEY(instance,batch) REFERENCES ex_withdrawals(instance,operation))',
+        'CREATE TABLE ex_batch_queue (instance TEXT NOT NULL, operation TEXT NOT NULL, priority INTEGER NOT NULL, created INTEGER NOT NULL, PRIMARY KEY(instance,operation), FOREIGN KEY(instance,operation) REFERENCES ex_withdrawals(instance,operation))',
+        'CREATE TABLE ex_batch_policy (instance TEXT PRIMARY KEY REFERENCES ex_instances(id), policy TEXT NOT NULL)',
+        'CREATE TABLE ex_batch_selection (instance TEXT NOT NULL, batch TEXT NOT NULL, evidence TEXT NOT NULL, PRIMARY KEY(instance,batch), FOREIGN KEY(instance,batch) REFERENCES ex_withdrawals(instance,operation))',
     )
     def __init__(self,path):
         self._lock=threading.RLock();self._closed=False;self._db=None
@@ -130,7 +145,7 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -159,6 +174,10 @@ class SQLiteExchangeStore:
                 elif version==6:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v6}:raise CompatibilityError(5009)
                     for statement in self._schema[len(self._schema_v6):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==7:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v7}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v7):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
@@ -477,7 +496,7 @@ class SQLiteExchangeStore:
 
     def record_financial_operation(self,instance,alias,operation,kind,details,customer_charge=0):
         identifier(operation);payload=canonical(details)
-        if kind not in ('DEPOSIT_CREDIT','WITHDRAWAL'):raise ValidationError(4005)
+        if kind not in ('DEPOSIT_CREDIT','WITHDRAWAL','WITHDRAWAL_BATCH'):raise ValidationError(4005)
         with self._atomic() as db:
             old=self._financial_row(db,instance,operation)
             if old:
@@ -616,7 +635,7 @@ class SQLiteExchangeStore:
         payload=canonical(approved)
         with self._atomic() as db:
             financial=self._financial_row(db,instance,operation)
-            if financial is None or financial['kind']!='WITHDRAWAL' or financial['state']!='PENDING':raise FinancialSafetyError(8009)
+            if financial is None or financial['kind'] not in ('WITHDRAWAL','WITHDRAWAL_BATCH') or financial['state']!='PENDING':raise FinancialSafetyError(8009)
             prior=self._withdrawal_row(db,instance,operation)
             if prior:
                 if canonical(prior['approved'])!=payload:raise FinancialSafetyError(8009)
@@ -672,6 +691,7 @@ class SQLiteExchangeStore:
             if current in ('SUBMITTED','CONFIRMED'):
                 db.execute("UPDATE ex_financial_ops SET txid=?,network_fee=?,state=? WHERE instance=? AND id=?",(updates.get('txid',row['txid']),updates.get('fee',row['fee']),'SETTLED' if current=='CONFIRMED' else 'PENDING',instance,claim.operation_id))
             if current=='CONFIRMED':db.execute('UPDATE ex_withdrawals SET reserved_units=0 WHERE instance=? AND operation=?',(instance,claim.operation_id))
+            self._sync_batch_members(db,instance,claim.operation_id,current)
             return self._withdrawal_row(db,instance,claim.operation_id)
 
     def hold_withdrawal(self,instance,claim):
@@ -682,6 +702,7 @@ class SQLiteExchangeStore:
                 db.execute("UPDATE ex_withdrawals SET state='RECONCILIATION_REQUIRED' WHERE instance=? AND operation=?",(instance,claim.operation_id))
                 self._withdrawal_history(db,instance,claim.operation_id,row['state'],'RECONCILIATION_REQUIRED')
             db.execute("UPDATE ex_financial_ops SET state='RECONCILIATION_REQUIRED' WHERE instance=? AND id=?",(instance,claim.operation_id))
+            self._sync_batch_members(db,instance,claim.operation_id,'RECONCILIATION_REQUIRED')
 
     def cancel_withdrawal(self,instance,claim):
         with self._atomic() as db:
@@ -692,11 +713,123 @@ class SQLiteExchangeStore:
             db.execute('DELETE FROM ex_input_reservations WHERE instance=? AND operation=?',(instance,claim.operation_id))
             db.execute("UPDATE ex_financial_ops SET state='CANCELLED' WHERE instance=? AND id=?",(instance,claim.operation_id))
             self._withdrawal_history(db,instance,claim.operation_id,row['state'],'CANCELLED')
+            members=db.execute('SELECT operation FROM ex_batch_members WHERE instance=? AND batch=?',(instance,claim.operation_id)).fetchall()
+            for member in members:
+                db.execute("UPDATE ex_withdrawals SET state='AUTHORIZED' WHERE instance=? AND operation=?",(instance,member[0]))
+                self._withdrawal_history(db,instance,member[0],'BATCHED','AUTHORIZED')
+            db.execute('DELETE FROM ex_batch_members WHERE instance=? AND batch=?',(instance,claim.operation_id))
 
     def accounting_gate(self,instance,alias):
         with self._atomic() as db:
             row=db.execute('SELECT status,report FROM ex_accounting_gates WHERE instance=? AND alias=?',(instance,alias)).fetchone()
             return None if row is None else dict(status=row[0],report=json.loads(row[1]))
+
+    def bind_batch_policy(self,instance,policy):
+        payload=canonical(policy)
+        with self._atomic() as db:
+            old=db.execute('SELECT policy FROM ex_batch_policy WHERE instance=?',(instance,)).fetchone()
+            if old and old[0]!=payload:raise FinancialSafetyError(8009)
+            db.execute('INSERT OR IGNORE INTO ex_batch_policy VALUES (?,?)',(instance,payload))
+
+    def enqueue_batch(self,instance,operation,priority):
+        if type(priority) is not int or priority not in (0,1):raise ValidationError(4005)
+        with self._atomic() as db:
+            row=self._withdrawal_row(db,instance,operation)
+            if row is None or row['state']!='AUTHORIZED' or 'members' in row['approved']:raise FinancialSafetyError(8009)
+            old=db.execute('SELECT priority FROM ex_batch_queue WHERE instance=? AND operation=?',(instance,operation)).fetchone()
+            if old:
+                if old[0]!=priority:raise FinancialSafetyError(8009)
+                return
+            if db.execute('SELECT count(*) FROM ex_batch_queue WHERE instance=?',(instance,)).fetchone()[0]>=4096:raise ResourceError(9011)
+            db.execute('INSERT INTO ex_batch_queue VALUES (?,?,?,?)',(instance,operation,priority,int(time.time())))
+
+    def queued_batches(self,instance,alias):
+        with self._atomic() as db:
+            return tuple(dict(operation_id=r[0],priority=r[1],created=r[2]) for r in db.execute("SELECT q.operation,q.priority,q.created FROM ex_batch_queue q JOIN ex_withdrawals w ON q.instance=w.instance AND q.operation=w.operation JOIN ex_financial_ops f ON w.instance=f.instance AND w.operation=f.id WHERE q.instance=? AND f.alias=? AND w.state='AUTHORIZED' AND f.state='PENDING' ORDER BY q.priority DESC,q.created,q.operation LIMIT 4096",(instance,alias)))
+
+    def create_batch(self,instance,batch,alias,details,approved,member_digests):
+        identifier(batch);payload=canonical(approved);detail_payload=canonical(details)
+        if (not 1<=len(member_digests)<=500 or batch in member_digests
+                or set(member_digests)!={m['operation_id'] for m in approved['members']}
+                or len(member_digests)!=len(approved['members'])):raise ValidationError(4005)
+        with self._atomic() as db:
+            prior=self._withdrawal_row(db,instance,batch)
+            if prior:
+                if canonical(prior['approved'])!=payload:raise FinancialSafetyError(8009)
+                self._verify_batch_membership(db,instance,batch,approved)
+                return prior
+            if self._financial_row(db,instance,batch) or db.execute('SELECT 1 FROM ex_credit_aliases WHERE instance=? AND id=?',(instance,batch)).fetchone():raise FinancialSafetyError(8009)
+            if db.execute('SELECT count(*) FROM ex_financial_ops WHERE instance=?',(instance,)).fetchone()[0]>=100000:raise ResourceError(9011)
+            for operation,digest in member_digests.items():
+                member=self._withdrawal_row(db,instance,operation);financial=self._financial_row(db,instance,operation)
+                if (member is None or member['state']!='AUTHORIZED' or 'members' in member['approved']
+                        or hashlib.sha256(canonical(member['approved']).encode()).hexdigest()!=digest
+                        or financial['state']!='PENDING' or financial['kind']!='WITHDRAWAL' or financial['alias']!=alias
+                        or db.execute('SELECT 1 FROM ex_batch_members WHERE instance=? AND operation=?',(instance,operation)).fetchone()):raise FinancialSafetyError(8009)
+            db.execute("INSERT INTO ex_financial_ops(instance,id,alias,kind,details,state) VALUES (?,?,?,'WITHDRAWAL_BATCH',?,'PENDING')",(instance,batch,alias,detail_payload))
+            db.execute("INSERT INTO ex_withdrawals(instance,operation,approved,state) VALUES (?,?,?,'AUTHORIZED')",(instance,batch,payload))
+            self._withdrawal_history(db,instance,batch,None,'AUTHORIZED')
+            for operation in member_digests:
+                db.execute('INSERT INTO ex_batch_members VALUES (?,?,?)',(instance,operation,batch))
+                db.execute("UPDATE ex_withdrawals SET state='BATCHED' WHERE instance=? AND operation=?",(instance,operation))
+                db.execute('DELETE FROM ex_batch_queue WHERE instance=? AND operation=?',(instance,operation))
+                self._withdrawal_history(db,instance,operation,'AUTHORIZED','BATCHED')
+            self._verify_batch_membership(db,instance,batch,approved)
+            return self._withdrawal_row(db,instance,batch)
+
+    def _verify_batch_membership(self,db,instance,batch,approved):
+        members={r[0] for r in db.execute('SELECT operation FROM ex_batch_members WHERE instance=? AND batch=?',(instance,batch))}
+        if members!={m['operation_id'] for m in approved['members']}:raise FinancialSafetyError(8009)
+        rows=[]
+        for descriptor in approved['members']:
+            row=self._withdrawal_row(db,instance,descriptor['operation_id'])
+            if row is None or hashlib.sha256(canonical(row['approved']).encode()).hexdigest()!=descriptor['approval_digest']:raise FinancialSafetyError(8009)
+            original=row['approved']
+            if any(descriptor[key]!=original[key] for key in ('units','destination','script','maximum_network_fee','maximum_rate')):raise FinancialSafetyError(8009)
+            if any(original[key]!=approved[key] for key in ('genesis','node','wallet_alias','scope','change')):raise FinancialSafetyError(8009)
+            rows.append(row)
+        return rows
+
+    def verify_batch_membership(self,instance,batch,approved):
+        with self._atomic() as db:return self._verify_batch_membership(db,instance,batch,approved)
+
+    def unreserved_candidates(self,genesis,candidates):
+        with self._atomic() as db:
+            return [c for c in candidates if not db.execute('SELECT 1 FROM ex_input_reservations WHERE genesis=? AND txid=? AND vout=?',(genesis,c['txid'],c['vout'])).fetchone()]
+
+    def record_batch_selection(self,instance,batch,evidence):
+        payload=canonical(evidence)
+        with self._atomic() as db:
+            db.execute('INSERT INTO ex_batch_selection VALUES (?,?,?) ON CONFLICT(instance,batch) DO UPDATE SET evidence=excluded.evidence',(instance,batch,payload))
+
+    def batch_selection(self,instance,batch):
+        with self._atomic() as db:
+            row=db.execute('SELECT evidence FROM ex_batch_selection WHERE instance=? AND batch=?',(instance,batch)).fetchone()
+            return None if row is None else json.loads(row[0])
+
+    def batch_member_rows(self,instance,batch):
+        with self._atomic() as db:
+            return tuple(self._withdrawal_row(db,instance,r[0]) for r in db.execute('SELECT operation FROM ex_batch_members WHERE instance=? AND batch=? ORDER BY operation',(instance,batch)).fetchall())
+
+    def _sync_batch_members(self,db,instance,batch,state):
+        members=db.execute('SELECT operation FROM ex_batch_members WHERE instance=? AND batch=?',(instance,batch)).fetchall()
+        if not members:return
+        row=self._withdrawal_row(db,instance,batch)
+        if state not in ('SUBMITTED','CONFIRMED','RECONCILIATION_REQUIRED'):return
+        from .fees import proportional_allocation
+        from mercatura.amounts import Amount
+        weights={m['operation_id']:Amount(m['units']) for m in row['approved']['members']}
+        shares=proportional_allocation(Amount(row['fee'] or 0),weights)
+        mapped={entry['operation_id']:entry for entry in (row['mapping'] or ())}
+        if any(shares[m['operation_id']].units>m['maximum_network_fee'] for m in row['approved']['members']):raise FinancialSafetyError(8007)
+        for member in members:
+            operation=member[0];before=self._withdrawal_row(db,instance,operation)
+            mapping=[] if operation not in mapped else [mapped[operation]]
+            db.execute('UPDATE ex_withdrawals SET state=?,txid=?,wtxid=?,submission=?,mapping=?,fee=? WHERE instance=? AND operation=?',(state,row['txid'],row['wtxid'],row['submission'],canonical(mapping),shares[operation].units,instance,operation))
+            self._withdrawal_history(db,instance,operation,before['state'],state)
+            if state in ('SUBMITTED','CONFIRMED'):
+                db.execute('UPDATE ex_financial_ops SET state=?,txid=?,network_fee=? WHERE instance=? AND id=?',('SETTLED' if state=='CONFIRMED' else 'PENDING',row['txid'],shares[operation].units,instance,operation))
+            else:db.execute("UPDATE ex_financial_ops SET state='RECONCILIATION_REQUIRED' WHERE instance=? AND id=?",(instance,operation))
 
     def close(self):
         with self._lock:

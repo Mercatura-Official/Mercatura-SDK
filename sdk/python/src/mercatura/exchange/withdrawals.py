@@ -76,7 +76,19 @@ class WithdrawalService:
         row=self.store.withdrawal(self.instance,claim.operation_id)
         self.store.verify_withdrawal_claim(row,claim,states)
         if row['approved']['node']!=self.exchange.node_id or row['approved']['scope']!=network_scope(self.exchange.identity.network):raise CompatibilityError(5001)
+        if 'members' in row['approved']:self.store.verify_batch_membership(self.instance,row['operation_id'],row['approved'])
         return row
+
+    @staticmethod
+    def _requests(row):
+        if 'members' in row['approved']:return tuple(row['approved']['members'])
+        return (dict(operation_id=row['operation_id'],units=row['approved']['units'],script=row['approved']['script'],destination=row['approved']['destination']),)
+
+    def _check_fee_shares(self,row,fee):
+        if 'members' not in row['approved']:return
+        from .fees import proportional_allocation
+        shares=proportional_allocation(fee,{m['operation_id']:Amount(m['units']) for m in row['approved']['members']})
+        if any(shares[m['operation_id']].units>m['maximum_network_fee'] for m in row['approved']['members']):raise FinancialSafetyError(8007)
 
     def _wallet(self,row,*,spending=True):
         alias=row['approved']['wallet_alias'];self.registry.select('hot',alias)
@@ -84,10 +96,14 @@ class WithdrawalService:
         if alias!=self.accounting.alias:raise CompatibilityError(5001)
         if not spending:self.accounting.monitor._accounting()
         if spending:
+            if self.registry.journal.has_unresolved():raise FinancialSafetyError(8008)
             if alias!=self.accounting.alias:raise CompatibilityError(5001)
             self.accounting.require_ready()
             if any(op['state']=='RECONCILIATION_REQUIRED' for op in self.store.financial_operations(self.instance,alias)):raise FinancialSafetyError(8011)
-            group=(row['approved']['script'].startswith('5320') or any(i['script'].startswith('5320') for i in (row['inputs'] or ())))
+            if 'members' in row['approved'] and row.get('operation_id') is not None:
+                members=self.store.verify_batch_membership(self.instance,row['operation_id'],row['approved'])
+                if any(m['state']!='BATCHED' for m in members):raise FinancialSafetyError(8009)
+            group=(any(m['script'].startswith('5320') for m in self._requests(row)) or any(i['script'].startswith('5320') for i in (row['inputs'] or ())))
             if not self.registry.health(alias,mercaweave=group).withdrawal_ready:raise FinancialSafetyError(8011)
             gate=self.store.accounting_gate(self.instance,alias)
             if gate is not None and gate['status']!='READY':raise FinancialSafetyError(8011)
@@ -110,7 +126,7 @@ class WithdrawalService:
         if type(approvers) is not tuple or not self._minimum_approvers<=len(approvers)<=16 or len(set(approvers))!=len(approvers):raise FinancialSafetyError(8001)
         for value in approvers:identifier(value)
         approved.update(approvers=sorted(approvers),evidence_digest=hashlib.sha256(evidence_payload.encode()).hexdigest())
-        temporary=dict(approved=approved,inputs=None)
+        temporary=dict(operation_id=operation_id,approved=approved,inputs=None)
         tx=self._wallet(temporary)
         if not AddressClient(tx.rpc).validate(destination).core_valid:raise CompatibilityError(5001)
         self.store.record_financial_operation(self.instance,wallet_alias,operation_id,'WITHDRAWAL',details,customer_charge.units)
@@ -137,14 +153,15 @@ class WithdrawalService:
         if type(change_position) is not int or change_position < -1 or change_position>=len(transaction.outputs):raise FinancialSafetyError(8006)
         if change_position>=0 and transaction.outputs[change_position].script!=change.script_pub_key:raise FinancialSafetyError(8006)
         recipients=[o for o in transaction.outputs if o.index!=change_position]
-        if len(recipients)!=1 or recipients[0].amount.units!=row['approved']['units'] or recipients[0].script.hex()!=row['approved']['script']:raise FinancialSafetyError(8006)
-        return [dict(operation_id=row['operation_id'],vout=recipients[0].index,units=recipients[0].amount.units,script=recipients[0].script.hex())]
+        requests=self._requests(row)
+        if [(o.amount.units,o.script.hex()) for o in recipients]!=[(m['units'],m['script']) for m in requests]:raise FinancialSafetyError(8006)
+        return [dict(operation_id=m['operation_id'],vout=o.index,units=o.amount.units,script=o.script.hex()) for m,o in zip(requests,recipients)]
 
     def construct(self,claim):
         row=self._row(claim,('RESERVED',));tx=self._wallet(row)
         inputs=tuple(TransactionInput(OutPoint(i['txid'],i['vout'])) for i in row['inputs'])
-        destination=Address.parse(row['approved']['destination'],self.exchange.identity.network)
-        raw=tx.construct(inputs,(TransactionOutput(destination,Amount(row['approved']['units'])),))
+        outputs=tuple(TransactionOutput(Address.parse(m['destination'],self.exchange.identity.network),Amount(m['units'])) for m in self._requests(row))
+        raw=tx.construct_ordered(inputs,outputs) if 'members' in row['approved'] else tx.construct(inputs,outputs)
         self._verify(row,tx.decode(raw),-1)
         return self._view(self.store.transition_withdrawal(self.instance,claim,('RESERVED',),'CONSTRUCTED',raw=raw))
 
@@ -156,6 +173,7 @@ class WithdrawalService:
             result=tx.fund(row['raw'],change=Address.parse(row['approved']['change'],self.exchange.identity.network),rate=rate,
                 limits=self._fees(row),operation_id=self._journal_id(claim.operation_id,'fund'),authorize=True,add_inputs=False)
             mapping=self._verify(row,result.transaction,result.change_position)
+            self._check_fee_shares(row,result.fee)
             return self._view(self.store.transition_withdrawal(self.instance,claim,('CONSTRUCTED',),'FUNDED',raw=result.transaction.raw,fee=result.fee.units,change_position=result.change_position,mapping=mapping))
         except Exception:self.store.hold_withdrawal(self.instance,claim);raise
 
@@ -174,6 +192,7 @@ class WithdrawalService:
     def validate(self,claim):
         row=self._row(claim,('SIGNED',));tx=self._wallet(row)
         self._verify(row,tx.decode(row['raw']),row['change_position'])
+        self._check_fee_shares(row,tx._limits(tx.decode(row['raw']),self._fees(row)).fee)
         if tx.test_acceptance(row['raw'],limits=self._fees(row))['allowed'] is not True:raise FinancialSafetyError(8013)
         return self._view(self.store.transition_withdrawal(self.instance,claim,('SIGNED',),'VALIDATED'))
 
@@ -182,6 +201,7 @@ class WithdrawalService:
         row=self._row(claim,('VALIDATED',));tx=self._wallet(row)
         transaction=tx.decode(row['raw']);mapping=self._verify(row,transaction,row['change_position'])
         if transaction.txid.value!=row['txid'] or transaction.wtxid.value!=row['wtxid'] or mapping!=row['mapping']:raise FinancialSafetyError(8006)
+        self._check_fee_shares(row,tx._limits(transaction,self._fees(row)).fee)
         submission=self._journal_id(claim.operation_id,'broadcast')
         # Durable signed identity, bytes and exact approved output mapping precede any send.
         self.store.transition_withdrawal(self.instance,claim,('VALIDATED',),'SUBMISSION_PREPARED',submission=submission)

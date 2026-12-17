@@ -10,14 +10,14 @@ from mercatura.errors import CoreRPCError,FinancialSafetyError
 from mercatura.transactions import SubmissionJournal,TransactionClient,TransactionOutput
 from mercatura.wallet import WalletClient
 from mercatura.events import SQLiteEventStore
-from mercatura.exchange import Exchange,ExchangeIdentity,SQLiteExchangeStore,WalletRegistry,AddressAllocator,AddressPolicy,DepositMonitor
+from mercatura.exchange import Exchange,ExchangeIdentity,SQLiteExchangeStore,WalletRegistry,AddressAllocator,AddressPolicy,DepositMonitor,ExchangePolicy
 
 
-def main(*,qualify_settlement=False,qualify_accounting=False,qualify_withdrawals=False):
+def main(*,qualify_settlement=False,qualify_accounting=False,qualify_withdrawals=False,qualify_batches=False):
     with isolated_core(maximum_retries=2,mercaweave=True) as (rpc,cli),tempfile.TemporaryDirectory(prefix='sdk44-') as directory:
         root=Path(directory)
         with SQLiteExchangeStore(root/'exchange') as store,SubmissionJournal(root/'journal') as journal:
-            exchange=Exchange(ExchangeIdentity('fixture',rpc.endpoint.network),store,rpc,node_id='node')
+            exchange=Exchange(ExchangeIdentity('fixture',rpc.endpoint.network),store,rpc,node_id='node',policy=ExchangePolicy(enable_batching=qualify_batches))
             registry=WalletRegistry(exchange,journal)
             registry.create('deposit44',operation_id='create-deposit',authorize=True)
             registry.create('sender44',operation_id='create-sender',authorize=True)
@@ -35,7 +35,8 @@ def main(*,qualify_settlement=False,qualify_accounting=False,qualify_withdrawals
             cli('generatetoaddress','101',mining.text,rpc_timeout=600)
             tx=TransactionClient(sender.rpc,journal);limits=FeeLimits(Amount(10000),FeeRate(10,1))
             def send(outputs,op):
-                raw=tx.construct((),tuple(TransactionOutput(address,Amount(units)) for address,units in outputs))
+                requests=tuple(TransactionOutput(address,Amount(units)) for address,units in outputs)
+                raw=tx.construct_ordered((),requests) if qualify_batches else tx.construct((),requests)
                 funded=tx.fund(raw,change=change,rate=FeeRate(1,1000),limits=limits,operation_id=op+'-fund',authorize=True,add_inputs=True)
                 signed=tx.sign(funded.transaction.raw,limits=limits,operation_id=op+'-sign',authorize=True)
                 return tx.broadcast(signed.transaction.raw,limits=limits,operation_id=op+'-submit',authorize=True).value
@@ -130,7 +131,7 @@ def main(*,qualify_settlement=False,qualify_accounting=False,qualify_withdrawals
                                 except TypeError:pass
                                 else:raise AssertionError('approval adapter could mutate payout')
                                 return tuple(evidence or ())
-                        service=WithdrawalService(registry,accounting=accounting,limits=WithdrawalLimits(Amount(200),Amount(500)),approval_policy=TwoApprovers())
+                        service=WithdrawalService(registry,accounting=accounting,limits=WithdrawalLimits(Amount(20000 if qualify_batches else 200),Amount(25000 if qualify_batches else 500)),approval_policy=TwoApprovers())
                         limits=FeeLimits(Amount(100),FeeRate(10,1))
                         try:service.authorize('unauthorized',wallet_alias='deposit',destination=mining,amount=Amount(100),fee_limits=limits)
                         except FinancialSafetyError:pass
@@ -190,6 +191,72 @@ def main(*,qualify_settlement=False,qualify_accounting=False,qualify_withdrawals
                         assert accounting.reconcile().ready
                         assert len([op for op in store.financial_operations('fixture','deposit') if op['txid']])==3
                         print('PASS: actual Standard PQ/MercaWeave withdrawals, external multi-person approval contract, exact input/fund reservations, signed evidence/output mapping, pre-send cancellation, one ambiguous send, reconciliation and reorg without recreation')
+                        if qualify_batches:
+                            from mercatura.exchange import BatchWithdrawalService,BatchPolicy
+                            from mercatura.exchange.selection import measure_authorization
+                            send(((standard.address,10000),(grouped.address,200),(grouped.address,200)),'batch-funding')
+                            cli('generatetoaddress','1',mining.text)
+                            assert accounting.reconcile().ready
+                            batches=BatchWithdrawalService(registry,accounting=accounting,limits=service.limits,
+                                policy=BatchPolicy(maximum_size=500),approval_policy=TwoApprovers())
+                            member_limits=FeeLimits(Amount(5),FeeRate(10,1))
+                            large_ids=tuple('large-'+str(index).zfill(3) for index in range(250))
+                            for index,operation in enumerate(large_ids):
+                                batches.authorize(operation,wallet_alias='deposit',destination=mining if index%2==0 else recipient,amount=Amount(20+index%5),fee_limits=member_limits,
+                                    approval_evidence=('verified-a','verified-b'),authorize=True)
+                                batches.enqueue(operation,authorize=True)
+                            queued=store.queued_batches('fixture','deposit')
+                            assert batches.preview(now=min(q['created'] for q in queued)+59)==()
+                            plans=batches.preview(now=max(q['created'] for q in queued)+60,maximum_size=64)
+                            flattened=tuple(op for plan in plans for op in plan)
+                            expected_schedule=tuple(q['operation_id'] for q in sorted(queued,key=lambda q:(-q['priority'],q['created'],q['operation_id'])))
+                            assert flattened==expected_schedule and set(flattened)==set(large_ids) and len(flattened)==250 and len(plans)==4
+                            batches.authorize_batch('large-batch',large_ids,fee_limits=FeeLimits(Amount(1000),FeeRate(10,1)),approval_evidence=('verified-a','verified-b'),authorize=True)
+                            large_claim=batches.claim('large-batch');batches.reserve(large_claim)
+                            assert store.queued_batches('fixture','deposit')==()
+                            try:service.claim(large_ids[0])
+                            except FinancialSafetyError:pass
+                            else:raise AssertionError('batched member executed individually')
+                            # Reserving the large Standard PQ coin leaves an economical eligible group.
+                            small_ids=('small-0','small-1')
+                            for index,operation in enumerate(small_ids):
+                                batches.authorize(operation,wallet_alias='deposit',destination=mining if index==0 else recipient,amount=Amount(100),
+                                    fee_limits=FeeLimits(Amount(10),FeeRate(10,1)),approval_evidence=('verified-a','verified-b'),authorize=True)
+                            batch_fee=FeeLimits(Amount(20),FeeRate(10,1))
+                            batches.authorize_batch('small-batch',small_ids,fee_limits=batch_fee,approval_evidence=('verified-a','verified-b'),authorize=True)
+                            small_claim=batches.claim('small-batch');batches.reserve(small_claim);batches.construct(small_claim)
+                            batches.fund(small_claim,rate=FeeRate(1,1000),authorize=True);batches.sign(small_claim,authorize=True);batches.validate(small_claim)
+                            evidence=store.batch_selection('fixture','small-batch')
+                            assert evidence['actual']['authorization_groups']==1 and evidence['actual']['mercaweave_inputs']==2 and evidence['actual']['signatures']==1
+                            original=rpc.transport.request;attempts=[0]
+                            rpc.transport.request=lose_send_reply
+                            try:
+                                try:batches.broadcast(small_claim,authorize=True)
+                                except TransportError:pass
+                                else:raise AssertionError('batch lost reply not held')
+                            finally:rpc.transport.request=original
+                            assert attempts[0]==1 and all(m.state=='RECONCILIATION_REQUIRED' for m in batches.members('small-batch'))
+                            try:batches.authorize_batch('forbidden-rebatch',small_ids,fee_limits=batch_fee,approval_evidence=('verified-a','verified-b'),authorize=True)
+                            except FinancialSafetyError:pass
+                            else:raise AssertionError('uncertain members rebatched')
+                            assert batches.reconcile(small_claim).state=='SUBMITTED'
+                            cli('generatetoaddress','1',mining.text)
+                            assert batches.reconcile(small_claim).state=='CONFIRMED'
+                            batches.construct(large_claim);batches.fund(large_claim,rate=FeeRate(1,1000),authorize=True)
+                            batches.sign(large_claim,authorize=True);batches.validate(large_claim)
+                            signed_large=store.withdrawal('fixture','large-batch')
+                            assert len(signed_large['mapping'])==250 and len({m['vout'] for m in signed_large['mapping']})==250
+                            approved_amounts={operation:20+index%5 for index,operation in enumerate(large_ids)}
+                            assert all(m['units']==approved_amounts[m['operation_id']] for m in signed_large['mapping'])
+                            assert batches.broadcast(large_claim,authorize=True).state=='SUBMITTED'
+                            cli('generatetoaddress','1',mining.text)
+                            assert batches.reconcile(large_claim).state=='CONFIRMED'
+                            assert len(batches.members('large-batch'))==250 and all(m.state=='CONFIRMED' for m in batches.members('large-batch'))
+                            member_ops=[op for op in store.financial_operations('fixture','deposit') if op['operation_id'] in large_ids]
+                            assert sum(op['details']['units'] for op in member_ops)==5500
+                            assert sum(op['network_fee'] for op in member_ops)==signed_large['fee']
+                            assert accounting.reconcile().ready
+                            print('PASS: actual 250-withdrawal repeated/mixed batch, deterministic scheduling/splitting, exact member/vout/fee maps, eligible two-input MercaWeave group, one ambiguous batch send and no duplicate execution/rebatch')
                     if qualify_accounting:
                         from mercatura.exchange import AccountingService
                         accounting=AccountingService(engine)

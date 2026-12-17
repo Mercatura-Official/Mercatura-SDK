@@ -17,8 +17,9 @@
     },
     {
       "feature": "Ordered repeated destination raw and Core PSBT workflows",
-      "status": "SDK4.8_RUNTIME_QUALIFIED_CONTAINING_COMMIT_AWAITING_PUSH",
-      "evidence": "scripts/sdk4_ordered_qualify.py"
+      "status": "QUALIFIED_ACCEPTED_SDK4.8",
+      "evidence": "scripts/sdk4_ordered_qualify.py",
+      "commit": "295a748841d0bf0669f519bb457678788c0ca52f"
     },
     {
       "feature": "Ordinary exchange settlement",
@@ -33,14 +34,15 @@
     },
     {
       "feature": "Storage schemas",
-      "current_version": 7,
+      "current_version": 8,
       "explicit_migrations_from": [
         1,
         2,
         3,
         4,
         5,
-        6
+        6,
+        7
       ],
       "power_loss_hardware_qualification": false
     },
@@ -51,6 +53,13 @@
     {
       "feature": "Public package/source-distribution/stable release",
       "status": "NOT_AUTHORIZED_NOT_QUALIFIED"
+    },
+    {
+      "feature": "Batched withdrawals with repeated/mixed destinations and Core-backed economic grouping",
+      "status": "SDK4.9_QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "maximum_qualified_workload_members": 250,
+      "fee_allocation": "exact proportional largest remainder; exchange-paid payouts preserved",
+      "resource_scope": "conservative SDK100000 serialized-byte cap plus Core conventional weight/standardness; full-byte fees without witness discount"
     }
   ]
 }

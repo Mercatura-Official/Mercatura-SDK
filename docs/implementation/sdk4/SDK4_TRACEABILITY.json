@@ -118,7 +118,7 @@
       "id": "SDK4.8",
       "title": "Ordered transaction construction",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
@@ -129,14 +129,26 @@
         "docs/exchange/ORDERED_TRANSACTIONS.md",
         "SDK4_PATCH_REGISTER.json",
         "SDK4_COMPATIBILITY_MATRIX.json"
-      ]
+      ],
+      "commit": "295a748841d0bf0669f519bb457678788c0ca52f"
     },
     {
       "id": "SDK4.9",
       "title": "Batched withdrawals",
       "weight": 7,
-      "status": "NOT_STARTED",
-      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.10",
@@ -1249,7 +1261,7 @@
     {
       "id": "SDK4.8.A",
       "source_line": 436,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1264,7 +1276,7 @@
     {
       "id": "SDK4.8.B",
       "source_line": 438,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1279,7 +1291,7 @@
     {
       "id": "SDK4.8.C",
       "source_line": 440,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1294,7 +1306,7 @@
     {
       "id": "SDK4.8.D",
       "source_line": 442,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1309,7 +1321,7 @@
     {
       "id": "SDK4.8.E",
       "source_line": 444,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1324,7 +1336,7 @@
     {
       "id": "SDK4.8.F",
       "source_line": 446,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1339,7 +1351,7 @@
     {
       "id": "SDK4.8.G",
       "source_line": 448,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1354,7 +1366,7 @@
     {
       "id": "SDK4.8.H",
       "source_line": 450,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1369,7 +1381,7 @@
     {
       "id": "SDK4.8.I",
       "source_line": 452,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1384,7 +1396,7 @@
     {
       "id": "SDK4.8.J",
       "source_line": 454,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1399,7 +1411,7 @@
     {
       "id": "SDK4.8.K",
       "source_line": 456,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1414,7 +1426,7 @@
     {
       "id": "SDK4.8.L",
       "source_line": 458,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1429,7 +1441,7 @@
     {
       "id": "SDK4.8.M",
       "source_line": 460,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1444,7 +1456,7 @@
     {
       "id": "SDK4.8.N",
       "source_line": 462,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1459,7 +1471,7 @@
     {
       "id": "SDK4.8.O",
       "source_line": 464,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "sdk/python/src/mercatura/transactions/ordered.py",
         "sdk/python/tests/test_ordered_transactions.py",
@@ -1474,77 +1486,242 @@
     {
       "id": "SDK4.9.A",
       "source_line": 492,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.B",
       "source_line": 494,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.C",
       "source_line": 496,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.D",
       "source_line": 498,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.E",
       "source_line": 500,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.F",
       "source_line": 502,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.G",
       "source_line": 504,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.H",
       "source_line": 506,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.I",
       "source_line": 508,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.J",
       "source_line": 510,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.K",
       "source_line": 512,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.L",
       "source_line": 514,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.M",
       "source_line": 516,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.N",
       "source_line": 518,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.9.O",
       "source_line": 520,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/batches.py",
+        "sdk/python/src/mercatura/exchange/selection.py",
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_batches.py",
+        "sdk/python/tests/test_exchange_selection.py",
+        "scripts/sdk4_batch_qualify.py",
+        "SDK4_9_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/BATCHING.md",
+        "SDK4_STORAGE_CONTRACT.md"
+      ]
     },
     {
       "id": "SDK4.10.A",

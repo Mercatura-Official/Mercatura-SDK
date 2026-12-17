@@ -67,3 +67,7 @@ __all__+=['AccountingService','AccountingOperation','ReconciliationReport','Idem
 
 from .withdrawals import WithdrawalService,WithdrawalLimits,WithdrawalObservation,ExternalApprovalPolicy,ExplicitApprovalPolicy
 __all__+=['WithdrawalService','WithdrawalLimits','WithdrawalObservation','ExternalApprovalPolicy','ExplicitApprovalPolicy']
+
+from .batches import BatchPolicy,BatchWithdrawalService
+from .fees import proportional_allocation
+__all__+=['BatchPolicy','BatchWithdrawalService','proportional_allocation']

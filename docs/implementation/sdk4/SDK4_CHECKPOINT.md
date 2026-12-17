@@ -21,11 +21,12 @@ SDK4.4 complete and synchronized at d4cf8d38ee3a0497e439ddf2606e1cfdf9f968a3.
 SDK4.5 accepted and synchronized at 0321ef60721b3bf466c88455c1129a13d21fd540.
 SDK4.6 complete and synchronized at 6e3bc0a21f3b418a1768238adead1405e3e56394.
 SDK4.7 complete and synchronized at 7302bca5daa719f8db46136a9a519572394fb186.
-SDK4.8 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
+SDK4.8 complete and synchronized at 295a748841d0bf0669f519bb457678788c0ca52f.
+SDK4.9 implementation in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
 identities, local operation claims and SDK3-backed read-only observations. No financial
 operation is enabled in foundation. Subsequent phases not started. No SDK5 work.
 
-Verified SDK4 progress: 39%; overall SDK: 28.12%. Count progress only after each required
+Verified SDK4 progress: 45%; overall SDK: 28.60%. Count progress only after each required
 test/audit/commit/push/equality gate passes. Mandatory full historical reruns at
 SDK4.8/.14/.17/.18 and whenever relevant inputs/environment change. Accumulated units,
 historical hashes and Core integrity at every numbered boundary. Preserve medium
@@ -399,3 +400,88 @@ overall28.60%. Immediately resume SDK4.9 batched withdrawals with durable immuta
 membership, separate repeated outputs, exact operation-vout mappings, shared safety
 primitives, explicit batching enablement and no replanning after ambiguous submission.
 Do not begin SDK5. Mandatory next full historical rerun at SDK4.14 (and17/18).
+
+
+## SDK4.9 partial implementation inventory
+
+Uncommitted exchange/fees.py provides exact deterministic largest-remainder proportional
+network-fee attribution needed for batching (broader fee policies remain SDK4.10).
+exchange/selection.py drafts bounded economic input plans using existing Core-authenticated
+MercaWeave metadata and pinned witness/cost constants; no independent cryptography or
+assumption that all v3 inputs share a group. Initial uncommitted schema8 adds batch
+membership, queue, immutable policy and selection evidence; generic withdrawal transition/
+hold/cancel hooks synchronize member states/fees, but batching is NOT yet wired or tested.
+
+Resume by completing atomic batch-container creation+membership, then extend common
+WithdrawalService recipient verification/construction for ordered multiple outputs,
+per-member fee caps and membership proof. Reuse the exact same fund/sign/validate/
+durable prepare/broadcast/reconcile path. Batch financial container kind must remain
+WITHDRAWAL_BATCH (excluded from outgoing totals); each member WITHDRAWAL gets its share
+of the actual network fee and same txid so accounting sums payout/fee once. Keep durable
+unique membership preventing single execution or rebatching after ambiguity. Cancel only
+known pre-send containers; preserve immutable membership in container approval/history.
+Queue entries should be removed at attachment so its4096 cap is active rather than lifetime.
+Atomic create must avoid an executable orphan container if member attachment fails.
+
+Then implement batches.py explicit enablement, bounded max-size/interval/urgency planning,
+deterministic splitting and resource bounds before submission; conservative SDK serialized
+bytes100000 (guarantees conventional weight<=400000; full-byte fees remain distinct), maximum
+verification cost16000 (MAX_BLOCK_SIGOPS_COST80000 /5). Core final acceptance stays authority.
+Source constants not baseline modifications. Initial economic selector returns selected
+candidates; store reservation rechecks uniqueness atomically. Common single withdrawal
+behavior must remain qualified. Add unit, actual mixed/repeated and larger-batch fixtures,
+source/wheel accumulated and110/Core gates; requalify expanded exact wheel inventory.
+No SDK4.9 acceptance yet. SDK4.10+ unstarted; no SDK5. No running resources recorded here;
+all SDK4.8 Core fixtures ended and cleaned before SDK4.9 edits.
+
+
+## SDK4.9 qualification complete locally (supersedes partial inventory)
+
+Resume audit recovered HEAD/origin/main/authoritative FETCH_HEAD295a748 exactly,
+noninteractive authentication working, no staged/unexpected files and no owned live
+SDK4 workers or temporary Core daemons. All partial implementation preserved. Completed
+interrupted source/wheel results were collected without rerunning unchanged expensive
+fixtures:139 accumulated source tests and139 freshly installed-wheel tests passed.
+Full110 historical hash/pinned Core integrity reverified after resume; unchanged3840
+SDK4.8 historical result reused. SDK3 immutable139-file snapshot remains valid.
+
+Schema8 and BatchWithdrawalService add explicit enablement/authorization, immutable
+atomic container+membership, separate recipient outputs, deterministic queued priority/
+timestamp/identifier scheduling and bounded chunking. Original approval hashes and
+scope/amount/destination/fee details are rechecked. Members cannot execute alone or
+join another batch. Generic withdrawal steps retain all Core/journal/claim/reservation
+protections. Actual network fees are attributed exactly by proportional largest
+remainders without payout deductions; container totals are not double-counted.
+MercaWeave group metadata comes from existing authenticated Core proofs; bounded
+input plans compare economic input overhead and never claim global optimality.
+Public witness measurement counts signatures/groups/bytes/cost; Core alone validates
+cryptographic authorization. Estimated/final resource and fee limits remain separate.
+
+Final actual-Core fixture passed all previous single-withdrawal scenarios plus a
+250-member batch with repeated Standard PQ/MercaWeave destinations and varied20–24
+base-unit payouts (5500 total), unique per-operation vout mapping, exact per-member
+fee totals, deterministic scheduling/splitting, reserved Standard PQ large input and
+an economical two-input MercaWeave group with one actual authorization signature.
+A dropped successful batch-send reply caused one send, all members held, no rebatch/
+standalone execution, then same-transaction reconciliation/confirmation. Final Core
+wallet balance/history reconciliation passed. All owned temporary nodes/datadirs
+cleaned. No skipped/unexecuted cases counted. Synthetic external two-person approval
+provider remains explicitly a fixture contract, not SDK identity cryptography.
+
+An early fixture assertion assumed insertion order; actual scheduling correctly used
+persisted priority/time/identifier order, returning all250 operations in64/64/64/58
+chunks. Corrected the assertion and added a public scheduler test with deliberately
+non-monotonic stored timestamps. No production financial safeguard was weakened.
+Docs now precisely distinguish the conservative SDK100000-byte cap from Core's
+400000 conventional-weight ceiling and full-byte fee accounting (no fee witness
+ discount). Core16000 verification-cost policy remains separately checked.
+
+Exact45-file wheel qualified, zero runtime dependencies; seven pins/494 RECORD files/
+21 license digests reverified. Restricted-build MEDIUM remains open/mitigated, no
+builder upgrade or public distribution. Role-specific MercaWeave batching guide and
+storage/compatibility/patch records updated; historical SDK2/Core source/binaries
+unchanged. Reviewed actual financial/SQL diff and inventory. No SDK5 work.
+
+Containing commit awaits push/equality. Then SDK4.9 cumulative52%, overall29.16%.
+Immediately continue SDK4.10 fee policy/estimation/allocation, preserving approved
+payouts, exact integer accounting and explicit customer fee authorization.

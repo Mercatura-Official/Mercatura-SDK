@@ -16,12 +16,12 @@
         "hash-pinned offline local build",
         "artifact/provenance review"
       ],
-      "current_wheel_inventory": 42,
+      "current_wheel_inventory": 45,
       "closure": "Qualify a verified upstream correction for both build_py.exclude_data_files and discovery._Filter; separately qualify source distributions. No automatic upgrade or public release."
     },
     {
       "id": "REPEATED_DESTINATION_OUTPUTS",
-      "status": "RESOLVED_SDK4.8_RUNTIME_QUALIFIED",
+      "status": "RESOLVED_ACCEPTED_SDK4.8",
       "core_restriction": "RPC ParseOutputs duplicate decoded destination check, not destination-uniqueness consensus",
       "resolution": "Explicit ordered unsigned native wire construction, Core funding, raw signing or Core PSBT conversion/metadata-only enrichment/process/finalize, exact final output mapping and normal durable broadcast gates",
       "evidence": [
@@ -31,7 +31,7 @@
         "SDK4_8_PACKAGE_QUALIFICATION.json"
       ],
       "legacy": "Original SDK3 RPC constructors remain restrictive; new ordered API is explicit. No output merge, joinpsbts ordering, standalone utility or Core change.",
-      "acceptance_condition": "Containing SDK4.8 subphase commit must be pushed and verified authoritative before reporting accepted progress."
+      "commit": "295a748841d0bf0669f519bb457678788c0ca52f"
     },
     {
       "id": "CORE_WALLET_MATURITY_POLICY",

@@ -1,0 +1,11 @@
+{
+  "scope": "SDK4.17 integrated qualification only",
+  "owner_instruction": "Prioritize storage closure; reuse unchanged evidence, no unnecessary large benchmarks. Correct defects, preserve financial/security/restricted-build/Core requirements and durable coherent pushed checkpoints.",
+  "stop": "After SDK4.17 acceptance and synchronization; do not beginSDK4.18 or SDK5",
+  "progress_upon_acceptance": {
+    "sdk4": 98,
+    "original_overall_sdk": 32.84,
+    "revised_overall_sdk": 39.6
+  },
+  "storage_closure": "Only when every mandatory bounded live history, monitoring, settlement, complete Core-backed accounting, UTXO and durable recovery requirement has verified evidence"
+}

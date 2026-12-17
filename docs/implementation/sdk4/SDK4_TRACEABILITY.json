@@ -245,7 +245,7 @@
       "id": "SDK4.16",
       "title": "Exchange integration documentation",
       "weight": 4,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
       "evidence": [
         "SDK4_16_QUALIFICATION.json",
@@ -254,13 +254,14 @@
         "SDK4_16_FOCUSED_PACKAGE_QUALIFICATION.json",
         "docs/exchange/QUICKSTART.md",
         "docs/exchange/LISTING.md"
-      ]
+      ],
+      "commit": "b83a197c781a4e625d10429f49a7d51612ea4e34"
     },
     {
       "id": "SDK4.17",
       "title": "Integrated exchange qualification",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "AUDIT_IN_PROGRESS",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
     },
     {
@@ -2674,115 +2675,115 @@
     {
       "id": "SDK4.16.A",
       "source_line": 811,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.B",
       "source_line": 813,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.C",
       "source_line": 815,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.D",
       "source_line": 817,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.E",
       "source_line": 819,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.F",
       "source_line": 821,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.G",
       "source_line": 823,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.H",
       "source_line": 825,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.I",
       "source_line": 827,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.J",
       "source_line": 829,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.K",
       "source_line": 831,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.L",
       "source_line": 833,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.M",
       "source_line": 835,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.N",
       "source_line": 837,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.O",
       "source_line": 839,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.P",
       "source_line": 841,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.Q",
       "source_line": 843,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.R",
       "source_line": 845,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.S",
       "source_line": 847,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_16_QUALIFICATION.json"
     },
     {

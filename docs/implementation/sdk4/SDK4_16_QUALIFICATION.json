@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "phase": "SDK4.16",
-  "status": "QUALIFIED_PENDING_SYNC",
+  "status": "ACCEPTED",
   "scope": "Documentation/examples/qualification only; SDK and Core runtime unchanged",
   "source": {
     "tests": 250,
@@ -93,5 +93,10 @@
     "docs/exchange/TROUBLESHOOTING.md": "dde4c35b34e3fa65fa758e4c3c6376901eda4999340ec8dd7c167600bba48d04",
     "docs/exchange/WALLETS.md": "5f90ad06a9e429b278605df7022f65020e572de01ad87d2a97a3231945a0fba4",
     "docs/exchange/WITHDRAWALS.md": "a6f960057d67962bd75e6e8e35b9cfaa40cbfc3e628daf86d537142adea8edac"
-  }
+  },
+  "implementation_commit": "b83a197c781a4e625d10429f49a7d51612ea4e34",
+  "authoritative_synchronization": "VERIFIED_HEAD_EQUALS_ORIGIN_MAIN",
+  "accepted_sdk4_percent": 91,
+  "original_overall_sdk_percent": 32.28,
+  "revised_overall_sdk_percent": 38.2
 }

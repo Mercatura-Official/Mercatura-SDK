@@ -1381,3 +1381,12 @@ before final audit/trace/commit/push. No runtime SDK or pinned Core change.
 STORAGE001 OPEN, mandatory17 bounded live histories/settlement/Core reconciliation
 and truthful bounded UTXO accounting. BUILD001 restricted MEDIUM persists.
 After16 synchronized acceptance91%,32.28%original/38.20%owner-revised, STOP.
+
+
+## SDK4.16 accepted; SDK4.17 now authorized separately
+
+16 implementationb83a197 pushed/equality verified;91%,32.28%original/38.20%revised.
+Latest owner authorizes17 ONLY, stop before18. See rewritten SDK4_RESUME.md and
+SDK4_17_OWNER_AUTHORIZATION.json. Storage parent OPEN; prioritize unfinished live
+history/settlement/Core accounting and bounded UTXO closure, preserve evidence.
+No expensive capacity rerun. All16 qualification complete; no active owned fixtures.

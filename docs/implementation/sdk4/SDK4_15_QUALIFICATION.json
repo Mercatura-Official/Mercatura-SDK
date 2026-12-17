@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "phase": "SDK4.15",
-  "status": "QUALIFIED_PENDING_SYNC",
+  "status": "ACCEPTED",
   "schema": 15,
   "source_qualification": {
     "focused_tests": 7,
@@ -92,5 +92,9 @@
     "reused_checks": 3840,
     "evidence": "SDK4_14_HISTORICAL_QUALIFICATION.json",
     "reason": "Historical inputs/validators unchanged and integrity reverified; next mandatory complete semantic run17"
-  }
+  },
+  "implementation_commit": "64df3ce47604fb187b7527ace86fe86cef25641c",
+  "authoritative_synchronization": "VERIFIED_HEAD_EQUALS_ORIGIN_MAIN",
+  "accepted_sdk4_percent": 87,
+  "overall_sdk_percent": 31.96
 }

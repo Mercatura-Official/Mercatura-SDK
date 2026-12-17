@@ -125,6 +125,12 @@
       "status": "QUALIFIED_ACCEPTED_SDK4.14",
       "commit": "9e9d97daa476b1ade22cd72fa35640589b5c8654",
       "evidence": "SDK4_14_QUALIFICATION.json"
+    },
+    {
+      "feature": "Bounded sanitized operational monitoring and durable emergency execution control",
+      "status": "QUALIFIED_ACCEPTED_SDK4.15",
+      "commit": "64df3ce47604fb187b7527ace86fe86cef25641c",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     }
   ]
 }

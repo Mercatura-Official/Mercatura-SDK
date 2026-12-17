@@ -188,8 +188,15 @@
       "id": "SDK4.12",
       "title": "Deposit consolidation and sweeping",
       "weight": 5,
-      "status": "NOT_STARTED",
-      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+      "status": "IMPLEMENTATION_IN_PROGRESS_NOT_ACCEPTED",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "sdk/python/tests/test_exchange_consolidation.py",
+        "SDK4_12_PREVIEW_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/CONSOLIDATION.md"
+      ],
+      "remaining": "Common safe execution with internal-transfer provenance and fee accounting, durable scheduling/explicit automation, live Core and numbered acceptance gates"
     },
     {
       "id": "SDK4.13",
@@ -2211,67 +2218,119 @@
     {
       "id": "SDK4.12.A",
       "source_line": 638,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.12.B",
       "source_line": 640,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.12.C",
       "source_line": 642,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.12.D",
       "source_line": 644,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.12.E",
       "source_line": 646,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.12.F",
       "source_line": 648,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.12.G",
       "source_line": 650,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.12.H",
       "source_line": 652,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.12.I",
       "source_line": 654,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.12.J",
       "source_line": 656,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.12.K",
       "source_line": 658,
-      "status": "NOT_IMPLEMENTED"
+      "status": "NOT_IMPLEMENTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.12.L",
       "source_line": 660,
-      "status": "NOT_IMPLEMENTED"
+      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.12.M",
       "source_line": 662,
-      "status": "NOT_IMPLEMENTED"
+      "status": "NOT_IMPLEMENTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/consolidation.py",
+        "docs/exchange/CONSOLIDATION.md"
+      ]
     },
     {
       "id": "SDK4.13.A",

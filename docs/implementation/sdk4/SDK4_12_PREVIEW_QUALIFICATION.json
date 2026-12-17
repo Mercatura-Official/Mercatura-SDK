@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "FOCUSED preview-only; simulated Core-qualified inventory and existing adjacent optimizer guards",
+  "new_source_tests": 6,
+  "adjacent_source_tests": 2,
+  "installed_tests": 8,
+  "wheel_inventory": 48,
+  "source_sha256": {
+    "sdk/python/src/mercatura/exchange/consolidation.py": "6ce80054cb82cbd2dbb8880af99fb0576741396bafd6470e53959cccfafa567b",
+    "sdk/python/tests/test_exchange_consolidation.py": "1b4159f193695df91006c7a529e49d5df1f97072e9593b6bed110ece19a0cb19"
+  },
+  "coverage": [
+    "exact integer fee/input/receive totals",
+    "eligible group preference without unconditional MercaWeave priority",
+    "immutable non-authorizing preview",
+    "separate byte/weight/verification-cost budgets",
+    "estimated 19-PQ-input serialization exceeds100000 without rejection",
+    "target recovery and backup gates",
+    "tip changes and duplicate input rejection"
+  ],
+  "live_core": false,
+  "execution": false,
+  "automatic_sweeping": false,
+  "accepted_phase": false,
+  "initial_development_failure": "Address.script_pub_key is bytes, not a wrapper; corrected before qualification; initial4 errors not counted as passes",
+  "reused_large_capacity_evidence": true
+}

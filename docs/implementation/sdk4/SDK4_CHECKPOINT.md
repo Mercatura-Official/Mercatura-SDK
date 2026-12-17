@@ -1090,3 +1090,36 @@ nonessential tuning/archive implementation. Existing bounded Core history, live
 settlement/accounting, strict UTXO completeness overflow remain OPEN. Retain-all is
 the safe archival disposition; no new backend or enterprise infrastructure. Numbered
 phase acceptance and final readiness still require every applicable mandatory gate.
+
+
+## SDK4.12 independent implementation begun: preview component
+
+Catch-up correctionfcbbd042b5c52e39c59dc14b825c1709a5033fa9 pushed, HEAD/origin equal.
+Owner-approved dependency-based continuation applied; SDK4.12 now IN_PROGRESS, not
+accepted. SDK4.11 remains last accepted65%, overall30.20%; STORAGE001 remains OPEN.
+
+ConsolidationPlanner read-only previews reuse qualified Core identity/backup/UTXO/
+reservation/group proofs. Explicit deposit source/hot target, owned Standard PQ
+anchor; configurable input/balance/resource limits, full-byte integer fee estimates,
+economical MercaWeave grouping and deterministic small-UTXO selection. No financial
+records/reservations/funding/signing/broadcast/customer-credit changes. Automation
+disabled; interval is policy data, not a qualified durable scheduler. Inherited strict
+1000-UTXO complete-inventory overflow remains fail-closed and documented.
+
+6 new/2 adjacent source tests PASS;48-file freshly installed restricted wheel8 focused
+tests PASS.110 baseline/Core checks PASS. Tests include19 PQ inputs exceeding100000
+estimated serialized bytes while respecting separate400000-weight/cost limits. This
+is NOT a new signed/live-Core transaction claim;44a2deb101012-byte actual confirmation
+evidence preserved. Initial development API error corrected, not counted as pass.
+No full source/wheel suite, historical semantics, million-row rebuild or mining run.
+
+Next12 work: common transaction execution and durable internal-transfer accounting
+(source-to-target versus self-consolidation, fee-only net balance effect for self),
+fixed approved inputs/reservations, exact recipient/change/final fees, explicit
+authorization, permanent submission evidence and ambiguity holds; durable schedules
+and explicitly authorized automation. Existing WithdrawalService is hot-only and
+AccountingService counts external payouts: do not simply label internal transfers as
+ordinary withdrawals or fabricate destination deposits/customer credits. Qualify
+actual Core plus numbered accumulated gates before accepting12. Independent later
+planning/documentation may proceed while storage-dependent final gates remain open.
+No active background benchmark or Core fixture. Commit/push coherent preview next.

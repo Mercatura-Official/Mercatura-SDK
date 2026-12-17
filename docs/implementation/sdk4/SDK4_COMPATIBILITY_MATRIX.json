@@ -99,6 +99,15 @@
       "automatic_financial_retries": false,
       "default_lifetime_operation_quota": null,
       "default_database_byte_cap": null
+    },
+    {
+      "feature": "Deposit consolidation preview",
+      "status": "SDK4.12_PARTIAL_FOCUSED_PREVIEW_ONLY",
+      "execution": false,
+      "source_tests": 8,
+      "focused_installed_tests": 8,
+      "wheel_inventory": 48,
+      "strict_inventory_maximum": 1000
     }
   ]
 }

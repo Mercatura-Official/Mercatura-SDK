@@ -55,3 +55,10 @@ installed tests plus16 unchanged adjacent installed tests;47-file exact wheel.
 Drains before producing, processes unready checkpoints, requires actual current tip
 before READY. See SDK4_STORAGE_001_CATCHUP_QUALIFICATION.json. Commit/push next,
 then begin independent12 planning; storage acceptance stays OPEN. No running jobs.
+
+Independent12 now IN_PROGRESS: consolidation.py read-only previews,6 new/2 adjacent
+source and8 installed tests,48 exact wheel files. No financial execution/scheduling
+implemented; see latest checkpoint and CONSOLIDATION guide. Next common execution
+requires distinct internal source/target provenance (self-transfer costs fee only),
+explicit auth and existing durable broadcast/ambiguity primitives. Do not count it
+as a customer withdrawal or fabricate a customer deposit. Accepted65% unchanged.

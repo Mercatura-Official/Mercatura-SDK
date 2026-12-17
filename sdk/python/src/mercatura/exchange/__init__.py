@@ -80,3 +80,6 @@ __all__+=['MercaWeaveOptimizer','GroupInventory','InputPlan']
 
 from .reconciliation import SourceReconciliation,SourceReconciliationState
 __all__ += ['SourceReconciliation','SourceReconciliationState']
+
+from .consolidation import ConsolidationPolicy,ConsolidationPreview,ConsolidationPlanner
+__all__ += ['ConsolidationPolicy','ConsolidationPreview','ConsolidationPlanner']

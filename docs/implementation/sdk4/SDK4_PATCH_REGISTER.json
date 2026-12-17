@@ -16,7 +16,7 @@
         "hash-pinned offline local build",
         "artifact/provenance review"
       ],
-      "current_wheel_inventory": 47,
+      "current_wheel_inventory": 48,
       "closure": "Qualify a verified upstream correction for both build_py.exclude_data_files and discovery._Filter; separately qualify source distributions. No automatic upgrade or public release."
     },
     {

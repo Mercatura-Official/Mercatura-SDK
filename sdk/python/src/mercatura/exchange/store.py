@@ -197,6 +197,7 @@ class SQLiteExchangeStore:
         'CREATE TABLE ex_recon_txrefs (instance TEXT NOT NULL, alias TEXT NOT NULL, txid TEXT NOT NULL, references_count INTEGER NOT NULL CHECK(references_count>0), PRIMARY KEY(instance,alias,txid), FOREIGN KEY(instance,alias) REFERENCES ex_recon_state(instance,alias))',
     )
     _indexes=(
+        "CREATE INDEX ex_submission_pending ON ex_withdrawals(instance,operation) WHERE state='SUBMISSION_PREPARED'",
         'CREATE INDEX ex_recon_work_order ON ex_recon_work(instance,alias,sequence)',
         'CREATE INDEX ex_recon_item_txid ON ex_recon_items(instance,alias,txid)',
         "CREATE INDEX ex_financial_held_epoch ON ex_financial_ops(instance,alias,reconciliation_epoch,id) WHERE state IN ('PENDING','SETTLED')",
@@ -941,6 +942,7 @@ class SQLiteExchangeStore:
 
     def financial_hold_exists(self,instance,alias):
         with self._read() as db:
+            if db.execute("SELECT 1 FROM ex_withdrawals INDEXED BY ex_submission_pending WHERE instance=? AND state='SUBMISSION_PREPARED' LIMIT 1",(instance,)).fetchone():return True
             if db.execute("SELECT 1 FROM ex_financial_ops WHERE instance=? AND alias=? AND state='RECONCILIATION_REQUIRED' LIMIT 1",(instance,alias)).fetchone():return True
             epoch=db.execute('SELECT epoch FROM ex_wallet_financial_epochs WHERE instance=? AND alias=?',(instance,alias)).fetchone()
             return bool(epoch and db.execute("SELECT 1 FROM ex_financial_ops WHERE instance=? AND alias=? AND reconciliation_epoch<? AND state IN ('PENDING','SETTLED') LIMIT 1",(instance,alias,epoch[0])).fetchone())

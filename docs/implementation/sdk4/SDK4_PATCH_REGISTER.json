@@ -135,6 +135,13 @@
         "remaining": "Core history and financial reconciliation integration required",
         "commit": "23cd2286f3879d9c5d49fb5e4f2153cbb16cd50d"
       }
+    },
+    {
+      "finding_id": "SDK4-SUBMIT-001",
+      "severity": "MEDIUM",
+      "status": "LOCAL_QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_SUBMIT_001_FINDING.json",
+      "blocking_open_security": false
     }
   ]
 }

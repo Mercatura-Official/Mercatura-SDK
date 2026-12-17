@@ -2976,5 +2976,14 @@
       "core_readiness": "NOT_ESTABLISHED_BY_THIS_COMPONENT",
       "commit": "23cd2286f3879d9c5d49fb5e4f2153cbb16cd50d"
     }
+  },
+  "submission_handoff_correction": {
+    "id": "SDK4-SUBMIT-001",
+    "status": "LOCAL_QUALIFIED_PENDING_SYNC",
+    "source_tests": 13,
+    "installed_tests": 13,
+    "source_schema": 12,
+    "evidence": "SDK4_SUBMIT_001_FINDING.json",
+    "accepted_progress_change": false
   }
 }

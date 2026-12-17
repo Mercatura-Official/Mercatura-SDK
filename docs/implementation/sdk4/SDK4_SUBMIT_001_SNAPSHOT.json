@@ -1,0 +1,12 @@
+{
+  "snapshot": "/tmp/sdk4-submit-hold-1rnwt8lt",
+  "index_tree": "27ad28d2979c9a88ce9e5f0d0179e4737fea22f6",
+  "source_exit_code": 0,
+  "log": "/tmp/sdk4-submit-hold-1rnwt8lt/source.log",
+  "source_tests": 13,
+  "source_seconds": 6.652,
+  "installed_tests": 13,
+  "wheel_inventory": 48,
+  "build_harness_correction": "Initial export omitted root VERSION, producing0.0.0 and correctly failing exact inventory; restored VERSION from the same index tree. No allowlist/dependency change.",
+  "status": "PASS"
+}

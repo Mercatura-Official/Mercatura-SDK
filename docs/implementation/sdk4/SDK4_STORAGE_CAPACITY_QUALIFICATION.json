@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "synthetic SQLite storage only; no Core signatures, external ledger credits or broadcast",
+  "fixture": "one permanent customer/address, allocation request, deposit, financial withdrawal and durable withdrawal record per workflow; SQL historical bulk loading, public boundary operations",
+  "page_size": 256,
+  "transaction_workflows": 512,
+  "points": [
+    {
+      "workflows_per_affected_table": 100000,
+      "total_records": 700055,
+      "added_workflows": 100000,
+      "insertion_seconds": 33.262454697993235,
+      "bulk_workflows_per_second": 3006.3926702930053,
+      "public_sdk_insert_seconds": 0.07040256800246425,
+      "lookup_median_seconds": 5.727500683860853e-05,
+      "ownership_median_seconds": 7.331500091822818e-05,
+      "withdrawal_median_seconds": 6.041499727871269e-05,
+      "full_deposit_page_scan_seconds": 0.43059093900956213,
+      "deposit_count": 100001,
+      "exact_incoming_units": 5050007,
+      "maximum_page_rows": 256,
+      "public_allocation_deposit_financial_boundary": "PASS",
+      "concurrent_withdrawal_claim": "one owner; other excluded",
+      "database_bytes": 260407296,
+      "process_peak_rss_kib": 38372,
+      "record_counts": {
+        "ex_accounting_gates": 0,
+        "ex_allocation_requests": 100001,
+        "ex_allocations": 100001,
+        "ex_batch_members": 0,
+        "ex_batch_policy": 0,
+        "ex_batch_queue": 0,
+        "ex_batch_selection": 0,
+        "ex_credit_aliases": 0,
+        "ex_credit_requests": 0,
+        "ex_customer_addresses": 100001,
+        "ex_deposit_events": 1,
+        "ex_deposits": 100001,
+        "ex_event_consumers": 0,
+        "ex_event_delivery": 0,
+        "ex_financial_ops": 100001,
+        "ex_history": 21,
+        "ex_input_reservations": 0,
+        "ex_instances": 1,
+        "ex_monitors": 1,
+        "ex_nodes": 1,
+        "ex_operations": 100021,
+        "ex_settlement_policies": 0,
+        "ex_settlements": 0,
+        "ex_wallets": 1,
+        "ex_withdrawal_history": 2,
+        "ex_withdrawal_settings": 0,
+        "ex_withdrawals": 100001
+      },
+      "query_plans": {
+        "deposit_page": [
+          "SEARCH ex_deposits USING COVERING INDEX ex_deposit_wallet (instance=? AND alias=? AND (txid,vout)>(?,?))"
+        ],
+        "ownership": [
+          "SEARCH ex_customer_addresses USING INDEX sqlite_autoindex_ex_customer_addresses_1 (instance=? AND customer=?)"
+        ],
+        "withdrawal": [
+          "SEARCH ex_withdrawals USING INDEX sqlite_autoindex_ex_withdrawals_1 (instance=? AND operation=?)"
+        ]
+      },
+      "concurrent_read_write": "PASS",
+      "duplicate_conflict": "REJECTED",
+      "submission_evidence": "PRESERVED"
+    },
+    {
+      "workflows_per_affected_table": 250000,
+      "total_records": 1750106,
+      "added_workflows": 150000,
+      "insertion_seconds": 89.40690365699993,
+      "bulk_workflows_per_second": 1677.722791692452,
+      "public_sdk_insert_seconds": 0.04025574699335266,
+      "lookup_median_seconds": 3.975100116804242e-05,
+      "ownership_median_seconds": 6.487449718406424e-05,
+      "withdrawal_median_seconds": 6.25824905000627e-05,
+      "full_deposit_page_scan_seconds": 1.0559492030006368,
+      "deposit_count": 250002,
+      "exact_incoming_units": 12625014,
+      "maximum_page_rows": 256,
+      "public_allocation_deposit_financial_boundary": "PASS",
+      "concurrent_withdrawal_claim": "one owner; other excluded",
+      "database_bytes": 651161600,
+      "process_peak_rss_kib": 38628,
+      "record_counts": {
+        "ex_accounting_gates": 0,
+        "ex_allocation_requests": 250002,
+        "ex_allocations": 250002,
+        "ex_batch_members": 0,
+        "ex_batch_policy": 0,
+        "ex_batch_queue": 0,
+        "ex_batch_selection": 0,
+        "ex_credit_aliases": 0,
+        "ex_credit_requests": 0,
+        "ex_customer_addresses": 250002,
+        "ex_deposit_events": 2,
+        "ex_deposits": 250002,
+        "ex_event_consumers": 0,
+        "ex_event_delivery": 0,
+        "ex_financial_ops": 250002,
+        "ex_history": 42,
+        "ex_input_reservations": 0,
+        "ex_instances": 1,
+        "ex_monitors": 1,
+        "ex_nodes": 1,
+        "ex_operations": 250042,
+        "ex_settlement_policies": 0,
+        "ex_settlements": 0,
+        "ex_wallets": 1,
+        "ex_withdrawal_history": 4,
+        "ex_withdrawal_settings": 0,
+        "ex_withdrawals": 250002
+      },
+      "query_plans": {
+        "deposit_page": [
+          "SEARCH ex_deposits USING COVERING INDEX ex_deposit_wallet (instance=? AND alias=? AND (txid,vout)>(?,?))"
+        ],
+        "ownership": [
+          "SEARCH ex_customer_addresses USING INDEX sqlite_autoindex_ex_customer_addresses_1 (instance=? AND customer=?)"
+        ],
+        "withdrawal": [
+          "SEARCH ex_withdrawals USING INDEX sqlite_autoindex_ex_withdrawals_1 (instance=? AND operation=?)"
+        ]
+      },
+      "concurrent_read_write": "PASS",
+      "duplicate_conflict": "REJECTED",
+      "submission_evidence": "PRESERVED"
+    },
+    {
+      "workflows_per_affected_table": 1000000,
+      "total_records": 7000157,
+      "added_workflows": 750000,
+      "insertion_seconds": 775.0184728830063,
+      "bulk_workflows_per_second": 967.71886895813,
+      "public_sdk_insert_seconds": 0.0376552689995151,
+      "lookup_median_seconds": 8.110099588520825e-05,
+      "ownership_median_seconds": 0.00011212449317099527,
+      "withdrawal_median_seconds": 7.90785052231513e-05,
+      "full_deposit_page_scan_seconds": 4.962938552998821,
+      "deposit_count": 1000003,
+      "exact_incoming_units": 50500021,
+      "maximum_page_rows": 256,
+      "public_allocation_deposit_financial_boundary": "PASS",
+      "concurrent_withdrawal_claim": "one owner; other excluded",
+      "database_bytes": 2605363200,
+      "process_peak_rss_kib": 38628,
+      "record_counts": {
+        "ex_accounting_gates": 0,
+        "ex_allocation_requests": 1000003,
+        "ex_allocations": 1000003,
+        "ex_batch_members": 0,
+        "ex_batch_policy": 0,
+        "ex_batch_queue": 0,
+        "ex_batch_selection": 0,
+        "ex_credit_aliases": 0,
+        "ex_credit_requests": 0,
+        "ex_customer_addresses": 1000003,
+        "ex_deposit_events": 3,
+        "ex_deposits": 1000003,
+        "ex_event_consumers": 0,
+        "ex_event_delivery": 0,
+        "ex_financial_ops": 1000003,
+        "ex_history": 63,
+        "ex_input_reservations": 0,
+        "ex_instances": 1,
+        "ex_monitors": 1,
+        "ex_nodes": 1,
+        "ex_operations": 1000063,
+        "ex_settlement_policies": 0,
+        "ex_settlements": 0,
+        "ex_wallets": 1,
+        "ex_withdrawal_history": 6,
+        "ex_withdrawal_settings": 0,
+        "ex_withdrawals": 1000003
+      },
+      "query_plans": {
+        "deposit_page": [
+          "SEARCH ex_deposits USING COVERING INDEX ex_deposit_wallet (instance=? AND alias=? AND (txid,vout)>(?,?))"
+        ],
+        "ownership": [
+          "SEARCH ex_customer_addresses USING INDEX sqlite_autoindex_ex_customer_addresses_1 (instance=? AND customer=?)"
+        ],
+        "withdrawal": [
+          "SEARCH ex_withdrawals USING INDEX sqlite_autoindex_ex_withdrawals_1 (instance=? AND operation=?)"
+        ]
+      },
+      "concurrent_read_write": "PASS",
+      "duplicate_conflict": "REJECTED",
+      "submission_evidence": "PRESERVED"
+    }
+  ],
+  "environment": {
+    "python": "3.10.12",
+    "sqlite": "3.37.2",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "logical_cpus": 12,
+    "filesystem_free_bytes": 920474886144
+  },
+  "implementation_sha256": "0dcea107bcbe196f0380121301bff26e833486454b56f80c9519e147117bec02",
+  "capabilities_not_qualified": [
+    "live Core monitoring at this capacity",
+    "durable bounded full financial reconciliation",
+    "archival",
+    "production service throughput"
+  ],
+  "migration_from8_seconds": 17.178889426009846,
+  "migration_financial_counts_and_identity": "PASS",
+  "reopen_identity_and_evidence": "PASS",
+  "temporary_resources": "owned fixture removed on exit"
+}

@@ -699,3 +699,75 @@ correction44a2deb unchanged; its confirmed101012-byte evidence report SHA256 is
 Containing commit is an independently qualified FOUNDATION of SDK4-STORAGE-001, not
 its closure or a completed numbered subphase. Commit/push/equality next; continue
 remaining correction, then SDK4.12–18. Accepted SDK4 stays65%, overall30.20%.
+
+
+## SDK4-STORAGE-001 active continuation: stable sequence/replay, not accepted
+
+Foundation commit0e765ff1d73cfda543da00831ea460ced2102d4e is pushed; HEAD/origin equality verified. Latest owner extension explicitly requires stable immutable/exhaustion-safe sequence allocation, invalid/missing mapping holds, VACUUM/maintenance/concurrency/migration/crash/ack/replay qualification; preserve all financial IDs and at-least-once contracts.
+
+Uncommitted schema10 adds explicit AUTOINCREMENT ex_event_positions(event FK/unique), per-consumer durable offsets and bounded pending-replay bookkeeping. It replaces consumer-wide historical ack resets and repeated full-history delivery scans. Original UUID event IDs and ex_event_delivery evidence remain. Legacy global pending preview merges three bounded indexed sources. Four focused replay tests passed: independent historical replay without ack rewrites, VACUUM sequence preservation, out-of-order/idempotent ack,9->10 acknowledged/pending migration, and actual process exit after delivery commit with stable redelivery. Existing six accounting tests passed. Accumulated158-test run currently active, not yet counted. Guard/immutable/exhaustion/corruption checks and large replay qualification still required before accepting schema10.
+
+Capacity foundation final run still active in session47689 (owned PID45158/start ticks7460782). It already passed100000/250000 workflows with added public allocation/deposit/financial boundary inserts and concurrent withdrawal exclusion; do not count final1m/migration until report PASS and process success. A hard link retains this synthetic DB for follow-up qualification; see active-resources file. Do NOT open retained link before job completion/hot-journal resolution. This is synthetic fixture reuse, not a production backup procedure. Source-hashed report targets frozen foundation0e765ff, not later uncommitted schema10.
+
+Schema10 small capacity smoke encountered a controlled SQLite busy-timeout under concurrent benchmark I/O. Original traceback sanitized the SQLite cause; exact cause was not retained and must not be asserted. Fixture now recognizes only explicit SQLITE locked causes and reports controlled lock-budget failures explicitly (no financial retries) and requires actual reader/writer successes; all other storage errors remain failures. Updated10/20 smoke reached both sizes; final migration/result still being collected. Do not present local storage capacity as live Core throughput.
+
+Remaining coordinated live monitor/settlement/accounting/reconciliation work remains as in audit/continuation design. SDK4-STORAGE-001 OPEN; SDK4.12–18 pending; accepted65%/overall30.20%; no SDK5.
+
+
+## Foundation capacity qualification complete; stable replay correction active
+
+Final SDK4_STORAGE_CAPACITY_QUALIFICATION.json PASS matches exact store source blob
+at0e765ff.100000/250000/1000000 workflows per affected table, final7000157 linked
+records,2605363200 bytes,38628KiB peak RSS,4.963s complete bounded deposit scan,
+17.179s largest schema8 migration. All public former-boundary insertion/ownership/
+duplicate/withdrawal claim and preserved evidence/reopen checks passed. Added750000
+workflow insertion took775.019s under concurrent local qualification I/O; this is
+synthetic historical loading, not live Core or public financial throughput. Owned
+process45158/session47689 exited0, original temporary directory cleaned. Retained
+fixture is now safe for reuse, recorded in active-resources manifest; schema9/read-only
+identity and1000003 deposits verified after completion. Do not reseed this dataset.
+
+Uncommitted schema10 stable replay now also has explicit high-water guard, immutable
+positions, positive sequence check, global counter/index boundary integrity checks,
+durable hold on detected sequence corruption, cursor accidental-corruption digests,
+related-event ack verification, bounded atomic acknowledgement batches, public stable
+sequence values and AUTOINCREMENT exhaustion rollback. Original UUID financial event
+IDs preserved; no external exactly-once claim. Ten focused replay tests passed before
+public sequence field addition. Source accumulated164-test qualification is currently
+running (session19349); do not count it or installed wheel until completion. Prior
+intermediate158-source run passed before these final safeguards, not final schema10.
+
+New scripts/sdk4_storage_replay_qualify.py reuses retained fixture, migrates9->10,
+seeds representative historical events in512-row transactions at100k/250k/1m, verifies
+256-row exact sequential replay/acknowledgement, independent consumers, restart and
+large VACUUM. It is written but not yet executed. It has source-hash/report resume
+checks, deterministic seed identities and durable cursor recovery; inspect/smoke it
+before large execution. This benchmark qualifies event replay only, not complete
+financial reconciliation or live Core. Original SDK4-STORAGE-001 remains OPEN.
+
+Uncommitted source/tests/scripts and current registers must be preserved. Coherent
+capacity evidence commit/push pending, followed by final stable replay qualification
+and its own commit. Then finish bounded live monitor/settlement/accounting/recovery
+work before closing correction; SDK4.12–18 remain pending. Accepted65%/30.20%.
+
+
+## Final sequence/replay qualification started (latest active state)
+
+Final accumulated source164 tests passed in36.381s, with all110 historical hashes,
+pinned Core, unchanged historical inputs and139-file SDK3 snapshot intact. Stable
+sequence/replay source is frozen for qualification. Fresh46-file installed-wheel
+qualification running session77058; do not count until successful completion.
+
+Retained capacity DB migrated9->10 and replay smoke100/250 historical events passed,
+253 cumulative exact sequential deliveries, independent consumer and restart
+continuation checks. Smoke intentionally did not repeat large VACUUM; machine report
+statusINCOMPLETE, not final PASS. The full100000/250000/1000000 event replay run is now
+active against /tmp/sdk4-storage-retained-tq0n3h15/exchange.sqlite with output
+SDK4_STORAGE_REPLAY_QUALIFICATION.json. It resumes existing seed/cursors/points and
+will run large VACUUM once after all required sizes; reuse this owned job/data.
+
+New source/schema10/tests still uncommitted pending large-fixture, wheel and final
+audit. Capacity foundation evidence0e765ff is independently complete and may be
+committed separately. Overall storage finding remains OPEN because bounded live
+monitor/settlement/accounting reconciliation and complete historical audit are not
+implemented/qualified yet. Do not start SDK4.12 until coherent correction closure.

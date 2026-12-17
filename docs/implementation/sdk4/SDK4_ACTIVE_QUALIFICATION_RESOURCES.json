@@ -9,7 +9,13 @@
       "owned_fixture_files": [
         "/tmp/sdk4-storage-capacity-yj3055co/exchange.sqlite",
         "/tmp/sdk4-storage-capacity-yj3055co/exchange.sqlite-journal"
-      ]
+      ],
+      "retained_synthetic_fixture": "/tmp/sdk4-storage-retained-tq0n3h15/exchange.sqlite",
+      "reuse_condition": "Do not open retained link until original process exits successfully and final report PASS. This is synthetic fixture reuse only, not a production backup procedure. If interrupted recover original hot journal first.",
+      "device": 2112,
+      "inode": 784494,
+      "status": "COMPLETED_PASS; original process exited and temporary source directory cleaned; retained fixture ready",
+      "completed_report": "SDK4_STORAGE_CAPACITY_QUALIFICATION.json"
     }
   ]
 }

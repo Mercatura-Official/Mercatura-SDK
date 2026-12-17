@@ -2842,13 +2842,29 @@
       }
     ],
     "foundation": {
-      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
+      "status": "ACCEPTED_FOUNDATION_ONLY",
       "schema_version": 9,
       "source_tests": 154,
       "installed_tests": 154,
       "wheel_inventory_count": 46,
       "full_correction_status": "OPEN",
-      "remaining": "SDK4_STORAGE_CONTINUATION_DESIGN.md"
+      "remaining": "SDK4_STORAGE_CONTINUATION_DESIGN.md",
+      "commit": "0e765ff1d73cfda543da00831ea460ced2102d4e",
+      "capacity_evidence": "SDK4_STORAGE_CAPACITY_QUALIFICATION.json",
+      "maximum_linked_records": 7000157
+    },
+    "event_sequence_extension": {
+      "owner_authorized": true,
+      "status": "IMPLEMENTATION_IN_PROGRESS",
+      "requirements": [
+        "Explicit immutable non-reused durable sequence IDs and transactional concurrent allocation",
+        "Independent durable cursors across VACUUM/maintenance/migration/restart/recovery",
+        "Fail closed on missing/corrupt/inconsistent sequence evidence; exhaustion and invalid IDs qualified",
+        "At-least-once UUID event delivery with explicit related-event acknowledgements, historical replay and independent consumers",
+        "Concurrent creation, interrupted acknowledgement, process termination, duplicate delivery and large-data continuation qualification"
+      ],
+      "partial_evidence": "sdk/python/tests/test_exchange_replay.py",
+      "acceptance": "No resolution until all sequence/replay/live-reconciliation and applicable qualification gates pass"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "phase": "SDK4.14",
-  "status": "QUALIFIED_PENDING_SYNC",
+  "status": "ACCEPTED",
   "schema": 14,
   "source_qualification": {
     "focused_tests": 3,
@@ -73,5 +73,9 @@
   "source_sha256": {
     "sdk/python/src/mercatura/exchange/recovery.py": "844692d064e014ca67ed330b80ff585bdb550c8ab9574848f61d1c64bf0cfd20",
     "sdk/python/src/mercatura/exchange/store.py": "f6105ce2869faa1c71fabfd1758ea2fdd927a974355911a5bf9bc9909191a9e2"
-  }
+  },
+  "implementation_commit": "9e9d97daa476b1ade22cd72fa35640589b5c8654",
+  "authoritative_synchronization": "VERIFIED_HEAD_EQUALS_ORIGIN_MAIN",
+  "accepted_sdk4_percent": 82,
+  "overall_sdk_percent": 31.56
 }

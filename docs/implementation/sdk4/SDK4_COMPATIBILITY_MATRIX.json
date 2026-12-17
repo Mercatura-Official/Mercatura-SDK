@@ -119,6 +119,12 @@
       "commit": "7924baa6779533701ed2b35f549d49fee7731c32",
       "evidence": "SDK4_13_QUALIFICATION.json",
       "physical_airgap_certification": false
+    },
+    {
+      "feature": "Bounded recovery review, actual crash at successful Core handoff and original transaction reorganization",
+      "status": "QUALIFIED_ACCEPTED_SDK4.14",
+      "commit": "9e9d97daa476b1ade22cd72fa35640589b5c8654",
+      "evidence": "SDK4_14_QUALIFICATION.json"
     }
   ]
 }

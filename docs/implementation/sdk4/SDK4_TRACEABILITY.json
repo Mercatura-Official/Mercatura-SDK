@@ -216,7 +216,7 @@
       "id": "SDK4.14",
       "title": "Reorganizations and failure recovery",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
       "evidence": [
         "SDK4_14_QUALIFICATION.json",
@@ -224,13 +224,14 @@
         "SDK4_14_HISTORICAL_QUALIFICATION.json",
         "SDK4_14_FOCUSED_PACKAGE_QUALIFICATION.json",
         "docs/exchange/RECOVERY.md"
-      ]
+      ],
+      "commit": "9e9d97daa476b1ade22cd72fa35640589b5c8654"
     },
     {
       "id": "SDK4.15",
       "title": "Operational monitoring and security",
       "weight": 5,
-      "status": "NOT_STARTED",
+      "status": "AUDIT_IN_PROGRESS",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
     },
     {
@@ -2466,97 +2467,97 @@
     {
       "id": "SDK4.14.A",
       "source_line": 714,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.B",
       "source_line": 716,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.C",
       "source_line": 718,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.D",
       "source_line": 720,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.E",
       "source_line": 722,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.F",
       "source_line": 724,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.G",
       "source_line": 726,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.H",
       "source_line": 728,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.I",
       "source_line": 730,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.J",
       "source_line": 732,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.K",
       "source_line": 734,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.L",
       "source_line": 736,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.M",
       "source_line": 738,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.N",
       "source_line": 740,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.O",
       "source_line": 742,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {
       "id": "SDK4.14.P",
       "source_line": 744,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_14_QUALIFICATION.json"
     },
     {

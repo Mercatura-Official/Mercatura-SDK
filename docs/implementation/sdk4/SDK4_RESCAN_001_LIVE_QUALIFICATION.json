@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "one-block actual pinned Core native MercaWeave backup/restore; single rescan and read-only catch-up wait",
+  "elapsed_seconds": 4.083798929001205,
+  "rescan_mutations": 1,
+  "recovery_hold_cleared_only_after_ready": true,
+  "financial_transfers": 0,
+  "owned_resources_cleaned": true
+}

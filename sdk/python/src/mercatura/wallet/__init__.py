@@ -3,6 +3,7 @@
 from dataclasses import dataclass,field
 from pathlib import PurePosixPath,PureWindowsPath
 import re
+import time
 from mercatura.addresses import Address
 from mercatura.amounts import Amount,SignedAmount
 from mercatura.errors import FinancialSafetyError,ValidationError,WalletError,ExecutionState
@@ -163,16 +164,32 @@ class WalletClient:
         return self._mutate('restorewallet',[_name(name),_path(node_path),False],operation_id,authorize,
             dict(wallet=name,node_path=node_path,issued_ranges_reconciled=True))
 
-    def rescan(self,start=0,stop=None,*,operation_id,authorize=False):
+    def rescan(self,start=0,stop=None,*,operation_id,authorize=False,readiness_timeout=10):
         self._scoped()
         if type(start) is not int or not 0<=start<2**31 or stop is not None and (type(stop) is not int or not start<=stop<2**31):raise ValidationError(4005)
+        if type(readiness_timeout) is not int or not 0<=readiness_timeout<=60:raise ValidationError(4005)
         def decode(value):
             first=field_value(value,'start_height',int)
             last=field_value(value,'stop_height',int,nullable=True)
             chain=self.rpc.call('getblockchaininfo')
             if first==0 and last==chain.get('blocks'):
-                require_ready(self.rpc)
-                return freeze(value)
+                # Core schedules native group catch-up after the rescan RPC has
+                # returned. Wait only for that known transient state, using reads;
+                # never repeat the rescan or clear a recovery hold prematurely.
+                deadline=time.monotonic()+readiness_timeout
+                while True:
+                    current=self.rpc.call('getblockchaininfo')
+                    wallet=self.rpc.call('getwalletinfo')
+                    ready=WalletReadiness.evaluate(current,wallet)
+                    if current.get('bestblockhash')!=chain.get('bestblockhash'):raise FinancialSafetyError(8011)
+                    if ready.ready:
+                        if self.rpc.call('getbestblockhash')!=ready.observed_tip:raise FinancialSafetyError(8011)
+                        return freeze(value)
+                    transient={'accounting_incomplete','pq_group_catchup_pending','recovery_incomplete'}
+                    remaining=deadline-time.monotonic()
+                    if (wallet.get('pq_group_catchup_pending') is not True
+                            or not set(ready.reasons)<=transient or remaining<=0):raise FinancialSafetyError(8011)
+                    time.sleep(min(0.2,remaining))
             if self.journal.recovery_required(self._operations._scope()):raise FinancialSafetyError(8011)
             return freeze(value)
         result=self._mutate('rescanblockchain',[start] if stop is None else [start,stop],operation_id,authorize,dict(start=start,stop=stop),decode)

@@ -1,0 +1,19 @@
+{
+  "finding_id": "SDK4-RESCAN-001",
+  "severity": "MEDIUM",
+  "status": "RESOLVED",
+  "root_cause": "Successful Core rescan RPC may precede scheduled native MercaWeave group catch-up; immediate SDK readiness check incorrectly marked the completed rescan ambiguous.",
+  "correction": "Single authorized rescan; bounded read-only wait only for native catch-up transient reasons. Full existing readiness and unchanged-chain checks remain mandatory.",
+  "default_readiness_timeout_seconds": 10,
+  "configurable_timeout_seconds": "integer 0..60; per-RPC transport timeouts remain applicable",
+  "failure_behavior": "Timeout, changed chain, unknown readiness or read failure retains ambiguous journal entry and recovery holds. Never repeats mutation or repairs old ambiguous journal records automatically.",
+  "source_tests": 19,
+  "installed_tests": 19,
+  "wheel_files": 48,
+  "indexed_source_tree": "0c73d3b719b2a63a33b954413a126c439c6cbb9d",
+  "snapshot": "/tmp/sdk4-rescan-fix-au5k872p",
+  "live_core": "SDK4_RESCAN_001_LIVE_QUALIFICATION.json",
+  "package": "SDK4_RESCAN_001_PACKAGE_QUALIFICATION.json",
+  "core_modified": false,
+  "sdk4_13": "Uncommitted independent treasury implementation excluded from staged correction; actual treasury runtime qualification underway"
+}

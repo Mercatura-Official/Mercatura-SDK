@@ -143,6 +143,13 @@
       "evidence": "SDK4_SUBMIT_001_FINDING.json",
       "blocking_open_security": false,
       "commit": "4223840bcada4f6171978ceeddda98fd988fdda1"
+    },
+    {
+      "finding_id": "SDK4-RESCAN-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "evidence": "SDK4_RESCAN_001_FINDING.json",
+      "blocking_open_security": false
     }
   ]
 }

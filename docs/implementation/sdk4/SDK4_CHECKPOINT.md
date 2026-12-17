@@ -1204,3 +1204,20 @@ integrated source/wheel/live/Core/history/dependency gates17/18. Retain-all arch
 no new backend, no Core edits, no stable publication or SDK5. Inspect/stage only
 coherent12 files, commit/push/equality; then record accepted70%, overall30.60% and
 immediately begin13. SDK4_RESUME.md is the concise continuation entry.
+
+
+## SDK4.12 accepted and synchronized; SDK4.13 begins
+
+Implementationd273f4796e8668963dc1eda2241c1735e3b0be1f pushed only to authorized origin/main;
+HEAD/origin equality verified and working tree clean before this acceptance record.
+All13 numbered12 letter requirements accepted within documented qualified scope.
+SDK4 weighted70%, overall30.60%. Parent STORAGE001 still OPEN; no unrestricted
+production/deployment approval. Current216 source inventory uses213 accumulated
+run plus focused post-change checks,63 unique installed checks; actual Core4 cases
+PASS. See SDK4_12_QUALIFICATION.json for exact provenance/reuse and restrictions.
+
+Immediately began13 capability audit: SDK3 Core-backed PSBT conversion/processing/
+finalization available; inspect actual offline/watch-only/native PQ limitations,
+implement hot liquidity/allowlists/separate treasury intents without exposing cold
+private material to online service. No label-only cold isolation claim. No background
+Core/test fixture currently active; preserve pinned Core/historical inputs.

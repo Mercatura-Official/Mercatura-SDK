@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "QUALIFIED_PENDING_COMMIT_PUSH",
+  "status": "ACCEPTED",
   "phase": "SDK4.12",
   "schema": 13,
   "source_qualification": {
@@ -79,5 +79,9 @@
   "accepted_progress_before_sync": {
     "sdk4": 65,
     "overall": 30.2
-  }
+  },
+  "implementation_commit": "d273f4796e8668963dc1eda2241c1735e3b0be1f",
+  "authoritative_synchronization": "VERIFIED_HEAD_EQUALS_ORIGIN_MAIN",
+  "accepted_sdk4_percent": 70,
+  "overall_sdk_percent": 30.6
 }

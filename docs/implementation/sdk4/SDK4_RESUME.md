@@ -1,10 +1,8 @@
 # Current SDK4 resume summary
 
 Authoritative main: https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK.
-Last verified synchronized correction4223840bcada4f6171978ceeddda98fd988fdda1.
-SDK4.1–11 accepted; SDK4.12 fully locally qualified, awaiting coherent commit/push.
-Accepted progress before that synchronization:65%; overall30.20%.
-After12 synchronization:70%; overall30.60%. No SDK5, releases or mirrors.
+SDK4.12 implementationd273f4796e8668963dc1eda2241c1735e3b0be1f pushed; equality verified.
+SDK4.1–12 accepted. SDK4 weighted70%; overall30.60%. SDK4.13 audit in progress. No SDK5, releases or mirrors.
 
 SDK4.12: source/target internal accounting, distinct transfer/receipt identities,
 permanent internal anchors, schema13 explicit migration, fixed authorized inputs,
@@ -35,8 +33,7 @@ Local SourceReconciliation(schema12+) is not independently financial authorizati
 Retain-all archival disposition; no archive backend, other database or speculative
 infrastructure. Finish correction by SDK4.17 and preserve final acceptance gates.
 
-Next: finish SDK4.12 audited commit/push/equality and record accepted70/30.60, then
-SDK4.13 hot/cold management (actual offline Core-backed PSBT and public monitoring
+Next: SDK4.13 hot/cold management (actual offline Core-backed PSBT and public monitoring
 capabilities, explicit allowances/limits, no private material online). Continue14–18
 with mandatory historical semantic suites at14/17/18 and complete source/wheel17/18.
 Owner permits independent implementation alongside storage work; dependent gates

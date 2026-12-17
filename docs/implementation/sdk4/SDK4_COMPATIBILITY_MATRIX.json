@@ -103,14 +103,15 @@
     },
     {
       "feature": "Deposit consolidation and individually authorized scheduled sweeping",
-      "status": "SDK4.12_QUALIFIED_PENDING_COMMIT_PUSH",
+      "status": "SDK4.12_ACCEPTED",
       "execution": true,
       "source_tests": 8,
       "focused_installed_tests": 63,
       "wheel_inventory": 48,
       "strict_inventory_maximum": 1000,
       "live_core_cases": 4,
-      "source_evidence": "SDK4_12_QUALIFICATION.json"
+      "source_evidence": "SDK4_12_QUALIFICATION.json",
+      "commit": "d273f4796e8668963dc1eda2241c1735e3b0be1f"
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "shared journal component only; parent storage finding OPEN",
+  "source_tests": 171,
+  "source_seconds": 56.703,
+  "installed_tests": 171,
+  "wheel_files": 46,
+  "focused_new_tests": 6,
+  "source_sha256": "68549575207951bd8c11e8ec3dcd20e64d095a8b7c569d09279a2d08f60b0551",
+  "baseline_hashes": 110,
+  "sdk3_snapshot_files": 139,
+  "pinned_core": "UNCHANGED_VERIFIED",
+  "source_result_provenance": "Recovered completed tool output; SDK inputs unchanged since source171 and installed171 runs",
+  "historical_full": "Unchanged3840 SDK4.8 evidence reused",
+  "boundary": "SDK4_JOURNAL_CAPACITY_QUALIFICATION.json",
+  "nonmandatory_deferred": "No new million-row journal throughput or >1GiB journal physical load claimed. Default max-page policy verified by implementation; actual SQLite exhaustion/recovery and existing platform multi-gigabyte evidence retained."
+}

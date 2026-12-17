@@ -10,7 +10,7 @@ from mercatura.errors import (MercaturaError,FinancialSafetyError,CompatibilityE
 from mercatura.rpc.models import field_value,freeze,hash_identifier,hex_bytes
 from .models import (TransactionID,WitnessTransactionID,TransactionState,TransactionInput,
                      TransactionOutput,Transaction,SpentOutput,TransactionStatus,MAX_RAW_BYTES,uint)
-from .journal import SubmissionJournal
+from .journal import SubmissionJournal,JournalStoragePolicy
 from .readiness import WalletReadiness,require_ready
 
 

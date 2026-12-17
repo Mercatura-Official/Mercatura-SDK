@@ -47,7 +47,7 @@
         9
       ],
       "power_loss_hardware_qualification": false,
-      "status": "SCHEMA10_SOURCE_WHEEL_LARGE_REPLAY_QUALIFIED_PENDING_COMMIT_PUSH"
+      "status": "SCHEMA10_SEQUENCE_REPLAY_ACCEPTED_b068dbf_PARENT_CORRECTION_OPEN"
     },
     {
       "feature": "Dedicated hot/cold treasury provenance and offline workflow",
@@ -85,6 +85,18 @@
       "consolidation_execution": "SDK4.12",
       "no_native_cryptography": true,
       "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263"
+    },
+    {
+      "feature": "Shared SubmissionJournal and composed SDK3 event storage",
+      "journal_schema": 3,
+      "explicit_migrations_from": [
+        1,
+        2
+      ],
+      "status": "SOURCE_WHEEL_BOUNDARY_QUALIFIED_PENDING_COMMIT_PUSH",
+      "automatic_financial_retries": false,
+      "default_lifetime_operation_quota": null,
+      "default_database_byte_cap": null
     }
   ]
 }

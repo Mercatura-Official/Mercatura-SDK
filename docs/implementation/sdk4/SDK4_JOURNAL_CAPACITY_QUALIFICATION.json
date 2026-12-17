@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "synthetic stored signing/submission metadata only; no Core execution or genuine signed transactions",
+  "historical_loading": "SQL bulk fixture in512-row transactions, public journal prepare/record/duplicate and unresolved checks separately",
+  "source_sha256": "68549575207951bd8c11e8ec3dcd20e64d095a8b7c569d09279a2d08f60b0551",
+  "owned_fixture": "/tmp/sdk4-journal-capacity-ynp11ia1/journal.sqlite",
+  "points": [
+    {
+      "historical_operations": 100000,
+      "retained_operations": 100001,
+      "database_bytes": 139153408,
+      "additional_insertion_seconds": 8.345769234001637,
+      "bulk_operations_per_second": 11982.118987017799,
+      "public_prepare_and_record_seconds": 0.0372395320009673,
+      "lookup_median_seconds": 4.2383006075397134e-05,
+      "unresolved_probe_median_seconds": 2.9405004170257598e-05,
+      "process_peak_rss_kib": 33524,
+      "query_plan": [
+        "SEARCH operations USING COVERING INDEX journal_unresolved (state=?)"
+      ],
+      "duplicate_identity": "REJECTED",
+      "evidence_digest": "VERIFIED",
+      "crossed_former_operation_ceiling": true,
+      "crossed_former_database_byte_ceiling": false
+    }
+  ],
+  "retention": "all synthetic evidence retained for reuse; no deletion or archival",
+  "large_version2_migration_seconds": 0.6722822059964528,
+  "concurrent_claim": "one owner; other excluded",
+  "restart_and_migration_pending_hold": "PRESERVED; no operation expiry or remote non-execution inferred"
+}

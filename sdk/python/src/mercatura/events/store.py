@@ -52,11 +52,11 @@ class CheckpointStore(Protocol):
 
 class SQLiteEventStore:
     """Dedicated trusted private local database. No unacknowledged expiry."""
-    def __init__(self,path,identity,*,maximum_pending=4096):
+    def __init__(self,path,identity,*,maximum_pending=4096,storage_policy=None):
         if type(maximum_pending) is not int or not 1<=maximum_pending<=4096:raise ValidationError(4005)
         for name in ('source_id','stream_id'):identifier(identity[name])
         self.identity=json.loads(encode(identity));self.maximum_pending=maximum_pending
-        self._storage=SubmissionJournal(path);self._db=self._storage._db;self._lock=self._storage._lock
+        self._storage=SubmissionJournal(path,storage_policy=storage_policy);self._db=self._storage._db;self._lock=self._storage._lock
         with self._lock,self._db:
             self._db.execute('CREATE TABLE IF NOT EXISTS event_state (id INTEGER PRIMARY KEY CHECK(id=1), identity TEXT NOT NULL, revision INTEGER NOT NULL, value TEXT NOT NULL)')
             self._db.execute('CREATE TABLE IF NOT EXISTS event_log (sequence BLOB PRIMARY KEY, value TEXT NOT NULL, timestamp INTEGER NOT NULL)')

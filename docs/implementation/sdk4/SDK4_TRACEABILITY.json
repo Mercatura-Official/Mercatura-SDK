@@ -2855,7 +2855,7 @@
     },
     "event_sequence_extension": {
       "owner_authorized": true,
-      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
+      "status": "ACCEPTED_COMPONENT",
       "requirements": [
         "Explicit immutable non-reused durable sequence IDs and transactional concurrent allocation",
         "Independent durable cursors across VACUUM/maintenance/migration/restart/recovery",
@@ -2869,7 +2869,18 @@
       "installed_tests": 165,
       "large_fixture": "SDK4_STORAGE_REPLAY_QUALIFICATION.json",
       "actual_vacuum_seconds": 259.27403298800346,
-      "archival": "RETAIN_ALL; no eviction/archive backend implemented"
+      "archival": "RETAIN_ALL; no eviction/archive backend implemented",
+      "commit": "b068dbfc4d697564923bf2184ee00cafee9f3a31"
+    },
+    "qualification_cadence": "SDK4_QUALIFICATION_CADENCE.md",
+    "journal_component": {
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
+      "schema_version": 3,
+      "boundary": 100001,
+      "global_recovery_hold": "PRESERVED",
+      "unresolved_hold": "PRESERVED",
+      "one_time_claims": "PRESERVED",
+      "source_installed": 171
     }
   }
 }

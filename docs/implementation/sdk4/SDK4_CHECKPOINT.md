@@ -867,3 +867,71 @@ expensive qualification. Data path/owner markers in active-resources manifest.
 SDK4.11 remains last accepted numbered phase; accepted65%/overall30.20%. SDK4.12–18
 remain authorized but pending coordinated correction; no SDK5. Current journal source
 and Core are unchanged. No active Core fixture or large benchmark remains.
+
+
+## Allowance-efficient continuation recovery (owner supersession)
+
+Recovered HEAD/origin b068dbfc4d697564923bf2184ee00cafee9f3a31; authenticated fetch
+in progress/verify FETCH_HEAD next. No further commits before interruption. Existing
+large foundation/replay reports PASS; exchange/store.py digest unchanged. Reuse
+7000157 foundation/10000219 combined records,1m workflows,1000003 deliveries, large
+VACUUM and migration evidence. Do not reseed or rerun unchanged benchmarks.
+
+Preserved uncommitted shared journal schema3 correction in transactions/journal.py,
+transactions/__init__.py and events/store.py plus six new journal-storage tests. Prior
+tool results source171 PASS56.703s with integrity; fresh wheel171 PASS46 files,7 pins/
+494 RECORD/21 licenses. Machine wheel report recovered PASS; no SDK source edit
+since those results, so reuse. Focused journal6, transaction8, wallet5 and escalated
+event10 tests passed. One event test was sandbox-stalled, explicitly interrupted
+only its exact PID/start ticks and rerun with required async capability, not counted
+as passed initially. No active background benchmark was launched before interruption;
+background supervisor script exists but was not started. Preserve valid helper.
+
+Owner now explicitly prioritizes focused tests during development, accumulated suites
+at numbered boundaries and comprehensive source/wheel at17/18; no repeated large
+fixtures absent changed assumptions. Preserve mandatory14/17/18 historical suites and
+all financial/security gates. Serial heavy disk jobs; record runtime/rationale.
+
+Next journal boundary fixture:100000 historical rows plus public SDK claim crosses
+former100000 ceiling. Expected roughly10–60s, not a fresh million-row run. Necessary
+new-component boundary/identity/recovery/index proof; old SQLite platform million-row
+evidence reused.1m journal throughput is nonmandatory/deferred, not claimed. Preserve
+no default byte cap proof through configured PRAGMA and small actual SQLITE_FULL/
+recovery tests. After boundary passes, inspect diff, trace/compatibility/checkpoint,
+commit/push this coherent correction. Parent SDK4-STORAGE-001 stays OPEN for bounded
+live monitoring/settlement/accounting/reconciliation and remaining call-bound audit.
+AcceptedSDK4 remains65%/30.20%; no SDK5.
+
+
+## Shared journal component qualified; efficient cadence applied (latest)
+
+Authenticated fetch confirms HEAD=origin/main=FETCH_HEAD b068dbf. No active background
+qualification had been launched before interruption. Prior source171 PASS56.703s and
+fresh wheel171 PASS recovered/reused; SDK inputs unchanged.6 new journal tests cover
+optional quota/identity/retained immutable evidence, exact global recovery exceptions,
+v2->3 failed-DDL rollback and actual process exit during migration, pending hold,
+actual SQLITE_FULL rollback/operator capacity recovery and invalid policy values.
+Adjacent transaction8/wallet5/event10 passed; async sandbox-stalled run excluded,
+only its exact owned PID interrupted, elevated rerun passed.171 accumulated tests,
+46-file wheel,7 dependency pins/494 RECORD/21 licenses,110 historical hashes,139-file
+SDK3 snapshot and pinned Core verified. No repeated large fixture or suite this resume.
+
+Targeted100000-history journal fixture passed8.346s,100001 retained operations,
+139153408 bytes,~29.4us median indexed unresolved probe, digest/duplicate proofs,
+concurrent one-owner exclusion, reopen and v2 migration preserving PREPARED hold.
+No new million-row throughput or >1GiB journal physical-load claim. Owner's updated
+cadence recorded SDK4_QUALIFICATION_CADENCE.md; original mandatory numbered/major
+gates preserved. Safe retention remains RETAIN_ALL, no completed archive backend.
+
+Journal schema3 removes mandatory100000-operation/1GiB ceilings, uses optional
+JournalStoragePolicy, transaction-counted quota metadata, indexed unresolved/exact
+recovery probes, immutable evidence and resource metrics. GLOBAL recovery hold and
+uncertain submission safety unchanged. SDK3 event store accepts optional shared
+policy and composes this storage. Current SDK3 journal source deliberately corrected;
+frozen historical reports/SDK2 and pinned Core unchanged.
+
+Containing journal correction awaits commit/push/equality. Continue immediately with
+bounded live monitor/settlement/accounting/reconciliation, durable work checkpoints,
+remaining call-bound/UTXO review and full historical audit. Parent finding OPEN;
+SDK4.11 remains last accepted numbered phase65%/overall30.20%; SDK4.12–18 pending.
+No SDK5. Background helper exists but is not running; no active owned Core fixture.

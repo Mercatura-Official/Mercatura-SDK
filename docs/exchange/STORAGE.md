@@ -178,3 +178,40 @@ their separate stable event IDs and recovery evidence even when batching/consoli
 saves signatures, fees and block space. Event-sequence compaction is not MercaWeave
 compression. Follow the group/backup and economic guidance above and in the
 [exchange MercaWeave guide](MERCAWEAVE.md).
+
+## Shared submission-journal capacity
+
+`SubmissionJournal(path, storage_policy=JournalStoragePolicy(...))` now uses explicit
+schema3 migration from supported earlier journals. Default lifetime operation and
+database-byte quotas are `None`; optional `maximum_operations` and
+`maximum_database_bytes` are operator provisioning limits. Default disk reserve is
+64MiB, connection cache8MiB, busy timeout5s and warning/critical utilization80/95%.
+The17MiB individual evidence bound remains independent. `storage_status()` reports
+counts, bytes, free space, utilization, unresolved state and retention without signed
+bytes or credentials. `SQLiteEventStore(..., storage_policy=...)` accepts the same
+optional policy for its shared journal storage. No new dependency/backend is added.
+
+A transaction-maintained metadata counter replaces historical counts on each claim;
+partial unresolved-state and exact recovery-scope indexes avoid full-history work.
+An unresolved claim still blocks every new financial mutation in that journal. Any
+wallet recovery still blocks all wallets, except the original explicitly permitted
+lock/unlock/rescan methods on the exact recovering scope. No automatic unlocking,
+expiry, recreation or financial retries are introduced. Claims remain one-time;
+completed IDs and original evidence cannot be overwritten/deleted through the schema.
+Actual SQLite exhaustion rolls back the affected local write and preserves prior
+evidence; restore capacity and reconcile remote uncertainty before financial action.
+
+A new targeted fixture verified100001 retained operations, crossing the former100000
+ceiling, plus duplicate exclusion, digest lookups, restart/migration and unresolved
+holds. This is stored synthetic signing metadata, not Core transaction throughput.
+Existing multi-million SQLite/event evidence is reused; no unexecuted million-journal
+or above1GiB journal performance claim is made. Historical retention is permanent;
+a complete archive/eviction workflow remains unimplemented and unqualified.
+
+For MercaWeave exchange batches, grouped authorization can reduce the final raw
+transaction bytes and fees, but it does not remove individual withdrawal approvals,
+output mappings or submission evidence. Provision journal capacity for retained
+funding/signing/broadcast records and group recovery requirements. Never delete old
+claims or rebuild an uncertain grouped batch to reclaim space. Use the group-aware
+safety and measured comparisons in [MercaWeave exchange operations](MERCAWEAVE.md)
+and the [pinned comprehensive specification](../../specifications/SDK_MERCAWEAVE_SPECIFICATION.md).

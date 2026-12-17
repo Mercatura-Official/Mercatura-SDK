@@ -25,6 +25,13 @@
       "owned_database": "/tmp/sdk4-storage-retained-tq0n3h15/exchange.sqlite",
       "report": "SDK4_STORAGE_REPLAY_QUALIFICATION.json",
       "session_id": 66443
+    },
+    {
+      "script": "scripts/sdk4_journal_capacity_qualify.py",
+      "status": "COMPLETED_PASS",
+      "owned_database": "/tmp/sdk4-journal-capacity-ynp11ia1/journal.sqlite",
+      "report": "SDK4_JOURNAL_CAPACITY_QUALIFICATION.json",
+      "scope": "Synthetic journal only; final PREPARED claim intentionally retained; no Core submission"
     }
   ]
 }

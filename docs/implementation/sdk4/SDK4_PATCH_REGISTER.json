@@ -82,9 +82,9 @@
       ],
       "foundation_commit": "0e765ff1d73cfda543da00831ea460ced2102d4e",
       "foundation_capacity": "PASS; source-hashed SDK4_STORAGE_CAPACITY_QUALIFICATION.json, up to7000157 linked records; full coordinated finding remains OPEN",
-      "remaining": "Shared SDK3 journal lifetime/page guards; bounded live monitor/settlement/accounting/reconciliation and complete historical audit; strict UTXO inventory overflow/call bounds review; no archive backend claim",
+      "remaining": "Bounded live monitor/settlement/accounting/reconciliation and complete historical audit; strict UTXO completeness overflow and per-operation histories; safe retention, no archive backend claim",
       "stable_sequence_replay": {
-        "status": "QUALIFIED_PENDING_COMMIT_PUSH",
+        "status": "ACCEPTED_COMPONENT",
         "schema_version": 10,
         "source_tests": 165,
         "installed_tests": 165,
@@ -93,6 +93,17 @@
         "evidence": [
           "SDK4_STORAGE_001_REPLAY_SOURCE_QUALIFICATION.json",
           "SDK4_STORAGE_REPLAY_QUALIFICATION.json"
+        ],
+        "commit": "b068dbfc4d697564923bf2184ee00cafee9f3a31"
+      },
+      "journal_component": {
+        "status": "QUALIFIED_PENDING_COMMIT_PUSH",
+        "schema_version": 3,
+        "source_and_installed_tests": 171,
+        "boundary_operations": 100001,
+        "evidence": [
+          "SDK4_STORAGE_001_JOURNAL_SOURCE_QUALIFICATION.json",
+          "SDK4_JOURNAL_CAPACITY_QUALIFICATION.json"
         ]
       }
     }

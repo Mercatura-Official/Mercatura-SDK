@@ -34,7 +34,7 @@
     },
     {
       "feature": "Storage schemas",
-      "current_version": 12,
+      "current_version": 13,
       "explicit_migrations_from": [
         1,
         2,
@@ -46,10 +46,11 @@
         8,
         9,
         10,
-        11
+        11,
+        12
       ],
       "power_loss_hardware_qualification": false,
-      "status": "LOCAL_SOURCE_ACCUMULATOR_FOCUSED_QUALIFIED_PARENT_OPEN"
+      "status": "SDK4.12_SCHEMA13_QUALIFIED_PARENT_STORAGE_OPEN"
     },
     {
       "feature": "Dedicated hot/cold treasury provenance and offline workflow",
@@ -101,13 +102,15 @@
       "default_database_byte_cap": null
     },
     {
-      "feature": "Deposit consolidation preview",
-      "status": "SDK4.12_PARTIAL_FOCUSED_PREVIEW_ONLY",
-      "execution": false,
+      "feature": "Deposit consolidation and individually authorized scheduled sweeping",
+      "status": "SDK4.12_QUALIFIED_PENDING_COMMIT_PUSH",
+      "execution": true,
       "source_tests": 8,
-      "focused_installed_tests": 8,
+      "focused_installed_tests": 63,
       "wheel_inventory": 48,
-      "strict_inventory_maximum": 1000
+      "strict_inventory_maximum": 1000,
+      "live_core_cases": 4,
+      "source_evidence": "SDK4_12_QUALIFICATION.json"
     }
   ]
 }

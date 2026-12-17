@@ -1123,3 +1123,84 @@ ordinary withdrawals or fabricate destination deposits/customer credits. Qualify
 actual Core plus numbered accumulated gates before accepting12. Independent later
 planning/documentation may proceed while storage-dependent final gates remain open.
 No active background benchmark or Core fixture. Commit/push coherent preview next.
+
+
+## Active SDK4.12 continuation (uncommitted execution work)
+
+76ab8dafe932ababf7a99451bf4de5eb4732b11e preview component pushed; HEAD/origin
+equality verified. Current working tree deliberately contains subsequent valid12
+work, not accepted: schema13 internal anchors exclude customer allocation, atomic
+source/target internal intent records, distinct INTERNAL_TRANSFER/INTERNAL_RECEIPT
+accounting, explicit ConsolidationService reusing WithdrawalService lifecycle, fixed
+inputs, actual signed resource checks, separate Core-verified target receipts and
+fail-closed dual-wallet holds. Default DepositMonitor API unchanged; explicit
+wallet_role permits registered hot/cold/monitoring accounting without customer
+allocation privileges. New service is not yet exported/qualified as complete.
+
+6 internal identity/migration tests PASS4.736s,18 adjacent storage/accounting/source
+reconciliation tests PASS13.299s before later transfer changes; rerun directly
+affected tests after current changes. Current internal accounting tests running or
+awaiting collection, session54266; do not count as pass until result checked. No
+Core fixture or capacity benchmark. Need service guard/pipeline tests, cancellation/
+ambiguity and target-receipt evidence tests, schedule/automation policy, source/wheel
+and diff audit. New internal anchors prevent a transfer being misclassified as a
+customer deposit and preserve permanent ownership; this is approved financial safety,
+not an archival/backend expansion. Existing million-row history fixtures untouched.
+STORAGE001 remains OPEN; SDK4 accepted65%, overall30.20%. Continue exact partial work.
+
+
+## Active isolated Core consolidation qualification
+
+Started detached supervisor56677; exact ownership/start ticks/log/result
+paths in SDK4_ACTIVE_QUALIFICATION_RESOURCES.json. Expected180–360s based on prior
+shared fixture173s; mining operation timeout600s preserved. Necessary new runtime
+composition: Standard PQ/MercaWeave, dedicated cross-wallet and self-consolidation,
+scheduled one-time execution, exact source/target accounting and lost submitted
+claim recovery. One mature synthetic chain shared by4 cases; no capacity benchmark.
+Core helper loopback-only/listen0/connect0; finally cleans only its own node/datadir.
+Supervisor/result/log persist independently of AI allowance while local host remains
+available. Recover results before rerunning. Current changes still uncommitted;
+new45-test focused batch pending final recovery test completion. No phase acceptance
+claim until source/wheel/diff/integrity/synchronization gates complete.
+
+
+## SDK4.12 final local qualification; ready for numbered commit/push
+
+Recovered fresh authoritative fetch:76ab8da preview synchronized. All partial source
+work preserved. Independent SDK4-SUBMIT-001 global handoff correction4223840 now
+committed/pushed/equality verified, separately qualified against exact staged schema12
+source export:13 source/13 installed tests,48 exact files. Initial export omitted
+VERSION and correctly failed inventory as0.0.0; restored exact tree VERSION, no
+allowlist or dependency change. Usage-limit review failure interrupted diagnosis;
+after owner resume the same diagnostic/qualification completed successfully.
+
+SDK4.12 core results recovered: all4 cases PASS;95.262s supervisor wall elapsed,
+106.759s monotonic qualification elapsed (distinct clocks retained, no evidence
+replacement). Standard PQ17/MercaWeave6 base-unit fees for matched3-input cases.
+Cross/self exact asset balances, original customer identities/amounts/credits,
+manual/scheduled execution and submitted-claim recovery verified on actual Core.
+One shared synthetic chain, loopback only; supervisor57693 exited0 and owned node/
+datadirs cleaned. No active qualification/background Core resources. Earlier two
+failures retained, not counted: foundation flag restriction before execution and
+unqualified getmempoolentry read after submission. Corrected policy opt-in and
+qualified positive gettxout evidence; no blind send retries.
+
+213 accumulated source tests PASS98.678s before final narrow corrections; focused
+policy5, final receipt/accounting/handoff13, purpose-boundary6 source tests passed.
+Current unique inventory216.63 unique installed tests across composable focused
+reports (45 initial,18 final and22 purpose/withdrawal/batch checks, overlaps excluded),
+exact48-file restricted wheel; no new complete installed-suite claim. Final guards
+include stale-claim receipt rejection, atomic source/target proof, indexed durable
+unverified-receipt hold even when explicit hold write fails, always-ambiguous error
+metadata after send, and purpose segregation from ordinary withdrawals/batches.
+Unchanged Core RPC/wire/fee paths reuse4 live cases after local guard changes.
+110 baseline/Core and139-file historical SDK3 snapshot checks PASS;3840 semantic
+suite reused unchanged, mandatory next14. No million-record repetition.
+
+All13 letter requirements implemented/qualified within current fail-closed budgets.
+Parent STORAGE001 OPEN; no unrestricted production scalability. Cold/native offline
+workflow belongs13, comprehensive recovery14, monitoring15, documentation16, full
+integrated source/wheel/live/Core/history/dependency gates17/18. Retain-all archival,
+no new backend, no Core edits, no stable publication or SDK5. Inspect/stage only
+coherent12 files, commit/push/equality; then record accepted70%, overall30.60% and
+immediately begin13. SDK4_RESUME.md is the concise continuation entry.

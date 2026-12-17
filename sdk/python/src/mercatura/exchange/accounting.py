@@ -9,6 +9,7 @@ from mercatura.errors import FinancialSafetyError,ValidationError
 from mercatura.rpc.models import freeze,hash_identifier
 from .models import identifier
 from .fees import approved_fee_policy,allocate_network_fee,charge_summary
+from .reconciliation import contribution
 
 
 class IdempotentLedgerConsumer(Protocol):
@@ -60,7 +61,13 @@ class AccountingService:
             deposits=self.store.deposits(self.instance,self.alias)
             operations=self.store.financial_operations(self.instance,self.alias)
             incoming=historical_total((d['units'] for d in deposits if d['observation'].get('status') in ('CONFIRMED','UNCONFIRMED') and d['observation'].get('confirmations',-1)>=0),max_entries=100000,max_digits=18)
-            outgoing=sum(op['details']['units']+op['network_fee'] for op in operations if op['kind']=='WITHDRAWAL' and op['txid'] is not None)
+            internal_incoming=0;internal_outgoing=0
+            for operation in operations:
+                if operation['kind'] in ('INTERNAL_TRANSFER','INTERNAL_RECEIPT'):
+                    values,_=contribution('financial',operation,None)
+                    internal_incoming+=values['incoming'];internal_outgoing+=values['outgoing']
+            incoming+=internal_incoming
+            outgoing=internal_outgoing+sum(op['details']['units']+op['network_fee'] for op in operations if op['kind']=='WITHDRAWAL' and op['txid'] is not None)
             customer_network=0
             for operation in operations:
                 if operation['kind']=='WITHDRAWAL' and operation['txid'] is not None:
@@ -88,6 +95,8 @@ class AccountingService:
                 unexpected_count=len(unexpected),missing_count=len(missing),transaction_list_limit=128,
                 credit_requests=sum(op['kind']=='DEPOSIT_CREDIT' for op in operations),
                 network_fee_units=sum(op['network_fee'] for op in operations if op['kind']=='WITHDRAWAL'),
+                internal_incoming_units=internal_incoming,internal_outgoing_and_fee_units=internal_outgoing,
+                consolidation_network_fee_units=sum(op['network_fee'] for op in operations if op['kind']=='INTERNAL_TRANSFER'),
                 customer_charge_units=sum(op['customer_charge'] for op in operations if op['kind']=='WITHDRAWAL'),
                 customer_network_charge_instructions_units=customer_network,external_charge_execution_proven=False,
                 complete_trading_ledger=False,opening_balance_policy='zero; unexplained pre-existing funds require explicit operator reconciliation')

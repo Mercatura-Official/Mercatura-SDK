@@ -40,6 +40,51 @@
       "schema_version": 11,
       "scope": "original retained synthetic history preserved; deliberate logical wallet hold remains",
       "report": "SDK4_FINANCIAL_HOLD_QUALIFICATION.json"
+    },
+    {
+      "pid": 56677,
+      "start_ticks": 9221812,
+      "script": "/tmp/sdk412-qualification-t7p5qwsh/supervisor.py",
+      "run_directory": "/tmp/sdk412-qualification-t7p5qwsh",
+      "status": "COMPLETED_FAIL; owned Core fixture cleaned",
+      "qualification": "SDK4.12 actual Core PQ/MercaWeave cross/self consolidation; one isolated shared synthetic chain",
+      "expected_seconds": "180\u2013360; operation-specific mining timeout600",
+      "reason": "New common financial execution/internal-receipt/scheduled recovery composition requires actual Core qualification; existing capacity evidence reused",
+      "logs": "/tmp/sdk412-qualification-t7p5qwsh/run.log",
+      "result": "/tmp/sdk412-qualification-t7p5qwsh/result.json",
+      "report": "/home/gwestcot/projects/Mercatura-SDK/docs/implementation/sdk4/SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json",
+      "exit_code": 1,
+      "reason_failed": "Foundation ExchangePolicy rejects explicit sweeping=True; no consolidation attempted"
+    },
+    {
+      "pid": 57362,
+      "start_ticks": 9248236,
+      "script": "/tmp/sdk412-qualification-t7p5qwsh/supervisor.py",
+      "run_directory": "/tmp/sdk412-qualification-grqdxkk7",
+      "status": "COMPLETED_FAIL; owned Core fixture cleaned",
+      "qualification": "SDK4.12 corrected explicit sweeping opt-in; one shared isolated synthetic Core chain",
+      "reason": "First attempt stopped before financial execution on foundation flag restriction; configuration preflight now PASS; runtime composition still unexecuted",
+      "logs": "/tmp/sdk412-qualification-grqdxkk7/run.log",
+      "result": "/tmp/sdk412-qualification-grqdxkk7/result.json",
+      "report": "/home/gwestcot/projects/Mercatura-SDK/docs/implementation/sdk4/SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json",
+      "expected_seconds": "180\u2013360",
+      "exit_code": 1,
+      "reason_failed": "Unqualified getmempoolentry read after source submission; signed evidence/holds preserved, no send retry"
+    },
+    {
+      "pid": 57693,
+      "start_ticks": 9287834,
+      "script": "/tmp/sdk412-qualification-t7p5qwsh/supervisor.py",
+      "run_directory": "/tmp/sdk412-qualification-99jw5p23",
+      "status": "COMPLETED_PASS; owned Core node/datadirs cleaned",
+      "reason": "Corrected receipt proof to existing qualified gettxout path; prior attempt safety holds prevented retries and cleaned its owned chain",
+      "qualification": "SDK4.12 four real Core consolidation cases, one synthetic shared chain",
+      "logs": "/tmp/sdk412-qualification-99jw5p23/run.log",
+      "result": "/tmp/sdk412-qualification-99jw5p23/result.json",
+      "report": "/home/gwestcot/projects/Mercatura-SDK/docs/implementation/sdk4/SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json",
+      "expected_seconds": "180\u2013360",
+      "exit_code": 0,
+      "completed_report": "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
     }
   ]
 }

@@ -25,6 +25,9 @@ class ExchangeFoundationTests(unittest.TestCase):
         for bad in (0,True,-1):
             with self.assertRaises(ValidationError):ExchangePolicy(deposit_confirmations=bad)
         with self.assertRaises(ValidationError):ExchangePolicy(automatic_replenishment=True)
+        self.assertTrue(ExchangePolicy(automatic_sweeping=True).automatic_sweeping)
+        with self.assertRaises(ValidationError):ExchangePolicy(automatic_sweeping=1)
+        with self.assertRaises(ValidationError):ExchangePolicy(automatic_cold_transfers=True)
         with self.assertRaises(ValidationError):canonical(dict(amount=0.01))
         with self.assertRaises(ValidationError):canonical(['x'*4096]*4096)
         self.assertEqual(canonical(dict(units=123)),'{"units":123}')

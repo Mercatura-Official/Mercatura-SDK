@@ -47,6 +47,8 @@ class WithdrawalObservation:
 
 
 class WithdrawalService:
+    _wallet_role='hot'
+    _operation_purpose=None
     def __init__(self,registry,*,accounting,limits=None,approval_policy=None):
         self.registry=registry;self.exchange=registry.exchange;self.store=registry.store
         self.instance=self.exchange.identity.instance_id
@@ -91,7 +93,8 @@ class WithdrawalService:
         if any(shares[m['operation_id']].units>m['maximum_network_fee'] for m in row['approved']['members']):raise FinancialSafetyError(8007)
 
     def _wallet(self,row,*,spending=True):
-        alias=row['approved']['wallet_alias'];self.registry.select('hot',alias)
+        if row['approved'].get('purpose')!=self._operation_purpose:raise FinancialSafetyError(8009)
+        alias=row['approved']['wallet_alias'];self.registry.select(self._wallet_role,alias)
         binding,client,info=self.registry._binding(alias)
         if alias!=self.accounting.alias:raise CompatibilityError(5001)
         if not spending:self.accounting.monitor._accounting()
@@ -104,10 +107,13 @@ class WithdrawalService:
                 members=self.store.verify_batch_membership(self.instance,row['operation_id'],row['approved'])
                 if any(m['state']!='BATCHED' for m in members):raise FinancialSafetyError(8009)
             group=(any(m['script'].startswith('5320') for m in self._requests(row)) or any(i['script'].startswith('5320') for i in (row['inputs'] or ())))
-            if not self.registry.health(alias,mercaweave=group).withdrawal_ready:raise FinancialSafetyError(8011)
+            if not self._spending_ready(alias,group):raise FinancialSafetyError(8011)
             gate=self.store.accounting_gate(self.instance,alias)
             if gate is not None and gate['status']!='READY':raise FinancialSafetyError(8011)
         return client._operations
+
+    def _spending_ready(self,alias,mercaweave):
+        return self.registry.health(alias,mercaweave=mercaweave).withdrawal_ready
 
     def authorize(self,operation_id,*,wallet_alias,destination,amount,fee_limits,customer_charge=Amount(0),fee_policy=None,approval_evidence=None,authorize=False):
         if authorize is not True:raise FinancialSafetyError(8001)
@@ -248,6 +254,21 @@ class WithdrawalService:
         if row['state']==target:return self._view(row)
         if row['state']=='CONFIRMED':self.store.hold_withdrawal(self.instance,claim);return self._view(self.store.withdrawal(self.instance,claim.operation_id))
         return self._view(self.store.transition_withdrawal(self.instance,claim,(row['state'],),target))
+
+    def recover_submission(self,operation_id,*,authorize=False):
+        """Explicit operator recovery after claim loss; grants reconciliation only.
+
+        A live old worker loses local ownership. Its possible remote execution is
+        still ambiguous. No expiry, cancellation, reservation release, rebuilding or
+        broadcasting is inferred or enabled by this local compare-and-update.
+        """
+        if authorize is not True:raise FinancialSafetyError(8001)
+        row=self.store.withdrawal(self.instance,identifier(operation_id))
+        if row is None:raise FinancialSafetyError(8009)
+        if row['approved']['node']!=self.exchange.node_id or row['approved']['scope']!=network_scope(self.exchange.identity.network):raise CompatibilityError(5001)
+        if 'members' in row['approved']:self.store.verify_batch_membership(self.instance,row['operation_id'],row['approved'])
+        self._wallet(row,spending=False)
+        return self.store.recover_submission_claim(self.instance,row)
 
     def cancel(self,claim,*,authorize=False):
         if authorize is not True:raise FinancialSafetyError(8001)

@@ -1,0 +1,63 @@
+{
+  "stage": "all cases passed; cleaning only owned temporary resources",
+  "elapsed_seconds": 106.31064632900234,
+  "completed_cases": [
+    {
+      "scheme": "STANDARD_PQ",
+      "self_consolidation": false,
+      "scheduled": false,
+      "input_units": 600,
+      "recipient_units": 520,
+      "network_fee_units": 17,
+      "source_wallet_units": 63,
+      "target_wallet_units": 520,
+      "core_confirmed": true,
+      "customer_deposit_identities_preserved": true,
+      "customer_credit_requests_created": 0,
+      "duplicate_execution_rejected": true
+    },
+    {
+      "scheme": "STANDARD_PQ",
+      "self_consolidation": true,
+      "scheduled": false,
+      "input_units": 600,
+      "recipient_units": 520,
+      "network_fee_units": 17,
+      "source_wallet_units": 583,
+      "target_wallet_units": 583,
+      "core_confirmed": true,
+      "customer_deposit_identities_preserved": true,
+      "customer_credit_requests_created": 0,
+      "duplicate_execution_rejected": true
+    },
+    {
+      "scheme": "MERCAWEAVE",
+      "self_consolidation": false,
+      "scheduled": true,
+      "input_units": 600,
+      "recipient_units": 520,
+      "network_fee_units": 6,
+      "source_wallet_units": 74,
+      "target_wallet_units": 520,
+      "core_confirmed": true,
+      "customer_deposit_identities_preserved": true,
+      "customer_credit_requests_created": 0,
+      "duplicate_execution_rejected": true
+    },
+    {
+      "scheme": "MERCAWEAVE",
+      "self_consolidation": true,
+      "scheduled": true,
+      "input_units": 600,
+      "recipient_units": 520,
+      "network_fee_units": 6,
+      "source_wallet_units": 594,
+      "target_wallet_units": 594,
+      "core_confirmed": true,
+      "customer_deposit_identities_preserved": true,
+      "customer_credit_requests_created": 0,
+      "duplicate_execution_rejected": true
+    }
+  ],
+  "scope": "isolated synthetic regtest; no performance capacity claim"
+}

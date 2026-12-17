@@ -19,7 +19,7 @@ def contribution(kind,record,approved):
         if observed.get('status') in ('CONFIRMED','UNCONFIRMED') and type(count) is int and count>=0:result['incoming']=amount
         txid=hash_identifier(record['txid'])
     elif kind=='financial':
-        if record['kind'] not in ('DEPOSIT_CREDIT','WITHDRAWAL','WITHDRAWAL_BATCH'):raise FinancialSafetyError(8011)
+        if record['kind'] not in ('DEPOSIT_CREDIT','WITHDRAWAL','WITHDRAWAL_BATCH','INTERNAL_TRANSFER','INTERNAL_RECEIPT'):raise FinancialSafetyError(8011)
         txid=record['txid']
         if txid is not None:hash_identifier(txid)
         if record['kind']=='DEPOSIT_CREDIT':result['credits']=1
@@ -30,6 +30,17 @@ def contribution(kind,record,approved):
                 result['outgoing']=Amount(record['details']['units']).units+fee
                 if approved is None:raise FinancialSafetyError(8011)
                 if approved_fee_policy(approved).payer=='customer':result['customer_network']=fee
+        elif record['kind']=='INTERNAL_TRANSFER':
+            fee=Amount(record['network_fee']).units;result['network_fees']=fee
+            if record['customer_charge']!=0:raise FinancialSafetyError(8011)
+            if txid is not None:
+                same_wallet=record['details']['target_alias']==record['alias']
+                result['outgoing']=fee+(0 if same_wallet else Amount(record['details']['units']).units)
+        elif record['kind']=='INTERNAL_RECEIPT' and txid is not None:
+            receipt=record['receipt'];count=receipt.get('confirmations') if type(receipt) is dict else None
+            if (type(count) is not int or count<0 or receipt.get('status') not in ('CONFIRMED','UNCONFIRMED')
+                    or receipt.get('units')!=record['details']['units'] or record['customer_charge']!=0):raise FinancialSafetyError(8011)
+            result['incoming']=Amount(receipt['units']).units
     else:raise FinancialSafetyError(8011)
     return result,txid
 

@@ -188,15 +188,14 @@
       "id": "SDK4.12",
       "title": "Deposit consolidation and sweeping",
       "weight": 5,
-      "status": "IMPLEMENTATION_IN_PROGRESS_NOT_ACCEPTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
       "evidence": [
-        "sdk/python/src/mercatura/exchange/consolidation.py",
-        "sdk/python/tests/test_exchange_consolidation.py",
-        "SDK4_12_PREVIEW_PACKAGE_QUALIFICATION.json",
+        "SDK4_12_QUALIFICATION.json",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json",
+        "SDK4_12_FINAL_FOCUSED_PACKAGE_QUALIFICATION.json",
         "docs/exchange/CONSOLIDATION.md"
-      ],
-      "remaining": "Common safe execution with internal-transfer provenance and fee accounting, durable scheduling/explicit automation, live Core and numbered acceptance gates"
+      ]
     },
     {
       "id": "SDK4.13",
@@ -2218,118 +2217,144 @@
     {
       "id": "SDK4.12.A",
       "source_line": 638,
-      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
       "id": "SDK4.12.B",
       "source_line": 640,
-      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
       "id": "SDK4.12.C",
       "source_line": 642,
-      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
       "id": "SDK4.12.D",
       "source_line": 644,
-      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
       "id": "SDK4.12.E",
       "source_line": 646,
-      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
       "id": "SDK4.12.F",
       "source_line": 648,
-      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
       "id": "SDK4.12.G",
       "source_line": 650,
-      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
       "id": "SDK4.12.H",
       "source_line": 652,
-      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
       "id": "SDK4.12.I",
       "source_line": 654,
-      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
       "id": "SDK4.12.J",
       "source_line": 656,
-      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
       "id": "SDK4.12.K",
       "source_line": 658,
-      "status": "NOT_IMPLEMENTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
       "id": "SDK4.12.L",
       "source_line": 660,
-      "status": "PARTIAL_PREVIEW_ONLY_NOT_ACCEPTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
       "id": "SDK4.12.M",
       "source_line": 662,
-      "status": "NOT_IMPLEMENTED",
+      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
       "evidence": [
+        "SDK4_12_QUALIFICATION.json",
         "sdk/python/src/mercatura/exchange/consolidation.py",
-        "docs/exchange/CONSOLIDATION.md"
+        "sdk/python/tests/test_exchange_consolidation_schedule.py",
+        "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
       ]
     },
     {
@@ -2979,11 +3004,12 @@
   },
   "submission_handoff_correction": {
     "id": "SDK4-SUBMIT-001",
-    "status": "LOCAL_QUALIFIED_PENDING_SYNC",
+    "status": "RESOLVED",
     "source_tests": 13,
     "installed_tests": 13,
     "source_schema": 12,
     "evidence": "SDK4_SUBMIT_001_FINDING.json",
-    "accepted_progress_change": false
+    "accepted_progress_change": false,
+    "commit": "4223840bcada4f6171978ceeddda98fd988fdda1"
   }
 }

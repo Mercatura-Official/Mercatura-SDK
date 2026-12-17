@@ -1,7 +1,7 @@
 {
   "finding_id": "SDK4-SUBMIT-001",
   "severity": "MEDIUM",
-  "state": "LOCAL_QUALIFIED_PENDING_SYNC",
+  "state": "RESOLVED",
   "requirement": "Global unresolved-operation holds across the durable submission handoff",
   "root_cause": "Local SUBMISSION_PREPARED state was not independently included in the instance-wide spending hold after a completed remote RPC but failed local publication. Existing journal/ledger checks remained; explicit durable global handoff protection was missing.",
   "correction": "One partial index and indexed existence probe; any local SUBMISSION_PREPARED operation blocks new spending in its instance regardless of wallet alias. No expiry, retry, cancellation or reservation release.",
@@ -15,5 +15,7 @@
     "SDK4_SUBMIT_001_PACKAGE_QUALIFICATION.json",
     "sdk/python/tests/test_exchange_submission_holds.py"
   ],
-  "resume": "After verified commit/push, finish SDK4.12 final receipt guards and coherent subphase audit. Preserve every existing uncommitted feature file; SDK4.11 remains last accepted until numbered12 synchronization."
+  "resume": "After verified commit/push, finish SDK4.12 final receipt guards and coherent subphase audit. Preserve every existing uncommitted feature file; SDK4.11 remains last accepted until numbered12 synchronization.",
+  "commit": "4223840bcada4f6171978ceeddda98fd988fdda1",
+  "synchronized": true
 }

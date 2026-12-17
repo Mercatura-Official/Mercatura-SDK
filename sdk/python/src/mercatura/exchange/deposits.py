@@ -11,24 +11,27 @@ from .models import canonical
 
 class DepositMonitor:
     @staticmethod
-    def event_identity(registry,alias):
-        binding=registry.select('deposit',alias)
+    def event_identity(registry,alias,*,wallet_role='deposit'):
+        if wallet_role not in ('deposit','hot','cold','monitoring'):raise ValidationError(4005)
+        binding=registry.select(wallet_role,alias)
         source='sdk4-'+hashlib.sha256(canonical([registry.exchange.identity.instance_id,registry.exchange.node_id,alias]).encode()).hexdigest()
         return stream_identity(registry.exchange.rpc.for_wallet(binding['wallet']),source_id=source,stream_id='deposits')
 
-    def __init__(self,registry,alias,event_store,*,start_height=0,maximum_transactions=128):
+    def __init__(self,registry,alias,event_store,*,start_height=0,maximum_transactions=128,wallet_role='deposit'):
         if type(start_height) is not int or start_height!=0:raise ValidationError(4005)
-        identity=self.event_identity(registry,alias)
+        identity=self.event_identity(registry,alias,wallet_role=wallet_role)
         if event_store.identity!=identity:raise CompatibilityError(5001)
         if type(maximum_transactions) is not int or not 1<=maximum_transactions<=128:raise ValidationError(4005)
         self.registry=registry;self.exchange=registry.exchange;self.store=registry.store
         self.instance=self.exchange.identity.instance_id;self.alias=alias;self.events=event_store
         self.start=start_height;self.maximum=maximum_transactions;self._lock=threading.Lock()
-        wallet=registry.select('deposit',alias)['wallet'];self.rpc=self.exchange.rpc.for_wallet(wallet)
+        wallet=registry.select(wallet_role,alias)['wallet'];self.rpc=self.exchange.rpc.for_wallet(wallet)
         self.poller=EventPoller(self.rpc,event_store,source_id=identity['source_id'],stream_id=identity['stream_id'],
             start_height=start_height,required_confirmations=self.exchange.policy.deposit_confirmations,wallet_journal=registry.journal)
         self.subscription='sdk4-output-recognition'
-        self.store.bind_monitor(self.instance,alias,dict(identity=identity,start_height=start_height))
+        policy=dict(identity=identity,start_height=start_height)
+        if wallet_role!='deposit':policy['wallet_role']=wallet_role
+        self.store.bind_monitor(self.instance,alias,policy)
         self.events.subscribe(self.subscription)
 
     def _accounting(self):

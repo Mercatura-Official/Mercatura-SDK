@@ -139,9 +139,10 @@
     {
       "finding_id": "SDK4-SUBMIT-001",
       "severity": "MEDIUM",
-      "status": "LOCAL_QUALIFIED_PENDING_SYNC",
+      "status": "RESOLVED",
       "evidence": "SDK4_SUBMIT_001_FINDING.json",
-      "blocking_open_security": false
+      "blocking_open_security": false,
+      "commit": "4223840bcada4f6171978ceeddda98fd988fdda1"
     }
   ]
 }

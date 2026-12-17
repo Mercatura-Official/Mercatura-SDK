@@ -67,9 +67,10 @@ class ExchangePolicy:
     automatic_cold_transfers: bool=False
     def __post_init__(self):
         if type(self.deposit_confirmations) is not int or not 1<=self.deposit_confirmations<=1000000:raise ValidationError(4005)
-        if type(self.enable_batching) is not bool:raise ValidationError(4005)
-        # Later qualified authorization APIs, not a constructor flag, enable automation.
-        if any(value is not False for value in (self.automatic_sweeping,self.automatic_replenishment,self.automatic_cold_transfers)):raise ValidationError(4005)
+        if type(self.enable_batching) is not bool or type(self.automatic_sweeping) is not bool:raise ValidationError(4005)
+        # SDK4.12 sweeping additionally requires per-source opt-in, immutable job
+        # authorization and one-time claims; this flag alone executes nothing.
+        if any(value is not False for value in (self.automatic_replenishment,self.automatic_cold_transfers)):raise ValidationError(4005)
 
 
 @dataclass(frozen=True)

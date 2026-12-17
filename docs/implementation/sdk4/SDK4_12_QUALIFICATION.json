@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_PENDING_COMMIT_PUSH",
+  "phase": "SDK4.12",
+  "schema": 13,
+  "source_qualification": {
+    "accumulated_run_tests": 213,
+    "accumulated_seconds": 98.678,
+    "accumulated_log": "/tmp/sdk412-qualification-t7p5qwsh/source-gate.log",
+    "current_unique_test_inventory": 216,
+    "final_modified_and_adjacent_tests": 13,
+    "final_seconds": 12.676,
+    "policy_postchange_tests": 5,
+    "reuse": "213-test accumulated run predates narrow policy/receipt/local hold corrections; affected tests were rerun, not counted as a new complete run",
+    "final_purpose_guard_tests": 6
+  },
+  "installed_qualification": {
+    "scope": "FOCUSED",
+    "initial_tests": 45,
+    "latest_tests": 18,
+    "unique_covered_tests": 63,
+    "inventory": 48,
+    "evidence": [
+      "SDK4_12_EXECUTION_PACKAGE_QUALIFICATION.json",
+      "SDK4_12_FINAL_FOCUSED_PACKAGE_QUALIFICATION.json",
+      "SDK4_12_PURPOSE_PACKAGE_QUALIFICATION.json"
+    ],
+    "latest_purpose_boundary_tests": 22
+  },
+  "live_core": {
+    "status": "PASS",
+    "cases": 4,
+    "monotonic_seconds": 106.75903435600048,
+    "supervisor_wall_seconds": 95.2621579170227,
+    "report": "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json",
+    "pq_fee_units": 17,
+    "mercaweave_fee_units": 6,
+    "profile": "pinned Core1.0.4 isolated regtest with qualified MercaWeave activation override0",
+    "reuse": "No Core RPC/transaction construction/fee changes after live run; final claim binding and durable local proof/hold guards qualified with real SQLite and installed-wheel focused tests; no repeated mining"
+  },
+  "historical": {
+    "baseline_hashes": 110,
+    "core_integrity": "PASS",
+    "sdk3_snapshot_files": 139,
+    "last_full_semantic_checks": 3840,
+    "semantic_evidence": "SDK4.8; unchanged inputs/validators verified, next mandatory full run SDK4.14"
+  },
+  "requirements": "All13 SDK4.12 letter requirements implemented; no complete trading ledger or unrestricted production claim",
+  "financial_safety": [
+    "fixed explicitly approved inputs",
+    "recipient amount=input total minus approved fee ceiling; unused budget verified source change",
+    "same-wallet net effect=actual fee only",
+    "Core-verified distinct internal target receipt, never customer credit",
+    "claim-bound receipt writes; stale workers rejected",
+    "durable unverified source proof holds spending even if hold-write fails",
+    "global handoff hold corrected separately in4223840",
+    "scheduled claims never automatically requeue",
+    "operator submitted-claim recovery enables reconciliation only",
+    "ordinary withdrawal/batch services cannot claim consolidation-purpose operations"
+  ],
+  "restrictions": [
+    "SDK4-STORAGE-001 remains OPEN; bounded live history/settlement/Core-backed reconciliation mandatory by17",
+    "strict complete wallet inventory maximum1000; fail closed on overflow",
+    "registered Standard PQ internal recipient/change anchors; future grouped-input economics not promised",
+    "archival not implemented; RETAIN_ALL",
+    "SDK3-BUILD-001 MEDIUM restricted-build controls; no unrestricted public distribution",
+    "full current source/installed-wheel mandatory at17/18; controlled earlier-interruption recovery expands in14"
+  ],
+  "source_sha256": {
+    "sdk/python/src/mercatura/exchange/store.py": "254963990bd17e54065541543f27680cd6da0fcd51bb571f52ce0b9f54875742",
+    "sdk/python/src/mercatura/exchange/consolidation.py": "6abaad322a5d767210d99442360b3c63776702419fe76b6a5a1da42a131fb61f",
+    "sdk/python/src/mercatura/exchange/accounting.py": "ac5dd3180f67fd963346ec357429aab36f14bf340daffb771d4ef3d2ce81a0d5",
+    "sdk/python/src/mercatura/exchange/reconciliation.py": "177578dab5b039138fe2f616144e0b5b96b775e463c73192510be6797ac7a9cd",
+    "sdk/python/src/mercatura/exchange/deposits.py": "35ef69b5b267e77dcc84dc428b17904ea7b2e5f554060086555453e2e9232c68",
+    "sdk/python/src/mercatura/exchange/models.py": "a0b1c0cad9852f8b10b5cf587adbcfa00721b7f4e330de6be8d998e9588473ba",
+    "sdk/python/src/mercatura/exchange/withdrawals.py": "b55f79b18113e71b7c68184b900a26a538bf97cd31ad77c55d8b08d67de1d61d",
+    "sdk/python/src/mercatura/exchange/__init__.py": "0c61c50cf4d790f354b0ad6f1b625814febc761af545ec5792e66e02190d1279"
+  },
+  "accepted_progress_before_sync": {
+    "sdk4": 65,
+    "overall": 30.2
+  }
+}

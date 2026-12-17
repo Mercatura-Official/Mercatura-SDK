@@ -228,3 +228,42 @@ strings are bounded at128 digits for memory/processing, with Python integer math
 Local completeness never certifies Core history, active-chain membership, wallet
 balance agreement, external ledger state or financial authorization. Those remain
 mandatory integration gates. No archive/eviction backend is implemented.
+
+
+## Schema13 consolidation identity and schedules (qualification in progress)
+
+Explicit12->13 migration appends ex_internal_anchors and ex_consolidation_jobs.
+Existing financial rows, source cursors, event sequences/consumer offsets and
+submission evidence are unchanged. No historical rewrite or large fixture rebuild.
+Table counters/index/trigger definitions remain explicitly checked on reopen.
+
+Internal anchors have permanent(genesis,script) identity and one registered wallet
+association. Indexed exclusion guards operate in both directions against deposit
+allocations, including preallocations; anchors cannot be updated/deleted. Recording
+an anchor is not a Core ownership claim, a customer deposit or spending authority:
+the service must independently verify registered wallet identity/ownership first.
+
+Internal source and destination receipt intents commit atomically with authorized
+transaction details. INTERNAL_TRANSFER and INTERNAL_RECEIPT are distinct from
+DEPOSIT_CREDIT and customer withdrawals. Target amounts require original signed
+transaction/output and Core active-chain or mempool proof; same-wallet transfers
+reduce expected assets only by actual fee. Verified receipt updates also enqueue
+source reconciliation, even when only status changes. Old customer credit identities
+and amounts are retained. Source/target receipt uncertainty holds affected operations.
+
+Scheduled jobs retain explicit operation IDs, source alias and immutable deadline.
+Due lookup and bounded pending-count guards force the pending partial index rather
+than scanning retained completed history. Latest deadline uses the wallet/time index.
+Only pending-work capacity uses the configurable batch-queue budget; no lifetime
+job count ceiling. Claim/cancellation removes automatic eligibility atomically.
+Jobs cannot be deleted or requeued, including across restart and maintenance.
+
+Submitted-claim recovery is explicit compare-and-update against original owner,
+state, transaction IDs, signed bytes and journal submission reference. Ownership
+rotates into RECONCILIATION_REQUIRED, preserving reservations and all evidence; it
+never returns to a broadcasting/funding state. Old in-flight remote execution remains
+possible. New claims permit only verification of the original submission. Earlier
+interruption without submission evidence stays fail-closed for controlled audit.
+
+This is current implementation work, not completed storage-finding acceptance.
+Bounded live history/accounting and complete historical audit remain outstanding.

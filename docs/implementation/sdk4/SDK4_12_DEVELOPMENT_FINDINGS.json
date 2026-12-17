@@ -1,0 +1,41 @@
+{
+  "scope": "SDK4.12 development and qualification; no failed execution counted as accepted",
+  "findings": [
+    {
+      "id": "SDK4.12-DEV-001",
+      "issue": "Preview used a nonexistent bytes.raw wrapper",
+      "disposition": "Corrected before preview commit;6 new source and8 wheel tests passed; initial4 errors not passed"
+    },
+    {
+      "id": "SDK4.12-DEV-002",
+      "issue": "SQLite chose history index instead of the pending-job partial index on the small plan fixture",
+      "disposition": "Force partial pending index in due/queue-count queries; focused schedule tests4 passed"
+    },
+    {
+      "id": "SDK4.12-DEV-003",
+      "issue": "Scheduled runner does not return original worker claim for later confirmation reconciliation",
+      "disposition": "Added explicit compare-and-update submitted-claim recovery into reconciliation only; stale owner invalidated; no rebroadcast/cancel/reservation release; focused guard test passed"
+    },
+    {
+      "id": "SDK4.12-DEV-004",
+      "issue": "ExchangePolicy foundation still rejects sweeping opt-in",
+      "status": "CORRECTED_FOCUSED_POLICY_PASS",
+      "evidence": "/tmp/sdk412-qualification-t7p5qwsh/run.log",
+      "live_exit_code": 1,
+      "live_seconds": 46.3968231678009,
+      "financial_execution_attempted": false,
+      "smallest_action": "Permit boolean sweeping flag for SDK4.12 only; preserve defaultFalse, independent per-source opt-in, per-operation auth and disabled replenishment/cold automation; run focused policy and necessary live workflow"
+    },
+    {
+      "id": "SDK4.12-DEV-005",
+      "issue": "Target unconfirmed receipt used RPC method outside qualified read-only allowlist after source submission",
+      "live_exit_code": 1,
+      "live_seconds": 71.0094518661499,
+      "source_submission_attempted": true,
+      "automatic_retry": false,
+      "evidence": "/tmp/sdk412-qualification-grqdxkk7/run.log",
+      "disposition": "Use qualified positive gettxout recipient evidence; UNKNOWN holds; normalize composite post-submission errors to financially-sensitive AMBIGUOUS/reconciliation-required, never NOT_SUBMITTED. Source/target safety holds retained evidence throughout. Focused source guard tests pass; new live run pending. Corrected live4-case run PASS; final claim-bound proof/local write-failure guards passed13 focused source and18 installed tests.",
+      "status": "RESOLVED"
+    }
+  ]
+}

@@ -108,7 +108,7 @@ class AccountingService:
         if type(vout) is not int or not 0<=vout<=100000:raise ValidationError(4005)
         self.require_ready()
         deposit=next((d for d in self.store.deposits(self.instance,self.alias,txid) if d['vout']==vout),None)
-        eligibility=next((s for s in self.store.settlements(self.instance,self.alias) if s['txid']==txid and s['vout']==vout),None)
+        eligibility=self.store.settlement(self.instance,self.alias,txid,vout)
         if deposit is None or eligibility is None or not eligibility['eligible']:raise FinancialSafetyError(8011)
         allocation=self.store.allocation(self.instance,deposit['allocation'])
         details=dict(genesis=deposit['genesis'],txid=txid,vout=vout,units=deposit['units'],customer=allocation['customer'],allocation=deposit['allocation'])

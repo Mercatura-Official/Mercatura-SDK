@@ -14,7 +14,12 @@ from sdk3_gate import ROOT
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--tests-pattern',action='append');args=parser.parse_args()
+    patterns=args.tests_pattern or ['test*.py'];selected=set()
+    for pattern in patterns:
+        matches=set((ROOT/'sdk/python/tests').glob(pattern))
+        if not matches or selected&matches:raise ValueError('test patterns must select nonempty disjoint files')
+        selected.update(matches)
     with tempfile.TemporaryDirectory(prefix='sdk4-package-') as directory:
         path=Path(directory);log=Path(tempfile.mkdtemp(prefix='sdk4-package-logs-'))
         def run(command,name,**kwargs):
@@ -27,13 +32,18 @@ def main():
         run([sys.executable,'-m','venv','--without-pip',str(path/'venv')],'venv.log')
         site=next((path/'venv/lib').glob('python*/site-packages'))
         run([sys.executable,'-m','pip','install','--no-index','--no-deps','--target',str(site),str(wheel)],'install.log')
-        tests=run([str(path/'venv/bin/python'),'-I','-B','-m','unittest','discover','-s',str(ROOT/'sdk/python/tests'),'-q'],'installed.log',cwd=path)
         import re
-        count=int(re.search(r'Ran (\d+) tests',tests.stderr)[1])
+        count=0
+        for index,pattern in enumerate(patterns):
+            tests=run([str(path/'venv/bin/python'),'-I','-B','-m','unittest','discover','-s',str(ROOT/'sdk/python/tests'),'-p',pattern,'-q'],'installed.log' if index==0 else 'installed-'+str(index)+'.log',cwd=path)
+            executed=int(re.search(r'Ran (\d+) tests?',tests.stderr)[1])
+            if executed==0:raise RuntimeError('selected mandatory tests did not execute')
+            count+=executed
         with zipfile.ZipFile(wheel) as archive:names=archive.namelist()
         dependencies=runpy.run_path(str(ROOT/'scripts/sdk_dependency_qualify.py'))['qualify']()
         report=dict(schema_version=1,status='PASS',wheel_sha256=hashlib.sha256(wheel.read_bytes()).hexdigest(),
             inventory=names,inventory_count=len(names),installed_tests=count,installed_mode='fresh venv, no build/test dependencies, -I outside source tree',
+            qualification_scope='FOCUSED' if args.tests_pattern else 'COMPLETE',installed_test_patterns=patterns,
             runtime_dependencies=[],dependencies=dependencies,logs=str(log),source_distribution='NOT_QUALIFIED',publication='NOT_AUTHORIZED')
         args.output.write_text(json.dumps(report,indent=2)+'\n')
         print('PASS:',len(names),'exact wheel files;',count,'isolated installed tests; zero runtime dependencies')

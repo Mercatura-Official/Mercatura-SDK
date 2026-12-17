@@ -181,3 +181,27 @@ FK/BEGIN IMMEDIATE and claim/uniqueness semantics. Retention is RETAIN_ALL; expo
 not a qualified archive backend. SDK4_STORAGE_AUDIT.md inventories remaining live
 monitoring, settlement, reconciliation and consumer replay work. No production-scale
 financial workflow acceptance follows solely from a storage capacity benchmark.
+
+
+## Schema11: durable wallet hold barriers and point eligibility consequences
+
+Explicit version10 migration adds reconciliation_epoch DEFAULT0 to financial rows
+and wallet epoch metadata. Earlier schemas migrate explicitly through the equivalent
+column addition where financial tables already exist. Strict old-schema validation
+and failed-DDL rollback remain enforced; original financial IDs, amounts, approvals,
+receipts, signed evidence and historical states are retained.
+
+An accounting failure advances one wallet barrier and closes its accounting gate
+instead of rewriting every PENDING/SETTLED historical financial row. Views expose
+RECONCILIATION_REQUIRED whenever an operation predates that barrier. READY alone
+does not clear those holds; restart preserves them. New operation rows get the current
+epoch. Only original verified submitted/confirmed transitions release their specific
+operation, including members of a verified batch. Explicit per-operation reconciliation
+states remain explicit; cancellation/reversal states are not silently reopened.
+
+An indexed hold-exists query replaces financial-history enumeration before withdrawal.
+Loss of deposit eligibility marks its unique credit in the existing atomic settlement
+transaction, not a subsequent scan of all credits. Point settlement lookup avoids an
+entire history list for a single credit request. These changes do not certify complete
+bounded live monitoring, settlement scans or exact incremental wallet reconciliation;
+those remain in the coordinated open correction.

@@ -1,0 +1,8 @@
+{
+  "scope": "qualification fixture correction, not a production defect",
+  "initial_probe": "FAILED assertion requiring all table counts unchanged",
+  "cause": "record_accounting_report legitimately created the previously absent wallet accounting-gate bookkeeping row",
+  "correction": "require every original history count unchanged; allow at most one new wallet gate row",
+  "migration": "original owned fixture upgraded10->11 before assertion; original upgrade timing not retained and not claimed on rerun",
+  "financial_history": "No financial row loss or money adjustment observed; subsequent proof must pass"
+}

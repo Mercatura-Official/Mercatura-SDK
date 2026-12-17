@@ -215,3 +215,19 @@ funding/signing/broadcast records and group recovery requirements. Never delete 
 claims or rebuild an uncertain grouped batch to reclaim space. Use the group-aware
 safety and measured comparisons in [MercaWeave exchange operations](MERCAWEAVE.md)
 and the [pinned comprehensive specification](../../specifications/SDK_MERCAWEAVE_SPECIFICATION.md).
+
+## Bounded wallet reconciliation holds
+
+Schema11 records a wallet hold barrier instead of rewriting historical operations.
+Operations approved before a barrier remain reconciliation-required after restart
+and after wallet readiness returns. New operations use the current epoch; a verified
+transaction-presence transition releases only its original operation. Individual
+credit eligibility losses hold that deposit's unique credit in the same transaction.
+No external ledger reversal, money adjustment or new financial submission is implied.
+
+This component was checked on the retained1,000,003-operation fixture using two
+bookkeeping writes, plus focused source/installed financial regressions. It does
+not complete the remaining bounded monitoring, settlement or full reconciliation
+pipeline. A grouped MercaWeave batch still retains each member's independent approval,
+output mapping and hold disposition; grouping never authorizes releasing unrelated
+customer operations or discarding old financial evidence.

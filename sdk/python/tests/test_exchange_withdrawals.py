@@ -87,9 +87,8 @@ class ExchangeWithdrawalTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'exchange'
             with SQLiteExchangeStore(path) as store:helpers.ExchangeAccountingTests().prepare(store)
-            with sqlite3.connect(path) as db:
-                for statement in reversed(SQLiteExchangeStore._schema[len(SQLiteExchangeStore._schema_v6):]):db.execute('DROP TABLE '+statement.split()[2])
-                db.execute('PRAGMA user_version=6')
+            from test_exchange_storage import historical_fixture
+            historical_fixture(path,SQLiteExchangeStore._schema_v6,6)
             with SQLiteExchangeStore(path) as store:
                 self.assertTrue(store.settlements('exchange','deposit')[0]['eligible'])
                 self.prepare(store)

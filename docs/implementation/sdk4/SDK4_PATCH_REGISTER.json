@@ -97,14 +97,23 @@
         "commit": "b068dbfc4d697564923bf2184ee00cafee9f3a31"
       },
       "journal_component": {
-        "status": "QUALIFIED_PENDING_COMMIT_PUSH",
+        "status": "ACCEPTED_COMPONENT",
         "schema_version": 3,
         "source_and_installed_tests": 171,
         "boundary_operations": 100001,
         "evidence": [
           "SDK4_STORAGE_001_JOURNAL_SOURCE_QUALIFICATION.json",
           "SDK4_JOURNAL_CAPACITY_QUALIFICATION.json"
-        ]
+        ],
+        "commit": "b759f63e25415f3f9bd9a24097d067403469181f"
+      },
+      "bounded_holds": {
+        "status": "FOCUSED_QUALIFIED_PENDING_COMMIT_PUSH",
+        "schema_version": 11,
+        "focused_installed_tests": 49,
+        "retained_operations": 1000003,
+        "history_wide_hold_updates": "REPLACED_BY_DURABLE_EPOCH",
+        "evidence": "SDK4_FINANCIAL_HOLD_QUALIFICATION.json"
       }
     }
   ]

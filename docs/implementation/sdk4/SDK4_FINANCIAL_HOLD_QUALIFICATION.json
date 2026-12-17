@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "targeted existing-fixture schema/hold proof; no seeding, Core, full replay or VACUUM",
+  "expected_runtime": "5\u201330s; existing million-operation hold/migration behavior genuinely changed",
+  "owned_fixture": "/tmp/sdk4-storage-retained-tq0n3h15/exchange.sqlite",
+  "source_sha256": "397f3a5f494dc3be2f77621da60316fe2758d1b25fb96efc0b22d7d75ff545ea",
+  "from_schema": 11,
+  "to_schema": 11,
+  "financial_operations": 1000003,
+  "open_or_migration_seconds": 0.043128481003805064,
+  "large_migration_timing_claim": "No fresh10->11 timing when from_schema is11; initial attempt upgraded but its timing was not retained",
+  "hold_seconds": 0.01801946399791632,
+  "changed_rows": 2,
+  "original_history_record_counts_preserved": true,
+  "accounting_gate_bookkeeping_may_add_one": true,
+  "sampled_immutable_financial_details": "PRESERVED",
+  "readiness_does_not_clear_prior_holds": true,
+  "restart": "PASS",
+  "query_plan": [
+    "SEARCH ex_financial_ops USING INDEX ex_financial_held_epoch (instance=? AND alias=? AND reconciliation_epoch<?)"
+  ],
+  "process_peak_rss_kib": 26540,
+  "deferred": "Full live/resumable reconciliation remains unqualified; no new throughput/full-scan claim"
+}

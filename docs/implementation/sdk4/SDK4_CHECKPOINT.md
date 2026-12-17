@@ -935,3 +935,81 @@ bounded live monitor/settlement/accounting/reconciliation, durable work checkpoi
 remaining call-bound/UTXO review and full historical audit. Parent finding OPEN;
 SDK4.11 remains last accepted numbered phase65%/overall30.20%; SDK4.12–18 pending.
 No SDK5. Background helper exists but is not running; no active owned Core fixture.
+
+
+## Current bounded financial-hold work (not yet committed)
+
+Journal component committed/pushed b759f63e25415f3f9bd9a24097d067403469181f; HEAD/origin
+equality verified before this work. Parent storage finding still OPEN; accepted65%.
+
+Uncommitted schema11 removes history-wide financial row rewrites on accounting holds
+using a durable wallet epoch plus indexed per-operation epoch. Existing holds remain
+effective after READY/restart; only existing verified submitted/confirmed transitions
+release their specific operation. Eligibility loss holds its unique credit inside the
+existing settlement transaction. New point settlement lookup and indexed hold-exists
+replace two historical enumerations. Live monitor/settlement/accounting totals still
+need bounded resumable processing; this is not full correction closure.
+
+4 new epoch tests passed (durable/non-clearing holds, targeted revocation, operation-
+specific release and actual10->11 migration/failed-DDL rollback/evidence preservation).
+6 existing accounting and6 withdrawal tests passed. Old downgrade-by-table-truncation
+fixtures became invalid after the added column; replaced6/7/9 predecessor construction
+with exact old-schema fixtures, preserving original financial/delivery data rather
+than weakening strict schema validation. No production downgrade API introduced.
+
+Restricted wheel requalified with exact46 files,7 pins/494 RECORD/21 licenses and48
+FOCUSED installed tests (epoch/accounting/withdrawal/storage/replay/batch/fee).
+SDK4_STORAGE_001_FINANCIAL_HOLDS_PACKAGE_QUALIFICATION.json explicitly labels focused
+scope; full171 prior evidence is not claimed as a new full run. Packaging helper now
+supports nonempty disjoint --tests-pattern arguments per owner cadence.
+
+Next: reuse retained original schema10 large synthetic DB for targeted10->11 migration
+and prove constant-size hold writes/indexed lookup at1m financial records; do not
+reseed or redo replay/VACUUM. Record runtime rationale first. Inspect/audit then
+commit/push this coherent component before continuing durable live reconciliation.
+
+
+## Schema11 bounded-hold component qualified (latest)
+
+4 new financial-epoch tests,6 accounting and6 withdrawal source tests passed. Exact
+46-file restricted wheel passed48 FOCUSED installed tests covering epochs/accounting/
+withdrawal/storage/replay/batch/fees,7 pins/494 RECORD/21 licenses. No new full suite
+is claimed. Cheap baseline/Core check passed110 hashes and unchanged historical
+inputs/validators;3840 original evidence reused. Prior171 full source/wheel applies
+to prior journal commit, not claimed as a fresh full schema11 run.
+
+Retained million-operation fixture reused without seeding/replay/VACUUM:1000003
+financial records and all original history counts retained; wallet-wide hold required
+2 bookkeeping writes and persisted after READY/restart. Indexed lookup and sample
+immutable details verified. An initial probe assertion mistakenly rejected the newly
+created accounting-gate bookkeeping row; corrected fixture expectation recorded in
+SDK4_FINANCIAL_HOLD_TEST_FINDINGS.json. Original10->11 large upgrade occurred before
+that assertion; its timing was not retained and is NOT claimed. Rerun reports only
+warm schema11 opening. Actual10->11 migration/failed-DDL rollback with signed evidence
+was separately tested on exact small predecessor; no large migration rerun for timing.
+
+Schema11 changes preserve prior financial holds, add point settlement/hold lookup,
+and release only original Core-verified operation transitions. Full live monitor/
+settlement/accounting history processing remains pending and parent finding OPEN.
+Containing component awaits audited commit/push/equality, then continue durable
+bounded reconciliation/monitoring and remaining identified capacity guards.
+SDK4.11 last accepted numbered phase65%/overall30.20%; no SDK5, no active owned test.
+
+
+## Final schema11 safeguards/qualification (supersedes earlier48/four-test counts)
+
+Per-wallet hold metadata is now initialized for every wallet, retained against deletion
+and monotonic against rollback. Global constant-size counter checks fail closed on
+missing hold metadata; per-operation epochs are validated.5 focused new source tests
+PASS (includes missing/decreasing evidence),5 original foundation tests PASS2.606s.
+Final restricted wheel has46 files and49 FOCUSED installed financial/migration/replay/
+fee/batch tests PASS,7 pins/494 RECORD/21 license checks. No full suite rerun or claim.
+Reused million-operation hold proof rerun after these relevant guards:1000003 rows,
+2 bookkeeping writes, original history counts/details retained, READY/restart cannot
+clear prior holds. Only warm existing11 open timing reported, not a fresh10 migration.
+110 baseline/Core check passed; historical semantics unchanged/reused.
+
+All active tests completed. Audit/commit/push now; then continue durable bounded live
+monitor/settlement/accounting work. Next remaining helper restrictions include strict
+complete-UTXO overflow and configurable streamed backup capacity, without weakening
+Core ownership, MercaWeave recovery or financial authorization. Parent finding OPEN.

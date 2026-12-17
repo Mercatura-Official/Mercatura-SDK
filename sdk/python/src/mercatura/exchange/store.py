@@ -17,7 +17,7 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=10
+SCHEMA_VERSION=11
 
 
 @dataclass(frozen=True)
@@ -126,6 +126,8 @@ class ExchangeStore(Protocol):
     def storage_status(self):...
     def page(self,kind,instance,alias=None,*,after=None,limit=None):...
     def financial_operation(self,instance,operation):...
+    def financial_hold_exists(self,instance,alias):...
+    def settlement(self,instance,alias,txid,vout):...
     def close(self):...
 
 
@@ -176,13 +178,17 @@ class SQLiteExchangeStore:
     _schema_v9=_schema_v8+(
         'CREATE TABLE ex_storage_counts (name TEXT PRIMARY KEY, records INTEGER NOT NULL CHECK(records>=0))',
     )
-    _schema=_schema_v9+(
+    _schema_v10=_schema_v9+(
         "CREATE TABLE ex_event_sequence_guard (id INTEGER PRIMARY KEY CHECK(id=1), high_water INTEGER NOT NULL CHECK(high_water>=0), status TEXT NOT NULL CHECK(status IN ('READY','RECONCILIATION_REQUIRED')))",
         'CREATE TABLE ex_event_positions (sequence INTEGER PRIMARY KEY AUTOINCREMENT CHECK(sequence>0), event TEXT NOT NULL UNIQUE REFERENCES ex_deposit_events(id), instance TEXT NOT NULL REFERENCES ex_instances(id))',
         'CREATE TABLE ex_consumer_offsets (instance TEXT NOT NULL, consumer TEXT NOT NULL, cursor INTEGER NOT NULL CHECK(cursor>=0), digest TEXT NOT NULL, PRIMARY KEY(instance,consumer), FOREIGN KEY(instance,consumer) REFERENCES ex_event_consumers(instance,id))',
         'CREATE TABLE ex_replay_pending (instance TEXT NOT NULL, event TEXT NOT NULL REFERENCES ex_deposit_events(id), event_sequence INTEGER NOT NULL, deliveries INTEGER NOT NULL CHECK(deliveries>0), PRIMARY KEY(instance,event), UNIQUE(instance,event_sequence))',
     )
+    _schema=tuple(statement.replace(', PRIMARY KEY(instance,id)',', reconciliation_epoch INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(instance,id)') if statement.startswith('CREATE TABLE ex_financial_ops ') else statement for statement in _schema_v10)+(
+        "CREATE TABLE ex_wallet_financial_epochs (instance TEXT NOT NULL, alias TEXT NOT NULL, epoch INTEGER NOT NULL CHECK(epoch>=0 AND typeof(epoch)='integer'), PRIMARY KEY(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))",
+    )
     _indexes=(
+        "CREATE INDEX ex_financial_held_epoch ON ex_financial_ops(instance,alias,reconciliation_epoch,id) WHERE state IN ('PENDING','SETTLED')",
         'CREATE INDEX ex_event_sequence ON ex_event_positions(instance,sequence)',
         'CREATE INDEX ex_cursor_boundary ON ex_consumer_offsets(cursor)',
         'CREATE INDEX ex_consumer_cursor ON ex_consumer_offsets(instance,cursor)',
@@ -233,7 +239,7 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,9,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,9,10,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -275,7 +281,12 @@ class SQLiteExchangeStore:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v9}:raise CompatibilityError(5009)
                     for statement in self._schema[len(self._schema_v9):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==10:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v10}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v10):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
+                if 6<=version<=10:db.execute('ALTER TABLE ex_financial_ops ADD COLUMN reconciliation_epoch INTEGER NOT NULL DEFAULT 0')
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
                 actual=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
                 if actual!={statement.split()[2]:statement for statement in self._schema}:raise CompatibilityError(5009)
@@ -284,10 +295,12 @@ class SQLiteExchangeStore:
                     old=db.execute("SELECT sql FROM sqlite_master WHERE type='index' AND name=?",(name,)).fetchone()
                     if old is None:db.execute(statement)
                     elif old!=(statement,):raise CompatibilityError(5009)
+                previous_schemas={0:(),1:self._schema_v1,2:self._schema_v2,3:self._schema_v3,4:self._schema_v4,5:self._schema_v5,6:self._schema_v6,7:self._schema_v7,8:self._schema_v8,9:self._schema_v9,10:self._schema_v10,11:self._schema}
+                previous_names={statement.split()[2] for statement in previous_schemas[version]}
                 for statement in self._schema:
                     name=statement.split()[2]
                     if name=='ex_storage_counts':continue
-                    if version<9 or (version==9 and name in ('ex_event_sequence_guard','ex_event_positions','ex_consumer_offsets','ex_replay_pending')):
+                    if version<9 or (version<SCHEMA_VERSION and name not in previous_names):
                         db.execute('INSERT INTO ex_storage_counts VALUES (?,(SELECT count(*) FROM '+name+'))',(name,))
                     elif db.execute('SELECT 1 FROM ex_storage_counts WHERE name=?',(name,)).fetchone() is None:raise CompatibilityError(5009)
                     for action,delta in (('INSERT','+1'),('DELETE','-1')):
@@ -309,6 +322,21 @@ class SQLiteExchangeStore:
                     prior=db.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND name=?",(name,)).fetchone()
                     if prior is None:db.execute(sql)
                     elif prior!=(sql,):raise CompatibilityError(5009)
+                if version<11:db.execute('INSERT INTO ex_wallet_financial_epochs SELECT instance,alias,0 FROM ex_wallets')
+                financial_guards=(
+                    "CREATE TRIGGER ex_wallet_insert_financial_epoch AFTER INSERT ON ex_wallets BEGIN INSERT INTO ex_wallet_financial_epochs VALUES (NEW.instance,NEW.alias,0); END",
+                    "CREATE TRIGGER ex_financial_epoch_no_delete BEFORE DELETE ON ex_wallet_financial_epochs BEGIN SELECT RAISE(ABORT,'retained financial hold'); END",
+                    "CREATE TRIGGER ex_financial_epoch_monotonic BEFORE UPDATE OF epoch ON ex_wallet_financial_epochs WHEN NEW.epoch<OLD.epoch BEGIN SELECT RAISE(ABORT,'invalid financial hold'); END",
+                )
+                for sql in financial_guards:
+                    name=sql.split()[2]
+                    prior=db.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND name=?",(name,)).fetchone()
+                    if prior is None:db.execute(sql)
+                    elif prior!=(sql,):raise CompatibilityError(5009)
+                epoch_trigger="CREATE TRIGGER ex_financial_insert_epoch AFTER INSERT ON ex_financial_ops BEGIN UPDATE ex_financial_ops SET reconciliation_epoch=coalesce((SELECT epoch FROM ex_wallet_financial_epochs WHERE instance=NEW.instance AND alias=NEW.alias),0) WHERE instance=NEW.instance AND id=NEW.id; END"
+                prior=db.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND name='ex_financial_insert_epoch'").fetchone()
+                if prior is None:db.execute(epoch_trigger)
+                elif prior!=(epoch_trigger,):raise CompatibilityError(5009)
                 position_trigger='CREATE TRIGGER ex_event_position AFTER INSERT ON ex_deposit_events BEGIN INSERT INTO ex_event_positions(event,instance) VALUES (NEW.id,NEW.instance); END'
                 prior=db.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND name='ex_event_position'").fetchone()
                 if prior is None:db.execute(position_trigger)
@@ -393,9 +421,10 @@ class SQLiteExchangeStore:
     def _event_integrity(db):
         # Constant-size metadata and indexed boundary probes. Full historical mapping
         # validation belongs to the separately checkpointed audit, not every call.
-        counts=dict(db.execute("SELECT name,records FROM ex_storage_counts WHERE name IN ('ex_deposit_events','ex_event_positions','ex_event_consumers','ex_consumer_offsets')"))
-        if set(counts)!=set(('ex_deposit_events','ex_event_positions','ex_event_consumers','ex_consumer_offsets')):return False
+        counts=dict(db.execute("SELECT name,records FROM ex_storage_counts WHERE name IN ('ex_deposit_events','ex_event_positions','ex_event_consumers','ex_consumer_offsets','ex_wallets','ex_wallet_financial_epochs')"))
+        if set(counts)!=set(('ex_deposit_events','ex_event_positions','ex_event_consumers','ex_consumer_offsets','ex_wallets','ex_wallet_financial_epochs')):return False
         if counts.get('ex_deposit_events')!=counts.get('ex_event_positions') or counts.get('ex_event_consumers')!=counts.get('ex_consumer_offsets'):return False
+        if counts['ex_wallets']!=counts['ex_wallet_financial_epochs']:return False
         guard=db.execute('SELECT high_water,status FROM ex_event_sequence_guard WHERE id=1').fetchone()
         maximum=db.execute('SELECT coalesce(max(sequence),0) FROM ex_event_positions').fetchone()[0]
         minimum=db.execute('SELECT min(sequence) FROM ex_event_positions').fetchone()[0]
@@ -741,6 +770,8 @@ class SQLiteExchangeStore:
         if deposit is None or evaluation['units']!=deposit[1] or evaluation['coinbase']!=bool(deposit[2]):raise FinancialSafetyError(8009)
         old=db.execute('SELECT evaluation FROM ex_settlements WHERE instance=? AND genesis=? AND txid=? AND vout=?',(instance,genesis,txid,vout)).fetchone()
         payload=canonical(evaluation)
+        if not evaluation['eligible']:
+            db.execute("UPDATE ex_financial_ops SET state='RECONCILIATION_REQUIRED' WHERE instance=? AND id=(SELECT operation FROM ex_credit_requests WHERE instance=? AND genesis=? AND txid=? AND vout=?) AND state IN ('PENDING','SETTLED')",(instance,instance,genesis,txid,vout))
         if old and old[0]==payload:
             db.execute('UPDATE ex_settlements SET tip=? WHERE instance=? AND genesis=? AND txid=? AND vout=?',(tip,instance,genesis,txid,vout));return
         if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=self.policy.maximum_pending_events:raise ResourceError(9011)
@@ -778,9 +809,12 @@ class SQLiteExchangeStore:
 
     @staticmethod
     def _financial_row(db,instance,operation):
-        row=db.execute('SELECT id,alias,kind,details,state,receipt,txid,network_fee,customer_charge FROM ex_financial_ops WHERE instance=? AND id=?',(instance,operation)).fetchone()
+        row=db.execute('SELECT id,alias,kind,details,state,receipt,txid,network_fee,customer_charge,reconciliation_epoch FROM ex_financial_ops WHERE instance=? AND id=?',(instance,operation)).fetchone()
         if row is None:return None
-        return dict(operation_id=row[0],alias=row[1],kind=row[2],details=json.loads(row[3]),state=row[4],receipt=None if row[5] is None else json.loads(row[5]),txid=row[6],network_fee=row[7],customer_charge=row[8])
+        epoch=db.execute('SELECT epoch FROM ex_wallet_financial_epochs WHERE instance=? AND alias=?',(instance,row[1])).fetchone()
+        if epoch is None or type(row[9]) is not int or row[9]<0 or row[9]>epoch[0]:raise FinancialSafetyError(8011)
+        state='RECONCILIATION_REQUIRED' if epoch is not None and row[9]<epoch[0] and row[4] in ('PENDING','SETTLED') else row[4]
+        return dict(operation_id=row[0],alias=row[1],kind=row[2],details=json.loads(row[3]),state=state,receipt=None if row[5] is None else json.loads(row[5]),txid=row[6],network_fee=row[7],customer_charge=row[8])
 
     def financial_operations(self,instance,alias):
         with self._read() as db:
@@ -865,10 +899,29 @@ class SQLiteExchangeStore:
         if status not in ('READY','RECONCILIATION_REQUIRED'):raise ValidationError(4005)
         with self._atomic() as db:
             db.execute('INSERT INTO ex_accounting_gates VALUES (?,?,?,?) ON CONFLICT(instance,alias) DO UPDATE SET status=excluded.status,report=excluded.report',(instance,alias,status,payload))
-            if status!='READY':db.execute("UPDATE ex_financial_ops SET state='RECONCILIATION_REQUIRED' WHERE instance=? AND alias=? AND state IN ('PENDING','SETTLED')",(instance,alias))
-            # Previously credited funds are never assumed recoverable after eligibility loss.
-            for row in db.execute("SELECT f.id,f.details,s.evaluation FROM ex_financial_ops f JOIN ex_credit_requests c ON f.instance=c.instance AND f.id=c.operation JOIN ex_settlements s ON c.instance=s.instance AND c.genesis=s.genesis AND c.txid=s.txid AND c.vout=s.vout WHERE f.instance=? AND f.alias=? AND f.state!='REVERSED'",(instance,alias)).fetchall():
-                if not json.loads(row[2])['eligible']:db.execute("UPDATE ex_financial_ops SET state='RECONCILIATION_REQUIRED' WHERE instance=? AND id=?",(instance,row[0]))
+            if status!='READY':
+                # A durable range barrier preserves existing per-operation holds
+                # without rewriting all historical operation rows in this transaction.
+                db.execute('INSERT INTO ex_wallet_financial_epochs VALUES (?,?,1) ON CONFLICT(instance,alias) DO UPDATE SET epoch=epoch+1',(instance,alias))
+
+    def financial_hold_exists(self,instance,alias):
+        with self._read() as db:
+            if db.execute("SELECT 1 FROM ex_financial_ops WHERE instance=? AND alias=? AND state='RECONCILIATION_REQUIRED' LIMIT 1",(instance,alias)).fetchone():return True
+            epoch=db.execute('SELECT epoch FROM ex_wallet_financial_epochs WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            return bool(epoch and db.execute("SELECT 1 FROM ex_financial_ops WHERE instance=? AND alias=? AND reconciliation_epoch<? AND state IN ('PENDING','SETTLED') LIMIT 1",(instance,alias,epoch[0])).fetchone())
+
+    @staticmethod
+    def _release_financial_epoch(db,instance,operation):
+        # Called only alongside the existing verified submitted/confirmed transition.
+        db.execute('UPDATE ex_financial_ops SET reconciliation_epoch=coalesce((SELECT epoch FROM ex_wallet_financial_epochs e WHERE e.instance=ex_financial_ops.instance AND e.alias=ex_financial_ops.alias),0) WHERE instance=? AND id=?',(instance,operation))
+
+    def settlement(self,instance,alias,txid,vout):
+        with self._read() as db:
+            row=db.execute('SELECT s.evaluation,s.tip FROM ex_settlements s JOIN ex_deposits d ON s.genesis=d.genesis AND s.txid=d.txid AND s.vout=d.vout WHERE s.instance=? AND d.instance=? AND d.alias=? AND s.txid=? AND s.vout=?',(instance,instance,alias,txid,vout)).fetchone()
+            if row is None:return None
+            value=dict(**json.loads(row[0]),observed_tip=row[1])
+            if db.execute('SELECT status FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()!=('READY',):value.update(state='SUSPENDED',eligible=False)
+            return value
 
     def subscribe_accounting(self,instance,consumer):
         identifier(consumer)
@@ -1004,6 +1057,7 @@ class SQLiteExchangeStore:
             self._withdrawal_history(db,instance,claim.operation_id,row['state'],current)
             if current in ('SUBMITTED','CONFIRMED'):
                 db.execute("UPDATE ex_financial_ops SET txid=?,network_fee=?,state=? WHERE instance=? AND id=?",(updates.get('txid',row['txid']),updates.get('fee',row['fee']),'SETTLED' if current=='CONFIRMED' else 'PENDING',instance,claim.operation_id))
+                self._release_financial_epoch(db,instance,claim.operation_id)
             if current=='CONFIRMED':db.execute('UPDATE ex_withdrawals SET reserved_units=0 WHERE instance=? AND operation=?',(instance,claim.operation_id))
             self._sync_batch_members(db,instance,claim.operation_id,current)
             return self._withdrawal_row(db,instance,claim.operation_id)
@@ -1177,6 +1231,7 @@ class SQLiteExchangeStore:
             self._withdrawal_history(db,instance,operation,before['state'],state)
             if state in ('SUBMITTED','CONFIRMED'):
                 db.execute('UPDATE ex_financial_ops SET state=?,txid=?,network_fee=? WHERE instance=? AND id=?',('SETTLED' if state=='CONFIRMED' else 'PENDING',row['txid'],shares[operation].units,instance,operation))
+                self._release_financial_epoch(db,instance,operation)
             else:db.execute("UPDATE ex_financial_ops SET state='RECONCILIATION_REQUIRED' WHERE instance=? AND id=?",(instance,operation))
 
     def close(self):

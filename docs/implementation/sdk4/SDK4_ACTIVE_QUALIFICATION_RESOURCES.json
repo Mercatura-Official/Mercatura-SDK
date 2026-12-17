@@ -32,6 +32,14 @@
       "owned_database": "/tmp/sdk4-journal-capacity-ynp11ia1/journal.sqlite",
       "report": "SDK4_JOURNAL_CAPACITY_QUALIFICATION.json",
       "scope": "Synthetic journal only; final PREPARED claim intentionally retained; no Core submission"
+    },
+    {
+      "script": "scripts/sdk4_financial_hold_qualify.py",
+      "status": "COMPLETED_PASS",
+      "owned_database": "/tmp/sdk4-storage-retained-tq0n3h15/exchange.sqlite",
+      "schema_version": 11,
+      "scope": "original retained synthetic history preserved; deliberate logical wallet hold remains",
+      "report": "SDK4_FINANCIAL_HOLD_QUALIFICATION.json"
     }
   ]
 }

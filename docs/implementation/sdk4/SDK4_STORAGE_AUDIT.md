@@ -75,10 +75,11 @@ snapshot. Concurrent earlier-key inserts/observation updates require durable rev
 or dirty-record handling, not optimistic assumptions. Require safe restart, old-work
 fairness and no false READY during incomplete work.
 
-suspend_settlements and record_accounting_report still enumerate historical rows;
-move gate closure first and process financial consequences in bounded transactions.
-Consumer registration currently rewinds all events; replace with durable per-consumer
-replay positions and at-least-once stable event IDs. Queue and outbox budget checks
+suspend_settlements still enumerates history and needs bounded resumable consequences.
+record_accounting_report enumeration is replaced by schema11 wallet hold barriers and
+point credit-eligibility consequences; focused component qualification recorded separately.
+Consumer rewind/full-history delivery scan RESOLVED in b068dbf: durable per-consumer
+positions and stable sequences qualified against1m events and large VACUUM. Queue and outbox budget checks
 must avoid repeated lifetime scans. All these remain OPEN, even if storage-only
 million-record pages pass. Core polling and financial-path capacity must be qualified
 separately before SDK4.17/18 acceptance.
@@ -104,7 +105,7 @@ This does not claim horizontal scaling or unlimited SQLite write concurrency.
 
 ## Additional shared SDK3 storage dependency found during continuation
 
-SubmissionJournal still enforces100000 operations and262144 pages in
+Historical observation, RESOLVED component b759f63: SubmissionJournal enforced100000 operations and262144 pages in
 sdk/python/src/mercatura/transactions/journal.py. SQLiteEventStore composes that
 private storage, so the page cap also affects retained SDK3 event streams. Journal
 prepare counts all historical operations before each new operation and scans wallet
@@ -138,3 +139,12 @@ listunspent exposes maximumCount; this is supported RPC behavior, not a Core-cha
 request. Preserve exact Core validation, maturity/locks/reservations and honest
 estimated group counts. This is a remaining operational capacity review, not evidence
 of an existing unbounded listunspent response download.
+
+
+Local backup resource policy review remains: LocalBackupVerifier streams bounded1MiB
+chunks, but its configurable byte budget has an absolute1GiB upper bound. Preserve
+the default256MiB operational budget and all private-file/header/stability/hash checks;
+allow explicitly provisioned larger byte budgets rather than silently blocking growth.
+The existing streaming algorithm does not require a new multi-gigabyte benchmark
+merely to change validation of the configured maximum. Full Core restore/readiness
+claims remain separately qualified, never inferred from a file hash.

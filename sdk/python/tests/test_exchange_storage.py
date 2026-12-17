@@ -3,6 +3,7 @@
 from dataclasses import replace
 from pathlib import Path
 import sqlite3
+import os
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,38 @@ def initialize(store):
     store.bind_instance(identity)
     store.bind_node('exchange','node',dict(scope=network_scope(identity.network),host='127.0.0.1',port=12345,scheme='http',wallet=None))
     store.bind_wallet('exchange','wallet','node','wallet','synthetic-public-anchor',('deposit','hot'),'online_signer')
+
+
+def historical_fixture(path,schema,version):
+    """Build an exact older-schema synthetic fixture; never a downgrade API.
+
+    Deleting only appended tables is insufficient after a column migration. Copy
+    the bounded unit fixture's original columns and preserve effective legacy holds.
+    """
+    path=Path(path);target=path.with_name(path.name+'.historical')
+    names={statement.split()[2] for statement in schema}
+    with sqlite3.connect(path) as source,sqlite3.connect(target) as old:
+        for statement in schema:old.execute(statement)
+        for statement in schema:
+            name=statement.split()[2]
+            if name=='ex_storage_counts':continue
+            columns=[row[1] for row in old.execute('PRAGMA table_info('+name+')')]
+            rows=source.execute('SELECT '+','.join(columns)+' FROM '+name).fetchall()
+            if name=='ex_financial_ops':
+                epochs=dict(source.execute("SELECT alias,epoch FROM ex_wallet_financial_epochs"))
+                positions=dict(source.execute('SELECT id,reconciliation_epoch FROM ex_financial_ops'))
+                updated=[]
+                for row in rows:
+                    value=list(row)
+                    if value[columns.index('state')] in ('PENDING','SETTLED') and positions[value[columns.index('id')]]<epochs.get(value[columns.index('alias')],0):value[columns.index('state')]='RECONCILIATION_REQUIRED'
+                    updated.append(tuple(value))
+                rows=updated
+            if rows:old.executemany('INSERT INTO '+name+' VALUES ('+','.join('?' for _ in columns)+')',rows)
+        if 'ex_storage_counts' in names:
+            for name in names-set(('ex_storage_counts',)):old.execute('INSERT INTO ex_storage_counts VALUES (?,(SELECT count(*) FROM '+name+'))',(name,))
+        old.execute('PRAGMA application_id='+str(source.execute('PRAGMA application_id').fetchone()[0]))
+        old.execute('PRAGMA user_version='+str(version))
+    target.chmod(0o600);os.replace(target,path)
 
 
 class StorageTests(unittest.TestCase):

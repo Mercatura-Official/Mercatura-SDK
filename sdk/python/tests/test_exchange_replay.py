@@ -195,12 +195,8 @@ s.acknowledge_accounting('exchange','ledger',sys.argv[2])
                 prefix=store._db.execute('SELECT sequence,event FROM ex_event_positions ORDER BY sequence').fetchall()
                 # Recreate the exact version9 predecessor; retained old delivery rows
                 # represent an acknowledgement plus an interrupted at-least-once read.
-                with store._atomic() as db:
-                    db.execute('DROP TRIGGER ex_event_position')
-                    for statement in reversed(SQLiteExchangeStore._schema[len(SQLiteExchangeStore._schema_v9):]):
-                        name=statement.split()[2];db.execute('DROP TABLE '+name)
-                        db.execute('DELETE FROM ex_storage_counts WHERE name=?',(name,))
-                    db.execute('DROP INDEX ex_delivery_pending');db.execute('PRAGMA user_version=9')
+            from test_exchange_storage import historical_fixture
+            historical_fixture(path,SQLiteExchangeStore._schema_v9,9)
             with SQLiteExchangeStore(path) as store:
                 self.assertEqual(store._db.execute('SELECT sequence,event FROM ex_event_positions ORDER BY sequence').fetchall(),prefix)
                 pending=store.accounting_events('exchange','ledger')

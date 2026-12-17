@@ -121,9 +121,8 @@ class ExchangeBatchTests(unittest.TestCase):
                 with self.assertRaises(FinancialSafetyError):store.bind_batch_policy('exchange',dict(interval=30))
                 for operation in digests:store.enqueue_batch('exchange',operation,1 if operation.endswith('1') else 0)
                 self.assertEqual(store.queued_batches('exchange','deposit')[0]['operation_id'],'withdraw-1')
-            with sqlite3.connect(path) as db:
-                for statement in reversed(SQLiteExchangeStore._schema[len(SQLiteExchangeStore._schema_v7):]):db.execute('DROP TABLE '+statement.split()[2])
-                db.execute('PRAGMA user_version=7')
+            from test_exchange_storage import historical_fixture
+            historical_fixture(path,SQLiteExchangeStore._schema_v7,7)
             with SQLiteExchangeStore(path) as store:self.assertEqual(store.withdrawal('exchange','withdraw-0')['state'],'AUTHORIZED')
 
     def test_separate_byte_weight_limits_and_audited_policy_revision(self):

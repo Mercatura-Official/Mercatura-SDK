@@ -99,7 +99,7 @@ class WithdrawalService:
             if self.registry.journal.has_unresolved():raise FinancialSafetyError(8008)
             if alias!=self.accounting.alias:raise CompatibilityError(5001)
             self.accounting.require_ready()
-            if any(op['state']=='RECONCILIATION_REQUIRED' for op in self.store.financial_operations(self.instance,alias)):raise FinancialSafetyError(8011)
+            if self.store.financial_hold_exists(self.instance,alias):raise FinancialSafetyError(8011)
             if 'members' in row['approved'] and row.get('operation_id') is not None:
                 members=self.store.verify_batch_membership(self.instance,row['operation_id'],row['approved'])
                 if any(m['state']!='BATCHED' for m in members):raise FinancialSafetyError(8009)

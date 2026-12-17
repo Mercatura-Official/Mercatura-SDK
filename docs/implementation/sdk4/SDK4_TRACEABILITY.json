@@ -2874,13 +2874,30 @@
     },
     "qualification_cadence": "SDK4_QUALIFICATION_CADENCE.md",
     "journal_component": {
-      "status": "QUALIFIED_PENDING_COMMIT_PUSH",
+      "status": "ACCEPTED_COMPONENT",
       "schema_version": 3,
       "boundary": 100001,
       "global_recovery_hold": "PRESERVED",
       "unresolved_hold": "PRESERVED",
       "one_time_claims": "PRESERVED",
-      "source_installed": 171
+      "source_installed": 171,
+      "commit": "b759f63e25415f3f9bd9a24097d067403469181f"
+    },
+    "bounded_financial_holds": {
+      "status": "FOCUSED_QUALIFIED_PENDING_COMMIT_PUSH",
+      "schema_version": 11,
+      "point_settlement_lookup": true,
+      "indexed_hold_exists": true,
+      "old_holds_survive_ready_and_restart": true,
+      "individual_release": "only original verified presence transitions",
+      "full_reconciliation": "STILL_PENDING",
+      "evidence": [
+        "SDK4_FINANCIAL_HOLD_QUALIFICATION.json",
+        "SDK4_STORAGE_001_FINANCIAL_HOLDS_PACKAGE_QUALIFICATION.json"
+      ],
+      "focused_installed_tests": 49,
+      "focused_new_tests": 5,
+      "hold_metadata": "retained per-wallet, monotonic and missing evidence fails closed"
     }
   }
 }

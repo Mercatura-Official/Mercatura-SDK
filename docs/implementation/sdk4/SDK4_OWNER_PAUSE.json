@@ -1,0 +1,47 @@
+{
+  "status": "PAUSED_BY_OWNER",
+  "instruction": "Stop after SDK4.14; supersedes autonomous continuation. No further SDK4.15/16 implementation or qualification without renewed owner authorization.",
+  "requested_stop_boundary": "SDK4.14",
+  "sdk4_14": {
+    "implementation_commit": "9e9d97daa476b1ade22cd72fa35640589b5c8654",
+    "acceptance_commit": "7c2fca2bbd870efa8b4f8127f7be903f7c4c5fd5",
+    "source_tests": 238,
+    "focused_installed_tests": 27,
+    "wheel_files": 50,
+    "historical_checks": 3840,
+    "baseline_hashes": 110,
+    "sdk3_snapshot_files": 139,
+    "actual_process_exit_cases": 10,
+    "live_core_recovery_seconds": 95.12848775100429,
+    "original_weighted_sdk4": 82,
+    "original_weighted_overall_sdk": 31.56,
+    "provisional_revised_weighted_overall_sdk": 36.4
+  },
+  "already_completed_before_stop": {
+    "phase": "SDK4.15",
+    "implementation_commit": "64df3ce47604fb187b7527ace86fe86cef25641c",
+    "acceptance_commit": "5ef5e971cacdfe06591ca90d9f9c3a8ae4669360",
+    "source_tests": 245,
+    "focused_installed_tests": 46,
+    "wheel_files": 51,
+    "original_weighted_sdk4": 87,
+    "original_weighted_overall_sdk": 31.96,
+    "history_preserved": true
+  },
+  "partial_work": {
+    "phase": "SDK4.16",
+    "status": "UNACCEPTED_PAUSED",
+    "files": 16,
+    "storage": "LOCAL_GIT_STASH_ONLY",
+    "stash_commit": "326a2635704b3efda7c9dd65fb884532e52b17b6",
+    "remote_publication": false,
+    "note": "Documentation/examples/API inventory generated before stop; not fully qualified; preserved without further implementation"
+  },
+  "outstanding": [
+    "SDK4-STORAGE-001 OPEN: mandatory bounded live-history/deposit monitoring, settlement and complete Core-backed accounting/reconciliation/UTXO qualification by SDK4.17",
+    "SDK3-BUILD-001 MEDIUM mitigated under restricted-build conditions; not permanently resolved",
+    "Core coinbase100/101 wallet-policy maintenance deferred; future change requires joint compatibility audit"
+  ],
+  "continuation": "Only upon renewed owner authorization: do not restart SDK4.15, whose qualified implementation/evidence is already synchronized. Review preserved unaccepted SDK4.16 documentation stash against current HEAD, then resume from its first unfinished requirement. Do not apply/drop stash automatically, close storage finding early, modify Core or begin SDK5.",
+  "owned_background_jobs": "No active owned qualification/Core jobs; all completed evidence recovered"
+}

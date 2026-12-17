@@ -1350,3 +1350,15 @@ quickstart/Core install/Python install/API/troubleshooting/listing gaps, ensure
 role-specific MercaWeave in every integration guide and safe runnable examples.
 STORAGE001 stays OPEN;17 must complete bounded live histories/settlement/Core
 accounting and integrated qualification. No speculative backend/archive/SDK5.
+
+
+## Owner stop instruction — autonomous execution suspended
+
+Latest owner instruction requests stop after14 and overrides continuation.14 was
+already accepted7c2fca2;15 had also completed64df3ce/5ef5e97 before that instruction
+arrived. Owner informed explicitly; published history preserved. No further development.
+Partial16 documentation(16 files) saved locally in git stash
+326a2635704b3efda7c9dd65fb884532e52b17b6, unaccepted/unpublished.
+See SDK4_OWNER_PAUSE.json and rewritten SDK4_RESUME.md. STORAGE001 remains OPEN by17;
+BUILD001 restricted MEDIUM and deferred Core100/101 review preserved. No active
+owned Core/test jobs. Pause/checkpoint changes only; no more implementation or tests.

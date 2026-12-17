@@ -112,6 +112,13 @@
       "live_core_cases": 4,
       "source_evidence": "SDK4_12_QUALIFICATION.json",
       "commit": "d273f4796e8668963dc1eda2241c1735e3b0be1f"
+    },
+    {
+      "feature": "Explicit hot/cold treasury and offline Core PSBT public handoff",
+      "status": "QUALIFIED_ACCEPTED_SDK4.13",
+      "commit": "7924baa6779533701ed2b35f549d49fee7731c32",
+      "evidence": "SDK4_13_QUALIFICATION.json",
+      "physical_airgap_certification": false
     }
   ]
 }

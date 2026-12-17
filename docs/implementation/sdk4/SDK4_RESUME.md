@@ -64,3 +64,15 @@ overall31.00%. Current accepted12=70%,30.60% until mandatory sync.
 No owned live Core fixture active. Storage001 stays OPEN; bounded monitoring,
 settlement and live accounting mandatory by17, independent14 implementation next.
 No old capacity benchmarks repeated; no Core/dependency changes or SDK5.
+
+
+## SDK4.13 accepted and synchronized
+
+Implementation7924baa6779533701ed2b35f549d49fee7731c32 pushed; HEAD/origin main
+equality verified.13 ACCEPTED75%, overall31.00%. Source233 accumulated +13final
+focused; fresh installed31; exact49 wheel files;3 live Core treasury workflows PASS.
+STORAGE001 remains OPEN, required by17; BUILD001 restricted-build MEDIUM retained.
+Immediately beginning14: audit existing reorg/cursor/hold primitives, add explicit
+operator recovery orchestration and process-interruption qualification at required
+boundaries. Mandatory complete3840-check historical suite due14. No active owned
+Core/tests, no unrelated resources touched, no SDK5.

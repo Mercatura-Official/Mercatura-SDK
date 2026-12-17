@@ -202,20 +202,21 @@
       "id": "SDK4.13",
       "title": "Hot and cold wallet management",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
       "evidence": [
         "SDK4_13_QUALIFICATION.json",
         "SDK4_13_LIVE_TREASURY_QUALIFICATION.json",
         "SDK4_13_FOCUSED_PACKAGE_QUALIFICATION.json",
         "docs/exchange/TREASURY.md"
-      ]
+      ],
+      "commit": "7924baa6779533701ed2b35f549d49fee7731c32"
     },
     {
       "id": "SDK4.14",
       "title": "Reorganizations and failure recovery",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "AUDIT_IN_PROGRESS",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
     },
     {
@@ -2380,79 +2381,79 @@
     {
       "id": "SDK4.13.A",
       "source_line": 674,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {
       "id": "SDK4.13.B",
       "source_line": 676,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {
       "id": "SDK4.13.C",
       "source_line": 678,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {
       "id": "SDK4.13.D",
       "source_line": 680,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {
       "id": "SDK4.13.E",
       "source_line": 682,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {
       "id": "SDK4.13.F",
       "source_line": 684,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {
       "id": "SDK4.13.G",
       "source_line": 686,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {
       "id": "SDK4.13.H",
       "source_line": 688,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {
       "id": "SDK4.13.I",
       "source_line": 690,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {
       "id": "SDK4.13.J",
       "source_line": 692,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {
       "id": "SDK4.13.K",
       "source_line": 694,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {
       "id": "SDK4.13.L",
       "source_line": 696,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {
       "id": "SDK4.13.M",
       "source_line": 698,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_13_QUALIFICATION.json"
     },
     {

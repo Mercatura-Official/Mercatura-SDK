@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "phase": "SDK4.13",
-  "status": "QUALIFIED_PENDING_COMMIT_AND_SYNC",
+  "status": "ACCEPTED",
   "schema": 14,
   "source_qualification": {
     "accumulated_run_tests": 233,
@@ -75,5 +75,9 @@
     "sdk/python/src/mercatura/exchange/store.py": "72f778c69cb8b9a97130e0b5ffd8d6182deabe62eadc90c77012b22d72af28a0",
     "sdk/python/src/mercatura/exchange/reconciliation.py": "b51a512c3686804117dc7140197ad208735dfe841de8f6224896d59b8c635b4a",
     "sdk/python/src/mercatura/exchange/accounting.py": "8b15926d9ffbe2d62928d29c7eae7e44f414ce7bc9b0076bf75293ba8a694737"
-  }
+  },
+  "implementation_commit": "7924baa6779533701ed2b35f549d49fee7731c32",
+  "authoritative_synchronization": "VERIFIED_HEAD_EQUALS_ORIGIN_MAIN",
+  "accepted_sdk4_percent": 75,
+  "overall_sdk_percent": 31.0
 }

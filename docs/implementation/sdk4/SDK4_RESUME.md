@@ -1,54 +1,48 @@
-# Current SDK4 resume checkpoint
+# Current SDK4 resume state
 
-Last accepted numbered phase13; SDK4=75%, overallSDK=31.00%.
-Implementation7924baa6779533701ed2b35f549d49fee7731c32; acceptance1064799c51098d92729955972cf83271509ec624, both pushed to authorized origin/main.
-SDK4-RESCAN-0019267ddf separately qualified/pushed. SDK4.12 acceptedabe8782.
+Last accepted14 implementation9e9d97daa476b1ade22cd72fa35640589b5c8654;
+acceptance7c2fca2bbd870efa8b4f8127f7be903f7c4c5fd5, pushed/equality verified.
+SDK4=82%, overall31.56%.13 accepted7924baa/1064799;12 d273f47/abe8782.
+SDK4-RESCAN-001 independent9267ddf pushed; no financial mutation retries.
 
-SDK4.14 implementation complete; collected focused3 tests/10 actual abrupt process
-boundaries PASS, fresh installed27 tests/exact50 files PASS; full historical3840
-checks/16 suites PASS. Actual Core live recovery95.129s PASS: process exits73 after
-one completed Core send but before local advancement; original submission evidence
-retained, explicit reconciliation-only claim recovery, stale claim rejected, no
-rebroadcast, invalidate/reconsider hold and original confirmation, exact accounting.
-Read SDK4_14_QUALIFICATION.json and live/historical/package reports.
-Accumulated source gate is running/recently completed; recover session92225 and
-/tmp/sdk414-source-gate.log before any repetition. Then final diff/trace/checkpoint,
-commit14, push/equality verify, mark14 accepted82%/31.56%, immediately implement15.
-New files recovery.py, test_exchange_recovery.py, scripts/sdk4_recovery_qualify.py,
-docs/exchange/RECOVERY.md. Store recovery_page uses existing indexed keyset/point
-joins; schema14 unchanged; wheel allowlist reviewed50. No SDK5.
+SDK4.15 implementation done, final qualification underway. New monitoring.py:
+bounded sanitized sync/async metrics/fixed alerts, single inflight work, close/drain;
+ExecutionControl durable emergency suspension/generation-safe explicit resume.
+Schema15 adds current controls/immutable administrative actions; atomic14 migration
+and existing older paths preserve all financial/event IDs. Checks at common claims,
+reservations and submission preparation, normal funding/signing and treasury paths.
+In-flight original submission completion/reconciliation stays writable.
+Focused7 source PASS4.924s; fresh installed46/exact51-file wheel PASS;7pins494
+RECORD21licenses retained. Actual Core one-block native/MercaWeave readiness, empty
+liquidity alert, emergency rejection and explicit resume PASS; zero transfers.
+Collect accumulated source session80459 and /tmp/sdk415-source-gate.log before
+repeat. Other sessions11290/46031 complete; no active owned Core fixture.
+Initial constructor trigger-list typo fixed before tests; interrupted stalled sandbox
+async test68278 not passed. Bounded final test passed with normal event-loop support.
+Read SDK4_15_QUALIFICATION.json, inspect diff, finish checkpoint/trace/commit/push,
+then accept15=87%/31.96% and immediately begin16 documentation.
 
-SDK4-STORAGE-001 remains OPEN. Mandatory by17: bounded normalized live Core wallet
-history/deposit monitoring, bounded settlement and full Core accounting integration,
-complete resumable audit and truthful bounded UTXO candidates/readiness. Independent
-phases may continue under owner approval. No arbitrary default lifetime row ceilings;
-unchanged capacity evidence7,000,157 linked foundation rows and1,000,003 deliveries
-remains valid. Do not rerun million-row fixtures without material invalidation.
-Retain-all archival disposition; no archive/backend expansion.
+14 qualification:238 source,27 focused installed/50-files,3840 historical16suites,
+actual live process exit after one successful Core send but before local advance;
+original mempool/reorg reconciliation and exact accounting PASS95.129s. Ten actual
+process/SQLite exits cover recognition/ack/reservation/fund/sign/evidence/IPC failures.
 
-Other retained restrictions: SDK3-BUILD-001 MEDIUM restricted build, no dependency
-changes/public distribution; default transaction bytes400000 distinct from Core
-weight/cost; confirmed101012byte evidence retained44a2deb. Default ordinary exchange
-settlement24; consensus coinbase100 vs wallet101 unchanged/deferred Core audit.
-All integration guides require role-specific MercaWeave explanations.
+STORAGE001 remains OPEN, mandatory by17: normalized bounded live history/deposit
+monitoring, bounded settlement and full Core accounting, complete resumable audit,
+truthful bounded UTXO candidate/readiness. Owner permits independent phases now.
+Do not repeat unchanged7,000,157 linked foundation record or1,000,003 delivery
+benchmarks. Retain-all archival; no archive/backend expansion. Resources/evidence
+registered in SDK4_ACTIVE_QUALIFICATION_RESOURCES.json.
 
-No active owned live Core fixture; supervisor66801 completed PASS and owned resources
-cleaned. Historical session25546 and focused29676 complete; package77115 complete.
-Collect source92225. Active resource register contains durable paths/PIDs/results.
-Pinned Core/binaries and historical artifacts unchanged. Proceed15–18; comprehensive
-source/fresh-wheel/coverage/storage closure17; mandatory full historical14/17/18.
-Do not stop at intermediate phase; no Core edits/dependencies/mirrors/releases/SDK5.
+Preserve BUILD001 MEDIUM restricted offline builder, exact inventory/provenance,
+zero runtime dependencies;400000-byte correction44a2deb/confirmed101012 bytes;
+24-confirmation ordinary settlement, consensus100/wallet101 deferred Core review;
+role-specific MercaWeave explanations in every integration guide. Core1.0.4 pinned
+a2e485bfa85c621a9dbace3e6a587544ac3fafdd and110 historical hashes unchanged.
+Full historical rerun14 passed; due17/18. Comprehensive source/fresh-wheel and
+coverage/storage closure17; final inventory/compatibility/audit18. No Core edits,
+new dependencies, mirrors, releases or SDK5. Continue without routine approvals.
 
-Final accumulated gate238 PASS147.675s, historical139-file SDK3 snapshot and
-110 baseline hashes/pinned Core PASS. All14 numbered qualification collected;
-final audited implementation commit/push pending, then accept82%,31.56%.
-
-
-Latest accepted14 implementation9e9d97daa476b1ade22cd72fa35640589b5c8654
-pushed; HEAD/origin main equality verified. SDK4=82%, overall31.56%.
-All238 source/27 focused installed,50-file wheel,3840 historical checks PASS.
-Actual Core process crash/reorg95.129s PASS;10 local process/SQLite scenarios PASS.
-No active owned test/Core jobs. Immediately begin15 operational monitoring/security:
-bounded sanitized metrics/alerts, persistent emergency execution barrier, explicit
-shutdown/restart and least-privilege documentation. No new hosted service/dependency.
-STORAGE001 still OPEN by17; preserve all existing capacity and integrity evidence.
+Final15 accumulated245 PASS131.436s;110 historical hashes,139-file SDK3 snapshot
+and pinned Core integrity PASS. All15 gates collected, final commit/sync pending.
+No active owned tests/Core. After push/equality accept87%,31.96%; begin16.

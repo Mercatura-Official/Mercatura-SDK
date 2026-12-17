@@ -99,6 +99,7 @@ class WithdrawalService:
         if alias!=self.accounting.alias:raise CompatibilityError(5001)
         if not spending:self.accounting.monitor._accounting()
         if spending:
+            self.store.require_execution_enabled(self.instance)
             if self.registry.journal.has_unresolved():raise FinancialSafetyError(8008)
             if alias!=self.accounting.alias:raise CompatibilityError(5001)
             self.accounting.require_ready()

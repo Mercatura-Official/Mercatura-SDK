@@ -231,8 +231,14 @@
       "id": "SDK4.15",
       "title": "Operational monitoring and security",
       "weight": 5,
-      "status": "AUDIT_IN_PROGRESS",
-      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
+      "evidence": [
+        "SDK4_15_QUALIFICATION.json",
+        "SDK4_15_LIVE_MONITORING_QUALIFICATION.json",
+        "SDK4_15_FOCUSED_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/SECURITY_OPERATIONS.md"
+      ]
     },
     {
       "id": "SDK4.16",
@@ -2563,82 +2569,98 @@
     {
       "id": "SDK4.15.A",
       "source_line": 767,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.B",
       "source_line": 769,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.C",
       "source_line": 771,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.D",
       "source_line": 773,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.E",
       "source_line": 775,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.F",
       "source_line": 777,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.G",
       "source_line": 779,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.H",
       "source_line": 781,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.I",
       "source_line": 783,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.J",
       "source_line": 785,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.K",
       "source_line": 787,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.L",
       "source_line": 789,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.M",
       "source_line": 791,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.N",
       "source_line": 793,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.O",
       "source_line": 795,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.15.P",
       "source_line": 797,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_15_QUALIFICATION.json"
     },
     {
       "id": "SDK4.16.A",

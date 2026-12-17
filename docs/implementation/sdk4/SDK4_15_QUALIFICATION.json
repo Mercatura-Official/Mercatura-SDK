@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "phase": "SDK4.15",
+  "status": "QUALIFIED_PENDING_SYNC",
+  "schema": 15,
+  "source_qualification": {
+    "focused_tests": 7,
+    "focused_seconds": 4.924,
+    "log": "/tmp/sdk415-focused-final.log",
+    "accumulated_log": "/tmp/sdk415-source-gate.log",
+    "accumulated_tests": 245,
+    "accumulated_seconds": 131.436,
+    "status": "PASS",
+    "historical_baseline_hashes": 110,
+    "sdk3_snapshot_files": 139,
+    "pinned_core_integrity": "PASS"
+  },
+  "installed_qualification": {
+    "status": "PASS",
+    "tests": 46,
+    "inventory": 51,
+    "scope": "FOCUSED",
+    "evidence": "SDK4_15_FOCUSED_PACKAGE_QUALIFICATION.json",
+    "runtime_dependencies": [],
+    "pins": 7,
+    "record_digests": 494,
+    "licenses": 21
+  },
+  "live_core": {
+    "status": "PASS",
+    "evidence": "SDK4_15_LIVE_MONITORING_QUALIFICATION.json",
+    "scope": "One-block actual Core operational/empty liquidity/recovery and emergency authorization prerequisite; zero transfers",
+    "unchanged_live_financial_evidence": "SDK4.14 actual interrupted submission/reorganization and SDK4.13 treasury; no repeated mature chain"
+  },
+  "requirements": {
+    "A": "Qualified Core identity/connectivity/synchronization observation",
+    "B": "Wallet health and deposit monitor readiness metrics",
+    "C": "Durable event checkpoint observation age and configurable stale threshold",
+    "D": "Bounded indexed pending/held samples, counts explicitly lower-bound when truncated",
+    "E": "Qualified optional hot liquidity monitor; no replenishment automation",
+    "F": "Explicit Core native/MercaWeave recovery metrics; no private metadata",
+    "G": "Independent financial, journal and emergency holds; fixed alerts",
+    "H": "Whitelisted structured snapshot JSON; no remote/error/customer/private strings",
+    "I": "Plain JSON scalar metrics consumable by operator adapters; no hosted service",
+    "J": "Persistent authorized emergency barrier, immutable audit and generation-safe resume",
+    "K": "Role-separated Core least-privilege and offline custody guide",
+    "L": "No credentials/keys/customer IDs/raw signed artifacts in snapshots or exceptions",
+    "M": "Bounded100-record defaults/max4096; one inflight async observation before queueing",
+    "N": "Explicit close, caller-owned resource draining and durable restart procedure",
+    "O": "Installed network/transport regressions cover SDK3-RPC-001 and SDK3-NET-002",
+    "P": "Existing restricted offline builder/hashpins/provenance/exact51-file inventory retained"
+  },
+  "schema_changes": {
+    "tables": [
+      "ex_execution_controls",
+      "ex_execution_actions"
+    ],
+    "migration": "Explicit atomic14->15; existing older migrations preserved",
+    "permanent_evidence": "Immutable administrative action IDs and unique monotonic generations; no arbitrary lifetime action ceiling",
+    "qualification": "14->15 failure rollback and preservation; accumulated existing process-interrupted older-version migration coverage also applies to new target"
+  },
+  "execution_barrier": {
+    "scope": "All wallets per exchange instance",
+    "atomic_checks": [
+      "worker claims",
+      "fund/input reservations",
+      "stage advancement",
+      "SUBMISSION_PREPARED"
+    ],
+    "inflight": "Already-authorized RPC may be in flight; successful submission completion and reconciliation remain writable",
+    "resume": "Explicit operation ID, owner authorization, expected-generation compare-and-update; old idempotent resumes return current status without replaying effects",
+    "not_a_core_firewall": true
+  },
+  "development_findings": [
+    "Initial trigger-list name typo corrected before qualification; constructor failed closed",
+    "Initial sandbox async test could not finish normal event-loop shutdown; interrupted only confirmed owned process68278, not counted as passed. Test now bounds its wait and passed under normal event-loop prerequisites."
+  ],
+  "restrictions": [
+    "Backlog samples are bounded observations, not complete queue/accounting totals",
+    "Operational snapshots never authorize finance or resolve discrepancies",
+    "Core RPC transport timeouts apply; latency threshold is a warning, not I/O preemption",
+    "SDK4-STORAGE-001 remains OPEN until17, with current fail-closed complete UTXO/historical paths",
+    "SDK3-BUILD-001 MEDIUM restricted build; no public source/stable distribution"
+  ],
+  "source_sha256": {
+    "sdk/python/src/mercatura/exchange/monitoring.py": "2711528abc0eb020bc34acd6dca4910fda426a7c79afbdc1452d6c3a44fc9be2",
+    "sdk/python/src/mercatura/exchange/store.py": "8583f52cf308463efe6583eab963ac29e7874ea882de8b7450126646309b18e7",
+    "sdk/python/src/mercatura/exchange/withdrawals.py": "f20d30bdcd7f5f4a2ab5d3bb816e0af84a7775b022cf47e0cfadf77c1a53e344",
+    "sdk/python/src/mercatura/exchange/treasury.py": "bba44d08f12f90ece9733ab2646cf59b32478d85bc3d05935dddaebab6d735fa"
+  },
+  "historical_semantics": {
+    "reused_checks": 3840,
+    "evidence": "SDK4_14_HISTORICAL_QUALIFICATION.json",
+    "reason": "Historical inputs/validators unchanged and integrity reverified; next mandatory complete semantic run17"
+  }
+}

@@ -91,3 +91,6 @@ __all__ += ['LiquidityPolicy','LiquidityMonitor','LiquidityObservation','Offline
 
 from .recovery import RecoveryService,RecoveryReview
 __all__ += ['RecoveryService','RecoveryReview']
+
+from .monitoring import MonitoringPolicy,OperationalMonitor,OperationalSnapshot,ExecutionControl
+__all__ += ['MonitoringPolicy','OperationalMonitor','OperationalSnapshot','ExecutionControl']

@@ -17,7 +17,7 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=14
+SCHEMA_VERSION=15
 
 
 @dataclass(frozen=True)
@@ -136,6 +136,10 @@ class ExchangeStore(Protocol):
     def observe_internal_receipt(self,instance,claim,txid,observation):...
     def consolidation_deadline(self,instance,alias):...
     def due_consolidations(self,instance,alias,now,limit=64):...
+    def execution_control(self,instance):...
+    def set_execution_suspension(self,instance,operation,suspended,*,actor,reason,expected_generation=None):...
+    def require_execution_enabled(self,instance):...
+    def operational_backlog(self,instance,alias,limit=100):...
     def recover_submission_claim(self,instance,row):...
     def recovery_page(self,instance,alias,after='',limit=100):...
     def bind_custody_profile(self,instance,record,verification):...
@@ -212,9 +216,13 @@ class SQLiteExchangeStore:
         'CREATE TABLE ex_internal_anchors (genesis TEXT NOT NULL, script TEXT NOT NULL, instance TEXT NOT NULL, alias TEXT NOT NULL, address TEXT NOT NULL, PRIMARY KEY(genesis,script), UNIQUE(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))',
         "CREATE TABLE ex_consolidation_jobs (instance TEXT NOT NULL, operation TEXT NOT NULL, alias TEXT NOT NULL, not_before INTEGER NOT NULL CHECK(typeof(not_before)='integer' AND not_before>=0), pending INTEGER NOT NULL CHECK(pending IN (0,1)), PRIMARY KEY(instance,operation), FOREIGN KEY(instance,operation) REFERENCES ex_withdrawals(instance,operation), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))",
     )
-    _schema=_schema_v13+(
+    _schema_v14=_schema_v13+(
         'CREATE TABLE ex_custody_profiles (instance TEXT NOT NULL, id TEXT NOT NULL, digest TEXT NOT NULL, record TEXT NOT NULL, verification TEXT NOT NULL, active INTEGER NOT NULL CHECK(active IN (0,1)), PRIMARY KEY(instance,id,digest), FOREIGN KEY(instance) REFERENCES ex_instances(id))',
         'CREATE TABLE ex_custody_addresses (genesis TEXT NOT NULL, script TEXT NOT NULL, instance TEXT NOT NULL, owner_anchor TEXT NOT NULL, address TEXT NOT NULL, PRIMARY KEY(genesis,script), FOREIGN KEY(instance) REFERENCES ex_instances(id))',
+    )
+    _schema=_schema_v14+(
+        "CREATE TABLE ex_execution_controls (instance TEXT PRIMARY KEY REFERENCES ex_instances(id), suspended INTEGER NOT NULL CHECK(suspended IN (0,1)), generation INTEGER NOT NULL CHECK(typeof(generation)='integer' AND generation>0), reason TEXT NOT NULL, actor TEXT NOT NULL, changed_at INTEGER NOT NULL)",
+        'CREATE TABLE ex_execution_actions (instance TEXT NOT NULL REFERENCES ex_instances(id), operation TEXT NOT NULL, details TEXT NOT NULL, generation INTEGER NOT NULL, PRIMARY KEY(instance,operation), UNIQUE(instance,generation))',
     )
     _indexes=(
         'CREATE UNIQUE INDEX ex_custody_current ON ex_custody_profiles(instance,id) WHERE active=1',
@@ -276,7 +284,7 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,9,10,11,12,13,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -334,6 +342,10 @@ class SQLiteExchangeStore:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v13}:raise CompatibilityError(5009)
                     for statement in self._schema[len(self._schema_v13):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==14:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v14}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v14):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if 6<=version<=10:db.execute('ALTER TABLE ex_financial_ops ADD COLUMN reconciliation_epoch INTEGER NOT NULL DEFAULT 0')
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
@@ -344,7 +356,7 @@ class SQLiteExchangeStore:
                     old=db.execute("SELECT sql FROM sqlite_master WHERE type='index' AND name=?",(name,)).fetchone()
                     if old is None:db.execute(statement)
                     elif old!=(statement,):raise CompatibilityError(5009)
-                previous_schemas={0:(),1:self._schema_v1,2:self._schema_v2,3:self._schema_v3,4:self._schema_v4,5:self._schema_v5,6:self._schema_v6,7:self._schema_v7,8:self._schema_v8,9:self._schema_v9,10:self._schema_v10,11:self._schema_v11,12:self._schema_v12,13:self._schema_v13,14:self._schema}
+                previous_schemas={0:(),1:self._schema_v1,2:self._schema_v2,3:self._schema_v3,4:self._schema_v4,5:self._schema_v5,6:self._schema_v6,7:self._schema_v7,8:self._schema_v8,9:self._schema_v9,10:self._schema_v10,11:self._schema_v11,12:self._schema_v12,13:self._schema_v13,14:self._schema_v14,15:self._schema}
                 previous_names={statement.split()[2] for statement in previous_schemas[version]}
                 for statement in self._schema:
                     name=statement.split()[2]
@@ -411,6 +423,12 @@ class SQLiteExchangeStore:
                     "CREATE TRIGGER ex_allocation_excludes_custody_update BEFORE UPDATE OF genesis,script ON ex_allocations WHEN EXISTS(SELECT 1 FROM ex_custody_addresses WHERE genesis=NEW.genesis AND script=NEW.script) BEGIN SELECT RAISE(ABORT,'custody identity already assigned'); END",
                     "CREATE TRIGGER ex_internal_excludes_custody BEFORE INSERT ON ex_internal_anchors WHEN EXISTS(SELECT 1 FROM ex_custody_addresses WHERE genesis=NEW.genesis AND script=NEW.script) BEGIN SELECT RAISE(ABORT,'custody identity already assigned'); END",
                 ]
+                recon_triggers.extend([
+                    "CREATE TRIGGER ex_execution_control_no_delete BEFORE DELETE ON ex_execution_controls BEGIN SELECT RAISE(ABORT,'retained execution barrier'); END",
+                    "CREATE TRIGGER ex_execution_control_generation BEFORE UPDATE OF generation ON ex_execution_controls WHEN NEW.generation!=OLD.generation+1 BEGIN SELECT RAISE(ABORT,'monotonic barrier generation'); END",
+                    "CREATE TRIGGER ex_execution_action_no_delete BEFORE DELETE ON ex_execution_actions BEGIN SELECT RAISE(ABORT,'retained execution action'); END",
+                    "CREATE TRIGGER ex_execution_action_no_update BEFORE UPDATE ON ex_execution_actions BEGIN SELECT RAISE(ABORT,'immutable execution action'); END",
+                ])
                 for table,kind,reference,columns in (
                     ('ex_deposits','deposit',"NEW.genesis||':'||NEW.txid||':'||NEW.vout",'observation,units'),
                     ('ex_financial_ops','financial','NEW.id','txid,network_fee,customer_charge,details,kind'),
@@ -528,6 +546,66 @@ class SQLiteExchangeStore:
         if shutil.disk_usage(self._path.parent).free<self.policy.minimum_free_bytes:
             self._failures+=1
             raise ResourceError(9011)
+
+    @staticmethod
+    def _execution_control(db,instance):
+        if db.execute('SELECT 1 FROM ex_instances WHERE id=?',(instance,)).fetchone() is None:raise FinancialSafetyError(8011)
+        row=db.execute('SELECT suspended,generation,reason,actor,changed_at FROM ex_execution_controls WHERE instance=?',(instance,)).fetchone()
+        if row is None:
+            if db.execute('SELECT 1 FROM ex_execution_actions WHERE instance=? LIMIT 1',(instance,)).fetchone():raise FinancialSafetyError(8011)
+            return dict(suspended=False,generation=0,reason=None,actor=None,changed_at=None)
+        suspended,generation,reason,actor,changed=row
+        proof=db.execute('SELECT details FROM ex_execution_actions WHERE instance=? AND generation=?',(instance,generation)).fetchone()
+        if suspended not in (0,1) or type(generation) is not int or generation<=0 or proof is None:raise FinancialSafetyError(8011)
+        try:details=json.loads(proof[0])
+        except (ValueError,TypeError):raise FinancialSafetyError(8011) from None
+        if (type(details) is not dict or type(details.get('suspended')) is not bool or details['suspended']!=bool(suspended)
+                or details.get('reason')!=reason or details.get('actor')!=actor):raise FinancialSafetyError(8011)
+        return dict(suspended=bool(suspended),generation=generation,reason=reason,actor=actor,changed_at=changed)
+
+    @classmethod
+    def _require_execution_enabled(cls,db,instance):
+        if cls._execution_control(db,instance)['suspended']:raise FinancialSafetyError(8011)
+
+    def execution_control(self,instance):
+        identifier(instance)
+        with self._read() as db:return self._execution_control(db,instance)
+
+    def require_execution_enabled(self,instance):
+        identifier(instance)
+        with self._read() as db:self._require_execution_enabled(db,instance)
+
+    def set_execution_suspension(self,instance,operation,suspended,*,actor,reason,expected_generation=None):
+        identifier(instance);identifier(operation);identifier(actor)
+        if (type(suspended) is not bool or reason not in ('OPERATOR_REQUEST','SECURITY','STORAGE','RECONCILIATION','SHUTDOWN')
+                or expected_generation is not None and (type(expected_generation) is not int or not 0<=expected_generation<2**63-1)
+                or not suspended and expected_generation is None):raise ValidationError(4005)
+        details=canonical(dict(suspended=suspended,actor=actor,reason=reason,expected_generation=expected_generation))
+        with self._atomic() as db:
+            current=self._execution_control(db,instance)
+            previous=db.execute('SELECT details FROM ex_execution_actions WHERE instance=? AND operation=?',(instance,operation)).fetchone()
+            if previous is not None:
+                if previous!=(details,):raise FinancialSafetyError(8009)
+                return current  # Replaying an old resume never overrides a later suspension.
+            if expected_generation is not None and current['generation']!=expected_generation:raise FinancialSafetyError(8009)
+            generation=current['generation']+1
+            if generation>=2**63:raise ResourceError(9011)
+            db.execute('INSERT INTO ex_execution_actions VALUES (?,?,?,?)',(instance,operation,details,generation))
+            db.execute('INSERT INTO ex_execution_controls VALUES (?,?,?,?,?,?) ON CONFLICT(instance) DO UPDATE SET suspended=excluded.suspended,generation=excluded.generation,reason=excluded.reason,actor=excluded.actor,changed_at=excluded.changed_at',
+                (instance,int(suspended),generation,reason,actor,int(time.time())))
+            return self._execution_control(db,instance)
+
+    def operational_backlog(self,instance,alias,limit=100):
+        identifier(instance);identifier(alias)
+        if type(limit) is not int or not 1<=limit<=self.policy.maximum_page_size:raise ValidationError(4005)
+        result={}
+        with self._read() as db:
+            for state in ('PENDING','RECONCILIATION_REQUIRED'):
+                rows=db.execute('SELECT kind FROM ex_financial_ops INDEXED BY ex_financial_state WHERE instance=? AND alias=? AND state=? ORDER BY id LIMIT ?',(instance,alias,state,limit+1)).fetchall()
+                counts={}
+                for (kind,) in rows[:limit]:counts[kind]=counts.get(kind,0)+1
+                result[state]=dict(sampled_records=min(len(rows),limit),truncated=len(rows)>limit,by_kind=counts)
+        return result
 
     def storage_status(self):
         """No secrets/identifiers; counts are transactional, latencies connection-local.
@@ -852,6 +930,7 @@ class SQLiteExchangeStore:
         if len(set(points))!=len(points):raise FinancialSafetyError(8005)
         total=checked_total(Amount(v['units']) for v in candidates).units
         with self._atomic() as db:
+            self._require_execution_enabled(db,instance)
             row=self._withdrawal_row(db,instance,claim.operation_id);self._withdrawal_owner(row,claim,('CLAIMED',))
             if row['approved']['purpose']!='TREASURY_IN' or total<row['approved']['units']:raise FinancialSafetyError(8006)
             required=row['approved']['units']+row['approved']['maximum_network_fee']
@@ -1314,6 +1393,7 @@ class SQLiteExchangeStore:
     def claim_withdrawal(self,instance,operation):
         token=uuid.uuid4().hex
         with self._atomic() as db:
+            self._require_execution_enabled(db,instance)
             if db.execute("UPDATE ex_withdrawals SET state='CLAIMED',owner=? WHERE instance=? AND operation=? AND state='AUTHORIZED'",(hashlib.sha256(token.encode()).hexdigest(),instance,operation)).rowcount!=1:raise FinancialSafetyError(8009)
             self._withdrawal_history(db,instance,operation,'AUTHORIZED','CLAIMED')
             return OperationClaim(operation,token)
@@ -1330,6 +1410,7 @@ class SQLiteExchangeStore:
             if candidate['units']==0 or point in points or len(hex_bytes(candidate['script'],maximum_bytes=34))!=34:raise ValidationError(4005)
             points.add(point)
         with self._atomic() as db:
+            self._require_execution_enabled(db,instance)
             row=self._withdrawal_row(db,instance,claim.operation_id);self._withdrawal_owner(row,claim,('CLAIMED',))
             if db.execute('SELECT coalesce(sum(reserved_units),0) FROM ex_withdrawals WHERE instance=? AND reserved_units>0',(instance,)).fetchone()[0]+required>aggregate_limit:raise FinancialSafetyError(8007)
             genesis=row['approved']['genesis'];selected=[];total=0;seen=set()
@@ -1351,6 +1432,7 @@ class SQLiteExchangeStore:
         allowed={('RESERVED','CONSTRUCTED'),('CONSTRUCTED','FUNDED'),('FUNDED','SIGNED'),('SIGNED','VALIDATED'),('VALIDATED','SUBMISSION_PREPARED'),('SUBMISSION_PREPARED','SUBMITTED'),('SUBMITTED','CONFIRMED'),('RECONCILIATION_REQUIRED','SUBMITTED'),('RECONCILIATION_REQUIRED','CONFIRMED'),('SUBMISSION_PREPARED','CONFIRMED')}
         if any((state,current) not in allowed for state in expected) or not set(updates)<=set(('raw','fee','change_position','mapping','txid','wtxid','submission')):raise ValidationError(4005)
         with self._atomic() as db:
+            if current not in ('SUBMITTED','CONFIRMED'):self._require_execution_enabled(db,instance)
             row=self._withdrawal_row(db,instance,claim.operation_id);self._withdrawal_owner(row,claim,expected)
             assignments=['state=?'];values=[current]
             for name,value in updates.items():assignments.append(name+'=?');values.append(canonical(value) if name=='mapping' else value)

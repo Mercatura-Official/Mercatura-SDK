@@ -1317,3 +1317,24 @@ No active owned test/Core jobs. Immediately begin15 operational monitoring/secur
 bounded sanitized metrics/alerts, persistent emergency execution barrier, explicit
 shutdown/restart and least-privilege documentation. No new hosted service/dependency.
 STORAGE001 still OPEN by17; preserve all existing capacity and integrity evidence.
+
+
+## SDK4.15 operational/security qualification underway
+
+Preserve current monitoring.py, schema15 execution barrier/audit tables, atomic
+claim/reservation/submission-preparation checks, explicit generation-safe resume,
+qualified service integration and role-specific operations guide. Focused7 source
+PASS4.924s; fresh installed46/exact51-file wheel PASS, zero runtime dependencies.
+Small actual Core one-block monitor/native MercaWeave readiness/empty-hot liquidity/
+emergency rejection and resume PASS; zero financial transfers. No mature mining
+or capacity benchmark repeated. Initial constructor typo and sandbox async fixture
+issue corrected; incomplete original test not counted. All background Core cleaned.
+Accumulated source session80459/log/tmp/sdk415-source-gate.log still collect before
+final15 diff/commit/push. Source modified substantially in new migration/guard paths,
+so this numbered regression run is mandatory; expensive storage fixtures unchanged.
+Accepted14=82%, overall31.56%;15 pending. STORAGE001 remains OPEN by17.
+Next16 documentation,17 integrated/storage closure,18 final audit. No SDK5.
+
+Final15 accumulated245 PASS131.436s;110 historical hashes,139-file SDK3 snapshot
+and pinned Core integrity PASS. All15 gates collected, final commit/sync pending.
+No active owned tests/Core. After push/equality accept87%,31.96%; begin16.

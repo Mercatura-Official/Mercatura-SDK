@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "elapsed_seconds": 6.883330270997249,
+  "live_core": true,
+  "blocks_mined": 1,
+  "native_pq_mercaweave_recovery_observed": true,
+  "empty_hot_liquidity_alert": true,
+  "persistent_emergency_barrier": true,
+  "unauthorized_new_execution_blocked": true,
+  "generation_checked_resume": true,
+  "financial_transfers": 0,
+  "scope": "Small live operational composition; no capacity/mining throughput benchmark",
+  "owned_resources_cleaned": true,
+  "core_modified": false
+}

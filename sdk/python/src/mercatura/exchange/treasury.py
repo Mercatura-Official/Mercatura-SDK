@@ -259,6 +259,7 @@ class TreasuryService(WithdrawalService):
         self._wallet(dict(operation_id=operation_id,approved=approved,inputs=None))
         return self._view(self.store.authorize_treasury(self.instance,operation_id,approved))
     def request_replenishment(self,operation_id,*,custody_id,amount,fee_limits,approval_evidence=None,authorize=False):
+        self.store.require_execution_enabled(self.instance)
         if authorize is not True:raise FinancialSafetyError(8001)
         self.accounting.require_ready()
         binding=self.registry.select('hot',self.accounting.alias)
@@ -268,6 +269,7 @@ class TreasuryService(WithdrawalService):
         self.store.authorize_treasury(self.instance,operation_id,approved)
         return TreasuryEnvelope(freeze(approved))
     def claim_replenishment(self,operation_id):
+        self.store.require_execution_enabled(self.instance)
         row=self.store.withdrawal(self.instance,identifier(operation_id))
         if row is None or row['approved'].get('purpose')!='TREASURY_IN':raise FinancialSafetyError(8009)
         self._profile(row['approved']['custody_id'],row['approved']['manifest_digest'])
@@ -280,6 +282,7 @@ class TreasuryService(WithdrawalService):
         self._profile(row['approved']['custody_id'],row['approved']['manifest_digest'])
         return row
     def import_replenishment(self,claim,artifact,*,authorize=False):
+        self.store.require_execution_enabled(self.instance)
         if authorize is not True:raise FinancialSafetyError(8001)
         row=self._in_row(claim,('CLAIMED',));approved=row['approved']
         if (artifact.get('operation_id')!=claim.operation_id or artifact.get('manifest_digest')!=approved['manifest_digest']
@@ -342,6 +345,7 @@ class TreasuryService(WithdrawalService):
     def broadcast(self,claim,*,authorize=False):
         result=super().broadcast(claim,authorize=authorize);self._receipt_or_hold(claim);return result
     def broadcast_replenishment(self,claim,*,authorize=False):
+        self.store.require_execution_enabled(self.instance)
         if authorize is not True:raise FinancialSafetyError(8001)
         row=self._in_row(claim,('VALIDATED',));self.accounting.require_ready()
         _,client,_=self.registry._binding(self.accounting.alias);tx=client._operations

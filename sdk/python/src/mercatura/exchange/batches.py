@@ -12,6 +12,7 @@ from mercatura.transactions.models import MAX_RAW_BYTES
 from .models import identifier,canonical
 from .withdrawals import WithdrawalService
 from .selection import economical_inputs,measure_authorization
+from .fees import approved_fee_policy
 
 
 @dataclass(frozen=True)
@@ -74,17 +75,25 @@ class BatchWithdrawalService(WithdrawalService):
             if value['wallet_alias']!=self.accounting.alias or value['node']!=self.exchange.node_id:raise FinancialSafetyError(8009)
             digest=hashlib.sha256(canonical(value).encode()).hexdigest();digests[operation]=digest
             members.append(dict(operation_id=operation,units=value['units'],destination=value['destination'],script=value['script'],
-                maximum_network_fee=value['maximum_network_fee'],maximum_rate=value['maximum_rate'],approval_digest=digest))
+                maximum_network_fee=value['maximum_network_fee'],maximum_rate=value['maximum_rate'],approval_digest=digest,fee_policy=approved_fee_policy(value).to_dict()))
         amount=checked_total(Amount(m['units']) for m in members)
         if amount>self.limits.maximum_transaction or amount+fee_limits.maximum_fee>self.limits.maximum_pending:raise FinancialSafetyError(8007)
         if fee_limits.maximum_fee>checked_total(Amount(m['maximum_network_fee']) for m in members):raise FinancialSafetyError(8007)
         if any(fee_limits.maximum_rate>FeeRate(*m['maximum_rate']) for m in members):raise FinancialSafetyError(8007)
+        methods={m['fee_policy']['allocation'] for m in members}
+        if len(methods)!=1:raise FinancialSafetyError(8009)
+        method=next(iter(methods));payers={m['fee_policy']['payer'] for m in members}
         first=self.store.withdrawal(self.instance,operation_ids[0])['approved']
         details=dict(genesis=first['genesis'],node=first['node'],wallet_alias=first['wallet_alias'],units=amount.units,
             maximum_network_fee=fee_limits.maximum_fee.units,members=list(operation_ids))
-        approved=dict(details,scope=first['scope'],change=first['change'],members=members,fee_payer='exchange',
+        approved=dict(details,scope=first['scope'],change=first['change'],members=members,fee_payer=next(iter(payers)) if len(payers)==1 else 'mixed',fee_allocation=method,
             maximum_rate=[fee_limits.maximum_rate.numerator,fee_limits.maximum_rate.denominator],policy=self._approval_id)
         if any(self.store.withdrawal(self.instance,op)['approved']['change']!=first['change'] for op in operation_ids):raise FinancialSafetyError(8009)
+        prior=self.store.withdrawal(self.instance,batch_id)
+        if prior is not None and 'fee_allocation' not in prior['approved']:
+            if method!='proportional' or payers!={'exchange'}:raise FinancialSafetyError(8009)
+            approved.pop('fee_allocation')
+            for member in members:member.pop('fee_policy')
         payload=canonical(approval_evidence)
         import json
         approvers=self.approval.approvers(freeze(approved),freeze(json.loads(payload)))

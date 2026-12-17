@@ -65,6 +65,7 @@ class ExchangeStore(Protocol):
     def verify_batch_membership(self,instance,batch,approved):...
     def unreserved_candidates(self,genesis,candidates):...
     def record_batch_selection(self,instance,batch,evidence):...
+    def member_batch(self,instance,operation):...
     def batch_selection(self,instance,batch):...
     def batch_member_rows(self,instance,batch):...
     def accounting_gate(self,instance,alias):...
@@ -812,6 +813,9 @@ class SQLiteExchangeStore:
             row=self._withdrawal_row(db,instance,descriptor['operation_id'])
             if row is None or hashlib.sha256(canonical(row['approved']).encode()).hexdigest()!=descriptor['approval_digest']:raise FinancialSafetyError(8009)
             original=row['approved']
+            if 'fee_policy' in descriptor:
+                from .fees import approved_fee_policy
+                if descriptor['fee_policy']!=approved_fee_policy(original).to_dict():raise FinancialSafetyError(8009)
             if any(descriptor[key]!=original[key] for key in ('units','destination','script','maximum_network_fee','maximum_rate')):raise FinancialSafetyError(8009)
             if any(original[key]!=approved[key] for key in ('genesis','node','wallet_alias','scope','change')):raise FinancialSafetyError(8009)
             rows.append(row)
@@ -829,6 +833,11 @@ class SQLiteExchangeStore:
         with self._atomic() as db:
             db.execute('INSERT INTO ex_batch_selection VALUES (?,?,?) ON CONFLICT(instance,batch) DO UPDATE SET evidence=excluded.evidence',(instance,batch,payload))
 
+    def member_batch(self,instance,operation):
+        with self._atomic() as db:
+            row=db.execute('SELECT batch FROM ex_batch_members WHERE instance=? AND operation=?',(instance,operation)).fetchone()
+            return None if row is None else row[0]
+
     def batch_selection(self,instance,batch):
         with self._atomic() as db:
             row=db.execute('SELECT evidence FROM ex_batch_selection WHERE instance=? AND batch=?',(instance,batch)).fetchone()
@@ -843,10 +852,10 @@ class SQLiteExchangeStore:
         if not members:return
         row=self._withdrawal_row(db,instance,batch)
         if state not in ('SUBMITTED','CONFIRMED','RECONCILIATION_REQUIRED'):return
-        from .fees import proportional_allocation
+        from .fees import allocate_network_fee
         from mercatura.amounts import Amount
         weights={m['operation_id']:Amount(m['units']) for m in row['approved']['members']}
-        shares=proportional_allocation(Amount(row['fee'] or 0),weights)
+        shares=allocate_network_fee(Amount(row['fee'] or 0),row['approved']['members'],row['approved'].get('fee_allocation','proportional'))
         mapped={entry['operation_id']:entry for entry in (row['mapping'] or ())}
         if any(shares[m['operation_id']].units>m['maximum_network_fee'] for m in row['approved']['members']):raise FinancialSafetyError(8007)
         for member in members:

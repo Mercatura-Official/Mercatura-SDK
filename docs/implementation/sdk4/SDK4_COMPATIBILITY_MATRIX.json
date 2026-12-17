@@ -60,6 +60,13 @@
       "maximum_qualified_workload_members": 250,
       "fee_allocation": "exact proportional largest remainder; exchange-paid payouts preserved",
       "resource_scope": "Separate configurable SDK serialized-byte budget, actual Core conventional weight<=400000 and verification cost<=16000; full-byte fees without witness discount. SDK4-BATCH-001 >100000-byte case qualified."
+    },
+    {
+      "feature": "Exact Core-backed fee management, equal/proportional allocation and explicit payer/service-charge policy",
+      "status": "SDK4.10_QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "source_and_installed_tests": 147,
+      "generated_allocation_cases": 1000,
+      "live_evidence": "SDK4_10_LIVE_FEE_QUALIFICATION.json"
     }
   ]
 }

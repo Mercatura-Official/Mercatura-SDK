@@ -23,7 +23,8 @@ SDK4.6 complete and synchronized at 6e3bc0a21f3b418a1768238adead1405e3e56394.
 SDK4.7 complete and synchronized at 7302bca5daa719f8db46136a9a519572394fb186.
 SDK4.8 complete and synchronized at 295a748841d0bf0669f519bb457678788c0ca52f.
 SDK4.9 accepted and synchronized at7fb8b401f0892b094625bd5a1c122cc6aa2b766b.
-Independent SDK4-BATCH-001 correction qualified locally; SDK4.10 next. Foundation: private versioned SQLite exchange storage, bound instance/node
+SDK4-BATCH-001 accepted/synchronized at44a2debe75400765736ddd9f4a7be880be3494ad.
+SDK4.10 implementation/qualification in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
 identities, local operation claims and SDK3-backed read-only observations. No financial
 operation is enabled in foundation. Subsequent phases not started. No SDK5 work.
 
@@ -518,3 +519,69 @@ zero skips/failures. Exact45-file inventory, seven pins/494 RECORD/21 licenses,
 historical result unchanged/reused. Reviewed actual byte/weight/configuration diff;
 no fee discount or financial accounting change. Containing independent corrective
 commit awaits push/equality; immediately continue SDK4.10 after synchronization.
+
+
+## SDK4.10 partial implementation inventory
+
+Uncommitted fees.py adds explicit exchange/customer payer and equal/proportional
+allocation policies, separate fixed service charges and maximum customer debit,
+Core relay/mempool/estimate quotes with no unavailable-estimate fallback, full-byte/
+verification-cost fee sizing, Core-validated signed-candidate measurement and honest
+estimated/measured comparison. Customer-paid fees are separate authorized external
+ledger charge instructions; recipient payouts remain immutable. No automatic external
+ledger mutation or payout deduction. Fee summaries distinguish funded estimates from
+known submission fee shares and suspend debit instructions during reconciliation.
+
+Withdrawal approvals now bind fee policy/debit ceiling; unchanged legacy approvals
+retain default exchange/proportional semantics and identity. Batch approvals require
+one allocation method, preserve each member payer/service charge and original approval
+hash, and allocate exact fee totals through the same common lifecycle. Original
+accounting outgoing totals remain unaffected; reports separate customer-network-charge
+instructions from proof of external ledger execution. No schema/Core/dependency change.
+
+Five fee units passed, including1000 deterministic generated largest-remainder
+conservation/rounding/permutation cases. Live sdk4_fee_qualify.py running: matched
+19-input PQ and same-group MercaWeave signed/confirmed batches, Core quote/relay,
+explicit customer/equal vs exchange charges, fixed charges, payout preservation and
+measured fee comparison. Final accumulated source/wheel, documentation, audit,
+traceability/commit/push remain. SDK4.10 not accepted. Existing accepted52% /29.16%
+overall retained; SDK4.11+ unstarted. Do not begin SDK5.
+
+
+## SDK4.10 qualification complete locally (supersedes partial inventory)
+
+FeePolicy/Manager/Quote/Measurement and charge summaries implement exact Core-backed
+fee estimation/relay policy, no witness fee discount, applicable cost sizing, absolute/
+rate limits, default exchange-paid fees, explicit customer-paid extra ledger charges,
+fixed service charges, equal/proportional largest-remainder allocation and exact totals.
+Recipient payouts stay immutable. Funded estimates, Core-validated signed-candidate
+fees, known submission shares and external ledger effects are distinct. Held operations
+suppress new customer debit instructions. Quotes with unavailable Core estimates stay
+unavailable; explicit rates must satisfy relay/mempool policy. No automatic fallback,
+financial mutation retry, payout deduction or external customer-ledger execution.
+
+147 accumulated source tests and147 fresh isolated-wheel tests passed. Six fee tests
+include1000 deterministic allocation property cases (seed410): conservation, exact
+Fraction rounding bounds and permutation invariance. Added node-substitution rejection
+and reconciliation debit-instruction guards. Legacy default approvals remain immutable.
+Equal/proportional fee caps are rechecked through common funding/signing/validation/
+pre-broadcast guards; customer/service charges stay separate from actual network cost.
+
+Final exact-source actual Core fixture passed relay/explicit quote and honest unavailable
+Core-estimate handling, mixed customer/exchange payer policy, equal shares, separate2/3
+fixed charges, unchanged1750-unit payouts, known-vs-estimated fee summaries and matched
+19-input Standard PQ/MercaWeave signed/confirmed transactions. Standard:101012 bytes,
+19 signatures,76 cost,102 fee units. MercaWeave:6923 bytes,1 signature/group,23 cost,
+7 fee units. Measured savings94089 bytes,53 cost and95 base units; not future guarantees.
+Both transactions confirmed and wallet accounting reconciled. Machine evidence stored
+in SDK4_10_LIVE_FEE_QUALIFICATION.json for later reuse. No skipped/unexecuted cases
+counted; no unavailable estimator result was counted as a successful estimate. All
+owned temporary resources cleaned.
+
+Exact45-file restricted wheel, zero runtime dependencies; seven pins/494 RECORD/21
+license digests reverified.110 historical hashes, Core source/binaries and SDK3 immutable
+snapshot passed. Unchanged3840 historical result reused. Reviewed financial/policy/
+compatibility diff and role-specific fee/MercaWeave guide. No SDK5/Core/frozen SDK2
+changes. Containing commit awaits authoritative push/equality. Then SDK4.10 cumulative
+57%, overall29.56%. Immediately continue SDK4.11 expanded MercaWeave optimization,
+qualified group/input plans, measured matched workloads and recovery/economic limits.

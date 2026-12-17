@@ -54,7 +54,7 @@ largest remainders: allocate floor shares first, then remaining base units by
 descending fractional remainder and ascending operation ID. Allocated shares sum
 exactly to the actual fee; each member's fee cap is checked before submission.
 Network fee attribution is separate from a customer service charge and does not
-authorize deducting it from the payout. Broader fee policies are qualified in SDK4.10.
+authorize deducting it from the payout. See the qualified [fee policies](FEES.md) for equal allocation and explicit customer-paid charges.
 
 The batch container records aggregate execution; individual withdrawal accounting
 records carry their payout and allocated fee. Reconciliation counts those member

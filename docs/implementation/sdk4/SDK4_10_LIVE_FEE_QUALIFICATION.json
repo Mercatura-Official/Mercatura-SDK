@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "scope": "actual isolated pinned Core; both matched transactions confirmed; synthetic funds",
+  "inputs_each": 19,
+  "payouts_each": [
+    1750,
+    1750
+  ],
+  "rate": {
+    "numerator": 1,
+    "denominator": 1000
+  },
+  "standard": {
+    "serialized_bytes": 101012,
+    "authorization_witness_bytes": 100092,
+    "verification_cost": 76,
+    "fee_size": 101012,
+    "signatures": 19,
+    "authorization_groups": 0,
+    "source": "Core-validated signed candidate; fee encoded, not proof of payment"
+  },
+  "grouped": {
+    "serialized_bytes": 6923,
+    "authorization_witness_bytes": 6003,
+    "verification_cost": 23,
+    "fee_size": 6923,
+    "signatures": 1,
+    "authorization_groups": 1,
+    "source": "Core-validated signed candidate; fee encoded, not proof of payment"
+  },
+  "standard_fee_units": 102,
+  "grouped_fee_units": 7,
+  "comparison": {
+    "scope": "measured Core-validated signed candidates",
+    "serialized_byte_savings": 94089,
+    "verification_cost_savings": 53,
+    "network_fee_savings_units": 95,
+    "guaranteed_future_savings": false
+  },
+  "customer_fee_summary": {
+    "operation_id": "large-pq-a",
+    "state": "SETTLED",
+    "payer": "customer",
+    "allocation": "equal",
+    "payout_units": 1750,
+    "service_charge_units": 2,
+    "estimated_network_fee_units": 51,
+    "actual_network_fee_units": 51,
+    "customer_network_fee_units": 51,
+    "maximum_customer_debit_units": 1902,
+    "total_customer_debit_units": 1803,
+    "reconciliation_required": false,
+    "deduct_from_payout": false
+  },
+  "exchange_fee_summary": {
+    "operation_id": "large-pq-b",
+    "state": "SETTLED",
+    "payer": "exchange",
+    "allocation": "equal",
+    "payout_units": 1750,
+    "service_charge_units": 3,
+    "estimated_network_fee_units": 51,
+    "actual_network_fee_units": 51,
+    "customer_network_fee_units": 0,
+    "maximum_customer_debit_units": 1753,
+    "total_customer_debit_units": 1753,
+    "reconciliation_required": false,
+    "deduct_from_payout": false
+  },
+  "core_estimate_available": false,
+  "explicit_quote_available": true
+}

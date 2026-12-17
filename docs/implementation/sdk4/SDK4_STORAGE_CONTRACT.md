@@ -137,7 +137,7 @@ container approvals/history retain membership evidence after pre-send cancellati
 
 The common withdrawal state machine handles construction/funding/signing/verification/
 durable preparation/broadcast/reconciliation. Shared submission transitions update
-members and proportional actual-fee shares atomically. WITHDRAWAL_BATCH containers are
+members and approved equal/proportional actual-fee shares atomically. WITHDRAWAL_BATCH containers are
 excluded from outgoing financial totals; member WITHDRAWAL amounts/fees are counted
 once. Ambiguous batches retain membership, inputs and signed evidence. Only controlled
 known pre-send cancellation releases members for explicit requeue/replanning.
@@ -149,3 +149,12 @@ field to400000. An explicitly authorized revision requires no active/uncertain b
 uses compare/update against the expected policy and appends an idempotent configuration
 operation/history record. Stale workers fail policy comparison before spending. Existing
 financial approvals, membership, fees, claims and submission evidence are not rewritten.
+
+
+SDK4.10 stores payer/allocation/fixed-charge policy and maximum customer debit in
+immutable withdrawal approval JSON. Legacy approvals retain exchange/proportional
+semantics without identity rewriting. Batch members approve one allocation method;
+payers/service charges may differ. Actual network fees remain separate from service
+charges and customer-ledger instructions. No recipient amount changes or external
+ledger effects occur. Unknown execution/reconciliation suppresses new debit instructions.
+No storage schema change was required.

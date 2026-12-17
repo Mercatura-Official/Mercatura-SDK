@@ -12,6 +12,7 @@ from mercatura.transactions import TransactionInput,TransactionOutput,Transactio
 from .models import identifier,canonical,OperationClaim,network_scope
 from .accounting import AccountingService
 from mercatura.rpc.models import freeze
+from .fees import FeePolicy,approved_fee_policy,customer_debit_limit,allocate_network_fee
 
 
 class ExternalApprovalPolicy(Protocol):
@@ -86,8 +87,7 @@ class WithdrawalService:
 
     def _check_fee_shares(self,row,fee):
         if 'members' not in row['approved']:return
-        from .fees import proportional_allocation
-        shares=proportional_allocation(fee,{m['operation_id']:Amount(m['units']) for m in row['approved']['members']})
+        shares=allocate_network_fee(fee,row['approved']['members'],row['approved'].get('fee_allocation','proportional'))
         if any(shares[m['operation_id']].units>m['maximum_network_fee'] for m in row['approved']['members']):raise FinancialSafetyError(8007)
 
     def _wallet(self,row,*,spending=True):
@@ -109,11 +109,15 @@ class WithdrawalService:
             if gate is not None and gate['status']!='READY':raise FinancialSafetyError(8011)
         return client._operations
 
-    def authorize(self,operation_id,*,wallet_alias,destination,amount,fee_limits,customer_charge=Amount(0),approval_evidence=None,authorize=False):
+    def authorize(self,operation_id,*,wallet_alias,destination,amount,fee_limits,customer_charge=Amount(0),fee_policy=None,approval_evidence=None,authorize=False):
         if authorize is not True:raise FinancialSafetyError(8001)
         identifier(operation_id);identifier(wallet_alias)
         if (type(destination) is not Address or destination.network!=self.exchange.identity.network or type(amount) is not Amount
                 or amount.units==0 or type(fee_limits) is not FeeLimits or type(customer_charge) is not Amount):raise ValidationError(4005)
+        if fee_policy is None:fee_policy=FeePolicy(fixed_charge=customer_charge)
+        if type(fee_policy) is not FeePolicy or customer_charge not in (Amount(0),fee_policy.fixed_charge):raise ValidationError(4005)
+        customer_charge=fee_policy.fixed_charge
+        debit_limit=customer_debit_limit(amount,fee_limits.maximum_fee,fee_policy)
         budget=amount+fee_limits.maximum_fee
         if amount>self.limits.maximum_transaction or budget>self.limits.maximum_pending:raise FinancialSafetyError(8007)
         binding=self.registry.select('hot',wallet_alias)
@@ -121,6 +125,10 @@ class WithdrawalService:
             destination=destination.text,script=destination.script_pub_key.hex(),units=amount.units,maximum_network_fee=fee_limits.maximum_fee.units)
         approved=dict(details,scope=network_scope(self.exchange.identity.network),maximum_rate=[fee_limits.maximum_rate.numerator,fee_limits.maximum_rate.denominator],
             change=binding['anchor'],customer_charge=customer_charge.units,policy=self._approval_id)
+        previous=self.store.withdrawal(self.instance,operation_id)
+        if previous is None or 'fee_policy' in previous['approved']:
+            approved.update(fee_policy=fee_policy.to_dict(),maximum_customer_debit_units=debit_limit.units)
+        elif approved_fee_policy(previous['approved'])!=fee_policy:raise FinancialSafetyError(8009)
         evidence_payload=canonical(approval_evidence)
         approvers=self.approval.approvers(freeze(approved),freeze(json.loads(evidence_payload)))
         if type(approvers) is not tuple or not self._minimum_approvers<=len(approvers)<=16 or len(set(approvers))!=len(approvers):raise FinancialSafetyError(8001)

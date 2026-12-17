@@ -71,3 +71,6 @@ __all__+=['WithdrawalService','WithdrawalLimits','WithdrawalObservation','Extern
 from .batches import BatchPolicy,BatchWithdrawalService
 from .fees import proportional_allocation
 __all__+=['BatchPolicy','BatchWithdrawalService','proportional_allocation']
+
+from .fees import FeePolicy,FeeQuote,FeeMeasurement,FeeManager,allocate_network_fee,compare_fee_outcomes
+__all__+=['FeePolicy','FeeQuote','FeeMeasurement','FeeManager','allocate_network_fee','compare_fee_outcomes']

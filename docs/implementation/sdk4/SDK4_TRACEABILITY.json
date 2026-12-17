@@ -155,8 +155,16 @@
       "id": "SDK4.10",
       "title": "Fee management and allocation",
       "weight": 5,
-      "status": "NOT_STARTED",
-      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.11",
@@ -1727,77 +1735,197 @@
     {
       "id": "SDK4.10.A",
       "source_line": 534,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.B",
       "source_line": 536,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.C",
       "source_line": 538,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.D",
       "source_line": 540,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.E",
       "source_line": 542,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.F",
       "source_line": 544,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.G",
       "source_line": 546,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.H",
       "source_line": 548,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.I",
       "source_line": 550,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.J",
       "source_line": 552,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.K",
       "source_line": 554,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.L",
       "source_line": 556,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.M",
       "source_line": 558,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.N",
       "source_line": 560,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.10.O",
       "source_line": 562,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/fees.py",
+        "sdk/python/tests/test_exchange_fees.py",
+        "scripts/sdk4_fee_qualify.py",
+        "SDK4_10_LIVE_FEE_QUALIFICATION.json",
+        "SDK4_10_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/FEES.md"
+      ]
     },
     {
       "id": "SDK4.11.A",
@@ -2448,11 +2576,12 @@
   "corrective_findings": [
     {
       "id": "SDK4-BATCH-001",
-      "status": "QUALIFIED_PENDING_CORRECTIVE_COMMIT_AND_PUSH",
+      "status": "ACCEPTED",
       "evidence": [
         "scripts/sdk4_batch_resource_qualify.py",
         "SDK4_BATCH_001_PACKAGE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "44a2debe75400765736ddd9f4a7be880be3494ad"
     }
   ]
 }

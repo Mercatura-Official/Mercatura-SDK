@@ -8,6 +8,7 @@ from mercatura.addresses import Address
 from mercatura.errors import FinancialSafetyError,ValidationError
 from mercatura.rpc.models import freeze,hash_identifier
 from .models import identifier
+from .fees import approved_fee_policy,allocate_network_fee,charge_summary
 
 
 class IdempotentLedgerConsumer(Protocol):
@@ -60,6 +61,12 @@ class AccountingService:
             operations=self.store.financial_operations(self.instance,self.alias)
             incoming=historical_total((d['units'] for d in deposits if d['observation'].get('status') in ('CONFIRMED','UNCONFIRMED') and d['observation'].get('confirmations',-1)>=0),max_entries=100000,max_digits=18)
             outgoing=sum(op['details']['units']+op['network_fee'] for op in operations if op['kind']=='WITHDRAWAL' and op['txid'] is not None)
+            customer_network=0
+            for operation in operations:
+                if operation['kind']=='WITHDRAWAL' and operation['txid'] is not None:
+                    approved=self.store.withdrawal(self.instance,operation['operation_id'])
+                    if approved is None:raise FinancialSafetyError(8008)
+                    if approved_fee_policy(approved['approved']).payer=='customer':customer_network+=operation['network_fee']
             expected=incoming-outgoing
             known={d['txid'] for d in deposits}|{op['txid'] for op in operations if op['txid'] is not None}
             tracked=self.monitor.events.snapshot()[1]['transactions']
@@ -82,6 +89,7 @@ class AccountingService:
                 credit_requests=sum(op['kind']=='DEPOSIT_CREDIT' for op in operations),
                 network_fee_units=sum(op['network_fee'] for op in operations if op['kind']=='WITHDRAWAL'),
                 customer_charge_units=sum(op['customer_charge'] for op in operations if op['kind']=='WITHDRAWAL'),
+                customer_network_charge_instructions_units=customer_network,external_charge_execution_proven=False,
                 complete_trading_ledger=False,opening_balance_policy='zero; unexplained pre-existing funds require explicit operator reconciliation')
             self.store.record_accounting_report(self.instance,self.alias,report)
             return ReconciliationReport(freeze(report))
@@ -136,6 +144,17 @@ class AccountingService:
         identifier(operation_id);identifier(receipt_id)
         if type(amount) is not Amount:raise ValidationError(4005)
         return AccountingOperation.from_row(self.store.financial_reversal_receipt(self.instance,operation_id,dict(receipt_id=receipt_id,units=amount.units)))
+
+    def fees(self,operation_id):
+        identifier(operation_id);row=self.store.withdrawal(self.instance,operation_id)
+        if row is None or 'members' in row['approved']:raise ValidationError(4005)
+        financial=next((op for op in self.store.financial_operations(self.instance,row['approved']['wallet_alias']) if op['operation_id']==operation_id),None)
+        if financial is None:raise FinancialSafetyError(8008)
+        estimate=row['fee'];batch=self.store.member_batch(self.instance,operation_id)
+        if estimate is None and batch is not None:
+            parent=self.store.withdrawal(self.instance,batch)
+            if parent['fee'] is not None:estimate=allocate_network_fee(Amount(parent['fee']),parent['approved']['members'],parent['approved'].get('fee_allocation','proportional'))[operation_id].units
+        return freeze(charge_summary(row,financial,estimated_fee=estimate))
 
     def subscribe(self,consumer):self.store.subscribe_accounting(self.instance,consumer)
     def events(self,consumer,limit=100):return self.store.accounting_events(self.instance,consumer,limit)

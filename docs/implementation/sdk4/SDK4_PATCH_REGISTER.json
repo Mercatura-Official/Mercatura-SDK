@@ -43,7 +43,7 @@
     {
       "id": "SDK4-BATCH-001",
       "severity": "LOW",
-      "status": "QUALIFIED_PENDING_CORRECTIVE_COMMIT_AND_PUSH",
+      "status": "RESOLVED_ACCEPTED",
       "root_cause": "Initial SDK serialized-byte bound was conservatively derived from conventional weight and unnecessarily rejected Core-standard native PQ transactions above100000 bytes.",
       "resolution": "Separate configurable byte budget (default400000, bounded by existing transport limit), actual conventional weight<=400000 and verification cost<=16000; full-byte fees unchanged. Explicit audited policy revision only without active/uncertain batches; existing budgets preserved.",
       "live_evidence": {
@@ -56,7 +56,8 @@
       "evidence": [
         "scripts/sdk4_batch_resource_qualify.py",
         "SDK4_BATCH_001_PACKAGE_QUALIFICATION.json"
-      ]
+      ],
+      "commit": "44a2debe75400765736ddd9f4a7be880be3494ad"
     }
   ]
 }

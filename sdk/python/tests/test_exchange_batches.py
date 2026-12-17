@@ -111,7 +111,7 @@ class ExchangeBatchTests(unittest.TestCase):
             self.assertTrue(all(store.withdrawal('exchange',op)['state']=='AUTHORIZED' for op in digests))
 
     def test_policy_bounds_queue_scheduling_and_version_seven_migration(self):
-        self.assertEqual(BatchPolicy().maximum_serialized_bytes,100000)
+        self.assertEqual(BatchPolicy().maximum_weight,400000)
         with self.assertRaises(ValidationError):BatchPolicy(maximum_size=501)
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'exchange'
@@ -125,6 +125,35 @@ class ExchangeBatchTests(unittest.TestCase):
                 for statement in reversed(SQLiteExchangeStore._schema[len(SQLiteExchangeStore._schema_v7):]):db.execute('DROP TABLE '+statement.split()[2])
                 db.execute('PRAGMA user_version=7')
             with SQLiteExchangeStore(path) as store:self.assertEqual(store.withdrawal('exchange','withdraw-0')['state'],'AUTHORIZED')
+
+    def test_separate_byte_weight_limits_and_audited_policy_revision(self):
+        from dataclasses import asdict
+        from mercatura.transactions.models import MAX_RAW_BYTES
+        self.assertEqual(BatchPolicy().maximum_serialized_bytes,400000)
+        self.assertEqual(BatchPolicy(maximum_serialized_bytes=MAX_RAW_BYTES).maximum_weight,400000)
+        with self.assertRaises(ValidationError):BatchPolicy(maximum_weight=400001)
+        with tempfile.TemporaryDirectory() as d,SQLiteExchangeStore(Path(d)/'exchange') as store:
+            details,approved,digests=self.prepare(store)
+            old=asdict(BatchPolicy(maximum_serialized_bytes=100000));legacy=dict(old);legacy.pop('maximum_weight')
+            store.bind_batch_policy('exchange',legacy);store.bind_batch_policy('exchange',old)
+            expanded=asdict(BatchPolicy())
+            store.revise_batch_policy('exchange','node','revision',old,expanded)
+            store.revise_batch_policy('exchange','node','revision',expanded,expanded)
+            self.assertEqual(store.operation('exchange','revision').state,'COMPLETED')
+            with self.assertRaises(FinancialSafetyError):store.bind_batch_policy('exchange',old)
+            store.create_batch('exchange','batch','deposit',details,approved,digests)
+            with self.assertRaises(FinancialSafetyError):store.revise_batch_policy('exchange','node','unsafe-revision',expanded,old)
+
+    def test_final_resource_checks_distinguish_bytes_from_weight(self):
+        from unittest.mock import patch
+        checker=object.__new__(BatchWithdrawalService);checker.policy=BatchPolicy();checker.instance='exchange'
+        checker.store=SimpleNamespace(batch_selection=lambda *args:None,record_batch_selection=lambda *args:None)
+        row=dict(operation_id='batch',inputs=[],fee=1)
+        with patch('mercatura.exchange.batches.measure_authorization',return_value=dict(serialized_bytes=150000,verification_cost=4)):
+            checker._signed_limits(row,SimpleNamespace(metrics=SimpleNamespace(weight=200000)))
+            with self.assertRaises(ResourceError):checker._signed_limits(row,SimpleNamespace(metrics=SimpleNamespace(weight=400001)))
+            checker.policy=BatchPolicy(maximum_serialized_bytes=100000)
+            with self.assertRaises(ResourceError):checker._signed_limits(row,SimpleNamespace(metrics=SimpleNamespace(weight=200000)))
 
 
 if __name__=='__main__':unittest.main()

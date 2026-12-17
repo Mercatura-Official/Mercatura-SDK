@@ -128,7 +128,7 @@ presence reconciliation advances the same operation, never creates another payme
 ## Schema 8: immutable batches and scheduling
 
 Schema 7 migrates explicitly to add unique active batch membership, a bounded pending
-queue, immutable batch policy and estimate/measurement evidence. Batch-container
+queue, bound batch policy and estimate/measurement evidence. Batch-container
 creation and all member attachments commit atomically. An orphan container cannot
 pass membership verification. Member approval hashes, original recipient/amount/fee
 details and wallet/network scope must match. Each member is excluded from standalone
@@ -141,3 +141,11 @@ members and proportional actual-fee shares atomically. WITHDRAWAL_BATCH containe
 excluded from outgoing financial totals; member WITHDRAWAL amounts/fees are counted
 once. Ambiguous batches retain membership, inputs and signed evidence. Only controlled
 known pre-send cancellation releases members for explicit requeue/replanning.
+
+
+SDK4-BATCH-001 separates the configurable byte budget from actual conventional weight.
+Legacy policy records retain their explicit byte budget and normalize the absent weight
+field to400000. An explicitly authorized revision requires no active/uncertain batch,
+uses compare/update against the expected policy and appends an idempotent configuration
+operation/history record. Stale workers fail policy comparison before spending. Existing
+financial approvals, membership, fees, claims and submission evidence are not rewritten.

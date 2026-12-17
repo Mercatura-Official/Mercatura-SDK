@@ -22,11 +22,12 @@ SDK4.5 accepted and synchronized at 0321ef60721b3bf466c88455c1129a13d21fd540.
 SDK4.6 complete and synchronized at 6e3bc0a21f3b418a1768238adead1405e3e56394.
 SDK4.7 complete and synchronized at 7302bca5daa719f8db46136a9a519572394fb186.
 SDK4.8 complete and synchronized at 295a748841d0bf0669f519bb457678788c0ca52f.
-SDK4.9 implementation in progress. Foundation: private versioned SQLite exchange storage, bound instance/node
+SDK4.9 accepted and synchronized at7fb8b401f0892b094625bd5a1c122cc6aa2b766b.
+Independent SDK4-BATCH-001 correction qualified locally; SDK4.10 next. Foundation: private versioned SQLite exchange storage, bound instance/node
 identities, local operation claims and SDK3-backed read-only observations. No financial
 operation is enabled in foundation. Subsequent phases not started. No SDK5 work.
 
-Verified SDK4 progress: 45%; overall SDK: 28.60%. Count progress only after each required
+Verified SDK4 progress: 52%; overall SDK: 29.16%. Count progress only after each required
 test/audit/commit/push/equality gate passes. Mandatory full historical reruns at
 SDK4.8/.14/.17/.18 and whenever relevant inputs/environment change. Accumulated units,
 historical hashes and Core integrity at every numbered boundary. Preserve medium
@@ -485,3 +486,35 @@ unchanged. Reviewed actual financial/SQL diff and inventory. No SDK5 work.
 Containing commit awaits push/equality. Then SDK4.9 cumulative52%, overall29.16%.
 Immediately continue SDK4.10 fee policy/estimation/allocation, preserving approved
 payouts, exact integer accounting and explicit customer fee authorization.
+
+
+## SDK4.9 accepted / independent resource correction
+
+SDK4.9 committed and pushed as7fb8b401f0892b094625bd5a1c122cc6aa2b766b; HEAD/origin
+were equal and tree clean before the correction. Last accepted weighted52% /29.16%
+overall. Owner asked why100k: investigation confirmed it was an overly conservative
+SDK guard, not a mandated Core serialized-size ceiling. Independent LOW functional
+finding SDK4-BATCH-001 removes that restriction without introducing fee discounting.
+
+Uncommitted correction adds default400000-byte separately configurable budget (existing
+transport bound), actual400000 conventional-weight guard and existing16000 cost guard.
+Estimates and final pre-broadcast measurements check byte and weight limits separately.
+Existing stored budgets remain unchanged; explicit audited reconfiguration is permitted
+only without active/uncertain batches. Stale workers reject the changed policy. Legacy
+missing maximum_weight normalizes to400000 without weakening stored byte budgets.
+
+Actual pinned Core fixture sdk4_batch_resource_qualify.py passed:101012 serialized
+bytes,103766 conventional weight,19 PQ signatures, Core full-byte fee_size101012,
+confirmed same batch and exact final wallet reconciliation. Explicit policy revision
+was exercised. All temporary fixture resources cleaned. Focused policy/revision/resource
+unit tests pass. Final accumulated source/wheel runs are being collected; then audit,
+commit this correction separately, push/equality and resume SDK4.10 immediately.
+Do not repeat unchanged SDK4.9 large-batch or historical3840 qualification unnecessarily.
+
+
+SDK4-BATCH-001 final source and fresh isolated-wheel suites each passed141 tests,
+zero skips/failures. Exact45-file inventory, seven pins/494 RECORD/21 licenses,
+110 baseline hashes, Core source/binaries and SDK3 snapshot passed. Complete3840
+historical result unchanged/reused. Reviewed actual byte/weight/configuration diff;
+no fee discount or financial accounting change. Containing independent corrective
+commit awaits push/equality; immediately continue SDK4.10 after synchronization.

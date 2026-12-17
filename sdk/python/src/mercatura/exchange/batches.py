@@ -8,6 +8,7 @@ from mercatura.blockchain.utxo import UTXOClient
 from mercatura.errors import FinancialSafetyError,ValidationError,ResourceError
 from mercatura.rpc.models import freeze
 from mercatura.transactions.models import compact
+from mercatura.transactions.models import MAX_RAW_BYTES
 from .models import identifier,canonical
 from .withdrawals import WithdrawalService
 from .selection import economical_inputs,measure_authorization
@@ -17,11 +18,12 @@ from .selection import economical_inputs,measure_authorization
 class BatchPolicy:
     maximum_size: int=64
     interval_seconds: int=60
-    maximum_serialized_bytes: int=100000
+    maximum_serialized_bytes: int=400000
     maximum_verification_cost: int=16000
+    maximum_weight: int=400000
     def __post_init__(self):
         for value,minimum,maximum in ((self.maximum_size,1,500),(self.interval_seconds,0,3600),
-                (self.maximum_serialized_bytes,1,100000),(self.maximum_verification_cost,1,16000)):
+                (self.maximum_serialized_bytes,1,MAX_RAW_BYTES),(self.maximum_verification_cost,1,16000),(self.maximum_weight,1,400000)):
             if type(value) is not int or not minimum<=value<=maximum:raise ValidationError(4005)
 
 
@@ -31,6 +33,17 @@ class BatchWithdrawalService(WithdrawalService):
         self.policy=BatchPolicy() if policy is None else policy
         if type(self.policy) is not BatchPolicy:raise ValidationError(4005)
         self.store.bind_batch_policy(self.instance,asdict(self.policy))
+
+    def _wallet(self,row,*,spending=True):
+        if spending:self.store.bind_batch_policy(self.instance,asdict(self.policy))
+        return super()._wallet(row,spending=spending)
+
+    def reconfigure(self,policy,*,operation_id,authorize=False):
+        if authorize is not True:raise FinancialSafetyError(8001)
+        identifier(operation_id)
+        if type(policy) is not BatchPolicy:raise ValidationError(4005)
+        self.store.revise_batch_policy(self.instance,self.exchange.node_id,operation_id,asdict(self.policy),asdict(policy))
+        self.policy=policy
 
     def enqueue(self,operation_id,*,urgent=False,authorize=False):
         if authorize is not True:raise FinancialSafetyError(8001)
@@ -92,9 +105,12 @@ class BatchWithdrawalService(WithdrawalService):
         wallet=self.registry.root.for_wallet(tx.rpc.endpoint.wallet)
         selected,report=economical_inputs(self.registry,wallet,candidates,required)
         output_count=len(row['approved']['members'])+1
-        estimated=8+len(compact(len(selected)))+len(compact(output_count))+43*output_count+2+report['estimated_input_bytes']
-        if estimated>self.policy.maximum_serialized_bytes or report['estimated_verification_cost']>self.policy.maximum_verification_cost:raise ResourceError(9008)
-        report.update(estimated_serialized_upper_bound=estimated,recipient_count=len(row['approved']['members']))
+        stripped=8+len(compact(len(selected)))+len(compact(output_count))+43*output_count+41*len(selected)
+        estimated=stripped+2+report['estimated_input_bytes']-41*len(selected)
+        weight=3*stripped+estimated
+        if (estimated>self.policy.maximum_serialized_bytes or weight>self.policy.maximum_weight
+                or report['estimated_verification_cost']>self.policy.maximum_verification_cost):raise ResourceError(9008)
+        report.update(estimated_serialized_upper_bound=estimated,estimated_weight_upper_bound=weight,recipient_count=len(row['approved']['members']))
         result=self.store.reserve_withdrawal(self.instance,claim,selected,required,self.limits.maximum_pending.units)
         self.store.record_batch_selection(self.instance,claim.operation_id,dict(estimated=report))
         return self._view(result)
@@ -106,7 +122,9 @@ class BatchWithdrawalService(WithdrawalService):
 
     def _signed_limits(self,row,transaction):
         measured=measure_authorization(transaction,{(i['txid'],i['vout']):i['script'] for i in row['inputs']})
-        if measured['serialized_bytes']>self.policy.maximum_serialized_bytes or measured['verification_cost']>self.policy.maximum_verification_cost:raise ResourceError(9008)
+        measured['conventional_weight']=transaction.metrics.weight
+        if (measured['serialized_bytes']>self.policy.maximum_serialized_bytes or measured['conventional_weight']>self.policy.maximum_weight
+                or measured['verification_cost']>self.policy.maximum_verification_cost):raise ResourceError(9008)
         evidence=self.store.batch_selection(self.instance,row['operation_id']) or {}
         self.store.record_batch_selection(self.instance,row['operation_id'],dict(evidence,actual=measured,actual_fee_units=row['fee']))
 

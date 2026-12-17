@@ -10,12 +10,13 @@ evidence. Customer amounts and destinations never change to fit a batch.
 Construct `BatchWithdrawalService` with the same registry, reconciled AccountingService,
 WithdrawalLimits and approval provider as individual withdrawals. BatchPolicy binds
 the maximum member count, interval and resource limits durably. Its defaults are
-64 members, 60 seconds, 100000 serialized bytes and 16000 verification-cost units.
-The byte cap is a conservative SDK bound that guarantees conventional transaction
-weight cannot exceed Core's 400000-weight standardness ceiling. The 16000 cost cap
-comes from pinned Core policy. Conventional weight remains distinct from full-byte
-fee/block-space accounting; there is no fee witness discount. These are not block
-capacity limits. Maximum configurable member count is 500, additionally subject to bounded
+64 members, 60 seconds, a 400000-byte SDK budget, a 400000 conventional-weight
+ceiling and 16000 verification-cost units. The byte budget is configurable separately
+(up to the SDK transaction transport bound); Core's actual weight and standardness
+checks remain mandatory. Native PQ witness-heavy transactions can exceed100000 bytes
+while satisfying the weight limit. Fee and block-space accounting use full serialized
+bytes without a witness discount; conventional weight is a separate policy metric.
+These transaction guards are not block capacity limits. Maximum configurable member count is 500, additionally subject to bounded
 metadata, financial and actual Core resource limits. No witness discount applies.
 
 Call `enqueue(operation_id, urgent=..., authorize=True)` for authorized members.
@@ -23,7 +24,12 @@ Call `enqueue(operation_id, urgent=..., authorize=True)` for authorized members.
 an urgent request. Ordering uses durable priority, recorded timestamp and identifier.
 Wall-clock timestamps are not guaranteed to follow insertion order. An explicit
 `maximum_size` can split candidates into smaller chunks without changing amounts.
-Preview is read-only and does not reserve, sign or broadcast. Queue capacity is 4096
+Preview is read-only and does not reserve, sign or broadcast.
+
+Existing stored byte budgets remain unchanged on upgrade. Reopen with the matching
+policy, then use `reconfigure(new_policy, operation_id=..., authorize=True)` to revise
+it explicitly. Revision is audited and rejected while any batch is active or uncertain.
+Other workers must adopt the new policy; stale-policy spending is rejected. Queue capacity is 4096
 active entries; entries leave the queue atomically when attached to a batch.
 
 Pass the exact chosen ordered operation tuple to `authorize_batch`. Attachment is

@@ -59,7 +59,7 @@
       "status": "SDK4.9_QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
       "maximum_qualified_workload_members": 250,
       "fee_allocation": "exact proportional largest remainder; exchange-paid payouts preserved",
-      "resource_scope": "conservative SDK100000 serialized-byte cap plus Core conventional weight/standardness; full-byte fees without witness discount"
+      "resource_scope": "Separate configurable SDK serialized-byte budget, actual Core conventional weight<=400000 and verification cost<=16000; full-byte fees without witness discount. SDK4-BATCH-001 >100000-byte case qualified."
     }
   ]
 }

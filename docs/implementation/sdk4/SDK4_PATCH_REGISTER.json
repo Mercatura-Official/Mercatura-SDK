@@ -39,6 +39,24 @@
       "consensus_next_candidate_confirmations": 100,
       "normal_wallet_selection_confirmations": 101,
       "requirement": "Separate Core maintenance review; future behavior change requires joint Core/SDK compatibility audit and explicit baseline revision. SDK4 preserves pinned behavior."
+    },
+    {
+      "id": "SDK4-BATCH-001",
+      "severity": "LOW",
+      "status": "QUALIFIED_PENDING_CORRECTIVE_COMMIT_AND_PUSH",
+      "root_cause": "Initial SDK serialized-byte bound was conservatively derived from conventional weight and unnecessarily rejected Core-standard native PQ transactions above100000 bytes.",
+      "resolution": "Separate configurable byte budget (default400000, bounded by existing transport limit), actual conventional weight<=400000 and verification cost<=16000; full-byte fees unchanged. Explicit audited policy revision only without active/uncertain batches; existing budgets preserved.",
+      "live_evidence": {
+        "serialized_bytes": 101012,
+        "conventional_weight": 103766,
+        "pq_signatures": 19,
+        "core_fee_size": 101012,
+        "broadcast_confirmed": true
+      },
+      "evidence": [
+        "scripts/sdk4_batch_resource_qualify.py",
+        "SDK4_BATCH_001_PACKAGE_QUALIFICATION.json"
+      ]
     }
   ]
 }

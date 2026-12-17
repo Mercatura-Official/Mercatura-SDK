@@ -58,6 +58,7 @@ class ExchangeStore(Protocol):
     def hold_withdrawal(self,instance,claim):...
     def cancel_withdrawal(self,instance,claim):...
     def bind_batch_policy(self,instance,policy):...
+    def revise_batch_policy(self,instance,node,operation,expected,policy):...
     def enqueue_batch(self,instance,operation,priority):...
     def queued_batches(self,instance,alias):...
     def create_batch(self,instance,batch,alias,details,approved,member_digests):...
@@ -724,12 +725,38 @@ class SQLiteExchangeStore:
             row=db.execute('SELECT status,report FROM ex_accounting_gates WHERE instance=? AND alias=?',(instance,alias)).fetchone()
             return None if row is None else dict(status=row[0],report=json.loads(row[1]))
 
+    @staticmethod
+    def _batch_policy_normalized(value):
+        result=json.loads(value) if type(value) is str else dict(value)
+        result.setdefault('maximum_weight',400000)
+        return result
+
     def bind_batch_policy(self,instance,policy):
         payload=canonical(policy)
         with self._atomic() as db:
             old=db.execute('SELECT policy FROM ex_batch_policy WHERE instance=?',(instance,)).fetchone()
-            if old and old[0]!=payload:raise FinancialSafetyError(8009)
+            if old and self._batch_policy_normalized(old[0])!=self._batch_policy_normalized(policy):raise FinancialSafetyError(8009)
             db.execute('INSERT OR IGNORE INTO ex_batch_policy VALUES (?,?)',(instance,payload))
+
+    def revise_batch_policy(self,instance,node,operation,expected,policy):
+        identifier(operation)
+        details=canonical(dict(kind='batch_policy_revision',previous=expected,current=policy))
+        with self._atomic() as db:
+            prior=db.execute('SELECT node,kind,details,state FROM ex_operations WHERE instance=? AND id=?',(instance,operation)).fetchone()
+            old=db.execute('SELECT policy FROM ex_batch_policy WHERE instance=?',(instance,)).fetchone()
+            if prior:
+                recorded=json.loads(prior[2])
+                if (prior[0]!=node or prior[1]!='configuration' or prior[3]!='COMPLETED' or recorded.get('kind')!='batch_policy_revision'
+                        or self._batch_policy_normalized(recorded['current'])!=self._batch_policy_normalized(policy)
+                        or self._batch_policy_normalized(expected) not in (self._batch_policy_normalized(recorded['previous']),self._batch_policy_normalized(recorded['current']))
+                        or old is None or self._batch_policy_normalized(old[0])!=self._batch_policy_normalized(policy)):raise FinancialSafetyError(8009)
+                return
+            if old is None or self._batch_policy_normalized(old[0])!=self._batch_policy_normalized(expected):raise FinancialSafetyError(8009)
+            if db.execute("SELECT 1 FROM ex_withdrawals w JOIN ex_financial_ops f ON w.instance=f.instance AND w.operation=f.id WHERE w.instance=? AND f.kind='WITHDRAWAL_BATCH' AND w.state NOT IN ('CONFIRMED','CANCELLED') LIMIT 1",(instance,)).fetchone():raise FinancialSafetyError(8008)
+            if db.execute('SELECT count(*) FROM ex_operations WHERE instance=?',(instance,)).fetchone()[0]>=100000:raise ResourceError(9011)
+            db.execute('UPDATE ex_batch_policy SET policy=? WHERE instance=?',(canonical(policy),instance))
+            db.execute("INSERT INTO ex_operations(instance,id,node,kind,details,state) VALUES (?,?,?,'configuration',?,'COMPLETED')",(instance,operation,node,details))
+            db.execute("INSERT INTO ex_history(instance,operation,previous,current,timestamp) VALUES (?,?,NULL,'COMPLETED',?)",(instance,operation,int(time.time())))
 
     def enqueue_batch(self,instance,operation,priority):
         if type(priority) is not int or priority not in (0,1):raise ValidationError(4005)

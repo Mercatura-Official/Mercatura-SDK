@@ -63,7 +63,7 @@ class AccountingService:
             incoming=historical_total((d['units'] for d in deposits if d['observation'].get('status') in ('CONFIRMED','UNCONFIRMED') and d['observation'].get('confirmations',-1)>=0),max_entries=100000,max_digits=18)
             internal_incoming=0;internal_outgoing=0
             for operation in operations:
-                if operation['kind'] in ('INTERNAL_TRANSFER','INTERNAL_RECEIPT'):
+                if operation['kind'] in ('INTERNAL_TRANSFER','INTERNAL_RECEIPT','TREASURY_OUT','TREASURY_IN'):
                     values,_=contribution('financial',operation,None)
                     internal_incoming+=values['incoming'];internal_outgoing+=values['outgoing']
             incoming+=internal_incoming
@@ -97,6 +97,7 @@ class AccountingService:
                 network_fee_units=sum(op['network_fee'] for op in operations if op['kind']=='WITHDRAWAL'),
                 internal_incoming_units=internal_incoming,internal_outgoing_and_fee_units=internal_outgoing,
                 consolidation_network_fee_units=sum(op['network_fee'] for op in operations if op['kind']=='INTERNAL_TRANSFER'),
+                treasury_network_fee_units=sum(op['network_fee'] for op in operations if op['kind'] in ('TREASURY_OUT','TREASURY_IN')),
                 customer_charge_units=sum(op['customer_charge'] for op in operations if op['kind']=='WITHDRAWAL'),
                 customer_network_charge_instructions_units=customer_network,external_charge_execution_proven=False,
                 complete_trading_ledger=False,opening_balance_policy='zero; unexplained pre-existing funds require explicit operator reconciliation')

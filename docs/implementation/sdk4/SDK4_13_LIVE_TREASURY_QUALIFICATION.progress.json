@@ -1,0 +1,33 @@
+{
+  "stage": "PASS; only owned nodes/datadirs cleaned",
+  "completed_cases": [
+    {
+      "operation": "pq-replenish",
+      "state": "CONFIRMED",
+      "fee_units": 17,
+      "hot_units": 520,
+      "customer_credit_requests": 0,
+      "cold_private_material_in_online_api": false,
+      "liquidity": "WITHIN_TARGET_RANGE"
+    },
+    {
+      "operation": "cold-transfer",
+      "state": "CONFIRMED",
+      "fee_units": 6,
+      "hot_units": 314,
+      "customer_credit_requests": 0,
+      "cold_private_material_in_online_api": false,
+      "liquidity": "WITHIN_TARGET_RANGE"
+    },
+    {
+      "operation": "mw-replenish",
+      "state": "CONFIRMED",
+      "fee_units": 6,
+      "hot_units": 834,
+      "customer_credit_requests": 0,
+      "cold_private_material_in_online_api": false,
+      "liquidity": "WITHIN_TARGET_RANGE"
+    }
+  ],
+  "elapsed_seconds": 111.49280224900576
+}

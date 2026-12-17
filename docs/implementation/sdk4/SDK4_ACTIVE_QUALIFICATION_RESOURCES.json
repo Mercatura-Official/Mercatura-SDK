@@ -85,6 +85,49 @@
       "expected_seconds": "180\u2013360",
       "exit_code": 0,
       "completed_report": "SDK4_12_LIVE_CONSOLIDATION_QUALIFICATION.json"
+    },
+    {
+      "pid": 62867,
+      "start_ticks": 10889808,
+      "script": "/tmp/sdk413-qualification-q2g5dszm/supervisor.py",
+      "run_directory": "/tmp/sdk413-qualification-q2g5dszm",
+      "status": "COMPLETED_FAIL; only owned nodes/datadirs cleaned",
+      "qualification": "SDK4.13 actual Core hot/cold PSBT file handoff, PQ/MercaWeave replenishment and hot-to-cold allowlisted transfer",
+      "reason": "New offline custody boundary requires runtime qualification; preflight and focused guards pass; one shared pair of isolated nodes, no old benchmark repetition",
+      "expected_seconds": "180\u2013360; operation mining timeout600",
+      "logs": "/tmp/sdk413-qualification-q2g5dszm/run.log",
+      "result": "/tmp/sdk413-qualification-q2g5dszm/result.json",
+      "report": "/home/gwestcot/projects/Mercatura-SDK/docs/implementation/sdk4/SDK4_13_LIVE_TREASURY_QUALIFICATION.json",
+      "exit_code": 1,
+      "reason_failed": "Offline restored wallet rescan result ambiguous; no treasury transfer attempted; small restore prerequisite investigation underway"
+    },
+    {
+      "pid": 64219,
+      "start_ticks": "10962988",
+      "script": "/tmp/sdk413-qualified-rescan-6g7760jg/supervisor.py",
+      "run_directory": "/tmp/sdk413-qualified-rescan-6g7760jg",
+      "status": "COMPLETED_FAIL; only owned nodes/datadirs cleaned",
+      "qualification": "SDK4.13 actual Core hot/cold PSBT workflow after separately qualified native catch-up readiness correction",
+      "reason": "Previous live attempt stopped before financial execution; new treasury workflows still require runtime qualification",
+      "expected_seconds": "180\u2013360; no repeated capacity fixture",
+      "logs": "/tmp/sdk413-qualified-rescan-6g7760jg/run.log",
+      "result": "/tmp/sdk413-qualified-rescan-6g7760jg/result.json",
+      "report": "/home/gwestcot/projects/Mercatura-SDK/docs/implementation/sdk4/SDK4_13_LIVE_TREASURY_QUALIFICATION.json",
+      "exit_code": 1,
+      "reason_failed": "Core process(finalize=False) correctly reported complete=False; final extraction was complete. New treasury condition incorrectly required both; corrected to final Core extraction authority already qualified in SDK3."
+    },
+    {
+      "pid": 65089,
+      "start_ticks": "10984614",
+      "script": "/tmp/sdk413-finalized-wt0jr42q/supervisor.py",
+      "run_directory": "/tmp/sdk413-finalized-wt0jr42q",
+      "status": "COMPLETED_PASS; only owned Core nodes/datadirs cleaned",
+      "expected_seconds": "180\u2013360",
+      "reason": "Actual treasury composition remains unexecuted; corrected intermediate versus final PSBT completion check with focused regression. No capacity benchmark.",
+      "logs": "/tmp/sdk413-finalized-wt0jr42q/run.log",
+      "result": "/tmp/sdk413-finalized-wt0jr42q/result.json",
+      "report": "/home/gwestcot/projects/Mercatura-SDK/docs/implementation/sdk4/SDK4_13_LIVE_TREASURY_QUALIFICATION.json",
+      "exit_code": 0
     }
   ]
 }

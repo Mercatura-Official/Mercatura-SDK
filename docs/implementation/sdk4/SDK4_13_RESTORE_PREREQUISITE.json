@@ -1,0 +1,20 @@
+{
+  "rescan": "FinancialSafetyError",
+  "core_ready": false,
+  "reasons": [
+    "accounting_incomplete",
+    "pq_group_catchup_pending",
+    "recovery_incomplete"
+  ],
+  "flags": {
+    "private_keys_enabled": true,
+    "scanning": false,
+    "accounting_complete": false,
+    "pq_recovery_pending": false,
+    "pq_group_authentication_pending": false,
+    "pq_group_catchup_pending": true,
+    "pq_group_catchup_error": ""
+  },
+  "group_recovery_status": "catchup_pending",
+  "scope": "small isolated native PQ/MercaWeave restore prerequisite; original unloaded; one block; no treasury send"
+}

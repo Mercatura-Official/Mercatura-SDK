@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "elapsed_seconds": 111.48572357800731,
+  "cases": [
+    {
+      "operation": "pq-replenish",
+      "state": "CONFIRMED",
+      "fee_units": 17,
+      "hot_units": 520,
+      "customer_credit_requests": 0,
+      "cold_private_material_in_online_api": false,
+      "liquidity": "WITHIN_TARGET_RANGE"
+    },
+    {
+      "operation": "cold-transfer",
+      "state": "CONFIRMED",
+      "fee_units": 6,
+      "hot_units": 314,
+      "customer_credit_requests": 0,
+      "cold_private_material_in_online_api": false,
+      "liquidity": "WITHIN_TARGET_RANGE"
+    },
+    {
+      "operation": "mw-replenish",
+      "state": "CONFIRMED",
+      "fee_units": 6,
+      "hot_units": 834,
+      "customer_credit_requests": 0,
+      "cold_private_material_in_online_api": false,
+      "liquidity": "WITHIN_TARGET_RANGE"
+    }
+  ],
+  "live_core_nodes": 2,
+  "private_cold_rpc_credentials_supplied_to_online_worker": false,
+  "offline_native_backup_restore": true,
+  "signing": "Native Core PSBT in separate network-disabled worker; public artifacts only",
+  "physical_airgap_certification": false,
+  "production_isolation": "Operator provisioning and deployment audit required",
+  "capacity_benchmark": false,
+  "core_modified": false
+}

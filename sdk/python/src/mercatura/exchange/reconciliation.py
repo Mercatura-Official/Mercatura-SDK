@@ -19,7 +19,7 @@ def contribution(kind,record,approved):
         if observed.get('status') in ('CONFIRMED','UNCONFIRMED') and type(count) is int and count>=0:result['incoming']=amount
         txid=hash_identifier(record['txid'])
     elif kind=='financial':
-        if record['kind'] not in ('DEPOSIT_CREDIT','WITHDRAWAL','WITHDRAWAL_BATCH','INTERNAL_TRANSFER','INTERNAL_RECEIPT'):raise FinancialSafetyError(8011)
+        if record['kind'] not in ('DEPOSIT_CREDIT','WITHDRAWAL','WITHDRAWAL_BATCH','INTERNAL_TRANSFER','INTERNAL_RECEIPT','TREASURY_OUT','TREASURY_IN'):raise FinancialSafetyError(8011)
         txid=record['txid']
         if txid is not None:hash_identifier(txid)
         if record['kind']=='DEPOSIT_CREDIT':result['credits']=1
@@ -40,6 +40,16 @@ def contribution(kind,record,approved):
             receipt=record['receipt'];count=receipt.get('confirmations') if type(receipt) is dict else None
             if (type(count) is not int or count<0 or receipt.get('status') not in ('CONFIRMED','UNCONFIRMED')
                     or receipt.get('units')!=record['details']['units'] or record['customer_charge']!=0):raise FinancialSafetyError(8011)
+            result['incoming']=Amount(receipt['units']).units
+        elif record['kind']=='TREASURY_OUT':
+            if record['customer_charge']!=0:raise FinancialSafetyError(8011)
+            result['network_fees']=Amount(record['network_fee']).units
+            if txid is not None:result['outgoing']=Amount(record['details']['units']).units+result['network_fees']
+        elif record['kind']=='TREASURY_IN' and txid is not None and record['receipt'] is not None:
+            receipt=record['receipt'];count=receipt.get('confirmations') if type(receipt) is dict else None
+            if (type(count) is not int or count<0 or receipt.get('status')!=('CONFIRMED' if count else 'UNCONFIRMED')
+                    or receipt.get('txid')!=txid or receipt.get('units')!=record['details']['units'] or record['customer_charge']!=0):raise FinancialSafetyError(8011)
+            result['network_fees']=Amount(record['network_fee']).units
             result['incoming']=Amount(receipt['units']).units
     else:raise FinancialSafetyError(8011)
     return result,txid

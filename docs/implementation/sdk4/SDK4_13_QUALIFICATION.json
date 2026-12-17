@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "phase": "SDK4.13",
+  "status": "QUALIFIED_PENDING_COMMIT_AND_SYNC",
+  "schema": 14,
+  "source_qualification": {
+    "accumulated_run_tests": 233,
+    "accumulated_seconds": 124.792,
+    "log": "/tmp/sdk413-source-gate.log",
+    "final_focused_tests": 13,
+    "current_unique_test_inventory": 235,
+    "note": "Two final receipt/contribution tests added after accumulated discovery; final13 focused tests cover both. No claim of fresh full235 run."
+  },
+  "live_core": {
+    "status": "PASS",
+    "cases": 3,
+    "elapsed_seconds": 111.48572357800731,
+    "evidence": "SDK4_13_LIVE_TREASURY_QUALIFICATION.json",
+    "flows": [
+      "Standard PQ offline Core PSBT cold-to-hot520; fee17",
+      "Allowlisted hot-to-cold200 MercaWeave destination; fee6",
+      "MercaWeave offline Core PSBT cold-to-hot520; fee6"
+    ],
+    "final_hot_units": 834,
+    "customer_credits": 0,
+    "online_worker_cold_credentials": false,
+    "actual_backup_restore": true,
+    "physical_airgap_certification": false
+  },
+  "installed_qualification": {
+    "status": "PASS",
+    "tests": 31,
+    "inventory": 49,
+    "scope": "FOCUSED",
+    "evidence": "SDK4_13_FOCUSED_PACKAGE_QUALIFICATION.json",
+    "runtime_dependencies": [],
+    "restricted_build": "SDK3-BUILD-001 controls retained;7 pins494 RECORD digests21 licenses"
+  },
+  "historical": {
+    "baseline_hashes": 110,
+    "sdk3_snapshot_files": 139,
+    "pinned_core": "PASS",
+    "semantic_evidence": "Unchanged SDK4.8 3840 checks; next mandatory complete SDK4.14"
+  },
+  "requirements": {
+    "A": "Configurable hot liquidity target bands",
+    "B": "Ordered min/target/max validation",
+    "C": "Alert-only replenishment/excess observations",
+    "D": "Exact destination allowlist and explicit hot-to-cold approvals",
+    "E": "Immutable externally approved public cold-to-hot requests",
+    "F": "Native Core funded, processed and finalized PSBT file handoff",
+    "G": "Separate offline worker; no cold RPC credentials or private backup in online API",
+    "H": "Pinned hot/cold destination allowlists",
+    "I": "Separate durable TREASURY_OUT/IN accounting",
+    "J": "Actual Standard PQ and MercaWeave signing and receipt qualification",
+    "K": "Permanent custody-script exclusions from ordinary fund selection and purpose guards",
+    "L": "Automatic cold transfers/replenishment remain disabled",
+    "M": "Independent native custody cryptography explicitly deferred5\u20137"
+  },
+  "restrictions": [
+    "Physical isolation, operator provisioning, media handling and custody deployment audit required; same-host worker test is functional only",
+    "Manifest is bounded public identity/recovery snapshot, not live complete cold balance or unsupported native watch-only claim",
+    "Current complete wallet UTXO path fails closed above1000; coordinated storage finding remains OPEN until17",
+    "Retain all financial/identity records; no archival backend implemented",
+    "Profile digest changes invalidate old active-profile work; finish/reconcile pending treasury operations before profile replacement",
+    "SDK3-BUILD-001 remains restricted-build MEDIUM; no unrestricted public distribution"
+  ],
+  "development_findings": [
+    "SDK4-RESCAN-001 independently resolved/pushed9267ddf; one-block actual Core prerequisite passed",
+    "Intermediate walletprocesspsbt complete=False with finalize=False is expected; require final Core extraction complete instead, with regression",
+    "Prepared-submission recovery requires original journal bytes and claim-bound positive receipt; no mutation retries"
+  ],
+  "source_sha256": {
+    "sdk/python/src/mercatura/exchange/treasury.py": "709dfb9a19348a3c6d916e784c96a0d3d4575e07264e4f5f7eaed559bc9c91bb",
+    "sdk/python/src/mercatura/exchange/store.py": "72f778c69cb8b9a97130e0b5ffd8d6182deabe62eadc90c77012b22d72af28a0",
+    "sdk/python/src/mercatura/exchange/reconciliation.py": "b51a512c3686804117dc7140197ad208735dfe841de8f6224896d59b8c635b4a",
+    "sdk/python/src/mercatura/exchange/accounting.py": "8b15926d9ffbe2d62928d29c7eae7e44f414ce7bc9b0076bf75293ba8a694737"
+  }
+}

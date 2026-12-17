@@ -12,6 +12,7 @@ from mercatura.addresses import Address
 from mercatura.errors import CompatibilityError,FinancialSafetyError,ResourceError
 from mercatura.exchange import SQLiteExchangeStore
 from mercatura.network import network_parameters
+from mercatura.exchange.store import SCHEMA_VERSION
 import test_exchange_accounting as accounting
 from test_exchange_storage import historical_fixture
 
@@ -78,7 +79,7 @@ class InternalDestinationTests(unittest.TestCase):
                 events=store._db.execute('SELECT sequence,event FROM ex_event_positions ORDER BY sequence').fetchall()
             historical_fixture(path,SQLiteExchangeStore._schema_v12,12)
             with SQLiteExchangeStore(path) as store:
-                self.assertEqual(store._db.execute('PRAGMA user_version').fetchone()[0],13)
+                self.assertEqual(store._db.execute('PRAGMA user_version').fetchone()[0],SCHEMA_VERSION)
                 self.assertEqual(store.financial_operation('exchange','credit'),credit)
                 self.assertEqual(store._db.execute('SELECT sequence,event FROM ex_event_positions ORDER BY sequence').fetchall(),events)
                 store.protect_internal_destination('exchange','hot',address)

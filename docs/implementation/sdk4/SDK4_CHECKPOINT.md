@@ -1221,3 +1221,62 @@ finalization available; inspect actual offline/watch-only/native PQ limitations,
 implement hot liquidity/allowlists/separate treasury intents without exposing cold
 private material to online service. No label-only cold isolation claim. No background
 Core/test fixture currently active; preserve pinned Core/historical inputs.
+
+
+## SDK4.13 implementation in progress (preserve partial work)
+
+Accepted12 implementationd273f47, acceptanceabe8782 pushed/equality verified clean.
+Accepted70%, overall30.60%.13 now implements treasury.py: bounded hot liquidity
+alerts, public offline custody manifests, explicitly provisioned verification,
+separate offline Core PSBT signer with pinned hot-destination allowlist/backup hash
+reverification, immutable JSON handoff envelopes, hot-to-cold treasury and signed
+cold-to-hot replenishment. Cold RPC/private data are absent from online service.
+Network-disabled Core plus operator-provisioned isolation/restore evidence is required;
+software does not claim physical airgap certification. No native crypto/key engine.
+
+Schema14 appends versioned public custody profiles and permanent public address
+ownership; indexed active profiles, treasury proof holds, exact signed-input
+reservations and separate TREASURY_OUT/IN accounting. Cold scripts excluded from
+ordinary withdrawal/consolidation/liquidity candidates even if imported into an
+online wallet.13->14 migration explicit; old financial/event records unchanged.
+Public manifest/envelope preflight PASS. Initial6 treasury tests had one wrong test
+exception expectation (FinancialSafetyError correctly raised); fixed, not counted
+as pass. Current treasury/migration/storage/source regressions running; collect
+results. No Core fixture/live treasury test started yet. Need focused signer/online
+boundary tests, prerequisite preflight and one shared two-node synthetic offline
+Core workflow qualification, then accumulated numbered gates/diff/trace/commit/push.
+Private signer must run in a separate offline process; online imports public
+manifest and signed PSBT only. Use existing qualified wallet/PSBT/transaction paths.
+STORAGE001 remains OPEN with mandatory bounded live/history/reconciliation by17.
+No old large capacity evidence or fixtures regenerated. No SDK5.
+
+
+SDK4.13 detached live qualification started: supervisor62867; ownership/
+start ticks, paths/results in active resource register. Expected3–6min, two isolated
+Core nodes, one shared chain. Separate online/offline workers; online config has
+no cold RPC credential/backup path. Native actual backup/restore, public manifest,
+PQ/MercaWeave offline PSBT replenishment, allowlisted hot-to-cold, exact balances
+and no customer credits. Functional isolation test, not physical airgap certification.
+Current10 new treasury/guard tests and24 affected migration/storage checks pass.
+Recover detached results before repeating; never terminate unrelated Core nodes.
+
+
+## Latest: SDK4.13 qualification completed; final commit/sync pending
+
+SDK4-RESCAN-001 independently qualified19 source/19 isolated-wheel tests,
+48-file staged snapshot, actual native Core restore; pushed9267ddf. No mutation
+retries; finite read-only wait for scheduled catch-up, all readiness guards intact.
+SDK4.13 live3 treasury flows PASS111.486s: PQ replenishment520/fee17, hot-to-cold
+200/fee6, MercaWeave replenishment520/fee6; final hot834; no customer credits.
+Separate online/offline workers; actual native backup/restore; no cold credentials
+online. Functional same-host isolation is not physical airgap certification.
+Source233 PASS124.792s + final13 focused PASS (current235 unique inventory).
+110 baseline hashes, pinned Core, historical139-file SDK3 snapshot PASS.
+Fresh installed-wheel final31 focused tests PASS; exact49-file inventory.
+Schema14 preserves custody address ownership and financial evidence. Separate
+claim-bound receipts, immutable treasury terms and exact cold-input reservations.
+Read SDK4_13_QUALIFICATION.json; finish diff/commit/push then mark13 accepted75%,
+overall31.00%. Current accepted12=70%,30.60% until mandatory sync.
+No owned live Core fixture active. Storage001 stays OPEN; bounded monitoring,
+settlement and live accounting mandatory by17, independent14 implementation next.
+No old capacity benchmarks repeated; no Core/dependency changes or SDK5.

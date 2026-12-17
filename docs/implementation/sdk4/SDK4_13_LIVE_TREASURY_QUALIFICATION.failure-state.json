@@ -1,0 +1,13 @@
+{
+  "action": "cold-sign-pq",
+  "operations": [
+    [
+      "pq-replenish",
+      "CLAIMED",
+      0,
+      0,
+      0
+    ]
+  ],
+  "scope": "synthetic fixture only; captured before cleanup"
+}

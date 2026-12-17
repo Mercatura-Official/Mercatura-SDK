@@ -1,0 +1,13 @@
+{
+  "initial_rescan": "AMBIGUOUS_READINESS",
+  "before_reasons": [
+    "accounting_incomplete",
+    "pq_group_catchup_pending",
+    "recovery_incomplete"
+  ],
+  "after_reasons": [],
+  "after_core_ready": true,
+  "rescan_mutations": 1,
+  "financial_transfers": 0,
+  "scope": "one-block prerequisite; two-second read-only wait for Core scheduled native catch-up"
+}

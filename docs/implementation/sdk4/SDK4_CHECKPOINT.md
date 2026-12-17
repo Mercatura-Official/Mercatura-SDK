@@ -1013,3 +1013,26 @@ All active tests completed. Audit/commit/push now; then continue durable bounded
 monitor/settlement/accounting work. Next remaining helper restrictions include strict
 complete-UTXO overflow and configurable streamed backup capacity, without weakening
 Core ownership, MercaWeave recovery or financial authorization. Parent finding OPEN.
+
+
+## Follow-up backup provisioning bound (latest)
+
+Bounded financial-hold component8b71a54a50e8cd9187cb9e621e26b74702e4222a pushed;
+HEAD/origin equality verified. Parent storage finding OPEN, acceptedSDK4 still65%.
+
+LocalBackupVerifier absolute1GiB configurable-budget ceiling removed; default256MiB
+and all1MiB streaming/private file/no-symlink/header/stability/hash checks unchanged.
+Finite explicit operator budget up to signed64-bit file-size range.4 source wallet
+tests PASS0.373s; exact46-file restricted wheel4 FOCUSED installed tests PASS,7pins/
+494 RECORD/21 licenses preserved. No multi-gigabyte read/mining/restore repetition: 
+streaming algorithm unchanged, targeted test uses a small synthetic SQLite-header
+file with an explicit4GiB budget and confirms private-file rejection. No actual
+large-wallet throughput or new restore proof claimed. Component commit/push next.
+
+Next main work: bounded durable live transaction/deposit recognition, settlement and
+accounting totals; current EventPoller4096 lifetime map and whole-history consumers
+remain unresolved. SDK3 listunspent is already RPC-bounded; add a truthful bounded
+candidate workflow instead of calling a sample a complete eligible balance. Pinned
+Core receive.cpp GetBalance does NOT exclude locked outputs; do not substitute its
+trusted total for exact eligible/available funds. Keep100/101 maturity and all
+selected-input Core proofs. No active benchmark or owned Core fixture; no SDK5.

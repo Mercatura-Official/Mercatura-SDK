@@ -76,3 +76,12 @@ Ordinary exchange settlement defaults to 24 confirmations, independently from th
 qualified 100-confirmation candidate maturity and 101-confirmation wallet selection.
 Core wallet-policy alignment remains a separate maintenance work order with joint
 Core/SDK compatibility audit; SDK4 does not modify that behavior.
+
+
+Backup verification retains its256MiB default byte budget and fixed1MiB streaming
+chunks. Operators may explicitly provision a larger finite maximum_bytes (up to the
+positive signed64-bit file-size range); the former absolute1GiB ceiling is removed.
+Private-file, no-symlink, SQLite-header, stable-file and hash checks are unchanged.
+This permits growing high-volume MercaWeave wallet recovery records without implying
+that grouping compresses backups or that a file hash proves restoration. Large-file
+throughput is not rebenchmarked: only configured-budget validation changed.

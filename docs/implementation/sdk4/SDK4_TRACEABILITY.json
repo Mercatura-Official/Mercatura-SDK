@@ -2884,7 +2884,7 @@
       "commit": "b759f63e25415f3f9bd9a24097d067403469181f"
     },
     "bounded_financial_holds": {
-      "status": "FOCUSED_QUALIFIED_PENDING_COMMIT_PUSH",
+      "status": "ACCEPTED_COMPONENT",
       "schema_version": 11,
       "point_settlement_lookup": true,
       "indexed_hold_exists": true,
@@ -2897,7 +2897,15 @@
       ],
       "focused_installed_tests": 49,
       "focused_new_tests": 5,
-      "hold_metadata": "retained per-wallet, monotonic and missing evidence fails closed"
+      "hold_metadata": "retained per-wallet, monotonic and missing evidence fails closed",
+      "commit": "8b71a54a50e8cd9187cb9e621e26b74702e4222a"
+    },
+    "backup_budget": {
+      "status": "FOCUSED_QUALIFIED_PENDING_COMMIT_PUSH",
+      "source_installed": 4,
+      "default_preserved": true,
+      "streamed_hash_unchanged": true,
+      "large_performance": "NOT_REEXECUTED; validation-only change"
     }
   }
 }

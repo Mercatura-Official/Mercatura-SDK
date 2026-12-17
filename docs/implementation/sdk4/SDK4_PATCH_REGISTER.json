@@ -108,12 +108,21 @@
         "commit": "b759f63e25415f3f9bd9a24097d067403469181f"
       },
       "bounded_holds": {
-        "status": "FOCUSED_QUALIFIED_PENDING_COMMIT_PUSH",
+        "status": "ACCEPTED_COMPONENT",
         "schema_version": 11,
         "focused_installed_tests": 49,
         "retained_operations": 1000003,
         "history_wide_hold_updates": "REPLACED_BY_DURABLE_EPOCH",
-        "evidence": "SDK4_FINANCIAL_HOLD_QUALIFICATION.json"
+        "evidence": "SDK4_FINANCIAL_HOLD_QUALIFICATION.json",
+        "commit": "8b71a54a50e8cd9187cb9e621e26b74702e4222a"
+      },
+      "backup_budget": {
+        "status": "FOCUSED_QUALIFIED_PENDING_COMMIT_PUSH",
+        "default_bytes": 268435456,
+        "configured_maximum": "positive signed64-bit, finite and explicit",
+        "source_tests": 4,
+        "installed_tests": 4,
+        "streaming_and_safety_checks": "UNCHANGED"
       }
     }
   ]

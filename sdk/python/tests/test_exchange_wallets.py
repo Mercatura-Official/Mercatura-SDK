@@ -57,5 +57,15 @@ class ExchangeWalletTests(unittest.TestCase):
             os.chmod(path,0o644)
             with self.assertRaises(ResourceError):verifier.verify(str(path))
 
+    def test_explicit_large_backup_budget_preserves_bounded_private_file_checks(self):
+        self.assertEqual(LocalBackupVerifier(assert_local_core=True).maximum_bytes,268435456)
+        verifier=LocalBackupVerifier(assert_local_core=True,maximum_bytes=4*1024**3)
+        with self.assertRaises(ValidationError):LocalBackupVerifier(assert_local_core=True,maximum_bytes=2**63)
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'synthetic';path.write_bytes(b'SQLite format 3\x00'+bytes(4080));os.chmod(path,0o600)
+            result=verifier.verify(str(path));self.assertEqual(result.bytes_verified,4096)
+            os.chmod(path,0o644)
+            with self.assertRaises(ResourceError):verifier.verify(str(path))
+
 
 if __name__=='__main__':unittest.main()

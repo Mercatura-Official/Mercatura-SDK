@@ -47,7 +47,7 @@ class BackupVerifier(Protocol):
 class LocalBackupVerifier:
     def __init__(self,*,assert_local_core=False,maximum_bytes=268435456):
         if assert_local_core is not True:raise FinancialSafetyError(8011)
-        if type(maximum_bytes) is not int or not 4096<=maximum_bytes<=1073741824:raise ValidationError(4005)
+        if type(maximum_bytes) is not int or not 4096<=maximum_bytes<=2**63-1:raise ValidationError(4005)
         self.maximum_bytes=maximum_bytes
     def preflight(self,node_path):
         try:

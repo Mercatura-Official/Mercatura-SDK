@@ -1,0 +1,50 @@
+{
+  "status": "QUALIFIED_LOCAL_COMPONENT_PARENT_OPEN",
+  "finding": "SDK4-STORAGE-001",
+  "schema": 16,
+  "correction": "Indexed durable settlement bootstrap/dirty queue, bounded processing, gate-only suspension and recoverable wallet-scope notice; no lifetime history materialization for advance",
+  "source_tests": {
+    "new_focused": 7,
+    "adjacent_accounting": 6,
+    "final_seconds": 8.916,
+    "log": "/tmp/sdk417-settlement-focused-final.log"
+  },
+  "installed_tests": {
+    "adjacent": 36,
+    "final_focused": 7,
+    "unique_covered": 36,
+    "inventory": 51,
+    "evidence": [
+      "SDK4_17_SETTLEMENT_PACKAGE_QUALIFICATION.json",
+      "SDK4_17_SETTLEMENT_FINAL_PACKAGE_QUALIFICATION.json"
+    ],
+    "note": "Final7 enhance the same component tests; not43 unique tests"
+  },
+  "live_core": {
+    "evidence": "SDK4_17_SETTLEMENT_LIVE_PREREQUISITE.json",
+    "scope": "Small one-block actual helper composition; no payment or large/complete historical reconciliation claim"
+  },
+  "tested": [
+    "41 records with materialization budget8; budget1 processing and indexed query plan",
+    "Earlier-key insert/restart and FIFO dirty changes",
+    "Confirmation loss and eligibility revocation without new credits",
+    "Failure and actual process termination before progress commit",
+    "Corrupt cursor/counter failure holds readiness",
+    "Full outbox preserves gate and one eventual all-wallet suspension notice",
+    "Schema15->16 record and event-sequence preservation; no eager lifetime work-queue migration"
+  ],
+  "development_findings": [
+    "Initial corrupt-state error occurred before catch/hold; moved durable initialization into guarded error boundary before qualification",
+    "Replaced per-history suspension writes with durable all-wallet notification; full outbox retains pending notice"
+  ],
+  "remaining": [
+    "Bounded normalized live Core history/deposit monitoring and assigned address lookup",
+    "Complete Core-backed accounting integration and durable historical audit",
+    "Truthful bounded UTXO candidates/readiness",
+    "Full source/installed/coverage/integrated live and mandatory17 acceptance gates"
+  ],
+  "source_sha256": {
+    "sdk/python/src/mercatura/exchange/store.py": "a7af66a435673b03b74d290a4e1e94f4c54021ab99ac7d488ca91b98f1cd750b",
+    "sdk/python/src/mercatura/exchange/settlement.py": "635e9fc817476fcb64dccc75bfe2c7577251c47abb0f5d97463ab3519022a983"
+  }
+}

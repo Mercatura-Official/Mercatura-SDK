@@ -35,3 +35,13 @@ evidence and at-least-once consumer semantics. BUILD001 MEDIUM restricted build
 remains; coinbase100/101 Core maintenance deferred;24 confirmations,44a2deb400000
 serialized bytes/101012-byte confirmed evidence and MercaWeave requirements unchanged.
 17 not accepted yet. After verified17 gates98%,32.84%original/39.60%revised, STOP.
+
+
+Latest17 partial correction: bounded settlement source7+adjacent6 and fresh wheel36
++final enhanced7(overlap,36unique)/51files PASS; actual one-block helper PASS.
+Schema16 store.py/settlement.py/new test ready for coherent audited commit. Parent
+STORAGE001 OPEN. Historical17 3840/16 and property5000 PASS; checklist2/20=10%,
+accepted17=0%, acceptedSDK4=91%. Next normalize bounded Core history and replace
+assigned_scripts/full observation lists, then integrate Core-backed source totals
+and truthful UTXO candidates. Complete full source/wheel/coverage/live gates once
+relevant corrections finish. Do not repeat unchanged capacity benchmarks.

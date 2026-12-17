@@ -45,6 +45,12 @@ acknowledgements. A newly registered consumer can replay retained historical eve
 backpressure remains until all registered consumers acknowledge. The SDK never
 expires unacknowledged delivery or silently discards an event.
 
+A `WALLET_SETTLEMENT_SUSPENDED` event applies to every deposit in its named wallet;
+its anchor is routing information only. Keep external credits and receipts intact,
+suspend affected credit decisions and reconcile the wallet. It never authorizes an
+automatic reversal or compensating payment. The pending-notice record survives
+outbox backpressure independently of the already committed financial hold.
+
 An implementation of `IdempotentLedgerConsumer.accept(event)` must durably recognize
 the event ID and original operation ID before applying a customer-ledger effect.
 The SDK does not invoke it automatically. An explicit redelivery must retain those

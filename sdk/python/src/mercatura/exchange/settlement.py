@@ -66,21 +66,29 @@ class SettlementEngine:
         if type(self.policy) is not ConfirmationPolicy:raise ValidationError(4005)
         self.store.bind_settlement_policy(self.instance,self.alias,self.policy.to_dict())
 
-    def poll(self):
+    def advance(self,*,maximum_rows=128):
+        """Process a bounded durable batch; no full historical result allocation."""
+        if type(maximum_rows) is not int or not 1<=maximum_rows<=self.store.policy.maximum_page_size:raise ValidationError(4005)
         try:
+            self.store.begin_settlement_work(self.instance,self.alias)
+            self.store.flush_settlement_notice(self.instance,self.alias)
             status=self.monitor.poll()
             if status['status']!='READY':
                 self.store.suspend_settlements(self.instance,self.alias)
-                return self.store.settlements(self.instance,self.alias)
-            deposits=self.store.deposits(self.instance,self.alias)
-            evaluations=[]
-            for deposit in deposits:
+                return dict(self.store.settlement_work_state(self.instance,self.alias),complete=False,processed=0)
+            def evaluate(deposit):
                 result=self.policy.evaluate(Amount(deposit['units']),deposit['observation'],coinbase=deposit['coinbase'],accounting_ready=True)
-                evaluations.append(dict(genesis=deposit['genesis'],txid=deposit['txid'],vout=deposit['vout'],**result))
+                return dict(genesis=deposit['genesis'],txid=deposit['txid'],vout=deposit['vout'],**result)
             if self.monitor.rpc.call('getbestblockhash')!=status['tip']:raise FinancialSafetyError(8008)
-            self.store.record_settlements(self.instance,self.alias,evaluations,status['tip'])
+            result=self.store.advance_settlement_work(self.instance,self.alias,status['tip'],maximum_rows,evaluate)
             if self.monitor.rpc.call('getbestblockhash')!=status['tip']:raise FinancialSafetyError(8008)
-            return self.store.settlements(self.instance,self.alias)
+            return result
         except Exception:
             self.store.suspend_settlements(self.instance,self.alias)
             raise
+
+    def poll(self):
+        # Compatibility convenience: bounded materialized legacy result. Scalable
+        # integrations use advance and indexed point/page reads instead.
+        self.advance()
+        return self.store.settlements(self.instance,self.alias)

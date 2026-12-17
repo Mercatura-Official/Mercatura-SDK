@@ -134,6 +134,12 @@
         "financial_authorization": false,
         "remaining": "Core history and financial reconciliation integration required",
         "commit": "23cd2286f3879d9c5d49fb5e4f2153cbb16cd50d"
+      },
+      "bounded_settlement": {
+        "status": "QUALIFIED_LOCAL_COMPONENT_PARENT_OPEN",
+        "schema": 16,
+        "evidence": "SDK4_17_SETTLEMENT_COMPONENT_QUALIFICATION.json",
+        "closure": false
       }
     },
     {

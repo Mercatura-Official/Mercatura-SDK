@@ -1390,3 +1390,22 @@ Latest owner authorizes17 ONLY, stop before18. See rewritten SDK4_RESUME.md and
 SDK4_17_OWNER_AUTHORIZATION.json. Storage parent OPEN; prioritize unfinished live
 history/settlement/Core accounting and bounded UTXO closure, preserve evidence.
 No expensive capacity rerun. All16 qualification complete; no active owned fixtures.
+
+
+## SDK4.17 bounded settlement component qualified (parent OPEN)
+
+Schema16 adds lazy durable bootstrap cursor and FIFO dirty-output work with counters,
+atomic eligibility/event/progress commit, point/global holds, and constant-history
+suspension with a durable all-wallet notice even under full outbox. advance default
+128 rows; legacy poll materializes only within configured budget. No eager million-
+row queue migration. All history/financial/event identities retained.
+7 source +6 adjacent source tests PASS;36 focused installed +final7 enhanced(same
+tests, not43unique) PASS, exact51 wheel files; small one-block Core helper PASS, no
+transfer.41 records/budget8 proves bounded behavior without another large benchmark.
+Full17 historical3840/16 PASS; generated4000 base properties +1000 fee cases PASS.
+SDK4.17 checklist10%(2/20 B,H verified), accepted17 remains0; acceptedSDK4=91%.
+Parent STORAGE001 OPEN: normalized bounded live history/monitoring, complete Core
+accounting, truthful bounded UTXO and final integrated/source/wheel/coverage gates
+remain. See SDK4_17_SETTLEMENT_COMPONENT_QUALIFICATION.json and progress register.
+Collect sessions17014/99372 complete; no owned live fixture active. Commit coherent
+component and push before further work; no SDK4.18/SDK5.

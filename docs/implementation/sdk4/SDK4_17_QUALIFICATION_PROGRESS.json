@@ -1,0 +1,100 @@
+{
+  "phase": "SDK4.17",
+  "status": "IN_PROGRESS",
+  "checklist_completed": 2,
+  "checklist_total": 20,
+  "unweighted_checklist_percent": 10,
+  "measurement": "Equal-count mandatory gate checklist only; not approved weighted acceptance or an effort/time estimate",
+  "accepted_sdk4_17_percent": 0,
+  "accepted_sdk4_percent": 91,
+  "original_overall_sdk_percent": 32.28,
+  "revised_overall_sdk_percent": 38.2,
+  "gates": {
+    "A": {
+      "requirement": "Accumulated source/wheel regression",
+      "status": "PENDING"
+    },
+    "B": {
+      "requirement": "Historical specification integrity",
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_HISTORICAL_QUALIFICATION.json",
+      "checks": 3840
+    },
+    "C": {
+      "requirement": "Complete deposit-to-withdrawal live workflows",
+      "status": "PENDING"
+    },
+    "D": {
+      "requirement": "PQ/MercaWeave interoperability",
+      "status": "PENDING"
+    },
+    "E": {
+      "requirement": "Repeated-destination construction",
+      "status": "PENDING"
+    },
+    "F": {
+      "requirement": "Large withdrawal batches",
+      "status": "PENDING"
+    },
+    "G": {
+      "requirement": "Concurrent workers/duplicate prevention",
+      "status": "PENDING"
+    },
+    "H": {
+      "requirement": "Generated monetary/fee properties",
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_PROPERTY_QUALIFICATION.json",
+      "generated_cases": 5000
+    },
+    "I": {
+      "requirement": "Deposit/withdrawal reorganizations",
+      "status": "PENDING"
+    },
+    "J": {
+      "requirement": "Process crash/ambiguous submission",
+      "status": "PENDING"
+    },
+    "K": {
+      "requirement": "Durable DB recovery/historical reconciliation",
+      "status": "PENDING"
+    },
+    "L": {
+      "requirement": "Hot/cold workflows",
+      "status": "PENDING"
+    },
+    "M": {
+      "requirement": "Wallet backup/recovery",
+      "status": "PENDING"
+    },
+    "N": {
+      "requirement": "Operational benchmarks",
+      "status": "PENDING"
+    },
+    "O": {
+      "requirement": "MercaWeave scaling measurements",
+      "status": "PENDING"
+    },
+    "P": {
+      "requirement": "Dependency/packaging review",
+      "status": "PENDING"
+    },
+    "Q": {
+      "requirement": "HIGH/CRITICAL finding closure",
+      "status": "PENDING"
+    },
+    "R": {
+      "requirement": "MEDIUM finding disposition",
+      "status": "PENDING"
+    },
+    "S": {
+      "requirement": "Measured coverage",
+      "status": "PENDING"
+    },
+    "T": {
+      "requirement": "Comprehensive qualification report",
+      "status": "PENDING"
+    }
+  },
+  "storage": "OPEN; bounded settlement component qualified locally, full storage closure not yet established",
+  "next": "Commit/push settlement component; continue normalized live-history and full Core-backed accounting before final17 qualification; stop before18"
+}

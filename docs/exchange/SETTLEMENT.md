@@ -45,6 +45,31 @@ must check current state before credit requests. Previously credited funds canno
 be assumed recoverable. Notify the external ledger and operator; never automatically
 issue a compensating financial transaction.
 
+## Bounded settlement work (SDK4.17 correction in qualification)
+
+`advance(maximum_rows=128)` processes a bounded durable batch without materializing
+all historical deposits or settlement rows. Schema16 stores a verified bootstrap
+cursor and a FIFO dirty-output queue. Updates behind the cursor remain queued;
+repeated updates preserve queue priority. Each batch atomically writes eligibility,
+notifications, pending counts and continuation. A corrupt cursor/count, changed tip
+or failed batch holds eligibility and never reports incomplete work as complete.
+
+`complete` describes settlement work for currently recognized source records, not
+complete Core history or financial authorization. The coordinated storage finding
+remains OPEN: scalable live history and full Core-backed accounting still require
+qualification. Legacy `poll()` returns a materialized convenience result subject to
+`StoragePolicy.maximum_materialized`; use `advance()` and indexed point/page queries
+for larger histories. Legacy bulk writes use the configured maximum page budget.
+
+Suspension commits a wallet-wide gate without rewriting historical rows. All effective
+eligibility queries and new credit requests honor this gate and incomplete settlement
+work. A durable `WALLET_SETTLEMENT_SUSPENDED` notification has scope
+`ALL_WALLET_DEPOSITS`; its deposit anchor is routing metadata, not a claim that only
+one customer is affected. Consumers must reconcile all affected wallet deposits and
+must not automatically recover customer funds. If outbox backpressure prevents the
+notice, the hold and pending-notice flag remain durable; a later non-financial flush
+publishes it once. Per-deposit eligibility changes retain their normal durable IDs.
+
 ## MercaWeave for exchange settlement operators
 
 MercaWeave shares eligible post-quantum input authorization overhead across a group,

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "sdk3_generated": {
+    "generator": "stdlib random.Random(315), deterministic generated properties; not Hypothesis",
+    "properties": 4,
+    "cases_per_property": 1000,
+    "total_property_cases": 4000,
+    "elapsed_seconds": 1.4903186189912958,
+    "peak_traced_bytes": 209441,
+    "performance_scope": "1000 combined monetary/fee/address/codec iterations under line tracing and tracemalloc; diagnostic baseline, no performance target"
+  },
+  "sdk4_exact_largest_remainder_cases": 1000,
+  "total_generated_cases": 5000,
+  "elapsed_seconds": 1.6805168290011352,
+  "scope": "Deterministic exact monetary/fee/address/codec and SDK4 allocation properties; no database capacity or live throughput claim"
+}

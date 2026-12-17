@@ -17,7 +17,7 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=15
+SCHEMA_VERSION=16
 
 
 @dataclass(frozen=True)
@@ -91,6 +91,10 @@ class ExchangeStore(Protocol):
     def bind_settlement_policy(self,instance,alias,policy):...
     def record_settlements(self,instance,alias,evaluations,tip):...
     def settlements(self,instance,alias):...
+    def begin_settlement_work(self,instance,alias):...
+    def settlement_work_state(self,instance,alias):...
+    def advance_settlement_work(self,instance,alias,tip,maximum_rows,evaluate):...
+    def flush_settlement_notice(self,instance,alias):...
     def suspend_settlements(self,instance,alias):...
     def bind_withdrawal_settings(self,instance,settings):...
     def verify_withdrawal_claim(self,row,claim,expected):...
@@ -220,11 +224,16 @@ class SQLiteExchangeStore:
         'CREATE TABLE ex_custody_profiles (instance TEXT NOT NULL, id TEXT NOT NULL, digest TEXT NOT NULL, record TEXT NOT NULL, verification TEXT NOT NULL, active INTEGER NOT NULL CHECK(active IN (0,1)), PRIMARY KEY(instance,id,digest), FOREIGN KEY(instance) REFERENCES ex_instances(id))',
         'CREATE TABLE ex_custody_addresses (genesis TEXT NOT NULL, script TEXT NOT NULL, instance TEXT NOT NULL, owner_anchor TEXT NOT NULL, address TEXT NOT NULL, PRIMARY KEY(genesis,script), FOREIGN KEY(instance) REFERENCES ex_instances(id))',
     )
-    _schema=_schema_v14+(
+    _schema_v15=_schema_v14+(
         "CREATE TABLE ex_execution_controls (instance TEXT PRIMARY KEY REFERENCES ex_instances(id), suspended INTEGER NOT NULL CHECK(suspended IN (0,1)), generation INTEGER NOT NULL CHECK(typeof(generation)='integer' AND generation>0), reason TEXT NOT NULL, actor TEXT NOT NULL, changed_at INTEGER NOT NULL)",
         'CREATE TABLE ex_execution_actions (instance TEXT NOT NULL REFERENCES ex_instances(id), operation TEXT NOT NULL, details TEXT NOT NULL, generation INTEGER NOT NULL, PRIMARY KEY(instance,operation), UNIQUE(instance,generation))',
     )
+    _schema=_schema_v15+(
+        "CREATE TABLE ex_settlement_jobs (instance TEXT NOT NULL, alias TEXT NOT NULL, phase TEXT NOT NULL CHECK(phase IN ('BOOTSTRAP','COMPLETE')), cursor TEXT NOT NULL, digest TEXT NOT NULL, pending INTEGER NOT NULL DEFAULT 0 CHECK(typeof(pending)='integer' AND pending>=0), notice_pending INTEGER NOT NULL DEFAULT 0 CHECK(notice_pending IN (0,1)), PRIMARY KEY(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))",
+        'CREATE TABLE ex_settlement_queue (sequence INTEGER PRIMARY KEY AUTOINCREMENT, instance TEXT NOT NULL, alias TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, UNIQUE(instance,genesis,txid,vout), FOREIGN KEY(instance,alias) REFERENCES ex_settlement_jobs(instance,alias), FOREIGN KEY(genesis,txid,vout) REFERENCES ex_deposits(genesis,txid,vout))',
+    )
     _indexes=(
+        'CREATE INDEX ex_settlement_queue_order ON ex_settlement_queue(instance,alias,sequence)',
         'CREATE UNIQUE INDEX ex_custody_current ON ex_custody_profiles(instance,id) WHERE active=1',
         "CREATE INDEX ex_treasury_unverified ON ex_financial_ops(instance,alias,id) WHERE kind IN ('TREASURY_OUT','TREASURY_IN') AND txid IS NOT NULL AND receipt IS NULL",
         "CREATE INDEX ex_submission_pending ON ex_withdrawals(instance,operation) WHERE state='SUBMISSION_PREPARED'",
@@ -284,7 +293,7 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -346,6 +355,10 @@ class SQLiteExchangeStore:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v14}:raise CompatibilityError(5009)
                     for statement in self._schema[len(self._schema_v14):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==15:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v15}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v15):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if 6<=version<=10:db.execute('ALTER TABLE ex_financial_ops ADD COLUMN reconciliation_epoch INTEGER NOT NULL DEFAULT 0')
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
@@ -356,7 +369,7 @@ class SQLiteExchangeStore:
                     old=db.execute("SELECT sql FROM sqlite_master WHERE type='index' AND name=?",(name,)).fetchone()
                     if old is None:db.execute(statement)
                     elif old!=(statement,):raise CompatibilityError(5009)
-                previous_schemas={0:(),1:self._schema_v1,2:self._schema_v2,3:self._schema_v3,4:self._schema_v4,5:self._schema_v5,6:self._schema_v6,7:self._schema_v7,8:self._schema_v8,9:self._schema_v9,10:self._schema_v10,11:self._schema_v11,12:self._schema_v12,13:self._schema_v13,14:self._schema_v14,15:self._schema}
+                previous_schemas={0:(),1:self._schema_v1,2:self._schema_v2,3:self._schema_v3,4:self._schema_v4,5:self._schema_v5,6:self._schema_v6,7:self._schema_v7,8:self._schema_v8,9:self._schema_v9,10:self._schema_v10,11:self._schema_v11,12:self._schema_v12,13:self._schema_v13,14:self._schema_v14,15:self._schema_v15,16:self._schema}
                 previous_names={statement.split()[2] for statement in previous_schemas[version]}
                 for statement in self._schema:
                     name=statement.split()[2]
@@ -429,6 +442,12 @@ class SQLiteExchangeStore:
                     "CREATE TRIGGER ex_execution_action_no_delete BEFORE DELETE ON ex_execution_actions BEGIN SELECT RAISE(ABORT,'retained execution action'); END",
                     "CREATE TRIGGER ex_execution_action_no_update BEFORE UPDATE ON ex_execution_actions BEGIN SELECT RAISE(ABORT,'immutable execution action'); END",
                 ])
+                recon_triggers.extend([
+                    'CREATE TRIGGER ex_settlement_pending_insert AFTER INSERT ON ex_settlement_queue BEGIN UPDATE ex_settlement_jobs SET pending=pending+1 WHERE instance=NEW.instance AND alias=NEW.alias; END',
+                    'CREATE TRIGGER ex_settlement_pending_delete AFTER DELETE ON ex_settlement_queue BEGIN UPDATE ex_settlement_jobs SET pending=pending-1 WHERE instance=OLD.instance AND alias=OLD.alias; END',
+                ])
+                for action,suffix in (('INSERT','insert'),('UPDATE OF observation','update')):
+                    recon_triggers.append("CREATE TRIGGER ex_settlement_enqueue_"+suffix+" AFTER "+action+" ON ex_deposits WHEN EXISTS(SELECT 1 FROM ex_settlement_jobs WHERE instance=NEW.instance AND alias=NEW.alias) BEGIN INSERT INTO ex_settlement_queue(instance,alias,genesis,txid,vout) VALUES (NEW.instance,NEW.alias,NEW.genesis,NEW.txid,NEW.vout) ON CONFLICT(instance,genesis,txid,vout) DO NOTHING; END")
                 for table,kind,reference,columns in (
                     ('ex_deposits','deposit',"NEW.genesis||':'||NEW.txid||':'||NEW.vout",'observation,units'),
                     ('ex_financial_ops','financial','NEW.id','txid,network_fee,customer_charge,details,kind'),
@@ -1039,6 +1058,71 @@ class SQLiteExchangeStore:
             unique={row[0]:row for row in rows}
             return tuple(dict(event_id=row[1],sequence=row[0],kind=row[2],payload=json.loads(row[3])) for row in sorted(unique.values())[:limit])
 
+    @staticmethod
+    def _settlement_digest(instance,alias,phase,cursor):
+        return hashlib.sha256(canonical([instance,alias,phase,cursor]).encode()).hexdigest()
+
+    @classmethod
+    def _settlement_work(cls,db,instance,alias):
+        row=db.execute('SELECT phase,cursor,digest,pending,notice_pending FROM ex_settlement_jobs WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+        if row is None:return None
+        try:
+            phase,raw,digest,pending,notice=row;cursor=json.loads(raw)
+            if phase not in ('BOOTSTRAP','COMPLETE') or type(pending) is not int or pending<0 or notice not in (0,1):raise ValueError()
+            if cursor is not None:
+                from mercatura.rpc.models import hash_identifier
+                if phase!='BOOTSTRAP' or type(cursor) is not list or len(cursor)!=2 or type(cursor[1]) is not int or cursor[1]<0:raise ValueError()
+                hash_identifier(cursor[0])
+            if digest!=cls._settlement_digest(instance,alias,phase,cursor):raise ValueError()
+            exists=db.execute('SELECT 1 FROM ex_settlement_queue WHERE instance=? AND alias=? LIMIT 1',(instance,alias)).fetchone() is not None
+            if (pending>0)!=exists:raise ValueError()
+        except (ValueError,TypeError,KeyError,ValidationError):raise FinancialSafetyError(8011) from None
+        return dict(phase=phase,cursor=cursor,pending=pending,notice_pending=bool(notice),complete=phase=='COMPLETE' and pending==0 and not notice)
+
+    @classmethod
+    def _settlement_blocked(cls,db,instance,alias):
+        state=cls._settlement_work(db,instance,alias)
+        return state is not None and not state['complete']
+
+    def begin_settlement_work(self,instance,alias):
+        with self._atomic() as db:
+            if self._settlement_work(db,instance,alias) is None:
+                db.execute("INSERT INTO ex_settlement_jobs(instance,alias,phase,cursor,digest) VALUES (?,?,'BOOTSTRAP','null',?)",(instance,alias,self._settlement_digest(instance,alias,'BOOTSTRAP',None)))
+
+    def settlement_work_state(self,instance,alias):
+        with self._read() as db:
+            state=self._settlement_work(db,instance,alias)
+            if state is None:raise FinancialSafetyError(8011)
+            return state
+
+    def advance_settlement_work(self,instance,alias,tip,maximum_rows,evaluate):
+        if type(maximum_rows) is not int or not 1<=maximum_rows<=self.policy.maximum_page_size:raise ValidationError(4005)
+        with self._atomic() as db:
+            if db.execute('SELECT status,tip FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()!=('READY',tip):raise FinancialSafetyError(8011)
+            state=self._settlement_work(db,instance,alias)
+            if state is None:raise FinancialSafetyError(8011)
+            phase=state['phase'];cursor=state['cursor'];processed=0
+            def apply(row):
+                genesis,txid,vout,units,coinbase,observation=row
+                result=evaluate(dict(genesis=genesis,txid=txid,vout=vout,units=units,coinbase=bool(coinbase),observation=json.loads(observation)))
+                self._settlement(db,instance,alias,result,tip)
+                db.execute('DELETE FROM ex_settlement_queue WHERE instance=? AND genesis=? AND txid=? AND vout=?',(instance,genesis,txid,vout))
+            if phase=='BOOTSTRAP':
+                condition='' if cursor is None else ' AND (txid,vout)>(?,?)'
+                rows=db.execute('SELECT genesis,txid,vout,units,coinbase,observation FROM ex_deposits WHERE instance=? AND alias=?'+condition+' ORDER BY txid,vout LIMIT ?',(instance,alias,*(() if cursor is None else cursor),maximum_rows)).fetchall()
+                for row in rows:apply(row)
+                processed=len(rows)
+                if len(rows)<maximum_rows:phase='COMPLETE';cursor=None
+                else:cursor=[rows[-1][1],rows[-1][2]]
+            if phase=='COMPLETE' and processed<maximum_rows:
+                rows=db.execute('SELECT d.genesis,d.txid,d.vout,d.units,d.coinbase,d.observation FROM ex_settlement_queue q INDEXED BY ex_settlement_queue_order JOIN ex_deposits d ON d.genesis=q.genesis AND d.txid=q.txid AND d.vout=q.vout WHERE q.instance=? AND q.alias=? ORDER BY q.sequence LIMIT ?',(instance,alias,maximum_rows-processed)).fetchall()
+                for row in rows:apply(row)
+                processed+=len(rows)
+            db.execute('UPDATE ex_settlement_jobs SET phase=?,cursor=?,digest=? WHERE instance=? AND alias=?',(phase,canonical(cursor),self._settlement_digest(instance,alias,phase,cursor),instance,alias))
+            result=self._settlement_work(db,instance,alias)
+            if not result['complete']:db.execute("UPDATE ex_monitors SET status='RECONCILING' WHERE instance=? AND alias=?",(instance,alias))
+            return dict(result,processed=processed)
+
     def bind_settlement_policy(self,instance,alias,policy):
         payload=canonical(policy)
         with self._atomic() as db:
@@ -1062,7 +1146,7 @@ class SQLiteExchangeStore:
         db.execute('INSERT INTO ex_deposit_events(id,instance,genesis,txid,vout,kind,payload) VALUES (?,?,?,?,?,?,?)',(uuid.uuid4().hex,instance,genesis,txid,vout,kind,payload))
 
     def record_settlements(self,instance,alias,evaluations,tip):
-        if type(evaluations) is not list or len(evaluations)>100000:raise ValidationError(4005)
+        if type(evaluations) is not list or len(evaluations)>self.policy.maximum_page_size:raise ValidationError(4005)
         with self._atomic() as db:
             monitor=db.execute('SELECT status,tip FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()
             if monitor!=('READY',tip):raise FinancialSafetyError(8011)
@@ -1076,18 +1160,35 @@ class SQLiteExchangeStore:
             values=[]
             for row in rows:
                 value=dict(**json.loads(row[0]),observed_tip=row[1])
-                if monitor!=('READY',):value.update(state='SUSPENDED',eligible=False)
+                if monitor!=('READY',) or self._settlement_blocked(db,instance,alias):value.update(state='SUSPENDED',eligible=False)
                 values.append(value)
             return tuple(values)
 
     def suspend_settlements(self,instance,alias):
+        # The durable wallet gate makes all eligibility reads fail closed without
+        # materializing/re-writing lifetime history. Per-deposit changes remain in
+        # the bounded work queue and produce normal durable eligibility events.
         with self._atomic() as db:
-            rows=db.execute('SELECT s.evaluation FROM ex_settlements s JOIN ex_deposits d ON s.instance=d.instance AND s.genesis=d.genesis AND s.txid=d.txid AND s.vout=d.vout WHERE s.instance=? AND d.alias=?',(instance,alias)).fetchall()
-            # Even full outbox backpressure must durably close the readiness gate.
+            prior=db.execute('SELECT status FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()
             db.execute("UPDATE ex_monitors SET status='RECONCILIATION_REQUIRED' WHERE instance=? AND alias=?",(instance,alias))
-        for row in rows:
-            evaluation=json.loads(row[0]);evaluation.update(state='SUSPENDED',eligible=False)
-            with self._atomic() as db:self._settlement(db,instance,alias,evaluation,None)
+            db.execute("INSERT OR IGNORE INTO ex_settlement_jobs(instance,alias,phase,cursor,digest) VALUES (?,?,'BOOTSTRAP','null',?)",(instance,alias,self._settlement_digest(instance,alias,'BOOTSTRAP',None)))
+            if prior!=('RECONCILIATION_REQUIRED',):db.execute('UPDATE ex_settlement_jobs SET notice_pending=1 WHERE instance=? AND alias=?',(instance,alias))
+        # The gate is already durable even if the bounded outbox is full. The
+        # pending notification survives and is retried as non-financial work.
+        self.flush_settlement_notice(instance,alias)
+
+    def flush_settlement_notice(self,instance,alias):
+        with self._atomic() as db:
+            row=db.execute('SELECT notice_pending FROM ex_settlement_jobs WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            if row is None or row==(0,):return
+            if row!=(1,):raise FinancialSafetyError(8011)
+            anchor=db.execute('SELECT genesis,txid,vout FROM ex_deposits WHERE instance=? AND alias=? ORDER BY txid,vout LIMIT 1',(instance,alias)).fetchone()
+            if anchor is not None:
+                if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=self.policy.maximum_pending_events:raise ResourceError(9011)
+                payload=canonical(dict(wallet_alias=alias,scope='ALL_WALLET_DEPOSITS',reconciliation_required=True,
+                    anchor_is_routing_only=True,automatic_fund_recovery=False))
+                db.execute("INSERT INTO ex_deposit_events(id,instance,genesis,txid,vout,kind,payload) VALUES (?,?,?,?,?,'WALLET_SETTLEMENT_SUSPENDED',?)",(uuid.uuid4().hex,instance,*anchor,payload))
+            db.execute('UPDATE ex_settlement_jobs SET notice_pending=0 WHERE instance=? AND alias=?',(instance,alias))
 
     @staticmethod
     def _financial_row(db,instance,operation):
@@ -1226,7 +1327,7 @@ class SQLiteExchangeStore:
             policy=db.execute('SELECT evaluation FROM ex_settlements WHERE instance=? AND genesis=? AND txid=? AND vout=?',(instance,genesis,txid,vout)).fetchone()
             monitor=db.execute('SELECT status FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()
             gate=db.execute('SELECT status FROM ex_accounting_gates WHERE instance=? AND alias=?',(instance,alias)).fetchone()
-            if not policy or json.loads(policy[0]).get('eligible') is not True or monitor!=('READY',) or gate!=('READY',):raise FinancialSafetyError(8011)
+            if self._settlement_blocked(db,instance,alias) or not policy or json.loads(policy[0]).get('eligible') is not True or monitor!=('READY',) or gate!=('READY',):raise FinancialSafetyError(8011)
             self._capacity(db,'ex_financial_ops')
             if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=self.policy.maximum_pending_events:raise ResourceError(9011)
             db.execute("INSERT INTO ex_financial_ops(instance,id,alias,kind,details,state) VALUES (?,?,?,'DEPOSIT_CREDIT',?,'PENDING')",(instance,operation,alias,canonical(details)))
@@ -1249,7 +1350,7 @@ class SQLiteExchangeStore:
             gate=db.execute('SELECT status FROM ex_accounting_gates WHERE instance=? AND alias=?',(instance,old['alias'])).fetchone()
             d=old['details'];eligibility=db.execute('SELECT evaluation FROM ex_settlements WHERE instance=? AND genesis=? AND txid=? AND vout=?',(instance,d['genesis'],d['txid'],d['vout'])).fetchone()
             monitor=db.execute('SELECT status FROM ex_monitors WHERE instance=? AND alias=?',(instance,old['alias'])).fetchone()
-            state='SETTLED' if reconciliation_ready is True and monitor==('READY',) and gate==('READY',) and eligibility and json.loads(eligibility[0])['eligible'] and old['state']=='PENDING' else 'RECONCILIATION_REQUIRED'
+            state='SETTLED' if not self._settlement_blocked(db,instance,old['alias']) and reconciliation_ready is True and monitor==('READY',) and gate==('READY',) and eligibility and json.loads(eligibility[0])['eligible'] and old['state']=='PENDING' else 'RECONCILIATION_REQUIRED'
             db.execute('UPDATE ex_financial_ops SET receipt=?,state=? WHERE instance=? AND id=?',(payload,state,instance,operation))
             return self._financial_row(db,instance,operation)
 
@@ -1279,6 +1380,7 @@ class SQLiteExchangeStore:
 
     def financial_hold_exists(self,instance,alias):
         with self._read() as db:
+            if self._settlement_blocked(db,instance,alias):return True
             if db.execute("SELECT 1 FROM ex_withdrawals INDEXED BY ex_submission_pending WHERE instance=? AND state='SUBMISSION_PREPARED' LIMIT 1",(instance,)).fetchone():return True
             # Publication and target receipt commit are separate boundaries. The
             # retained source proof stays NULL until target verification succeeds,
@@ -1299,7 +1401,7 @@ class SQLiteExchangeStore:
             row=db.execute('SELECT s.evaluation,s.tip FROM ex_settlements s JOIN ex_deposits d ON s.genesis=d.genesis AND s.txid=d.txid AND s.vout=d.vout WHERE s.instance=? AND d.instance=? AND d.alias=? AND s.txid=? AND s.vout=?',(instance,instance,alias,txid,vout)).fetchone()
             if row is None:return None
             value=dict(**json.loads(row[0]),observed_tip=row[1])
-            if db.execute('SELECT status FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()!=('READY',):value.update(state='SUSPENDED',eligible=False)
+            if db.execute('SELECT status FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()!=('READY',) or self._settlement_blocked(db,instance,alias):value.update(state='SUSPENDED',eligible=False)
             return value
 
     def subscribe_accounting(self,instance,consumer):

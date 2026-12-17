@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "FOCUSED simulated chain and actual durable stores; not live Core",
+  "source_tests": 19,
+  "new_tests": 3,
+  "adjacent_tests": 16,
+  "new_test_seconds": 29.03,
+  "adjacent_seconds": 11.33,
+  "wheel_inventory": 47,
+  "fixture": {
+    "headers": 500,
+    "pending_budget": 128,
+    "header_chunk": 64,
+    "consumer_batch": 16
+  },
+  "coverage": [
+    "drain before producer advance",
+    "unready checkpoint never reports READY",
+    "restart drains saved backlog",
+    "transaction refresh before acknowledgement",
+    "failed recognition leaves event replayable",
+    "saved ready checkpoint at old tip cannot release readiness"
+  ],
+  "interrupted_initial_fixture": {
+    "status": "INTERRUPTED_NOT_PASSED",
+    "reason": "Replaced unnecessarily large 5000-header fixture with equivalent small backpressure boundary",
+    "exit_code": 130
+  },
+  "sha256": {
+    "sdk/python/src/mercatura/exchange/deposits.py": "02f297c4cfefaed55337a6545e7aa36c0514a798ee4dd822d5c4b8b60ebfa4c0",
+    "sdk/python/tests/test_exchange_monitor_catchup.py": "446d26e6764ab7c34825a13f728d21aca1a0fcd018d1f2be7e5b05412bf63d74"
+  },
+  "parent_finding": "OPEN",
+  "accepted_sdk4_percent": 65,
+  "overall_sdk_percent": 30.2,
+  "final_installed_tests": 3,
+  "reused_adjacent_installed_tests": 16,
+  "installed_evidence": [
+    "SDK4_STORAGE_001_CATCHUP_PACKAGE_QUALIFICATION.json",
+    "SDK4_STORAGE_001_CATCHUP_ADJACENT_PACKAGE_QUALIFICATION.json"
+  ]
+}

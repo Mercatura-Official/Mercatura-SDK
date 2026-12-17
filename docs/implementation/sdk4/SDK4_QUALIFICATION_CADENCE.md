@@ -26,3 +26,12 @@ unchanged historical evidence during routine work; no gratuitous full reruns.
 Never count failures/timeouts/skips as passes, reuse stale evidence, remove required
 crash/concurrency coverage, weaken criteria or claim unrestricted production readiness.
 Nonmandatory performance work may be explicitly deferred with its scope/disposition.
+
+Owner execution clarification during continuation: independent remaining SDK4
+implementation may proceed alongside outstanding storage work. Keep the storage
+finding and dependent acceptance gates open; complete its mandatory correction and
+qualification before accepting SDK4.17/18. Do not serialize unrelated development
+behind nonessential capacity/performance work. No additional backend or enterprise
+infrastructure is authorized. Safe retain-all behavior permits archival implementation
+to remain deferred with explicit production restrictions. Accepted numbered progress
+does not increase merely because an independent correction component is qualified.

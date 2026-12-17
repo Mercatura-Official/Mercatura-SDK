@@ -1,7 +1,7 @@
 # Current SDK4 resume summary
 
 Authoritative repo main: https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK.
-Last synchronized commit before current component:366b62d1757be96c89120455e020ce22b41147c0.
+Last verified synchronized component:23cd2286f3879d9c5d49fb5e4f2153cbb16cd50d.
 SDK4.1–11 accepted; last numbered phase11, weighted65%, overall30.20%.
 SDK4-STORAGE-001 remains OPEN; do not start SDK5 or claim SDK4 complete.
 
@@ -45,5 +45,13 @@ actual version first. No active owned Core node/background benchmark currently.
 Cadence: SDK4_QUALIFICATION_CADENCE.md owner supplement; focused modified/adjacent
 checks, optional --tests-pattern wheel helper, no redundant full or million runs.
 Mandatory numbered regression/integrity and14/17/18 historical/major gates remain.
-After current coherent component audit/commit/push/equality, continue correction and
-SDK4.12–18 autonomously. Parent completion is not accepted until all remaining gates.
+Owner continuation clarification: independent SDK4.12–18 implementation may proceed
+while storage work remains open. Do not accept dependent functionality or final
+SDK4.17/18 gates until the mandatory correction/qualification is complete. Retain-all
+archival and nonessential tuning may be deferred with explicit production restrictions.
+
+Current catch-up correction:19 focused source tests (3 new/16 adjacent),3 final
+installed tests plus16 unchanged adjacent installed tests;47-file exact wheel.
+Drains before producing, processes unready checkpoints, requires actual current tip
+before READY. See SDK4_STORAGE_001_CATCHUP_QUALIFICATION.json. Commit/push next,
+then begin independent12 planning; storage acceptance stays OPEN. No running jobs.

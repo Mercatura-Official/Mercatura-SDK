@@ -96,8 +96,14 @@ class DepositMonitor:
         prior=self.store.monitor(self.instance,self.alias)
         self.store.update_monitor(self.instance,self.alias,status='RECONCILING',scan_digest=prior['scan_digest'],scan_after=prior['scan_after'])
         tip,height,client=self._accounting()
-        checkpoint=self.poller.poll()
-        if not checkpoint.ready:return self.store.monitor(self.instance,self.alias)
+        # Drain previously committed work before producing another header chunk.
+        # Catch-up checkpoints deliberately remain unready: waiting for READY before
+        # acknowledging them can fill the durable outbox and prevent catch-up.
+        batch=self.events.read(self.subscription,limit=self.maximum)
+        if batch:checkpoint=self.events.checkpoint
+        else:
+            checkpoint=self.poller.poll()
+            batch=self.events.read(self.subscription,limit=self.maximum)
         rows=self.store.assigned_scripts(self.instance,self.alias)
         scripts={r['script']:r for r in rows}
         digest=hashlib.sha256()
@@ -107,12 +113,11 @@ class DepositMonitor:
         # Revisit tracked wallet transactions in bounded, restartable pages on changes.
         scan_after=prior['scan_after'] if prior['scan_digest']==digest else ''
         scan_complete=scan_after=='~' and prior['scan_digest']==digest
-        if not scan_complete:
+        if not scan_complete and checkpoint is not None and checkpoint.ready:
             ids=sorted(k for k in self.events.snapshot()[1]['transactions'] if k>scan_after)
             for txid in ids[:self.maximum]:self._transaction(txid,scripts,tip,height,client)
             scan_complete=len(ids)<=self.maximum
             scan_after='~' if scan_complete else ids[self.maximum-1]
-        batch=self.events.read(self.subscription,limit=self.maximum)
         for event in batch:
             txid=event['payload'].get('txid')
             if txid is not None:self._transaction(txid,scripts,tip,height,client)
@@ -120,7 +125,8 @@ class DepositMonitor:
         pending=bool(self.events.read(self.subscription,limit=1))
         current_tip,_,_=self._accounting()
         if current_tip!=tip:raise FinancialSafetyError(8008)
-        ready=(scan_complete and not pending and not self.registry.journal.has_unresolved()
+        ready=(checkpoint is not None and checkpoint.ready and checkpoint.value['block_hash']==tip
+            and checkpoint.value['block_height']==height and scan_complete and not pending and not self.registry.journal.has_unresolved()
             and all(r['state']=='READY' for r in rows)
             and self.store.assigned_scripts(self.instance,self.alias)==rows)
         self.store.update_monitor(self.instance,self.alias,status='READY' if ready else 'RECONCILING',tip=tip,scan_digest=digest,scan_after=scan_after)

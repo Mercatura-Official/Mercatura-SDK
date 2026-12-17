@@ -1063,3 +1063,30 @@ Parent SDK4-STORAGE-001 remains OPEN: bounded Core history/settlement/live accou
 integration and full audit are not satisfied by this local accumulator. Inspect diff,
 update trace/compatibility, commit/push/equality current component, then continue.
 SDK4_RESUME.md summarizes remaining exact paths and preserved datasets. No SDK5.
+
+
+## Monitor catch-up correction and owner execution clarification
+
+Source accumulator23cd2286f3879d9c5d49fb5e4f2153cbb16cd50d verified pushed, clean
+HEAD/origin equality after fresh authenticated fetch. No active benchmark or owned
+Core fixture found. SDK4-STORAGE-001 remains OPEN; acceptedSDK4=65%, overall30.20%.
+
+DepositMonitor now drains already committed bounded events before producing more
+headers and processes events while checkpoints remain unready. READY requires the
+checkpoint itself ready. Failed transaction recognition leaves the event replayable.
+3 focused simulated-chain/durable-store tests PASS29.030s;16 adjacent source tests
+PASS11.330s. Fresh restricted47-file wheel3 final focused tests PASS;16 unchanged
+adjacent installed regressions reused from prior18-test artifact. Saved checkpoint
+hash/height must also equal the current tip before readiness.110 baseline
+hashes/historical input/Core checks PASS; expensive historical suite not repeated.
+Initial5000-header fixture interrupted deliberately(exit130, NOT PASS), replaced by
+equivalent500-header/128-pending/64-header-chunk boundary with restart and16-event
+consumer budgets. No capacity benchmark or actual Core throughput claim.
+
+Owner now explicitly permits independent remaining subphase implementation alongside
+storage work, with dependent gates held and mandatory closure by17/18. Begin12
+consolidation planning after this coherent correction commit/push; do not wait for
+nonessential tuning/archive implementation. Existing bounded Core history, live
+settlement/accounting, strict UTXO completeness overflow remain OPEN. Retain-all is
+the safe archival disposition; no new backend or enterprise infrastructure. Numbered
+phase acceptance and final readiness still require every applicable mandatory gate.

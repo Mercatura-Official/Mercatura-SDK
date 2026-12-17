@@ -126,13 +126,14 @@
         "commit": "366b62d1757be96c89120455e020ce22b41147c0"
       },
       "source_accumulation": {
-        "status": "LOCAL_FOCUSED_QUALIFIED_PENDING_COMMIT_PUSH",
+        "status": "ACCEPTED_LOCAL_COMPONENT_PARENT_OPEN",
         "schema": 12,
         "source_tests": 7,
         "installed_tests": 34,
         "generated_status_updates": 100,
         "financial_authorization": false,
-        "remaining": "Core history and financial reconciliation integration required"
+        "remaining": "Core history and financial reconciliation integration required",
+        "commit": "23cd2286f3879d9c5d49fb5e4f2153cbb16cd50d"
       }
     }
   ]

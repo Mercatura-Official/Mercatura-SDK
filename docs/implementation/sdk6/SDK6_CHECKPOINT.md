@@ -1,5 +1,41 @@
 # Current SDK6 continuation checkpoint
 
+Accepted SDK6.1-11 at13c86a5; partial12 checkpoints292aab8 and401a6e0 synchronized.
+SDK6.12 fully locally qualified pending this coherent commit/push; after sync accept
+69% SDK6 /58.28% overall. Source63/fresh installed63 and exact76-entry wheelPASS.
+Actual native-derived Standard PQ signature accepted and confirmed by pinned Core,
+3 repeated separate payouts preserved,5493 bytes/6162 weight/fee6 base units. Five
+wrong signature/genesis/amount/context/payout variants rejected. Zero Core wallets;
+no private material sent to provider. Schema10 approval/claims, durable full requests,
+trusted full prevout checks, DERIVED/IMPORTED native handles and quarantined evidence
+qualified; backend/ABI unchanged so native sanitizers/dependencies reused.
+Frozen110/snapshots139/215/410/Core source+binariesPASS. No active background job.
+NEXT SDK6.13 strict PSBTv0 parsing, proprietary Standard PQ publickey/signature fields,
+full previous-output evidence, offline signing without provider and finalization;
+Core->SDK/SDK->Core runtime interoperability, watch preparation and malformed/conflict
+gates. Read frozen Standard PQ spec sections19-21 and Core PSBT implementation before
+coding. No Bitcoin ECDSA partial sig or appended sighash byte; DEFAULT0 only.
+Reuse WireReader/codec, standard_auth_digest/native ownership helper and immutable
+approval/signing evidence. Explicit external-signing export must retain hold; never
+cancel based on missing local completion. Preserve SDK7 group workflow boundary.
+Then14 native production submission/recovery,15backup/portable records,16docs,
+17integrated qualification,18final audit and owner acceptance beforeSDK7.
+IMPORTANT reusable owned fixture now height102: first coinbase SPENT by
+sdk6-12-live-standard; original transaction/evidence retained in wallet DB and
+sdk6-12-{submission-intent,submission-result,confirmation-result}.json under fixture
+root (SDK6_8_FIXTURE_PREPARATION.json). Do NOT rerun earlier8/9/11 scripts assuming
+first coinbase unspent; preserve their valid historical evidence. NodeSTOPPED.
+Second coinbase is now101-confirmation eligible; self-payment/change outputs also
+available for13/14 without another101-block setup. No automatic resubmission or
+new operation identity for original12 payment. Full12 receipt records txid.
+Current native build/sdk6-wallet-install unchanged; oraclebuild/sdk6-debug.
+No new dependencies/Core changes/GitHub/releases/tags. Salt32/private namespaces
+preserved. Continue autonomously through18 then stop for owner acceptance.
+
+## Previous checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 Accepted61% SDK6 /57.32% overall. SDK6.1-11 at13c86a5 accepted; digest partial
 292aab8882d9be64a5238703ac8b7fd102a3ed67 synchronized. SDK6.12 remainsIN_PROGRESS.
 New coherent partial schema10 signing store: original full public construction

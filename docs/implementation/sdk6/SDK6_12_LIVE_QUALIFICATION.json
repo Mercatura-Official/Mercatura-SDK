@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "operation": "sdk6-12-live-standard",
+  "txid": "b2eef0846277cc0e3c6597dcd6ed04dbdb6968503b145a461c4d14d96f79e863",
+  "wtxid": "b005e5f489128a31a322a21a6cfa296b7831ca6e5403205040690de0a8fd1309",
+  "serialized_bytes": 5493,
+  "weight": 6162,
+  "actual_fee_units": 6,
+  "recipient_units": [
+    10000,
+    10000,
+    10001
+  ],
+  "recipient_indexes": [
+    0,
+    1,
+    2
+  ],
+  "change_units": 2348227,
+  "negative_contexts_rejected": [
+    "corrupt_signature",
+    "wrong_genesis",
+    "wrong_amount",
+    "wrong_context",
+    "changed_payout_mapping"
+  ],
+  "confirmation_count": 1,
+  "post_spend_confirmed_units": 4756462,
+  "post_spend_available_units": 4756462,
+  "post_spend_height": 102,
+  "blocks_mined": 1,
+  "core_wallets_created": 0,
+  "private_material_sent_to_core": false,
+  "submission_evidence_before_broadcast": true,
+  "scope": "Live independent signing/validation and explicit laboratory submission; production SDK6.14 API not yet accepted",
+  "seconds": 4.837,
+  "owned_node_state": "STOPPED"
+}

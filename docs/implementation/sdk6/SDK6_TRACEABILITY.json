@@ -317,27 +317,31 @@
       "id": "SDK6.12",
       "title": "Standard PQ transaction signing",
       "weight": 8,
-      "status": "IN_PROGRESS",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.12.1",
           "requirement": "Exact PQ authorization digest/domain/genesis and trusted ordered prevouts",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_12_QUALIFICATION.json"
         },
         {
           "id": "SDK6.12.2",
           "requirement": "Input ownership and immutable explicit signing approval",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_12_QUALIFICATION.json"
         },
         {
           "id": "SDK6.12.3",
           "requirement": "SDK5 signer/local verification/witness; no private provider data",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_12_QUALIFICATION.json"
         },
         {
           "id": "SDK6.12.4",
           "requirement": "Actual isolated Core spend acceptance",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_12_QUALIFICATION.json"
         }
       ]
     },
@@ -495,8 +499,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 61,
-  "revised_overall_sdk_percent": 57.32,
+  "accepted_sdk6_percent": 69,
+  "revised_overall_sdk_percent": 58.28,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

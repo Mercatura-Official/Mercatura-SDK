@@ -31,10 +31,11 @@ must preserve change metadata as well as private material.
 
 The pure lower-level `fund_standard(network, selection, recipients, *,
 change_address, limits, dust_rate=FeeRate(1,1000), change_position=None, locktime=0,
-allow_fee_remainder=False, resources=None)` requires caller-trusted selection data
+allow_fee_remainder=False, resources=None, sequences=None)` requires caller-trusted selection data
 and explicit network. It computes exact Standard PQ signed size and outputs.
 Its arbitrary proposed change address is not ownership evidence; use the wallet
 planner for that proof. Recipient amounts/order/repeated outputs stay unchanged.
+Optional explicit input sequences preserve approved uint32 values.
 Change pays the residual after network fees. A sub-dust residual becomes extra fee
 only with explicit `allow_fee_remainder=True` and within both absolute and rate
 limits. No recipient fee deduction or automatic financial retry exists.

@@ -18,7 +18,7 @@ from mercatura.errors import MercaturaError
 class StandardAuthorizationTests(unittest.TestCase):
     def setUp(self):
         self.native=NativeLibrary(os.environ['SDK6_NATIVE_LIBRARY']);self.network=network_parameters('regtest');self.a=Address(self.network,2,bytes(32));self.b=Address(self.network,3,bytes([1])*32)
-        inputs=(TransactionInput(OutPoint('1'*64,7),sequence=4294967294),TransactionInput(OutPoint('2'*64,8)))
+        inputs=(TransactionInput(OutPoint(bytes(range(32)).hex(),7),sequence=4294967294),TransactionInput(OutPoint(bytes(range(32,64)).hex(),8)))
         self.transaction=construct_standard(self.network,inputs,(TransactionOutput(self.a,Amount(100)),TransactionOutput(self.b,Amount(200))),locktime=41).transaction
         self.spent=(SpentOutput(inputs[0].outpoint,Amount(200),self.a.script_pub_key),SpentOutput(inputs[1].outpoint,Amount(300),self.a.script_pub_key))
     def digest(self,**values):return standard_auth_digest(values.get('native',self.native),values.get('network',self.network),values.get('transaction',self.transaction),values.get('spent_outputs',self.spent),values.get('index',0))

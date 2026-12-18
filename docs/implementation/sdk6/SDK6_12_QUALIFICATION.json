@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.12",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "focused_source_tests": 63,
+  "fresh_installed_tests": 63,
+  "exact_wheel_entries": 76,
+  "schema_version_current": 10,
+  "qualified": [
+    "Pinned native-delegated PQH384 domains11-16, five48-byte components and300-byte payload; final48-byte ML-DSA message/context4",
+    "Explicit separate financial approval and signing authorization; immutable full network/wallet, original unsigned bytes/request, recipients/change/fee/input order/sequence/locktime",
+    "Full bounded original request retained before fund reservation; no32KiB truncation of larger recipient evidence",
+    "Fresh trusted unspent context, independently re-decoded previous transactions and correlated amounts/scripts/order/coinbase eligibility",
+    "Derived and authenticated imported native keys; public-key/commitment ownership checks, no private provider export",
+    "Native secure-random ML-DSA65 signing, local verification and exact witness[sig3309,pub1952]",
+    "One-time signing ownership; durable unfinished claims/global holds; no automatic re-sign/recreate/release",
+    "Actual signed fee/resource checks and signed identity persisted before return or laboratory broadcast",
+    "Concurrent custody/input changes quarantine signed evidence; locked read-only original evidence replay",
+    "Actual process interruption/VACUUM/storage-full and adjacent financial regression coverage"
+  ],
+  "live": "SDK6_12_LIVE_QUALIFICATION.json",
+  "live_scope": "Actual independently derived Standard PQ spend confirmed by pinned Core;3 separate repeated payouts preserved;5493 full bytes,6162 weight,6-base-unit actual fee; zero Core wallets or private provider material; one new synthetic block. Imported native key signing tested with synthetic provider contexts, not counted as live imported spending.",
+  "negative_core_contexts": [
+    "corrupt_signature",
+    "wrong_genesis",
+    "wrong_amount",
+    "wrong_context",
+    "changed_payout_mapping"
+  ],
+  "native_reuse": "Native code/ABI/dependencies unchanged; SDK5/6.6 provenance, vector, secure randomness, memory/cleanup/sanitizer and dependency controls reused. No new C exports or backend downloads.",
+  "historical_integrity": "PASS frozen110, SDK3/4/5 snapshots139/215/410, pinned Core source/binaries; complete3840 suite remains mandatory final gate",
+  "development_dispositions": [
+    "Initial laboratory validator used generic RPC and was correctly blocked locally withNOT_SUBMITTED. Reused existing qualified TransactionClient.test_acceptance without weakening RPC guard",
+    "Resumed exact durable original signature after that local guard; no transaction or signature recreation and no failed submission retried",
+    "Added independent full previous-transaction decoding and corrupted-raw regression",
+    "Independent partial signing claims hold finances even if operation state becomes inconsistent"
+  ],
+  "remaining_phase_gates": [
+    "SDK6.13 offline/PSBT and Core interoperability",
+    "SDK6.14 production native submission/reorganization/reconciliation controls",
+    "SDK6.15 portable/full backup/restoration",
+    "SDK6.16-18 documentation/integration/final acceptance"
+  ],
+  "restrictions": [
+    "Laboratory explicit CLI submission is not acceptance of the futureSDK6.14 production broadcast API",
+    "Trusted configured Core/public provider, not independent consensus verification; complete available previous data required",
+    "No independent MercaWeave input/group spending or SDK7",
+    "No blanket host-compromise protection or independent cryptographic certification",
+    "All inherited four maintenance/restricted-build/production-release restrictions retained"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk6-12-source.log": "af736c33f6b56104635a954e3bc06072de697b1f148e3696a60e7daa47d64337",
+    "/tmp/sdk6-12-wheel.log": "d3f75ddbb00362575120dbaaf6b9844c9c374b9a5288f79b5506cdbb88e55b53",
+    "/tmp/sdk6-12-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5",
+    "/tmp/sdk6-12-live.log": "aec8b0402fdb19121a62265d4ffda3f8fdd45241354766fc3f59d8edbeeaca16",
+    "/tmp/sdk6-12-live-firstattempt.log": "a3d6f26af09e6e021d145b144eb0e082dd7ca99432bfe3437af677461bd2d38d"
+  }
+}

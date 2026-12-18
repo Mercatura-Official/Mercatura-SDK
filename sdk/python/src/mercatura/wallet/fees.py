@@ -44,7 +44,7 @@ def _limits(limits,fee,size):
     except ValueError:raise FinancialSafetyError(8002) from None
 
 
-def fund_standard(network,selection,recipients,*,change_address,limits,dust_rate=DEFAULT_DUST_RATE,change_position=None,locktime=0,allow_fee_remainder=False,resources=None):
+def fund_standard(network,selection,recipients,*,change_address,limits,dust_rate=DEFAULT_DUST_RATE,change_position=None,locktime=0,allow_fee_remainder=False,resources=None,sequences=None):
     if type(network) is not NetworkParameters or type(selection) is not SelectionPlan or selection.genesis_hash!=network.genesis_hash or type(limits) is not FeeLimits or type(change_address) is not Address or change_address.network!=network or type(allow_fee_remainder) is not bool:raise ValidationError(4001)
     resources=TransactionResources() if resources is None else resources
     if type(resources) is not TransactionResources or type(recipients) is not tuple or not recipients:raise ValidationError(4001)
@@ -56,7 +56,8 @@ def fund_standard(network,selection,recipients,*,change_address,limits,dust_rate
     if any(item.address.network!=network for item in recipients):raise ValidationError(4001)
     if checked_total(item.amount for item in recipients)!=selection.target:raise FinancialSafetyError(8006)
     if any(item.amount<dust_threshold(item.address,dust_rate=dust_rate) for item in recipients):raise FinancialSafetyError(8006)
-    inputs=tuple(TransactionInput(row.observation.outpoint) for row in selection.outputs)
+    if sequences is not None and (type(sequences) is not tuple or len(sequences)!=len(selection.outputs)):raise ValidationError(4001)
+    inputs=tuple(TransactionInput(row.observation.outpoint,sequence=4294967295 if sequences is None else sequences[index]) for index,row in enumerate(selection.outputs))
     plain=construct_standard(network,inputs,recipients,locktime=locktime,resources=resources)
     try:plain_fee=selection.rate.fee(plain.estimated_signed_metrics.effective)
     except ValueError:raise FinancialSafetyError(8002) from None

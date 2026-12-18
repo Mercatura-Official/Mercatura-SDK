@@ -1,0 +1,26 @@
+{
+  "status": "PARTIAL_STORAGE_ONLY_NOT_SDK6_12_ACCEPTANCE",
+  "schema_version": 10,
+  "distinct_focused_source_cases": 29,
+  "final_hold_integrity_case": 1,
+  "qualification_scope": "Synthetic public approval/construction evidence and one-time signing ownership only; no valid signatures/Core spending claimed",
+  "qualified": [
+    "Full bounded original request retained before fund reservation; operation envelope remains bounded",
+    "Large1000-recipient evidence retained separately instead of truncating32KiB operation approval",
+    "Immutable construction/claim identities and signed evidence atomic finalization",
+    "Actual process exit preserves unresolved signing hold; no automatic restart/reclaim",
+    "Separate partial index holds finances even with inconsistent operation state; no historical claim scan",
+    "Controlled SQLITE_FULL rollback and prior financial storage regressions; VACUUM retention"
+  ],
+  "remaining": [
+    "Public controller immutable financial signing approval and native key ownership",
+    "Trusted complete previous-output data and local native sign/verification",
+    "Actual Core acceptance/rejection and spent/confirmed workflow",
+    "Source/fresh installed wheel, baseline and fullSDK6.12 acceptance"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk6-12-signing-store.log": "d93f7acc0bf1fe14d8fa2d619282fa8324146a4eabd7c698f8885be4838a8f8b",
+    "/tmp/sdk6-12-signing-holds.log": "ac90e777fcaff97c7150658ab50c7678f95c429282caac515433291a24a067be",
+    "/tmp/sdk6-12-signing-hold-integrity.log": "59c89fec46a7d45531f2ae4f7f90004588d3be43f63ff1fdb45466699ced494c"
+  }
+}

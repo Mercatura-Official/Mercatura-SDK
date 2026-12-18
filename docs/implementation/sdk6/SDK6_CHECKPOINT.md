@@ -1,5 +1,45 @@
 # Current SDK6 continuation checkpoint
 
+Accepted61% SDK6 /57.32% overall. SDK6.1-11 at13c86a5 accepted; digest partial
+292aab8882d9be64a5238703ac8b7fd102a3ed67 synchronized. SDK6.12 remainsIN_PROGRESS.
+New coherent partial schema10 signing store: original full public construction
+request (<=1MiB) and raw unsigned bytes retained before fund reservation; immutable
+operation envelope hashes retain large recipient evidence without raising32KiB
+approval budget. Separate one-time signer ownership STARTED->SIGNED; no expiry.
+Indexed STARTED claims independently hold wallet balances/reservations even if
+operation state is inconsistent. Signed evidence/claim completion commit atomically.
+29 distinct source storage/sync cases plus final targeted hold-integrity checkPASS.
+Actual terminated process, full-storage rollback, VACUUM and immutable data checks
+cover storage only; synthetic bytes are NOT valid signed transactions. See
+SDK6_12_STORAGE_PARTIAL_QUALIFICATION.json. No installed-wheel12 or Core12 gate passed.
+Native ABI/dependencies/crypto unchanged; no Core node or background job running.
+NEXT implement public StandardWalletSigner controller: explicit approval retains
+request before selector.reserve, then signing_store.complete_reservation; sign
+requires a fresh construction read and one-time begin_signing owner. No automatic
+re-sign/recreation. Derive DERIVED key through wallet.session._private_material
+(master.derive_standard), IMPORTED via wallet.imported_seed(...). Native pubkey
+must match stored public key/standard commitment and trusted previous-output script.
+Use native.pqh384/native domains11-16 and final48-byte digest/context4; native.sign
+and native.verify; witness[sig3309,pk1952]. Preserve generation checks/cleanup.
+Gather trusted public previous-output evidence/UTXOs from provider, verify amounts,
+scripts, order, network/genesis, readiness and active reservations. Validate exact
+original payout/change/fees/unsigned raw; never trust a mutable preview alone.
+Persist signed identity through WalletStateStore._persist_signed(...,claim=...,
+signing_owner=...) BEFORE any signature return or broadcast; failures leave a hold.
+Public core validation and broadcasting remain separate. Actual Core12 qualification
+may use the owned synthetic fixture and explicit lab submission after durable
+evidence, then mine one block (not another101-block setup). Preserve any ambiguous
+submission evidence and do not retry on failure. SDK6.14 production submit API open.
+The owned fixture is still schema9/unspent101 outputs; opening new wallet code
+will migrate9->10 additively. Paths in SDK6_8_FIXTURE_PREPARATION.json. Current native
+build/sdk6-wallet-install; Core unchanged. Add new modules to wheel allowlist at12
+packaging qualification (current72-file wheel is11 only). Continue through18, stop
+for owner acceptance before7. No dependencies/Core edits/releases/tags/GitHub.
+
+## Previous checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 SDK6.1-11 accepted/synchronized13c86a5d624b026820107c0948b4087457a5f92a.
 Accepted61% SDK6 /57.32% overall. SDK6.12 IN_PROGRESS, not accepted.
 Public native-delegated Standard PQ authorization digest now implemented;4 focused

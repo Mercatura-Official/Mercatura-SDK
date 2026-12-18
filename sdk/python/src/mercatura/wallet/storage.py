@@ -226,7 +226,7 @@ class WalletStateStore:
         with self.database._atomic() as db:
             if db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()!=(generation,):raise WalletError(6004)
             sync=db.execute('SELECT state,height FROM wallet_sync WHERE singleton=1').fetchone()
-            if sync is None or sync[0]!='READY' or db.execute("SELECT 1 FROM wallet_operations WHERE state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION') LIMIT 1").fetchone():raise WalletError(6007)
+            if sync is None or sync[0]!='READY' or db.execute("SELECT 1 WHERE EXISTS(SELECT 1 FROM wallet_operations WHERE state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION')) OR EXISTS(SELECT 1 FROM wallet_signing_claims WHERE phase='STARTED')").fetchone():raise WalletError(6007)
             if expected_sync_revision is not None and db.execute('SELECT revision FROM wallet_sync WHERE singleton=1').fetchone()!=(expected_sync_revision,):raise WalletError(6011)
             op=self._operation(db.execute('SELECT '+_OPERATION_COLUMNS+' FROM wallet_operations WHERE operation=?',(operation,)).fetchone())
             if op is None or op.state!='APPROVED' or op.claim is not None and op.claim!=claim:raise WalletError(6011)
@@ -239,7 +239,7 @@ class WalletStateStore:
             db.execute('UPDATE wallet_sync SET revision=revision+1 WHERE singleton=1')
             db.execute("UPDATE wallet_operations SET state='RESERVED',version=version+1 WHERE sequence=?",(op.sequence,));self._audit(db,'INPUTS_RESERVED',dict(count=len(outputs)),op.sequence)
 
-    def _persist_signed(self,operation,txid,raw,*,claim=None):
+    def _persist_signed(self,operation,txid,raw,*,claim=None,signing_owner=None):
         """Storage-only evidence primitive; signing controller verifies content first."""
         operation_id(operation);identifier(txid)
         if type(raw) is not bytes or not 1<=len(raw)<=self.database.storage_policy.maximum_transaction_bytes:raise ValidationError(4001)
@@ -250,10 +250,14 @@ class WalletStateStore:
             prior=db.execute('SELECT txid,sha256 FROM wallet_signed_evidence WHERE operation_sequence=?',(op.sequence,)).fetchone()
             if prior:
                 if prior!=(txid,digest):raise WalletError(6011)
+                if signing_owner is not None and db.execute('SELECT owner,phase FROM wallet_signing_claims WHERE operation_sequence=?',(op.sequence,)).fetchone()!=(signing_owner,'SIGNED'):raise WalletError(6008)
                 return
-            if op.state not in ('RESERVED','CONSTRUCTED'):raise WalletError(6011)
+            if signing_owner is not None:
+                if op.state!='EXTERNAL_SIGNING' or db.execute('SELECT owner,phase FROM wallet_signing_claims WHERE operation_sequence=?',(op.sequence,)).fetchone()!=(signing_owner,'STARTED'):raise WalletError(6011)
+            elif op.state not in ('RESERVED','CONSTRUCTED'):raise WalletError(6011)
             db.execute('INSERT INTO wallet_signed_evidence VALUES(?,?,?,?)',(op.sequence,txid,raw,digest))
             db.execute("UPDATE wallet_operations SET state='SIGNED',version=version+1 WHERE sequence=?",(op.sequence,));self._audit(db,'SIGNED_EVIDENCE_PERSISTED',dict(txid=txid,sha256=digest),op.sequence)
+            if signing_owner is not None:db.execute("UPDATE wallet_signing_claims SET phase='SIGNED' WHERE operation_sequence=?",(op.sequence,))
 
     def signed_evidence(self,operation):
         operation_id(operation)

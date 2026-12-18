@@ -1,5 +1,34 @@
 # Current SDK6 continuation checkpoint
 
+SDK6.1-11 accepted/synchronized13c86a5d624b026820107c0948b4087457a5f92a.
+Accepted61% SDK6 /57.32% overall. SDK6.12 IN_PROGRESS, not accepted.
+Public native-delegated Standard PQ authorization digest now implemented;4 focused
+source testsPASS. No independent transaction signature or financial workflow accepted.
+Read SDK6_12_DIGEST_PARTIAL_QUALIFICATION.json. No fresh wheel yet includes this file;
+add authorization.py and later signing modules to exact allowlist when qualifying12.
+NEXT implement immutable original construction/request evidence + one-time signing
+claim and explicit signing approval; trusted full prevout data/amount/script/order;
+owned DERIVED/IMPORTED native key retrieval under custody lock, native sign(final48
+digest,contextMercatura/PQAuth/v1), public native verification, witness[sig3309,pk1952].
+Native PQH384 already exists: native.pqh384/native.domain ids11-16/context4. Do not
+duplicate hashing. Genesis is network.genesis_bytes. No appended sighash byte.
+Financial approval must bind exact unsigned raw, full network/wallet, original
+recipients/change/fees and all prevouts before signature. Persist signed identity
+before returning/submission; no retry/recreation after ambiguous execution.
+Consider minimal durable construction/request record at12 approval boundary;9 approval
+JSON32KiB bounds must not silently lose large recipient evidence. Existing signed
+evidence table and reservations/one-time claims remain mandatory. Do not conflate
+fee verification (11) or digest tests with valid cryptographic signing.
+Use owned fixture in SDK6_8_FIXTURE_PREPARATION.json (nodeSTOPPED,101 unspent owned
+coinbases, additional receive/change addresses) for live12/13; no re-mine needed.
+Native build/sdk6-wallet-install unchanged. Core source authority reviewed; no Core edits.
+Continue12-18 autonomously, stop for final owner acceptance beforeSDK7.
+No active node/background test; no new dependency or capacity run.
+
+## Previous checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 SDK6.1-10 accepted/synchronized1591c76e2e5ddb027e5f5646c81aa8c505808ea2.
 SDK6.11 locally qualified pending coherent commit/push; after synchronization
 accept61% SDK6 /57.32% overall. Source34/fresh installed34/72 exact wheel entriesPASS.

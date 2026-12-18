@@ -1,0 +1,17 @@
+{
+  "status": "PARTIAL_NOT_SDK6_12_ACCEPTANCE",
+  "qualified_scope": "Public Standard PQ authorization digest, delegated to qualified SDK5 native PQH384/domain registry",
+  "source_tests": 4,
+  "core_source_authority": "a2e485b:src/script/interpreter.cpp1313-1477/1792-1808",
+  "digest_layout": "Five48-byte components,300-byte final payload, raw genesis anduint64 counts; final48-byte digest with contextMercatura/PQAuth/v1",
+  "source_reference": "test_standard_authorization.py independent test-only hashlib encoding plus transaction/amount/script/sequence/network/index mutation and context rejection",
+  "remaining": [
+    "Persistent immutable original transaction/signing authorization and claims",
+    "Trusted previous-output/native ownership and local signature verification",
+    "Durable signed evidence and ambiguous/no-recreation safeguards",
+    "Actual independent Standard PQ Core acceptance and rejection cases",
+    "Final source/fresh wheel/financial safety and acceptance checkpoint"
+  ],
+  "native_crypto_unchanged": true,
+  "log_sha256": "b6a161abed43b9a0dba9259cd451b39b20b10425ac13cc14786554c0e6fac7f1"
+}

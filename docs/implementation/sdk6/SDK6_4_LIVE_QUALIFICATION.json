@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "LIVE_PINNED_CORE_ISOLATED_REGTEST",
+  "issued_addresses": 4,
+  "core_wallets_created": 0,
+  "blocks_mined": 0,
+  "core_private_key_custody": false,
+  "seconds": 3.547,
+  "native_sha256": "533a01a872f56d415a4ea321754db652aa329b1a8e66787402f5f007435fa0cf",
+  "resources": "Owned temporary datadirs, loopback RPC only, no public connections, all cleaned"
+}

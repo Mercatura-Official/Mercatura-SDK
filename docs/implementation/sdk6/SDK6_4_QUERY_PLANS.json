@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "SQLite3.37 indexed shape qualification; not a capacity benchmark",
+  "plans": {
+    "origin_guard": [
+      "SEARCH wallet_keys USING COVERING INDEX key_origin_sequence (origin=?)"
+    ],
+    "address_lookup": [
+      "SEARCH wallet_addresses USING COVERING INDEX sqlite_autoindex_wallet_addresses_5 (script=?)"
+    ],
+    "address_page": [
+      "SEARCH wallet_addresses USING INTEGER PRIMARY KEY (rowid>?)"
+    ],
+    "key_operation": [
+      "SEARCH wallet_keys USING COVERING INDEX sqlite_autoindex_wallet_keys_2 (operation=?)"
+    ]
+  },
+  "sqlite_version": "3.37.2"
+}

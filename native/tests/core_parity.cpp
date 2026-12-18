@@ -13,8 +13,17 @@
 #include <string_view>
 #include <cstdio>
 #include <charconv>
+#include <bech32.h>
+#include <util/strencodings.h>
 #include <string>
 int main(int argc,char** argv){
+    if(argc==4 && std::string_view(argv[1])=="--sdk6-encode"){
+        if(std::strlen(argv[3])!=64)return 1;
+        std::array<uint8_t,32> program{};
+        for(size_t i=0;i<32;++i){unsigned byte=0;auto result=std::from_chars(argv[3]+i*2,argv[3]+i*2+2,byte,16);if(result.ec!=std::errc{} || result.ptr!=argv[3]+i*2+2)return 1;program[i]=static_cast<uint8_t>(byte);}
+        std::vector<uint8_t> data{2};if(!ConvertBits<8,5,true>([&](uint8_t x){data.push_back(x);},program.begin(),program.end()))return 1;
+        auto encoded=bech32::Encode(bech32::Encoding::BECH32M,argv[2],data);std::puts(encoded.c_str());return 0;
+    }
     if(argc>1){
         if(argc!=6 || std::string_view(argv[1])!="--sdk6-key" || std::strlen(argv[2])!=64)return 1;
         std::array<uint8_t,32> master{},genesis{},digest{};

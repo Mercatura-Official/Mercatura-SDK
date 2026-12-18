@@ -1,5 +1,29 @@
 # Current SDK6 continuation checkpoint
 
+Accepted synchronized phases1/2/3/6: latest6e501ce4b102d67650883a2e50791e84479654a6.
+Accepted SDK6 19%, revised overall52.28%. SDK6.4 qualified pending this commit/push.
+SDK6.4:8 focused+30 adjacent source cases,42 fresh installed-wheel tests,59 exactentries;
+12 Core-source encoder parity cases,4 actual isolated Core addresses, no Core wallets/mining;
+indexed plans, encrypted custody, permanent issuance, concurrent connections and crash testsPASS.
+Frozen110, snapshots139/215/410 and pinned Core source/binariesPASS.
+Reuse320 accumulated source/native+sanitizer evidence from6.6 for unchanged components.
+After synchronization acceptSDK6.4: phases1/2/3/4/6 total24%, overall52.88%.
+NEXT SDK6.5: finish versioned independent wallet financial storage (UTXOs, history,
+reservations, signed evidence, recovery checkpoints) with atomic transitions, indexed
+bounded pages, controlled errors/exhaustion and concurrent/restart qualification.
+Then continueSDK6.7-18 under master work order; do not beginSDK7.
+Dependency gates resolved through6.6 qualified adoption; preserve exact pins/salt32/private
+Argon2 AND sodium namespaces, manifests/licenses, resource profile and build controls.
+Native production crypto unchanged by4; Core oracle alone gained Core Bech32m source.
+No running Core node or heavy test job. Owned live fixture cleaned; all results saved.
+Current native install:build/sdk6-wallet-install; Core oracle:build/sdk6-debug/mca_core_parity.
+No public/source distribution, stable release or independent certification approval.
+All inherited maintenance restrictions remain. No Core changes or additional dependencies.
+
+## Superseded checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 Accepted synchronized SDK6.1/2/3 at31506f5a9cbb0da7f447b64626930275d261491b;
 SDK6 accepted12%, revised overall51.44%.
 SDK6.6 now fully locally qualified pending commit/push:320 source,50 fresh-wheel,

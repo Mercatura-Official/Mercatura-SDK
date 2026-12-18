@@ -5,7 +5,7 @@
     {
       "id": "SDK6-DEP-001",
       "classification": "DEPENDENCY_ACCEPTANCE_GATE",
-      "status": "QUALIFIED_RESOLVED_PENDING_SYNCHRONIZATION",
+      "status": "RESOLVED_APPROVED_DEPENDENCIES_QUALIFIED",
       "scope": "SDK6.6 and dependent private persistence/recovery workflows",
       "cause": "libsodium public Argon2id salt16 conflicts with frozen salt32; use approved Argon2 reference API supporting full salt32, no truncation/folding",
       "candidates": [
@@ -31,7 +31,8 @@
         "SDK6_DEPENDENCY_PREQUALIFICATION.json",
         "SDK6_DEPENDENCY_SOURCE_REVIEW.json"
       ],
-      "evidence": "SDK6_6_QUALIFICATION.json"
+      "evidence": "SDK6_6_QUALIFICATION.json",
+      "acceptance_commit": "6e501ce4b102d67650883a2e50791e84479654a6"
     },
     {
       "id": "SDK6-DEP-002",

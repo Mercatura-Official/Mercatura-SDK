@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.4",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_focused": 8,
+  "source_adjacent": 30,
+  "source_accumulated_reuse": {
+    "prior_tests": 320,
+    "record": "SDK6_6_QUALIFICATION.json",
+    "basis": "SDK3/4 runtime and production native crypto/Python bindings unchanged. Current schema/address changes qualified by all38 affected wallet tests; no repeat of unchanged network-heavy suite."
+  },
+  "fresh_installed_tests": 42,
+  "exact_wheel_entries": 59,
+  "core_encoder_parity_cases": 12,
+  "live_core_addresses": 4,
+  "core_wallets_created": 0,
+  "blocks_mined": 0,
+  "query_plans": 4,
+  "schema": "1/2/3->4 atomic migration; permanent explicit address sequence/UUID/operation/key/address/script uniqueness and no-update/delete triggers; indexed key origin guard and address lookup/pages",
+  "qualified": [
+    "Encrypted custody required before independent private address distribution",
+    "Receiving/change/account/native imported keys; idempotent operations and conflicting-detail rejection",
+    "Explicit full network/genesis binding for mainnet/testnet/signet/regtest",
+    "Watch-only permanent public records without signing authority or native requirement",
+    "Two independent connections/concurrent workers issue distinct coordinates/addresses",
+    "Actual process termination before and after address persistence; no coordinate/address reassignment",
+    "Stable paginated identifiers across VACUUM/restart; positive bounds reject oversized pages",
+    "Core source Bech32m encoder parity for12 network/branch/account cases",
+    "Actual pinned Core validates4 independently issued addresses without private custody",
+    "MercaWeave destinations recognized; independent v3 issuance/spending not implemented"
+  ],
+  "evidence": [
+    "SDK6_4_LIVE_QUALIFICATION.json",
+    "SDK6_4_QUERY_PLANS.json",
+    "SDK6_4_WHEEL_QUALIFICATION.json",
+    "../../wallet/ADDRESSES.md"
+  ],
+  "frozen_core_prior_snapshots": "PASS110 hashes; snapshots139/215/410; pinned Core source/binaries unchanged",
+  "restrictions": [
+    "Complete UTXO/history/reservation/signed evidence/recovery storage remainsSDK6.5",
+    "No financial readiness/complete chain discovery or backup completeness inferred from an address",
+    "No independent MercaWeave wallet functionality; SDK7 boundary maintained",
+    "Existing restricted-build/deferred Core/production restrictions unchanged"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk6-address-tests.log": "384557da00e62084b9828b4e7a01e8de42aaeabbc0028b176356c55c7d5f3ca3",
+    "/tmp/sdk6-address-adjacent.log": "e45da5dee5de1dd3cdc814f565897d06de1dfa8ce8bbfa191811372af578b30b",
+    "/tmp/sdk6-address-live.log": "2f0bf3d5357a2ccd3fae5fbc7651cf26d823cb5297992e2b95dbca298b51891d",
+    "/tmp/sdk6-address-wheel.log": "9bfc8be5ff8e76b3c33ca367bd6334269cdfa7866ee3ee999470753e1dbb5916",
+    "/tmp/sdk6-address-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5"
+  }
+}

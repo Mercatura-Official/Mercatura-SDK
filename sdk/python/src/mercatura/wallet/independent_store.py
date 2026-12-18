@@ -13,7 +13,7 @@ from mercatura.network import Network,NetworkParameters
 from .independent import WalletIdentity,WalletKind,WalletSession
 
 APPLICATION_ID=0x4d435750
-SCHEMA_VERSION=3
+SCHEMA_VERSION=4
 SCHEMA=(
     'CREATE TABLE wallet_identity (singleton INTEGER PRIMARY KEY CHECK(singleton=1),id TEXT NOT NULL UNIQUE CHECK(length(id)=36),payload TEXT NOT NULL CHECK(length(payload)<=4096))',
     "CREATE TRIGGER immutable_identity_update BEFORE UPDATE ON wallet_identity BEGIN SELECT RAISE(ABORT,'immutable wallet identity'); END",
@@ -38,6 +38,14 @@ SCHEMA=SCHEMA+(
     "CREATE TRIGGER vault_update BEFORE UPDATE ON encrypted_vault WHEN NEW.singleton!=OLD.singleton OR NEW.record_id!=OLD.record_id OR NEW.master_cipher!=OLD.master_cipher OR NEW.generation!=OLD.generation+1 BEGIN SELECT RAISE(ABORT,'invalid vault transition'); END",
     "CREATE TRIGGER imported_cipher_no_update BEFORE UPDATE ON encrypted_imports BEGIN SELECT RAISE(ABORT,'permanent encrypted import'); END",
     "CREATE TRIGGER imported_cipher_no_delete BEFORE DELETE ON encrypted_imports BEGIN SELECT RAISE(ABORT,'permanent encrypted import'); END",
+)
+
+SCHEMA_V3=SCHEMA
+SCHEMA=SCHEMA+(
+    'CREATE INDEX key_origin_sequence ON wallet_keys(origin,sequence)',
+    "CREATE TABLE wallet_addresses (sequence INTEGER PRIMARY KEY AUTOINCREMENT,record_id TEXT NOT NULL UNIQUE CHECK(length(record_id)=36),operation TEXT NOT NULL UNIQUE CHECK(length(operation) BETWEEN 1 AND 128),key_sequence INTEGER UNIQUE REFERENCES wallet_keys(sequence),address TEXT NOT NULL UNIQUE CHECK(length(address) BETWEEN 8 AND 90),script BLOB NOT NULL UNIQUE CHECK(typeof(script)='blob' AND length(script)=34),origin TEXT NOT NULL CHECK(origin IN ('DERIVED','IMPORTED','WATCH_ONLY')),CHECK((origin='WATCH_ONLY' AND key_sequence IS NULL) OR (origin!='WATCH_ONLY' AND key_sequence IS NOT NULL)))",
+    "CREATE TRIGGER address_no_update BEFORE UPDATE ON wallet_addresses BEGIN SELECT RAISE(ABORT,'permanent address ownership'); END",
+    "CREATE TRIGGER address_no_delete BEFORE DELETE ON wallet_addresses BEGIN SELECT RAISE(ABORT,'permanent address ownership'); END",
 )
 
 
@@ -115,8 +123,8 @@ class WalletDatabase:
                     for statement in SCHEMA:db.execute(statement)
                     db.execute('INSERT INTO wallet_identity VALUES(1,?,?)',(identity.wallet_id,_encode(identity)))
                     db.execute('PRAGMA application_id='+str(APPLICATION_ID));db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
-                elif version in (1,2) and application==APPLICATION_ID:
-                    expected=SCHEMA_V1 if version==1 else SCHEMA_V2
+                elif version in (1,2,3) and application==APPLICATION_ID:
+                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3}[version]
                     old=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 64"))
                     if old!={statement.split()[2]:statement for statement in expected}:raise CompatibilityError(5009)
                     for statement in SCHEMA[len(expected):]:db.execute(statement)
@@ -265,6 +273,38 @@ class WalletDatabase:
             row=db.execute('SELECT cipher FROM encrypted_imports WHERE key_sequence=?',(sequence,)).fetchone()
             if row is None:raise WalletError(6006)
             return row[0]
+
+    def register_address(self,operation,address,*,key_sequence=None,origin='WATCH_ONLY',generation=None):
+        from .keys import operation_id
+        from mercatura.addresses import Address,AddressKind
+        operation_id(operation)
+        if type(address) is not Address or address.network!=self.identity.network or address.kind!=AddressKind.STANDARD_PQ:raise ValidationError(4001)
+        if origin not in ('WATCH_ONLY','DERIVED','IMPORTED'):raise ValidationError(4001)
+        with self._atomic() as db:
+            if origin=='WATCH_ONLY':
+                if key_sequence is not None or self.identity.kind!=WalletKind.WATCH_ONLY:raise WalletError(6014)
+            else:
+                if self.identity.kind not in (WalletKind.PRIVATE,WalletKind.OFFLINE_SIGNER):raise WalletError(6014)
+                if db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()!=(generation,):raise WalletError(6004)
+                row=db.execute('SELECT origin,state,commitment FROM wallet_keys WHERE sequence=?',(key_sequence,)).fetchone()
+                if row!=(origin,'READY',address.program.hex()):raise WalletError(6011)
+                if origin=='IMPORTED' and db.execute('SELECT 1 FROM encrypted_imports WHERE key_sequence=?',(key_sequence,)).fetchone() is None:raise WalletError(6006)
+            prior=db.execute('SELECT key_sequence,address,script,origin FROM wallet_addresses WHERE operation=?',(operation,)).fetchone()
+            approved=(key_sequence,address.text,address.script_pub_key,origin)
+            if prior:
+                if prior!=approved:raise WalletError(6011)
+            else:db.execute('INSERT INTO wallet_addresses(record_id,operation,key_sequence,address,script,origin) VALUES(?,?,?,?,?,?)',(str(uuid.uuid4()),operation,*approved))
+            return db.execute('SELECT sequence,record_id,operation,key_sequence,address,script,origin FROM wallet_addresses WHERE operation=?',(operation,)).fetchone()
+
+    def address_page(self,*,after=0,limit=128):
+        if type(after) is not int or not 0<=after<=9223372036854775807 or type(limit) is not int or not 1<=limit<=4096:raise ValidationError(4001)
+        with self._atomic() as db:
+            return tuple(db.execute('SELECT sequence,record_id,operation,key_sequence,address,script,origin FROM wallet_addresses WHERE sequence>? ORDER BY sequence LIMIT ?',(after,limit)))
+
+    def address_lookup(self,script):
+        if type(script) is not bytes or len(script)!=34:raise ValidationError(4001)
+        with self._atomic() as db:
+            return db.execute('SELECT sequence,record_id,operation,key_sequence,address,script,origin FROM wallet_addresses WHERE script=?',(script,)).fetchone()
 
 
     def close(self):

@@ -184,7 +184,7 @@ endif()
 set(MCA_CORE_REFERENCE "" CACHE PATH "Unmodified pinned Core checkout for parity tests")
 if(BUILD_TESTING AND MCA_CORE_REFERENCE AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
   set(core "${MCA_CORE_REFERENCE}/src")
-  add_executable(mca_core_parity tests/core_parity.cpp
+  add_executable(mca_core_parity tests/core_parity.cpp ${core}/bech32.cpp
     ${core}/crypto/sha256.cpp ${core}/crypto/sha3.cpp
     ${core}/crypto/hmac_sha3_384.cpp ${core}/crypto/hkdf_sha3_384.cpp
     ${core}/crypto/mercatura_pqderive.cpp ${core}/crypto/mercatura_pqhash.cpp

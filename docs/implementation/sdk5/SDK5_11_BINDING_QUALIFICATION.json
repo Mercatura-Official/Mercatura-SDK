@@ -1,0 +1,22 @@
+{
+  "subphase": "SDK5.11",
+  "source_focused_tests": 16,
+  "fresh_installed_focused_tests": 16,
+  "source_patterns": [
+    "test_native_crypto.py",
+    "test_foundation.py"
+  ],
+  "native_suite_reuse": "unchanged11 Debug/Release from SDK5.10",
+  "binding": "ctypes explicit trusted absolute library path; ABI65536 verification; all34 functions; capabilities31",
+  "safety": [
+    "no implicit load, Core signing replacement or runtime downloads",
+    "opaque repr and pickle rejection",
+    "explicit export consent; borrowed inputs avoid extra plaintext copy; temporary export buffers cleansed",
+    "library lifetime retained; per-handle RLock synchronizes use/destruction; idempotent close/context managers",
+    "only invalid signature returnsFalse; inability raises sanitized registry error",
+    "absent library and ABI mismatch fail cleanly; RPC/exchange imports remain independent"
+  ],
+  "wheel": "SDK5_11_WHEEL_QUALIFICATION.json; exact54 entries; unexpected/duplicate/modified contents rejected",
+  "limits": "Python random_bytes at most1MiB per allocation; no lifetime capacity restriction; native library and caller-managed secret copies remain trusted-host concerns",
+  "integrity": "sdk5_gate PASS"
+}

@@ -284,59 +284,64 @@
       "id": "SDK5.10",
       "title": "Core cryptographic interoperability",
       "weight": 8,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK5.10.1",
           "requirement": "Deterministic public-key/derivation/hash byte parity",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_10_CORE_PARITY.json"
         },
         {
           "id": "SDK5.10.2",
           "requirement": "Signature cross-verification, domains/contexts and rejection parity",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_10_CORE_PARITY.json"
         },
         {
           "id": "SDK5.10.3",
           "requirement": "Disposable isolated local test keys, no Core edits or required daemon",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_10_CORE_PARITY.json"
         },
         {
           "id": "SDK5.10.4",
           "requirement": "Randomized signatures need not be identical; reproducible evidence",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_10_CORE_PARITY.json"
         }
-      ]
+      ],
+      "commit": "253b1a17d29697303ad9461acbce6786b5d17452"
     },
     {
       "id": "SDK5.11",
       "title": "Python native bindings",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK5.11.1",
           "requirement": "Explicit ctypes loading, ABI/capabilities/error translation",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_11_BINDING_QUALIFICATION.json"
         },
         {
           "id": "SDK5.11.2",
           "requirement": "Safe opaque wrappers, explicit lifetime/context managers",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_11_BINDING_QUALIFICATION.json"
         },
         {
           "id": "SDK5.11.3",
           "requirement": "Native absence/incompatibility reporting; RPC remains usable without native",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_11_BINDING_QUALIFICATION.json"
         },
         {
           "id": "SDK5.11.4",
           "requirement": "No Core-signing replacement or unnecessary runtime dependency; source/wheel tests",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_11_BINDING_QUALIFICATION.json"
         }
       ]
     },
@@ -430,8 +435,8 @@
       ]
     }
   ],
-  "accepted_sdk5_percent": 67,
-  "revised_overall_sdk_percent": 46.7,
+  "accepted_sdk5_percent": 75,
+  "revised_overall_sdk_percent": 47.5,
   "progress_formula": "40+0.10*acceptedSDK5percent",
   "scope_exclusions": [
     "Independent wallet/transaction authorization workflows",

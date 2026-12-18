@@ -24,6 +24,12 @@ for v in json.loads((root/'test-vectors/standard-pq-v1.json').read_text())['pqh3
     tag=v['tag'].encode();data=bytes.fromhex(v['data_hex']);out=c.create_string_buffer(48)
     assert l.mca_pqh384(tag,len(tag),data,len(data),out,48)==0;assert out.raw.hex()==v['expected']
 
+for length in [0,252,253,65535,65536]:
+    tag=b'A'*length;data=b'abc';out=c.create_string_buffer(48)
+    compact=bytes([length]) if length<253 else b'\xfd'+length.to_bytes(2,'little') if length<=65535 else b'\xfe'+length.to_bytes(4,'little')
+    assert l.mca_pqh384(tag,length,data,3,out,48)==0
+    assert out.raw==h.sha3_384(compact+tag+data).digest()
+
 def child(master,genesis,account,branch,index,group=False,address=None):
     salt=(g if group else s)['master_domain'].encode();tag=(g['address_nonce_domain'] if address is not None else g['group_key_domain'] if group else s['child_domain']).encode()
     info=tag+b'\0'+genesis+account.to_bytes(4,'little')+bytes([branch])+index.to_bytes(4,'little')+(address.to_bytes(4,'little') if address is not None else b'')

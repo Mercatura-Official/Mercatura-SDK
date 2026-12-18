@@ -27,7 +27,7 @@ int main(){
         auto f=group?mca_mercaweave_keypair_derive:mca_standard_keypair_derive;
         assert(f(m,genesis.data(),32,0xffffffffu,purpose,index,0,&sk,&pk)==0);
         assert(mca_public_key_export(pk,sdk_pk.data(),1952)==0);assert(sdk_pk==core_pk);
-        std::string_view ctx=group?"Mercatura/PQGroupAuth/v1":"Mercatura/PQAuth/v1";auto cp=reinterpret_cast<const uint8_t*>(ctx.data());
+        std::string_view ctx=group?(purpose==2?"Mercatura/PQGroupMonitoring/v1":"Mercatura/PQGroupAuth/v1"):"Mercatura/PQAuth/v1";auto cp=reinterpret_cast<const uint8_t*>(ctx.data());
         std::array<uint8_t,3309> sig{};
         assert(mca_mldsa65_sign(sk,master.data(),32,cp,ctx.size(),sig.data(),sig.size())==0);
         assert(mercatura_mldsa65_verify(sig.data(),sig.size(),master.data(),32,cp,ctx.size(),core_pk.data(),1952));

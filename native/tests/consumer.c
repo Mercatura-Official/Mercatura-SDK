@@ -13,5 +13,15 @@ int main(void) {
         mca_master_seed_t* seed=NULL;
         if(mca_master_seed_generate(0,&seed)!=MCA_CAPABILITY_UNAVAILABLE || seed!=NULL) return 3;
     }
+    if(mca_get_capabilities() & MCA_CAP_MLDSA65) {
+        mca_secret_key_t* secret=NULL;
+        mca_public_key_t* public_key=NULL;
+        uint8_t signature[MCA_MLDSA65_SIGNATURE_BYTES];
+        if(mca_mldsa65_keypair_generate(0,&secret,&public_key)!=0) return 4;
+        if(mca_mldsa65_sign(secret,(const uint8_t*)"C consumer",10,NULL,0,signature,sizeof(signature))!=0) return 5;
+        if(mca_mldsa65_verify(public_key,(const uint8_t*)"C consumer",10,NULL,0,signature,sizeof(signature))!=0) return 6;
+        mca_secret_key_destroy(secret);
+        mca_public_key_destroy(public_key);
+    }
     return 0;
 }

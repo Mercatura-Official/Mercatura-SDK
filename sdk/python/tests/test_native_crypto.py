@@ -67,8 +67,8 @@ import mercatura.crypto,mercatura.rpc,mercatura.exchange
             self.assertEqual(type(master.memory_locked), bool)
             self.assertEqual(repr(master),'MasterSeed(opaque)')
             with self.assertRaises(ValidationError): master.export_secret()
-            self.assertEqual(master.export_secret(consent=True), bytes(data))
-            self.assertEqual(data, bytearray(range(32)))
+            self.assertTrue(master.export_secret(consent=True) == bytes(data))
+            self.assertTrue(data == bytearray(range(32)))
             with self.assertRaises(TypeError): pickle.dumps(master)
         master.close()
         with self.assertRaises(ValidationError): master.export_secret(consent=True)
@@ -93,14 +93,14 @@ import mercatura.crypto,mercatura.rpc,mercatura.exchange
             self.assertFalse(pk.verify(b'changed message',signature,context=b'Mercatura/PQAuth/v1'))
             with self.assertRaises(ValidationError): pk.verify(b'',b'wrong length')
             with self.assertRaises(ValidationError): sk.sign(b'',context=b'a'*256)
-            with sk.public_key() as extracted:self.assertEqual(extracted.export(),pk.export())
-            with self.lib.public_key(pk.export()) as imported:self.assertEqual(imported.export(),pk.export())
+            with sk.public_key() as extracted:self.assertTrue(extracted.export()==pk.export())
+            with self.lib.public_key(pk.export()) as imported:self.assertTrue(imported.export()==pk.export())
         with self.assertRaises(ValidationError): pk.verify(b'',signature)
 
     def test_key_generation_determinism(self):
         a,b = self.lib.keypair(bytes(range(32)))
         c,d = self.lib.keypair(bytes(range(32)))
-        with a,b,c,d:self.assertEqual(b.export(),d.export())
+        with a,b,c,d:self.assertTrue(b.export()==d.export())
         with self.assertRaises(ValidationError): self.lib.keypair(b'bad')
         with self.assertRaises(ValidationError): self.lib.public_key(b'bad')
 

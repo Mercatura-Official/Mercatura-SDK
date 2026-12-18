@@ -1,0 +1,71 @@
+{
+  "review_date": "2026-12-17",
+  "scope": "Local SDK5 code/dependencies/artifacts only; no independent certification",
+  "upstream_advisories": {
+    "url": "https://github.com/pq-code-package/mldsa-native/security/advisories",
+    "observed": "No published advisories displayed on review date; not proof of absence of vulnerabilities"
+  },
+  "upstream_release": {
+    "url": "https://github.com/pq-code-package/mldsa-native/releases",
+    "pinned": "v2.0.0 / 834a90d",
+    "candidate_main_release_notes": "v2.1.0 mentions backend/RAM/trust-anchor improvements; not substituted or qualified"
+  },
+  "retained_build_finding": {
+    "id": "SDK3-BUILD-001",
+    "severity": "MEDIUM",
+    "status": "MITIGATED_OPEN_RESTRICTED_BUILD",
+    "cve": "CVE-2026-145817",
+    "sources": [
+      "https://security-tracker.debian.org/tracker/CVE-2026-145817",
+      "https://github.com/pypa/setuptools/pull/5375"
+    ],
+    "observed": "No verified fixed release established; PR5375 still open, data-exclusion matching fix candidate only",
+    "permanent_closure": "Owner-approved builder change, qualify both build_py.exclude_data_files and discovery._Filter paths plus separate sdist scope; no automatic upgrade",
+    "mitigations": [
+      "explicit package list",
+      "include-package-data=false",
+      "explicit py.typed only",
+      "exact54-file wheel content + duplicate/unexpected rejection",
+      "hash-pinned builder/dev dependencies and local offline build",
+      "no public distribution/sdist approval"
+    ]
+  },
+  "reviewed_boundaries": [
+    "C exceptions contained; stable registered statuses",
+    "trusted explicit artifact path; ABI check is compatibility not authenticity",
+    "fixed-size secret handles; explicit export consent; native cleanup and truthful lock failure",
+    "OS RNG fail closed with partial-output cleansing",
+    "backend invalid signature distinguished from inability",
+    "no mutable network/handle-global cryptographic state",
+    "production34 exported functions; no fixed signing randomness provider",
+    "source/core/vendor immutable manifests"
+  ],
+  "findings": [],
+  "restrictions": [
+    "Only Linux x86-64 qualified",
+    "No independent cryptographic audit or production certification",
+    "Caller-managed immutable bytes/OS snapshots/host compromise outside memory guarantees",
+    "C caller must supply valid live pointers and synchronize destruction",
+    "Native wrappers do not implement complete wallet or transaction authorization",
+    "Retained SDK4 Core history/maturity/legacyRPC and production-release restrictions"
+  ],
+  "known_open_blocking_high_critical_unknown": 0,
+  "qualification_setup_failures": [
+    "LeakSanitizer cannot run under sandbox ptrace; rerun outside passed",
+    "Python ASan exception interception requires ASan and libstdc++ startup preload; rerun passed",
+    "Clang14 cannot compile optional pinned Core uint256 consteval header; native-only Clang13 tests passed, Core oracle qualified with GCC11"
+  ],
+  "corrective_records": [
+    {
+      "commit": "4cc8d19",
+      "scope": "Release test assertions restored; actual oracles rerun"
+    },
+    {
+      "commit": "cdbf11c",
+      "scope": "Upstream dependency commit distinguished from SDK vendoring acceptance"
+    },
+    {
+      "scope": "Test secret comparisons use boolean assertions to prevent secret-bearing failure diagnostics; focused12 rerun passed"
+    }
+  ]
+}

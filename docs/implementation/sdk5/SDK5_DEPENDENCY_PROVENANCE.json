@@ -2,7 +2,6 @@
   "status": "ACCEPTED",
   "dependency": "mldsa-native",
   "version": "v2.0.0",
-  "commit": "296eb1568b1c4db52238a7ec7716528a03ad638e",
   "upstream_repository": "https://github.com/pq-code-package/mldsa-native",
   "provenance": "Exact commit fetched into isolated checkout; git commit identity verified; all imported library bytes independently match pinned Core vendored copies",
   "library_source_files": 110,
@@ -901,5 +900,8 @@
   "cryptographic_parity": "PENDING_IMPLEMENTATION_AND_QUALIFICATION",
   "qualification": "scripts/sdk5_gate.py PASS: all source hashes, frozen110/Core integrity, accepted215-file SDK4 Git snapshot. Cryptographic/build qualification remains separate.",
   "verified_tag": "v2.0.0",
-  "verified_tag_commit": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35"
+  "verified_tag_commit": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
+  "upstream_commit": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
+  "vendoring_commit": "296eb1568b1c4db52238a7ec7716528a03ad638e",
+  "metadata_clarification": "Upstream source identity is separate from SDK vendoring acceptance commit; hashes/configuration unchanged"
 }

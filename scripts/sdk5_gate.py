@@ -16,6 +16,7 @@ def check():
         data=subprocess.check_output(['git','show',commit+':'+name],cwd=ROOT)
         if hashlib.sha256(data).hexdigest()!=expected:raise RuntimeError('accepted SDK4 snapshot mismatch: '+name)
     manifest=json.loads((ROOT/'docs/implementation/sdk5/SDK5_DEPENDENCY_PROVENANCE.json').read_text())
+    if manifest['upstream_commit']!='834a90d5e846ffa1e1611bd24e160bb2e9b86d35' or manifest['version']!='v2.0.0':raise RuntimeError('unapproved native dependency identity')
     for name,row in manifest['files'].items():
         if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=row['sha256']:raise RuntimeError('native dependency mismatch: '+name)
     for name,row in manifest['core_reuse_files'].items():

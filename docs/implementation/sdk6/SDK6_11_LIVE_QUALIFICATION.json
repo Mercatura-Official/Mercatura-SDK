@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "synchronization_steps": 8,
+  "owned_change_branch": 1,
+  "change_operation": "owned-change-f93631cc-31bf-4dda-8768-cc648fc205dc",
+  "change_record_id": "a9aa99e3-c20a-401a-b0a7-d1e6ce07f11e",
+  "change_units": 1378228,
+  "encoded_fee_units": 6,
+  "estimated_signed_bytes": 5407,
+  "core_explicit_rate_quote_available": true,
+  "core_history_estimate_available": false,
+  "dust_default_units": 2,
+  "dust_scope": "Pinned Core formula/default, own fixture default options; custom node dust relay rate is not exposed by the qualified RPC",
+  "blocks_mined": 0,
+  "transactions_broadcast": 0,
+  "core_wallets_created": 0,
+  "seconds": 3.66,
+  "owned_node_state": "STOPPED",
+  "change_retained_across_restart": true
+}

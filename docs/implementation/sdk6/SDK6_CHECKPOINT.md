@@ -1,5 +1,34 @@
 # Current SDK6 continuation checkpoint
 
+SDK6.1-10 accepted/synchronized1591c76e2e5ddb027e5f5646c81aa8c505808ea2.
+SDK6.11 locally qualified pending coherent commit/push; after synchronization
+accept61% SDK6 /57.32% overall. Source34/fresh installed34/72 exact wheel entriesPASS.
+Actual Core explicit-rate quote + idempotent owned branch1 change/restart and exact
+funding previewPASS; historical estimate unavailable honestly recorded, no fallback.
+Frozen110/prior snapshots139/215/410/pinned Core source+binariesPASS.
+NEXT SDK6.12 independent Standard PQ signing: authoritative PQH384 CompactSize-tag
+encoding, five component commitments,300-byte final payload, raw genesis binding;
+ML-DSA message is final48-byte digest and context b'Mercatura/PQAuth/v1'. ReuseSDK5
+native SHA3-384/ML-DSA/key derivation, no secret/provider export. Source authority:
+Core src/script/interpreter.cpp1313-1477 and1792-1808; frozen Standard PQ spec10-13.
+Require complete trusted prevout amounts/scripts/order, owned native derivation,
+explicit immutable transaction signing approval, local verification and Core acceptance.
+Fee previews are not signing authority; add coherent persistent unsigned request/
+construction evidence at financial approval boundary as needed, preserving claims,
+reservations, intent and signed evidence before submission. SDK6.13 offline/PSBT,
+14submission,15backup/portable records,16docs,17integration,18final remain open.
+Keep meaningful limits and no blind recreation/retries after ambiguous execution.
+Owned synthetic Core fixture remainsSTOPPED; SDK6_8_FIXTURE_PREPARATION.json identifies
+its root and wallet. It now retains additional owned change addresses;101 outputs
+remain unspent. Reuse it rather than mining identical rewards again.
+Native build/sdk6-wallet-install; oraclebuild/sdk6-debug/mca_core_parity.
+No active qualification job. Continue autonomously through18 then owner stop before7.
+No new dependencies/Core edits/GitHub/releases/tags. Preserve salt32/private namespaces.
+
+## Previous checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 SDK6.1-9 accepted/synchronizedc9bd34787c092b79ae9aecf34b6977c5e55648cf.
 SDK6.10 locally qualified pending this coherent commit/push; after synchronization
 accept56% SDK6 /56.72% overall. Source24/fresh-wheel24 tests and1000 distinct public

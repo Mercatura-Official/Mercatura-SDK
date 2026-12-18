@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.11",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "focused_source_tests": 34,
+  "fresh_installed_tests": 34,
+  "exact_wheel_entries": 72,
+  "qualified": [
+    "Exact integer full-byte Standard PQ size/fee calculations and fixed witness sizing",
+    "Original recipients/amounts/order preserved; explicit fee/rate limits and no unauthorized fee deduction",
+    "Default Core dust2 and full191-byte policy threshold; exact change and explicitly authorized subdust fee remainder",
+    "Durable branch1 change issuance and ownership/derivation checks; readiness invalidated until fresh horizon caught up",
+    "Qualified Core estimator reuse, relay/mempool minimums, synchronized network identity and unchanged tip",
+    "Unavailable estimates remain unavailable; no automatic financial policy fallback",
+    "Signed-container fee/size/output checks; cryptographic authorization remains separateSDK6.12"
+  ],
+  "live": "SDK6_11_LIVE_QUALIFICATION.json",
+  "wheel": "SDK6_11_WHEEL_QUALIFICATION.json",
+  "live_results": "Positive explicit Core rate quote, exact6-base-unit encoded fee/5407 predicted signed bytes, owned change1378228, idempotent branch1 address/restart. No signing, broadcast or mining.",
+  "baseline": "PASS frozen110, SDK3/4/5 snapshots139/215/410 and unchanged pinned Core",
+  "reuse": "Existing crypto/native/dependency/secure-memory/sanitizer, storage/selection and unaffected RPC evidence reused; no capacity benchmark or fixture mining repeated.",
+  "limitations": [
+    "Live historical fee estimator had insufficient synthetic transaction history; unavailable result correctly qualified, not counted as a positive live historical estimate",
+    "Custom dust relay configuration is not exposed by qualified RPC; provide known policy explicitly and require final Core acceptance",
+    "Fee checks trust previous-output evidence and do not prove valid signatures or payment; actual independently signed live Core acceptance mandatorySDK6.12/17",
+    "Funding previews do not authorize signing/broadcast or modify an approved transaction",
+    "No independent MercaWeave spending-size model, native group workflow or SDK7 functionality",
+    "All inherited maintenance/restricted-build/public-release restrictions retained"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk6-11-source.log": "4da0fe5eb8deae7e9e285a448731e2241ea2c8cb1661efa710e19c4bce918253",
+    "/tmp/sdk6-11-live.log": "f799ad9da4f4271b297fe4409733b50459656af6b40932016e986a684a4b84fd",
+    "/tmp/sdk6-11-wheel.log": "5c786b820f8aa8200acd11e9b2d1b245c4a187e7a9f3b0ad31efe5546f536e81",
+    "/tmp/sdk6-11-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5"
+  }
+}

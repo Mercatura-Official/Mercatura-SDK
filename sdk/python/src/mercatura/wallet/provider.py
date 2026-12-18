@@ -277,3 +277,13 @@ class CoreBlockchainProvider:
         self._context()
         if type(outpoint) is not OutPoint:raise ValidationError(4001)
         return UTXOClient(self._rpc).lookup(outpoint)
+
+    def fee_quote(self,serialized_bytes,verification_cost,*,limits,confirmation_target=6,rate=None):
+        """Reuse qualified Core fee estimates; unavailable estimates stay unavailable."""
+        from mercatura.exchange.fees import FeeManager
+        before=self.status()
+        if not before.synchronized:raise WalletError(6007)
+        result=FeeManager(self._rpc).quote(serialized_bytes,verification_cost,limits=limits,confirmation_target=confirmation_target,rate=rate)
+        after=self.status()
+        if not after.synchronized or after.block_hash!=before.block_hash:raise FinancialSafetyError(8016)
+        return result

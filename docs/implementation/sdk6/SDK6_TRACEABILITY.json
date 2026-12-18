@@ -291,22 +291,25 @@
       "id": "SDK6.11",
       "title": "Fee estimation and change",
       "weight": 5,
-      "status": "NOT_STARTED",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.11.1",
           "requirement": "Exact full-byte/rational fees; absolute/rate bounds; Core estimates",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_11_QUALIFICATION.json"
         },
         {
           "id": "SDK6.11.2",
           "requirement": "Signed v2 size/dust/change/issuance and actual fees",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_11_QUALIFICATION.json"
         },
         {
           "id": "SDK6.11.3",
           "requirement": "Reject unauthorized fees; SDK7 estimation extension",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_11_QUALIFICATION.json"
         }
       ]
     },
@@ -492,8 +495,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 56,
-  "revised_overall_sdk_percent": 56.72,
+  "accepted_sdk6_percent": 61,
+  "revised_overall_sdk_percent": 57.32,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

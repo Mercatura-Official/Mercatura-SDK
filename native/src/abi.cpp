@@ -4,13 +4,5 @@
 extern "C" {
 uint32_t mca_get_abi_version(void) noexcept { return MCA_ABI_VERSION; }
 const char* mca_get_library_version(void) noexcept { return "1.0.0-dev"; }
-uint64_t mca_get_capabilities(void) noexcept { return MCA_CAP_SECURE_MEMORY|MCA_CAP_OS_RANDOM|MCA_CAP_MLDSA65|MCA_CAP_HASH_KDF; }
-uint32_t mca_standard_keypair_derive(const mca_master_seed_t*, const uint8_t*, size_t, uint32_t, uint32_t, uint32_t, uint32_t, mca_secret_key_t**, mca_public_key_t**) noexcept { return mercatura::sdk::boundary([]()->uint32_t { return MCA_CAPABILITY_UNAVAILABLE; }); }
-uint32_t mca_mercaweave_keypair_derive(const mca_master_seed_t*, const uint8_t*, size_t, uint32_t, uint32_t, uint32_t, uint32_t, mca_secret_key_t**, mca_public_key_t**) noexcept { return mercatura::sdk::boundary([]()->uint32_t { return MCA_CAPABILITY_UNAVAILABLE; }); }
-uint32_t mca_mercaweave_address_nonce(const mca_master_seed_t*, const uint8_t*, size_t, uint32_t, uint32_t, uint32_t, uint32_t, uint8_t*, size_t) noexcept { return mercatura::sdk::boundary([]()->uint32_t { return MCA_CAPABILITY_UNAVAILABLE; }); }
-uint32_t mca_standard_key_commitment(const mca_public_key_t*, uint8_t*, size_t) noexcept { return mercatura::sdk::boundary([]()->uint32_t { return MCA_CAPABILITY_UNAVAILABLE; }); }
-uint32_t mca_mercaweave_key_commitment(const mca_public_key_t*, const uint8_t*, size_t, const uint8_t*, size_t, uint8_t*, size_t) noexcept { return mercatura::sdk::boundary([]()->uint32_t { return MCA_CAPABILITY_UNAVAILABLE; }); }
-uint32_t mca_get_domain(uint32_t, uint8_t*, size_t, size_t*) noexcept { return mercatura::sdk::boundary([]()->uint32_t { return MCA_CAPABILITY_UNAVAILABLE; }); }
-uint32_t mca_validate_protocol_context(uint32_t, const uint8_t*, size_t) noexcept { return mercatura::sdk::boundary([]()->uint32_t { return MCA_CAPABILITY_UNAVAILABLE; }); }
-uint32_t mca_pqh384(const uint8_t*, size_t, const uint8_t*, size_t, uint8_t*, size_t) noexcept { return mercatura::sdk::boundary([]()->uint32_t { return MCA_CAPABILITY_UNAVAILABLE; }); }
+uint64_t mca_get_capabilities(void) noexcept { return MCA_CAP_SECURE_MEMORY|MCA_CAP_OS_RANDOM|MCA_CAP_MLDSA65|MCA_CAP_HASH_KDF|MCA_CAP_DOMAINS; }
 }

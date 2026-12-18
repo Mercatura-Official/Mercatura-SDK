@@ -1,0 +1,22 @@
+{
+  "subphase": "SDK5.9",
+  "debug_tests": 10,
+  "release_tests": 10,
+  "references": [
+    "NATIVE_CRYPTO_CONSTANTS.json",
+    "test-vectors/standard-pq-v1.json",
+    "pinned Core mercatura_pqderive.cpp and pqgroup.cpp"
+  ],
+  "qualified": [
+    "10 base domains +14 exact component strings",
+    "three exact signing contexts; unsupported contexts rejected",
+    "historical4 PQH384 vectors including253byte tag",
+    "historicalHKDF child vector",
+    "independent Python Standard/MercaWeave derivation all branches/purposes",
+    "genesis raw bytes/reversal distinct",
+    "uint32 boundary encodings",
+    "key/nonce commitments exact tagged SHA256"
+  ],
+  "limitations": "primitives only; no wallet issuance, transaction authorization, address encoding, ownership or consensus validity claim",
+  "header_sha256": "9eb67749f846b409b13e0169702283ede18d8478132b3cf9374f3c605aa0d7e3"
+}

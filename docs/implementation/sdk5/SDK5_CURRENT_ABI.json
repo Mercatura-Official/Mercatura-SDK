@@ -183,5 +183,37 @@
   "ownership": "Library handles only; all caller buffers caller-owned; no implicit secret export; explicit destroy; no use-after-destroy/concurrent destruction guarantee",
   "network": "Explicit32 raw genesis, no global network/wallet; branch0/1,purpose0/1/2. Primitive nonce index uint32 does not implement wallet issuance64-position policy.",
   "production_test_signing_exports": false,
-  "public_release": "NOT_APPROVED"
+  "public_release": "NOT_APPROVED",
+  "domain_lookup_registry": {
+    "1": "Mercatura/PQWalletMaster/v1",
+    "2": "Mercatura/MLDSA65Key/v1",
+    "3": "Mercatura/PQKeyCommitment/v1",
+    "4": "Mercatura/PQAuth/v1",
+    "5": "Mercatura/PQGroupWalletMaster/v1",
+    "6": "Mercatura/PQGroupMLDSA65Key/v1",
+    "7": "Mercatura/PQGroupAddrNonce/v1",
+    "8": "Mercatura/PQGroupKey/v1",
+    "9": "Mercatura/PQGroupAuth/v1",
+    "10": "Mercatura/PQGroupMonitoring/v1",
+    "11": "Mercatura/PQAuth/v1/Prevouts",
+    "12": "Mercatura/PQAuth/v1/Amounts",
+    "13": "Mercatura/PQAuth/v1/ScriptPubKeys",
+    "14": "Mercatura/PQAuth/v1/Sequences",
+    "15": "Mercatura/PQAuth/v1/Outputs",
+    "16": "Mercatura/PQAuth/v1/Final",
+    "17": "Mercatura/PQGroupAuth/v1/Prevouts",
+    "18": "Mercatura/PQGroupAuth/v1/Amounts",
+    "19": "Mercatura/PQGroupAuth/v1/ScriptPubKeys",
+    "20": "Mercatura/PQGroupAuth/v1/Sequences",
+    "21": "Mercatura/PQGroupAuth/v1/Outputs",
+    "22": "Mercatura/PQGroupAuth/v1/Tx",
+    "23": "Mercatura/PQGroupAuth/v1/Manifest",
+    "24": "Mercatura/PQGroupAuth/v1/Final"
+  },
+  "protocol_context_ids": [
+    4,
+    9,
+    10
+  ],
+  "pqh384": "Generic Core-compatible CompactSize(tag_length)||tag||payload hash helper; does not register arbitrary tags as supported consensus domains"
 }

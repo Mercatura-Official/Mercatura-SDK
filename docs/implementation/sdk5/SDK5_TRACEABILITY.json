@@ -230,48 +230,52 @@
       "id": "SDK5.8",
       "title": "Hashing and key derivation",
       "weight": 8,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK5.8.1",
           "requirement": "SHA256, SHA3-384, double/taggedSHA256, required HMAC/HKDF-SHA3-384",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_8_HASH_QUALIFICATION.json"
         },
         {
           "id": "SDK5.8.2",
           "requirement": "Reuse Core-compatible reviewed code, no unused new algorithms",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_8_HASH_QUALIFICATION.json"
         },
         {
           "id": "SDK5.8.3",
           "requirement": "Exact bytes/lengths/errors; KAT and reference/Core parity",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_8_HASH_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "853f2ae7f85b0280c8e974de46a51fda9a77d8af"
     },
     {
       "id": "SDK5.9",
       "title": "Domain separation and network context",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK5.9.1",
           "requirement": "Exact Core domains/component encoding and limits",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_9_DOMAIN_QUALIFICATION.json"
         },
         {
           "id": "SDK5.9.2",
           "requirement": "Explicit canonical raw genesis; StandardPQ/MercaWeave distinctions",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_9_DOMAIN_QUALIFICATION.json"
         },
         {
           "id": "SDK5.9.3",
           "requirement": "Reject unsupported protocol contexts; registry/reference-vector qualification",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_9_DOMAIN_QUALIFICATION.json"
         }
       ]
     },
@@ -421,8 +425,8 @@
       ]
     }
   ],
-  "accepted_sdk5_percent": 53,
-  "revised_overall_sdk_percent": 45.3,
+  "accepted_sdk5_percent": 61,
+  "revised_overall_sdk_percent": 46.1,
   "progress_formula": "40+0.10*acceptedSDK5percent",
   "scope_exclusions": [
     "Independent wallet/transaction authorization workflows",

@@ -1,3 +1,36 @@
+# SDK6 completed — STOP for project-owner acceptance
+
+All18 subphases technically accepted. SDK6=100%; revised overall SDK=62%.
+Final audit qualification commit:55a787cf2ece081a54d5437ac43991318d49d071.
+That commit verified clean HEAD=origin/main=authoritative main before this receipt.
+Completion commit:latest commit modifying SDK6_18_ACCEPTANCE.json with ACCEPTED;
+final handoff must verify clean HEAD=origin/main=authoritative main after receipt push.
+Owner acceptance PENDING. STOP_FOR_SDK6_OWNER_ACCEPTANCE. SDK7 NOT_STARTED.
+No additional implementation, financial test, mining or capacity benchmark authorized
+beyond correcting a genuine final synchronization/acceptance defect.
+
+465 distinct source/465 fresh installed tests/no skips;1000 generated cases;
+88.03% Python line coverage; native Debug17/Release17/SAN13/PythonSAN6 PASS.
+84 exact wheel/11 native entries/47 C exports; zero mandatory Python runtime deps.
+3840 historical checks/16 suites;110 hashes;prior139/215/410 snapshots/Core unchanged.
+628 current implementation/88 evidence files;18 acceptance records/61 grouped requirements.
+SDK6.17 full runtime/tests/native evidence reused after exact hash verification.
+No unresolved SDK6 HIGH/CRITICAL. Four inherited maintenance matters retained;
+restricted builds, production/release and platform limitations remain explicit.
+Full SDK6_COMPLETION_REPORT.md and SDK6_18_FINAL_AUDIT.json contain evidence/dispositions.
+
+All owned Core nodes STOPPED;no qualification/background job running.
+Synthetic fixture/tmp/mercatura-sdk6-wallet-live-k6zy1slf retained for audit, height104.
+Only recovery-v3 is the active custody copy; originals/older restores stay inactive.
+Original12/13/17 repeated transactions confirmed. Known mixed17 candidate remains
+SIGNED_NOT_SUBMITTED with permanent signed evidence/reservation; never automatically
+submit/recreate/re-sign. Separate activated-profile clone validated the same bytes
+without broadcast/sign/mining and is STOPPED. Do not confuse this with SDK7 spending.
+Native install build/sdk6-recovery-install; source/runtime/native inputs frozen.
+Exact next action: await owner acceptance. No SDK7, Core changes or public release.
+
+## Superseded execution chronology (preserved)
+
 # Current SDK6 completion checkpoint
 
 SDK6.1-17 accepted and synchronized at2e32d0a;98% SDK6/61.76% overall.

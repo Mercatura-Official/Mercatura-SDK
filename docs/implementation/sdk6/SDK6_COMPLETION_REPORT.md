@@ -27,7 +27,7 @@ Every numbered subphase has qualification evidence, grouped requirements and an 
 | SDK6.15 | Authenticated backups, portable records and rescanning | `d646b61b08b3fdf2e8b92d8efa77c333911e3e52` |
 | SDK6.16 | Typed API, guides and executable examples | `8a79db3066e744d459e9b2b1df5457bd0e58dc28` |
 | SDK6.17 | Integrated wallet qualification | `2e32d0a0ce1640ed2d6be6a06872498927da6333` |
-| SDK6.18 | Final audit, inventories and synchronized receipt | Qualification commit and completion lookup in [receipt](SDK6_18_ACCEPTANCE.json) |
+| SDK6.18 | Final audit, inventories and synchronized receipt | `55a787cf2ece081a54d5437ac43991318d49d071`; completion lookup in [receipt](SDK6_18_ACCEPTANCE.json) |
 
 Additional coherent checkpoints include SDK6.12 digest/storage foundations `292aab8` / `401a6e0`, saved SDK6.13 continuation `5eb7119`, and qualified SDK6.15 native recovery foundation `834241b9f419c246b5f65d6723f01d11af0b6b96`. The final acceptance commits contain subsequent focused corrections and complete evidence; partial checkpoints alone are not acceptance.
 

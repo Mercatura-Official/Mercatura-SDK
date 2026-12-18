@@ -507,31 +507,32 @@
       "id": "SDK6.18",
       "title": "Final audit and acceptance",
       "weight": 2,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.18.1",
           "requirement": "All18 acceptance records/traceability/API/dependency/license/security/packaging/docs/deferred audit",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_18_QUALIFICATION.json"
         },
         {
           "id": "SDK6.18.2",
           "requirement": "Accumulated regression/3840historical/110hashes/SDK3-5 snapshots/Core integrity",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_18_QUALIFICATION.json"
         },
         {
           "id": "SDK6.18.3",
           "requirement": "Final report/synchronized clean authoritative main; STOPowner beforeSDK7",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_18_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "55a787cf2ece081a54d5437ac43991318d49d071"
     }
   ],
-  "accepted_sdk6_percent": 98,
-  "revised_overall_sdk_percent": 61.76,
+  "accepted_sdk6_percent": 100,
+  "revised_overall_sdk_percent": 62.0,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

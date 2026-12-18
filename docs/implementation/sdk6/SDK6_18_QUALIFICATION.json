@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "subphase": "SDK6.18",
-  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "status": "ACCEPTED",
   "acceptance": "SDK6_ACCEPTANCE_RECORDS.json",
   "audit": "SDK6_18_FINAL_AUDIT.json",
   "traceability": "SDK6_TRACEABILITY.json",
@@ -12,5 +12,7 @@
   "regression_environment": "One source isolated-child import contract retested in a correctly installed environment; original failure and final PASS retained; no implementation/test changes.",
   "production": "Restricted documented Linux/Core/provider/backup/freshness/build deployment; not independent certification, stable release or source-distribution approval",
   "owner_acceptance": "PENDING",
-  "next": "Commit/push final qualification, verify synchronization, commit completion receipt and final clean authoritative sync. STOP for owner acceptance; do not begin SDK7."
+  "next": "STOP_FOR_SDK6_OWNER_ACCEPTANCE; final receipt synchronization remains mandatory; do not begin SDK7.",
+  "qualification_commit": "55a787cf2ece081a54d5437ac43991318d49d071",
+  "verified_qualification_sync": true
 }

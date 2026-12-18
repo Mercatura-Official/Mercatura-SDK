@@ -234,8 +234,8 @@
       "id": "SDK6.18",
       "title": "Final audit and acceptance",
       "weight": 2,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "55a787cf2ece081a54d5437ac43991318d49d071",
       "qualification": "SDK6_18_QUALIFICATION.json",
       "requirement_ids": [
         "SDK6.18.1",

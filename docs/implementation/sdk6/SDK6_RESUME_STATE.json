@@ -1,15 +1,17 @@
 {
-  "status": "SDK6_18_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_accepted_subphase": "SDK6.17",
-  "last_synchronized_commit": "2e32d0a0ce1640ed2d6be6a06872498927da6333",
-  "accepted_sdk6_percent": 98,
-  "revised_overall_sdk_percent": 61.76,
-  "current_subphase": "SDK6.18",
+  "status": "STOP_FOR_SDK6_OWNER_ACCEPTANCE",
+  "last_accepted_subphase": "SDK6.18",
+  "accepted_sdk6_percent": 100,
+  "revised_overall_sdk_percent": 62.0,
+  "current_subphase": null,
   "qualification": "SDK6_18_QUALIFICATION.json",
   "audit": "SDK6_18_FINAL_AUDIT.json",
-  "next": "Audit intended final diff; commit/push SDK6.18 qualification; verify authoritative synchronization; commit completion receipt and final clean sync; STOP for SDK6 owner acceptance. Do not begin SDK7.",
+  "next": "STOP. Await final SDK6 project-owner acceptance; do not begin SDK7 or perform additional financial tests. Preserve synthetic evidence and inherited restrictions.",
   "jobs": [],
   "owned_core_nodes": "STOPPED",
   "native_install": "build/sdk6-recovery-install",
-  "synthetic_mixed_candidate": "SIGNED_NOT_SUBMITTED; permanent evidence/reservation retained; never automatically submit/recreate/re-sign"
+  "synthetic_mixed_candidate": "SIGNED_NOT_SUBMITTED; permanent evidence/reservation retained; never automatically submit/recreate/re-sign",
+  "last_synchronized_qualification_commit": "55a787cf2ece081a54d5437ac43991318d49d071",
+  "completion_receipt": "SDK6_18_ACCEPTANCE.json",
+  "completion_commit_lookup": "Latest commit modifying SDK6_18_ACCEPTANCE.json after ACCEPTED; verify exact HEAD/origin/remote and clean tree"
 }

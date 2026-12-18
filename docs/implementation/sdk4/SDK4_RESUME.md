@@ -1,47 +1,62 @@
-# SDK4.17 exact continuation checkpoint
+# SDK4 exact resume checkpoint — owner Core-resource decision resolved
 
-SDK4.16 accepted/synchronized implementationb83a197c781a4e625d10429f49a7d51612ea4e34.
-91% SDK4; overall32.28% original/38.20% owner revised.250 source PASS97.432s;
-5 new focused installed tests on unchanged51-file SDK wheel; reused46 SDK4.15
-installed tests valid.22 exchange guides +1 maintained all-role Python guide,182
-local links,3 snippets/14 SDK signatures,64 exports,4 listing network identities
-PASS. Small actual Core example4.830s passed, no payments or mature mining.
-110 hashes,139-file SDK3 snapshot,pinned Core PASS;3840 semantics14 reused unchanged.
-All owned16 test/Core jobs completed, no resource contention. Stash326a263 retained
-as historical recovery copy; do not reapply over accepted16.
+Latest owner authorizes17 then18 through complete SDK4 acceptance; all previous
+pause/17-only stops are superseded. See SDK4_COMPLETION_OWNER_AUTHORIZATION.json.
+Current genuine blocker SDK4-HISTORY-001 is recorded with evidence and narrow owner
+choices; no Core/baseline change or complexity exception is authorized automatically.
 
-Latest owner now authorizes SDK4.17 integrated qualification ONLY. Prior16-only stop
-is superseded by SDK4_17_OWNER_AUTHORIZATION.json. Stop after17 accepted/synced;
-do not begin18 or SDK5. Prioritize mandatory storage closure, focused defects/tests,
-reuse unchanged million-record/replay/VACUUM evidence. No dependency/Core changes.
+Last fully accepted numbered phase16: implementationb83a197c781a4e625d10429f49a7d51612ea4e34,
+acceptance6ac792dc57cf14e4086a8dbce1a91604aaf6af2d.91%, overall32.28%original/
+38.20%owner revised. Source250/installed new5+unchanged15 evidence/51files,22-guide
+MercaWeave/182-link audit and small actual Core examples PASS. No repeat needed.
 
-First unfinished requirement: coordinated STORAGE001 still OPEN. Existing foundation
-(0e765ff), stable event/replay(b068dbf), scalable shared journal(b759f63), epoch holds
-(8b71a54), bounded local source accumulation(23cd228) and event catch-up(fcbbd04)
-qualified. Do not repeat them. Read current bounded-source protocol and open closure
-register once. Remaining: normalized bounded live Core wallet history/deposit
-monitoring, bounded settlement, complete Core-backed accounting/reconciliation,
-resumable complete audit and truthful bounded UTXO candidates/readiness. Current
-SDK3EventPoller4096 JSON transaction map/listsinceblock, assigned_scripts/full deposit
-lists, SettlementEngine full history and AccountingService historical_total100000
-remain fail-closed/unscalable and must not be marked resolved.
+Qualified17 bounded settlement component5e8df101c69c90c1ac00e7a4136681fa0eb9d1e7
+pushed/equality verified. Schema16 lazy cursor/FIFO dirty queue, gate-only suspension,
+recoverable all-wallet notice/backpressure, exact preserved identity/events.7 source
++6 adjacent source,36 unique installed(including enhanced final7),51 wheel files,
+small actual Core helper PASS. Do not reimplement/rebench this component.
+17 historical3840 checks/16 suites and5000 generated cases PASS; mandatory checklist
+B,H verified2/20=10%(unweighted);17 acceptance0%;storage parent OPEN.
 
-Use coherent corrections with targeted/adjacent financial safety tests and pushed
-checkpoints. At17 mandatory complete source/fresh-wheel,3840 historical, property,
-coverage/dependency/packaging and required live Core/financial/recovery qualification.
-Reuse unchanged13/14/15 and original capacity evidence with exact provenance.
-No archival/backend/speculative architecture. Retain ALL identities/submission/audit
-evidence and at-least-once consumer semantics. BUILD001 MEDIUM restricted build
-remains; coinbase100/101 Core maintenance deferred;24 confirmations,44a2deb400000
-serialized bytes/101012-byte confirmed evidence and MercaWeave requirements unchanged.
-17 not accepted yet. After verified17 gates98%,32.84%original/39.60%revised, STOP.
+SDK4-HISTORY-001 evidence: SDK4_17_CORE_HISTORY_CAPABILITY.json, tiny two-block actual
+Core probe3.478s, zero transfers, all owned resources cleaned. Wallet retains an
+orphan coinbase(confirmations0,txcount1) absent from active chain/mempool. Thus chain+
+mempool index is not complete wallet-history discovery. Pinned listtransactions
+builds count+skip prefix before slicing; listsinceblock scans mapWallet without a
+count/end-height/keyset limit. getchaintips scans complete block index. Catalogue
+history candidates audited; gettransaction needs known IDs, UTXOs omit spent/orphaned
+history, per-label/address filters do not bound lifetime payments to permanent IDs.
+Source refs/digests and alternatives in SDK4_17_CORE_HISTORY_FINDING.json.
+
+Owner choice needed: (1) retain strict Core-side per-operation bounds and authorize
+separate read-only cursor-history Core maintenance plus joint compatibility/baseline
+audit; or(2) explicitly accept documented Core1.0.4 internal offset/scan costs and
+operational limits while implementing bounded complete SDK pages. No partial-data
+READY, silent dropping of unknown identities or automatic Core changes. This is a
+capability/qualification MEDIUM blocker, not a confirmed security exploit or fund loss.
+
+After owner resolves: continue normalized bounded live history/assigned-address
+lookup, complete Core-backed accounting and truthful UTXO candidates/readiness;
+qualify remaining17 C–T gates including complete source/fresh-wheel/coverage/live
+and security. Reuse existing capacity/replay/VACUUM evidence where inputs unchanged.
+Then18 final audit per latest authorization, target100%/33%original/40%provisional.
+Do not claim17/18 accepted or close STORAGE001 before mandatory evidence. BUILD001
+MEDIUM restricted build, deferred Core100/101 maturity audit,24-confirmation default,
+400000-byte44a2deb/confirmed101012-byte evidence and all MercaWeave policy remain.
+No active owned Core/test jobs. No SDK5/P2Pool/dependencies/mirrors/releases. All
+valid partial work/evidence preserved; checkpoint synchronization follows this note.
 
 
-Latest17 partial correction: bounded settlement source7+adjacent6 and fresh wheel36
-+final enhanced7(overlap,36unique)/51files PASS; actual one-block helper PASS.
-Schema16 store.py/settlement.py/new test ready for coherent audited commit. Parent
-STORAGE001 OPEN. Historical17 3840/16 and property5000 PASS; checklist2/20=10%,
-accepted17=0%, acceptedSDK4=91%. Next normalize bounded Core history and replace
-assigned_scripts/full observation lists, then integrate Core-backed source totals
-and truthful UTXO candidates. Complete full source/wheel/coverage/live gates once
-relevant corrections finish. Do not repeat unchanged capacity benchmarks.
+LATEST OWNER RESOLUTION: history capability/resource decision resolved explicitly.
+Proceed17+18 with bounded SDK resources and complete reconciliation; Core internal
+RPC prefix/scan costs are DEFERRED_OWNER_APPROVED_CORE_RPC_LIMITATION alongside
+existing tracked compatibility matters. Core modifications deferred until entire
+SDK complete, then new cursor API + SDK integration/joint qualification required.
+No financial weakening or unrestricted scalability claim. Resume implementation.
+
+Current owner resolution supersedes all preceding blocker wording: proceed SDK-side
+bounded complete pages against pinnedCore. Defer internal Core history API correction
+until entire SDK complete, then native cursor API + SDK integration and qualification.
+No owner approval remains pending. SDK4-HISTORY-001 is a deferred compatibility
+finding, not an open blocker. Next implement normalized SQLite wallet history,
+index-based allocation matching, Core-backed bounded financial reconciliation.

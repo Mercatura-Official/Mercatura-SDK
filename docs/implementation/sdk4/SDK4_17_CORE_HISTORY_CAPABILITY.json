@@ -1,0 +1,27 @@
+{
+  "status": "PASS_CAPABILITY_COUNTEREXAMPLE",
+  "elapsed_seconds": 3.478141397004947,
+  "core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "observations": {
+    "wallet_retains_transaction": true,
+    "wallet_confirmations": 0,
+    "wallet_transaction_count": 1,
+    "found_in_active_chain": false,
+    "found_in_mempool": false,
+    "found_in_wallet_history_rpc": true,
+    "active_height": 1,
+    "orphan_block_height": 2
+  },
+  "conclusion": "Active-chain plus mempool discovery is not complete wallet-history discovery; known-txid gettransaction cannot discover unknown identities",
+  "offset_rpc": "listtransactions uses count+skip and accumulates a prefix vector before slicing; source transactions.cpp496-519",
+  "incremental_rpc": "listsinceblock iterates all mapWallet and has no count/end-height/keyset parameter; source transactions.cpp598-659",
+  "fork_discovery": "getchaintips scans complete BlockIndex and constructs orphan/tip sets; source blockchain.cpp1806-1828",
+  "source_sha256": {
+    "src/wallet/rpc/transactions.cpp": "4b550fd0556a6ce1fd1f01b6754034c9a43e1d737b1dd98bc775a160c0f154bd",
+    "src/rpc/blockchain.cpp": "0ea322c21177203c69c880044c82e901139018671756bd763084a5a0ee8d76f1"
+  },
+  "financial_transfers": 0,
+  "synthetic_blocks_mined": 2,
+  "core_modified": false,
+  "owned_resources_cleaned": true
+}

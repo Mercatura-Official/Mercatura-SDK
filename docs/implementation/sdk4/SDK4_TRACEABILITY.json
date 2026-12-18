@@ -261,7 +261,7 @@
       "id": "SDK4.17",
       "title": "Integrated exchange qualification",
       "weight": 7,
-      "status": "AUDIT_IN_PROGRESS",
+      "status": "IMPLEMENTATION_IN_PROGRESS",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
     },
     {

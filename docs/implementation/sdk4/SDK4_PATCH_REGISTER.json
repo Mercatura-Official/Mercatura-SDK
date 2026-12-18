@@ -140,7 +140,8 @@
         "schema": 16,
         "evidence": "SDK4_17_SETTLEMENT_COMPONENT_QUALIFICATION.json",
         "closure": false
-      }
+      },
+      "blocking_history_disposition": "Owner-approved SDK/Core resource separation; SDK4-HISTORY-001 deferred until whole SDK complete. Complete bounded SDK reconciliation remains mandatory."
     },
     {
       "finding_id": "SDK4-SUBMIT-001",
@@ -156,6 +157,14 @@
       "status": "RESOLVED",
       "evidence": "SDK4_RESCAN_001_FINDING.json",
       "blocking_open_security": false
+    },
+    {
+      "id": "SDK4-HISTORY-001",
+      "severity": "MEDIUM",
+      "status": "DEFERRED_OWNER_APPROVED_CORE_RPC_LIMITATION",
+      "parent": "SDK4-STORAGE-001",
+      "evidence": "SDK4_17_CORE_HISTORY_FINDING.json",
+      "core_modified": false
     }
   ]
 }

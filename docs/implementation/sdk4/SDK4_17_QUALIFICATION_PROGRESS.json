@@ -96,5 +96,5 @@
     }
   },
   "storage": "OPEN; bounded settlement component qualified locally, full storage closure not yet established",
-  "next": "Commit/push settlement component; continue normalized live-history and full Core-backed accounting before final17 qualification; stop before18"
+  "next": "Complete bounded SDK history/financial reconciliation against pinned Core; Core internal RPC cost deferred by explicit owner decision"
 }

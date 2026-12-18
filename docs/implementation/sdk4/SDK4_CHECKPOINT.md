@@ -1409,3 +1409,28 @@ accounting, truthful bounded UTXO and final integrated/source/wheel/coverage gat
 remain. See SDK4_17_SETTLEMENT_COMPONENT_QUALIFICATION.json and progress register.
 Collect sessions17014/99372 complete; no owned live fixture active. Commit coherent
 component and push before further work; no SDK4.18/SDK5.
+
+
+## SDK4.17 genuine bounded-Core-history capability blocker
+
+Latest owner reauthorized17+18 to fullSDK4, superseding pauses. Restored local pause
+note and verified5e8df10 origin equality/authentication. No completed work restarted.
+Read-only source/catalogue audit and tiny isolated two-block probe3.478s establish
+SDK4-HISTORY-001. Active-chain/mempool indexing omits wallet-retained orphan records;
+Core listtransactions count+skip materializes prefix, listsinceblock scans mapWallet
+without bounded page parameters, getchaintips scans BlockIndex. Existing fail-closed
+SDK safeguards preserved. Strict end-to-end Core bounds vs explicit Core-side cost
+exception requires owner decision; no routine design approval, Core edit or silent
+mandatory-gate weakening. Evidence/source digests and precise options recorded in
+SDK4_17_CORE_HISTORY_FINDING.json. Initial probe confirmation assumption fixed0 vs
+negative; failed run not counted. Parent storage OPEN;17 checklist2/20=10%, acceptance0.
+All owned Core/datadirs cleaned, no large benchmark or financial transfer. Last
+accepted SDK4=91%;16 b83a197/6ac792d;settlement component5e8df10 preserved.
+
+
+LATEST OWNER RESOLUTION: history capability/resource decision resolved explicitly.
+Proceed17+18 with bounded SDK resources and complete reconciliation; Core internal
+RPC prefix/scan costs are DEFERRED_OWNER_APPROVED_CORE_RPC_LIMITATION alongside
+existing tracked compatibility matters. Core modifications deferred until entire
+SDK complete, then new cursor API + SDK integration/joint qualification required.
+No financial weakening or unrestricted scalability claim. Resume implementation.

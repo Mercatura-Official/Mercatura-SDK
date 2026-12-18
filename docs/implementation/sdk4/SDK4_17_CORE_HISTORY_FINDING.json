@@ -1,0 +1,43 @@
+{
+  "finding_id": "SDK4-HISTORY-001",
+  "severity": "MEDIUM",
+  "category": "Core capability/resource qualification",
+  "status": "DEFERRED_OWNER_APPROVED_CORE_RPC_LIMITATION",
+  "parent": "SDK4-STORAGE-001",
+  "requirement": "Full historical wallet/deposit reconciliation with bounded per-operation work and no lifetime-history materialization/repeated routine full-history scans; preserve pinned Core source/binaries.",
+  "evidence": "SDK4_17_CORE_HISTORY_CAPABILITY.json",
+  "live_counterexample": "Two synthetic blocks: after orphaning a wallet coinbase, gettransaction/listtransactions retain it but active-chain and mempool enumeration do not. No financial transfer, no production data, owned resources cleaned.",
+  "core_paths": {
+    "listtransactions": "Supported bounded returned page, but Core constructs count+skip prefix while holding wallet lock: transactions.cpp496-519. SDK memory can be bounded; Core prefix work/memory grows with historical offset.",
+    "listsinceblock": "No count/end-height/keyset cursor; loops mapWallet and builds full matching arrays: transactions.cpp598-659. A block cursor is not a bounded transaction page.",
+    "chain_and_mempool": "Useful supported sources but incomplete for unknown wallet-only/orphaned/dropped identities. gettransaction requires a known txid.",
+    "getchaintips": "Potential orphan-block discovery scans entire block index and constructs orphan/tip sets: blockchain.cpp1806-1828; does not solve unknown dropped wallet-only transactions.",
+    "address_or_label_filter": "Cannot bound lifetime repeated payments to a permanent address and does not remove Core map scans; not a general history cursor.",
+    "utxo_scan": "Current unspent state does not establish complete spent/conflicted/orphaned history."
+  },
+  "security_impact": "No demonstrated record loss, duplicate credit/withdrawal or exploit. Existing fail-closed resource/readiness guards remain. The blocker is claiming all mandatory bounded complete-history acceptance gates without an approved Core capability or explicit Core-side complexity disposition.",
+  "affected_gates": [
+    "SDK4-STORAGE-001 closure",
+    "SDK4.17.C",
+    "SDK4.17.K",
+    "SDK4.17.N",
+    "SDK4.17.R",
+    "SDK4.17.T",
+    "SDK4.18 final acceptance"
+  ],
+  "narrow_decisions": [
+    {
+      "option": "Keep strict end-to-end per-operation Core bounds",
+      "action": "Separate owner-approved Core maintenance work order for stable cursor/count wallet-history identity pagination including inactive/wallet-only transactions, with snapshot/change and resume semantics. Then joint Core/SDK compatibility audit and explicit baseline approval; no Core code is changed in SDK4."
+    },
+    {
+      "option": "Keep Core1.0.4 and qualify SDK-bounded pagination",
+      "action": "Owner explicitly accepts/documented Core-side count+skip/scan complexity and operating limits while requiring bounded SDK pages, complete record discovery, durable continuation, concurrency/reorg recovery and measured deployment limits. This is a scope/policy exception, not already granted and not unrestricted production approval."
+    }
+  ],
+  "preserved": "Qualified bounded settlement component5e8df10; all historical data/evidence and original SourceReconciliation/Core/financial safety invariants retained.",
+  "completed_17_checks": "B historical3840/16 and H generated5000;2/20 unweighted checklist10%, phase acceptance0%",
+  "resume": "Implement complete bounded SDK wallet-history pages with durable reconciliation and documented Core-side costs. No Core change or unrestricted production scalability claim.",
+  "investigation_note": "Initial probe incorrectly expected negative orphan confirmations; Core returns0. Corrected to nonpositive and verified actual chain absence. First run was not counted as passed.",
+  "owner_resolution": "Owner explicitly permits separation of bounded SDK-side resources from internal Core RPC limitations. Continue pinned1.0.4, complete reconciliation/fail-closed behavior; defer Core modifications until entire SDK complete."
+}

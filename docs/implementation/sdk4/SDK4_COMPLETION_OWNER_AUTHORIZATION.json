@@ -1,0 +1,12 @@
+{
+  "scope": "SDK4.17 thenSDK4.18 autonomous completion",
+  "supersedes": "Previous pause and17-only stopping instruction",
+  "stop": "Complete SDK4 acceptance; do not begin SDK5, P2Pool or unrelated implementation",
+  "constraints": "Preserve pinned Core/source/binaries, zero unapproved dependencies, self-hosted origin only, financial/restricted-build/isolation gates",
+  "target_progress": {
+    "sdk4": 100,
+    "original_overall_sdk": 33,
+    "provisional_revised_overall_sdk": 40
+  },
+  "early_stop": "Only genuine unresolved blocker, mandatory owner decision or safety issue not correctable in approved scope"
+}

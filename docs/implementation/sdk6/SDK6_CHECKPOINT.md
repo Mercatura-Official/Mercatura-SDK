@@ -1,5 +1,38 @@
 # Current SDK6 continuation checkpoint
 
+SDK6.1-17 qualified; this SDK6.17 commit becomes accepted after authoritative push.
+Accepted after sync98% SDK6 /61.76% overall.465 source/465 fresh installed,84 exact
+wheel entries,88.03% measured Python line coverage,1000 distinct generated cases,
+complete3840 historical/16 suites,110 hashes/snapshots139/215/410/Core PASS.
+19 A-S integrated requirements verified in SDK6_17_CHECKLIST.json. Native unchanged:
+47 exports/11 artifacts, Debug17/Release17/SAN13/PythonSAN6 reused with exact hashes.
+Default regtest MercaWeave activation isNone/disabled: mixed candidate correctly
+rejected BEFORE broadcast. Exact same signed candidate accepted in separate supported
+profile0 clone, no signing/mining/broadcast there. Frozen defaults/Core unchanged.
+Current actual repeated-payment accepted, synthetic response loss reconciled original,
+confirmed, public watch matched balances, invalidated/reconsidered without resend.
+One new block only, default owned fixture nowheight104 and STOPPED. Activated clone
+alsoSTOPPED; path in SDK6_17_MERCAWEAVE_DESTINATION.json. Original17 mixed candidate
+remains SIGNED_NOT_SUBMITTED, reservation/evidence retained; NEVER recreate/re-sign/
+automatically submit. SDK6_17_LIVE_QUALIFICATION.json and owned operation checkpoint
+record exact states. Original12/13 remainconfirmed. Active wallet recovery-v3; copies
+inactive. No additional financial test needed absent a material final-audit defect.
+Source environment note: original global run464/465 passed; the single deliberately
+isolated-child import contract required an installed artifact. Retested source parent
+with identical qualified wheel available tochildPASS; original failure preserved. No
+SDK/test code weakened; no full465 duplicate rerun. Installed465 allPASS first run.
+NEXT SDK6.18 final audit: all18 records/traceability, native/Python API, dependency/
+license/security/packaging/docs/deferred, final current implementation inventory,
+complete3840 final boundary and frozen110/snapshots/Core. Reuse unchanged17 full
+source/wheel/native/live evidence by exact input hashes. Final report/repositoryclean
+self-hosted HEAD/origin/authoritative sync, stop for owner acceptance BEFORE SDK7.
+No Core/dependency changes/releases/tags/GitHub/publication. Four inherited maintenance
+items retained; no unresolved HIGH/CRITICAL. No active jobs/node/capacity benchmark.
+
+## Previous checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 SDK6.1-16 qualified; this SDK6.16 commit becomes accepted after authoritative push.
 Accepted after sync SDK6=91%, overall60.92%. Nine tailored MercaWeave guides,86 typed
 API entries, structured error/compatibility inventory,59 links/snippet syntaxPASS.

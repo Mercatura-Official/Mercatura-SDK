@@ -469,28 +469,32 @@
           "status": "ACCEPTED",
           "evidence": "SDK6_16_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "8a79db3066e744d459e9b2b1df5457bd0e58dc28"
     },
     {
       "id": "SDK6.17",
       "title": "Integrated wallet qualification",
       "weight": 7,
-      "status": "IN_PROGRESS",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.17.1",
           "requirement": "Integrated workflows A-S from owner work order in isolated regtest",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_17_QUALIFICATION.json"
         },
         {
           "id": "SDK6.17.2",
           "requirement": "Property/boundary/native/fresh-installed tests; readiness fails closed",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_17_QUALIFICATION.json"
         },
         {
           "id": "SDK6.17.3",
           "requirement": "Reorg/crash/reservations/migrations/portable record/provider-custody separation",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_17_QUALIFICATION.json"
         }
       ]
     },
@@ -498,7 +502,7 @@
       "id": "SDK6.18",
       "title": "Final audit and acceptance",
       "weight": 2,
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "requirements": [
         {
           "id": "SDK6.18.1",
@@ -518,8 +522,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 91,
-  "revised_overall_sdk_percent": 60.92,
+  "accepted_sdk6_percent": 98,
+  "revised_overall_sdk_percent": 61.76,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

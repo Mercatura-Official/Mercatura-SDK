@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.17",
+  "checks": [
+    {
+      "id": "A",
+      "requirement": "Independent wallet creation",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_8_FIXTURE_PREPARATION.json",
+        "SDK6_17_LIVE_QUALIFICATION.json"
+      ],
+      "scope": "Actual owned independent custody reused; current source/wheel lifecycle contracts"
+    },
+    {
+      "id": "B",
+      "requirement": "Core-compatible address generation",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_4_LIVE_QUALIFICATION.json",
+        "SDK6_17_MERCAWEAVE_DESTINATION.json"
+      ],
+      "scope": "Native address/derivation parity and current Core destination validation"
+    },
+    {
+      "id": "C",
+      "requirement": "Funding and UTXO discovery",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_8_LIVE_QUALIFICATION.json",
+        "SDK6_15_LIVE_QUALIFICATION.json",
+        "SDK6_17_LIVE_QUALIFICATION.json"
+      ],
+      "scope": "Existing synthetic103-block funding, exact bounded full replay and104-block accounting"
+    },
+    {
+      "id": "D",
+      "requirement": "Independent signing",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_12_LIVE_QUALIFICATION.json",
+        "SDK6_17_LIVE_QUALIFICATION.json"
+      ],
+      "scope": "Actual native signatures from authenticated restored custody; no Core private keys"
+    },
+    {
+      "id": "E",
+      "requirement": "Broadcast and confirmation",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_14_LIVE_QUALIFICATION.json",
+        "SDK6_17_LIVE_QUALIFICATION.json"
+      ],
+      "scope": "Explicit one-time actual original submissions and synthetic confirmation"
+    },
+    {
+      "id": "F",
+      "requirement": "Multiple/repeated recipients",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_12_LIVE_QUALIFICATION.json",
+        "SDK6_17_LIVE_QUALIFICATION.json",
+        "SDK6_17_MERCAWEAVE_DESTINATION.json"
+      ],
+      "scope": "Identical/different repeated outputs preserved; mixed recipient candidate accepted in explicitly activated regtest, not broadcast"
+    },
+    {
+      "id": "G",
+      "requirement": "Exact fees/change",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_11_QUALIFICATION.json",
+        "SDK6_12_LIVE_QUALIFICATION.json",
+        "SDK6_17_LIVE_QUALIFICATION.json"
+      ],
+      "scope": "Exact integer budgets, owned change and final Core accounting; byte/weight/cost distinctions"
+    },
+    {
+      "id": "H",
+      "requirement": "Watch-only operation",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_17_LIVE_QUALIFICATION.json"
+      ],
+      "scope": "Actual public mirror exact confirmed/immature totals, no vault/signing authority"
+    },
+    {
+      "id": "I",
+      "requirement": "Offline signing",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_13_LIVE_QUALIFICATION.json",
+        "SDK6_16_SOURCE_EXAMPLES.json",
+        "SDK6_16_INSTALLED_EXAMPLES.json"
+      ],
+      "scope": "Actual node stopped during native PSBT signing; current source/wheel no-node signatures and offline recovery"
+    },
+    {
+      "id": "J",
+      "requirement": "Encrypted lifecycle",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_6_QUALIFICATION.json",
+        "SDK6_15_NATIVE_PARTIAL_QUALIFICATION.json",
+        "SDK6_17_SOURCE_QUALIFICATION.json"
+      ],
+      "scope": "Salt32/qualified Argon2id/XChaCha, auth/cleanup/autolock/generation failures, unchanged native pins"
+    },
+    {
+      "id": "K",
+      "requirement": "Backup/restoration",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_15_LIVE_QUALIFICATION.json",
+        "SDK6_17_LIVE_QUALIFICATION.json"
+      ],
+      "scope": "Authenticated restore, permanent identity/evidence and103-block replay followed by actual restored-wallet spending"
+    },
+    {
+      "id": "L",
+      "requirement": "Reorganizations",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_8_LIVE_QUALIFICATION.json",
+        "SDK6_14_LIVE_QUALIFICATION.json",
+        "SDK6_17_LIVE_QUALIFICATION.json"
+      ],
+      "scope": "Actual invalidation/reconsideration, financial closure and original-only reconciliation"
+    },
+    {
+      "id": "M",
+      "requirement": "Ambiguous submission",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_14_QUALIFICATION.json",
+        "SDK6_17_LIVE_QUALIFICATION.json"
+      ],
+      "scope": "Actual Core acceptance followed by injected response loss; durable ambiguity and original presence reconciliation without resend"
+    },
+    {
+      "id": "N",
+      "requirement": "Interrupted writes/restart",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_15_QUALIFICATION.json",
+        "SDK6_17_SOURCE_QUALIFICATION.json",
+        "SDK6_17_WHEEL_QUALIFICATION.json"
+      ],
+      "scope": "Actual process exits during export/send/backup/restore/migration; immutable evidence and holds"
+    },
+    {
+      "id": "O",
+      "requirement": "Concurrent reservations",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_9_QUALIFICATION.json",
+        "SDK6_14_QUALIFICATION.json",
+        "SDK6_17_SOURCE_QUALIFICATION.json"
+      ],
+      "scope": "Concurrent/cross-handle/process claims exclude duplicate input/execution; no expiry release"
+    },
+    {
+      "id": "P",
+      "requirement": "Schema migration",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_5_QUALIFICATION.json",
+        "SDK6_15_QUALIFICATION.json"
+      ],
+      "scope": "Versioned migrations through14; actual13->14 interrupted/failed DDL rollback preserves signed evidence"
+    },
+    {
+      "id": "Q",
+      "requirement": "Core portable records",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_15_NATIVE_PARTIAL_QUALIFICATION.json",
+        "SDK6_15_QUALIFICATION.json"
+      ],
+      "scope": "Exact Core144/160 record encoder/decoder parity; per-byte mutation/network/commitment failures"
+    },
+    {
+      "id": "R",
+      "requirement": "Native/installed Python",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_RECOVERY_NATIVE_ARTIFACTS.json",
+        "SDK6_17_WHEEL_QUALIFICATION.json"
+      ],
+      "scope": "465 fresh installed cases;84 exact wheel entries;47 native exports/11 artifacts and optional ABI compatibility"
+    },
+    {
+      "id": "S",
+      "requirement": "SDK3/4 RPC compatibility",
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK6_17_SOURCE_QUALIFICATION.json",
+        "SDK6_17_WHEEL_QUALIFICATION.json"
+      ],
+      "scope": "465 accumulated cases including RPC/NET/journal/exchange and isolated imports without external/native resources"
+    }
+  ],
+  "additional": {
+    "properties": "1000 deterministic distinct ordered-container/input/output/change/locktime cases executed in source and installed suites; same cases not counted twice",
+    "historical": "3840 checks/16 suites PASS; frozen110 and prior snapshots139/215/410/Core unchanged",
+    "readiness": "Unknown/recovery/reorg/ambiguous/locked/incompatible/corrupted evidence fails closed",
+    "security": "No unresolved CRITICAL/HIGH; SDK6-RECOVERY-001 resolved; inherited restricted-build/Core limits retained"
+  }
+}

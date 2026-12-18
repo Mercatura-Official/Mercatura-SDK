@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "operations": [
+    {
+      "operation": "sdk6-17-repeated",
+      "claim": "1af28652-9f44-4c81-ad29-d3eae8e56312",
+      "txid": "131a53d93c97f0e7ba4a17c62e8f3ae31f7adc6209c2f5c8a2084f9fe2b2cddf",
+      "wtxid": "affbaab7ba35d20b75f4507a9556dbfbdfab3723758554920dd47ef533c894cc",
+      "raw_sha256": "b538d27bd3165a85b6533f36ec32058d90e03e7f49149027d0f4220fdb6d6413",
+      "fee_units": 6,
+      "serialized_bytes": 5450,
+      "recipient_indexes": [
+        0,
+        1
+      ],
+      "state": "CONFIRMED",
+      "remote_accepted_original": "131a53d93c97f0e7ba4a17c62e8f3ae31f7adc6209c2f5c8a2084f9fe2b2cddf",
+      "actual_post_execution_response_loss_reconciled": true,
+      "duplicate_rejected": true
+    },
+    {
+      "operation": "sdk6-17-mixed",
+      "claim": "ac76cee0-b9f5-4fbb-a1a4-425c27de579e",
+      "txid": "7a169418a89f8943764cde96ac2f349973cebb68d517061d5a2a44aab3f66d48",
+      "wtxid": "ffb44684f2b9d429efff05b61dec8ec8bdd4571a9fcd01ab65470b2f61901d55",
+      "raw_sha256": "4c19f83db402ae4dac824bd6f47d1e8e1494e97785a39b3894f4ff5b86476d3e",
+      "fee_units": 6,
+      "serialized_bytes": 5450,
+      "recipient_indexes": [
+        0,
+        1
+      ],
+      "state": "SIGNED_NOT_SUBMITTED",
+      "default_profile_reject": "mercaweave-inactive",
+      "activated_profile_validation": "SDK6_17_MERCAWEAVE_DESTINATION.json",
+      "reservation_retained": true
+    }
+  ],
+  "wallet_id": "36d25e00-2aa1-4225-8659-cfb96992e038",
+  "height_before": 103,
+  "total_before": 244958102,
+  "mining_intent": true,
+  "scope": "Actual original repeated-destination submission/confirmation/reorg on default regtest; exact retained mixed candidate accepted in separately activated supported regtest clone",
+  "height_after": 104,
+  "send_calls": 1,
+  "blocks_mined": 1,
+  "core_wallets_created": 0,
+  "private_provider_material": false,
+  "active_wallet_from_authenticated_restore": true,
+  "watch_only_exact_accounting": true,
+  "repeated_destination_outputs_preserved": true,
+  "mixed_standard_mercaweave_recipients": "VALIDATED_ACTIVE_PROFILE_NOT_BROADCAST",
+  "independent_mercaweave_inputs": false,
+  "fees_units": 6,
+  "confirmation_loss_states": [
+    "SUBMITTED"
+  ],
+  "reorganization_recovery": true,
+  "final_balances": {
+    "confirmed": 9512918,
+    "unconfirmed": 0,
+    "immature": 237823418,
+    "unknown": 0,
+    "conflicted": 0,
+    "reserved": 2358227,
+    "available": 7154691,
+    "height": 104,
+    "block_hash": "3665c0690a2217ca8ce20309ffc00e40e892c59eead3c87cd0b45eeb79b2922b",
+    "complete_at_anchor": true
+  },
+  "seconds_saved_original_continuation": 25.786,
+  "owned_node_state": "STOPPED"
+}

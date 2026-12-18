@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "baseline_core": "1.0.4",
+  "default_regtest_result": "mercaweave-inactive; fail-closed before broadcast",
+  "qualified_profile": {
+    "network": "regtest",
+    "mercaweave_height": 0,
+    "configuration": "existing supported Core CLI; unchanged source/binaries"
+  },
+  "source_signed_txid": "7a169418a89f8943764cde96ac2f349973cebb68d517061d5a2a44aab3f66d48",
+  "original_raw_sha256": "4c19f83db402ae4dac824bd6f47d1e8e1494e97785a39b3894f4ff5b86476d3e",
+  "core_allowed": true,
+  "mixed_standard_mercaweave_recipients": true,
+  "independent_mercaweave_spending": false,
+  "clone_directory": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r",
+  "reused_existing_103_block_chain": true,
+  "transactions_broadcast": 0,
+  "signatures_generated": 0,
+  "blocks_mined": 0,
+  "seconds": 1.961,
+  "owned_clone_node_state": "STOPPED"
+}

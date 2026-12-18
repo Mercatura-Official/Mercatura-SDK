@@ -2,6 +2,8 @@
 
 SDK1.0.0-dev / pinned Core1.0.4. CoreBlockchainProvider is the first qualified replaceable BlockchainProvider implementation. It accepts a network-bound root RPCClient, verifies network/genesis/signet challenge where applicable, exact Core version and synchronization/pruning state, and exposes public data only. A wallet-scoped RPC endpoint cannot substitute for the root data provider. Seeds, private keys and native handles never go to the provider.
 
+Default regtest has MercaWeave activation unset/disabled. Core therefore rejects MercaWeave outputs with `mercaweave-inactive` on that profile. Qualification separately used the existing supported `-mercaweaveheight=0` option in an owned cloned regtest node and `dataclasses.replace(network_parameters("regtest"), mercaweave_height=0)` for its explicit endpoint profile. This is isolated test configuration, not a Core source/production consensus change. Choose the matching approved wallet/provider profile before creation; never mutate an existing wallet identity or silently activate a feature. A recognized destination format does not override node activation/policy.
+
 For safe local development, use a dedicated temporary regtest datadir, unique loopback RPC port, cookie credentials, public networking disabled and synthetic funds. The qualified fixture uses `-regtest -server -listen=0 -connect=0 -dnsseed=0 -rpcbind=127.0.0.1 -rpcallowip=127.0.0.1 -txindex=1`. Do not point destructive tests at an existing node/datadir. See [Core setup](../exchange/CORE_SETUP.md) for the separately qualified Core installation/configuration and operational requirements. Regtest inclusion/mining is explicit test work; these wallet APIs do not automatically mine.
 
 ```python

@@ -37,7 +37,13 @@
     "portable_seed_bytes": 144,
     "portable_key_bytes": 160,
     "full_backup": "MCA6BKP1_authenticated_bounded_SQLite_and_journal",
-    "wallet_schema": 14
+    "wallet_schema": 14,
+    "regtest_mercaweave": {
+      "default_activation": null,
+      "default_core_policy": "mercaweave-inactive; broadcast rejected before execution",
+      "qualified_alternative": "Separate supported regtest profilemercaweave_height=0; exact retained StandardPQ-signed mixed-recipient transaction accepted by Core testmempoolaccept, not broadcast",
+      "core_modifications": false
+    }
   },
   "money": {
     "ticker": "MCA",

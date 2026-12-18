@@ -16,6 +16,7 @@ endif()
 add_library(mercatura_objects OBJECT
   src/version.cpp
   src/abi.cpp
+  src/random.cpp
   src/memory.cpp
   src/memory_api.cpp
   third_party/core/crypto/sha256.cpp
@@ -69,6 +70,13 @@ foreach(target mercatura mercatura_static)
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 endforeach()
 target_compile_definitions(mercatura_static INTERFACE MCA_STATIC)
+if(WIN32)
+  target_link_libraries(mercatura PRIVATE bcrypt)
+  target_link_libraries(mercatura_static PUBLIC bcrypt)
+elseif(APPLE)
+  target_link_libraries(mercatura PRIVATE "-framework Security")
+  target_link_libraries(mercatura_static PUBLIC "-framework Security")
+endif()
 install(TARGETS mercatura mercatura_static LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} FILES_MATCHING PATTERN "*.h")
@@ -108,6 +116,10 @@ if(BUILD_TESTING)
     target_link_libraries(mca_memory_test PRIVATE mercatura_static Threads::Threads)
     target_link_options(mca_memory_test PRIVATE "LINKER:--wrap=mmap" "LINKER:--wrap=mlock" "LINKER:--wrap=munmap")
     add_test(NAME native_secure_memory COMMAND mca_memory_test)
+    add_executable(mca_random_test tests/random.cpp)
+    target_link_libraries(mca_random_test PRIVATE mercatura_static)
+    target_link_options(mca_random_test PRIVATE "LINKER:--wrap=getrandom")
+    add_test(NAME native_os_randomness COMMAND mca_random_test)
   endif()
   if(UNIX AND NOT APPLE)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)

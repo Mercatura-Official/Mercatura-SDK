@@ -52,3 +52,5 @@ Next commit/push4, accept25% SDK5/42.5% overall; implement5 securememory/handles
 6 OSrandomness,7 MLDSA. No active test/Core/background job.
 
 SDK5.4 synchronized b3fc6fe;25%/42.5%. SDK5.5 Debug6/Release6 PASS, secure cleanup/failure/concurrency tests and frozen/Core/vendor gate PASS. Commit/push5 next, then6 OS randomness. No background tests or Core processes created.
+
+SDK5.5 synchronized0212ebe accepted33%/43.3%. Independent Release-test assertion correction4cc8d19 reran actual memory oracles. SDK5.6 Debug7/Release7 PASS; RNG partial/EINTR/failure cleanup and gate PASS. Commit/push6 then implement7 MLDSA, no active background jobs.

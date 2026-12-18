@@ -1,0 +1,19 @@
+{
+  "subphase": "SDK5.6",
+  "debug_tests": 7,
+  "release_tests": 7,
+  "assertions": "explicitly enabled including Release (4cc8d19)",
+  "tests": [
+    "real OS randomness",
+    "EINTR recovery",
+    "short-read completion",
+    "zero-result rejection",
+    "partial then EIO cleanup",
+    "no failed seed publication",
+    "NULL/zero boundary",
+    "34 production exports no test providers"
+  ],
+  "platform": "Linux getrandom; Windows BCrypt/macOS SecRandom implementations unqualified",
+  "fallback": "none",
+  "integrity": "sdk5_gate PASS"
+}

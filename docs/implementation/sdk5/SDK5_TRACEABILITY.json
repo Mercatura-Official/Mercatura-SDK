@@ -143,48 +143,52 @@
       "id": "SDK5.5",
       "title": "Secure memory and handles",
       "weight": 8,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK5.5.1",
           "requirement": "Distinct master/child seeds, keys and intermediates with explicit lifecycle",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_5_MEMORY_QUALIFICATION.json"
         },
         {
           "id": "SDK5.5.2",
           "requirement": "Cleansing, controlled ownership, best-effort locks and required-lock failure",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_5_MEMORY_QUALIFICATION.json"
         },
         {
           "id": "SDK5.5.3",
           "requirement": "No implicit secret export/representations/diagnostics; concurrency and failure-path tests",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_5_MEMORY_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "0212ebed8e2e5bf2a94dfc5def666a902c9568f5"
     },
     {
       "id": "SDK5.6",
       "title": "Secure randomness",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK5.6.1",
           "requirement": "OS CSPRNG for key generation and randomized signing",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_6_RANDOM_QUALIFICATION.json"
         },
         {
           "id": "SDK5.6.2",
           "requirement": "No insecure/zero/randombytes fallback; propagate failures and cleanse partial material",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_6_RANDOM_QUALIFICATION.json"
         },
         {
           "id": "SDK5.6.3",
           "requirement": "Isolated deterministic tests; production excludes testing-only signing facilities",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_6_RANDOM_QUALIFICATION.json"
         }
       ]
     },
@@ -408,8 +412,8 @@
       ]
     }
   ],
-  "accepted_sdk5_percent": 25,
-  "revised_overall_sdk_percent": 42.5,
+  "accepted_sdk5_percent": 33,
+  "revised_overall_sdk_percent": 43.3,
   "progress_formula": "40+0.10*acceptedSDK5percent",
   "scope_exclusions": [
     "Independent wallet/transaction authorization workflows",

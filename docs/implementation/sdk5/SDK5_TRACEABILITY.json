@@ -44,59 +44,64 @@
       "id": "SDK5.2",
       "title": "Dependency vendoring and provenance",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK5.2.1",
           "requirement": "Exact mldsa-nativev2.0.0/834a90d5e846ffa1e1611bd24e160bb2e9b86d35 source verification",
-          "status": "VERIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK5_DEPENDENCY_PROVENANCE.json"
         },
         {
           "id": "SDK5.2.2",
           "requirement": "Compare pinned Core dependency and record differences",
-          "status": "VERIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK5_DEPENDENCY_PROVENANCE.json"
         },
         {
           "id": "SDK5.2.3",
           "requirement": "Vendor required code/support, licenses, source hashes and modifications",
-          "status": "VERIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK5_DEPENDENCY_PROVENANCE.json"
         },
         {
           "id": "SDK5.2.4",
           "requirement": "MLD_CONFIG_PARAMETER_SET=65; MLD_CONFIG_CORE_API_ONLY; no randombytes or runtime downloads",
-          "status": "VERIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK5_DEPENDENCY_PROVENANCE.json"
         }
-      ]
+      ],
+      "commit": "296eb1568b1c4db52238a7ec7716528a03ad638e"
     },
     {
       "id": "SDK5.3",
       "title": "Native build system",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNC",
       "requirements": [
         {
           "id": "SDK5.3.1",
           "requirement": "CMake; C++20 internals; C-compatible header",
-          "status": "PENDING"
+          "status": "VERIFIED",
+          "evidence": "SDK5_3_BUILD_QUALIFICATION.json"
         },
         {
           "id": "SDK5.3.2",
           "requirement": "Shared/static libmercatura, development/release configs",
-          "status": "PENDING"
+          "status": "VERIFIED",
+          "evidence": "SDK5_3_BUILD_QUALIFICATION.json"
         },
         {
           "id": "SDK5.3.3",
           "requirement": "Compiler warnings, sanitizer controls, visibility, native tests",
-          "status": "PENDING"
+          "status": "VERIFIED",
+          "evidence": "SDK5_3_BUILD_QUALIFICATION.json"
         },
         {
           "id": "SDK5.3.4",
           "requirement": "Installation/artifact inventory; mandatory Linux x86-64 only, planned portability distinguished",
-          "status": "PENDING"
+          "status": "VERIFIED",
+          "evidence": "SDK5_3_BUILD_QUALIFICATION.json"
         }
       ]
     },
@@ -394,8 +399,8 @@
       ]
     }
   ],
-  "accepted_sdk5_percent": 4,
-  "revised_overall_sdk_percent": 40.4,
+  "accepted_sdk5_percent": 10,
+  "revised_overall_sdk_percent": 41,
   "progress_formula": "40+0.10*acceptedSDK5percent",
   "scope_exclusions": [
     "Independent wallet/transaction authorization workflows",

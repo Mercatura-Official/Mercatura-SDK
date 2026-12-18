@@ -1,0 +1,80 @@
+{
+  "status": "QUALIFIED_PENDING_SYNC",
+  "platform": "Linux x86-64",
+  "compiler": "GCC/G++11.4.0",
+  "cmake": "3.31.10",
+  "configuration": [
+    "Debug",
+    "Release"
+  ],
+  "shared_static_builds": "PASS",
+  "native_build_tests": {
+    "debug": 1,
+    "release": 1,
+    "failures": 0,
+    "skipped": 0
+  },
+  "installed_artifacts": {
+    "include/mercatura/mercatura.h": {
+      "sha256": "6e11b767fd5372c3539cbbacaaf00fa9caa0b5018f8516d4092450c6b62cbeb3",
+      "symlink": false,
+      "target": null
+    },
+    "lib/libmercatura.a": {
+      "sha256": "7c0c6838ab6de20d77cb91b0de235af29fdd1cd429674e049a37830a7e2d7de6",
+      "symlink": false,
+      "target": null
+    },
+    "lib/libmercatura.so": {
+      "sha256": "b750ce504be4ab3793efa5ee03826e99e41d1a32934d67afa7cf1a10de69e803",
+      "symlink": true,
+      "target": "libmercatura.so.1"
+    },
+    "lib/libmercatura.so.1": {
+      "sha256": "b750ce504be4ab3793efa5ee03826e99e41d1a32934d67afa7cf1a10de69e803",
+      "symlink": true,
+      "target": "libmercatura.so.1.0.0"
+    },
+    "lib/libmercatura.so.1.0.0": {
+      "sha256": "b750ce504be4ab3793efa5ee03826e99e41d1a32934d67afa7cf1a10de69e803",
+      "symlink": false,
+      "target": null
+    },
+    "share/libmercatura/licenses/CORE-COPYING": {
+      "sha256": "b028769f3852a9368ab10bd754ff01ebb741f84a2fa658c9aff82a631bc6ecfc",
+      "symlink": false,
+      "target": null
+    },
+    "share/libmercatura/licenses/MLDSA-LICENSE": {
+      "sha256": "22f7173776d0a36d3f13ec1f45d51e0502e67d17e384bddf39690d833974ff93",
+      "symlink": false,
+      "target": null
+    },
+    "share/libmercatura/licenses/SDK-LICENSE": {
+      "sha256": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc",
+      "symlink": false,
+      "target": null
+    }
+  },
+  "visibility": "No defined dynamic symbols at build-only stage; C ABI introduced after review in5.4",
+  "warning_policy": "Wall/Wextra/Wpedantic/Werror, Core assertions enabled; only disabled portable SHA256 autodetection unused parameter exempted per-file",
+  "sanitizer_configuration": "Implemented flags, execution pending5.12",
+  "core_configuration": [
+    "DISABLE_OPTIMIZED_SHA256",
+    "MLD_CONFIG_PARAMETER_SET=65",
+    "MLD_CONFIG_CORE_API_ONLY"
+  ],
+  "qualified_platforms": [
+    "linux-x86_64"
+  ],
+  "other_platforms": "Planned/not tested",
+  "cryptographic_operations": "NOT_YET_QUALIFIED",
+  "prerequisite_failure": "Inherited ccache read-only tmp and stale compilerARG1 cache corrected by explicit compilers/fresh owned build; empty CTest not counted",
+  "license_inventory": "SDK MIT, Core MIT original notices/COPYING, upstream MIT selection/fullLICENSE",
+  "core_modified": false,
+  "logs": [
+    "/tmp/sdk5-3-debug-build.log",
+    "/tmp/sdk5-3-release-build.log",
+    "/tmp/sdk5-3-install.log"
+  ]
+}

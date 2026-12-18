@@ -24,3 +24,20 @@ copied; SHA3_256/512 unused methods/declarations removed as recorded, retained
 KeccakF/SHA3_384 byte-identical. GatePASS source/manifests/snapshots/baselines/Core.
 No Core modification or runtime dependency installation. Next commit/push2, accept
 10% SDK5/41% overall, then3 native CMake portable shared/static/debug/release/tests.
+
+SDK5.2 synchronized/accepted296eb1568b1c4db52238a7ec7716528a03ad638e;10%
+SDK5,41% revised overall. Upstreamv2.0.0 tag independently resolves834a90d.
+SDK5.3 CMake/shared/static/header/basic test implementation in progress. First
+configure used hostCC=ccache gcc and read-only /run cache temp; failed compiler
+probe, and empty CTest run is NOT counted. New owned build/sdk5-gcc-debug uses
+explicit CC=/usr/bin/gcc CXX=/usr/bin/g++, avoiding contaminated compilerARG1
+cache. Debug configure passed, compilation running; log/tmp/sdk5-3-debug-build.log.
+No security/Core/SDK baseline change. Finish real build/test with--no-tests=error,
+Release build/test and install inventory, then commit/push3 and proceed4 ABI review.
+
+SDK5.3 Debug/Release GCC11.4/Werror builds PASS;1+1 real native build tests
+PASS(--no-tests=error),8 installed artifact entries with3 licenses/header/shared/
+static/symlinks. Placeholder install removed; source/runtime core not modified.
+Gate frozen/source/Core/PriorSDK4 snapshot PASS. Build qualificationJSON saved.
+Next commit/push3; accept17% SDK5/41.7% overall, then4 reviewedC ABI.
+SDK5_ABI_REVIEW.md is a parked next-phase review draft, exclude from3 commit.

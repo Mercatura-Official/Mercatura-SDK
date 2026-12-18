@@ -60,3 +60,5 @@ SDK5.6 accepted155aaf3;41%/44.1%. SDK5.7 Debug8/Release8 PASS with approved upst
 SDK5.7 accepted9a385a6;53%/45.3%. SDK5.8 Debug9/Release9 PASS independent hash/HMAC/HKDF reference incl max12240 and rejected12241; gatePASS. Commit/push8 then9 domains/network derivation.
 
 SDK5.8 accepted853f2ae;61%/46.1%. SDK5.9 Debug10/Release10 PASS domains/historicalPQH384/derivations/commitments; gatePASS. Commit/push9 then10 independent pinned Core source oracle (no daemon/Core writes).
+
+SDK5.9 accepted185e4cd;67%/46.7%. SDK5.10 Debug11/Release11 PASS;15 actual unmodified Core-source Standard/MercaWeave derive/key/cross-signature cases plus hash/nonce/commitment/rejection parity. GatePASS; no Core daemon or writes. Commit/push10 then11 ctypes, preserve absent-native RPC.

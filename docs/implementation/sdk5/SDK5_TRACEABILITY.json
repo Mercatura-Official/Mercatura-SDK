@@ -257,53 +257,58 @@
       "id": "SDK5.9",
       "title": "Domain separation and network context",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK5.9.1",
           "requirement": "Exact Core domains/component encoding and limits",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_9_DOMAIN_QUALIFICATION.json"
         },
         {
           "id": "SDK5.9.2",
           "requirement": "Explicit canonical raw genesis; StandardPQ/MercaWeave distinctions",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_9_DOMAIN_QUALIFICATION.json"
         },
         {
           "id": "SDK5.9.3",
           "requirement": "Reject unsupported protocol contexts; registry/reference-vector qualification",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_9_DOMAIN_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "185e4cd2402cdbf4dce297cfbf15de4dbe5fc3c0"
     },
     {
       "id": "SDK5.10",
       "title": "Core cryptographic interoperability",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK5.10.1",
           "requirement": "Deterministic public-key/derivation/hash byte parity",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_10_CORE_PARITY.json"
         },
         {
           "id": "SDK5.10.2",
           "requirement": "Signature cross-verification, domains/contexts and rejection parity",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_10_CORE_PARITY.json"
         },
         {
           "id": "SDK5.10.3",
           "requirement": "Disposable isolated local test keys, no Core edits or required daemon",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_10_CORE_PARITY.json"
         },
         {
           "id": "SDK5.10.4",
           "requirement": "Randomized signatures need not be identical; reproducible evidence",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_10_CORE_PARITY.json"
         }
       ]
     },
@@ -425,8 +430,8 @@
       ]
     }
   ],
-  "accepted_sdk5_percent": 61,
-  "revised_overall_sdk_percent": 46.1,
+  "accepted_sdk5_percent": 67,
+  "revised_overall_sdk_percent": 46.7,
   "progress_formula": "40+0.10*acceptedSDK5percent",
   "scope_exclusions": [
     "Independent wallet/transaction authorization workflows",

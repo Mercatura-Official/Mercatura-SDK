@@ -1,0 +1,27 @@
+{
+  "subphase": "SDK5.10",
+  "debug_tests": 11,
+  "release_tests": 11,
+  "core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "oracle": "unmodified pinned Core translation units separately compiled into SDK-only executable; production native shared library hides its internal symbols",
+  "test": "native/tests/core_parity.cpp",
+  "actual_core_cases": 15,
+  "qualified": [
+    "Standard/MercaWeave deterministic public-key parity",
+    "Standard branches0/1 and all group purposes0/1/2, indexes0/1/UINT32_MAX",
+    "Core-to-SDK and SDK-to-Core signature verification",
+    "tampered-signature rejection both directions",
+    "Core group nonce/commitment parity",
+    "Core SHA256/SHA3-384/PQH384/HKDF parity"
+  ],
+  "test_scope": "Actual cryptographic operations against independently compiled pinned Core sources; no daemon/live wallet/transaction or mainnet tests required for primitive parity",
+  "core_sources": {
+    "crypto/mercatura_pqderive.cpp": "d9ff015e9aac51f3dae097dc2d67fbeb32bbe58d2c2658d2fd955d8ecb145396",
+    "crypto/mercatura_pqhash.cpp": "dc44a268d282c4f7d766a6ec0f559eb1b44e2510dfcbdce9e3114d4cd2e22a5d",
+    "script/pqgroup.cpp": "c0a922a60a2f43d09c00cde28e45ecd0960a3256fd767440021405d96df81b3f",
+    "crypto/mercatura_mldsa.c": "c2694f1835dcefde73e0138ddd1d3ccd91c719abe42ed93bc5e22f633e10c405",
+    "crypto/mldsa_native/mldsa/mldsa_native.c": "0d7e19d651e629430b1923f3cba2fb2579639d8bd1f156a2dcd2696aa83f846f"
+  },
+  "integrity": "sdk5_gate PASS; no tracked Core modifications; binaries unchanged",
+  "limitations": "No claim of independent cryptographic audit/certification or future platforms"
+}

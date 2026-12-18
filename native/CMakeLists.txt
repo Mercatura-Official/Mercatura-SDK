@@ -137,3 +137,22 @@ if(BUILD_TESTING)
       "${CMAKE_CURRENT_SOURCE_DIR}/tests/symbols.py" $<TARGET_FILE:mercatura>)
   endif()
 endif()
+
+# Optional local qualification oracle: compile pinned Core sources in SDK build
+# directories only. Never part of installation or a runtime dependency.
+set(MCA_CORE_REFERENCE "" CACHE PATH "Unmodified pinned Core checkout for parity tests")
+if(BUILD_TESTING AND MCA_CORE_REFERENCE AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  set(core "${MCA_CORE_REFERENCE}/src")
+  add_executable(mca_core_parity tests/core_parity.cpp
+    ${core}/crypto/sha256.cpp ${core}/crypto/sha3.cpp
+    ${core}/crypto/hmac_sha3_384.cpp ${core}/crypto/hkdf_sha3_384.cpp
+    ${core}/crypto/mercatura_pqderive.cpp ${core}/crypto/mercatura_pqhash.cpp
+    ${core}/crypto/mercatura_mldsa.c ${core}/crypto/mldsa_native/mldsa/mldsa_native.c
+    ${core}/script/pqgroup.cpp ${core}/support/cleanse.cpp)
+  target_include_directories(mca_core_parity PRIVATE ${core} ${core}/crypto/mldsa_native/mldsa)
+  target_compile_definitions(mca_core_parity PRIVATE DISABLE_OPTIMIZED_SHA256 MLD_CONFIG_PARAMETER_SET=65 MLD_CONFIG_CORE_API_ONLY)
+  target_compile_options(mca_core_parity PRIVATE -ffunction-sections -fdata-sections)
+  target_link_options(mca_core_parity PRIVATE "LINKER:--gc-sections")
+  target_link_libraries(mca_core_parity PRIVATE mercatura)
+  add_test(NAME native_pinned_core_parity COMMAND mca_core_parity)
+endif()

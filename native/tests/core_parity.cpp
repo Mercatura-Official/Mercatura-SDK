@@ -1,0 +1,58 @@
+// Copyright (c) 2026 The Mercatura Core developers. MIT license.
+// Compiles against unmodified pinned Core; no daemon, wallets or private logs.
+#include <mercatura/mercatura.h>
+#include <crypto/mercatura_mldsa.h>
+#include <crypto/mercatura_pqderive.h>
+#include <crypto/mercatura_pqhash.h>
+#include <crypto/hkdf_sha3_384.h>
+#include <crypto/sha256.h>
+#include <script/pqgroup.h>
+#include <support/cleanse.h>
+#include <cassert>
+#include <cstring>
+#include <string_view>
+#include <cstdio>
+int main(){
+    std::array<uint8_t,32> master{},genesis{},rnd{};for(size_t i=0;i<32;++i){master[i]=static_cast<uint8_t>(i);genesis[i]=static_cast<uint8_t>(31-i);rnd[i]=static_cast<uint8_t>(i+1);}
+    uint256 network;std::memcpy(network.begin(),genesis.data(),32);
+    mca_master_seed_t* m=nullptr;assert(mca_master_seed_import(master.data(),32,0,&m)==0);
+    size_t cases=0;
+    for(bool group:{false,true})for(uint32_t purpose=0;purpose<(group?3u:2u);++purpose)for(uint32_t index:{0u,1u,0xffffffffu}){
+        std::array<uint8_t,32> seed{};
+        if(group)seed=mercaweave::Derive(master,genesis,0xffffffffu,static_cast<uint8_t>(purpose),index,std::nullopt);
+        else{auto value=DeriveMercaturaPQChildSeed(master,network,0xffffffffu,static_cast<uint8_t>(purpose),index);assert(value);seed=*value;memory_cleanse(value->data(),32);}
+        std::array<uint8_t,1952> core_pk{},sdk_pk{};std::array<uint8_t,4032> core_sk{};
+        assert(mercatura_mldsa65_keypair_from_seed(core_pk.data(),1952,core_sk.data(),4032,seed.data(),32));
+        mca_secret_key_t* sk=nullptr;mca_public_key_t* pk=nullptr;
+        auto f=group?mca_mercaweave_keypair_derive:mca_standard_keypair_derive;
+        assert(f(m,genesis.data(),32,0xffffffffu,purpose,index,0,&sk,&pk)==0);
+        assert(mca_public_key_export(pk,sdk_pk.data(),1952)==0);assert(sdk_pk==core_pk);
+        std::string_view ctx=group?"Mercatura/PQGroupAuth/v1":"Mercatura/PQAuth/v1";auto cp=reinterpret_cast<const uint8_t*>(ctx.data());
+        std::array<uint8_t,3309> sig{};
+        assert(mca_mldsa65_sign(sk,master.data(),32,cp,ctx.size(),sig.data(),sig.size())==0);
+        assert(mercatura_mldsa65_verify(sig.data(),sig.size(),master.data(),32,cp,ctx.size(),core_pk.data(),1952));
+        assert(mercatura_mldsa65_sign(sig.data(),sig.size(),master.data(),32,cp,ctx.size(),rnd.data(),32,core_sk.data(),4032));
+        assert(mca_mldsa65_verify(pk,master.data(),32,cp,ctx.size(),sig.data(),sig.size())==0);
+        sig[3308]^=0x80;assert(mca_mldsa65_verify(pk,master.data(),32,cp,ctx.size(),sig.data(),sig.size())==7007);
+        assert(!mercatura_mldsa65_verify(sig.data(),sig.size(),master.data(),32,cp,ctx.size(),core_pk.data(),1952));
+        if(group){
+            auto nonce=mercaweave::Derive(master,genesis,0xffffffffu,static_cast<uint8_t>(purpose),index,0xffffffffu);
+            std::array<uint8_t,32> sdk_nonce{},commitment{};
+            assert(mca_mercaweave_address_nonce(m,genesis.data(),32,0xffffffffu,purpose,index,0xffffffffu,sdk_nonce.data(),32)==0);assert(nonce==sdk_nonce);
+            auto expected=mercaweave::Commitment(genesis,core_pk,nonce);
+            assert(mca_mercaweave_key_commitment(pk,genesis.data(),32,nonce.data(),32,commitment.data(),32)==0);assert(expected==commitment);
+        }
+        memory_cleanse(seed.data(),seed.size());memory_cleanse(core_sk.data(),core_sk.size());mca_secret_key_destroy(sk);mca_public_key_destroy(pk);++cases;
+    }
+    assert(!DeriveMercaturaPQChildSeed(master,network,0,2,0));
+    for(std::string_view tag:{"Mercatura/PQAuth/v1/Final","Mercatura/PQGroupAuth/v1/Manifest","Mercatura/PQGroupAuth/v1/Final"}){
+        auto expected=PQH384(tag,master);std::array<uint8_t,48> out{};
+        assert(mca_pqh384(reinterpret_cast<const uint8_t*>(tag.data()),tag.size(),master.data(),32,out.data(),48)==0);assert(expected==out);
+    }
+    std::array<uint8_t,32> hash{},expected{};CSHA256().Write(master.data(),32).Finalize(expected.data());
+    assert(mca_sha256(master.data(),32,hash.data(),32)==0);assert(hash==expected);
+    std::array<uint8_t,48> h{},e{};SHA3_384().Write(master).Finalize(e);assert(mca_sha3_384(master.data(),32,h.data(),48)==0);assert(h==e);
+    CHKDF_HMAC_SHA3_384_L32(master,genesis).Expand32(rnd,expected);assert(mca_hkdf_sha3_384(master.data(),32,genesis.data(),32,rnd.data(),32,hash.data(),32,32)==0);assert(hash==expected);
+    mca_master_seed_destroy(m);memory_cleanse(master.data(),master.size());
+    std::printf("PASS: %zu unmodified Core Standard/MercaWeave key/derivation/cross-signature cases, nonce/commitment/hash/PQH384/HKDF parity\n",cases);
+}

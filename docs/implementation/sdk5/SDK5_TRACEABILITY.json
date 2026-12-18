@@ -110,54 +110,58 @@
       "id": "SDK5.4",
       "title": "Versioned C ABI",
       "weight": 8,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK5.4.1",
           "requirement": "Review exact signatures before freezing; ABI1.0, mca_ prefix, mercatura::sdk internals",
-          "status": "VERIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK5_4_ABI_QUALIFICATION.json"
         },
         {
           "id": "SDK5.4.2",
           "requirement": "Version/capability discovery; fixed-width types, explicit lengths/capacities",
-          "status": "VERIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK5_4_ABI_QUALIFICATION.json"
         },
         {
           "id": "SDK5.4.3",
           "requirement": "Ownership, opaque handles/lifetimes, thread safety and stable registry errors",
-          "status": "VERIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK5_4_ABI_QUALIFICATION.json"
         },
         {
           "id": "SDK5.4.4",
           "requirement": "No exceptions or C++ layouts cross C boundary; C/C++ consumers and ABI audit",
-          "status": "VERIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK5_4_ABI_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "b3fc6fe4d91cd05bc1a27073a5368b388360a75e"
     },
     {
       "id": "SDK5.5",
       "title": "Secure memory and handles",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK5.5.1",
           "requirement": "Distinct master/child seeds, keys and intermediates with explicit lifecycle",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_5_MEMORY_QUALIFICATION.json"
         },
         {
           "id": "SDK5.5.2",
           "requirement": "Cleansing, controlled ownership, best-effort locks and required-lock failure",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_5_MEMORY_QUALIFICATION.json"
         },
         {
           "id": "SDK5.5.3",
           "requirement": "No implicit secret export/representations/diagnostics; concurrency and failure-path tests",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_5_MEMORY_QUALIFICATION.json"
         }
       ]
     },
@@ -404,8 +408,8 @@
       ]
     }
   ],
-  "accepted_sdk5_percent": 17,
-  "revised_overall_sdk_percent": 41.7,
+  "accepted_sdk5_percent": 25,
+  "revised_overall_sdk_percent": 42.5,
   "progress_formula": "40+0.10*acceptedSDK5percent",
   "scope_exclusions": [
     "Independent wallet/transaction authorization workflows",

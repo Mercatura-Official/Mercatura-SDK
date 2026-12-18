@@ -16,6 +16,8 @@ endif()
 add_library(mercatura_objects OBJECT
   src/version.cpp
   src/abi.cpp
+  src/memory.cpp
+  src/memory_api.cpp
   third_party/core/crypto/sha256.cpp
   third_party/core/crypto/sha3.cpp
   third_party/core/crypto/hmac_sha3_384.cpp
@@ -92,6 +94,15 @@ if(BUILD_TESTING)
   target_compile_features(mca_boundary_test PRIVATE cxx_std_20)
   target_include_directories(mca_boundary_test PRIVATE src)
   add_test(NAME native_exception_translation COMMAND mca_boundary_test)
+  if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_package(Threads REQUIRED)
+    add_executable(mca_memory_test tests/memory.cpp)
+    target_compile_features(mca_memory_test PRIVATE cxx_std_20)
+    target_include_directories(mca_memory_test PRIVATE src third_party/core)
+    target_link_libraries(mca_memory_test PRIVATE mercatura_static Threads::Threads)
+    target_link_options(mca_memory_test PRIVATE "LINKER:--wrap=mmap" "LINKER:--wrap=mlock" "LINKER:--wrap=munmap")
+    add_test(NAME native_secure_memory COMMAND mca_memory_test)
+  endif()
   if(UNIX AND NOT APPLE)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     add_test(NAME native_public_symbol_inventory COMMAND ${Python3_EXECUTABLE}

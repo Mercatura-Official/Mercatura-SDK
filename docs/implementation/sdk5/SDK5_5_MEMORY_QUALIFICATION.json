@@ -1,0 +1,28 @@
+{
+  "subphase": "SDK5.5",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "tests": {
+    "gcc_debug_native": 6,
+    "gcc_release_native": 6,
+    "zero_failed": true
+  },
+  "evidence": [
+    "native/tests/memory.cpp",
+    "native/tests/symbols.py"
+  ],
+  "qualified": [
+    "master/public/secret lifecycle",
+    "cleanse before release observed by private munmap wrapper",
+    "required lock fail closed; best-effort actual lock status",
+    "allocation failure leaves NULL handle",
+    "explicit secret export consent/capacity checks",
+    "eight concurrent immutable readers, 100 reads each",
+    "34 production ABI symbols; no injected test facilities"
+  ],
+  "limitations": [
+    "Host compromise and caller-created secret copies are outside protection",
+    "Concurrent destroy/use and dangling pointers prohibited",
+    "Backend stack locking not claimed"
+  ],
+  "integrity": "sdk5_gate PASS frozen110/Core/vendor/SDK4 snapshot"
+}

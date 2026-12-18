@@ -50,3 +50,5 @@ PASS and gate110/Core/SDK4GitSnapshot215PASS. Current crypto capability bits0;
 unimplemented operations5004, not crypto qualification. HistoricalABI/spec unchanged.
 Next commit/push4, accept25% SDK5/42.5% overall; implement5 securememory/handles,
 6 OSrandomness,7 MLDSA. No active test/Core/background job.
+
+SDK5.4 synchronized b3fc6fe;25%/42.5%. SDK5.5 Debug6/Release6 PASS, secure cleanup/failure/concurrency tests and frozen/Core/vendor gate PASS. Commit/push5 next, then6 OS randomness. No background tests or Core processes created.

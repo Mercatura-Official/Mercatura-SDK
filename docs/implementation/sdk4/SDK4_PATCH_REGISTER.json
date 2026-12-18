@@ -63,7 +63,7 @@
     {
       "id": "SDK4-STORAGE-001",
       "severity": "MEDIUM",
-      "status": "OPEN_OWNER_APPROVED_CORRECTION",
+      "status": "QUALIFIED_PENDING_SYNC",
       "root_cause": "Arbitrary lifetime row guards and database cap coupled to historical full-table materialization/reconciliation; not demonstrated exchange capacity. No known record loss or duplicate execution.",
       "impact": "Production-readiness capacity restriction; integrated/final acceptance require coordinated correction and measured qualification, not guard removal alone.",
       "requirements": "SDK4_STORAGE_SCALABILITY_REQUIREMENTS.md",
@@ -142,7 +142,10 @@
         "evidence": "SDK4_17_SETTLEMENT_COMPONENT_QUALIFICATION.json",
         "closure": false
       },
-      "blocking_history_disposition": "Owner-approved SDK/Core resource separation; SDK4-HISTORY-001 deferred until whole SDK complete. Complete bounded SDK reconciliation remains mandatory."
+      "blocking_history_disposition": "Owner-approved SDK/Core resource separation; SDK4-HISTORY-001 deferred until whole SDK complete. Complete bounded SDK reconciliation remains mandatory.",
+      "closure_evidence": "SDK4_STORAGE_CLOSURE.json",
+      "source_installed_tests": 273,
+      "normalized_history_schema": 17
     },
     {
       "finding_id": "SDK4-SUBMIT-001",

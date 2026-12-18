@@ -54,3 +54,39 @@ deposit/withdrawal reorgs and23/24/25 settlement. Owned resources cleaned.17 che
 13/20=65% unweighted, acceptance still0. Capacity session currently active (new
 normalized100003-payment path only), log /tmp/sdk417-normalized-capacity.log;
 small12 prerequisite passed. Recover it before retrying. Parent storage OPEN.
+
+## Final reorg SQL seek correction
+
+28e444d is committed/pushed/equality verified. New100003-payment capacity PASS
+166.248s,600018 linked rows,290586624 bytes,37452KiB RSS; precise JSON retained.
+Two-block actual Core UTXO candidate/filter proof PASS3.990s. Final focused source
+financial/history cases16PASS11.198s (including missing identities, stale report
+publication and bounded affected-history VM work). Cursor regression initially
+used an inconsistent synthetic(height,txid) pair; fixture corrected, no pass claimed
+for the failed run.
+
+Audit found SQL's separate constant ancestor predicate rescanned visited prefixes:
+10000-row diagnostic early122 vs late85232 VM steps. New single composite lower
+bound preserves result semantics and seeks directly. Same-height10000-row diagnostic
+new early99/late133 steps; real-store2048-row regression enforces constant bounded
+work. No large fixture regeneration needed: capacity fixture uses unaffected normal
+keyset/address/identity paths. Final source273/wheel273+coverage runners started;
+logs /tmp/sdk417-acceptance-source.log and /tmp/sdk417-acceptance-wheel.log. Recover
+results before repeating. Runtime now frozen pending gates. Storage parent OPEN
+until closure report, mandatory regressions and authoritative synchronization.
+
+## SDK4.17 qualification complete, awaiting acceptance synchronization
+
+Final273 source tests PASS226.468s (gate228.240s),273 fresh installed tests
+PASS230.301s,52 exact wheel files,83.14% measured unit line coverage. All20
+checklist gates verified. Core/source/baseline inputs unchanged except qualified
+SQL seek correction now committed/pushed/equality atbd5c642. Main normalized
+implementation28e444d also synchronized. StorageA-K all verified in
+SDK4_STORAGE_CLOSURE.json, statusQUALIFIED_PENDING_ACCEPTANCE_SYNC, not yet
+accepted/closed until reports are pushed. No active owned test/Core processes.
+
+Next:commit/push SDK4.17 qualification documents and traceability; verify remote
+equality; record ACCEPTED receipt and storage closure, push/equality, then proceed
+SDK4.18 final audit only. Reuse final273 source/wheel and live/capacity evidence
+when hashes remain unchanged. Mandatory full historical18 suite remains required.
+Stop at full SDK4 completion for owner acceptance; no SDK5 or Core edits.

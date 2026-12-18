@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "live_core": false,
+  "synthetic_payments": 100003,
+  "linked_new_path_records": 600018,
+  "batch_size": 1000,
+  "source_and_core_audit_complete": true,
+  "exact_incoming_base_units": 700021,
+  "pagination_identities": 100003,
+  "restart_preserved": true,
+  "query_plans": {
+    "keyset": [
+      "SEARCH ex_history_transactions USING COVERING INDEX sqlite_autoindex_ex_history_transactions_1 (instance=? AND alias=? AND txid>?)"
+    ],
+    "address": [
+      "SEARCH ex_history_outputs USING COVERING INDEX ex_history_output_script (instance=? AND alias=? AND script=? AND (txid,vout)>(?,?))"
+    ],
+    "dirty": [
+      "SEARCH ex_core_audit_work USING INDEX ex_core_audit_order (instance=? AND alias=?)"
+    ]
+  },
+  "database_bytes": 290586624,
+  "bulk_insertion_seconds": 62.69574250100413,
+  "bulk_payments_per_second": 1595.052486991415,
+  "reconciliation_seconds": 102.63566003800952,
+  "reconciliation_calls": 102,
+  "maximum_batch_seconds": 2.3682563659967855,
+  "median_batch_seconds": 0.997038010507822,
+  "peak_process_rss_kib": 37452,
+  "elapsed_seconds": 166.2483381399943,
+  "scope": "Bounded SQL-loaded linked payment fixture; not public insertion or live Core throughput. Public insertion beyond100000 and larger foundation/event replay evidence retained separately.",
+  "prior_capacity_evidence": [
+    "SDK4_STORAGE_CAPACITY_QUALIFICATION.json",
+    "SDK4_STORAGE_REPLAY_QUALIFICATION.json"
+  ],
+  "owned_resources_cleaned": true
+}

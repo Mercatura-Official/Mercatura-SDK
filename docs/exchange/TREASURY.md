@@ -8,8 +8,10 @@ Keep deposit/customer accounting separate from treasury asset movements. Configu
 bands. `LiquidityMonitor.observe()` reports available hot funds after input
 reservations and custody exclusions. Low/excess balance results are alerts and never
 authorize transfers, unlocking or replenishment. Unknown readiness produces no
-available-balance claim. Complete UTXO observations currently fail closed above1000
-entries; bounded large-wallet support remains in the coordinated storage finding.
+available-balance claim. UTXO candidate observations are bounded to1000 entries and
+carry completeness. Partial liquidity is a lower bound (`complete=False`); it does
+not prove replenishment is needed. `CANDIDATE_LOWER_BOUND` requests operator review.
+Exact native wallet balances and complete accounting remain separate requirements.
 
 ## Custody boundaries
 

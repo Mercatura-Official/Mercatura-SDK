@@ -70,8 +70,9 @@ network independently; never use explorer absence as proof of non-payment.
 - Rehearse node/wallet/SDK/event/ledger recovery, actual storage/power-loss assumptions,
   cold-host/media isolation and incident suspension procedures in the exchange's environment.
 - Provision measured storage/latency/concurrency capacity for the actual workload.
-  SDK4-STORAGE-001 remains open during documentation preparation; closure and bounded
-  live-history/settlement/Core accounting qualification are mandatory by SDK4.17.
+  SDK-bounded history/settlement/Core accounting has qualified evidence. Core1.0.4
+  internal history-prefix/scan costs remain deferred under SDK4-HISTORY-001;
+  unrestricted production scalability is not qualified.
 - Preserve SDK3-BUILD-001 restricted-build controls and exact artifact provenance.
   Public/source/stable distribution remains unqualified; no automatic builder upgrade.
 - Preserve original submission evidence and reconcile ambiguities without recreation.

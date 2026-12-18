@@ -25,7 +25,7 @@ SDK3-BUILD-001 remains MEDIUM: pinned setuptools 84.2.1 has a reported Unicode m
 issue affecting two exclusion/filter paths. Explicit packages, disabled implicit
 package data, approved data only, duplicate/unexpected wheel-entry rejection and
 artifact/provenance checks mitigate the local restricted workflow. Current qualified
-SDK4.15 inventory is 51 files; later approved changes must requalify exact contents,
+SDK4.17 inventory is 52 files; later approved changes must requalify exact contents,
 not preserve a historical numerical count. Source distributions and unrestricted
 public distribution remain unqualified.
 

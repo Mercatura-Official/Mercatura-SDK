@@ -43,7 +43,7 @@ def inventories():
         explorer=dict(url='https://explorer.mercaturacore.com/?network=mainnet',verification_date='2026-12-17',
             evidence='SDK4_EXPLORER_VERIFICATION.json',optional=True,settlement_authority=False,availability_sla_qualified=False),
         live_sdk4_qualification='Owned isolated synthetic regtest; explicit MercaWeave activation override0; not a mainnet financial/deployment qualification',
-        restrictions=['SDK4-STORAGE-001 remains open during SDK4.16; closure required before17/18 acceptance',
+        restrictions=['SDK4-STORAGE-001 closure evidence and deployment limits: SDK4_STORAGE_CLOSURE.json; Core history RPC costs remain deferred under SDK4-HISTORY-001',
             'SDK3-BUILD-001 restricted local build only; exact artifact inventory/provenance; sdist/public distribution unqualified',
             'No stable production release, automatic financial mutation retry, native independent cryptography or mandatory hosted service'])
     return {'SDK4_PUBLIC_API.json':api,'SDK4_LISTING_FACTS.json':listing}

@@ -1,9 +1,9 @@
 {
   "phase": "SDK4.17",
-  "status": "IN_PROGRESS",
-  "checklist_completed": 13,
+  "status": "QUALIFIED_PENDING_ACCEPTANCE_SYNC",
+  "checklist_completed": 20,
   "checklist_total": 20,
-  "unweighted_checklist_percent": 65,
+  "unweighted_checklist_percent": 100,
   "measurement": "Equal-count mandatory gate checklist only; not approved weighted acceptance or an effort/time estimate",
   "accepted_sdk4_17_percent": 0,
   "accepted_sdk4_percent": 91,
@@ -13,7 +13,7 @@
     "A": {
       "requirement": "Accumulated source/wheel regression",
       "status": "VERIFIED",
-      "evidence": "SDK4_17_NORMALIZED_PACKAGE_QUALIFICATION.json"
+      "evidence": "SDK4_17_FINAL_SOURCE_QUALIFICATION.json; SDK4_17_FINAL_PACKAGE_QUALIFICATION.json"
     },
     "B": {
       "requirement": "Historical specification integrity",
@@ -65,15 +65,28 @@
     },
     "J": {
       "requirement": "Process crash/ambiguous submission",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK4_14_LIVE_RECOVERY_QUALIFICATION.json",
+        "SDK4_17_NORMALIZED_SOURCE_QUALIFICATION.json",
+        "SDK4_17_NORMALIZED_LIVE_QUALIFICATION.json"
+      ],
+      "scope": "Actual Core worker exit73 after one remote broadcast and before local state advancement retained; this boundary/broadcast/claim code unchanged. Current full process-crash unit regressions pass, plus fresh actual lost-reply single/batch reconciliation; no fresh actual-Core worker-exit claim."
     },
     "K": {
       "requirement": "Durable DB recovery/historical reconciliation",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_STORAGE_CLOSURE.json"
     },
     "L": {
       "requirement": "Hot/cold workflows",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK4_13_LIVE_TREASURY_QUALIFICATION.json",
+        "SDK4_17_NATIVE_CANDIDATE_QUALIFICATION.json",
+        "SDK4_17_NORMALIZED_PACKAGE_QUALIFICATION.json"
+      ],
+      "scope": "Retain actual3-flow Core offline PSBT/custody proof. New candidate/address filtering separately verified with actual Core; complete candidate view equals strict view; current full offline guard/signing/manifest regressions pass. Physical airgap isolation remains operator responsibility."
     },
     "M": {
       "requirement": "Wallet backup/recovery",
@@ -83,7 +96,13 @@
     },
     "N": {
       "requirement": "Operational benchmarks",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK4_17_NORMALIZED_CAPACITY_QUALIFICATION.json",
+        "SDK4_STORAGE_CAPACITY_QUALIFICATION.json",
+        "SDK4_STORAGE_REPLAY_QUALIFICATION.json",
+        "SDK4_11_MERCAWEAVE_QUALIFICATION.json"
+      ]
     },
     "O": {
       "requirement": "MercaWeave scaling measurements",
@@ -94,26 +113,30 @@
     "P": {
       "requirement": "Dependency/packaging review",
       "status": "VERIFIED",
-      "evidence": "SDK4_17_NORMALIZED_PACKAGE_QUALIFICATION.json"
+      "evidence": "SDK4_17_FINAL_PACKAGE_QUALIFICATION.json"
     },
     "Q": {
       "requirement": "HIGH/CRITICAL finding closure",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_SECURITY_REVIEW.json"
     },
     "R": {
       "requirement": "MEDIUM finding disposition",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_SECURITY_REVIEW.json",
+      "scope": "Known MEDIUM findings dispositioned; storage closure remains separately mandatory underK/T"
     },
     "S": {
       "requirement": "Measured coverage",
       "status": "VERIFIED",
-      "evidence": "SDK4_17_INSTALLED_COVERAGE.json"
+      "evidence": "SDK4_17_FINAL_INSTALLED_COVERAGE.json"
     },
     "T": {
       "requirement": "Comprehensive qualification report",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_QUALIFICATION.json"
     }
   },
-  "storage": "OPEN; bounded settlement component qualified locally, full storage closure not yet established",
-  "next": "Complete bounded SDK history/financial reconciliation against pinned Core; Core internal RPC cost deferred by explicit owner decision"
+  "storage": "QUALIFIED_PENDING_ACCEPTANCE_SYNC; allA-K requirements verified; Core-side history cost separately deferred",
+  "next": "Commit/push qualification, verify synchronization, record acceptance receipt then proceed SDK4.18"
 }

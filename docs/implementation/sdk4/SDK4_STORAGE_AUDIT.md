@@ -19,14 +19,15 @@ exchange at a fixed historical count.
 |100000 local operations|record_operation, audited batch-policy revision|Remove mandatory lifetime ceiling; optional operator quota, transaction counters|
 |100000 allocations|reserve_allocation, permanent addresses|Same; never free ownership to reuse capacity|
 |200000 requests|preallocation_request, reserve_allocation|Same; idempotency aliases remain retained|
-|100000 deposits|recognize_deposit, deposits listing, accounting historical_total|Remove insertion ceiling; bounded page/list adapters; complete history consumers still pending|
+|100000 deposits|recognize_deposit, deposits listing, accounting historical_total|Remove insertion ceiling; bounded page/list adapters; complete consumers use bounded history/settlement/source/Core audit work|
 |100000 financial operations|record_financial_operation, credit_request, create_batch|Remove insertion ceiling; retain uniqueness, aliases, receipts, submission evidence and history|
 |262144 SQLite pages (normally1GiB)|all durable writes|Optional operator database-byte cap; no mandatory default lifetime byte cap; SQLite/filesystem ceilings remain|
-|4096 pending outbox/queue entries|deposit/status/eligibility/credit events, batch queue|Legitimate backpressure, not historical deletion. Outbox budget configurable. Consumer replay path needs independent durable cursors|
-|1000 instances/wallets/consumers;100 nodes|configuration/control-plane lists and subscription fan-out|Explicit current control-plane concurrency/fan-out guards, not financial-history ceilings; future configurable control-plane budgets pending audit closure|
+|4096 pending outbox/queue entries|deposit/status/eligibility/credit events, batch queue|Legitimate backpressure, not historical deletion. Outbox budget configurable. Independent durable consumer cursors/replay qualified|
+|1000 instances/wallets/consumers;100 nodes|configuration/control-plane lists and subscription fan-out|Explicit current control-plane concurrency/fan-out guards, not financial-history ceilings; configurable control-plane budgets qualified|
+|100000 shared submission operations; default1GiB journal|SubmissionJournal identities/evidence/restore holds|Optional quotas/byte policy; durable one-time claims and permanent evidence, no default lifetime ceiling|
 |100000 vout;10000 decoded outputs;1000 inputs|single transaction validation/construction|Per-operation protocol/transport safety, unrelated to lifetime rows; preserve|
 |metadata262144 bytes/8192 nodes/depth16;lists/batch members/input candidates|single operation|Keep bounded financial metadata, never widen to load history|
-|SDK3 events4096 tracked wallet txs,2048 recent headers|RPC poller, JSON event state, accounting known-tx set|Fail-closed historical foundation restriction; must address for scalable live exchange qualification, not merely raise number|
+|SDK3 events4096 tracked wallet txs,2048 recent headers|RPC poller, JSON event state, accounting known-tx set|Generic SDK3 retained; exchange uses a bounded header stream plus normalized paginated history. Core internal costs explicitly deferred|
 
 ## Dependent complexity and indexes
 
@@ -62,7 +63,7 @@ existing metadata-size limits also apply. Legacy materializing APIs fail with a
 resource error above their configured limit instead of silently truncating evidence.
 They are not the final high-capacity reconciliation API.
 
-## Remaining coordinated implementation
+## Historical foundation follow-up list (superseded by SDK4.17 closure evidence)
 
 Monitor currently rebuilds assigned-script maps/digests and revisits its bounded
 SDK3 transaction map; replace with indexed owned-script probes plus a durable address
@@ -148,3 +149,36 @@ allow explicitly provisioned larger byte budgets rather than silently blocking g
 The existing streaming algorithm does not require a new multi-gigabyte benchmark
 merely to change validation of the configured maximum. Full Core restore/readiness
 claims remain separately qualified, never inferred from a file hash.
+
+## SDK4.17 coordinated closure audit
+
+The current implementation removes mandatory lifetime ceilings from financial/
+address/event history and the shared SubmissionJournal. The previous guard table
+remains the audit trail; current resource policies, indexes and queue semantics are
+in STORAGE.md and SDK4_STORAGE_CLOSURE.json. Native history identities/outputs are
+normalized, script ownership uses indexed probes, FIFO dirty work handles earlier
+keys and updates, and lazy bounded bootstraps retain durable progress. Settlement,
+source accumulation and full Core identity/balance reconciliation no longer call
+legacy lifetime list APIs. Pending progress never reports READY. Revision/tip guards
+reject stale completion; global wallet recovery/unresolved-operation holds remain.
+
+Legacy list conveniences retain explicit per-operation materialization limits;
+wallet/control-plane, active queue, transaction and metadata limits are not lifetime
+financial ceilings. Native UTXOs use labeled bounded candidate subsets; partial
+liquidity is never a full balance or a reason for automatic replenishment. Native
+accounting balances and complete source/identity reconciliation remain mandatory.
+
+All durable identity, address ownership, submission and event audit records retain
+RETAIN_ALL behavior. Only applied transient queue work is deleted. Export interfaces
+provide no completed archival/eviction backend or additional database backend.
+Source/wheel recovery, actual SQLITE_FULL, concurrency, migration, stable sequence/
+VACUUM and real process interruption evidence remains applicable; new history
+recognition additionally tests atomic outbox failure and process rollback, fenced
+leases, migration16, corrupted cursors, missing/unknown identities and stale report
+publication. No financial retry/recreation follows expiry, timeout or missing state.
+
+The owner-approved Core-side RPC complexity deferral remains SDK4-HISTORY-001,
+not a waiver of SDK bounds, complete accounting or financial authorization. The
+new-path100003-payment measurement complements prior1m-workflow/7m-record and
+1m-event evidence. Neither is an unrestricted production capacity certification.
+Storage closure is conditional on synchronized SDK4.17 acceptance, not this prose.

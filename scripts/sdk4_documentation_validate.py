@@ -101,12 +101,12 @@ def validate():
         if json.loads((BASE/name).read_text())!=value:raise RuntimeError('stale current API/listing inventory: '+name)
     examples=sorted((ROOT/'examples').glob('python*.py'))
     for path in examples:ast.parse(path.read_text())
-    report=dict(status='PASS',scope='SDK4.16 documentation only; no SDK implementation change',
+    report=dict(status='PASS',scope='Maintained SDK4 documentation, real interface signatures, pinned listing facts and role-specific MercaWeave audit',
         exchange_guides=len(guides),maintained_python_guides=1,local_links=links,python_fenced_snippets=snippets,snippet_sdk_calls_signature_bound=snippet_calls,
         example_scripts_syntax_checked=len(examples),public_api_exports=len(generated['SDK4_PUBLIC_API.json']['exports']),
         listing_networks=len(generated['SDK4_LISTING_FACTS.json']['networks']),guides=inventory,
         review='Explicit per-role editorial review plus structural/link/digest checks; keyword checks alone are not proof of educational completeness',
-        storage_finding='OPEN; mandatory SDK4.17 bounded live-history/settlement/Core-backed reconciliation closure',
+        storage_finding=next(item['status'] for item in json.loads((BASE/'SDK4_PATCH_REGISTER.json').read_text())['items'] if item.get('id',item.get('finding_id'))=='SDK4-STORAGE-001'),
         artifacts_publication=False)
     print('PASS:',len(guides),'exchange guides;',links,'local links;',len(examples),'example scripts; API/listing facts current')
     return report

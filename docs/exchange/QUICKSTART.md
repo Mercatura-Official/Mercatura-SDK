@@ -3,8 +3,9 @@
 Use Mercatura Core 1.0.4 and the qualified Python SDK 1.0.0-dev(Python 3.10+). This is a
 Core-backed framework with zero mandatory third-party Python runtime dependencies.
 It provides integration records, not a trading/customer ledger, native key engine or
-hosted indexer. SDK4-STORAGE-001 is still open during documentation preparation;
-see [current storage gates](STORAGE.md) and the maintained checkpoint before deployment.
+hosted indexer. The coordinated storage correction has qualified SDK-bounded history
+and accounting; see [the measured limits and retained Core RPC restrictions](STORAGE.md)
+and the maintained acceptance checkpoint before deployment.
 
 Start with [Core configuration](CORE_SETUP.md), [Python installation](PYTHON_SETUP.md)
 and the [listing/compatibility package](LISTING.md). The complete

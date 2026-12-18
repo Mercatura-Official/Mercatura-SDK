@@ -39,7 +39,7 @@ transactions. No exactly-once external effect or distributed atomicity is claime
 Unresolved financial reconciliation suspends affected execution. Journal data and
 customer identifiers are excluded from ordinary representations/diagnostics.
 
-## Three maintained SDK3 matters
+## Three maintained SDK3 matters and deferred Core history limitation
 
 - SDK3-BUILD-001 MEDIUM: retain pinned Setuptools, explicit packages, approved package
   data and exact wheel allowlist with duplicate/unexpected entry rejection. Qualify
@@ -50,6 +50,12 @@ customer identifiers are excluded from ordinary representations/diagnostics.
   RPC constructors retain their parser restriction. The current patch register records
   verified closure; no silent merging, joinpsbts ordering, standalone utility or Core change.
 - Coinbase policy discrepancy: preserve 100/101 and defer Core changes, not a blocker.
+
+- SDK4-HISTORY-001 MEDIUM: owner approves bounded SDK resources separately from
+  internal Core1.0.4 history-prefix/scan work. Defer Core modifications until the
+  entire SDK is complete, then qualify bounded identity pagination, SDK integration
+  and a joint compatibility audit. No incomplete reconciliation or unrestricted
+  production scalability claim is authorized.
 
 ## Mandatory MercaWeave education
 

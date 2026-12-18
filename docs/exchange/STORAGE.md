@@ -2,8 +2,9 @@
 
 This guide covers exchange operators retaining customer ownership, deposit identities,
 withdrawal approvals and submission evidence in the default local SQLite backend.
-SDK4-STORAGE-001 remains open: bounded historical export and storage capacity do not
-yet establish scalable live monitoring/reconciliation or unrestricted production readiness.
+SDK4-STORAGE-001 has qualified bounded SDK monitoring/reconciliation evidence; the
+maintained acceptance checkpoint records its synchronized closure. Core-side RPC
+limitations and workload-specific deployment qualification still restrict production readiness.
 
 ## Configure local budgets
 
@@ -242,8 +243,9 @@ bootstrap records and128 queued contributions; both are bounded separately. Retu
 `local_complete` means source bookkeeping is caught up at its revision. It never
 means the wallet is financially ready: `financial_authorization` is always false.
 Core identity, recovery, complete history, active-chain and exact wallet-balance
-reconciliation remain required. The existing financial readiness service has not
-yet switched to this component while the coordinated storage correction is open.
+reconciliation remain required. AccountingService now combines this component with
+bounded complete native identity coverage, the Core identity audit and native wallet
+balances before granting financial readiness.
 
 Totals use lossless base-unit decimal strings; use Python `int(...)` for arithmetic.
 FIFO dirty work, durable cursors and per-source deltas prevent repeated counting
@@ -291,3 +293,23 @@ wallet to fit1000 entries. `UTXOClient.wallet_candidates` returns `outputs`,
 results. Partial liquidity is a labeled lower bound, never an exact total or proof
 that replenishment is required. Group previews carry completeness flags. Native
 accounting reconciliation remains mandatory regardless of the candidate subset.
+
+## Qualified settings and measured new-path capacity
+
+Use maximum_page_size>=128 for financial services whose internal readiness checks
+use the default128-row budget. Smaller page maxima are usable only with explicitly
+matched bounded calls and are not qualified for the common financial execution
+workflow. Individual transaction/input/candidate limits remain separate from lifetime
+record counts; current active Core wallet-lock observations are limited to1000.
+
+The new schema17 history/source/Core-identity path was separately exercised with
+100003 synthetic repeated payments and600018 linked records:290586624 database
+bytes,37452KiB peak process RSS,62.696s bulk insertion and102.636s complete bounded
+source/identity reconciliation in102 calls of at most1000 rows per category. Median
+combined batch latency was0.997s, maximum2.368s on the shared development machine.
+Exact incoming totals were700021 base units; indexed pagination and restart passed.
+This SQL-loaded fixture is not Core transaction throughput or public API insertion
+throughput. Earlier1m-workflow/7,000,157-linked-record foundation and1,000,003-event
+replay/VACUUM evidence is retained rather than repeated. No larger new-path capacity
+or hardware power-loss behavior is claimed. Measure deployment-specific real
+metadata, Core history costs, disk behavior and concurrency before production use.

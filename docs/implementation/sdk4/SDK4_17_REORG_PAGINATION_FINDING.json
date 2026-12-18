@@ -1,7 +1,7 @@
 {
   "id": "SDK4-17-REORG-PAGE-002",
   "severity": "MEDIUM",
-  "status": "RESOLVED_QUALIFIED_PENDING_AUTHORITATIVE_PUSH",
+  "status": "RESOLVED",
   "scope": "Preacceptance normalized history resource guarantee; no accepted subphase affected",
   "root_cause": "Separate constant ancestor predicate made SQLite seek the static height and filter already-visited transaction prefixes on each reorg page, despite LIMIT",
   "correction": "Clamp durable (height,txid) lower bound to the ancestor ceiling and use one composite indexed keyset predicate; recipient/financial semantics unchanged",
@@ -27,5 +27,7 @@
     ]
   },
   "reuse": "Prior100003-payment normalized capacity exercises unchanged normal keyset/source/identity paths; live Core reorg results retained with SQL-result semantics checked independently. No large fixture regeneration or Core modification.",
-  "core_resource_finding": "SDK4-HISTORY-001 remains deferred; this corrects SDK SQLite work only"
+  "core_resource_finding": "SDK4-HISTORY-001 remains deferred; this corrects SDK SQLite work only",
+  "commit": "bd5c642d135e04f8d91d21ed0a3d67f0ae4a305d",
+  "synchronization": "VERIFIED_AUTHORITATIVE_HEAD_EQUALS_ORIGIN_MAIN"
 }

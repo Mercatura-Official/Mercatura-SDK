@@ -145,8 +145,9 @@ and [withdrawal safety guide](WITHDRAWALS.md).
 The preview and execution boundaries have focused simulated-inventory/local-store
 qualification. Four actual isolated Core cases passed: Standard PQ and MercaWeave,
 each cross-wallet and self-consolidation. Matched cases paid17 and6 base units
-respectively; these are measured fixture results, not production fee guarantees. The inherited strict inventory supports
-at most 1000 candidate UTXOs per observation and fails closed on overflow. It never
-presents sampled liquidity as a complete wallet balance. The coordinated storage
-finding remains open, including bounded live history/accounting work. No unrestricted
+respectively; these are measured fixture results, not production fee guarantees.
+The planner examines at most1000 candidates per observation and preserves group
+inventory completeness flags. This is a bounded subset, not a global optimum or a
+complete liquidity claim. SDK-side history/accounting is bounded and durably
+reconciled; Core internal history costs remain deferred. No unrestricted
 production scalability, archival functionality or automated sweep readiness is claimed.

@@ -1,0 +1,67 @@
+{
+  "status": "PASS_WITH_RESTRICTIONS",
+  "scope": "SDK4.17 implementation/diff, current source+wheel regressions, retained actual Core evidence and dependency artifact review; not an independent penetration audit",
+  "known_open_blocking_high_critical_unknown": 0,
+  "source_and_installed_tests": 273,
+  "regressions": {
+    "SDK3-RPC-001": {
+      "state": "RESOLVED",
+      "fix": "ddfc1a5e02fd8e48111c8f257ecbec67f2ad931c",
+      "current_tests": "test_client.py; test_transport.py; source and installed runs"
+    },
+    "SDK3-NET-002": {
+      "state": "RESOLVED",
+      "fix": "f7dfd46",
+      "current_tests": "test_network.py; test_signet_identity.py; source and installed runs"
+    }
+  },
+  "new_preacceptance_findings": [
+    {
+      "id": "SDK4-17-REORG-001",
+      "severity": "HIGH",
+      "status": "RESOLVED_BEFORE_ACCEPTANCE",
+      "affected": "Uncommitted normalized history implementation only; no accepted SDK4 subphase version",
+      "root_cause": "Reorganization revisit originally selected only disconnected transaction blocks, missing confirmation threshold loss for transactions whose blocks remain active",
+      "correction": "Durable reorg revisit includes settlement-tier and101-coinbase threshold window plus disconnected blocks; incomplete revisit holds readiness",
+      "evidence": "SDK4_17_NORMALIZED_LIVE_QUALIFICATION.json actual23/24/25 and loss/recovery;270 source+270 installed tests",
+      "commit": "28e444db84ee3d9642d846a65d9a0d38c1a74709"
+    },
+    {
+      "id": "SDK4-17-RECEIPT-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED_BEFORE_ACCEPTANCE",
+      "root_cause": "Receipt-only updates were not included in source-contribution dirty trigger",
+      "correction": "Schema17 versioned trigger includes receipt changes and safely rebuilds extended totals",
+      "evidence": "test_exchange_history.py migration; test_exchange_internal_accounting.py; source/wheel270",
+      "commit": "28e444db84ee3d9642d846a65d9a0d38c1a74709"
+    },
+    {
+      "id": "SDK4-17-REORG-PAGE-002",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "evidence": "SDK4_17_REORG_PAGINATION_FINDING.json",
+      "commit": "bd5c642d135e04f8d91d21ed0a3d67f0ae4a305d"
+    }
+  ],
+  "remaining": {
+    "SDK3-BUILD-001": "MEDIUM MITIGATED_OPEN_RESTRICTED_BUILD; setuptools84.2.1 unchanged; exact52-file wheel, explicit packages/data, offline pins/provenance; no sdist/public distribution approval",
+    "SDK4-HISTORY-001": "MEDIUM DEFERRED_OWNER_APPROVED_CORE_RPC_LIMITATION until whole SDK complete; SDK bounded resources, complete/fail-closed reconciliation mandatory; no unrestricted production scalability",
+    "CORE_WALLET_MATURITY_POLICY": "DEFERRED; preserve100 consensus next candidate vs101 normal wallet selection; joint audit after future Core change",
+    "SDK4-STORAGE-001": "QUALIFIED_PENDING_ACCEPTANCE_SYNC; complete closure matrix and current source/wheel273 evidence recorded"
+  },
+  "dependency_review": {
+    "mandatory_runtime_dependencies": 0,
+    "qualified_pins": 7,
+    "record_files": 494,
+    "license_digests": 21,
+    "evidence": "SDK4_17_NORMALIZED_PACKAGE_QUALIFICATION.json",
+    "automatic_upgrade": false
+  },
+  "upstream_review": {
+    "date": "2026-12-17",
+    "candidate_5375": "https://github.com/pypa/setuptools/pull/5375",
+    "candidate_5398": "https://github.com/pypa/setuptools/pull/5398",
+    "observed": "Both upstream proposals open at review.5398 proposes changes for both affected matching paths; not a verified released/qualified SDK builder fix.",
+    "qualification": "Separate approved builder change, exact provenance/pins/license review, normalize matching-path regression tests for both affected paths, complete source/wheel regression, exact artifact-content review and separate source-distribution qualification. No builder change during this review."
+  }
+}

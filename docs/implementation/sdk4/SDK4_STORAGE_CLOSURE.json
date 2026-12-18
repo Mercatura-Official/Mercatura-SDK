@@ -1,0 +1,127 @@
+{
+  "finding": "SDK4-STORAGE-001",
+  "status": "QUALIFIED_PENDING_ACCEPTANCE_SYNC",
+  "owner_core_resource_disposition": "SDK4-HISTORY-001 deferred until entire SDK completion; SDK bounds/completeness/fail-closed unchanged",
+  "requirements": {
+    "A": {
+      "status": "VERIFIED",
+      "evidence": "SDK4_STORAGE_AUDIT.md",
+      "disposition": "All lifetime/control/active-operation guards and dependent paths audited; normalized history, bounded settlement/source/Core identity audit replace routine materialization."
+    },
+    "B": {
+      "status": "VERIFIED",
+      "evidence": "docs/exchange/STORAGE.md",
+      "disposition": "No default lifetime financial/address/event/journal row or byte ceiling. Optional operator quotas and bounded control-plane/active queues/metadata/transaction policies remain."
+    },
+    "C": {
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_NORMALIZED_CAPACITY_QUALIFICATION.json",
+      "disposition": "Indexed immutable keysets, ownership point lookup, script matching and dirty FIFO. Corrected affected-history composite seek;2048-row real-store VM regression and10000-row SQLite diagnostic."
+    },
+    "D": {
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_NORMALIZED_LIVE_QUALIFICATION.json",
+      "disposition": "Durable bootstrap/active/reorg/address/source/identity continuation, FIFO earlier-key updates, restart, revision/tip-fenced publication and exact full native balance/identity comparison; unfinished work cannot be READY."
+    },
+    "E": {
+      "status": "VERIFIED",
+      "evidence": "docs/exchange/STORAGE.md",
+      "disposition": "RETAIN_ALL permanent ownership, deposit/withdrawal/event/submission identities/evidence; transient applied queue deletion only. Export pages/backend contracts support future work; no archival/eviction backend implemented or approved."
+    },
+    "F": {
+      "status": "VERIFIED",
+      "evidence": "docs/exchange/STORAGE.md",
+      "disposition": "Transactional record counters, bytes/free capacity, quota utilization, durable queue backlog, latency/failures and configurable80/95% warnings/critical thresholds; controlled SQLITE_FULL/busy/rollback recovery qualified."
+    },
+    "G": {
+      "status": "VERIFIED",
+      "evidence": "sdk/python/src/mercatura/exchange/store.py",
+      "disposition": "Replaceable ExchangeStore/SubmissionJournal contracts and default SQLite; zero mandatory runtime dependencies, no additional backend or service."
+    },
+    "H": {
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_NORMALIZED_CAPACITY_QUALIFICATION.json",
+      "disposition": "Retain100k/250k/1m workflow foundation7,000,157-record proof and1,000,003-event replay/VACUUM. New100003-payment/600018-record normalized path measured separately; no fabricated live-Core throughput."
+    },
+    "I": {
+      "status": "VERIFIED",
+      "evidence": "sdk/python/tests/test_exchange_history.py",
+      "disposition": "Explicit schema17 migration from exact qualified prior definitions; legacy six-field source contributions preserve financial identities and rebuild extended categories via bounded continuation. Representative16 migration, process8->current rollback, FULL/error/restart preservation pass."
+    },
+    "J": {
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_FINAL_SOURCE_QUALIFICATION.json",
+      "disposition": "Preserve44a2deb byte correction and101012-byte confirmed evidence, independent Core weight/cost/full-byte fee accounting, restricted build and110 historical/Core integrity gates."
+    },
+    "K": {
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_FINAL_PACKAGE_QUALIFICATION.json",
+      "disposition": "Final accumulated source/wheel and financial regression, actual diff review, coherent commit and authoritative equality required before closure."
+    }
+  },
+  "former_limits": {
+    "operations": 100000,
+    "allocations": 100000,
+    "allocation_requests": 200000,
+    "deposits": 100000,
+    "financial_operations": 100000,
+    "shared_submission_journal": 100000,
+    "sqlite_pages": 262144,
+    "exchange_wallet_history_map": 4096
+  },
+  "replacements": "Optional operator-provisioned quotas/byte caps; default none for financial lifetime records. Indexed bounded pages/queues/cursors and native candidate subsets; generic SDK3 map unchanged and bypassed by exchange history foundation.",
+  "current_schemas": {
+    "exchange": 17,
+    "submission_journal": 3
+  },
+  "defaults": {
+    "page_size": 256,
+    "maximum_page_size": 4096,
+    "maximum_materialized": 4096,
+    "maximum_pending_events": 4096,
+    "maximum_batch_queue": 4096,
+    "maximum_database_bytes": null,
+    "minimum_free_bytes": 67108864,
+    "warning_used_percent": 80,
+    "critical_used_percent": 95,
+    "busy_timeout_ms": 5000,
+    "cache_kib": 8192
+  },
+  "capacity": {
+    "retained_foundation": "SDK4_STORAGE_CAPACITY_QUALIFICATION.json",
+    "retained_event_replay": "SDK4_STORAGE_REPLAY_QUALIFICATION.json",
+    "new_normalized": "SDK4_17_NORMALIZED_CAPACITY_QUALIFICATION.json",
+    "new_path_limit_of_demonstration": 100003,
+    "foundation_workflows_per_table": 1000000,
+    "foundation_linked_records": 7000157,
+    "event_deliveries": 1000003,
+    "scope": "Historical timings retained as measured, not projected as current-schema throughput. New path measured separately; no unlimited or live-Core throughput claim."
+  },
+  "financial_safety_evidence": [
+    "SDK4_17_NORMALIZED_LIVE_QUALIFICATION.json",
+    "SDK4_17_NATIVE_CANDIDATE_QUALIFICATION.json",
+    "SDK4_14_LIVE_RECOVERY_QUALIFICATION.json",
+    "SDK4_FINANCIAL_HOLD_QUALIFICATION.json",
+    "SDK4_JOURNAL_CAPACITY_QUALIFICATION.json",
+    "SDK4_17_FINAL_SOURCE_QUALIFICATION.json",
+    "SDK4_17_FINAL_PACKAGE_QUALIFICATION.json"
+  ],
+  "production_restrictions": [
+    "Core internal history-prefix/scan cost remains unbounded by SDK page limits; deploy only after workload-specific Core latency/memory/lock qualification",
+    "RETAIN_ALL; no eviction/archival or other backend implemented",
+    "Private local POSIX SQLite only; filesystem/hardware power-loss and other-platform production behavior not certified",
+    "Schema17 upgrade preservation/recovery qualified on representative databases; no fresh million-record17 migration downtime benchmark",
+    "Default financial readiness gates require maximum_page_size>=128; lower maxima only explicit matched bounded calls",
+    "Native candidate/input and active Core lock observations remain bounded1000; incomplete candidates are not whole-wallet balances",
+    "No production capacity beyond actual per-component evidence or unrestricted public/stable distribution approval"
+  ],
+  "implementation_commit": "28e444db84ee3d9642d846a65d9a0d38c1a74709",
+  "archive_disposition": "DEFERRED_NONESSENTIAL_WITH_RETAIN_ALL",
+  "additional_database_backends": "NOT_IMPLEMENTED",
+  "corrective_commit": "bd5c642d135e04f8d91d21ed0a3d67f0ae4a305d",
+  "synchronized_code_commits": [
+    "28e444db84ee3d9642d846a65d9a0d38c1a74709",
+    "bd5c642d135e04f8d91d21ed0a3d67f0ae4a305d"
+  ],
+  "final_source_and_installed_tests": 273
+}

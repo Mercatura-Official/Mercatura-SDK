@@ -94,7 +94,10 @@ and wallet readiness before financial decisions.
 
 Default retained ancestry is 2048 blocks, pending backlog 4096, retrieval 100 (maximum
 1000), payload 256 KiB and polling interval five seconds. Tracked wallet IDs are bounded
-at 4096. Deep forks, unavailable history and capacity limits require explicit recovery;
+at 4096 in the generic SDK3 poller. The [SDK4 exchange monitor](../exchange/DEPOSITS.md)
+uses normalized, paginated wallet history rather than that lifetime wallet-ID map;
+[Core RPC cost and deployment restrictions](../exchange/STORAGE.md) remain.
+Deep forks, unavailable history and capacity limits require explicit recovery;
 no records are silently dropped. Block disconnections descend, connections ascend,
 and threshold eligibility can be lost. The generic SDK3 event threshold is six,
 separate from maturity. The approved SDK4 exchange policy supersedes the old exchange

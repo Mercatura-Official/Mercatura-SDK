@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "live_core": true,
+  "synthetic_blocks": 2,
+  "strict_partial_inventory_rejected": true,
+  "candidate_incomplete_flag": true,
+  "standard_and_mercaweave_address_filter": true,
+  "complete_candidate_equals_strict_view": true,
+  "immature_not_spendable": true,
+  "elapsed_seconds": 3.990493526973296,
+  "owned_resources_cleaned": true
+}

@@ -16,6 +16,7 @@ endif()
 add_library(mercatura_objects OBJECT
   src/version.cpp
   src/abi.cpp
+  src/mldsa.cpp
   src/random.cpp
   src/memory.cpp
   src/memory_api.cpp
@@ -120,6 +121,11 @@ if(BUILD_TESTING)
     target_link_libraries(mca_random_test PRIVATE mercatura_static)
     target_link_options(mca_random_test PRIVATE "LINKER:--wrap=getrandom")
     add_test(NAME native_os_randomness COMMAND mca_random_test)
+    add_executable(mca_mldsa_test tests/mldsa.cpp)
+    target_include_directories(mca_mldsa_test PRIVATE third_party/core)
+    target_link_libraries(mca_mldsa_test PRIVATE mercatura_static)
+    target_link_options(mca_mldsa_test PRIVATE "LINKER:--wrap=getrandom")
+    add_test(NAME native_mldsa65 COMMAND mca_mldsa_test)
   endif()
   if(UNIX AND NOT APPLE)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)

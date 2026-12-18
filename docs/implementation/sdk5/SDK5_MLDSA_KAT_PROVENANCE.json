@@ -1,0 +1,11 @@
+{
+  "upstream_commit": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
+  "file": "test/test_vectors/expected_test_vectors.h",
+  "file_sha256": "5d7c07d24430a97d8b2c2439a9fb6d7d443262fc60c1a94caee4a4951917fcc1",
+  "projection": "MLDSA65 keypair/signature SHA256 digests; test_vector_rnd32; no new generated expected outputs",
+  "messages": {
+    "message": "This is a test message for ML-DSA digital signature algorithm!",
+    "context": "test_context_123"
+  },
+  "license": "MIT selection; test fixtures excluded from installed artifacts"
+}

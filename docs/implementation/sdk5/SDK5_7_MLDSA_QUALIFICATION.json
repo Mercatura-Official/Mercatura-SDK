@@ -1,0 +1,20 @@
+{
+  "subphase": "SDK5.7",
+  "debug_tests": 8,
+  "release_tests": 8,
+  "backend": "pinned mldsa-native v2.0.0 834a90d MLD_CONFIG_PARAMETER_SET=65 MLD_CONFIG_CORE_API_ONLY",
+  "known_answers": "upstream exact keypair and deterministic signature digests PASS; see SDK5_MLDSA_KAT_PROVENANCE.json",
+  "functional": [
+    "OS randomized keygen/sign",
+    "public extraction",
+    "invalid signature distinct7007",
+    "wrong length4001",
+    "255 context accepted256 rejected",
+    "empty message",
+    "changed context rejected",
+    "RNG failure unchanged output and no handle publication"
+  ],
+  "test_only": "fixed randomness supplied by private executable linker wrapper, not production interface",
+  "initial_fixture_failure": "context length15 corrected to actual strlen16; Debug and Release rerun PASS",
+  "not_claimed": "independent audit, production certification, Core parity (phase10 pending)"
+}

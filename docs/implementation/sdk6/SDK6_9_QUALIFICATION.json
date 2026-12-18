@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.9",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "focused_source_distinct_cases": 26,
+  "initial_installed_cases": 25,
+  "final_fresh_wheel_tests": 10,
+  "unchanged_installed_cases_reused": 16,
+  "qualified_installed_distinct_cases": 26,
+  "exact_wheel_entries": 69,
+  "qualified": [
+    "Deterministic largest-first/oldest-first and ordered explicit Standard PQ input plans",
+    "Exact rational marginal fees and final combined estimate rounding; no per-input rounding loss",
+    "Indexed bounded keyset pages, candidate/input/byte/fee budgets, no lifetime storage ceiling",
+    "Confirmed/maturity/unknown/reserved exclusions; global ambiguous-operation and synchronization holds",
+    "Explicit local reservation authorization; immutable operation intent/plan and one-time claims",
+    "Fresh Core UTXO/amount/script/maturity/height/tip proof and atomic revision/version/claim/generation checks",
+    "Concurrent independent wallet-handle exclusion, actual process exit and restart, explicit unsigned cancellation",
+    "Signed/ambiguous evidence prevents unsafe cancellation and reservation reuse",
+    "Explicit schema8->9 additive indexes; financial identities/accounting preserved"
+  ],
+  "live": "SDK6_9_LIVE_QUALIFICATION.json",
+  "baseline": "PASS frozen110, SDK3/4/5 snapshots139/215/410 and pinned Core source/binaries",
+  "reuse": "16 unchanged storage/migration installed cases reused after only selection.py andRECORD changed. Final10 selection cases retested in a fresh wheel. Prior cryptography/native/dependency and unchanged RPC/discovery evidence retained; no mining or capacity benchmarks.",
+  "live_reuse": "Live positive Core UTXO/reservation/restart path passed before final equivalent indexed selection path and stricter height/byte guards. Recorded101 confirmation and creation height satisfy final guards; focused source/installed tests qualify changed paths.",
+  "development_disposition": [
+    "SQLite optimizer selected a sorting plan: force reviewed indexes and use two disjoint ranges for mixed-direction keyset traversal",
+    "Added exact fractional marginal-cost regression to prevent rounding away useful tiny inputs"
+  ],
+  "restrictions": [
+    "Selection/reservation does not grant signing or broadcast authorization",
+    "Conservative bounded greedy plan is not a globally optimal selection or whole-wallet solvency proof",
+    "Public plan base size is caller-provided; final resource/fee/recipient verification belongs to later controllers",
+    "Watch-only plans do not grant private spending; independently signed/exported PSBT reservation gates remainSDK6.13",
+    "Permanent operation/evidence retention; no general archival service or unrestricted throughput claim",
+    "All inherited four maintenance/restricted-build/deployment restrictions retained"
+  ],
+  "final_artifact_content_changes": [
+    "mercatura/wallet/selection.py",
+    "mercatura_sdk-1.0.0.dev0.dist-info/RECORD"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk6-9-source.log": "963fbb3432b1657ec23697024a3d32b38528749530aa950ac364f128f15e6d3f",
+    "/tmp/sdk6-9-final-selection.log": "61f81e715da41c2cbd33c3900f747adfbe21d3f653492a075adb197400337568",
+    "/tmp/sdk6-9-final-guards.log": "8b862ef8e4b03d6672f8d8dd984ccfcad61e7d43eba2d0f2fb27dc72beba055a",
+    "/tmp/sdk6-9-live.log": "4ad85d9876198508e23190a045bea4659c0fac0e31294365dfdfc5b385c88e5b",
+    "/tmp/sdk6-9-wheel.log": "446be89bb754ec7097183faea58cea43e7fe22ffeda45e734e2ecdab3bb25469",
+    "/tmp/sdk6-9-final-wheel.log": "99e206af75797adf052467cd1b0338d66294fefee02aa13c216cbd375655a844",
+    "/tmp/sdk6-9-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5"
+  }
+}

@@ -239,22 +239,25 @@
       "id": "SDK6.9",
       "title": "Coin selection and reservations",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.9.1",
           "requirement": "Deterministic/explicit/fee-aware selection and eligibility",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_9_QUALIFICATION.json"
         },
         {
           "id": "SDK6.9.2",
           "requirement": "Durable concurrency-safe reservations, safe cancellation/restart/reconciliation",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_9_QUALIFICATION.json"
         },
         {
           "id": "SDK6.9.3",
           "requirement": "Unresolved submission holds never expire to nonexecution; SDK7 group extension",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_9_QUALIFICATION.json"
         }
       ]
     },
@@ -486,8 +489,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 43,
-  "revised_overall_sdk_percent": 55.16,
+  "accepted_sdk6_percent": 49,
+  "revised_overall_sdk_percent": 55.88,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

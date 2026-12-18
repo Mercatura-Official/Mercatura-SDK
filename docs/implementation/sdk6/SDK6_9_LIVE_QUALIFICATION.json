@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "schema_before": 8,
+  "schema_after": 9,
+  "retained_output_count": 101,
+  "selected_inputs": 1,
+  "estimated_fee_units": 6,
+  "estimated_signed_size": 5407,
+  "available_before": 2378234,
+  "available_after": 2378234,
+  "reservation_durable_across_restart": true,
+  "explicit_unsigned_cancellation": true,
+  "core_wallets_created": 0,
+  "blocks_mined": 0,
+  "transactions_broadcast": 0,
+  "seconds": 3.542,
+  "owned_node_state": "STOPPED"
+}

@@ -18,7 +18,7 @@ from .checkpoint_integrity import record as record_cursor_integrity
 from .independent import WalletIdentity,WalletKind,WalletSession
 
 APPLICATION_ID=0x4d435750
-SCHEMA_VERSION=8
+SCHEMA_VERSION=9
 SCHEMA=(
     'CREATE TABLE wallet_identity (singleton INTEGER PRIMARY KEY CHECK(singleton=1),id TEXT NOT NULL UNIQUE CHECK(length(id)=36),payload TEXT NOT NULL CHECK(length(payload)<=4096))',
     "CREATE TRIGGER immutable_identity_update BEFORE UPDATE ON wallet_identity BEGIN SELECT RAISE(ABORT,'immutable wallet identity'); END",
@@ -61,6 +61,9 @@ SCHEMA_V6=SCHEMA
 SCHEMA=SCHEMA+SYNC_SCHEMA_V7
 SCHEMA_V7=SCHEMA
 SCHEMA=SCHEMA+('CREATE INDEX signed_evidence_transaction ON wallet_signed_evidence(txid,operation_sequence)',)
+SCHEMA_V8=SCHEMA
+SCHEMA=SCHEMA+("CREATE INDEX selection_largest ON wallet_outputs(amount DESC,sequence) WHERE state='CONFIRMED'",
+               "CREATE INDEX selection_oldest ON wallet_outputs(height,sequence) WHERE state='CONFIRMED'",)
 
 
 
@@ -155,8 +158,8 @@ class WalletDatabase:
                     db.execute("INSERT INTO wallet_checkpoints VALUES('__sdk6_bootstrap',?,1,0)",(bootstrap,))
                     db.execute('INSERT INTO wallet_identity VALUES(1,?,?)',(identity.wallet_id,_encode(identity)))
                     db.execute('PRAGMA application_id='+str(APPLICATION_ID));db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
-                elif version in (1,2,3,4,5,6,7) and application==APPLICATION_ID:
-                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3,4:SCHEMA_V4,5:SCHEMA_V5,6:SCHEMA_V6,7:SCHEMA_V7}[version]
+                elif version in (1,2,3,4,5,6,7,8) and application==APPLICATION_ID:
+                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3,4:SCHEMA_V4,5:SCHEMA_V5,6:SCHEMA_V6,7:SCHEMA_V7,8:SCHEMA_V8}[version]
                     old=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 256"))
                     if old!={_schema_name(statement):statement for statement in expected}:raise CompatibilityError(5009)
                     self._space()

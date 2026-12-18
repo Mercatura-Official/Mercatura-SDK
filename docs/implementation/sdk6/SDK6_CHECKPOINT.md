@@ -1,5 +1,31 @@
 # Current SDK6 continuation checkpoint
 
+SDK6.1-8 accepted/synchronizedcc9214e6d1c85f583956156f079131ce89cebdf6.
+SDK6.9 locally qualified pending this coherent commit/push. After authoritative
+synchronization accept49% SDK6 /55.88% overall. Current schema9 adds two selection
+indexes; retained schema8 financial identities and101 synthetic outputs verified.
+26 distinct focused source and26 installed cases (final10 selection cases on fresh
+69-entry wheel plus16 unchanged storage/migration cases reused)PASS. Live Core
+selection/101 maturity/reservation restart/unsigned cancellationPASS; no mining,
+signing or broadcast. Two independent wallet handles and killed-process reservation
+recovery covered. Frozen110/snapshots139/215/410/pinned CorePASS.
+NEXT SDK6.10 independent ordered transaction containers/strict local decoding,
+recipient-index mapping, change and separate bytes/weight/verification limits;
+then11 exact fees/change,12 native Standard PQ signing/Core acceptance,13 PSBT,
+14 submission recovery,15 backup/Core portable records,16 docs,17/18 integration/audit.
+Approved reservation is not signing/broadcast authorization; immutable financial
+intent must be checked by later controllers. Preserve one-time claims, durable
+evidence, global holds, and no ambiguous retries/recreation or reservation expiry.
+Owned reusable Core fixture path in SDK6_8_FIXTURE_PREPARATION.json remainsSTOPPED;
+synthetic funds retained. Native build/sdk6-wallet-install, oraclebuild/sdk6-debug.
+No active qualification process. No large storage rerun. Continue through18
+autonomously; stop for owner acceptance beforeSDK7. No Core edits/new dependencies,
+GitHub, releases or tags. Argon2 salt32/private dependency namespaces retained.
+
+## Previous checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 SDK6.1-7 synchronized794decf989cf3125401d5dd316c3799922d40d56.
 SDK6.8 locally qualified pending this coherent commit/push. Accept43% SDK6 and
 55.16% overall only after authoritative origin/main matches this commit.

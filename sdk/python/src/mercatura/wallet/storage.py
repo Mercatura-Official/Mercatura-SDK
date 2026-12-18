@@ -218,14 +218,16 @@ class WalletStateStore:
             self._audit(db,'OPERATION_CLAIMED',{},row[0])
             return claim
 
-    def _reserve_inputs(self,operation,outputs,*,generation,claim=None):
+    def _reserve_inputs(self,operation,outputs,*,generation,claim=None,expected_sync_revision=None):
         if type(outputs) is not tuple or not 1<=len(outputs)<=self.database.storage_policy.mutation_batch or any(type(o) is not StoredOutput for o in outputs):raise ValidationError(4001)
         if len({o.sequence for o in outputs})!=len(outputs):raise FinancialSafetyError(8005)
         operation_id(operation)
+        if expected_sync_revision is not None:coordinate(expected_sync_revision,I64-1)
         with self.database._atomic() as db:
             if db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()!=(generation,):raise WalletError(6004)
             sync=db.execute('SELECT state,height FROM wallet_sync WHERE singleton=1').fetchone()
             if sync is None or sync[0]!='READY' or db.execute("SELECT 1 FROM wallet_operations WHERE state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION') LIMIT 1").fetchone():raise WalletError(6007)
+            if expected_sync_revision is not None and db.execute('SELECT revision FROM wallet_sync WHERE singleton=1').fetchone()!=(expected_sync_revision,):raise WalletError(6011)
             op=self._operation(db.execute('SELECT '+_OPERATION_COLUMNS+' FROM wallet_operations WHERE operation=?',(operation,)).fetchone())
             if op is None or op.state!='APPROVED' or op.claim is not None and op.claim!=claim:raise WalletError(6011)
             for output in outputs:

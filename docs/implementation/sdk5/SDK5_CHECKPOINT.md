@@ -41,3 +41,12 @@ static/symlinks. Placeholder install removed; source/runtime core not modified.
 Gate frozen/source/Core/PriorSDK4 snapshot PASS. Build qualificationJSON saved.
 Next commit/push3; accept17% SDK5/41.7% overall, then4 reviewedC ABI.
 SDK5_ABI_REVIEW.md is a parked next-phase review draft, exclude from3 commit.
+
+SDK5.3 accepted/synchronized7896340;17% SDK5/41.7% overall. SDK5.4 reviewed
+development C ABI1.0 implemented with34 exactCexports, opaque handles, fixed-width
+status/caps, explicit buffers/ownership/consent, no mutable network/wallet, guarded
+exception translation. Debug5 andRelease5 native tests PASS, exactsymbol inventory
+PASS and gate110/Core/SDK4GitSnapshot215PASS. Current crypto capability bits0;
+unimplemented operations5004, not crypto qualification. HistoricalABI/spec unchanged.
+Next commit/push4, accept25% SDK5/42.5% overall; implement5 securememory/handles,
+6 OSrandomness,7 MLDSA. No active test/Core/background job.

@@ -1,0 +1,27 @@
+{
+  "status": "QUALIFIED_PENDING_SYNC",
+  "abi": "1.0",
+  "public_c_header": "native/include/mercatura/mercatura.h",
+  "reviewed_functions": 34,
+  "review": "SDK5_ABI_REVIEW.md",
+  "review_status": "REVIEWED_DEVELOPMENT_ABI",
+  "native_tests": {
+    "debug": 5,
+    "release": 5,
+    "failures": 0,
+    "skipped": 0
+  },
+  "coverage": [
+    "C consumer",
+    "C++ widths/noexcept/opaque contracts",
+    "exact34 production symbols",
+    "bad_alloc9007/unknown9009/stable7002 exception translation without sensitive text",
+    "build version"
+  ],
+  "visibility": "ELF version script plus hidden C/C++ internals",
+  "staging": "Capabilities0; all unimplemented crypto return5004, never fake success. Handle lifecycle/RNG/crypto qualification follows5.5\u201312.",
+  "production_test_signing_exports": false,
+  "header_sha256": "487bdccc70ac8e67c7c53adf10c04df3b4bf334187379dfee50c4329b9a9c340",
+  "baseline_integrity": "PASS110 frozen/Core and215-file accepted SDK4 Git snapshot",
+  "core_unchanged": true
+}

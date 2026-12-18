@@ -77,59 +77,64 @@
       "id": "SDK5.3",
       "title": "Native build system",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK5.3.1",
           "requirement": "CMake; C++20 internals; C-compatible header",
-          "status": "VERIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK5_3_BUILD_QUALIFICATION.json"
         },
         {
           "id": "SDK5.3.2",
           "requirement": "Shared/static libmercatura, development/release configs",
-          "status": "VERIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK5_3_BUILD_QUALIFICATION.json"
         },
         {
           "id": "SDK5.3.3",
           "requirement": "Compiler warnings, sanitizer controls, visibility, native tests",
-          "status": "VERIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK5_3_BUILD_QUALIFICATION.json"
         },
         {
           "id": "SDK5.3.4",
           "requirement": "Installation/artifact inventory; mandatory Linux x86-64 only, planned portability distinguished",
-          "status": "VERIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK5_3_BUILD_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "789634062ead5f629ab47027c7a8337c72d201ca"
     },
     {
       "id": "SDK5.4",
       "title": "Versioned C ABI",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNC",
       "requirements": [
         {
           "id": "SDK5.4.1",
           "requirement": "Review exact signatures before freezing; ABI1.0, mca_ prefix, mercatura::sdk internals",
-          "status": "PENDING"
+          "status": "VERIFIED",
+          "evidence": "SDK5_4_ABI_QUALIFICATION.json"
         },
         {
           "id": "SDK5.4.2",
           "requirement": "Version/capability discovery; fixed-width types, explicit lengths/capacities",
-          "status": "PENDING"
+          "status": "VERIFIED",
+          "evidence": "SDK5_4_ABI_QUALIFICATION.json"
         },
         {
           "id": "SDK5.4.3",
           "requirement": "Ownership, opaque handles/lifetimes, thread safety and stable registry errors",
-          "status": "PENDING"
+          "status": "VERIFIED",
+          "evidence": "SDK5_4_ABI_QUALIFICATION.json"
         },
         {
           "id": "SDK5.4.4",
           "requirement": "No exceptions or C++ layouts cross C boundary; C/C++ consumers and ABI audit",
-          "status": "PENDING"
+          "status": "VERIFIED",
+          "evidence": "SDK5_4_ABI_QUALIFICATION.json"
         }
       ]
     },
@@ -399,8 +404,8 @@
       ]
     }
   ],
-  "accepted_sdk5_percent": 10,
-  "revised_overall_sdk_percent": 41,
+  "accepted_sdk5_percent": 17,
+  "revised_overall_sdk_percent": 41.7,
   "progress_formula": "40+0.10*acceptedSDK5percent",
   "scope_exclusions": [
     "Independent wallet/transaction authorization workflows",

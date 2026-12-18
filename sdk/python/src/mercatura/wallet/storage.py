@@ -154,20 +154,23 @@ class WalletStateStore:
         if type(observation) is not OutputObservation:raise ValidationError(4001)
         if expected_version is not None:coordinate(expected_version,I64-1)
         v=observation
-        with self.database._atomic() as db:
-            old=self._output(db.execute('SELECT '+_OUTPUT_COLUMNS+' FROM wallet_outputs WHERE txid=? AND vout=?',(v.outpoint.txid,v.outpoint.index)).fetchone())
-            if old is None:
-                if expected_version is not None:raise WalletError(6011)
-                db.execute('INSERT INTO wallet_outputs(txid,vout,amount,address_sequence,state,height,block_hash,coinbase,spending_txid,version) VALUES(?,?,?,?,?,?,?,?,?,0)',(v.outpoint.txid,v.outpoint.index,v.amount.units,v.address_sequence,v.state,v.height,v.block_hash,int(v.coinbase),v.spending_txid))
-            else:
-                if (old.observation.outpoint,old.observation.amount,old.observation.address_sequence,old.observation.coinbase)!=(v.outpoint,v.amount,v.address_sequence,v.coinbase):raise WalletError(6011)
-                if old.observation==v:return old
-                if expected_version is None or old.version!=expected_version:raise WalletError(6011)
-                db.execute('UPDATE wallet_outputs SET state=?,height=?,block_hash=?,spending_txid=?,version=version+1 WHERE sequence=? AND version=?',(v.state,v.height,v.block_hash,v.spending_txid,old.sequence,expected_version))
-            new=self._output(db.execute('SELECT '+_OUTPUT_COLUMNS+' FROM wallet_outputs WHERE txid=? AND vout=?',(v.outpoint.txid,v.outpoint.index)).fetchone())
-            db.execute("UPDATE wallet_sync SET state=CASE WHEN state='READY' THEN 'SCANNING' ELSE state END,revision=revision+1 WHERE singleton=1")
-            self._audit(db,'OUTPUT_OBSERVED',dict(txid=v.outpoint.txid,vout=v.outpoint.index,version=new.version,state=v.state,height=v.height,block_hash=v.block_hash,spending_txid=v.spending_txid))
-            return new
+        with self.database._atomic() as db:return self._observe_output_sql(db,observation,expected_version=expected_version)
+
+    def _observe_output_sql(self,db,observation,*,expected_version=None):
+        v=observation
+        old=self._output(db.execute('SELECT '+_OUTPUT_COLUMNS+' FROM wallet_outputs WHERE txid=? AND vout=?',(v.outpoint.txid,v.outpoint.index)).fetchone())
+        if old is None:
+            if expected_version is not None:raise WalletError(6011)
+            db.execute('INSERT INTO wallet_outputs(txid,vout,amount,address_sequence,state,height,block_hash,coinbase,spending_txid,version) VALUES(?,?,?,?,?,?,?,?,?,0)',(v.outpoint.txid,v.outpoint.index,v.amount.units,v.address_sequence,v.state,v.height,v.block_hash,int(v.coinbase),v.spending_txid))
+        else:
+            if (old.observation.outpoint,old.observation.amount,old.observation.address_sequence,old.observation.coinbase)!=(v.outpoint,v.amount,v.address_sequence,v.coinbase):raise WalletError(6011)
+            if old.observation==v:return old
+            if expected_version is None or old.version!=expected_version:raise WalletError(6011)
+            db.execute('UPDATE wallet_outputs SET state=?,height=?,block_hash=?,spending_txid=?,version=version+1 WHERE sequence=? AND version=?',(v.state,v.height,v.block_hash,v.spending_txid,old.sequence,expected_version))
+        new=self._output(db.execute('SELECT '+_OUTPUT_COLUMNS+' FROM wallet_outputs WHERE txid=? AND vout=?',(v.outpoint.txid,v.outpoint.index)).fetchone())
+        db.execute("UPDATE wallet_sync SET state=CASE WHEN state='READY' THEN 'SCANNING' ELSE state END,revision=revision+1 WHERE singleton=1")
+        self._audit(db,'OUTPUT_OBSERVED',dict(txid=v.outpoint.txid,vout=v.outpoint.index,version=new.version,state=v.state,height=v.height,block_hash=v.block_hash,spending_txid=v.spending_txid))
+        return new
 
     def output(self,outpoint):
         if type(outpoint) is not OutPoint:raise ValidationError(4001)
@@ -270,19 +273,22 @@ class WalletStateStore:
         if fee is not None and type(fee) is not Amount:raise ValidationError(4001)
         if expected_version is not None:coordinate(expected_version,I64-1)
         values=(state,height,block_hash,None if fee is None else fee.units)
-        with self.database._atomic() as db:
-            prior=db.execute('SELECT sequence,state,height,block_hash,fee,version FROM wallet_history WHERE txid=?',(txid,)).fetchone()
-            if prior:
-                if prior[1:5]==values:return prior[0],prior[5]
-                if prior[5]!=expected_version:raise WalletError(6011)
-                db.execute('UPDATE wallet_history SET state=?,height=?,block_hash=?,fee=?,version=version+1 WHERE sequence=?',(*values,prior[0]))
-            else:
-                if expected_version is not None:raise WalletError(6011)
-                db.execute('INSERT INTO wallet_history(txid,state,height,block_hash,fee,version) VALUES(?,?,?,?,?,0)',(txid,*values))
-            db.execute("UPDATE wallet_sync SET state=CASE WHEN state='READY' THEN 'SCANNING' ELSE state END,revision=revision+1 WHERE singleton=1")
-            record=db.execute('SELECT sequence,version FROM wallet_history WHERE txid=?',(txid,)).fetchone()
-            self._audit(db,'TRANSACTION_OBSERVED',dict(txid=txid,state=state,height=height,block_hash=block_hash,fee=None if fee is None else fee.units,version=record[1]))
-            return record
+        with self.database._atomic() as db:return self._observe_transaction_sql(db,txid,state,height=height,block_hash=block_hash,fee=fee,expected_version=expected_version)
+
+    def _observe_transaction_sql(self,db,txid,state,*,height=None,block_hash=None,fee=None,expected_version=None):
+        values=(state,height,block_hash,None if fee is None else fee.units)
+        prior=db.execute('SELECT sequence,state,height,block_hash,fee,version FROM wallet_history WHERE txid=?',(txid,)).fetchone()
+        if prior:
+            if prior[1:5]==values:return prior[0],prior[5]
+            if prior[5]!=expected_version:raise WalletError(6011)
+            db.execute('UPDATE wallet_history SET state=?,height=?,block_hash=?,fee=?,version=version+1 WHERE sequence=?',(*values,prior[0]))
+        else:
+            if expected_version is not None:raise WalletError(6011)
+            db.execute('INSERT INTO wallet_history(txid,state,height,block_hash,fee,version) VALUES(?,?,?,?,?,0)',(txid,*values))
+        db.execute("UPDATE wallet_sync SET state=CASE WHEN state='READY' THEN 'SCANNING' ELSE state END,revision=revision+1 WHERE singleton=1")
+        record=db.execute('SELECT sequence,version FROM wallet_history WHERE txid=?',(txid,)).fetchone()
+        self._audit(db,'TRANSACTION_OBSERVED',dict(txid=txid,state=state,height=height,block_hash=block_hash,fee=None if fee is None else fee.units,version=record[1]))
+        return record
 
     def history_page(self,*,after=0,limit=None):
         limit=self._page(after,limit)

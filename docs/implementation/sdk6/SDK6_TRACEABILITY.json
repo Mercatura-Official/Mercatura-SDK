@@ -186,33 +186,34 @@
       "id": "SDK6.7",
       "title": "Blockchain data interfaces",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.7.1",
           "requirement": "Replaceable Core-backed data provider, no private material",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_7_QUALIFICATION.json"
         },
         {
           "id": "SDK6.7.2",
           "requirement": "Network/genesis/synchronization readiness; unavailable vs absent",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_7_QUALIFICATION.json"
         },
         {
           "id": "SDK6.7.3",
           "requirement": "Bounded resumable sync; trust/privacy limits",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_7_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "9cdbe30ce65e0fdad46f1583267edb505de801b2"
     },
     {
       "id": "SDK6.8",
       "title": "UTXO discovery and balances",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "requirements": [
         {
           "id": "SDK6.8.1",
@@ -482,8 +483,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 32,
-  "revised_overall_sdk_percent": 53.84,
+  "accepted_sdk6_percent": 37,
+  "revised_overall_sdk_percent": 54.44,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

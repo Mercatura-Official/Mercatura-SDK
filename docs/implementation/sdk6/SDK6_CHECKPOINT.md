@@ -1,5 +1,25 @@
 # Current SDK6 continuation checkpoint
 
+Accepted phases1-7 synchronized9cdbe30ce65e0fdad46f1583267edb505de801b2.
+SDK6 accepted37%, revised overall54.44%. SDK6.8 IN_PROGRESS, not accepted.
+This partial checkpoint extracts transaction-local output/history helpers while
+preserving qualified public storage transactions; focused storage15PASS43.293s.
+No wallet discovery controller, balance completeness or new financial readiness is
+accepted. Fresh-wheel/integrated8 gates remain OPEN; don't count this correction as
+numbered progress. SeeSDK6_8_SYNC_IN_PROGRESS.md for exact remaining requirements.
+NEXT implement bounded atomic chain-event/cursor batches, reorg anchors, discovery
+horizons, durable mempool work, exact paginated balances and mature101 eligibility;
+prepare one owned cached isolated Core chain for maturity/signing reuse if worthwhile.
+All native/Core/frozen baselines remain unchanged. Existing7 evidence valid.
+ContinueSDK6.8-18 autonomously; stop for final owner acceptance beforeSDK7.
+Current native:build/sdk6-wallet-install; Core oracle:build/sdk6-debug/mca_core_parity.
+No running node/background qualification job. Storage helper test log:
+/tmp/sdk6-8-storage-helper-tests.log. Other completed results retained in earlier records.
+
+## Prior checkpoint chronology (superseded where inconsistent)
+
+# Current SDK6 continuation checkpoint
+
 Accepted synchronized phases1-6:latest6f6a9b5da04a80801a64cb0ec02c1bafbecbdc35.
 Accepted SDK6 32%, overall53.84%. SDK6.7 locally qualified pending this commit/push.
 SDK6.7:8 provider+27 adjacent source cases,12 isolated-wheel tests/63 exact files;

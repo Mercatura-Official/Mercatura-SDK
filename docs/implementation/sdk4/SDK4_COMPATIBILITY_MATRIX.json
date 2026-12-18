@@ -8,7 +8,7 @@
   "python_minimum": "3.10",
   "qualified_environment": "Linux CPython 3.10.12; private POSIX SQLite storage",
   "runtime_dependencies": [],
-  "qualification_scope": "Current completed SDK4 subphases and accepted SDK3 baseline; no unrestricted production or public distribution approval",
+  "qualification_scope": "All18 SDK4 subphases technically accepted against pinned Core1.0.4 and accepted SDK3 baseline; no unrestricted production or public distribution approval",
   "current_features": [
     {
       "feature": "Standard PQ and MercaWeave RPC-backed wallet/address/deposit/single withdrawal lifecycle",
@@ -161,7 +161,7 @@
     "unrestricted_production_scalability": false,
     "future": "Core correction only after whole SDK completion, then SDK integration and joint compatibility qualification"
   },
-  "current_sdk4_stage": "SDK4.18_QUALIFIED_PENDING_SYNC",
+  "current_sdk4_stage": "SDK4.18_ACCEPTED",
   "qualified_current_wheel_inventory": 52,
   "current_wheel_evidence": "SDK4_18_PACKAGE_QUALIFICATION.json",
   "current_source_and_installed_test_evidence": "SDK4_17_FINAL_SOURCE_QUALIFICATION.json; SDK4_17_FINAL_PACKAGE_QUALIFICATION.json",

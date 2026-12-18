@@ -275,14 +275,16 @@
       "id": "SDK4.18",
       "title": "Final audit and completion",
       "weight": 2,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
       "evidence": [
         "SDK4_18_FINAL_AUDIT.json",
         "SDK4_18_QUALIFICATION.json",
         "SDK4_COMPLETION_REPORT.md",
         "SDK4_IMPLEMENTATION_INVENTORY.json"
-      ]
+      ],
+      "commit": "6106623076d89cd21aae39f24dbbe5ffc4e5d3a5",
+      "qualification_commit": "6106623076d89cd21aae39f24dbbe5ffc4e5d3a5"
     }
   ],
   "requirements": [
@@ -3114,85 +3116,85 @@
     {
       "id": "SDK4.18.A",
       "source_line": 967,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.B",
       "source_line": 969,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.C",
       "source_line": 971,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.D",
       "source_line": 973,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.E",
       "source_line": 975,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.F",
       "source_line": 977,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.G",
       "source_line": 979,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.H",
       "source_line": 981,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.I",
       "source_line": 983,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.J",
       "source_line": 985,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.K",
       "source_line": 987,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.L",
       "source_line": 989,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.M",
       "source_line": 991,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.N",
       "source_line": 993,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_18_QUALIFICATION.json"
     }
   ],
@@ -3509,5 +3511,13 @@
     "root_and_package_readme": "updated and locally linked",
     "role_sections": "SDK4_18_FINAL_AUDIT.json documentation inventory; SDK4_16_QUALIFICATION.json editorial role mappings",
     "future_roles_and_languages": "Maintained owner policy remains mandatory; no later SDK implementation"
+  },
+  "completion": {
+    "sdk4_percent": 100,
+    "original_overall_percent": 33,
+    "provisional_revised_overall_percent": 40,
+    "owner_acceptance": "PENDING_FINAL_REVIEW",
+    "sdk5": "NOT_STARTED",
+    "qualification_commit": "6106623076d89cd21aae39f24dbbe5ffc4e5d3a5"
   }
 }

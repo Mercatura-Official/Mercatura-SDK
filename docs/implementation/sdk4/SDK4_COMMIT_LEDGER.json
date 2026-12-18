@@ -1,6 +1,6 @@
 {
-  "scope": "All versioned work since accepted SDK3 through synchronized SDK4.17 acceptance; SDK4.18 commits recorded in final receipt and Git history",
-  "through_commit": "9f690538b232e64e5f88bdca2d2c6e26fb80b336",
+  "scope": "All implementation/corrective work since accepted SDK3 through final SDK4 audit; completion receipt commit is identified by Git history for SDK4_18_ACCEPTANCE.json",
+  "through_commit": "6106623076d89cd21aae39f24dbbe5ffc4e5d3a5",
   "commits": [
     {
       "commit": "0178b76851657ea5985ef9cce20b76f8fdbc930f",
@@ -161,6 +161,10 @@
     {
       "commit": "9f690538b232e64e5f88bdca2d2c6e26fb80b336",
       "subject": "SDK4.17: record synchronized acceptance and resolved storage finding"
+    },
+    {
+      "commit": "6106623076d89cd21aae39f24dbbe5ffc4e5d3a5",
+      "subject": "SDK4.18: complete final compatibility, traceability and artifact audit"
     }
   ]
 }

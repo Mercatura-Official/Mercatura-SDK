@@ -1,7 +1,9 @@
 # SDK4 completion and owner acceptance report
 
-Technical qualification is complete locally; final acceptance requires the
-authoritative synchronization and receipt described in SDK4_18_QUALIFICATION.json.
+All eighteen SDK4 technical acceptance gates are complete. Final audit commit
+6106623076d89cd21aae39f24dbbe5ffc4e5d3a5 was pushed and verified against the
+authoritative repository with a clean tree. SDK4_18_ACCEPTANCE.json records the
+completion receipt; final project-owner acceptance remains pending.
 No unrestricted production release or SDK5 work is authorized.
 
 ## Numbered implementation and corrective commits
@@ -25,7 +27,7 @@ No unrestricted production release or SDK5 work is authorized.
 | SDK4.15 | Operational monitoring and security | 64df3ce47604fb187b7527ace86fe86cef25641c |
 | SDK4.16 | Exchange integration documentation | b83a197c781a4e625d10429f49a7d51612ea4e34 |
 | SDK4.17 | Integrated exchange qualification | 28e444db84ee3d9642d846a65d9a0d38c1a74709 |
-| SDK4.18 | Final audit and completion | SDK4.18 acceptance receipt |
+| SDK4.18 | Final audit and completion | 6106623076d89cd21aae39f24dbbe5ffc4e5d3a5 |
 
 SDK4.17 acceptance:9f690538b232e64e5f88bdca2d2c6e26fb80b336; qualification
 afd9c494de426bb8eccad9acc449b3b268cd4e91; normalized history/accounting28e444d;
@@ -195,7 +197,7 @@ exchange release. SDK4 implementation completion grants no unrestricted producti
 or stable/public release approval. SDK5 readiness is limited to separately
 authorized future work; SDK5, P2Pool and Core changes are not started.
 
-On verified final acceptance:SDK4 weighted completion100%; original overall33%;
+SDK4 weighted completion:100%; original overall:33%;
 provisional revised overall40%. Final authoritative HEAD/equality/clean-tree evidence
 is recorded by SDK4_18_ACCEPTANCE.json and the final execution response. STOP for
 project-owner acceptance.

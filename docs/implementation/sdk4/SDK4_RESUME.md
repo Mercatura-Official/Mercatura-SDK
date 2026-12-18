@@ -1,8 +1,8 @@
-# Resume SDK4
+# SDK4 completed — no automatic continuation
 
-Read SDK4_CHECKPOINT.md and current Git state. SDK4.17 accepted/synchronized;
-proceed SDK4.18 final audit only under latest owner authorization. Preserve all
-qualified source/wheel273, live Core, storage and historical evidence; no unnecessary
-large tests. Core RPC limitation deferred until whole SDK completion, no Core edit
-or weakened financial safety. Stop after SDK4.18 synchronized completion for owner
-acceptance. No SDK5/P2Pool.
+Read SDK4_CHECKPOINT.md, SDK4_COMPLETION_REPORT.md and SDK4_18_ACCEPTANCE.json.
+SDK4 technical completion100%; original overall33%, provisional revised40%.
+STOP for owner acceptance. No SDK5/P2Pool/Core maintenance/publication or unrelated
+implementation is authorized. Await an explicit new owner instruction. Preserve all
+source/wheel/live/capacity/historical evidence and outstanding restricted-build/Core
+compatibility deferrals.

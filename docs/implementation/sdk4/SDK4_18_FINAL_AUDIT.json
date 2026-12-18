@@ -3,7 +3,7 @@
   "lettered_requirements": 268,
   "subphases": 18,
   "storage_requirements": 11,
-  "sdk4_18_status": "QUALIFIED_PENDING_SYNC",
+  "sdk4_18_status": "ACCEPTED",
   "source_and_installed_tests": 273,
   "final_metadata_wheel_tests": 5,
   "byte_identical_sdk_files": 46,

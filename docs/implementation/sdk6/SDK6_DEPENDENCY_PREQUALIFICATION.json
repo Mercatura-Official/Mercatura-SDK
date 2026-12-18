@@ -1,0 +1,40 @@
+{
+  "status": "PRELIMINARY_PASS_NOT_ACCEPTED_NOT_VENDORED",
+  "scope": "Owner-approved SDK6.6 candidate prequalification; wallet-native integration/packaging/sanitizer qualification still mandatory",
+  "source_directory": "/tmp/mercatura-sdk6-dependency-review.u1XaV8",
+  "libsodium": {
+    "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+    "upstream_tests": 101,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "license": "ISC",
+    "license_sha256": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683"
+  },
+  "argon2": {
+    "commit": "62358ba2123abd17fccf2a108a301d4b52c01a7c",
+    "upstream_make_test": "PASS, portable ref backend OPTTARGET=none",
+    "license_selection": "Apache-2.0",
+    "license_sha256": "220f8736a89ff51c92ef3d497f413b48e6cf1df3d6278bc909c6308c78e1718e"
+  },
+  "specific_harness": "native/tests/sdk6/dependency_candidates.c PASS RFC9106 Argon2id vector, salt32 sensitivity at final byte, observed password/secret/workspace zeroing, allocator failure, AEAD roundtrip+48 tampered-byte rejections+wrong AAD/key",
+  "symbol_overlap": "16 unprefixed Sodium/Argon2 global symbols; temporary reference-backend compiler namespace map required; no Core/SDK5 collisions",
+  "namespace_header": "/tmp/mercatura-sdk6-dependency-review.u1XaV8/argon2-namespace.h",
+  "no_core_or_frozen_changes": true,
+  "remaining": [
+    "Sanitizer/native adapter and symbol exclusion qualification",
+    "Exact source subset/support files provenance manifest and license review",
+    "Authentication failure sensitive buffer cleanup at native wallet API boundary",
+    "Qualified resource profiles/envelope/AAD before private persistence",
+    "Packaging and compatibility qualification before acceptance"
+  ],
+  "advisory_review": {
+    "date": "2026-12-17",
+    "sources": [
+      "https://github.com/P-H-C/phc-winner-argon2/security/advisories",
+      "https://github.com/jedisct1/libsodium/security/advisories",
+      "https://raw.githubusercontent.com/jedisct1/libsodium/77e1ce5d6dee871c49ef211222ba18ef0c486bda/ChangeLog"
+    ],
+    "observed": "Neither upstream advisory page displays published advisories; not proof of absence. Pinned sodium changelog includes previous Ed25519 fix (outside approved usage) and AEAD speculative-access fencing; no downgrade to installed1.0.18. Further subset/API review remains required."
+  }
+}

@@ -6,45 +6,46 @@
       "id": "SDK6.1",
       "title": "Architecture and baseline audit",
       "weight": 3,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.1.1",
           "requirement": "Record SDK5 owner acceptance",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_1_QUALIFICATION.json"
         },
         {
           "id": "SDK6.1.2",
           "requirement": "Verify authoritative main synchronization and pinned Core integrity",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_1_QUALIFICATION.json"
         },
         {
           "id": "SDK6.1.3",
           "requirement": "Verify110 frozen hashes and preserve SDK3/4/5 snapshots",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_1_QUALIFICATION.json"
         },
         {
           "id": "SDK6.1.4",
           "requirement": "Inventory reuse and define cryptography/orchestration/storage/provider boundaries",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_1_QUALIFICATION.json"
         },
         {
           "id": "SDK6.1.5",
           "requirement": "Establish traceability acceptance criteria and durable checkpoints",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_1_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "f92faf2f95b2a86f2de4624b029906f382b44ff2"
     },
     {
       "id": "SDK6.2",
       "title": "Wallet types and lifecycle",
       "weight": 4,
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "requirements": [
         {
           "id": "SDK6.2.1",
@@ -457,8 +458,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 0,
-  "revised_overall_sdk_percent": 50,
+  "accepted_sdk6_percent": 3,
+  "revised_overall_sdk_percent": 50.36,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

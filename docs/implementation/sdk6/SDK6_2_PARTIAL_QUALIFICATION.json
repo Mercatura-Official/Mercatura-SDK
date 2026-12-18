@@ -1,0 +1,29 @@
+{
+  "subphase": "SDK6.2",
+  "status": "PARTIAL_IMPLEMENTATION_FOCUSED_TESTS_PASS_NOT_ACCEPTED",
+  "tests": 6,
+  "log_sha256": "484819fc6115ded4f95980c301dc1cb3bd42b75d97061c070633332d47142c79",
+  "implemented": [
+    "Immutable public UUID4/role/full network identity/root commitment",
+    "Ephemeral native-backed private/offline sessions and public watch/Core role descriptors",
+    "Successful native handle ownership transfer and cleanup; failed opens retain caller ownership",
+    "Cross-identity and network checks; watch-only rejects private resources",
+    "Concurrent close/idempotence and opaque/pickle-safe private state",
+    "All financial/derivation readiness remains fail-closed pending durable wallet and authorization gates"
+  ],
+  "not_claimed": [
+    "Durable wallet creation/opening or restart",
+    "Complete Core-backed adapter lifecycle qualification",
+    "Encrypted wallet lock/unlock",
+    "Address issuance or transaction signing/broadcast"
+  ],
+  "source_sha256": {
+    "sdk/python/src/mercatura/wallet/independent.py": "a5c2075ec785470533d5b96b15275d92e38cafcaeff8c195d02b51eea9115e75",
+    "sdk/python/tests/test_independent_lifecycle.py": "f8d8b2eebc016b0e06eba752a86682da20ee929493c698391cc4753a2b00d552"
+  },
+  "remaining": [
+    "Complete durable opening/identity records with SDK6.5 storage",
+    "Qualify actual capabilities and readiness across storage/native/Core adapters",
+    "Fresh wheel/content acceptance and adjacent regression before phase acceptance"
+  ]
+}

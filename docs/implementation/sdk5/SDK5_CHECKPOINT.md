@@ -15,3 +15,12 @@ SDK5.2 vendor/provenance/license/minimal required library code, manifests and te
 ABI signatures must be documented/reviewed before freeze; no routine owner approval
 needed for approved requirements. Preserve all security/financial/restricted-build
 controls and existing deferred Core matters. Source specs remain frozen.
+
+SDK5.1 synchronized/accepted atb969f66;4% SDK5,40.4% revised overall. SDK5.2
+source/provenance/license audit complete pending commit/push.110 exact upstream/
+Core library files imported, two CC-BY documentation files excluded, full upstream
+LICENSE retained withMIT selection.15 CoreMIT primitives/support/wrapper files
+copied; SHA3_256/512 unused methods/declarations removed as recorded, retained
+KeccakF/SHA3_384 byte-identical. GatePASS source/manifests/snapshots/baselines/Core.
+No Core modification or runtime dependency installation. Next commit/push2, accept
+10% SDK5/41% overall, then3 native CMake portable shared/static/debug/release/tests.

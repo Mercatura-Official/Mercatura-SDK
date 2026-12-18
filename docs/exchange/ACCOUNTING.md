@@ -102,3 +102,20 @@ missing local completion as proof of complete accounting or remote non-execution
 See [MercaWeave](../../specifications/SDK_MERCAWEAVE_SPECIFICATION.md),
 [wallet recovery](../../specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md) and
 [deposit operations](DEPOSITS.md). Core remains the cryptographic authority.
+
+## Bounded complete reconciliation
+
+`reconcile(maximum_rows=128)` advances durable settlement, source contributions and
+Core transaction-identity work in bounded batches. A `RECONCILING` report means work
+remains; call again in the operator's bounded monitoring schedule. It never grants
+financial readiness. `RECONCILIATION_REQUIRED` preserves actual discrepancies and
+operation holds. A report becomes READY only after complete native identity coverage,
+indexed source/Core identity comparison, exact native balance comparison, drained
+settlement work and revision/tip checks. Concurrent updates invalidate completion.
+
+Diagnostic transaction samples are limited to128 IDs and include exact discrepancy
+counts; complete retained records remain available through keyset pages. Lifetime
+aggregate totals use exact decimal strings if they exceed signed64 range. These are
+base units, not floating-point coin amounts. No unexplained opening balance or
+compensating financial operation is invented. Core's internal history-prefix cost
+remains a documented [compatibility restriction](STORAGE.md).

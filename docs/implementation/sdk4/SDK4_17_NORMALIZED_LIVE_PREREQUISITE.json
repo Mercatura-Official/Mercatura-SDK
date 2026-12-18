@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "elapsed_seconds": 8.757800898019923,
+  "live_core": true,
+  "blocks_mined": 1,
+  "default_cli_no_rpc": true,
+  "standard_and_mercaweave_allocations": true,
+  "verified_backups": true,
+  "real_deposit_settlement_accounting_construction": true,
+  "bounded_empty_ledger_delivery": true,
+  "authorized_claim_private_handoff": true,
+  "unfunded_preparation_fails_before_signing_or_submission": true,
+  "financial_transfers": 0,
+  "scope": "New sample helper live prerequisites/failure boundary; happy-path funding/signing/broadcast reuses qualified SDK4.13/14 flows and five signature/financial-boundary tests",
+  "existing_read_event_examples": "SDK3 final actual-Core example qualification retained; code unchanged",
+  "owned_resources_cleaned": true,
+  "core_modified": false
+}

@@ -1,9 +1,9 @@
 {
   "phase": "SDK4.17",
   "status": "IN_PROGRESS",
-  "checklist_completed": 2,
+  "checklist_completed": 13,
   "checklist_total": 20,
-  "unweighted_checklist_percent": 10,
+  "unweighted_checklist_percent": 65,
   "measurement": "Equal-count mandatory gate checklist only; not approved weighted acceptance or an effort/time estimate",
   "accepted_sdk4_17_percent": 0,
   "accepted_sdk4_percent": 91,
@@ -12,7 +12,8 @@
   "gates": {
     "A": {
       "requirement": "Accumulated source/wheel regression",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_NORMALIZED_PACKAGE_QUALIFICATION.json"
     },
     "B": {
       "requirement": "Historical specification integrity",
@@ -22,23 +23,34 @@
     },
     "C": {
       "requirement": "Complete deposit-to-withdrawal live workflows",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_NORMALIZED_LIVE_QUALIFICATION.json"
     },
     "D": {
       "requirement": "PQ/MercaWeave interoperability",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_NORMALIZED_LIVE_QUALIFICATION.json"
     },
     "E": {
       "requirement": "Repeated-destination construction",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": [
+        "SDK4_17_NORMALIZED_LIVE_QUALIFICATION.json",
+        "SDK4_8_PACKAGE_QUALIFICATION.json",
+        "scripts/sdk4_ordered_qualify.py"
+      ],
+      "scope": "Fresh250-member repeated/mixed raw batch. Dedicated identical/different/multiple repeated raw+Core PSBT proof retained: ordered construction/funding/signing/verification implementation unchanged since8; journal policy change independently regression-qualified."
     },
     "F": {
       "requirement": "Large withdrawal batches",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_NORMALIZED_LIVE_QUALIFICATION.json"
     },
     "G": {
       "requirement": "Concurrent workers/duplicate prevention",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_NORMALIZED_SOURCE_QUALIFICATION.json",
+      "scope": "Current270-test source run includes concurrent claims, duplicate identities, read-lease fencing and existing worker exclusion."
     },
     "H": {
       "requirement": "Generated monetary/fee properties",
@@ -48,7 +60,8 @@
     },
     "I": {
       "requirement": "Deposit/withdrawal reorganizations",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_NORMALIZED_LIVE_QUALIFICATION.json"
     },
     "J": {
       "requirement": "Process crash/ambiguous submission",
@@ -64,7 +77,9 @@
     },
     "M": {
       "requirement": "Wallet backup/recovery",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_13_LIVE_TREASURY_QUALIFICATION.json",
+      "scope": "Retained native backup/recovery evidence; backup implementation unchanged, current full source gates and live prerequisite backups verified."
     },
     "N": {
       "requirement": "Operational benchmarks",
@@ -72,11 +87,14 @@
     },
     "O": {
       "requirement": "MercaWeave scaling measurements",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_11_MERCAWEAVE_QUALIFICATION.json",
+      "scope": "Measured complete1/2/8/64-input Core workloads and prior19-input comparison retained. Cryptography, wire encoding, fee accounting and grouping economics unchanged; new candidate completeness flag changes no group in those complete observations."
     },
     "P": {
       "requirement": "Dependency/packaging review",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_NORMALIZED_PACKAGE_QUALIFICATION.json"
     },
     "Q": {
       "requirement": "HIGH/CRITICAL finding closure",
@@ -88,7 +106,8 @@
     },
     "S": {
       "requirement": "Measured coverage",
-      "status": "PENDING"
+      "status": "VERIFIED",
+      "evidence": "SDK4_17_INSTALLED_COVERAGE.json"
     },
     "T": {
       "requirement": "Comprehensive qualification report",

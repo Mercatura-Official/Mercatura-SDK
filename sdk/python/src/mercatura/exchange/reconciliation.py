@@ -8,7 +8,8 @@ from mercatura.rpc.models import freeze,hash_identifier
 from .fees import approved_fee_policy
 from .models import identifier
 
-FIELDS=('incoming','outgoing','credits','network_fees','customer_charges','customer_network')
+OLD_FIELDS=('incoming','outgoing','credits','network_fees','customer_charges','customer_network')
+FIELDS=OLD_FIELDS+('internal_incoming','internal_outgoing','withdrawal_fees','consolidation_fees','treasury_fees')
 ZERO=json.dumps({name:'0' for name in FIELDS},sort_keys=True,separators=(',',':'))
 
 
@@ -52,6 +53,13 @@ def contribution(kind,record,approved):
             result['network_fees']=Amount(record['network_fee']).units
             result['incoming']=Amount(receipt['units']).units
     else:raise FinancialSafetyError(8011)
+    if kind=='financial':
+        category=record['kind']
+        if category in ('INTERNAL_RECEIPT','TREASURY_IN'):result['internal_incoming']=result['incoming']
+        if category in ('INTERNAL_TRANSFER','TREASURY_OUT'):result['internal_outgoing']=result['outgoing']
+        if category=='WITHDRAWAL':result['withdrawal_fees']=result['network_fees']
+        if category=='INTERNAL_TRANSFER':result['consolidation_fees']=result['network_fees']
+        if category in ('TREASURY_IN','TREASURY_OUT'):result['treasury_fees']=result['network_fees']
     return result,txid
 
 

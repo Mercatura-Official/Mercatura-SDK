@@ -104,6 +104,7 @@ class WalletHealth:
     reasons: tuple[str,...]
     balances: ExchangeBalances
     capabilities: object=field(repr=False)
+    utxo_view_complete: bool=True
 
 
 class WalletRegistry:
@@ -204,10 +205,10 @@ class WalletRegistry:
         if backup_status!='HASH_VERIFIED':reasons.append('backup_not_verified')
         if unresolved:reasons.append('journal_reconciliation_required')
         empty=ExchangeBalances(None,None,None,None,None,None,None)
-        if not monitoring:return WalletHealth(alias,False,readiness.ready,False,backup_status,False,tuple(reasons),empty,caps)
+        if not monitoring:return WalletHealth(alias,False,readiness.ready,False,backup_status,False,tuple(reasons),empty,caps,False)
         balances=client.balances()
-        if not balances.available:return WalletHealth(alias,False,False,False,backup_status,False,('accounting_unavailable',),empty,caps)
-        utxo=UTXOClient(client.rpc);values=utxo.wallet_unspent(minimum_confirmations=0,include_immature=True,maximum_outputs=maximum_outputs)
+        if not balances.available:return WalletHealth(alias,False,False,False,backup_status,False,('accounting_unavailable',),empty,caps,False)
+        utxo=UTXOClient(client.rpc);page=utxo.wallet_candidates(minimum_confirmations=0,include_immature=True,maximum_outputs=maximum_outputs);values=page.outputs
         locks=utxo.wallet_locks();locked=[];extra_unconfirmed=[];points={v.outpoint for v in values}
         for point in locks:
             observed=utxo.lookup(point)
@@ -217,6 +218,6 @@ class WalletRegistry:
             if observed.confirmations==0 and point not in points:extra_unconfirmed.append(observed.amount)
         if utxo.wallet_locks()!=locks or self.exchange.rpc.call('getbestblockhash')!=chain.get('bestblockhash'):raise FinancialSafetyError(8016)
         result=ExchangeBalances(balances.confirmed,balances.trusted,balances.unconfirmed_pending,
-            checked_total([v.amount for v in values if v.confirmations==0]+extra_unconfirmed),balances.immature,
-            checked_total(locked),checked_total(v.amount for v in values if v.eligible) if withdrawal else None)
-        return WalletHealth(alias,True,readiness.ready,withdrawal,backup_status,False,tuple(reasons),result,caps)
+            checked_total([v.amount for v in values if v.confirmations==0]+extra_unconfirmed) if page.complete else None,balances.immature,
+            checked_total(locked),checked_total(v.amount for v in values if v.eligible) if withdrawal and page.complete else None)
+        return WalletHealth(alias,True,readiness.ready,withdrawal,backup_status,False,tuple(reasons),result,caps,page.complete)

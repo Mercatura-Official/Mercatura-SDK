@@ -71,7 +71,7 @@ class TreasuryGuardTests(unittest.TestCase):
             monitor=LiquidityMonitor(service.registry,'deposit',LiquidityPolicy(Amount(100),Amount(500),Amount(1000)))
             with patch('mercatura.exchange.treasury.UTXOClient') as utxo:
                 value=SimpleNamespace(outpoint=SimpleNamespace(txid='c'*64,index=0),amount=Amount(50),script_pub_key=SimpleNamespace(raw=bytes.fromhex('5220'+'01'*32)))
-                utxo.return_value.wallet_unspent.return_value=(value,)
+                utxo.return_value.wallet_candidates.return_value=SimpleNamespace(outputs=(value,),complete=True)
                 result=monitor.observe()
             self.assertEqual(result.status,'REPLENISHMENT_REQUIRED');self.assertEqual(result.available,Amount(50))
             self.assertFalse(result.automatic_execution_authorized)
@@ -93,7 +93,7 @@ class TreasuryGuardTests(unittest.TestCase):
             value=SimpleNamespace(outpoint=OutPoint('c'*64,0),amount=Amount(300),script_pub_key=SimpleNamespace(raw=manifest.owner_anchor.script_pub_key))
             with patch.object(signer,'_ready'),patch('mercatura.exchange.treasury.LocalBackupVerifier') as backup,patch('mercatura.exchange.treasury.UTXOClient') as utxo:
                 backup.return_value.verify.return_value.digest=manifest.backup_sha256
-                utxo.return_value.wallet_unspent.return_value=(value,)
+                utxo.return_value.wallet_candidates.return_value=SimpleNamespace(outputs=(value,),complete=True)
                 result=signer.sign_replenishment(request,manifest,rate=FeeRate(1,1000),backup_path='/offline/fixture',authorize=True)
                 self.assertEqual(result['psbt'],'signed')
                 operations.psbt_finalize.return_value.complete=False

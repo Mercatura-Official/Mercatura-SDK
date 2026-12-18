@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "elapsed_seconds": 355.16117874599877,
+  "live_core": true,
+  "standard_pq_and_mercaweave": true,
+  "ordinary_confirmations": [
+    23,
+    24,
+    25
+  ],
+  "deposit_reorganization": true,
+  "withdrawal_reorganization": true,
+  "ambiguous_submission_original_only": true,
+  "repeated_destinations": true,
+  "exact_batch_fee_allocation": true,
+  "owned_resources_cleaned": true,
+  "fixture": "scripts/sdk4_deposit_qualify.py",
+  "source_unchanged_core": true
+}

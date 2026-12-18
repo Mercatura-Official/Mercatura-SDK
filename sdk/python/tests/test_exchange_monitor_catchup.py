@@ -9,6 +9,7 @@ import unittest
 from mercatura.events import SQLiteEventStore,EventPoller,stream_identity
 from mercatura.exchange import SQLiteExchangeStore
 from mercatura.exchange.deposits import DepositMonitor
+from mercatura.exchange.history import WalletHistoryPager
 from test_events import Chain
 import test_exchange_deposits as deposit_fixtures
 
@@ -23,9 +24,17 @@ class MonitorCatchupTests(unittest.TestCase):
         monitor.subscription='recognition';monitor._lock=threading.Lock()
         monitor.registry=SimpleNamespace(journal=SimpleNamespace(has_unresolved=lambda:False))
         monitor.poller=EventPoller(chain,events,source_id='catchup',stream_id='headers',recent_history=64)
+        original=chain.call
+        def call(method,params=None):
+            if method=='getwalletinfo':return dict(txcount=0)
+            if method=='listtransactions':return []
+            if method=='getblock':return dict(tx=[])
+            return original(method,params)
+        chain.call=call
         monitor._accounting=lambda:(chain.blocks[-1],len(chain.blocks)-1,None)
         store.bind_monitor('exchange','deposit',dict(start_height=0))
         events.subscribe(monitor.subscription)
+        monitor.history=WalletHistoryPager(monitor)
         return monitor
 
     def test_long_header_catchup_drains_before_advancing_and_survives_restart(self):
@@ -65,12 +74,12 @@ class MonitorCatchupTests(unittest.TestCase):
                 for event in events.read(monitor.subscription,1000):events.acknowledge(monitor.subscription,event['sequence'])
                 revision,state=events.snapshot()
                 events.commit(revision,state,[('TRANSACTION_DETECTED',dict(txid='a'*64))])
-                def unavailable(*args):raise RuntimeError('synthetic interrupted recognition')
+                def unavailable(*args,**kwargs):raise RuntimeError('synthetic interrupted recognition')
                 monitor._transaction=unavailable
                 with self.assertRaises(RuntimeError):monitor.poll()
                 self.assertEqual(store.monitor('exchange','deposit')['status'],'RECONCILIATION_REQUIRED')
                 self.assertEqual(events.read(monitor.subscription)[0]['payload']['txid'],'a'*64)
-                observed=[];monitor._transaction=lambda txid,*args:observed.append(txid)
+                observed=[];monitor._transaction=lambda txid,*args,**kwargs:observed.append(txid)
                 result=monitor.poll()
                 self.assertEqual(observed,['a'*64])
                 self.assertEqual(events.read(monitor.subscription),())

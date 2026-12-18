@@ -34,7 +34,7 @@
     },
     {
       "feature": "Storage schemas",
-      "current_version": 13,
+      "current_version": 17,
       "explicit_migrations_from": [
         1,
         2,
@@ -47,14 +47,20 @@
         9,
         10,
         11,
-        12
+        12,
+        13,
+        14,
+        15,
+        16
       ],
       "power_loss_hardware_qualification": false,
-      "status": "SDK4.12_SCHEMA13_QUALIFIED_PARENT_STORAGE_OPEN"
+      "status": "SDK4.17_SOURCE_QUALIFIED_PENDING_INTEGRATED_STORAGE_ACCEPTANCE"
     },
     {
       "feature": "Dedicated hot/cold treasury provenance and offline workflow",
-      "status": "PENDING_LATER_APPROVED_SDK4_SUBPHASES"
+      "status": "SDK4.13_ACCEPTED",
+      "evidence": "SDK4_13_QUALIFICATION.json",
+      "physical_airgap_certification": false
     },
     {
       "feature": "Public package/source-distribution/stable release",
@@ -62,7 +68,7 @@
     },
     {
       "feature": "Batched withdrawals with repeated/mixed destinations and Core-backed economic grouping",
-      "status": "SDK4.9_QUALIFIED_PENDING_COMMIT_AND_VERIFIED_PUSH",
+      "status": "SDK4.9_ACCEPTED",
       "maximum_qualified_workload_members": 250,
       "fee_allocation": "exact proportional largest remainder; exchange-paid payouts preserved",
       "resource_scope": "Separate configurable SDK serialized-byte budget, actual Core conventional weight<=400000 and verification cost<=16000; full-byte fees without witness discount. SDK4-BATCH-001 >100000-byte case qualified."
@@ -132,5 +138,13 @@
       "commit": "64df3ce47604fb187b7527ace86fe86cef25641c",
       "evidence": "SDK4_15_QUALIFICATION.json"
     }
-  ]
+  ],
+  "core_rpc_resource_disposition": {
+    "finding": "SDK4-HISTORY-001",
+    "status": "DEFERRED_OWNER_APPROVED_CORE_RPC_LIMITATION",
+    "sdk_pages_bounded": true,
+    "core_history_prefix_work_bounded": false,
+    "unrestricted_production_scalability": false,
+    "future": "Core correction only after whole SDK completion, then SDK integration and joint compatibility qualification"
+  }
 }

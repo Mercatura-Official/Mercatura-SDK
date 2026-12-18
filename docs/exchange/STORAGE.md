@@ -68,9 +68,11 @@ APIs reject an over-budget result; they never silently truncate it.
 `storage_status()` reports allocated database bytes, reusable pages, available
 filesystem bytes, configured/SQLite capacity, transactional per-table record counts,
 quota utilization, pending events, counts of monitor states and connection-local
-transaction latency/failure counters. Monitor-state counts are not a financial-record
-backlog measurement; durable reconciliation backlog metrics remain part of the open
-correction. `OK`, `WARNING` and `CRITICAL` use configured capacity-utilization
+transaction latency/failure counters. Monitor-state counts describe wallet readiness rather than a financial-record
+backlog. Transactional `record_counts` for `ex_recon_work`,
+`ex_settlement_queue`, `ex_core_audit_work` and `ex_history_addresses` expose durable
+work backlog; native/source cursor state distinguishes unfinished bootstrap work
+from an empty dirty queue. `OK`, `WARNING` and `CRITICAL` use configured capacity-utilization
 thresholds and the minimum available-space reserve. With no byte cap, filesystem
 utilization is used. With explicit row quotas, their utilization also affects status.
 Metrics contain no customer IDs, RPC credentials, transaction bytes or claim tokens.
@@ -249,3 +251,43 @@ across updates, rollback or restart. New earlier-sorting records are still enque
 Source and financial audit records are retained; only applied transient work is removed.
 For grouped MercaWeave activity, each deposit/output/withdrawal remains a distinct
 source contribution even when Core compresses authorization witnesses in one batch.
+
+## SDK4.17 normalized live history and reconciliation
+
+Schema17 adds indexed wallet transaction identities and native outputs, durable
+history/reorganization/address-work cursors and an incremental Core identity audit.
+Schema16 already provides FIFO settlement continuation. Financial contributions
+and exact integer totals are retained; only applied transient work is removed. New
+records and receipt changes enqueue work atomically, including earlier-sorting IDs.
+A bounded read-only monitor lease fences stale workers; it is never a financial
+claim and its expiry never proves non-submission. Migrations preserve financial
+identities and rebuild extended totals through bounded continuation.
+
+The Core-backed accounting service requires complete history, exact native balance
+comparison, complete local contributions and no unresolved identity or financial
+discrepancies. In-progress work reports RECONCILING and cannot authorize credits or
+withdrawals. Final report persistence checks current source/history revisions,
+settlement work and monitor tip in one local transaction. External Core/ledger
+boundaries remain non-atomic; at-least-once consumer contracts still apply.
+
+The SDK bounds returned Core pages and its own allocations. Pinned Core1.0.4
+`listtransactions` internally constructs a count+skip prefix; `listsinceblock`
+scans wallet history and `getchaintips` scans block-index data. SDK4-HISTORY-001 is
+MEDIUM, deferred by explicit owner decision until the entire SDK is complete. A
+future Core maintenance order must supply stable bounded identity pagination,
+including inactive/wallet-only records, snapshot/change and restart semantics. SDK
+adaptation, joint compatibility audit and runtime/concurrency/reorganization
+qualification must follow before changing the pinned compatibility baseline.
+
+Operators must measure Core latency, wallet-lock contention and memory on their
+actual wallet histories and provision controlled operational domains. SQLite
+synthetic capacity is not Core throughput. Neither SDK bounds nor the owner-approved
+Core deferral grants unrestricted production scalability. Full archival and other
+database backends remain unimplemented; RETAIN_ALL and controlled suspension apply.
+
+UTXO selection uses bounded candidate subsets rather than requiring the whole
+wallet to fit1000 entries. `UTXOClient.wallet_candidates` returns `outputs`,
+`complete` and `maximum_outputs`; legacy `wallet_unspent` still rejects incomplete
+results. Partial liquidity is a labeled lower bound, never an exact total or proof
+that replenishment is required. Group previews carry completeness flags. Native
+accounting reconciliation remains mandatory regardless of the candidate subset.

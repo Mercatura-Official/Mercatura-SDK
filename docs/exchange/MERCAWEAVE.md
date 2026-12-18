@@ -75,8 +75,11 @@ material outside online exchange services.
 
 Core1.0.4 wallet-owned authenticated group interfaces are the qualified authority.
 External/watch-only information that cannot establish eligibility is insufficient.
-The optimizer inherits bounded SDK wallet/event/history capacity and fails closed on
-pruned/incomplete accounting or exceeded limits. Group-aware change is not silently
+The optimizer examines at most 1000 UTXO candidates per observation and labels each
+group with `candidate_view_complete`. An incomplete view is a candidate subset, not
+a wallet-wide inventory or proof of global optimality. Plans carry the same flag in
+`estimates`; insufficient candidates reject the plan without changing funds. It
+fails closed on pruned/incomplete accounting or exceeded operation limits. Group-aware change is not silently
 issued during funding; the current common workflow uses the registered owned Standard
 PQ change anchor. No independent native custody or MercaWeave cryptography is provided.
 

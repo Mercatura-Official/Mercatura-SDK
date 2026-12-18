@@ -78,6 +78,11 @@ class AddressUTXOTests(unittest.TestCase):
         with self.assertRaises(MercaturaError):client.total(values)
         wallet.rows=[row,row]
         with self.assertRaises(MercaturaError):client.wallet_unspent(maximum_outputs=1)
+        candidates=client.wallet_candidates(maximum_outputs=1)
+        self.assertEqual(len(candidates.outputs),1)
+        self.assertFalse(candidates.complete)
+        wallet.rows=[row,row,row]
+        with self.assertRaises(MercaturaError):client.wallet_candidates(maximum_outputs=1)
 
         wallet.rows=[row];wallet.locked=False;wallet.selected=False
         node.found=True;node.confirmations=100;node.coinbase=True;row['confirmations']=100

@@ -70,6 +70,7 @@ class LiquidityObservation:
     status: str
     available: Amount | None
     target: Amount
+    complete: bool=True
     automatic_execution_authorized: bool=field(default=False,init=False)
 
 
@@ -82,15 +83,15 @@ class LiquidityMonitor:
         binding,client,_=self.registry._binding(self.alias)
         health=self.registry.health(self.alias)
         if not health.monitoring_ready or not health.withdrawal_ready:
-            return LiquidityObservation(self.alias,'READINESS_REQUIRED',None,self.policy.target)
+            return LiquidityObservation(self.alias,'READINESS_REQUIRED',None,self.policy.target,False)
         tip=self.registry.exchange.rpc.call('getbestblockhash')
-        values=UTXOClient(client.rpc).wallet_unspent(minimum_confirmations=1,maximum_outputs=1000,eligible_only=True)
+        page=UTXOClient(client.rpc).wallet_candidates(minimum_confirmations=1,maximum_outputs=1000,eligible_only=True);values=page.outputs
         candidates=[dict(txid=v.outpoint.txid,vout=v.outpoint.index,units=v.amount.units,script=v.script_pub_key.raw.hex()) for v in values]
         candidates=self.registry.store.unreserved_candidates(self.registry.exchange.identity.network.genesis_hash,candidates)
         available=checked_total(Amount(v['units']) for v in candidates)
         if self.registry.exchange.rpc.call('getbestblockhash')!=tip:raise FinancialSafetyError(8016)
-        status='REPLENISHMENT_REQUIRED' if available<self.policy.minimum else 'EXCESS_BALANCE' if available>self.policy.maximum else 'WITHIN_TARGET_RANGE'
-        return LiquidityObservation(self.alias,status,available,self.policy.target)
+        status='EXCESS_BALANCE' if available>self.policy.maximum else 'CANDIDATE_LOWER_BOUND' if not page.complete else 'REPLENISHMENT_REQUIRED' if available<self.policy.minimum else 'WITHIN_TARGET_RANGE'
+        return LiquidityObservation(self.alias,status,available,self.policy.target,page.complete)
 
 
 @dataclass(frozen=True)
@@ -172,7 +173,7 @@ class OfflineCoreSigner:
         selected=manifest.addresses if input_addresses is None else input_addresses
         if type(selected) is not tuple or not selected or any(a not in manifest.addresses for a in selected):raise FinancialSafetyError(8001)
         allowed={a.script_pub_key.hex() for a in selected}
-        values=UTXOClient(self.rpc).wallet_unspent(minimum_confirmations=1,maximum_outputs=1000,eligible_only=True)
+        values=UTXOClient(self.rpc).wallet_candidates(minimum_confirmations=1,maximum_outputs=1000,eligible_only=True,addresses=selected).outputs
         chosen=[];total=0
         for value in sorted(values,key=lambda u:(-u.amount.units,u.outpoint.txid,u.outpoint.index)):
             if value.script_pub_key.raw.hex() not in allowed:continue

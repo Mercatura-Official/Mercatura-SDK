@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "scope": "SDK4.16 documentation only; no SDK implementation change",
+  "exchange_guides": 22,
+  "maintained_python_guides": 1,
+  "local_links": 183,
+  "python_fenced_snippets": 3,
+  "snippet_sdk_calls_signature_bound": 14,
+  "example_scripts_syntax_checked": 3,
+  "public_api_exports": 64,
+  "listing_networks": 4,
+  "guides": {
+    "docs/exchange/ACCOUNTING.md": {
+      "sha256": "78ef5aa13d650d658165839c22ca9acc455a324fc25e9d7bdfb90a9ff2b1d6d1",
+      "role_review": "External accounting/receipt teams: distinct deposits, charges and recovery evidence"
+    },
+    "docs/exchange/ADDRESSES.md": {
+      "sha256": "74c87b27f6cf96e4a6d8ea528d1b482d54d4462a40e1658fb555b8b9c0fe49af",
+      "role_review": "Address issuers: explicit v3 policy, authenticated eligibility and issued-range backups"
+    },
+    "docs/exchange/API.md": {
+      "sha256": "626355e3cce625e4865d66649b7e736d8bb2d2a8b574c83abc95661ca0c2b25c",
+      "role_review": "Python API consumers: exact money, Core-backed grouping interfaces and final verification"
+    },
+    "docs/exchange/BACKUP_RECOVERY.md": {
+      "sha256": "dc785585efcc7e033ab0d9efede32488973b2b6c9112546166226cc4c7a18b3f",
+      "role_review": "Backup operators: native group state, issued ranges and isolated restore drills"
+    },
+    "docs/exchange/BATCHING.md": {
+      "sha256": "0ddd38ae771e72a5d900b270ab384f9e87ebb2b8409ac5aa1163ac73850f8f71",
+      "role_review": "Withdrawal schedulers: eligible group economics while preserving every approved output"
+    },
+    "docs/exchange/CONSOLIDATION.md": {
+      "sha256": "31fafc9a77573f438c0a86de8feec883c1679c90005248dde495368b4b7ac480",
+      "role_review": "Deposit treasury operators: group-aware candidates, fee economics and competing reservations"
+    },
+    "docs/exchange/CORE_SETUP.md": {
+      "sha256": "bfc1cef7b91ca7c1def9d533b242b45a09a316197f22ecae138391c65a037c6e",
+      "role_review": "Node operators: activation identity, native catch-up, group data and backup prerequisites"
+    },
+    "docs/exchange/DEPOSITS.md": {
+      "sha256": "c7116a20a3936bbeffa236c66dcb4cc71d5fc04d690119a3ceac29c73ac60ddc",
+      "role_review": "Deposit processors: v3 recognition and metadata for future spending, not sender compression"
+    },
+    "docs/exchange/FEES.md": {
+      "sha256": "88802c0266dfbc6dc333c8d8ea1306e23cbafb2f77237fe317b19cfbb6340e7d",
+      "role_review": "Fee/accounting operators: measured witness/whole-size/verification-cost/fee distinctions"
+    },
+    "docs/exchange/LISTING.md": {
+      "sha256": "c5264b3992e2f9c6632af4948450eb0d8e45da59a842a09174b7c60b855e6d63",
+      "role_review": "Listing teams: PQ authorization, optional services, measured economics and release limitations"
+    },
+    "docs/exchange/MERCAWEAVE.md": {
+      "sha256": "01cb1822ecb52534cdff1f4e9db45ae67d57ac97cf574ff28f18e16000d52787",
+      "role_review": "Exchange UTXO planners: eligibility, economical candidates and realistic measured comparisons"
+    },
+    "docs/exchange/ORDERED_TRANSACTIONS.md": {
+      "sha256": "95343884397fa90c5ce6e91069db8fb0a68fc0afba35578aaa420049162fab8b",
+      "role_review": "Batch implementers: repeated outputs preserved independently of authorization groups"
+    },
+    "docs/exchange/PYTHON_SETUP.md": {
+      "sha256": "d1877c3870e1ee42c291fe47b510eb4b8121214ee1b7dcea6d4f8e2bdbad75b0",
+      "role_review": "Python integrators: Core-backed APIs, zero native crypto, exact fees and artifact restrictions"
+    },
+    "docs/exchange/QUICKSTART.md": {
+      "sha256": "80385e9eca762d4df1590e93f3ec1146837cd3c2f73b5fe9914cef052f2fe5f8",
+      "role_review": "Exchange integration leads: allocation, group-aware batching and readiness before optimization"
+    },
+    "docs/exchange/RECOVERY.md": {
+      "sha256": "fe86c40acd5b2ec9379181855dc718c85bffb077cf4e66222d3d6ca3b5ab97d7",
+      "role_review": "Incident operators: original transaction identity and grouped state across forks/restarts"
+    },
+    "docs/exchange/SECURITY_OPERATIONS.md": {
+      "sha256": "e24bfab997d1c061f845eb9c60c51b1305eabf064b531dc615ebb868eecee2c8",
+      "role_review": "Security operators: recovery metrics, suspension and private metadata protection"
+    },
+    "docs/exchange/SETTLEMENT.md": {
+      "sha256": "7b3b7f3c80ab479e29837c2d0817800d8187e91f0b64b2bf81ebe29231679fc8",
+      "role_review": "Settlement operators: same confirmation/accounting rules for v2/v3 and no finality shortcut"
+    },
+    "docs/exchange/STORAGE.md": {
+      "sha256": "2fcc4971dbe41af026c9ba71286e9e85acaa2c3848bbbd6327297112044371ca",
+      "role_review": "Storage operators: permanent grouped identities/evidence, bounded processing and retention"
+    },
+    "docs/exchange/TREASURY.md": {
+      "sha256": "2254b28b586ba98911103d9573d9ddcef8992480e63281524d898c7a9fab15b2",
+      "role_review": "Custodians: offline group-aware replenishment, public handoff and private recovery state"
+    },
+    "docs/exchange/TROUBLESHOOTING.md": {
+      "sha256": "dde4c35b34e3fa65fa758e4c3c6376901eda4999340ec8dd7c167600bba48d04",
+      "role_review": "Responders: preserve grouping evidence and never bypass holds for compression"
+    },
+    "docs/exchange/WALLETS.md": {
+      "sha256": "ff0e255a68f52f52038c029769210e063928b78d88637ae5b04e42b277bd27c1",
+      "role_review": "Wallet operators: role/group distinction, authenticated readiness and backups"
+    },
+    "docs/exchange/WITHDRAWALS.md": {
+      "sha256": "a6f960057d67962bd75e6e8e35b9cfaa40cbfc3e628daf86d537142adea8edac",
+      "role_review": "Withdrawal engineers: exact authorized recipients, group eligibility and financial limits"
+    },
+    "docs/python/INTEGRATION_GUIDE.md": {
+      "sha256": "02a7e8fc7d87117219a1d51b7a24000e04fa7c390ff0a232aa045c3bd8617856",
+      "role_review": "Maintained SDK3 all-role Python rundown preserved, including other integrator/language roles"
+    }
+  },
+  "review": "Explicit per-role editorial review plus structural/link/digest checks; keyword checks alone are not proof of educational completeness",
+  "storage_finding": "OPEN; mandatory SDK4.17 bounded live-history/settlement/Core-backed reconciliation closure",
+  "artifacts_publication": false
+}

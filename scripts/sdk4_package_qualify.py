@@ -14,7 +14,8 @@ from sdk3_gate import ROOT
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--tests-pattern',action='append');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--tests-pattern',action='append');parser.add_argument('--coverage-output',type=Path);args=parser.parse_args()
+    if args.coverage_output and args.tests_pattern:raise ValueError('coverage mode requires the complete unit suite')
     patterns=args.tests_pattern or ['test*.py'];selected=set()
     for pattern in patterns:
         matches=set((ROOT/'sdk/python/tests').glob(pattern))
@@ -23,7 +24,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='sdk4-package-') as directory:
         path=Path(directory);log=Path(tempfile.mkdtemp(prefix='sdk4-package-logs-'))
         def run(command,name,**kwargs):
-            result=subprocess.run(command,capture_output=True,text=True,timeout=180,**kwargs)
+            result=subprocess.run(command,capture_output=True,text=True,timeout=600,**kwargs)
             (log/name).write_text(result.stdout+result.stderr)
             if result.returncode:raise RuntimeError('package qualification failed; see '+str(log/name))
             return result
@@ -35,7 +36,9 @@ def main():
         import re
         count=0
         for index,pattern in enumerate(patterns):
-            tests=run([str(path/'venv/bin/python'),'-I','-B','-m','unittest','discover','-s',str(ROOT/'sdk/python/tests'),'-p',pattern,'-q'],'installed.log' if index==0 else 'installed-'+str(index)+'.log',cwd=path)
+            command=([str(path/'venv/bin/python'),'-I','-B',str(ROOT/'scripts/sdk4_unit_coverage.py'),'--tests',str(ROOT/'sdk/python/tests'),'--output',str(args.coverage_output.resolve())]
+                if args.coverage_output else [str(path/'venv/bin/python'),'-I','-B','-m','unittest','discover','-s',str(ROOT/'sdk/python/tests'),'-p',pattern,'-q'])
+            tests=run(command,'installed.log' if index==0 else 'installed-'+str(index)+'.log',cwd=path)
             executed=int(re.search(r'Ran (\d+) tests?',tests.stderr)[1])
             if executed==0:raise RuntimeError('selected mandatory tests did not execute')
             count+=executed

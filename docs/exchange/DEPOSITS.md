@@ -40,16 +40,22 @@ a financial mutation. Core wallet/accounting evidence must independently be comp
 
 Historical recovery starts at height zero because allocation birth-height evidence
 has not been qualified. Nonzero starts and pruned required history fail closed.
-SDK3 advances at most 1000 retained chain heights per poll, retains up to 2048 recent
-headers and tracks at most 4096 wallet transactions. The exchange processes at most
-128 stream events and 128 historical revisit transactions per call (configurable
-downward). Deep reorganizations, exceeded bounds and incomplete history require
-operator reconciliation, not silent cursor advancement. Transaction decoding is
-bounded to 10000 outputs here. There is no default lifetime deposit-record ceiling.
-Configurable storage budgets
-and pending notifications (default 4096) apply; backpressure rolls recognition back
-atomically. The remaining live 4096-history restriction is tracked by
-[SDK4-STORAGE-001](STORAGE.md) and must be resolved before final SDK4 qualification.
+The exchange reuses SDK3's bounded header/reorganization stream, with up to 2048
+recent headers, and stores wallet transaction identities in indexed SQLite tables.
+It does not use the generic SDK3 poller's 4096-entry wallet map as lifetime exchange
+history. Each call processes bounded history pages, active-transaction revisits,
+address matching and event work (default 128 per category). Durable cursors and
+idempotent output identities support restart and overlapping discovery pages.
+Deep reorganizations beyond retained header evidence, decreasing native wallet
+transaction counts, unknown transactions and incomplete coverage fail closed.
+Transaction decoding remains bounded to 10000 outputs per transaction. There is no
+default lifetime deposit-record ceiling. Pending-notification backpressure rolls
+recognition back atomically; previously persisted history and ownership remain.
+
+Core1.0.4 `listtransactions` returns bounded pages but constructs an internal
+count-plus-skip prefix. SDK memory bounds do not bound that Core work or wallet-lock
+time. See [storage operating restrictions](STORAGE.md) and deferred
+SDK4-HISTORY-001; unrestricted production history scalability is not qualified.
 Provision independent wallet/store instances for explicitly separate operational domains.
 
 Ordinary deposit settlement policy is 24 confirmations, about 60 minutes at the

@@ -17,7 +17,7 @@ from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityErr
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=16
+SCHEMA_VERSION=17
 
 
 @dataclass(frozen=True)
@@ -122,7 +122,7 @@ class ExchangeStore(Protocol):
     def record_financial_operation(self,instance,alias,operation,kind,details,customer_charge=0):...
     def credit_request(self,instance,alias,operation,deposit,details):...
     def financial_receipt(self,instance,operation,receipt,*,reconciliation_ready=False):...
-    def record_accounting_report(self,instance,alias,report):...
+    def record_accounting_report(self,instance,alias,report,**evidence):...
     def subscribe_accounting(self,instance,consumer):...
     def accounting_events(self,instance,consumer,limit=100):...
     def acknowledge_accounting(self,instance,consumer,event):...
@@ -151,6 +151,18 @@ class ExchangeStore(Protocol):
     def authorize_treasury(self,instance,operation,approved):...
     def reserve_exact_inputs(self,instance,claim,candidates,aggregate_limit):...
     def record_treasury_receipt(self,instance,claim,proof):...
+    def begin_history(self,instance,alias):...
+    def history_state(self,instance,alias):...
+    def history_claim(self,instance,alias,*,seconds=120):...
+    def history_release(self,instance,alias,token):...
+    def history_save(self,instance,alias,token,revision,value):...
+    def history_contains(self,instance,alias,txid):...
+    def history_page(self,instance,alias,**kwargs):...
+    def history_observe(self,instance,alias,token,txid,observation,block_height,watch,outputs):...
+    def history_match_addresses(self,instance,alias,token,*,limit=128,height):...
+    def history_ready(self,instance,alias,core_count):...
+    def history_target(self,instance,alias):...
+    def advance_core_audit(self,instance,alias,*,maximum_rows=128):...
     def close(self):...
 
 
@@ -228,11 +240,28 @@ class SQLiteExchangeStore:
         "CREATE TABLE ex_execution_controls (instance TEXT PRIMARY KEY REFERENCES ex_instances(id), suspended INTEGER NOT NULL CHECK(suspended IN (0,1)), generation INTEGER NOT NULL CHECK(typeof(generation)='integer' AND generation>0), reason TEXT NOT NULL, actor TEXT NOT NULL, changed_at INTEGER NOT NULL)",
         'CREATE TABLE ex_execution_actions (instance TEXT NOT NULL REFERENCES ex_instances(id), operation TEXT NOT NULL, details TEXT NOT NULL, generation INTEGER NOT NULL, PRIMARY KEY(instance,operation), UNIQUE(instance,generation))',
     )
-    _schema=_schema_v15+(
+    _schema_v16=_schema_v15+(
         "CREATE TABLE ex_settlement_jobs (instance TEXT NOT NULL, alias TEXT NOT NULL, phase TEXT NOT NULL CHECK(phase IN ('BOOTSTRAP','COMPLETE')), cursor TEXT NOT NULL, digest TEXT NOT NULL, pending INTEGER NOT NULL DEFAULT 0 CHECK(typeof(pending)='integer' AND pending>=0), notice_pending INTEGER NOT NULL DEFAULT 0 CHECK(notice_pending IN (0,1)), PRIMARY KEY(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))",
         'CREATE TABLE ex_settlement_queue (sequence INTEGER PRIMARY KEY AUTOINCREMENT, instance TEXT NOT NULL, alias TEXT NOT NULL, genesis TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, UNIQUE(instance,genesis,txid,vout), FOREIGN KEY(instance,alias) REFERENCES ex_settlement_jobs(instance,alias), FOREIGN KEY(genesis,txid,vout) REFERENCES ex_deposits(genesis,txid,vout))',
     )
+    _schema=_schema_v16+(
+        'CREATE TABLE ex_history_state (instance TEXT NOT NULL, alias TEXT NOT NULL, revision INTEGER NOT NULL, value TEXT NOT NULL, digest TEXT NOT NULL, known INTEGER NOT NULL DEFAULT 0, count_digest TEXT NOT NULL, owner TEXT, lease INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_wallets(instance,alias))',
+        'CREATE TABLE ex_history_transactions (instance TEXT NOT NULL, alias TEXT NOT NULL, txid TEXT NOT NULL, observation TEXT NOT NULL, block_height INTEGER, watch INTEGER NOT NULL CHECK(watch IN (0,1)), status TEXT NOT NULL, PRIMARY KEY(instance,alias,txid), FOREIGN KEY(instance,alias) REFERENCES ex_history_state(instance,alias))',
+        'CREATE TABLE ex_history_outputs (instance TEXT NOT NULL, alias TEXT NOT NULL, txid TEXT NOT NULL, vout INTEGER NOT NULL, script TEXT NOT NULL, units INTEGER NOT NULL, coinbase INTEGER NOT NULL, PRIMARY KEY(instance,alias,txid,vout), FOREIGN KEY(instance,alias,txid) REFERENCES ex_history_transactions(instance,alias,txid))',
+        "CREATE TABLE ex_history_addresses (sequence INTEGER PRIMARY KEY AUTOINCREMENT, instance TEXT NOT NULL, alias TEXT NOT NULL, allocation TEXT NOT NULL, after_txid TEXT NOT NULL DEFAULT '', after_vout INTEGER NOT NULL DEFAULT -1, UNIQUE(instance,allocation), FOREIGN KEY(instance,allocation) REFERENCES ex_allocations(instance,id))",
+        'CREATE TABLE ex_core_audit_state (instance TEXT NOT NULL, alias TEXT NOT NULL, value TEXT NOT NULL, digest TEXT NOT NULL, pending INTEGER NOT NULL DEFAULT 0 CHECK(pending>=0), PRIMARY KEY(instance,alias), FOREIGN KEY(instance,alias) REFERENCES ex_history_state(instance,alias))',
+        'CREATE TABLE ex_core_audit_items (instance TEXT NOT NULL, alias TEXT NOT NULL, txid TEXT NOT NULL, status TEXT NOT NULL, PRIMARY KEY(instance,alias,txid), FOREIGN KEY(instance,alias) REFERENCES ex_core_audit_state(instance,alias))',
+        'CREATE TABLE ex_core_audit_work (sequence INTEGER PRIMARY KEY AUTOINCREMENT, instance TEXT NOT NULL, alias TEXT NOT NULL, txid TEXT NOT NULL, UNIQUE(instance,alias,txid), FOREIGN KEY(instance,alias) REFERENCES ex_core_audit_state(instance,alias))',
+    )
     _indexes=(
+        'CREATE INDEX ex_core_audit_status ON ex_core_audit_items(instance,alias,status,txid)',
+        'CREATE INDEX ex_core_audit_order ON ex_core_audit_work(instance,alias,sequence)',
+        'CREATE INDEX ex_history_watch ON ex_history_transactions(instance,alias,watch,txid)',
+        'CREATE INDEX ex_history_height ON ex_history_transactions(instance,alias,block_height,txid)',
+        'CREATE INDEX ex_history_status ON ex_history_transactions(instance,alias,status,txid)',
+        'CREATE INDEX ex_history_output_script ON ex_history_outputs(instance,alias,script,txid,vout)',
+        'CREATE INDEX ex_history_address_order ON ex_history_addresses(instance,alias,sequence)',
+        "CREATE INDEX ex_allocation_unready ON ex_allocations(instance,alias) WHERE customer IS NOT NULL AND script IS NOT NULL AND state!='READY'",
         'CREATE INDEX ex_settlement_queue_order ON ex_settlement_queue(instance,alias,sequence)',
         'CREATE UNIQUE INDEX ex_custody_current ON ex_custody_profiles(instance,id) WHERE active=1',
         "CREATE INDEX ex_treasury_unverified ON ex_financial_ops(instance,alias,id) WHERE kind IN ('TREASURY_OUT','TREASURY_IN') AND txid IS NOT NULL AND receipt IS NULL",
@@ -293,7 +322,7 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -359,6 +388,10 @@ class SQLiteExchangeStore:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v15}:raise CompatibilityError(5009)
                     for statement in self._schema[len(self._schema_v15):]:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==16:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v16}:raise CompatibilityError(5009)
+                    for statement in self._schema[len(self._schema_v16):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if 6<=version<=10:db.execute('ALTER TABLE ex_financial_ops ADD COLUMN reconciliation_epoch INTEGER NOT NULL DEFAULT 0')
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
@@ -369,7 +402,7 @@ class SQLiteExchangeStore:
                     old=db.execute("SELECT sql FROM sqlite_master WHERE type='index' AND name=?",(name,)).fetchone()
                     if old is None:db.execute(statement)
                     elif old!=(statement,):raise CompatibilityError(5009)
-                previous_schemas={0:(),1:self._schema_v1,2:self._schema_v2,3:self._schema_v3,4:self._schema_v4,5:self._schema_v5,6:self._schema_v6,7:self._schema_v7,8:self._schema_v8,9:self._schema_v9,10:self._schema_v10,11:self._schema_v11,12:self._schema_v12,13:self._schema_v13,14:self._schema_v14,15:self._schema_v15,16:self._schema}
+                previous_schemas={0:(),1:self._schema_v1,2:self._schema_v2,3:self._schema_v3,4:self._schema_v4,5:self._schema_v5,6:self._schema_v6,7:self._schema_v7,8:self._schema_v8,9:self._schema_v9,10:self._schema_v10,11:self._schema_v11,12:self._schema_v12,13:self._schema_v13,14:self._schema_v14,15:self._schema_v15,16:self._schema_v16,17:self._schema}
                 previous_names={statement.split()[2] for statement in previous_schemas[version]}
                 for statement in self._schema:
                     name=statement.split()[2]
@@ -414,6 +447,16 @@ class SQLiteExchangeStore:
                 from .reconciliation import ZERO
                 zero_sql=ZERO.replace("'","''")
                 if version<12:db.execute("INSERT INTO ex_recon_state(instance,alias,phase,cursor,digest,totals) SELECT instance,alias,'UNINITIALIZED','null','','"+zero_sql+"' FROM ex_wallets")
+                if version<17:
+                    from .reconciliation import FIELDS,OLD_FIELDS
+                    for inst,wal,phase,raw in db.execute('SELECT instance,alias,phase,totals FROM ex_recon_state'):
+                        totals=json.loads(raw)
+                        if set(totals)==set(FIELDS):continue
+                        if set(totals)!=set(OLD_FIELDS):raise CompatibilityError(5009)
+                        totals.update({key:'0' for key in FIELDS if key not in totals})
+                        target='UNINITIALIZED' if phase=='UNINITIALIZED' else 'DEPOSITS'
+                        digest='' if target=='UNINITIALIZED' else self._recon_digest(inst,wal,target,None,totals)
+                        db.execute('UPDATE ex_recon_state SET phase=?,cursor=\'null\',digest=?,totals=?,processed_revision=-1 WHERE instance=? AND alias=?',(target,digest,canonical(totals),inst,wal))
                 recon_triggers=[
                     "CREATE TRIGGER ex_recon_wallet AFTER INSERT ON ex_wallets BEGIN INSERT INTO ex_recon_state(instance,alias,phase,cursor,digest,totals) VALUES (NEW.instance,NEW.alias,'UNINITIALIZED','null','','"+zero_sql+"'); END",
                     'CREATE TRIGGER ex_recon_pending_insert AFTER INSERT ON ex_recon_work BEGIN UPDATE ex_recon_state SET pending=pending+1 WHERE instance=NEW.instance AND alias=NEW.alias; END',
@@ -448,9 +491,19 @@ class SQLiteExchangeStore:
                 ])
                 for action,suffix in (('INSERT','insert'),('UPDATE OF observation','update')):
                     recon_triggers.append("CREATE TRIGGER ex_settlement_enqueue_"+suffix+" AFTER "+action+" ON ex_deposits WHEN EXISTS(SELECT 1 FROM ex_settlement_jobs WHERE instance=NEW.instance AND alias=NEW.alias) BEGIN INSERT INTO ex_settlement_queue(instance,alias,genesis,txid,vout) VALUES (NEW.instance,NEW.alias,NEW.genesis,NEW.txid,NEW.vout) ON CONFLICT(instance,genesis,txid,vout) DO NOTHING; END")
+                for action,suffix in (('INSERT','insert'),('UPDATE OF customer,state,script','update')):
+                    recon_triggers.append("CREATE TRIGGER ex_history_address_"+suffix+" AFTER "+action+" ON ex_allocations WHEN NEW.customer IS NOT NULL AND NEW.script IS NOT NULL AND EXISTS(SELECT 1 FROM ex_history_state WHERE instance=NEW.instance AND alias=NEW.alias) BEGIN INSERT INTO ex_history_addresses(instance,alias,allocation) VALUES (NEW.instance,NEW.alias,NEW.id) ON CONFLICT(instance,allocation) DO NOTHING; END")
+                recon_triggers.extend([
+                    'CREATE TRIGGER ex_core_work_insert AFTER INSERT ON ex_core_audit_work BEGIN UPDATE ex_core_audit_state SET pending=pending+1 WHERE instance=NEW.instance AND alias=NEW.alias; END',
+                    'CREATE TRIGGER ex_core_work_delete AFTER DELETE ON ex_core_audit_work BEGIN UPDATE ex_core_audit_state SET pending=pending-1 WHERE instance=OLD.instance AND alias=OLD.alias; END',
+                ])
+                for action,suffix,condition in (('INSERT','insert','1'),('UPDATE','update','NEW.observation!=OLD.observation OR NEW.block_height IS NOT OLD.block_height')):
+                    recon_triggers.append("CREATE TRIGGER ex_core_dirty_"+suffix+" AFTER "+action+" ON ex_history_transactions WHEN "+condition+" BEGIN INSERT INTO ex_core_audit_work(instance,alias,txid) VALUES (NEW.instance,NEW.alias,NEW.txid) ON CONFLICT(instance,alias,txid) DO NOTHING; END")
+                for action,suffix,prefix in (('INSERT','insert','NEW'),('DELETE','delete','OLD')):
+                    recon_triggers.append("CREATE TRIGGER ex_core_ref_"+suffix+" AFTER "+action+" ON ex_recon_txrefs WHEN EXISTS(SELECT 1 FROM ex_core_audit_state WHERE instance="+prefix+".instance AND alias="+prefix+".alias) BEGIN INSERT INTO ex_core_audit_work(instance,alias,txid) VALUES ("+prefix+".instance,"+prefix+".alias,"+prefix+".txid) ON CONFLICT(instance,alias,txid) DO NOTHING; END")
                 for table,kind,reference,columns in (
                     ('ex_deposits','deposit',"NEW.genesis||':'||NEW.txid||':'||NEW.vout",'observation,units'),
-                    ('ex_financial_ops','financial','NEW.id','txid,network_fee,customer_charge,details,kind'),
+                    ('ex_financial_ops','financial','NEW.id','txid,network_fee,customer_charge,details,kind,receipt'),
                 ):
                     for action in ('INSERT','UPDATE OF '+columns):
                         name='ex_recon_'+kind+'_'+('insert' if action=='INSERT' else 'update')
@@ -459,7 +512,10 @@ class SQLiteExchangeStore:
                     name=sql.split()[2]
                     prior=db.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND name=?",(name,)).fetchone()
                     if prior is None:db.execute(sql)
-                    elif prior!=(sql,):raise CompatibilityError(5009)
+                    elif prior!=(sql,):
+                        if version<17 and name in ('ex_recon_wallet','ex_recon_financial_update'):
+                            db.execute('DROP TRIGGER '+name);db.execute(sql)
+                        else:raise CompatibilityError(5009)
                 position_trigger='CREATE TRIGGER ex_event_position AFTER INSERT ON ex_deposit_events BEGIN INSERT INTO ex_event_positions(event,instance) VALUES (NEW.id,NEW.instance); END'
                 prior=db.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND name='ex_event_position'").fetchone()
                 if prior is None:db.execute(position_trigger)
@@ -1019,27 +1075,29 @@ class SQLiteExchangeStore:
             if db.execute('UPDATE ex_monitors SET status=?,tip=?,scan_digest=?,scan_after=? WHERE instance=? AND alias=?',(status,tip,scan_digest,scan_after,instance,alias)).rowcount!=1:raise CompatibilityError(5009)
 
     def recognize_deposit(self,instance,alias,allocation,txid,vout,units,coinbase,observation):
+        with self._atomic() as db:self._recognize_deposit(db,instance,alias,allocation,txid,vout,units,coinbase,observation)
+
+    def _recognize_deposit(self,db,instance,alias,allocation,txid,vout,units,coinbase,observation):
         from mercatura.rpc.models import hash_identifier
         from mercatura.amounts import Amount
         hash_identifier(txid);Amount(units)
         if type(vout) is not int or not 0<=vout<=100000 or type(coinbase) is not bool:raise ValidationError(4005)
         payload=canonical(observation)
-        with self._atomic() as db:
-            owner=self._allocation_row(db,instance,allocation)
-            if owner is None or owner['alias']!=alias or owner['customer'] is None:raise CompatibilityError(5001)
-            genesis=owner['genesis']
-            prior=db.execute('SELECT instance,alias,allocation,units,coinbase,observation FROM ex_deposits WHERE genesis=? AND txid=? AND vout=?',(genesis,txid,vout)).fetchone()
-            immutable=(instance,alias,allocation,units,int(coinbase))
-            if prior is not None:
-                if prior[:5]!=immutable:raise FinancialSafetyError(8009)
-                if prior[5]==payload:return
-                db.execute('UPDATE ex_deposits SET observation=? WHERE genesis=? AND txid=? AND vout=?',(payload,genesis,txid,vout));kind='DEPOSIT_STATUS_CHANGED'
-            else:
-                self._capacity(db,'ex_deposits')
-                db.execute('INSERT INTO ex_deposits VALUES (?,?,?,?,?,?,?,?,?)',(instance,genesis,txid,vout,alias,allocation,units,int(coinbase),payload));kind='DEPOSIT_DETECTED'
-            if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=self.policy.maximum_pending_events:raise ResourceError(9011)
-            event=dict(genesis=genesis,txid=txid,vout=vout,allocation=allocation,customer=owner['customer'],units=units,coinbase=coinbase,observation=observation)
-            db.execute('INSERT INTO ex_deposit_events(id,instance,genesis,txid,vout,kind,payload) VALUES (?,?,?,?,?,?,?)',(uuid.uuid4().hex,instance,genesis,txid,vout,kind,canonical(event)))
+        owner=self._allocation_row(db,instance,allocation)
+        if owner is None or owner['alias']!=alias or owner['customer'] is None:raise CompatibilityError(5001)
+        genesis=owner['genesis']
+        prior=db.execute('SELECT instance,alias,allocation,units,coinbase,observation FROM ex_deposits WHERE genesis=? AND txid=? AND vout=?',(genesis,txid,vout)).fetchone()
+        immutable=(instance,alias,allocation,units,int(coinbase))
+        if prior is not None:
+            if prior[:5]!=immutable:raise FinancialSafetyError(8009)
+            if prior[5]==payload:return
+            db.execute('UPDATE ex_deposits SET observation=? WHERE genesis=? AND txid=? AND vout=?',(payload,genesis,txid,vout));kind='DEPOSIT_STATUS_CHANGED'
+        else:
+            self._capacity(db,'ex_deposits')
+            db.execute('INSERT INTO ex_deposits VALUES (?,?,?,?,?,?,?,?,?)',(instance,genesis,txid,vout,alias,allocation,units,int(coinbase),payload));kind='DEPOSIT_DETECTED'
+        if db.execute('SELECT count(*) FROM ex_deposit_events WHERE instance=? AND acknowledged=0',(instance,)).fetchone()[0]>=self.policy.maximum_pending_events:raise ResourceError(9011)
+        event=dict(genesis=genesis,txid=txid,vout=vout,allocation=allocation,customer=owner['customer'],units=units,coinbase=coinbase,observation=observation)
+        db.execute('INSERT INTO ex_deposit_events(id,instance,genesis,txid,vout,kind,payload) VALUES (?,?,?,?,?,?,?)',(uuid.uuid4().hex,instance,genesis,txid,vout,kind,canonical(event)))
 
     def deposits(self,instance,alias,txid=None):
         with self._read() as db:
@@ -1368,12 +1426,19 @@ class SQLiteExchangeStore:
             db.execute("UPDATE ex_financial_ops SET receipt=?,state='REVERSED' WHERE instance=? AND id=?",(canonical(dict(old['receipt'],reversal=receipt)),instance,operation))
             return self._financial_row(db,instance,operation)
 
-    def record_accounting_report(self,instance,alias,report):
+    def record_accounting_report(self,instance,alias,report,*,source_revision=None,history_revision=None):
         payload=canonical(report);status=report['status']
-        if status not in ('READY','RECONCILIATION_REQUIRED'):raise ValidationError(4005)
+        if status not in ('READY','RECONCILING','RECONCILIATION_REQUIRED'):raise ValidationError(4005)
         with self._atomic() as db:
+            if status=='READY' and source_revision is not None:
+                source=self._recon_load(db,instance,alias);history=self._history_load(db,instance,alias);audit=self._core_audit_load(db,instance,alias)
+                if (not source['local_complete'] or source['revision']!=source_revision or history['revision']!=history_revision
+                        or history['known']!=report.get('native_core_txcount')
+                        or self._settlement_blocked(db,instance,alias) or not audit['complete']
+                        or any(audit['value'][k] for k in ('unexpected','missing','unknown'))
+                        or db.execute('SELECT status,tip FROM ex_monitors WHERE instance=? AND alias=?',(instance,alias)).fetchone()!=('READY',report['tip'])):raise FinancialSafetyError(8011)
             db.execute('INSERT INTO ex_accounting_gates VALUES (?,?,?,?) ON CONFLICT(instance,alias) DO UPDATE SET status=excluded.status,report=excluded.report',(instance,alias,status,payload))
-            if status!='READY':
+            if status=='RECONCILIATION_REQUIRED':
                 # A durable range barrier preserves existing per-operation holds
                 # without rewriting all historical operation rows in this transaction.
                 db.execute('INSERT INTO ex_wallet_financial_epochs VALUES (?,?,1) ON CONFLICT(instance,alias) DO UPDATE SET epoch=epoch+1',(instance,alias))
@@ -1839,8 +1904,10 @@ class SQLiteExchangeStore:
                 values,txid=contribute(kind,record,approved)
                 if set(values)!=set(FIELDS) or any(type(value) is not int or value<0 or len(str(value))>128 for value in values.values()):raise FinancialSafetyError(8011)
                 old=db.execute('SELECT contribution,txid FROM ex_recon_items WHERE instance=? AND alias=? AND kind=? AND reference=?',(instance,alias,kind,reference)).fetchone()
-                previous={key:0 for key in FIELDS} if old is None else {key:int(value) for key,value in json.loads(old[0]).items()}
-                if set(previous)!=set(FIELDS):raise FinancialSafetyError(8011)
+                from .reconciliation import OLD_FIELDS
+                raw_previous={} if old is None else json.loads(old[0])
+                if old is not None and set(raw_previous) not in (set(FIELDS),set(OLD_FIELDS)):raise FinancialSafetyError(8011)
+                previous={key:int(raw_previous.get(key,'0')) for key in FIELDS}
                 for key in FIELDS:
                     totals[key]+=values[key]-previous[key]
                     if totals[key]<0 or len(str(totals[key]))>128:raise FinancialSafetyError(8011)
@@ -1860,6 +1927,184 @@ class SQLiteExchangeStore:
             db.execute('UPDATE ex_recon_state SET phase=?,cursor=?,digest=?,totals=? WHERE instance=? AND alias=?',(phase,canonical(cursor),digest,canonical(encoded_totals),instance,alias))
             db.execute("UPDATE ex_recon_state SET processed_revision=revision WHERE instance=? AND alias=? AND phase='COMPLETE' AND pending=0",(instance,alias))
             return self._recon_load(db,instance,alias)
+
+    @staticmethod
+    def _history_digest(instance,alias,value):
+        return hashlib.sha256(canonical([instance,alias,value]).encode()).hexdigest()
+
+    def begin_history(self,instance,alias):
+        from .history import initial_history
+        value=initial_history()
+        with self._atomic() as db:
+            existing=db.execute('SELECT 1 FROM ex_history_state WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            if existing:
+                if db.execute('SELECT 1 FROM ex_core_audit_state WHERE instance=? AND alias=?',(instance,alias)).fetchone() is None:raise FinancialSafetyError(8011)
+                return
+            db.execute('INSERT INTO ex_history_state(instance,alias,revision,value,digest,count_digest) VALUES (?,?,0,?,?,?)',
+                (instance,alias,canonical(value),self._history_digest(instance,alias,value),self._history_digest(instance,alias,0)))
+            audit=dict(phase='BOOTSTRAP',cursor='',unexpected=0,missing=0,unknown=0)
+            db.execute('INSERT INTO ex_core_audit_state(instance,alias,value,digest) VALUES (?,?,?,?)',(instance,alias,canonical(audit),self._history_digest(instance,alias,audit)))
+
+    def _history_load(self,db,instance,alias):
+        from .history import validate_history
+        row=db.execute('SELECT revision,value,digest,known,count_digest FROM ex_history_state WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+        if row is None:raise FinancialSafetyError(8011)
+        revision,raw,digest,known,count_digest=row
+        try:value=json.loads(raw);validate_history(value)
+        except (ValueError,TypeError,KeyError,ValidationError):raise FinancialSafetyError(8011) from None
+        if (type(revision) is not int or revision<0 or type(known) is not int or known<0
+                or digest!=self._history_digest(instance,alias,value) or count_digest!=self._history_digest(instance,alias,known)):raise FinancialSafetyError(8011)
+        exists=db.execute('SELECT 1 FROM ex_history_transactions WHERE instance=? AND alias=? LIMIT 1',(instance,alias)).fetchone() is not None
+        if (known>0)!=exists:raise FinancialSafetyError(8011)
+        return dict(value=value,revision=revision,known=known)
+
+    def history_target(self,instance,alias):
+        with self._read() as db:
+            row=db.execute('SELECT policy FROM ex_settlement_policies WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+            policy={} if row is None else json.loads(row[0])
+            return max([policy.get('confirmations',24),*(tier['confirmations'] for tier in policy.get('tiers',[]))])
+
+    def history_state(self,instance,alias):
+        with self._read() as db:return self._history_load(db,instance,alias)
+
+    def history_claim(self,instance,alias,*,seconds=120):
+        # Expiry applies ONLY to read-only monitoring work, never financial claims.
+        if type(seconds) is not int or not 1<=seconds<=3600:raise ValidationError(4005)
+        token=uuid.uuid4().hex
+        with self._atomic() as db:
+            self._history_load(db,instance,alias)
+            if db.execute('UPDATE ex_history_state SET owner=?,lease=? WHERE instance=? AND alias=? AND (owner IS NULL OR lease<?)',
+                    (token,int(time.time())+seconds,instance,alias,int(time.time()))).rowcount!=1:raise ResourceError(9011)
+        return token
+
+    @staticmethod
+    def _history_owner(db,instance,alias,token):
+        row=db.execute('SELECT owner,lease FROM ex_history_state WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+        if row is None or row[0]!=token or row[1]<int(time.time()):raise ResourceError(9011)
+
+    def history_release(self,instance,alias,token):
+        with self._atomic() as db:db.execute('UPDATE ex_history_state SET owner=NULL,lease=0 WHERE instance=? AND alias=? AND owner=?',(instance,alias,token))
+
+    def history_save(self,instance,alias,token,revision,value):
+        from .history import validate_history
+        validate_history(value)
+        with self._atomic() as db:
+            self._history_owner(db,instance,alias,token)
+            if db.execute('UPDATE ex_history_state SET value=?,digest=?,revision=revision+1,lease=? WHERE instance=? AND alias=? AND revision=?',
+                    (canonical(value),self._history_digest(instance,alias,value),int(time.time())+120,instance,alias,revision)).rowcount!=1:raise ResourceError(9011)
+
+    def history_contains(self,instance,alias,txid):
+        with self._read() as db:return db.execute('SELECT 1 FROM ex_history_transactions WHERE instance=? AND alias=? AND txid=?',(instance,alias,txid)).fetchone() is not None
+
+    def history_page(self,instance,alias,*,kind='all',after='',limit=128,ancestor=None):
+        if type(limit) is not int or not 1<=limit<=self.policy.maximum_page_size:raise ValidationError(4005)
+        with self._read() as db:
+            if kind=='affected':
+                if type(ancestor) is not int or ancestor<0 or type(after) is not list or len(after)!=2:raise ValidationError(4005)
+                return tuple(dict(txid=r[0],cursor=[r[1],r[0]]) for r in db.execute('SELECT txid,block_height FROM ex_history_transactions INDEXED BY ex_history_height WHERE instance=? AND alias=? AND block_height>? AND (block_height,txid)>(?,?) ORDER BY block_height,txid LIMIT ?',
+                    (instance,alias,ancestor,*after,limit)))
+            if kind not in ('all','watch'):raise ValidationError(4005)
+            condition=' AND watch=1' if kind=='watch' else ''
+            return tuple(dict(txid=r[0],cursor=r[0]) for r in db.execute('SELECT txid FROM ex_history_transactions WHERE instance=? AND alias=?'+condition+' AND txid>? ORDER BY txid LIMIT ?',(instance,alias,after,limit)))
+
+    def history_observe(self,instance,alias,token,txid,observation,block_height,watch,outputs):
+        from mercatura.rpc.models import hash_identifier,hex_bytes
+        from mercatura.amounts import Amount
+        hash_identifier(txid);payload=canonical(observation)
+        if type(watch) is not bool or type(outputs) is not list or len(outputs)>10000:raise ValidationError(4005)
+        if block_height is not None and (type(block_height) is not int or block_height<0):raise ValidationError(4005)
+        for value in outputs:
+            if type(value['vout']) is not int or not 0<=value['vout']<2**32:raise ValidationError(4005)
+            Amount(value['units']);hex_bytes(value['script'],maximum_bytes=34)
+        with self._atomic() as db:
+            self._history_owner(db,instance,alias,token);state=self._history_load(db,instance,alias)
+            existing=db.execute('SELECT observation FROM ex_history_transactions WHERE instance=? AND alias=? AND txid=?',(instance,alias,txid)).fetchone()
+            db.execute('INSERT INTO ex_history_transactions VALUES (?,?,?,?,?,?,?) ON CONFLICT(instance,alias,txid) DO UPDATE SET observation=excluded.observation,block_height=excluded.block_height,watch=excluded.watch,status=excluded.status',
+                (instance,alias,txid,payload,block_height,int(watch),observation['status']))
+            if existing is None:
+                count=state['known']+1
+                db.execute('UPDATE ex_history_state SET known=?,count_digest=? WHERE instance=? AND alias=?',(count,self._history_digest(instance,alias,count),instance,alias))
+            genesis=json.loads(db.execute('SELECT identity FROM ex_instances WHERE id=?',(instance,)).fetchone()[0])['genesis']
+            if not outputs and existing is not None and observation['status']=='UNKNOWN':
+                outputs=[dict(vout=r[0],script=r[1],units=r[2],coinbase=bool(r[3])) for r in db.execute('SELECT vout,script,units,coinbase FROM ex_history_outputs WHERE instance=? AND alias=? AND txid=? ORDER BY vout LIMIT 10001',(instance,alias,txid))]
+                if len(outputs)>10000:raise ResourceError(9011)
+            for value in outputs:
+                expected=(value['script'],value['units'],int(value['coinbase']))
+                old=db.execute('SELECT script,units,coinbase FROM ex_history_outputs WHERE instance=? AND alias=? AND txid=? AND vout=?',(instance,alias,txid,value['vout'])).fetchone()
+                if old is not None and old!=expected:raise FinancialSafetyError(8009)
+                if old is None:db.execute('INSERT INTO ex_history_outputs VALUES (?,?,?,?,?,?,?)',(instance,alias,txid,value['vout'],*expected))
+                owner=db.execute('SELECT id FROM ex_allocations WHERE genesis=? AND script=? AND instance=? AND alias=? AND customer IS NOT NULL',(genesis,value['script'],instance,alias)).fetchone()
+                if owner:self._recognize_deposit(db,instance,alias,owner[0],txid,value['vout'],value['units'],value['coinbase'],observation)
+            db.execute('UPDATE ex_history_state SET lease=? WHERE instance=? AND alias=?',(int(time.time())+120,instance,alias))
+
+    def history_match_addresses(self,instance,alias,token,*,limit=128,height):
+        if type(limit) is not int or not 1<=limit<=self.policy.maximum_page_size:raise ValidationError(4005)
+        with self._atomic() as db:
+            self._history_owner(db,instance,alias,token)
+            work=db.execute('SELECT sequence,allocation,after_txid,after_vout FROM ex_history_addresses WHERE instance=? AND alias=? ORDER BY sequence LIMIT 1',(instance,alias)).fetchone()
+            if work is None:return True
+            sequence,allocation,after_txid,after_vout=work;owner=self._allocation_row(db,instance,allocation)
+            if owner is None or owner['state']!='READY':return False
+            rows=db.execute('SELECT o.txid,o.vout,o.units,o.coinbase,t.observation,t.block_height FROM ex_history_outputs o INDEXED BY ex_history_output_script JOIN ex_history_transactions t ON t.instance=o.instance AND t.alias=o.alias AND t.txid=o.txid WHERE o.instance=? AND o.alias=? AND o.script=? AND (o.txid,o.vout)>(?,?) ORDER BY o.txid,o.vout LIMIT ?',
+                (instance,alias,owner['script'],after_txid,after_vout,limit)).fetchall()
+            for txid,vout,units,coinbase,raw,block_height in rows:
+                observed=json.loads(raw)
+                if observed['status']=='CONFIRMED' and block_height is not None:observed['confirmations']=height-block_height+1
+                self._recognize_deposit(db,instance,alias,allocation,txid,vout,units,bool(coinbase),observed)
+            if len(rows)<limit:db.execute('DELETE FROM ex_history_addresses WHERE sequence=?',(sequence,))
+            else:db.execute('UPDATE ex_history_addresses SET after_txid=?,after_vout=? WHERE sequence=?',(rows[-1][0],rows[-1][1],sequence))
+            return db.execute('SELECT 1 FROM ex_history_addresses WHERE instance=? AND alias=? LIMIT 1',(instance,alias)).fetchone() is None
+
+    def history_ready(self,instance,alias,core_count):
+        with self._read() as db:
+            state=self._history_load(db,instance,alias)
+            return (state['value']['phase']=='HEAD' and state['value']['reorg_ancestor'] is None
+                and state['value']['event_work'] is None and state['known']==core_count
+                and db.execute('SELECT 1 FROM ex_history_addresses WHERE instance=? AND alias=? LIMIT 1',(instance,alias)).fetchone() is None
+                and db.execute("SELECT 1 FROM ex_history_transactions WHERE instance=? AND alias=? AND status='UNKNOWN' LIMIT 1",(instance,alias)).fetchone() is None
+                and db.execute("SELECT 1 FROM ex_allocations INDEXED BY ex_allocation_unready WHERE instance=? AND alias=? AND customer IS NOT NULL AND script IS NOT NULL AND state!='READY' LIMIT 1",(instance,alias)).fetchone() is None)
+
+    def _core_audit_load(self,db,instance,alias):
+        row=db.execute('SELECT value,digest,pending FROM ex_core_audit_state WHERE instance=? AND alias=?',(instance,alias)).fetchone()
+        if row is None:raise FinancialSafetyError(8011)
+        try:
+            raw,digest,pending=row;value=json.loads(raw)
+            if set(value)!={'phase','cursor','unexpected','missing','unknown'} or value['phase'] not in ('BOOTSTRAP','COMPLETE'):raise ValueError()
+            if value['cursor']!='':
+                from mercatura.rpc.models import hash_identifier
+                hash_identifier(value['cursor'])
+            if any(type(value[k]) is not int or value[k]<0 for k in ('unexpected','missing','unknown')):raise ValueError()
+            if type(pending) is not int or pending<0 or digest!=self._history_digest(instance,alias,value):raise ValueError()
+            exists=db.execute('SELECT 1 FROM ex_core_audit_work WHERE instance=? AND alias=? LIMIT 1',(instance,alias)).fetchone() is not None
+            if (pending>0)!=exists:raise ValueError()
+        except (ValueError,TypeError,KeyError,ValidationError):raise FinancialSafetyError(8011) from None
+        return dict(value=value,pending=pending,complete=value['phase']=='COMPLETE' and pending==0)
+
+    def advance_core_audit(self,instance,alias,*,maximum_rows=128):
+        if type(maximum_rows) is not int or not 1<=maximum_rows<=self.policy.maximum_page_size:raise ValidationError(4005)
+        with self._atomic() as db:
+            state=self._core_audit_load(db,instance,alias);value=state['value']
+            if value['phase']=='BOOTSTRAP':
+                rows=db.execute('SELECT txid FROM ex_recon_txrefs WHERE instance=? AND alias=? AND txid>? ORDER BY txid LIMIT ?',(instance,alias,value['cursor'],maximum_rows)).fetchall()
+                for (txid,) in rows:db.execute('INSERT INTO ex_core_audit_work(instance,alias,txid) VALUES (?,?,?) ON CONFLICT(instance,alias,txid) DO NOTHING',(instance,alias,txid))
+                if len(rows)<maximum_rows:value['phase']='COMPLETE';value['cursor']=''
+                else:value['cursor']=rows[-1][0]
+            work=db.execute('SELECT sequence,txid FROM ex_core_audit_work WHERE instance=? AND alias=? ORDER BY sequence LIMIT ?',(instance,alias,maximum_rows)).fetchall()
+            for sequence,txid in work:
+                native=db.execute('SELECT status FROM ex_history_transactions WHERE instance=? AND alias=? AND txid=?',(instance,alias,txid)).fetchone()
+                reference=db.execute('SELECT 1 FROM ex_recon_txrefs WHERE instance=? AND alias=? AND txid=?',(instance,alias,txid)).fetchone()
+                status='UNKNOWN' if native==('UNKNOWN',) else 'UNEXPECTED' if native is not None and reference is None else 'MISSING' if native is None and reference is not None else 'KNOWN'
+                old=db.execute('SELECT status FROM ex_core_audit_items WHERE instance=? AND alias=? AND txid=?',(instance,alias,txid)).fetchone()
+                if old and old[0] not in ('KNOWN','UNEXPECTED','MISSING','UNKNOWN'):raise FinancialSafetyError(8011)
+                if old and old[0]!='KNOWN':value[old[0].lower()]-=1
+                if status!='KNOWN':value[status.lower()]+=1
+                if any(value[k]<0 for k in ('unexpected','missing','unknown')):raise FinancialSafetyError(8011)
+                db.execute('INSERT INTO ex_core_audit_items VALUES (?,?,?,?) ON CONFLICT(instance,alias,txid) DO UPDATE SET status=excluded.status',(instance,alias,txid,status))
+                db.execute('DELETE FROM ex_core_audit_work WHERE sequence=?',(sequence,))
+            db.execute('UPDATE ex_core_audit_state SET value=?,digest=? WHERE instance=? AND alias=?',(canonical(value),self._history_digest(instance,alias,value),instance,alias))
+            result=self._core_audit_load(db,instance,alias)
+            examples={status.lower():tuple(r[0] for r in db.execute('SELECT txid FROM ex_core_audit_items WHERE instance=? AND alias=? AND status=? ORDER BY txid LIMIT 128',(instance,alias,status))) for status in ('UNEXPECTED','MISSING','UNKNOWN')}
+            return dict(result,samples=examples)
 
     def close(self):
         with self._lock:

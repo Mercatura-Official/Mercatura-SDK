@@ -7,6 +7,15 @@ from mercatura.events import EventPoller,stream_identity
 from mercatura.errors import FinancialSafetyError,CompatibilityError,ValidationError,CoreRPCError,ResourceError
 from mercatura.rpc.models import field_value,hash_identifier
 from .models import canonical
+from .history import WalletHistoryPager
+
+
+class _ExchangeChainPoller(EventPoller):
+    def _wallet(self,state,events,chain):
+        # Exchange wallet history is normalized/paginated separately. The inherited
+        # finite legacy map is retained for compatibility, never grown or treated
+        # as complete exchange accounting. DepositMonitor verifies native flags.
+        return chain['bestblockhash'],True
 
 
 class DepositMonitor:
@@ -26,13 +35,14 @@ class DepositMonitor:
         self.instance=self.exchange.identity.instance_id;self.alias=alias;self.events=event_store
         self.start=start_height;self.maximum=maximum_transactions;self._lock=threading.Lock()
         wallet=registry.select(wallet_role,alias)['wallet'];self.rpc=self.exchange.rpc.for_wallet(wallet)
-        self.poller=EventPoller(self.rpc,event_store,source_id=identity['source_id'],stream_id=identity['stream_id'],
+        self.poller=_ExchangeChainPoller(self.rpc,event_store,source_id=identity['source_id'],stream_id=identity['stream_id'],
             start_height=start_height,required_confirmations=self.exchange.policy.deposit_confirmations,wallet_journal=registry.journal)
         self.subscription='sdk4-output-recognition'
         policy=dict(identity=identity,start_height=start_height)
         if wallet_role!='deposit':policy['wallet_role']=wallet_role
         self.store.bind_monitor(self.instance,alias,policy)
         self.events.subscribe(self.subscription)
+        self.history=WalletHistoryPager(self)
 
     def _accounting(self):
         binding,client,info=self.registry._binding(self.alias)
@@ -53,17 +63,18 @@ class DepositMonitor:
         if chain['pruned'] and (type(chain.get('pruneheight')) is not int or chain['pruneheight']>self.start):raise FinancialSafetyError(8011)
         return tip,height,client
 
-    def _transaction(self,txid,scripts,tip,height,client):
+    def _transaction(self,txid,scripts,tip,height,client,*,history_token=None):
         txid=hash_identifier(txid)
         try:value=self.rpc.call('gettransaction',[txid])
         except CoreRPCError as error:
             if error.core_rpc_code!=-5:raise
-            for deposit in self.store.deposits(self.instance,self.alias,txid):
-                self.store.recognize_deposit(self.instance,self.alias,deposit['allocation'],txid,deposit['vout'],deposit['units'],deposit['coinbase'],dict(status='UNKNOWN',confirmations=None,block_hash=None,active_chain=None))
+            if history_token is not None:
+                self.store.history_observe(self.instance,self.alias,history_token,txid,
+                    dict(status='UNKNOWN',confirmations=None,block_hash=None,active_chain=None),None,True,[])
             raise FinancialSafetyError(8008) from None
         if value.get('txid')!=txid:raise ValidationError(4013)
         count=field_value(value,'confirmations',int);block=value.get('blockhash')
-        active=False
+        active=False;block_height=None
         if count>0:
             block=hash_identifier(block);header=self.rpc.call('getblockheader',[block])
             block_height=field_value(header,'height',int)
@@ -82,10 +93,13 @@ class DepositMonitor:
         if transaction.txid.value!=txid:raise ValidationError(4013)
         if len(transaction.outputs)>10000:raise ResourceError(9011)
         coinbase=any(i.coinbase for i in transaction.inputs)
-        matches=[(output,scripts[output.script.hex()]) for output in transaction.outputs if output.script.hex() in scripts]
+        if coinbase and count<=0:observation['status']='ORPHANED'
         if self.rpc.call('getbestblockhash')!=tip:raise FinancialSafetyError(8008)
-        for output,allocation in matches:
-            self.store.recognize_deposit(self.instance,self.alias,allocation['id'],txid,output.index,output.amount.units,coinbase,observation)
+        target=self.store.history_target(self.instance,self.alias)
+        self.store.history_observe(self.instance,self.alias,history_token,txid,observation,block_height,
+            count<max(target,101 if coinbase else target),
+            [dict(vout=output.index,units=output.amount.units,script=output.script.hex(),coinbase=coinbase)
+                for output in transaction.outputs if len(output.script)==34 and output.script[:1] in (b'\x52',b'\x53')])
 
     def poll(self):
         if not self._lock.acquire(blocking=False):raise ResourceError(9011)
@@ -107,32 +121,15 @@ class DepositMonitor:
         else:
             checkpoint=self.poller.poll()
             batch=self.events.read(self.subscription,limit=self.maximum)
-        rows=self.store.assigned_scripts(self.instance,self.alias)
-        scripts={r['script']:r for r in rows}
-        digest=hashlib.sha256()
-        for row in rows:digest.update(canonical(row).encode())
-        digest=digest.hexdigest()
-        # A newly assigned pool address can already have a historical wallet payment.
-        # Revisit tracked wallet transactions in bounded, restartable pages on changes.
-        scan_after=prior['scan_after'] if prior['scan_digest']==digest else ''
-        scan_complete=scan_after=='~' and prior['scan_digest']==digest
-        if not scan_complete and checkpoint is not None and checkpoint.ready:
-            ids=sorted(k for k in self.events.snapshot()[1]['transactions'] if k>scan_after)
-            for txid in ids[:self.maximum]:self._transaction(txid,scripts,tip,height,client)
-            scan_complete=len(ids)<=self.maximum
-            scan_after='~' if scan_complete else ids[self.maximum-1]
-        for event in batch:
-            txid=event['payload'].get('txid')
-            if txid is not None:self._transaction(txid,scripts,tip,height,client)
-            self.events.acknowledge(self.subscription,event['sequence'])
+        history_ready=self.history.advance(tip,height,client)
         pending=bool(self.events.read(self.subscription,limit=1))
         current_tip,_,_=self._accounting()
         if current_tip!=tip:raise FinancialSafetyError(8008)
         ready=(checkpoint is not None and checkpoint.ready and checkpoint.value['block_hash']==tip
-            and checkpoint.value['block_height']==height and scan_complete and not pending and not self.registry.journal.has_unresolved()
-            and all(r['state']=='READY' for r in rows)
-            and self.store.assigned_scripts(self.instance,self.alias)==rows)
-        self.store.update_monitor(self.instance,self.alias,status='READY' if ready else 'RECONCILING',tip=tip,scan_digest=digest,scan_after=scan_after)
+            and checkpoint.value['block_height']==height and history_ready and not pending
+            and not self.registry.journal.has_unresolved())
+        self.store.update_monitor(self.instance,self.alias,status='READY' if ready else 'RECONCILING',tip=tip,
+            scan_digest='normalized-core-history-v1',scan_after='~' if history_ready else '')
         return self.store.monitor(self.instance,self.alias)
 
     async def poll_async(self):return await asyncio.to_thread(self.poll)

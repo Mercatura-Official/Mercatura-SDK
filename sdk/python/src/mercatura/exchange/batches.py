@@ -107,7 +107,7 @@ class BatchWithdrawalService(WithdrawalService):
         row=self._row(claim,('CLAIMED',))
         if 'members' not in row['approved']:return super().reserve(claim)
         tx=self._wallet(row)
-        values=UTXOClient(tx.rpc).wallet_unspent(minimum_confirmations=1,maximum_outputs=1000,eligible_only=True)
+        values=UTXOClient(tx.rpc).wallet_candidates(minimum_confirmations=1,maximum_outputs=1000,eligible_only=True).outputs
         candidates=[dict(txid=u.outpoint.txid,vout=u.outpoint.index,units=u.amount.units,script=u.script_pub_key.raw.hex()) for u in values]
         candidates=self.store.unreserved_candidates(row['approved']['genesis'],candidates)
         required=row['approved']['units']+row['approved']['maximum_network_fee']

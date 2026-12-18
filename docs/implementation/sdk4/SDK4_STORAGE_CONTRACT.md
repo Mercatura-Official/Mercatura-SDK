@@ -267,3 +267,12 @@ interruption without submission evidence stays fail-closed for controlled audit.
 
 This is current implementation work, not completed storage-finding acceptance.
 Bounded live history/accounting and complete historical audit remain outstanding.
+
+## Current schema17 continuation
+
+The SDK4.1 limits described above are historical design-stage behavior. The owner-
+approved storage correction removes default lifetime financial row quotas. Current
+resource policy, retention, normalized history, source/Core identity reconciliation,
+and deferred Core-side complexity are maintained in [the storage guide](../../exchange/STORAGE.md).
+Schema17's explicit migration preserves financial records and recalculates expanded
+source categories by bounded continuation; no historical SDK2 artifacts are changed.

@@ -15,7 +15,7 @@
     "address_or_label_filter": "Cannot bound lifetime repeated payments to a permanent address and does not remove Core map scans; not a general history cursor.",
     "utxo_scan": "Current unspent state does not establish complete spent/conflicted/orphaned history."
   },
-  "security_impact": "No demonstrated record loss, duplicate credit/withdrawal or exploit. Existing fail-closed resource/readiness guards remain. The blocker is claiming all mandatory bounded complete-history acceptance gates without an approved Core capability or explicit Core-side complexity disposition.",
+  "security_impact": "No demonstrated record loss, duplicate credit/withdrawal or exploit. Bounded SDK resources and complete reconciliation remain mandatory. Core internal prefix/scan work is explicitly deferred by the owner; no unrestricted production scalability claim.",
   "affected_gates": [
     "SDK4-STORAGE-001 closure",
     "SDK4.17.C",
@@ -32,11 +32,11 @@
     },
     {
       "option": "Keep Core1.0.4 and qualify SDK-bounded pagination",
-      "action": "Owner explicitly accepts/documented Core-side count+skip/scan complexity and operating limits while requiring bounded SDK pages, complete record discovery, durable continuation, concurrency/reorg recovery and measured deployment limits. This is a scope/policy exception, not already granted and not unrestricted production approval."
+      "action": "SELECTED BY OWNER. Accept/document Core-side count+skip/scan complexity and operating limits while requiring bounded SDK pages, complete record discovery, durable continuation, concurrency/reorg recovery and measured deployment limits. No unrestricted production approval."
     }
   ],
   "preserved": "Qualified bounded settlement component5e8df10; all historical data/evidence and original SourceReconciliation/Core/financial safety invariants retained.",
-  "completed_17_checks": "B historical3840/16 and H generated5000;2/20 unweighted checklist10%, phase acceptance0%",
+  "completed_17_checks": "At initial finding: B historical3840/16 and H generated5000; current progress maintained separately in SDK4_17_QUALIFICATION_PROGRESS.json",
   "resume": "Implement complete bounded SDK wallet-history pages with durable reconciliation and documented Core-side costs. No Core change or unrestricted production scalability claim.",
   "investigation_note": "Initial probe incorrectly expected negative orphan confirmations; Core returns0. Corrected to nonpositive and verified actual chain absence. First run was not counted as passed.",
   "owner_resolution": "Owner explicitly permits separation of bounded SDK-side resources from internal Core RPC limitations. Continue pinned1.0.4, complete reconciliation/fail-closed behavior; defer Core modifications until entire SDK complete."

@@ -124,7 +124,8 @@ class OperationalMonitor:
             liquidity=observe('LIQUIDITY',self.liquidity.observe)
             if liquidity is not None:
                 if liquidity.available is not None:metrics['hot_available_base_units']=liquidity.available.units
-                if liquidity.status!='WITHIN_TARGET_RANGE':alerts.append('LIQUIDITY_'+(liquidity.status if liquidity.status in ('REPLENISHMENT_REQUIRED','EXCESS_BALANCE','READINESS_REQUIRED') else 'STATUS_UNKNOWN'))
+                metrics['hot_available_is_lower_bound']=not liquidity.complete
+                if liquidity.status!='WITHIN_TARGET_RANGE':alerts.append('LIQUIDITY_'+(liquidity.status if liquidity.status in ('REPLENISHMENT_REQUIRED','EXCESS_BALANCE','READINESS_REQUIRED','CANDIDATE_LOWER_BOUND') else 'STATUS_UNKNOWN'))
         if not all(metrics[k] for k in ('core_connected','core_synchronized','wallet_monitoring_ready','wallet_withdrawal_ready','deposit_monitor_ready')):alerts.append('READINESS_REQUIRED')
         if metrics['financial_hold'] or metrics['journal_hold']:alerts.append('RECONCILIATION_REQUIRED')
         if metrics['execution_suspended']:alerts.append('EXECUTION_SUSPENDED')

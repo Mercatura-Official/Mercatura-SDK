@@ -49,62 +49,62 @@ class AccountingService:
         self.registry=self.monitor.registry;self.store=self.monitor.store
         self.instance=self.monitor.instance;self.alias=self.monitor.alias
 
-    def reconcile(self):
+    def reconcile(self,*,maximum_rows=128):
+        from .reconciliation import SourceReconciliation
+        if type(maximum_rows) is not int or not 1<=maximum_rows<=self.store.policy.maximum_page_size:raise ValidationError(4005)
+        def waiting(reason):
+            report=dict(schema_version=2,status='RECONCILING',alias=self.alias,reasons=[reason],complete_trading_ledger=False)
+            self.store.record_accounting_report(self.instance,self.alias,report)
+            return ReconciliationReport(freeze(report))
         try:
-            self.engine.poll()
+            settlement=self.engine.advance(maximum_rows=maximum_rows)
+            if not settlement['complete']:return waiting('settlement_work_pending')
             status=self.store.monitor(self.instance,self.alias)
-            if status['status']!='READY':raise FinancialSafetyError(8011)
+            if status['status']!='READY':return waiting('history_reconciliation_pending')
+            source=SourceReconciliation(self.store,self.instance,self.alias)
+            for _ in range(3):
+                local=source.advance(maximum_rows=maximum_rows)
+                if local.local_complete:break
+            if not local.local_complete:return waiting('source_reconciliation_pending')
+            audit=self.store.advance_core_audit(self.instance,self.alias,maximum_rows=maximum_rows)
+            if not audit['complete']:return waiting('core_identity_audit_pending')
             binding,client,info=self.registry._binding(self.alias)
             balances=client.balances()
             if not balances.available:raise FinancialSafetyError(8011)
             actual=checked_total((balances.trusted,balances.unconfirmed_pending,balances.immature))
-            deposits=self.store.deposits(self.instance,self.alias)
-            operations=self.store.financial_operations(self.instance,self.alias)
-            incoming=historical_total((d['units'] for d in deposits if d['observation'].get('status') in ('CONFIRMED','UNCONFIRMED') and d['observation'].get('confirmations',-1)>=0),max_entries=100000,max_digits=18)
-            internal_incoming=0;internal_outgoing=0
-            for operation in operations:
-                if operation['kind'] in ('INTERNAL_TRANSFER','INTERNAL_RECEIPT','TREASURY_OUT','TREASURY_IN'):
-                    values,_=contribution('financial',operation,None)
-                    internal_incoming+=values['incoming'];internal_outgoing+=values['outgoing']
-            incoming+=internal_incoming
-            outgoing=internal_outgoing+sum(op['details']['units']+op['network_fee'] for op in operations if op['kind']=='WITHDRAWAL' and op['txid'] is not None)
-            customer_network=0
-            for operation in operations:
-                if operation['kind']=='WITHDRAWAL' and operation['txid'] is not None:
-                    approved=self.store.withdrawal(self.instance,operation['operation_id'])
-                    if approved is None:raise FinancialSafetyError(8008)
-                    if approved_fee_policy(approved['approved']).payer=='customer':customer_network+=operation['network_fee']
-            expected=incoming-outgoing
-            known={d['txid'] for d in deposits}|{op['txid'] for op in operations if op['txid'] is not None}
-            tracked=self.monitor.events.snapshot()[1]['transactions']
-            unexpected=sorted(set(tracked)-known);missing=sorted(known-set(tracked))
+            totals={key:int(value) for key,value in local.totals.items()}
+            incoming=totals['incoming'];outgoing=totals['outgoing'];expected=incoming-outgoing
             reasons=[]
             if actual.units!=expected:reasons.append('balance_discrepancy')
-            if unexpected:reasons.append('unexpected_transactions')
-            if missing:reasons.append('missing_transaction_evidence')
-            if any(v.get('confirmations') is None or v.get('confirmations',0)<0 for v in tracked.values()):reasons.append('unknown_or_conflicted_transactions')
+            for key,reason in (('unexpected','unexpected_transactions'),('missing','missing_transaction_evidence'),('unknown','unknown_transaction_status')):
+                if audit['value'][key]:reasons.append(reason)
             if self.registry.journal.has_unresolved():reasons.append('journal_reconciliation_required')
+            if self.store.financial_hold_exists(self.instance,self.alias):reasons.append('financial_reconciliation_required')
+            history=self.store.history_state(self.instance,self.alias)
+            native_count=self.monitor.rpc.call('getwalletinfo').get('txcount')
+            if type(native_count) is not int or not self.store.history_ready(self.instance,self.alias,native_count):return waiting('wallet_history_changed')
             if self.monitor.rpc.call('getbestblockhash')!=status['tip']:raise FinancialSafetyError(8008)
-            report=dict(schema_version=1,status='RECONCILIATION_REQUIRED' if reasons else 'READY',alias=self.alias,
+            report=dict(schema_version=2,status='RECONCILIATION_REQUIRED' if reasons else 'READY',alias=self.alias,
                 genesis=self.monitor.exchange.identity.network.genesis_hash,tip=status['tip'],
                 confirmed_units=balances.confirmed.units,trusted_units=balances.trusted.units,
                 unconfirmed_units=balances.unconfirmed_pending.units,immature_units=balances.immature.units,
                 actual_wallet_units=actual.units,known_incoming_units=incoming,known_outgoing_and_fee_units=outgoing,
                 expected_wallet_units=expected,difference_units=actual.units-expected,reasons=reasons,
-                unexpected_transactions=unexpected[:128],missing_transactions=missing[:128],
-                unexpected_count=len(unexpected),missing_count=len(missing),transaction_list_limit=128,
-                credit_requests=sum(op['kind']=='DEPOSIT_CREDIT' for op in operations),
-                network_fee_units=sum(op['network_fee'] for op in operations if op['kind']=='WITHDRAWAL'),
-                internal_incoming_units=internal_incoming,internal_outgoing_and_fee_units=internal_outgoing,
-                consolidation_network_fee_units=sum(op['network_fee'] for op in operations if op['kind']=='INTERNAL_TRANSFER'),
-                treasury_network_fee_units=sum(op['network_fee'] for op in operations if op['kind'] in ('TREASURY_OUT','TREASURY_IN')),
-                customer_charge_units=sum(op['customer_charge'] for op in operations if op['kind']=='WITHDRAWAL'),
-                customer_network_charge_instructions_units=customer_network,external_charge_execution_proven=False,
-                complete_trading_ledger=False,opening_balance_policy='zero; unexplained pre-existing funds require explicit operator reconciliation')
-            self.store.record_accounting_report(self.instance,self.alias,report)
+                unexpected_transactions=list(audit['samples']['unexpected']),missing_transactions=list(audit['samples']['missing']),
+                unexpected_count=audit['value']['unexpected'],missing_count=audit['value']['missing'],transaction_list_limit=128,
+                credit_requests=totals['credits'],network_fee_units=totals['withdrawal_fees'],
+                internal_incoming_units=totals['internal_incoming'],internal_outgoing_and_fee_units=totals['internal_outgoing'],
+                consolidation_network_fee_units=totals['consolidation_fees'],treasury_network_fee_units=totals['treasury_fees'],
+                customer_charge_units=totals['customer_charges'],customer_network_charge_instructions_units=totals['customer_network'],
+                external_charge_execution_proven=False,complete_trading_ledger=False,native_core_txcount=native_count,
+                opening_balance_policy='zero; unexplained pre-existing funds require explicit operator reconciliation',
+                large_aggregate_encoding='Exact decimal strings outside signed64; never floating point')
+            for key,value in list(report.items()):
+                if type(value) is int and not -2**63<=value<2**63:report[key]=str(value)
+            self.store.record_accounting_report(self.instance,self.alias,report,source_revision=local.revision,history_revision=history['revision'])
             return ReconciliationReport(freeze(report))
         except Exception:
-            self.store.record_accounting_report(self.instance,self.alias,dict(schema_version=1,status='RECONCILIATION_REQUIRED',alias=self.alias,reasons=['accounting_evidence_unavailable']))
+            self.store.record_accounting_report(self.instance,self.alias,dict(schema_version=2,status='RECONCILIATION_REQUIRED',alias=self.alias,reasons=['accounting_evidence_unavailable']))
             raise
 
     def require_ready(self):

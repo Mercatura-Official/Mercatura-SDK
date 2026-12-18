@@ -79,6 +79,13 @@ class WalletUTXO:
                 self.observation.state==UTXOState.UNSPENT and self.observation.mature is True)
 
 
+@dataclass(frozen=True)
+class WalletUTXOCandidates:
+    outputs: tuple[WalletUTXO,...]=field(repr=False)
+    complete: bool
+    maximum_outputs: int
+
+
 class UTXOClient:
     def __init__(self,rpc):
         self.rpc=rpc
@@ -93,9 +100,9 @@ class UTXOClient:
         return UTXOObservation(outpoint,UTXOState.UNSPENT,value.best_block,value.amount,
                                value.confirmations,value.coinbase,ScriptPubKey(hex_bytes(value.script_pub_key['hex'])))
 
-    def wallet_unspent(self,*,minimum_confirmations: int = 1,maximum_confirmations: int = 9999999,
+    def _wallet_page(self,*,minimum_confirmations: int = 1,maximum_confirmations: int = 9999999,
                        maximum_outputs: int = 100,include_immature: bool = False,
-                       addresses: tuple[Address,...] = (),eligible_only: bool = False) -> tuple[WalletUTXO,...]:
+                       addresses: tuple[Address,...] = (),eligible_only: bool = False,require_complete=True) -> WalletUTXOCandidates:
         if self.rpc.endpoint.wallet is None:raise WalletError(6001)
         for value in (minimum_confirmations,maximum_confirmations):
             if type(value) is not int or not 0<=value<=2**31-1:raise ValidationError(4001)
@@ -108,13 +115,19 @@ class UTXOClient:
         values=self.rpc.call('listunspent',[minimum_confirmations,maximum_confirmations,[a.text for a in addresses],True,
             {'maximumCount':maximum_outputs+1,'include_immature_coinbase':include_immature}])
         if type(values) is not list:raise ValidationError(4005)
-        if len(values)>maximum_outputs:raise ResourceError(9008)
+        if len(values)>maximum_outputs+1:raise ResourceError(9008)
+        more=len(values)>maximum_outputs
+        if more and require_complete:raise ResourceError(9008)
+        values=values[:maximum_outputs]
         selection=values
         if include_immature:
             selection=self.rpc.call('listunspent',[minimum_confirmations,maximum_confirmations,[a.text for a in addresses],True,
                 {'maximumCount':maximum_outputs+1,'include_immature_coinbase':False}])
             if type(selection) is not list:raise ValidationError(4005)
-            if len(selection)>maximum_outputs:raise ResourceError(9008)
+            if len(selection)>maximum_outputs+1:raise ResourceError(9008)
+            more=more or len(selection)>maximum_outputs
+            if more and require_complete:raise ResourceError(9008)
+            selection=selection[:maximum_outputs]
         selected={OutPoint(field_value(v,'txid',str),field_value(v,'vout',int)) for v in selection}
         result=[];seen=set()
         for value in values:
@@ -133,7 +146,19 @@ class UTXOClient:
             if not eligible_only or utxo.eligible:result.append(utxo)
         after=hash_identifier(self.node.call('getbestblockhash'))
         if before!=after or any(u.observation.best_block_hash!=before for u in result):raise FinancialSafetyError(8016)
-        return tuple(result)
+        return WalletUTXOCandidates(tuple(result),not more,maximum_outputs)
+
+    def wallet_unspent(self,*,minimum_confirmations=1,maximum_confirmations=9999999,maximum_outputs=100,
+            include_immature=False,addresses=(),eligible_only=False):
+        return self._wallet_page(minimum_confirmations=minimum_confirmations,maximum_confirmations=maximum_confirmations,
+            maximum_outputs=maximum_outputs,include_immature=include_immature,addresses=addresses,
+            eligible_only=eligible_only,require_complete=True).outputs
+
+    def wallet_candidates(self,*,minimum_confirmations=1,maximum_confirmations=9999999,maximum_outputs=100,
+            include_immature=False,addresses=(),eligible_only=False):
+        return self._wallet_page(minimum_confirmations=minimum_confirmations,maximum_confirmations=maximum_confirmations,
+            maximum_outputs=maximum_outputs,include_immature=include_immature,addresses=addresses,
+            eligible_only=eligible_only,require_complete=False)
 
     def wallet_locks(self) -> tuple[OutPoint,...]:
         if self.rpc.endpoint.wallet is None:raise WalletError(6001)
@@ -190,4 +215,4 @@ class UTXOClient:
         return checked_total(v.amount for v in values)
 
 
-__all__=['OutPoint','UTXOState','UTXOObservation','WalletUTXO','UTXOClient','coinbase_mature','observation_state']
+__all__=['WalletUTXOCandidates','OutPoint','UTXOState','UTXOObservation','WalletUTXO','UTXOClient','coinbase_mature','observation_state']

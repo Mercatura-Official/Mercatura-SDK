@@ -37,8 +37,10 @@ readiness even when Core is connected and unlocked; a timeout never releases the
 Amounts are exact base units. Confirmed, trusted, untrusted-pending, observed
 unconfirmed, immature, locked and available balances are separate. Locked/immature/
 confirmed categories overlap; do not add/subtract them as disjoint assets. Available
-is bounded eligible UTXO value only after hot-role, signer, recovery, backup and
-journal gates pass. Unavailable is None, not zero. Durable withdrawal reservations
+is an exact eligible UTXO value only when the bounded UTXO observation is complete
+and hot-role, signer, recovery, backup and journal gates pass. Health exposes
+`utxo_view_complete`; available and observed-unconfirmed amounts are None for an
+incomplete candidate page. Native Core balance categories remain authoritative. Unavailable is None, not zero. Durable withdrawal reservations
 and custody-script exclusions further constrain actual available spending candidates.
 
 Core backup without a verifier reports COPY_REPORTED only. The default qualified

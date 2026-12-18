@@ -24,5 +24,6 @@
     "Concurrent destroy/use and dangling pointers prohibited",
     "Backend stack locking not claimed"
   ],
-  "integrity": "sdk5_gate PASS frozen110/Core/vendor/SDK4 snapshot"
+  "integrity": "sdk5_gate PASS frozen110/Core/vendor/SDK4 snapshot",
+  "release_oracle_correction": "Release assertions explicitly enabled; all six SDK5.5 tests rerun successfully within the seven-test SDK5.6 suite"
 }

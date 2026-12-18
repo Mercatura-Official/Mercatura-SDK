@@ -76,6 +76,12 @@ install(FILES ../LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/libmercatura/licen
 install(FILES third_party/core/COPYING DESTINATION ${CMAKE_INSTALL_DATADIR}/libmercatura/licenses RENAME CORE-COPYING)
 install(FILES third_party/mldsa-native/LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/libmercatura/licenses RENAME MLDSA-LICENSE)
 if(BUILD_TESTING)
+  # Assertions form the test oracle and must run in Release too.
+  if(MSVC)
+    add_compile_options(/UNDEBUG)
+  else()
+    add_compile_options(-UNDEBUG)
+  endif()
   add_executable(mca_build_test tests/build.cpp)
   target_compile_features(mca_build_test PRIVATE cxx_std_20)
   target_link_libraries(mca_build_test PRIVATE mercatura_static)

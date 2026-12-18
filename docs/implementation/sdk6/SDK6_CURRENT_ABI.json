@@ -3,8 +3,8 @@
   "abi_minor": 0,
   "review_status": "REVIEWED_DEVELOPMENT_ABI",
   "reviewer": "Codex contract/implementation review; not independent certification",
-  "review": "SDK6_3_ABI_REVIEW.md; SDK6_ENCRYPTION_DESIGN.md",
-  "scope": "Backward compatible SDK5 and SDK6 optional key/custody capabilities",
+  "review": "SDK6_3_ABI_REVIEW.md; SDK6_ENCRYPTION_DESIGN.md; SDK6_15_RECOVERY_DESIGN.md",
+  "scope": "Backward-compatible SDK5/6 plus optional portable recovery128 and backup-chunk256 capabilities",
   "functions": [
     {
       "name": "mca_get_abi_version",
@@ -228,6 +228,30 @@
       "return_type": "uint32_t",
       "parameters": "const mca_wallet_key_t* key, const uint8_t* context, size_t context_length, const uint8_t* envelope, size_t envelope_length, uint32_t flags, mca_master_seed_t** output",
       "requires_capability": 64
+    },
+    {
+      "name": "mca_portable_export",
+      "return_type": "uint32_t",
+      "parameters": "const mca_master_seed_t* seed, uint32_t format, const uint8_t* genesis, size_t genesis_length, const uint8_t* metadata, size_t metadata_length, uint8_t* output, size_t capacity, uint32_t consent",
+      "requires_capability": 128
+    },
+    {
+      "name": "mca_portable_import",
+      "return_type": "uint32_t",
+      "parameters": "uint32_t format, const uint8_t* genesis, size_t genesis_length, const uint8_t* record, size_t length, uint32_t flags, mca_master_seed_t** output, uint8_t* metadata, size_t metadata_capacity",
+      "requires_capability": 128
+    },
+    {
+      "name": "mca_wallet_key_seal_chunk",
+      "return_type": "uint32_t",
+      "parameters": "const mca_wallet_key_t* key, const uint8_t* context, size_t context_length, const uint8_t* input, size_t length, uint8_t* output, size_t capacity",
+      "requires_capability": 256
+    },
+    {
+      "name": "mca_wallet_key_open_chunk",
+      "return_type": "uint32_t",
+      "parameters": "const mca_wallet_key_t* key, const uint8_t* context, size_t context_length, const uint8_t* envelope, size_t length, uint8_t* output, size_t capacity",
+      "requires_capability": 256
     }
   ],
   "buffer_contract": "Header common rules; fixed outputs:PK1952/SK4032/seed32/signature3309/nonce32/SHA25632/SHA3/HMAC48;HKDF output_length0..12240 with capacity>=length; context0..255; domain outputs exact bytes without NUL plus written length",

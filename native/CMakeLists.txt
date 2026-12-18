@@ -22,6 +22,7 @@ add_library(mercatura_objects OBJECT
   src/random.cpp
   src/memory.cpp
   src/memory_api.cpp
+  src/portable.cpp
   third_party/core/crypto/sha256.cpp
   third_party/core/crypto/sha3.cpp
   third_party/core/crypto/hmac_sha3_384.cpp
@@ -137,6 +138,9 @@ if(BUILD_TESTING)
   add_test(NAME native_exception_translation COMMAND mca_boundary_test)
   if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     find_package(Threads REQUIRED)
+    add_executable(mca_recovery tests/sdk6/recovery.cpp)
+    target_link_libraries(mca_recovery PRIVATE mercatura_static Threads::Threads)
+    add_test(NAME native_portable_and_backup_recovery COMMAND mca_recovery)
     if(MCA_WALLET_CRYPTO)
       add_executable(mca_wallet_crypto tests/sdk6/wallet_crypto.cpp)
       target_include_directories(mca_wallet_crypto PRIVATE third_party/wallet-argon2/include third_party/wallet-sodium/src/libsodium/include)
@@ -189,7 +193,7 @@ if(BUILD_TESTING AND MCA_CORE_REFERENCE AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
     ${core}/crypto/hmac_sha3_384.cpp ${core}/crypto/hkdf_sha3_384.cpp
     ${core}/crypto/mercatura_pqderive.cpp ${core}/crypto/mercatura_pqhash.cpp
     ${core}/crypto/mercatura_mldsa.c ${core}/crypto/mldsa_native/mldsa/mldsa_native.c
-    ${core}/script/pqgroup.cpp ${core}/support/cleanse.cpp)
+    ${core}/script/pqgroup.cpp ${core}/wallet/pqportable.cpp ${core}/support/lockedpool.cpp ${core}/support/cleanse.cpp)
   target_include_directories(mca_core_parity PRIVATE ${core} ${core}/crypto/mldsa_native/mldsa)
   target_compile_definitions(mca_core_parity PRIVATE DISABLE_OPTIMIZED_SHA256 MLD_CONFIG_PARAMETER_SET=65 MLD_CONFIG_CORE_API_ONLY)
   target_compile_options(mca_core_parity PRIVATE -ffunction-sections -fdata-sections)

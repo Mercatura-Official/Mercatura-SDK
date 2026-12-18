@@ -40,6 +40,8 @@ extern "C" {
 #define MCA_CAP_DOMAINS UINT64_C(16)
 #define MCA_CAP_OPAQUE_SEED_KEYPAIR UINT64_C(32)
 #define MCA_CAP_WALLET_ENCRYPTION UINT64_C(64)
+#define MCA_CAP_PORTABLE_RECOVERY UINT64_C(128)
+#define MCA_CAP_BACKUP_CHUNKS UINT64_C(256)
 #define MCA_WALLET_CONTEXT_BYTES UINT32_C(112)
 #define MCA_WALLET_WRAPPED_KEY_BYTES UINT32_C(124)
 #define MCA_WALLET_ENCRYPTED_SEED_BYTES UINT32_C(88)
@@ -95,6 +97,20 @@ MCA_API uint32_t mca_wallet_key_wrap(const mca_wallet_key_t* key, const uint8_t*
 MCA_API uint32_t mca_wallet_key_unwrap(const uint8_t* password, size_t password_length, const uint8_t* context, size_t context_length, const uint8_t* envelope, size_t envelope_length, uint32_t flags, mca_wallet_key_t** output) MCA_NOEXCEPT;
 MCA_API uint32_t mca_wallet_key_seal_seed(const mca_wallet_key_t* key, const mca_master_seed_t* seed, const uint8_t* context, size_t context_length, uint8_t* output, size_t capacity) MCA_NOEXCEPT;
 MCA_API uint32_t mca_wallet_key_open_seed(const mca_wallet_key_t* key, const uint8_t* context, size_t context_length, const uint8_t* envelope, size_t envelope_length, uint32_t flags, mca_master_seed_t** output) MCA_NOEXCEPT;
+/* Optional additive capabilities; existing ABI1.0 ownership/thread rules apply.
+ * Portable format1=.pqseed144 with12LE metadata bytes(account,next receiving,next
+ * change); format2=.pqkey160 with no input metadata. Import writes12metadata bytes
+ * (zero for format2) and creates one native seed only after full authentication.
+ * Export requires explicit consent1 and deliberately returns plaintext recovery.
+ * Caller owns/cleanses exported buffers. No partial output/handle on failure.
+ * Backup chunks: canonical SDK6BAK1 associated context112, max1048576 plaintext
+ * bytes; seal output length=input+56, open output length=envelope-56. Each seal
+ * draws a fresh OS nonce. Open authenticates in native secure memory before copy.
+ * All input/output/handle-slot regions must be disjoint. */
+MCA_API uint32_t mca_portable_export(const mca_master_seed_t* seed, uint32_t format, const uint8_t* genesis, size_t genesis_length, const uint8_t* metadata, size_t metadata_length, uint8_t* output, size_t capacity, uint32_t consent) MCA_NOEXCEPT;
+MCA_API uint32_t mca_portable_import(uint32_t format, const uint8_t* genesis, size_t genesis_length, const uint8_t* record, size_t length, uint32_t flags, mca_master_seed_t** output, uint8_t* metadata, size_t metadata_capacity) MCA_NOEXCEPT;
+MCA_API uint32_t mca_wallet_key_seal_chunk(const mca_wallet_key_t* key, const uint8_t* context, size_t context_length, const uint8_t* input, size_t length, uint8_t* output, size_t capacity) MCA_NOEXCEPT;
+MCA_API uint32_t mca_wallet_key_open_chunk(const mca_wallet_key_t* key, const uint8_t* context, size_t context_length, const uint8_t* envelope, size_t length, uint8_t* output, size_t capacity) MCA_NOEXCEPT;
 MCA_API uint32_t mca_master_seed_keypair(const mca_master_seed_t* seed, uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key) MCA_NOEXCEPT;
 MCA_API uint32_t mca_mldsa65_keypair_generate(uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key) MCA_NOEXCEPT;
 MCA_API uint32_t mca_mldsa65_keypair_from_seed(const uint8_t* seed, size_t seed_length, uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key) MCA_NOEXCEPT;

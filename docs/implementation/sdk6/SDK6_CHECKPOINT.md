@@ -1,5 +1,43 @@
 # Current SDK6 continuation checkpoint
 
+SDK6.1-14 accepted/synchronizedd716f270b411607f554ec5fa0fb67936614c15d5.
+Accepted SDK6=80%, overall59.60%. SDK6.15 IN_PROGRESS, NOT ACCEPTED.
+This commit saves qualified native recovery foundation only. Read
+SDK6_15_NATIVE_PARTIAL_QUALIFICATION.json and SDK6_15_RECOVERY_DESIGN.md.
+New optional ABI1.0 capabilities128 portable records and256 authenticated backup
+chunks;47 exports,11 install entries. NativeDebug17/Release17/SAN13(ASan/UBSan/LSan),
+Pythonadjacent26 and PythonSAN6PASS. Core exact pqseed144/pqkey160 parity and mutations
+PASS. Native install build/sdk6-recovery-install; prior sdk6-wallet-install retained
+unchanged. Current native capability511; ABI65536. No fresh wheel claim at this
+partial boundary; complete installed/package gates with full15 orchestration.
+Sanitizers must run outside ptrace sandbox; Python host preloads both libasan and
+libstdc++, disables only CPython host leak detection; native13leaks enabledPASS.
+Core lockedpool.cpp is read-only test-oracle linkage, not a production dependency.
+NEXT complete backup.py/recovery orchestration: transactionally consistent SQLite
+snapshots, bounded authenticated chunks with canonical identity/sequence/header
+binding, necessary shared SubmissionJournal snapshot, no-overwrite/private0600
+staging and publish only after full authentication. FULL_ENCRYPTED/WATCH categories.
+Restore into NEW destination, preserve imported ciphertext, ownership/indexes,
+operations/reservations/signatures/submission/recovery evidence. Enforce durable
+recovery/issuance holds until trusted independent freshness/highwater reconciliation
+and bounded public rescan complete. Seed-only recovery never claims imported-key
+or full metadata restoration. Portable plaintext export explicit/safe and native.
+See recovery spec sections18-27: authentication != freshness; unknown fails closed.
+Native portable_import returns opaqueMasterSeed plus(account,nextExternal,nextInternal);
+MasterSeed.export_portable requires consent=True. WalletKey seal/open_chunk<=1MiB.
+No new dependencies, salt32/private namespaces preserved. Need native-handle import
+helper (avoid plaintext child seed), seed-backed new custody initialization, durable
+bounded derivation replay and recovery status before new address issuance/signing.
+Owned Core fixture STOPPED, height103/schema13. Both original12 and13 CONFIRMED;
+never resubmit/recreate/re-sign them. Reuse available UTXOs and prior valid evidence.
+After15acceptance continue16docs,17integration,18full3840/110/snapshots/Core/final
+ownerSTOP. No Core changes, SDK7, GitHub, releases/tags or unapproved dependencies.
+All local tests finished; no active Core node or capacity benchmark. Continue work.
+
+## Previous checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 SDK6.1-14 qualified; this SDK6.14 commit becomes accepted after authoritative push.
 Accepted after sync: SDK6=80%, overall=59.60%.65 source/65 fresh wheel/81 entriesPASS.
 Actual original13 submitted once, confirmed, invalidated/reconsidered; one synthetic

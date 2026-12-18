@@ -67,6 +67,13 @@ int main(){
     assert(okay>=1 && busy>=1 && okay+busy==8);
     assert(mca_wallet_key_unwrap(pwd,0,ctx.data(),112,wrapped.data(),124,0,&second)==4001);
     assert(mca_wallet_key_wrap(key,pwd,sizeof pwd,ctx.data(),112,wrapped.data(),123)==4001);
+    // Same qualified AEAD, fresh OS randomness; failed authentication exposes no bytes.
+    std::array<uint8_t,112> backup_ctx{};std::memcpy(backup_ctx.data(),"SDK6BAK1",8);
+    std::array<uint8_t,88> chunk{};std::array<uint8_t,32> chunk_plain{};
+    assert(mca_wallet_key_seal_chunk(key,backup_ctx.data(),112,original.data(),32,chunk.data(),88)==0);
+    assert(mca_wallet_key_open_chunk(key,backup_ctx.data(),112,chunk.data(),88,chunk_plain.data(),32)==0 && chunk_plain==original);
+    for(size_t i=0;i<chunk.size();++i){chunk[i]^=1;chunk_plain.fill(0x55);assert(mca_wallet_key_open_chunk(key,backup_ctx.data(),112,chunk.data(),88,chunk_plain.data(),32)!=0 && chunk_plain[0]==0x55);chunk[i]^=1;}
+    fail_random=true;chunk.fill(0x55);assert(mca_wallet_key_seal_chunk(key,backup_ctx.data(),112,original.data(),32,chunk.data(),88)==7002 && chunk[0]==0x55);fail_random=false;
     mca_master_seed_destroy(seed);mca_wallet_key_destroy(key);assert(wiped>10 && bad_wipe==0);
     sodium_memzero(dek.data(),32);sodium_memzero(derived.data(),32);sodium_memzero(original.data(),32);sodium_memzero(restored.data(),32);
 }

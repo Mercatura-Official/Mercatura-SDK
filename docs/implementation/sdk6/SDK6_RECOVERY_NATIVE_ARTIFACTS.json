@@ -1,0 +1,66 @@
+{
+  "status": "LOCAL_NATIVE_QUALIFICATION_NOT_SDK6_15_ACCEPTANCE",
+  "platform": "Linux x86-64 GCC11.4 glibc2.35",
+  "install_prefix": "/home/gwestcot/projects/Mercatura-SDK/build/sdk6-recovery-install",
+  "entry_count": 11,
+  "entries": {
+    "include/mercatura/mercatura.h": {
+      "sha256": "1105c90f448895d50e2dd881a214eb96e58e5b7cf2470642c2cb3947be399525",
+      "size": 11283,
+      "symlink": null
+    },
+    "lib/libmercatura.a": {
+      "sha256": "4b76bfd0e6432ad0466b7e6a18884334349c340b58361bde7edd3ece2a208133",
+      "size": 645710,
+      "symlink": null
+    },
+    "lib/libmercatura.so": {
+      "sha256": "94af3824d98901d4218f1eea637a52110d8a23e2ccd2aa4a72c3c836956fa03c",
+      "size": 450768,
+      "symlink": "libmercatura.so.1"
+    },
+    "lib/libmercatura.so.1": {
+      "sha256": "94af3824d98901d4218f1eea637a52110d8a23e2ccd2aa4a72c3c836956fa03c",
+      "size": 450768,
+      "symlink": "libmercatura.so.1.0.0"
+    },
+    "lib/libmercatura.so.1.0.0": {
+      "sha256": "94af3824d98901d4218f1eea637a52110d8a23e2ccd2aa4a72c3c836956fa03c",
+      "size": 450768,
+      "symlink": null
+    },
+    "share/libmercatura/SDK6_WALLET_DEPENDENCY_MANIFEST.json": {
+      "sha256": "09ca27bfc96bbc9c9845010aeaa3ff09b02ebb1b4efb0bab4407f408a2d8c62e",
+      "size": 17707,
+      "symlink": null
+    },
+    "share/libmercatura/licenses/ARGON2-LICENSE": {
+      "sha256": "220f8736a89ff51c92ef3d497f413b48e6cf1df3d6278bc909c6308c78e1718e",
+      "size": 17879,
+      "symlink": null
+    },
+    "share/libmercatura/licenses/CORE-COPYING": {
+      "sha256": "b028769f3852a9368ab10bd754ff01ebb741f84a2fa658c9aff82a631bc6ecfc",
+      "size": 1142,
+      "symlink": null
+    },
+    "share/libmercatura/licenses/MLDSA-LICENSE": {
+      "sha256": "22f7173776d0a36d3f13ec1f45d51e0502e67d17e384bddf39690d833974ff93",
+      "size": 16152,
+      "symlink": null
+    },
+    "share/libmercatura/licenses/SDK-LICENSE": {
+      "sha256": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc",
+      "size": 1086,
+      "symlink": null
+    },
+    "share/libmercatura/licenses/SODIUM-LICENSE": {
+      "sha256": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683",
+      "size": 823,
+      "symlink": null
+    }
+  },
+  "native_symbols": 47,
+  "publication": "RESTRICTED_LOCAL_ONLY",
+  "source_distribution": "Separate source-distribution qualification remains required; no public distribution"
+}

@@ -7,6 +7,7 @@
 #include <crypto/hkdf_sha3_384.h>
 #include <crypto/sha256.h>
 #include <script/pqgroup.h>
+#include <wallet/pqportable.h>
 #include <support/cleanse.h>
 #include <cassert>
 #include <cstring>
@@ -85,6 +86,24 @@ int main(int argc,char** argv){
     assert(mca_sha256(master.data(),32,hash.data(),32)==0);assert(hash==expected);
     std::array<uint8_t,48> h{},e{};SHA3_384().Write(master).Finalize(e);assert(mca_sha3_384(master.data(),32,h.data(),48)==0);assert(h==e);
     CHKDF_HMAC_SHA3_384_L32(master,genesis).Expand32(rnd,expected);assert(mca_hkdf_sha3_384(master.data(),32,genesis.data(),32,rnd.data(),32,hash.data(),32,32)==0);assert(hash==expected);
+    // Exact unmodified Core portable encoders/decoders, including highwater fields.
+    wallet::pqportable::SeedMetadata seed_meta{genesis,3,17,29};
+    auto seed_record=wallet::pqportable::EncodeSeed(seed_meta,master);
+    std::array<uint8_t,144> sdk_seed{};std::array<uint8_t,12> metadata{3,0,0,0,17,0,0,0,29,0,0,0};
+    assert(mca_portable_export(m,1,genesis.data(),32,metadata.data(),12,sdk_seed.data(),144,1)==0);
+    assert(std::equal(seed_record.begin(),seed_record.end(),sdk_seed.begin()));
+    assert(wallet::pqportable::DecodeSeed(sdk_seed,genesis).value().metadata==seed_meta);
+    mca_master_seed_t* recovered=nullptr;std::array<uint8_t,12> recovered_meta{};
+    assert(mca_portable_import(1,genesis.data(),32,seed_record.data(),seed_record.size(),0,&recovered,recovered_meta.data(),12)==0 && recovered_meta==metadata);mca_master_seed_destroy(recovered);recovered=nullptr;
+    mca_secret_key_t* portable_sk=nullptr;mca_public_key_t* portable_pk=nullptr;
+    assert(mca_master_seed_keypair(m,0,&portable_sk,&portable_pk)==0);std::array<uint8_t,32> portable_commitment{};assert(mca_standard_key_commitment(portable_pk,portable_commitment.data(),32)==0);mca_secret_key_destroy(portable_sk);mca_public_key_destroy(portable_pk);
+    wallet::pqportable::PrivateKeyMetadata key_meta{genesis,portable_commitment};auto key_record=wallet::pqportable::EncodePrivateKey(key_meta,master);std::array<uint8_t,160> sdk_key{};
+    assert(mca_portable_export(m,2,genesis.data(),32,nullptr,0,sdk_key.data(),160,1)==0 && std::equal(key_record.begin(),key_record.end(),sdk_key.begin()));
+    assert(wallet::pqportable::DecodePrivateKey(sdk_key,genesis).has_value());
+    assert(mca_portable_import(2,genesis.data(),32,key_record.data(),key_record.size(),0,&recovered,recovered_meta.data(),12)==0);mca_master_seed_destroy(recovered);recovered=nullptr;
+    for(size_t i=0;i<sdk_seed.size();++i){sdk_seed[i]^=1;assert(mca_portable_import(1,genesis.data(),32,sdk_seed.data(),sdk_seed.size(),0,&recovered,recovered_meta.data(),12)!=0 && !recovered);sdk_seed[i]^=1;}
+    for(size_t i=0;i<sdk_key.size();++i){sdk_key[i]^=1;assert(mca_portable_import(2,genesis.data(),32,sdk_key.data(),sdk_key.size(),0,&recovered,recovered_meta.data(),12)!=0 && !recovered);sdk_key[i]^=1;}
+    memory_cleanse(sdk_seed.data(),sdk_seed.size());memory_cleanse(sdk_key.data(),sdk_key.size());
     mca_master_seed_destroy(m);memory_cleanse(master.data(),master.size());
     std::printf("PASS: %zu unmodified Core Standard/MercaWeave key/derivation/cross-signature cases, nonce/commitment/hash/PQH384/HKDF parity\n",cases);
 }

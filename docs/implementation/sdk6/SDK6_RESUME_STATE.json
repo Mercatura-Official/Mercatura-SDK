@@ -1,11 +1,13 @@
 {
-  "status": "SDK6_14_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_accepted_subphase": "SDK6.14_AFTER_PUSH",
+  "status": "SDK6_15_NATIVE_FOUNDATION_PARTIAL_NOT_ACCEPTANCE",
+  "last_accepted_subphase": "SDK6.14",
+  "last_accepted_commit": "d716f270b411607f554ec5fa0fb67936614c15d5",
   "accepted_sdk6_percent": 80,
   "revised_overall_sdk_percent": 59.6,
-  "next_subphase": "SDK6.15",
-  "next": "Implement encrypted/watch backups and exact Core portable records; preserve original12/13 confirmed operations. Then16-18 and owner stop, noSDK7.",
+  "current_subphase": "SDK6.15",
+  "qualification": "SDK6_15_NATIVE_PARTIAL_QUALIFICATION.json",
+  "next": "Complete authenticated full/watch backup, portable native recovery and bounded rescan/issuance/freshness holds, then SDK6.15 package/integration acceptance; continue16-18 and owner stop.",
   "jobs": [],
   "owned_core_node": "STOPPED",
-  "qualification": "SDK6_14_QUALIFICATION.json"
+  "native_install": "build/sdk6-recovery-install"
 }

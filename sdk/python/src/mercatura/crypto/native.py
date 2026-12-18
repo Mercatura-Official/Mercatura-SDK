@@ -44,6 +44,15 @@ _WALLET_SIGNATURES = {
     'wallet_key_open_seed': [_P, _P, _N, _P, _N, _U, _P],
 }
 
+_RECOVERY_SIGNATURES = {
+    'portable_export': [_P, _U, _P, _N, _P, _N, _P, _N, _U],
+    'portable_import': [_U, _P, _N, _P, _N, _U, _P, _P, _N],
+}
+_CHUNK_SIGNATURES = {
+    'wallet_key_seal_chunk': [_P, _P, _N, _P, _N, _P, _N],
+    'wallet_key_open_chunk': [_P, _P, _N, _P, _N, _P, _N],
+}
+
 def _check(code):
     if code == 0:
         return
@@ -133,6 +142,12 @@ class NativeLibrary:
                     f.argtypes = args
                     f.restype = None if name.endswith('_destroy') else _U
                     functions[name] = f
+            for capability, signatures in ((128, _RECOVERY_SIGNATURES), (256, _CHUNK_SIGNATURES)):
+                if self.capabilities & capability:
+                    if capability == 256 and not self.capabilities & 64: _check(5007)
+                    for name, args in signatures.items():
+                        f = getattr(lib, 'mca_' + name); f.argtypes = args; f.restype = _U
+                        functions[name] = f
         except (AttributeError, UnicodeError):
             _check(5007)
         self._library, self._functions = lib, functions
@@ -163,6 +178,17 @@ class NativeLibrary:
         except BaseException:
             result.close()
             raise
+
+    def import_portable(self, record, genesis, *, format, require_lock=False):
+        self._require(128)
+        if type(format) is not int or format not in (1, 2): _check(4001)
+        r, rl = _input(record); g, gl = _input(genesis)
+        result = MasterSeed(self, _TOKEN); metadata = _c.create_string_buffer(12)
+        try:
+            _check(self._functions['portable_import'](format, g, gl, r, rl, _flag(require_lock), _c.byref(result._ptr), metadata, 12))
+            return result, tuple(int.from_bytes(metadata.raw[i:i+4], 'little') for i in (0,4,8))
+        except BaseException:
+            result.close(); raise
 
     def wallet_crypto_profile(self):
         self._require(64)
@@ -352,6 +378,20 @@ class WalletKey(_Handle):
         with self._use() as pointer, seed._use() as master:
             return _output(88, self._owner._functions['wallet_key_seal_seed'], pointer, master, c, cl)
 
+    def seal_chunk(self, plaintext, context):
+        self._owner._require(256)
+        c, cl = _input(context); data, length = _input(plaintext)
+        if length > 1048576: _check(4001)
+        with self._use() as pointer:
+            return _output(length + 56, self._owner._functions['wallet_key_seal_chunk'], pointer, c, cl, data, length)
+
+    def open_chunk(self, envelope, context):
+        self._owner._require(256)
+        c, cl = _input(context); data, length = _input(envelope)
+        if not 56 <= length <= 1048576 + 56: _check(4001)
+        with self._use() as pointer:
+            return _output(length - 56, self._owner._functions['wallet_key_open_chunk'], pointer, c, cl, data, length)
+
     def open_seed(self, context, envelope, *, require_lock=False):
         c, cl = _input(context)
         e, el = _input(envelope)
@@ -368,6 +408,19 @@ class WalletKey(_Handle):
 class MasterSeed(_Handle):
     __slots__ = ()
     _kind = 'master_seed'
+
+    def export_portable(self, genesis, *, format, metadata=(), consent=False):
+        self._owner._require(128)
+        if consent is not True or type(format) is not int or format not in (1, 2) or type(metadata) is not tuple or len(metadata) != (3 if format == 1 else 0): _check(4001)
+        encoded = b''.join(_integer(value).to_bytes(4, 'little') for value in metadata)
+        g, gl = _input(genesis); m, ml = _input(encoded); size = 144 if format == 1 else 160
+        output = _c.create_string_buffer(size)
+        try:
+            with self._use() as pointer:
+                _check(self._owner._functions['portable_export'](pointer, format, g, gl, m, ml, output, size, 1))
+            return output.raw
+        finally:
+            _c.memset(output, 0, size)
 
     def keypair(self, *, require_lock=False):
         self._owner._require(32 | 4)

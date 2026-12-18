@@ -136,3 +136,32 @@ uint32_t mca_wallet_key_open_seed(const mca_wallet_key_t* key,const uint8_t* ctx
     });
 }
 }
+
+namespace {
+void backup_context(const uint8_t* p,size_t n){range(p,n);require(p && n==112 && std::memcmp(p,"SDK6BAK1",8)==0);}
+void chunk_disjoint(const mca_wallet_key_t* key,const uint8_t* ctx,size_t n,const uint8_t* input,size_t length,uint8_t* output,size_t capacity,size_t need){
+    valid_key(key);backup_context(ctx,n);range(input,length);output_buffer(output,capacity,need);
+    disjoint(output,capacity,input,length);disjoint(output,capacity,ctx,n);disjoint(output,capacity,key->bytes.data(),32);
+}
+}
+extern "C" {
+uint32_t mca_wallet_key_seal_chunk(const mca_wallet_key_t* key,const uint8_t* ctx,size_t ctxlen,const uint8_t* input,size_t length,uint8_t* output,size_t capacity) noexcept {
+    return boundary([&]()->uint32_t {
+        require(length<=1048576);chunk_disjoint(key,ctx,ctxlen,input,length,output,capacity,length+56);initialize();
+        SecureBytes envelope(length+56,key->bytes.policy());auto* p=envelope.data();std::memcpy(p,"MCA6BLB1",8);put32(p+8,1);random_fill(p+12,24);put32(p+36,static_cast<uint32_t>(length));
+        std::array<uint8_t,40> header{};std::memcpy(header.data(),p,40);auto ad=aad(header,ctx);unsigned long long written=0;
+        require(crypto_aead_xchacha20poly1305_ietf_encrypt(p+40,&written,input,length,ad.data(),ad.size(),nullptr,p+12,key->bytes.data())==0 && written==length+16,9009);
+        std::memcpy(output,p,length+56);return 0;
+    });
+}
+uint32_t mca_wallet_key_open_chunk(const mca_wallet_key_t* key,const uint8_t* ctx,size_t ctxlen,const uint8_t* envelope,size_t n,uint8_t* output,size_t capacity) noexcept {
+    return boundary([&]()->uint32_t {
+        require(n>=56 && n<=1048576+56);chunk_disjoint(key,ctx,ctxlen,envelope,n,output,capacity,n-56);initialize();
+        require(std::memcmp(envelope,"MCA6BLB1",8)==0 && le32(envelope+8)==1 && le32(envelope+36)==n-56,6008);
+        SecureBytes plaintext(n==56?1:n-56,key->bytes.policy());std::array<uint8_t,40> header{};std::memcpy(header.data(),envelope,40);auto ad=aad(header,ctx);unsigned long long written=0;
+        require(crypto_aead_xchacha20poly1305_ietf_decrypt(plaintext.data(),&written,nullptr,envelope+40,n-40,ad.data(),ad.size(),envelope+12,key->bytes.data())==0 && written==n-56,6009);
+        if(written){std::memcpy(output,plaintext.data(),static_cast<size_t>(written));}
+        return 0;
+    });
+}
+}

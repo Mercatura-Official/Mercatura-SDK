@@ -1,0 +1,44 @@
+{
+  "status": "PARTIAL_NATIVE_QUALIFICATION_NOT_SUBPHASE_ACCEPTANCE",
+  "subphase": "SDK6.15",
+  "accepted_sdk6_percent": 80,
+  "revised_overall_sdk_percent": 59.6,
+  "native_debug_tests": 17,
+  "native_debug_scope": "Previously complete16 at same final production code plus newly registered recovery test1; source changes subsequently test-registration only.",
+  "native_release_tests": 17,
+  "native_asan_ubsan_lsan_tests": 13,
+  "python_adjacent_source_tests": 26,
+  "python_asan_ubsan_recovery_tests": 6,
+  "exact_native_install_entries": 11,
+  "native_exports": 47,
+  "current_native_install": "build/sdk6-recovery-install",
+  "capabilities": 511,
+  "core_portable_parity": "Exact144-byte seed and160-byte private-key encoders/decoders against unmodified Core source, full per-byte mutations and metadata parity",
+  "qualification": [
+    "Explicit plaintext export consent; native MAC/commitment/network verification",
+    "Bounded authenticated1MiB chunks,0/1/65536/1048576 boundary cases, fresh nonce, malformed/tampered and concurrency tests",
+    "Authentication/randomness failures expose no output, native sensitive cleanup preserved",
+    "Optional capability discovery preserves old native library and RPC-only loading"
+  ],
+  "environment_dispositions": [
+    "Initial sanitizer sandbox run failed because LSan cannot run under ptrace; rerun native13 outside sandbox with leak detection enabled PASS",
+    "CPython sanitizer host additionally needs libstdc++ preload for C++ exception interception; corrected preload PASS6; CPython host leak detection off, native executable leak detection on",
+    "Core portable oracle needed unchanged Core lockedpool.cpp linked as read-only test translation unit; production library does not depend on Core node"
+  ],
+  "remaining": [
+    "Complete full encrypted/watch snapshots and authenticated container/restoration including required journal evidence",
+    "Permanent recovery/issuance/financial holds, external freshness evidence, bounded key replay/rescan and portable record workflows",
+    "Fresh installed wheel with new bindings and later wallet orchestration; package audit and complete SDK6.15 acceptance",
+    "SDK6.16-18 documentation/integration/final gates"
+  ],
+  "baseline": "Frozen110/snapshots139/215/410/pinned Core source and binaries PASS; unchanged vendor dependencies, salt32/private namespaces",
+  "logs_sha256": {
+    "/tmp/sdk6-15-native-debug-tests.log": "c8962d0e7ca6ab538e5d8fc2b86cd31791148c90d50496bca0c060dc22adc7d5",
+    "/tmp/sdk6-15-native-recovery-debug.log": "dc53551eff4eb87dc2328f5cbcfd94a23b087093f73dc991e7728fa85cd4e6fc",
+    "/tmp/sdk6-15-native-release-tests.log": "935a8c6ffb2fbde53826730d6e6903475b4f08b5ce14e025daf5bd01edb34897",
+    "/tmp/sdk6-15-native-sanitize-outside.log": "08e1db0d741d5e16bb25a20ce5185000562083b8a8643d19de10e1fcc7bc11d5",
+    "/tmp/sdk6-15-python-sanitize-preloaded.log": "c48d7092b4a6d7831074841a1ffe819ca85fdb38d1dc240b0b415e7654d09bf5",
+    "/tmp/sdk6-15-native-adjacent.log": "e86179a488be52ae7da1bb1a5cf3d71bb669b2dddcf8356afeaa38522d41b4bf",
+    "/tmp/sdk6-15-native-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5"
+  }
+}

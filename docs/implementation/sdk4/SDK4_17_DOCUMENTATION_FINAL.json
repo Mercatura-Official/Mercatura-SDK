@@ -104,6 +104,6 @@
     }
   },
   "review": "Explicit per-role editorial review plus structural/link/digest checks; keyword checks alone are not proof of educational completeness",
-  "storage_finding": "QUALIFIED_PENDING_SYNC",
+  "storage_finding": "RESOLVED_ACCEPTED_SDK4.17",
   "artifacts_publication": false
 }

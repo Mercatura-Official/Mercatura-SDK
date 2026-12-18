@@ -261,14 +261,15 @@
       "id": "SDK4.17",
       "title": "Integrated exchange qualification",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
       "commit": "28e444db84ee3d9642d846a65d9a0d38c1a74709",
       "corrective_commit": "bd5c642d135e04f8d91d21ed0a3d67f0ae4a305d",
       "evidence": [
         "SDK4_17_QUALIFICATION.json",
         "SDK4_STORAGE_CLOSURE.json"
-      ]
+      ],
+      "qualification_commit": "afd9c494de426bb8eccad9acc449b3b268cd4e91"
     },
     {
       "id": "SDK4.18",
@@ -2795,121 +2796,121 @@
     {
       "id": "SDK4.17.A",
       "source_line": 909,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.B",
       "source_line": 911,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.C",
       "source_line": 913,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.D",
       "source_line": 915,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.E",
       "source_line": 917,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.F",
       "source_line": 919,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.G",
       "source_line": 921,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.H",
       "source_line": 923,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.I",
       "source_line": 925,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.J",
       "source_line": 927,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.K",
       "source_line": 929,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.L",
       "source_line": 931,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.M",
       "source_line": 933,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.N",
       "source_line": 935,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.O",
       "source_line": 937,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.P",
       "source_line": 939,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.Q",
       "source_line": 941,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.R",
       "source_line": 943,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.S",
       "source_line": 945,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
       "id": "SDK4.17.T",
       "source_line": 947,
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "evidence": "SDK4_17_QUALIFICATION.json"
     },
     {
@@ -2996,7 +2997,7 @@
   ],
   "storage_scalability_correction": {
     "id": "SDK4-STORAGE-001",
-    "status": "QUALIFIED_PENDING_SYNC",
+    "status": "RESOLVED_ACCEPTED_SDK4.17",
     "owner_authorized": true,
     "acceptance_before": [
       "SDK4.17",
@@ -3007,67 +3008,67 @@
       {
         "id": "SDK4-STORAGE-001.A",
         "requirement": "Audit every lifetime/resource guard and dependent lookup/enumeration/reconciliation, indexes/query plans, memory, locks, concurrency, migration and retention",
-        "status": "VERIFIED",
+        "status": "ACCEPTED",
         "evidence": "SDK4_STORAGE_CLOSURE.json"
       },
       {
         "id": "SDK4-STORAGE-001.B",
         "requirement": "Configurable budgets without arbitrary mandatory lifetime record ceilings; preserve bounded per-operation work",
-        "status": "VERIFIED",
+        "status": "ACCEPTED",
         "evidence": "SDK4_STORAGE_CLOSURE.json"
       },
       {
         "id": "SDK4-STORAGE-001.C",
         "requirement": "Indexed deterministic bounded keyset pages; avoid routine full historical scans/materialization",
-        "status": "VERIFIED",
+        "status": "ACCEPTED",
         "evidence": "SDK4_STORAGE_CLOSURE.json"
       },
       {
         "id": "SDK4-STORAGE-001.D",
         "requirement": "Durable restartable bounded reconciliation with complete exact history and no starvation",
-        "status": "VERIFIED",
+        "status": "ACCEPTED",
         "evidence": "SDK4_STORAGE_CLOSURE.json"
       },
       {
         "id": "SDK4-STORAGE-001.E",
         "requirement": "Retain permanent ownership, allocation/deposit/withdrawal identities, duplicate prevention, submission and audit evidence; qualify archives or explicitly disposition incomplete archival",
-        "status": "VERIFIED",
+        "status": "ACCEPTED",
         "evidence": "SDK4_STORAGE_CLOSURE.json"
       },
       {
         "id": "SDK4-STORAGE-001.F",
         "requirement": "Storage size/count/free capacity/backlog/latency/resource/failure monitoring with configurable warning and critical thresholds and controlled exhaustion",
-        "status": "VERIFIED",
+        "status": "ACCEPTED",
         "evidence": "SDK4_STORAGE_CLOSURE.json"
       },
       {
         "id": "SDK4-STORAGE-001.G",
         "requirement": "Replaceable backend contracts, SQLite default, no new mandatory dependency or backend",
-        "status": "VERIFIED",
+        "status": "ACCEPTED",
         "evidence": "SDK4_STORAGE_CLOSURE.json"
       },
       {
         "id": "SDK4-STORAGE-001.H",
         "requirement": "Synthetic workflow capacity qualification at100000,250000,1000000 and multiple millions where practical; throughput,lookup,ownership,duplicates,retrieval,pages,reconciliation,concurrency,memory,growth,restart/exhaustion and exact finances",
-        "status": "VERIFIED",
+        "status": "ACCEPTED",
         "evidence": "SDK4_STORAGE_CLOSURE.json"
       },
       {
         "id": "SDK4-STORAGE-001.I",
         "requirement": "Explicit versioned migration; financial identity/accounting preservation; interrupted/failed migration recovery",
-        "status": "VERIFIED",
+        "status": "ACCEPTED",
         "evidence": "SDK4_STORAGE_CLOSURE.json"
       },
       {
         "id": "SDK4-STORAGE-001.J",
         "requirement": "Preserve byte/weight/fee-size/cost distinctions and44a2deb regression/evidence; restricted build, Core and historical integrity",
-        "status": "VERIFIED",
+        "status": "ACCEPTED",
         "evidence": "SDK4_STORAGE_CLOSURE.json"
       },
       {
         "id": "SDK4-STORAGE-001.K",
         "requirement": "Coherent audited correction commits, source/wheel/adjacent regression, authoritative push/equality; no SDK5 or releases",
-        "status": "VERIFIED",
+        "status": "ACCEPTED",
         "evidence": "SDK4_STORAGE_CLOSURE.json"
       }
     ],
@@ -3149,7 +3150,7 @@
     },
     "closure_evidence": "SDK4_STORAGE_CLOSURE.json",
     "normalized_history_accounting": {
-      "status": "QUALIFIED_PENDING_SYNC",
+      "status": "ACCEPTED",
       "schema": 17,
       "implementation_commit": "28e444db84ee3d9642d846a65d9a0d38c1a74709",
       "corrective_commit": "bd5c642d135e04f8d91d21ed0a3d67f0ae4a305d",

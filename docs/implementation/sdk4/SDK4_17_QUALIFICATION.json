@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "phase": "SDK4.17",
-  "status": "QUALIFIED_PENDING_ACCEPTANCE_SYNC",
+  "status": "ACCEPTED",
   "implementation_commit": "28e444db84ee3d9642d846a65d9a0d38c1a74709",
   "corrective_commit": "bd5c642d135e04f8d91d21ed0a3d67f0ae4a305d",
   "gates": {
@@ -282,7 +282,7 @@
     "fresh_native_candidate_seconds": 3.990493526973296
   },
   "storage": {
-    "status": "QUALIFIED_PENDING_ACCEPTANCE_SYNC",
+    "status": "RESOLVED_ACCEPTED_SDK4.17",
     "closure_evidence": "SDK4_STORAGE_CLOSURE.json",
     "new_path": "SDK4_17_NORMALIZED_CAPACITY_QUALIFICATION.json",
     "old_foundation": "SDK4_STORAGE_CAPACITY_QUALIFICATION.json",
@@ -299,8 +299,10 @@
   },
   "requirements": "All20 lettered17 gates plus11 storage requirements mapped; current traceability maintained separately",
   "compatibility": "Pinned1.0.4 source/binaries unchanged; Python3.10.12 Linux local POSIX qualification; no unrestricted scalability or physical airgap certification",
-  "accepted_sdk4_percent": 91,
-  "original_overall_sdk_percent": 32.28,
-  "revised_overall_sdk_percent": 38.2,
-  "acceptance_note": "Weighted acceptance advances only after authoritative synchronization; no SDK5"
+  "accepted_sdk4_percent": 98,
+  "original_overall_sdk_percent": 32.84,
+  "revised_overall_sdk_percent": 39.6,
+  "acceptance_note": "All mandatory gates satisfied and qualification commit authoritative push/equality verified; acceptance receipt is versioned separately.",
+  "qualification_commit": "afd9c494de426bb8eccad9acc449b3b268cd4e91",
+  "verified_authoritative_synchronization": "HEAD_EQUALS_ORIGIN_MAIN"
 }

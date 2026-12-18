@@ -1,14 +1,14 @@
 {
   "phase": "SDK4.17",
-  "status": "QUALIFIED_PENDING_ACCEPTANCE_SYNC",
+  "status": "ACCEPTED",
   "checklist_completed": 20,
   "checklist_total": 20,
   "unweighted_checklist_percent": 100,
   "measurement": "Equal-count mandatory gate checklist only; not approved weighted acceptance or an effort/time estimate",
-  "accepted_sdk4_17_percent": 0,
-  "accepted_sdk4_percent": 91,
-  "original_overall_sdk_percent": 32.28,
-  "revised_overall_sdk_percent": 38.2,
+  "accepted_sdk4_17_percent": 100,
+  "accepted_sdk4_percent": 98,
+  "original_overall_sdk_percent": 32.84,
+  "revised_overall_sdk_percent": 39.6,
   "gates": {
     "A": {
       "requirement": "Accumulated source/wheel regression",
@@ -137,6 +137,6 @@
       "evidence": "SDK4_17_QUALIFICATION.json"
     }
   },
-  "storage": "QUALIFIED_PENDING_ACCEPTANCE_SYNC; allA-K requirements verified; Core-side history cost separately deferred",
-  "next": "Commit/push qualification, verify synchronization, record acceptance receipt then proceed SDK4.18"
+  "storage": "RESOLVED_ACCEPTED_SDK4.17; Core RPC limitation separately deferred",
+  "next": "SDK4.18 final audit, mandatory historical18 suite, unchanged source/wheel evidence verification, inventory and final synchronized completion; then STOP"
 }

@@ -47,7 +47,7 @@
     "SDK3-BUILD-001": "MEDIUM MITIGATED_OPEN_RESTRICTED_BUILD; setuptools84.2.1 unchanged; exact52-file wheel, explicit packages/data, offline pins/provenance; no sdist/public distribution approval",
     "SDK4-HISTORY-001": "MEDIUM DEFERRED_OWNER_APPROVED_CORE_RPC_LIMITATION until whole SDK complete; SDK bounded resources, complete/fail-closed reconciliation mandatory; no unrestricted production scalability",
     "CORE_WALLET_MATURITY_POLICY": "DEFERRED; preserve100 consensus next candidate vs101 normal wallet selection; joint audit after future Core change",
-    "SDK4-STORAGE-001": "QUALIFIED_PENDING_ACCEPTANCE_SYNC; complete closure matrix and current source/wheel273 evidence recorded"
+    "SDK4-STORAGE-001": "RESOLVED_ACCEPTED_SDK4.17; complete closure matrix and source/wheel273 evidence synchronized"
   },
   "dependency_review": {
     "mandatory_runtime_dependencies": 0,

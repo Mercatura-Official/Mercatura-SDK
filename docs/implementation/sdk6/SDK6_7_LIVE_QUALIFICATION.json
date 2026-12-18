@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "LIVE_PINNED_CORE_ISOLATED_REGTEST",
+  "core_version": 10004,
+  "blocks_mined": 1,
+  "core_wallets_created": 0,
+  "native_library_required": false,
+  "checks": [
+    "Explicit genesis/version/network and synchronization status",
+    "Genesis and mined block retrieval with lazy validated transaction decoding",
+    "Bounded one-header cursor and active-chain anchor verification",
+    "Historical previous-output amount and script evidence",
+    "Present UTXO versus unknown transaction/UTXO",
+    "Absent index within a known transaction only",
+    "No private keys/Core custody or financial-readiness claim"
+  ],
+  "seconds": 2.051,
+  "resource_cleanup": "Owned node stopped and temporary datadir removed"
+}

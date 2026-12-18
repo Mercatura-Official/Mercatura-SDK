@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.7",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_provider_tests": 8,
+  "source_adjacent_tests": 27,
+  "fresh_installed_tests": 12,
+  "exact_wheel_entries": 63,
+  "prior_accumulated_reuse": "Unchanged SDK3/4 runtime/native crypto and qualified wallet storage/custody evidence preserved; full320 source and later53 affected wallet source cases remain relevant. No repeated capacity benchmark or crypto build.",
+  "live": "SDK6_7_LIVE_QUALIFICATION.json",
+  "qualified": [
+    "Replaceable typed public blockchain-provider contract with first Core1.0.4 implementation",
+    "Explicit immutable network context; genesis, Core version, signet challenge and height/hash consistency checks",
+    "No private seed/key/provider custody, Core wallet creation or native-library requirement",
+    "Bounded header pages, durable cursor restart and reorganization rejection",
+    "Pruning/synchronization readiness; unavailable historical data fail closed",
+    "Bounded per-block data and lazy exact transaction-container decoding",
+    "Separate historical output evidence and current UTXO observation; null UTXO remainsUNKNOWN",
+    "Only nonexistent index inside a known transaction classifiedABSENT",
+    "Read-only RPC safety and sanitized errors/metadata resource guards retained"
+  ],
+  "live_reuse_note": "Positive live RPC path qualified before final equivalent read-only BlockData header property and future-height can_scan guard; final focused/installed tests cover those changes and unchanged Core response path.",
+  "development_disposition": "Initial strict scalar header projection encountered Core redundant coinbase_tx object. Projected that field out of header only; complete coinbase remains transaction0. Added representative unit fixture and successful live rerun. No Core modification.",
+  "frozen_core_prior_integrity": "PASS frozen110, snapshots139/215/410, pinned Core source/binaries",
+  "evidence": [
+    "SDK6_7_WHEEL_QUALIFICATION.json",
+    "SDK6_7_LIVE_QUALIFICATION.json",
+    "../../wallet/PROVIDERS.md"
+  ],
+  "restrictions": [
+    "Trusted configured node data, not independent consensus/SPV or proof of server honesty",
+    "Public query privacy assumptions and finite configured SDK response budgets; Core internals may materialize blocks",
+    "No wallet accounting/recovery/spendability inferred from header completion or node connectivity",
+    "Core wallet-history limitation and other inherited maintenance/build/release restrictions remain",
+    "No independent MercaWeave wallet engine; public destination/transaction observation only"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk6-provider-tests.log": "a5ee1cb4ab49a30268965813b91e2398ad600fedf02ef76889c9ed935df75b80",
+    "/tmp/sdk6-provider-adjacent.log": "4efd085bf34bd156482286e527675ff21a5d46ae30ae05f701e448a757fdf95c",
+    "/tmp/sdk6-provider-live.log": "6869c90a7fbdafc038380126bfc2fd5c3fb7934b4cd8108f3b4f4f8846b11b3c",
+    "/tmp/sdk6-provider-wheel.log": "4503332fd5b5293f829ef1b3f707d61277244d13cb3ad3e568a3067029daf15c",
+    "/tmp/sdk6-provider-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5"
+  }
+}

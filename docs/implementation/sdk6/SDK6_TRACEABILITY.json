@@ -126,27 +126,28 @@
       "id": "SDK6.5",
       "title": "Persistent wallet storage",
       "weight": 8,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.5.1",
           "requirement": "SQLite identity/encrypted material/addresses/derivation/UTXO/history/reservations/evidence/recovery",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_5_QUALIFICATION.json"
         },
         {
           "id": "SDK6.5.2",
           "requirement": "Atomic state and versioned migrations; bounded indexed pages and processing",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_5_QUALIFICATION.json"
         },
         {
           "id": "SDK6.5.3",
           "requirement": "Durable continuation/restart/concurrency and configurable budgets; no lifetime ceilings",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_5_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "6f6a9b5da04a80801a64cb0ec02c1bafbecbdc35"
     },
     {
       "id": "SDK6.6",
@@ -185,22 +186,25 @@
       "id": "SDK6.7",
       "title": "Blockchain data interfaces",
       "weight": 5,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK6.7.1",
           "requirement": "Replaceable Core-backed data provider, no private material",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_7_QUALIFICATION.json"
         },
         {
           "id": "SDK6.7.2",
           "requirement": "Network/genesis/synchronization readiness; unavailable vs absent",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_7_QUALIFICATION.json"
         },
         {
           "id": "SDK6.7.3",
           "requirement": "Bounded resumable sync; trust/privacy limits",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_7_QUALIFICATION.json"
         }
       ]
     },
@@ -478,8 +482,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 24,
-  "revised_overall_sdk_percent": 52.88,
+  "accepted_sdk6_percent": 32,
+  "revised_overall_sdk_percent": 53.84,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

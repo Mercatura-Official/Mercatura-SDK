@@ -1,5 +1,32 @@
 # Current SDK6 continuation checkpoint
 
+Accepted synchronized phases1-6:latest6f6a9b5da04a80801a64cb0ec02c1bafbecbdc35.
+Accepted SDK6 32%, overall53.84%. SDK6.7 locally qualified pending this commit/push.
+SDK6.7:8 provider+27 adjacent source cases,12 isolated-wheel tests/63 exact files;
+actual isolated pinned Core data/cursors/prevouts/unknown-vs-absence PASS with one
+synthetic block and zero Core wallets/native requirement. Owned node/datadir cleaned.
+Frozen110, snapshots139/215/410 and pinned Core source/binariesPASS.
+After synchronization acceptSDK6.7:37% SDK6 /54.44% revised overall.
+NEXT SDK6.8: bounded resumable owned-output discovery, exact balances, reorg/history
+checkpoints, immature/reserved/spent/conflict accounting; hold spendability until
+complete verified synchronization; default wallet coinbase eligibility101 versus
+consensus candidate100. Use provider7/storage5 and qualified custody/address6/4.
+Then9 selection/reservations;10 serialization;11 fees;12 native signing/live Core;
+13 PSBT/offline;14 journal/recovery;15 portable backup/restore/rescan;16 docs;
+17 integrated qualification;18 final audit/owner acceptance. Do not beginSDK7.
+Preserve one-time claims, authorization, immutable output details, signed evidence,
+unknown-operation holds and no unsafe financial retries/recreation. Offline/watch-only
+controller readiness differs from private live broadcast readiness; qualify explicitly.
+No Core changes/new dependencies/releases/tags/GitHub. All maintenance/build/Core
+history restrictions remain. Accepted native Crypto/library/artifacts unchanged by7.
+Current native install:build/sdk6-wallet-install; oracle:build/sdk6-debug/mca_core_parity.
+All qualification jobs complete. Logs/tmp/sdk6-provider-*; large old capacity tests
+not repeated. Reuse relevant source320/wallet53/wheel/native sanitizer evidence.
+
+## Superseded checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 Accepted synchronized phases1/2/3/4/6: latest9cba682632dfb803585d8fa0f906be8a09b2357b.
 Accepted SDK6 24%, overall52.88%. SDK6.5 fully locally qualified pending this commit/push.
 SDK6.5:15 current storage tests+38 adjacent source,57 initial isolated installed tests,

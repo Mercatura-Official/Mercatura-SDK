@@ -1,7 +1,7 @@
 # SDK5 completion report
 
 Technical qualification is complete; final authoritative synchronization and the
-owner acceptance receipt are recorded in [SDK5_14_ACCEPTANCE.json](SDK5_14_ACCEPTANCE.json).
+technical acceptance receipt are recorded in [SDK5_14_ACCEPTANCE.json](SDK5_14_ACCEPTANCE.json).
 Owner acceptance remains pending. STOP before SDK6.
 
 ## Completed implementation scope
@@ -33,7 +33,7 @@ workflow, new algorithm, consensus domain, Core modification or stable release.
 | SDK5.11 | Python native bindings | c43b302b8f80e7520839d7ec3deb521cf8bf66b4 |
 | SDK5.12 | Security and robustness | cd9ff5c9830e48d5068149b58d2e77a25d24d7fe |
 | SDK5.13 | Packaging and documentation | ceb8d81d6c6514bb1b92de7ca1e1ed0bfe438171 |
-| SDK5.14 | Final consolidation | Qualification/acceptance hashes in SDK5_14_ACCEPTANCE.json |
+| SDK5.14 | Final consolidation | 9449db857aaf62ea12331d1d6d92a7deaf9f306c |
 
 Independent corrections:4cc8d19 restores Release test assertions, with actual
 Release oracles rerun; cdbf11c separates upstream dependency identity from SDK
@@ -98,7 +98,7 @@ Linux/GCC/Clang/CPython3.10 testing from planned Windows/macOS/ARM64 portability
 
 ## Traceability, documentation and restrictions
 
-All14 subphases and54 grouped requirements map to records in
+All14 [technical acceptance records](SDK5_ACCEPTANCE_RECORDS.json) and54 grouped requirements map to records in
 [traceability](SDK5_TRACEABILITY.json); [implementation inventory](SDK5_IMPLEMENTATION_INVENTORY.json)
 records410 reviewed files. [Evidence inventory](SDK5_EVIDENCE_INVENTORY.json)
 records versioned qualification/provenance records. Seven maintained integration/

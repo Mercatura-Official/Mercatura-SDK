@@ -1,3 +1,22 @@
+# Current SDK5 stop checkpoint
+
+SDK5.1-SDK5.14 technical acceptance complete:100%; revised overall SDK50%.
+Qualification9449db857aaf62ea12331d1d6d92a7deaf9f306c synchronized with clean tree.
+Final accepted receipt commit is the latest Git commit changing SDK5_14_ACCEPTANCE.json;
+verify clean HEAD/origin/main/authoritative main after its push.
+STOP for project-owner acceptance. SDK6/P2Pool/unrelated implementation NOT_STARTED.
+No tests or owned Core/background processes running. Do not rerun historical/storage
+benchmarks merely to recover status. Read SDK5_COMPLETION_REPORT.md, SDK5_14_FINAL_AUDIT.json,
+SDK5_14_ACCEPTANCE.json and SDK5_MAINTENANCE_REGISTER.json for evidence/restrictions.
+Qualified artifacts:build/sdk5-install (eight entries; checksumsSDK5_13_ARTIFACTS.json).
+Final source evidence285 unchanged-runtime tests plus focused12/newexample1; full
+fresh installed286, historical3840/16, nativeGCC14+14/Clang13, sanitizer11+2scripts+12bindings,
+110frozen hashes,139/215 prior snapshots,34exports,54wheel files,54requirements,
+410current implementation files. BuildMEDIUM and deferred Core limitations retained.
+
+Previous execution chronology follows for provenance; superseded next-step text
+below does not authorize further implementation.
+
 # SDK5 active checkpoint
 
 Owner formally accepted SDK4; authorizes continuous SDK5.1–14, thenSTOP beforeSDK6.

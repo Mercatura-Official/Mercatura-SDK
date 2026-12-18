@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "scope": "Fourteen technical subphase acceptance records under owner-approved work order; final SDK5 owner acceptance remains pending",
+  "records": [
+    {
+      "id": "SDK5.1",
+      "weight": 4,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "b969f6635cf77cc6076be42778efcd7428ea3440",
+      "evidence": [
+        "SDK5_1_BASELINE_AUDIT.json"
+      ]
+    },
+    {
+      "id": "SDK5.2",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "296eb1568b1c4db52238a7ec7716528a03ad638e",
+      "evidence": [
+        "SDK5_DEPENDENCY_PROVENANCE.json"
+      ]
+    },
+    {
+      "id": "SDK5.3",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "789634062ead5f629ab47027c7a8337c72d201ca",
+      "evidence": [
+        "SDK5_3_BUILD_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK5.4",
+      "weight": 8,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "b3fc6fe4d91cd05bc1a27073a5368b388360a75e",
+      "evidence": [
+        "SDK5_4_ABI_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK5.5",
+      "weight": 8,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "0212ebed8e2e5bf2a94dfc5def666a902c9568f5",
+      "evidence": [
+        "SDK5_5_MEMORY_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK5.6",
+      "weight": 8,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "155aaf333b8bb4014f0b46221010a38aa6747382",
+      "evidence": [
+        "SDK5_6_RANDOM_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK5.7",
+      "weight": 12,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "9a385a65cb2ab199063b8699237ae96a610f4474",
+      "evidence": [
+        "SDK5_7_MLDSA_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK5.8",
+      "weight": 8,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "853f2ae7f85b0280c8e974de46a51fda9a77d8af",
+      "evidence": [
+        "SDK5_8_HASH_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK5.9",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "185e4cd2402cdbf4dce297cfbf15de4dbe5fc3c0",
+      "evidence": [
+        "SDK5_9_DOMAIN_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK5.10",
+      "weight": 8,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "253b1a17d29697303ad9461acbce6786b5d17452",
+      "evidence": [
+        "SDK5_10_CORE_PARITY.json"
+      ]
+    },
+    {
+      "id": "SDK5.11",
+      "weight": 8,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "c43b302b8f80e7520839d7ec3deb521cf8bf66b4",
+      "evidence": [
+        "SDK5_11_BINDING_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK5.12",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "cd9ff5c9830e48d5068149b58d2e77a25d24d7fe",
+      "evidence": [
+        "SDK5_12_ROBUSTNESS_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK5.13",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "ceb8d81d6c6514bb1b92de7ca1e1ed0bfe438171",
+      "evidence": [
+        "SDK5_13_DOCUMENTATION_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK5.14",
+      "weight": 4,
+      "status": "ACCEPTED",
+      "synchronized_qualification_commit": "9449db857aaf62ea12331d1d6d92a7deaf9f306c",
+      "evidence": [
+        "SDK5_14_QUALIFICATION.json"
+      ]
+    }
+  ]
+}

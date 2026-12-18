@@ -421,43 +421,44 @@
       "id": "SDK5.14",
       "title": "Final consolidation",
       "weight": 4,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK5.14.1",
           "requirement": "All14 acceptance records and traceability",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_14_QUALIFICATION.json"
         },
         {
           "id": "SDK5.14.2",
           "requirement": "Dependency/license/ABI/artifact/security/deferred/documentation audits",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_14_QUALIFICATION.json"
         },
         {
           "id": "SDK5.14.3",
           "requirement": "Relevant accumulated Python regression;3840 historical suite;110 frozen hashes",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_14_QUALIFICATION.json"
         },
         {
           "id": "SDK5.14.4",
           "requirement": "Preserve SDK3/4 historical integrity and pinned Core source/binaries",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_14_QUALIFICATION.json"
         },
         {
           "id": "SDK5.14.5",
           "requirement": "Final report, authoritative synchronized checkpoint;STOP beforeSDK6",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_14_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "9449db857aaf62ea12331d1d6d92a7deaf9f306c"
     }
   ],
-  "accepted_sdk5_percent": 96,
-  "revised_overall_sdk_percent": 49.6,
+  "accepted_sdk5_percent": 100,
+  "revised_overall_sdk_percent": 50.0,
   "progress_formula": "40+0.10*acceptedSDK5percent",
   "scope_exclusions": [
     "Independent wallet/transaction authorization workflows",

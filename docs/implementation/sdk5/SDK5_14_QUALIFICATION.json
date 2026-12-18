@@ -1,7 +1,7 @@
 {
   "subphase": "SDK5.14",
   "status": "PASS",
-  "scope": "Final local development qualification; final synchronization/receipt pending",
+  "scope": "Final local development qualification; qualification commit9449db8 synchronized with clean tree; accepted receipt finalized separately",
   "source": "285 accumulated source tests reused for unchanged47 Python module bytes; focused12 and additional example1 PASS",
   "installed": "286 tests complete fresh isolated54-entry wheel, zero failed/errors/skips",
   "historical": "3840 checks/16suites;110 frozen hashes;139 SDK3/215 SDK4 snapshot integrity",

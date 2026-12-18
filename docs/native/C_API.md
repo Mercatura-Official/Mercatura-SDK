@@ -55,7 +55,14 @@ alone becomes7007; other errors never become an ordinary false verification.
 Never print sensitive buffers when reporting an error.
 
 Compile the [disposable C example](../../native/examples/consumer.c) against an
-installed header and library. No Core process or funds are involved. Signature
+installed header and library. From the checkout after the documented installation:
+
+```sh
+cc -std=c99 -Wall -Wextra -Werror -Ibuild/native-install/include native/examples/consumer.c -Lbuild/native-install/lib -Wl,-rpath,"$PWD/build/native-install/lib" -lmercatura -o build/native-example
+build/native-example
+```
+
+No Core process or funds are involved. Signature
 verification does not establish ownership, network identity, authorization of a
 financial action, input availability, consensus validity or settlement finality.
 

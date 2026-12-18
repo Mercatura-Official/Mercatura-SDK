@@ -1,0 +1,19 @@
+{
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "qualification_commit": null,
+  "completion_commit_lookup": "Latest commit modifying docs/implementation/sdk5/SDK5_14_ACCEPTANCE.json after status ACCEPTED; final response reports exact HEAD",
+  "authoritative_repository": "https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK",
+  "branch": "main",
+  "owner_acceptance": "PENDING",
+  "source_accumulated_tests": 285,
+  "additional_source_example": 1,
+  "full_installed_tests": 286,
+  "historical_checks": 3840,
+  "frozen_hashes": 110,
+  "native_shared_exports": 34,
+  "native_installed_entries": 8,
+  "wheel_entries": 54,
+  "production_release": "NOT_AUTHORIZED",
+  "sdk6": "NOT_STARTED",
+  "next": "Synchronize qualification, issue accepted receipt, synchronize and STOP for owner acceptance"
+}

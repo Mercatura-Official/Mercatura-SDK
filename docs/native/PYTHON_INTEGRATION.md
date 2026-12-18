@@ -1,7 +1,14 @@
 # Python native integration
 
 Python3.10+ uses standard-library ctypes; no mandatory third-party runtime package
-is added. Linux CPython3.10.12 is tested. Install the reviewed local wheel using the
+is added. Linux CPython3.10.12 is tested. Inside the selected application virtual
+environment, use the already approved installer and a locally verified wheel:
+
+```sh
+python -m pip install --no-index --no-deps /absolute/verified/mercatura_sdk-1.0.0.dev0-py3-none-any.whl
+```
+
+Use the reviewed local wheel under the
 existing restricted-build policy, then separately install the native artifacts as
 in [build instructions](BUILD_INSTALLATION.md). There is no automatic download,
 search-path discovery or Core node requirement for native operations. Existing RPC

@@ -897,7 +897,7 @@
   },
   "core_license_sha256": "b028769f3852a9368ab10bd754ff01ebb741f84a2fa658c9aff82a631bc6ecfc",
   "core_source_modified": false,
-  "cryptographic_parity": "PENDING_IMPLEMENTATION_AND_QUALIFICATION",
+  "cryptographic_parity": "QUALIFIED: SDK5_10_CORE_PARITY.json, synchronized acceptance253b1a1; current implementation/sanitizer evidence in SDK5_12_ROBUSTNESS_QUALIFICATION.json",
   "qualification": "scripts/sdk5_gate.py PASS: all source hashes, frozen110/Core integrity, accepted215-file SDK4 Git snapshot. Cryptographic/build qualification remains separate.",
   "verified_tag": "v2.0.0",
   "verified_tag_commit": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",

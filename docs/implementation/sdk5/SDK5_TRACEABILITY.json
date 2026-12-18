@@ -15,27 +15,32 @@
         {
           "id": "SDK5.1.1",
           "requirement": "Record SDK4 owner acceptance",
-          "status": "ACCEPTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK5_1_BASELINE_AUDIT.json"
         },
         {
           "id": "SDK5.1.2",
           "requirement": "Verify authoritative synchronization, Core identity/binaries and110 frozen hashes",
-          "status": "ACCEPTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK5_1_BASELINE_AUDIT.json"
         },
         {
           "id": "SDK5.1.3",
           "requirement": "Preserve SDK3/4 evidence",
-          "status": "ACCEPTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK5_1_BASELINE_AUDIT.json"
         },
         {
           "id": "SDK5.1.4",
           "requirement": "Inventory native/Core reuse candidates and standalone build",
-          "status": "ACCEPTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK5_1_BASELINE_AUDIT.json"
         },
         {
           "id": "SDK5.1.5",
           "requirement": "Establish requirements, acceptance checklist and durable checkpoint",
-          "status": "ACCEPTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK5_1_BASELINE_AUDIT.json"
         }
       ],
       "commit": "b969f6635cf77cc6076be42778efcd7428ea3440"
@@ -383,70 +388,76 @@
       "id": "SDK5.13",
       "title": "Packaging and documentation",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK5.13.1",
           "requirement": "Native artifacts/header/build/install/API/ownership/key guidance",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_13_DOCUMENTATION_QUALIFICATION.json"
         },
         {
           "id": "SDK5.13.2",
           "requirement": "Python guide, native dependency/license records/checksums/matrix/restricted build",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_13_DOCUMENTATION_QUALIFICATION.json"
         },
         {
           "id": "SDK5.13.3",
           "requirement": "Every applicable guide: StandardPQ/MercaWeave, eligible groups, size/fees/congestion benefits, use cases, key management and limits",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_13_DOCUMENTATION_QUALIFICATION.json"
         },
         {
           "id": "SDK5.13.4",
           "requirement": "No SDK6/7 functionality claim; verified usable artifacts/docs",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_13_DOCUMENTATION_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "ceb8d81d6c6514bb1b92de7ca1e1ed0bfe438171"
     },
     {
       "id": "SDK5.14",
       "title": "Final consolidation",
       "weight": 4,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK5.14.1",
           "requirement": "All14 acceptance records and traceability",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_14_QUALIFICATION.json"
         },
         {
           "id": "SDK5.14.2",
           "requirement": "Dependency/license/ABI/artifact/security/deferred/documentation audits",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_14_QUALIFICATION.json"
         },
         {
           "id": "SDK5.14.3",
           "requirement": "Relevant accumulated Python regression;3840 historical suite;110 frozen hashes",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_14_QUALIFICATION.json"
         },
         {
           "id": "SDK5.14.4",
           "requirement": "Preserve SDK3/4 historical integrity and pinned Core source/binaries",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_14_QUALIFICATION.json"
         },
         {
           "id": "SDK5.14.5",
           "requirement": "Final report, authoritative synchronized checkpoint;STOP beforeSDK6",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_14_QUALIFICATION.json"
         }
       ]
     }
   ],
-  "accepted_sdk5_percent": 90,
-  "revised_overall_sdk_percent": 49.0,
+  "accepted_sdk5_percent": 96,
+  "revised_overall_sdk_percent": 49.6,
   "progress_formula": "40+0.10*acceptedSDK5percent",
   "scope_exclusions": [
     "Independent wallet/transaction authorization workflows",

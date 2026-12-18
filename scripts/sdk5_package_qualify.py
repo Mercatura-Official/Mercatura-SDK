@@ -56,6 +56,7 @@ def main():
             command=([str(path/'venv/bin/python'),'-I','-B',str(ROOT/'scripts/sdk4_unit_coverage.py'),'--tests',str(ROOT/'sdk/python/tests'),'--output',str(args.coverage_output.resolve())]
                 if args.coverage_output else [str(path/'venv/bin/python'),'-I','-B','-m','unittest','discover','-s',str(ROOT/'sdk/python/tests'),'-p',pattern,'-q'])
             tests=run(command,'installed.log' if index==0 else 'installed-'+str(index)+'.log',cwd=path)
+            if re.search(r'skipped=\d+',tests.stderr):raise RuntimeError('mandatory installed qualification contains skipped tests')
             executed=int(re.search(r'Ran (\d+) tests?',tests.stderr)[1])
             if executed==0:raise RuntimeError('selected mandatory tests did not execute')
             count+=executed

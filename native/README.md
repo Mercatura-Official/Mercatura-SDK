@@ -28,9 +28,9 @@ Use a separate build directory and CMAKE_BUILD_TYPE=Release for the portable
 release configuration; no machine-specific ISA is mandatory. Shared libmercatura
 and static libmercatura.a build together. Install with an explicit local prefix
 and `cmake --install`; headers and SDK/Core/ML-DSA licenses are included.
-`MCA_SANITIZERS=ON` instruments address/undefined behavior with GCC/Clang; validation
-is separate from enabling flags. Compiler warnings are enabled, with optional
-errors; Core's intentionally unused disabled-SHA256-autodetection argument has a
+`MCA_SANITIZERS=ON` instruments address/undefined behavior with the qualified GCC
+configuration. Clang Release is separately qualified; Clang sanitizer builds are
+not claimed. Compiler warnings are enabled, with optional errors; Core's intentionally unused disabled-SHA256-autodetection argument has a
 reviewed per-file warning exception. Copied cryptographic source stays unchanged
 except the documented SHA3-384 subset. No build/runtime dependency is downloaded.
 

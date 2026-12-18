@@ -81,7 +81,7 @@
   "storage": "RESOLVED_ACCEPTED_SDK4.17",
   "mandatory_runtime_dependencies": 0,
   "release": "NOT_AUTHORIZED_NOT_UNRESTRICTED_PRODUCTION_QUALIFIED",
-  "owner_acceptance": "AWAITING_FINAL_PROJECT_OWNER_ACCEPTANCE",
+  "owner_acceptance": "FORMALLY_ACCEPTED_BY_PROJECT_OWNER",
   "accepted_sdk4_percent": 100,
   "original_overall_sdk_percent": 33,
   "revised_overall_sdk_percent": 40,
@@ -93,5 +93,6 @@
   ],
   "implementation_commit": "6106623076d89cd21aae39f24dbbe5ffc4e5d3a5",
   "qualification_commit": "6106623076d89cd21aae39f24dbbe5ffc4e5d3a5",
-  "verified_authoritative_synchronization": "HEAD_EQUALS_ORIGIN_MAIN_AT_QUALIFICATION_COMMIT"
+  "verified_authoritative_synchronization": "HEAD_EQUALS_ORIGIN_MAIN_AT_QUALIFICATION_COMMIT",
+  "owner_acceptance_basis": "SDK5 master work order explicitly accepts SDK4 completion6cd5228"
 }

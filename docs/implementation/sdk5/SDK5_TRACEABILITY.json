@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "owner_authorization": "SDK5 master work order supplied2026-12-17; continuous through14, no routine item approval",
+  "version": "1.0.0-dev",
+  "stable_target": "1.0.0",
+  "sdk4_owner_accepted_commit": "6cd5228aaf0b9808208a55c4ca12ce2d71927d70",
+  "core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "subphases": [
+    {
+      "id": "SDK5.1",
+      "title": "Baseline audit and preparation",
+      "weight": 4,
+      "status": "QUALIFIED_PENDING_SYNC",
+      "requirements": [
+        {
+          "id": "SDK5.1.1",
+          "requirement": "Record SDK4 owner acceptance",
+          "status": "VERIFIED"
+        },
+        {
+          "id": "SDK5.1.2",
+          "requirement": "Verify authoritative synchronization, Core identity/binaries and110 frozen hashes",
+          "status": "VERIFIED"
+        },
+        {
+          "id": "SDK5.1.3",
+          "requirement": "Preserve SDK3/4 evidence",
+          "status": "VERIFIED"
+        },
+        {
+          "id": "SDK5.1.4",
+          "requirement": "Inventory native/Core reuse candidates and standalone build",
+          "status": "VERIFIED"
+        },
+        {
+          "id": "SDK5.1.5",
+          "requirement": "Establish requirements, acceptance checklist and durable checkpoint",
+          "status": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.2",
+      "title": "Dependency vendoring and provenance",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.2.1",
+          "requirement": "Exact mldsa-nativev2.0.0/834a90d5e846ffa1e1611bd24e160bb2e9b86d35 source verification",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.2.2",
+          "requirement": "Compare pinned Core dependency and record differences",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.2.3",
+          "requirement": "Vendor required code/support, licenses, source hashes and modifications",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.2.4",
+          "requirement": "MLD_CONFIG_PARAMETER_SET=65; MLD_CONFIG_CORE_API_ONLY; no randombytes or runtime downloads",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.3",
+      "title": "Native build system",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.3.1",
+          "requirement": "CMake; C++20 internals; C-compatible header",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.3.2",
+          "requirement": "Shared/static libmercatura, development/release configs",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.3.3",
+          "requirement": "Compiler warnings, sanitizer controls, visibility, native tests",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.3.4",
+          "requirement": "Installation/artifact inventory; mandatory Linux x86-64 only, planned portability distinguished",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.4",
+      "title": "Versioned C ABI",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.4.1",
+          "requirement": "Review exact signatures before freezing; ABI1.0, mca_ prefix, mercatura::sdk internals",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.4.2",
+          "requirement": "Version/capability discovery; fixed-width types, explicit lengths/capacities",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.4.3",
+          "requirement": "Ownership, opaque handles/lifetimes, thread safety and stable registry errors",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.4.4",
+          "requirement": "No exceptions or C++ layouts cross C boundary; C/C++ consumers and ABI audit",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.5",
+      "title": "Secure memory and handles",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.5.1",
+          "requirement": "Distinct master/child seeds, keys and intermediates with explicit lifecycle",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.5.2",
+          "requirement": "Cleansing, controlled ownership, best-effort locks and required-lock failure",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.5.3",
+          "requirement": "No implicit secret export/representations/diagnostics; concurrency and failure-path tests",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.6",
+      "title": "Secure randomness",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.6.1",
+          "requirement": "OS CSPRNG for key generation and randomized signing",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.6.2",
+          "requirement": "No insecure/zero/randombytes fallback; propagate failures and cleanse partial material",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.6.3",
+          "requirement": "Isolated deterministic tests; production excludes testing-only signing facilities",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.7",
+      "title": "ML-DSA-65",
+      "weight": 12,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.7.1",
+          "requirement": "Approved pinned backend; sizes32/1952/4032/3309/32, max context255",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.7.2",
+          "requirement": "Secure key generation, deterministic derivation, public extraction, signing/verifying",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.7.3",
+          "requirement": "Strict input/output and handle validation; invalid signature vs inability distinct",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.7.4",
+          "requirement": "Core signing semantics and known-answer/functional qualification",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.8",
+      "title": "Hashing and key derivation",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.8.1",
+          "requirement": "SHA256, SHA3-384, double/taggedSHA256, required HMAC/HKDF-SHA3-384",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.8.2",
+          "requirement": "Reuse Core-compatible reviewed code, no unused new algorithms",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.8.3",
+          "requirement": "Exact bytes/lengths/errors; KAT and reference/Core parity",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.9",
+      "title": "Domain separation and network context",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.9.1",
+          "requirement": "Exact Core domains/component encoding and limits",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.9.2",
+          "requirement": "Explicit canonical raw genesis; StandardPQ/MercaWeave distinctions",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.9.3",
+          "requirement": "Reject unsupported protocol contexts; registry/reference-vector qualification",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.10",
+      "title": "Core cryptographic interoperability",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.10.1",
+          "requirement": "Deterministic public-key/derivation/hash byte parity",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.10.2",
+          "requirement": "Signature cross-verification, domains/contexts and rejection parity",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.10.3",
+          "requirement": "Disposable isolated local test keys, no Core edits or required daemon",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.10.4",
+          "requirement": "Randomized signatures need not be identical; reproducible evidence",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.11",
+      "title": "Python native bindings",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.11.1",
+          "requirement": "Explicit ctypes loading, ABI/capabilities/error translation",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.11.2",
+          "requirement": "Safe opaque wrappers, explicit lifetime/context managers",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.11.3",
+          "requirement": "Native absence/incompatibility reporting; RPC remains usable without native",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.11.4",
+          "requirement": "No Core-signing replacement or unnecessary runtime dependency; source/wheel tests",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.12",
+      "title": "Security and robustness",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.12.1",
+          "requirement": "KAT, malformed/boundary/resource/lifecycle tests",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.12.2",
+          "requirement": "Sanitizers, concurrency, RNG failures and error translation",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.12.3",
+          "requirement": "Dependency/symbol inventory and production exclusion of test APIs",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.12.4",
+          "requirement": "No unresolved blockingHIGH/CRITICAL; lower findings justified, no certification claim",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.13",
+      "title": "Packaging and documentation",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.13.1",
+          "requirement": "Native artifacts/header/build/install/API/ownership/key guidance",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.13.2",
+          "requirement": "Python guide, native dependency/license records/checksums/matrix/restricted build",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.13.3",
+          "requirement": "Every applicable guide: StandardPQ/MercaWeave, eligible groups, size/fees/congestion benefits, use cases, key management and limits",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.13.4",
+          "requirement": "No SDK6/7 functionality claim; verified usable artifacts/docs",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "SDK5.14",
+      "title": "Final consolidation",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK5.14.1",
+          "requirement": "All14 acceptance records and traceability",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.14.2",
+          "requirement": "Dependency/license/ABI/artifact/security/deferred/documentation audits",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.14.3",
+          "requirement": "Relevant accumulated Python regression;3840 historical suite;110 frozen hashes",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.14.4",
+          "requirement": "Preserve SDK3/4 historical integrity and pinned Core source/binaries",
+          "status": "PENDING"
+        },
+        {
+          "id": "SDK5.14.5",
+          "requirement": "Final report, authoritative synchronized checkpoint;STOP beforeSDK6",
+          "status": "PENDING"
+        }
+      ]
+    }
+  ],
+  "accepted_sdk5_percent": 0,
+  "revised_overall_sdk_percent": 40,
+  "progress_formula": "40+0.10*acceptedSDK5percent",
+  "scope_exclusions": [
+    "Independent wallet/transaction authorization workflows",
+    "TypeScript/Go production bindings",
+    "Mobile/browserWASM",
+    "P2Pool/covenant vaults/instant finality",
+    "Core/consensus/network/wallet-format changes",
+    "Stable/public release",
+    "SDK6"
+  ],
+  "maintenance_register": "../sdk4/SDK4_PATCH_REGISTER.json",
+  "security": "No secrets/logged diagnostics; OS randomness fail closed; all Core interoperability mandatory; no production certification/independent audit claim",
+  "execution": "Focused tests, reuse unchanged expensive evidence, mandatory integration/final gates, commit/push/verify each phase, preserve partial work and checkpoint on genuine blocker/resource exhaustion"
+}

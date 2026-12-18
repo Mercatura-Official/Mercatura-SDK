@@ -31,9 +31,10 @@
   "original_overall_weighted_percent": 33,
   "provisional_revised_overall_weighted_percent": 40,
   "production_release": "NOT_AUTHORIZED_NOT_UNRESTRICTED_QUALIFIED",
-  "owner_acceptance": "AWAITING_FINAL_PROJECT_OWNER_ACCEPTANCE",
+  "owner_acceptance": "FORMALLY_ACCEPTED_BY_PROJECT_OWNER",
   "sdk5": "NOT_STARTED",
   "p2pool": "NOT_STARTED",
   "next": "STOP; await explicit new project-owner instruction",
-  "final_receipt_synchronization": "Verify receipt commit push and clean local/origin/authoritative equality; exact resulting hash in final execution response"
+  "final_receipt_synchronization": "Verify receipt commit push and clean local/origin/authoritative equality; exact resulting hash in final execution response",
+  "owner_acceptance_basis": "SDK5 master work order explicitly accepts SDK4 completion6cd5228"
 }

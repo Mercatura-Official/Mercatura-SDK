@@ -1,0 +1,51 @@
+{
+  "core_sources": {
+    "src/crypto/sha256.cpp": "31130079f338477ab4e0ddb923a7846bc66b6bdcc814ac6225f462f6aef85755",
+    "src/crypto/sha256.h": "6e61c980aab022ceb0fb106b24d40c8301f74325a86777a2ec266e05f3283564",
+    "src/crypto/sha3.cpp": "06665c2abe457fcf819334938a21e487aca9d87189f3db4045bbf0ac40f01d5d",
+    "src/crypto/sha3.h": "2b4518f78d34f298f2a321555e58207578f0f0adc45410a65e6a2d89f8545149",
+    "src/crypto/common.h": "9f0c0cf25f809ed3a1bc765a1b5b58c21e04c108cd6a82511f3a108abfc3ec74",
+    "src/crypto/hmac_sha3_384.cpp": "48eca6f57f87b5ce0c4ad461f3129678bbd5a617eaa191e1dff80b0678377b20",
+    "src/crypto/hmac_sha3_384.h": "755534d69f723d455594bcc0d5870db7d07e647630a46a278baf76317b31a671",
+    "src/crypto/hkdf_sha3_384.cpp": "c106861aff884cbd481460f27be798fe7a8ead7cc579d4059e405c4d3c23b808",
+    "src/crypto/hkdf_sha3_384.h": "b644da3f048c0989a495b3b58cfae16aeb65f1d40c140a81f404a2ffe3017094",
+    "src/crypto/mercatura_mldsa.c": "c2694f1835dcefde73e0138ddd1d3ccd91c719abe42ed93bc5e22f633e10c405",
+    "src/crypto/mercatura_mldsa.h": "436dfe3b9de9c3c274c23faeef23052354122ded2308c71b549430a4b79c8c85",
+    "src/crypto/mercatura_pqderive.cpp": "d9ff015e9aac51f3dae097dc2d67fbeb32bbe58d2c2658d2fd955d8ecb145396",
+    "src/crypto/mercatura_pqderive.h": "45178c072c18b9a41fd52330ddd3586aab1ada8e0cf3d3214ace76fba307d067",
+    "src/crypto/mercatura_pqkey.cpp": "d7454642a6159760905c4149b4fa211b4660837fea9a379d3bbc6e9a45b41bef",
+    "src/script/pqgroup.cpp": "c0a922a60a2f43d09c00cde28e45ecd0960a3256fd767440021405d96df81b3f",
+    "src/support/cleanse.cpp": "e5c85c9c419a0f98c83e9c646a1b22fa9a364fb336b1f271af5e0ab45ff9230b",
+    "src/support/cleanse.h": "ef08d746995d7429dcd00093d5bca2bdfabf5dcba9c9739c4326c48d474c6609",
+    "src/test/mercaweave/CMakeLists.txt": "f65a21f1d922975f35844cc29722ca7e10340fa199c0d1519342b8eab72b65b7"
+  },
+  "specification_inputs": {
+    "SDK_IMPLEMENTATION_ROADMAP.md": "ae892b682b88cb1bddd5f2760c4311301a5955007c2068a3596c39c903b03c86",
+    "SDK_REQUIREMENTS_TRACEABILITY.json": "6b161167e43cd7f76abb0c0821cf84bf26c5e7044e4363545aa01313fc84b7c1",
+    "SDK_DEFERRED_REQUIREMENTS.json": "e9369c0b249ac9357f928efb29858de91f513ddcce52b664e795c9398a9aaacb",
+    "SDK_NATIVE_CRYPTO_SPECIFICATION.md": "145a200c98eb0de822432866fa49e265afe746bbc012b76f776db551ba4f94c4",
+    "NATIVE_CRYPTO_CONSTANTS.json": "de48743d276c5cb9e3ea5b60ad3e231a447fe49472367e64dad1f5ca0fa0dbc0",
+    "NATIVE_ABI_CONTRACT.json": "6288255892b640858b77489f0d50a0ad414e58fa284f5d41d1c9438e6455cc43",
+    "NATIVE_DEPENDENCY_BASELINE.json": "5c675928dd36e8d2e833ae30866a65aaef4d934ce18ac7dfc336fb64b40dae13",
+    "SDK_STANDARD_PQ_SPECIFICATION.md": "dff6521900fc5311e909dd571128f071e5deb906c2e4bb39d29fb43062701880",
+    "SDK_MERCAWEAVE_SPECIFICATION.md": "8dd0dae9a51df9e77502e81f6733e59e4d71934c10ed33b81d07a5f6e3fcd6f4",
+    "SDK_WALLET_RECOVERY_SPECIFICATION.md": "70edfb120c4e20604184d9a537990c718b05d327da60a1f4526473426c9a1726",
+    "SDK_LANGUAGE_BINDING_SPECIFICATION.md": "5a3318e3566a6940c346892cca15344631c4ce064fdcfaf3c2bb3c5b41820e9f",
+    "SDK_SECURITY_TESTING_SPECIFICATION.md": "9172a217e6cb8a209cba6b1ae54181fbb19048ff60fb18c16ba37ac477988e4a",
+    "SDK_LICENSING_DEPENDENCY_SPECIFICATION.md": "222eb7d0d68576ea9269d9af20c987c64c984e32e72f7ac37c0d743dc19ae15b",
+    "SDK_ERROR_CODES.json": "5ad02a422bfa48d67464811437653cae270c0abc0cabd7ab6c34c6881c0a8983",
+    "CORE_SDK_RELEASE_POLICY.md": "cb548ce232efd3c93b0296cee267a0347a2fe4fae5213d207379c51470dde4dd"
+  },
+  "native_initial": "Placeholder-only include/src/cmake/tests/third_party tree; no implementation",
+  "reuse": "Portable Core SHA256/SHA3/HMAC/HKDF/cleanse and MLDSA wrapper; derivation encodings adapted without Core daemon/wallet dependencies. Standalone MercaWeave CMake examined; do not import unrelated consensus/secp dependencies.",
+  "abi": "Frozen historical contract declares final_signatures_approved=false; current reviewed implementation contract will be separate before5.4 freeze",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "compilers": {
+    "gcc": "11.4.0",
+    "clang": "14.0.0",
+    "cmake": "3.31.10"
+  },
+  "upstream_checkout": "/tmp/mercatura-sdk5-upstream.rrPVNY",
+  "upstream_identity_verified": true,
+  "core_dependency_comparison": "114 vendor files; all upstream-identical except root Core README; verify/store exact dependency manifest in5.2"
+}

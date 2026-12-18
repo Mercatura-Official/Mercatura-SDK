@@ -7,13 +7,16 @@ import os
 from pathlib import Path
 import sqlite3
 import stat
+import shutil
 from threading import RLock
 from mercatura.errors import ValidationError,WalletError,ResourceError,CompatibilityError
 from mercatura.network import Network,NetworkParameters
+from .storage_policy import WalletStoragePolicy
+from .storage_schema import FINANCIAL_SCHEMA
 from .independent import WalletIdentity,WalletKind,WalletSession
 
 APPLICATION_ID=0x4d435750
-SCHEMA_VERSION=4
+SCHEMA_VERSION=5
 SCHEMA=(
     'CREATE TABLE wallet_identity (singleton INTEGER PRIMARY KEY CHECK(singleton=1),id TEXT NOT NULL UNIQUE CHECK(length(id)=36),payload TEXT NOT NULL CHECK(length(payload)<=4096))',
     "CREATE TRIGGER immutable_identity_update BEFORE UPDATE ON wallet_identity BEGIN SELECT RAISE(ABORT,'immutable wallet identity'); END",
@@ -48,6 +51,14 @@ SCHEMA=SCHEMA+(
     "CREATE TRIGGER address_no_delete BEFORE DELETE ON wallet_addresses BEGIN SELECT RAISE(ABORT,'permanent address ownership'); END",
 )
 
+SCHEMA_V4=SCHEMA
+SCHEMA=SCHEMA+FINANCIAL_SCHEMA
+
+
+
+def _schema_name(statement):
+    words=statement.split()
+    return words[3] if words[1]=='UNIQUE' else words[2]
 
 
 def _path(value):
@@ -95,7 +106,9 @@ class WalletDatabase:
     A public identity is not a private-key backup or proof of synchronization.
     Existing files are never silently reinitialized, overwritten or reassigned.
     """
-    def __init__(self,path,*,identity=None,busy_timeout_ms=5000):
+    def __init__(self,path,*,identity=None,busy_timeout_ms=5000,storage_policy=None):
+        self.storage_policy=WalletStoragePolicy() if storage_policy is None else storage_policy
+        if type(self.storage_policy) is not WalletStoragePolicy:raise ValidationError(4001)
         if type(busy_timeout_ms) is not int or not 0<=busy_timeout_ms<=60000:raise ValidationError(4001)
         if identity is not None and type(identity) is not WalletIdentity:raise ValidationError(4001)
         self.__lock=RLock();self.__db=None;self.__closed=True
@@ -114,24 +127,34 @@ class WalletDatabase:
             if _file(self.__path)!=before:raise WalletError(6008)
             db.execute('PRAGMA foreign_keys=ON');db.execute('PRAGMA trusted_schema=OFF')
             db.execute('PRAGMA synchronous=FULL');db.execute('PRAGMA busy_timeout='+str(busy_timeout_ms))
+            db.execute('PRAGMA cache_size=-'+str(self.storage_policy.cache_kib));db.execute('PRAGMA temp_store=FILE')
+            page_size=db.execute('PRAGMA page_size').fetchone()[0];page_count=db.execute('PRAGMA page_count').fetchone()[0]
+            if self.storage_policy.maximum_database_bytes is not None:
+                maximum=self.storage_policy.maximum_database_bytes//page_size
+                if page_count>maximum:raise ResourceError(9008)
+                db.execute('PRAGMA max_page_count='+str(maximum))
             db.execute('BEGIN IMMEDIATE')
             try:
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 if identity is not None:
                     if version or application or db.execute("SELECT 1 FROM sqlite_master LIMIT 1").fetchone():raise WalletError(6008)
+                    self._space()
                     for statement in SCHEMA:db.execute(statement)
+                    db.execute("INSERT INTO wallet_sync VALUES(1,'UNSYNCED',-1,NULL,0)")
                     db.execute('INSERT INTO wallet_identity VALUES(1,?,?)',(identity.wallet_id,_encode(identity)))
                     db.execute('PRAGMA application_id='+str(APPLICATION_ID));db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
-                elif version in (1,2,3) and application==APPLICATION_ID:
-                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3}[version]
-                    old=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 64"))
-                    if old!={statement.split()[2]:statement for statement in expected}:raise CompatibilityError(5009)
+                elif version in (1,2,3,4) and application==APPLICATION_ID:
+                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3,4:SCHEMA_V4}[version]
+                    old=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 256"))
+                    if old!={_schema_name(statement):statement for statement in expected}:raise CompatibilityError(5009)
+                    self._space()
                     for statement in SCHEMA[len(expected):]:db.execute(statement)
+                    db.execute("INSERT INTO wallet_sync VALUES(1,'UNSYNCED',-1,NULL,0)")
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION or application!=APPLICATION_ID:raise CompatibilityError(5009)
-                schema=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 64"))
-                if schema!={statement.split()[2]:statement for statement in SCHEMA}:raise CompatibilityError(5009)
+                schema=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 256"))
+                if schema!={_schema_name(statement):statement for statement in SCHEMA}:raise CompatibilityError(5009)
                 row=db.execute("SELECT CASE WHEN length(id)=36 THEN id ELSE NULL END,CASE WHEN typeof(payload)='text' AND length(payload)<=4096 THEN payload ELSE NULL END FROM wallet_identity WHERE singleton=1").fetchone()
                 if row is None:raise WalletError(6008)
                 self.__identity=_decode(row[1])
@@ -162,11 +185,12 @@ class WalletDatabase:
             return WalletSession(identity,master=master,require_lock=require_lock,maximum_loaded_imports=maximum_loaded_imports)
 
     @contextmanager
-    def _atomic(self):
+    def _atomic(self,*,write=True):
         with self.__lock:
             if self.__closed:raise WalletError(6003)
             try:
-                self.__db.execute('BEGIN IMMEDIATE')
+                if write:self._space()
+                self.__db.execute('BEGIN IMMEDIATE' if write else 'BEGIN')
                 try:
                     yield self.__db
                     self.__db.execute('COMMIT')
@@ -174,13 +198,13 @@ class WalletDatabase:
                     if self.__db.in_transaction:self.__db.execute('ROLLBACK')
                     raise
             except sqlite3.IntegrityError:raise WalletError(6011) from None
-            except sqlite3.DatabaseError:raise ResourceError(9008) from None
+            except (sqlite3.DatabaseError,OSError):raise ResourceError(9008) from None
 
     def key_record(self,operation):
         from .keys import operation_id
         operation_id(operation)
-        with self._atomic() as db:
-            row=db.execute('SELECT sequence,record_id,operation,origin,account,branch,child_index,state,public_key,commitment FROM wallet_keys WHERE operation=?',(operation,)).fetchone()
+        with self._atomic(write=False) as db:
+            row=db.execute("SELECT sequence,record_id,operation,origin,account,branch,child_index,state,CASE WHEN typeof(public_key)='blob' AND length(public_key)=1952 THEN public_key ELSE NULL END,commitment FROM wallet_keys WHERE operation=?",(operation,)).fetchone()
             return row
 
     def reserve_key(self,operation,account,branch):
@@ -212,14 +236,29 @@ class WalletDatabase:
                     if row[1]!=public_key or row[2]!=commitment:raise WalletError(6011)
                 else:db.execute("UPDATE wallet_keys SET state='READY',public_key=?,commitment=? WHERE operation=?",(public_key,commitment,operation))
 
-    def key_page(self,*,after=0,limit=128):
-        if type(after) is not int or not 0<=after<=9223372036854775807 or type(limit) is not int or not 1<=limit<=4096:raise ValidationError(4001)
-        with self._atomic() as db:
-            return tuple(db.execute('SELECT sequence,record_id,operation,origin,account,branch,child_index,state,public_key,commitment FROM wallet_keys WHERE sequence>? ORDER BY sequence LIMIT ?',(after,limit)))
+    def key_page(self,*,after=0,limit=None):
+        limit=self.storage_policy.page_size if limit is None else limit
+        if type(after) is not int or not 0<=after<=9223372036854775807 or type(limit) is not int or not 1<=limit<=self.storage_policy.maximum_page_size:raise ValidationError(4001)
+        with self._atomic(write=False) as db:
+            return tuple(db.execute("SELECT sequence,record_id,operation,origin,account,branch,child_index,state,CASE WHEN typeof(public_key)='blob' AND length(public_key)=1952 THEN public_key ELSE NULL END,commitment FROM wallet_keys WHERE sequence>? ORDER BY sequence LIMIT ?",(after,limit)))
+
+    def _space(self):
+        if shutil.disk_usage(self.__path.parent).free<self.storage_policy.minimum_free_bytes:raise ResourceError(9008)
+
+    def storage_status(self):
+        with self._atomic(write=False) as db:
+            size=db.execute('PRAGMA page_size').fetchone()[0]*db.execute('PRAGMA page_count').fetchone()[0]
+            free=shutil.disk_usage(self.__path.parent).free
+            maximum=self.storage_policy.maximum_database_bytes
+            used=None if maximum is None else (size*100)//maximum
+            state='CRITICAL' if free<self.storage_policy.minimum_free_bytes or used is not None and used>=self.storage_policy.critical_used_percent else 'WARNING' if used is not None and used>=self.storage_policy.warning_used_percent else 'OK'
+            return dict(database_bytes=size,filesystem_free_bytes=free,maximum_database_bytes=maximum,status=state,cache_kib=self.storage_policy.cache_kib,page_size=self.storage_policy.page_size,maximum_page_size=self.storage_policy.maximum_page_size)
 
     def vault(self):
-        with self._atomic() as db:
-            return db.execute('SELECT record_id,generation,wrapped_key,master_cipher FROM encrypted_vault WHERE singleton=1').fetchone()
+        with self._atomic(write=False) as db:
+            row=db.execute("SELECT record_id,generation,CASE WHEN typeof(wrapped_key)='blob' AND length(wrapped_key)=124 THEN wrapped_key ELSE NULL END,CASE WHEN typeof(master_cipher)='blob' AND length(master_cipher)=88 THEN master_cipher ELSE NULL END FROM encrypted_vault WHERE singleton=1").fetchone()
+            if row is not None and (type(row[1]) is not int or not 1<=row[1]<=9223372036854775807 or row[2] is None or row[3] is None):raise WalletError(6008)
+            return row
 
     def initialize_vault(self,record_id,wrapped_key,master_cipher):
         if type(wrapped_key) is not bytes or len(wrapped_key)!=124 or type(master_cipher) is not bytes or len(master_cipher)!=88:raise ValidationError(4001)
@@ -234,7 +273,7 @@ class WalletDatabase:
 
     def require_generation(self,generation):
         if type(generation) is not int or not 1<=generation<=9223372036854775807:raise WalletError(6004)
-        with self._atomic() as db:
+        with self._atomic(write=False) as db:
             row=db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()
             if row!=(generation,):raise WalletError(6004)
 
@@ -269,9 +308,10 @@ class WalletDatabase:
 
     def encrypted_import(self,sequence):
         if type(sequence) is not int or not 1<=sequence<=9223372036854775807:raise ValidationError(4001)
-        with self._atomic() as db:
-            row=db.execute('SELECT cipher FROM encrypted_imports WHERE key_sequence=?',(sequence,)).fetchone()
+        with self._atomic(write=False) as db:
+            row=db.execute("SELECT CASE WHEN typeof(cipher)='blob' AND length(cipher)=88 THEN cipher ELSE NULL END FROM encrypted_imports WHERE key_sequence=?",(sequence,)).fetchone()
             if row is None:raise WalletError(6006)
+            if row[0] is None:raise WalletError(6008)
             return row[0]
 
     def register_address(self,operation,address,*,key_sequence=None,origin='WATCH_ONLY',generation=None):
@@ -296,14 +336,15 @@ class WalletDatabase:
             else:db.execute('INSERT INTO wallet_addresses(record_id,operation,key_sequence,address,script,origin) VALUES(?,?,?,?,?,?)',(str(uuid.uuid4()),operation,*approved))
             return db.execute('SELECT sequence,record_id,operation,key_sequence,address,script,origin FROM wallet_addresses WHERE operation=?',(operation,)).fetchone()
 
-    def address_page(self,*,after=0,limit=128):
-        if type(after) is not int or not 0<=after<=9223372036854775807 or type(limit) is not int or not 1<=limit<=4096:raise ValidationError(4001)
-        with self._atomic() as db:
+    def address_page(self,*,after=0,limit=None):
+        limit=self.storage_policy.page_size if limit is None else limit
+        if type(after) is not int or not 0<=after<=9223372036854775807 or type(limit) is not int or not 1<=limit<=self.storage_policy.maximum_page_size:raise ValidationError(4001)
+        with self._atomic(write=False) as db:
             return tuple(db.execute('SELECT sequence,record_id,operation,key_sequence,address,script,origin FROM wallet_addresses WHERE sequence>? ORDER BY sequence LIMIT ?',(after,limit)))
 
     def address_lookup(self,script):
         if type(script) is not bytes or len(script)!=34:raise ValidationError(4001)
-        with self._atomic() as db:
+        with self._atomic(write=False) as db:
             return db.execute('SELECT sequence,record_id,operation,key_sequence,address,script,origin FROM wallet_addresses WHERE script=?',(script,)).fetchone()
 
 

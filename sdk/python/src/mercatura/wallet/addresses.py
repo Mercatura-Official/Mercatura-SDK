@@ -76,7 +76,7 @@ class AddressManager:
         """Recognize v2/v3 destinations; does not grant ownership or group readiness."""
         return Address.parse(text,self._db.identity.network)
 
-    def page(self,*,after=0,limit=128):
+    def page(self,*,after=0,limit=None):
         return tuple(self._record(row) for row in self._db.address_page(after=after,limit=limit))
 
     def lookup(self,script):

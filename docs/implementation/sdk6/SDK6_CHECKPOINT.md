@@ -1,5 +1,35 @@
 # Current SDK6 continuation checkpoint
 
+Accepted synchronized phases1/2/3/4/6: latest9cba682632dfb803585d8fa0f906be8a09b2357b.
+Accepted SDK6 24%, overall52.88%. SDK6.5 fully locally qualified pending this commit/push.
+SDK6.5:15 current storage tests+38 adjacent source,57 initial isolated installed tests,
+final15 fresh-wheel tests after audit-only change;62 exact files. Onlystorage.py/RECORD
+changed versus initial artifact;42 unchanged installed cases legitimately reused.
+7 indexed query plans, schema1/2/3/4->5, actual interrupted migration/checkpoint process,
+SQLITE_FULL rollback, concurrent claims/reservations, retained signed evidence and exact
+accountingPASS. Frozen110/snapshots139/215/410/pinned CorePASS. No capacity rerun.
+After synchronization acceptSDK6.5: all phases1-6 accepted32%, overall53.84%.
+NEXT SDK6.7 blockchain provider: reuse SDK3 verified public RPC/block/transaction models;
+explicit full network/genesis/Core identity, sync/pruning readiness, previous outputs,
+unknown-vs-absence, bounded resumable polling, no private provider data/native requirement.
+Then SDK6.8 discovery/balances,9 selection/reservations,10 construction,11 fees,
+12 native signing/live Core acceptance,13 PSBT/offline,14 submission recovery,
+15 backup/portable records/rescan,16 docs,17 integration,18 final audit/owner stop.
+Storage transitions are primitives, NOT current financial readiness/signature verification.
+Preserve private claims, immutable intents, unknown-operation holds and permanent evidence.
+Complete watch-only/offline controller contracts at their applicable later gates.
+No active Core node or qualification job; all results saved under/tmp/sdk6-storage-*.
+Current native install:build/sdk6-wallet-install; Core oracle:build/sdk6-debug/mca_core_parity.
+Native source and qualified SDK4 storage unchanged; reuse valid source320/native sanitizer
+and previous capacity evidence without claiming they benchmark this new wallet database.
+Dependency approval/adoption resolved; preserve salt32, dual private namespaces, exact
+source/ABI/license/build records. All inherited maintenance/release restrictions remain.
+No Core edits, new dependencies, public releases/tags, GitHub pushes or SDK7.
+
+## Superseded checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 Accepted synchronized phases1/2/3/6: latest6e501ce4b102d67650883a2e50791e84479654a6.
 Accepted SDK6 19%, revised overall52.28%. SDK6.4 qualified pending this commit/push.
 SDK6.4:8 focused+30 adjacent source cases,42 fresh installed-wheel tests,59 exactentries;

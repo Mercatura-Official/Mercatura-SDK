@@ -90,6 +90,6 @@ class KeyManager:
             finally:
                 if child is not None:child.close()
 
-    def page(self,*,after=0,limit=128):
+    def page(self,*,after=0,limit=None):
         self._context()
         return tuple(PublicKeyRecord(*row) for row in self._database.key_page(after=after,limit=limit))

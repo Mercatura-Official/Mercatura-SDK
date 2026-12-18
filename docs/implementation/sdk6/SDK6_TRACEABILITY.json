@@ -99,48 +99,52 @@
       "id": "SDK6.4",
       "title": "Standard PQ address management",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.4.1",
           "requirement": "Independent v2 Bech32m main/test/signet/regtest addresses",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_4_QUALIFICATION.json"
         },
         {
           "id": "SDK6.4.2",
           "requirement": "Durable issuance and permanent ownership; watch-only records",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_4_QUALIFICATION.json"
         },
         {
           "id": "SDK6.4.3",
           "requirement": "Core parity; recognize v3 destinations without independent issuance",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_4_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "9cba682632dfb803585d8fa0f906be8a09b2357b"
     },
     {
       "id": "SDK6.5",
       "title": "Persistent wallet storage",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK6.5.1",
           "requirement": "SQLite identity/encrypted material/addresses/derivation/UTXO/history/reservations/evidence/recovery",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_5_QUALIFICATION.json"
         },
         {
           "id": "SDK6.5.2",
           "requirement": "Atomic state and versioned migrations; bounded indexed pages and processing",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_5_QUALIFICATION.json"
         },
         {
           "id": "SDK6.5.3",
           "requirement": "Durable continuation/restart/concurrency and configurable budgets; no lifetime ceilings",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_5_QUALIFICATION.json"
         }
       ]
     },
@@ -474,8 +478,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 19,
-  "revised_overall_sdk_percent": 52.28,
+  "accepted_sdk6_percent": 24,
+  "revised_overall_sdk_percent": 52.88,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

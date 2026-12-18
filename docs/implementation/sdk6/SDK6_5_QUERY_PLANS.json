@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "Indexed query shapes only; no large-capacity performance claim",
+  "sqlite_version": "3.37.2",
+  "plans": {
+    "outpoint": [
+      "SEARCH wallet_outputs USING COVERING INDEX sqlite_autoindex_wallet_outputs_1 (txid=? AND vout=?)"
+    ],
+    "output_page": [
+      "SEARCH wallet_outputs USING COVERING INDEX output_state_sequence (state=? AND sequence>?)"
+    ],
+    "operation": [
+      "SEARCH wallet_operations USING COVERING INDEX sqlite_autoindex_wallet_operations_1 (operation=?)"
+    ],
+    "unresolved": [
+      "SEARCH wallet_operations USING COVERING INDEX operation_state_sequence (state=?)"
+    ],
+    "active_reservation": [
+      "SEARCH wallet_reservations USING INDEX exclusive_active_reservation (output_sequence=?)"
+    ],
+    "history_reorg": [
+      "SEARCH wallet_history USING COVERING INDEX history_height_sequence (height>? AND height<?)"
+    ],
+    "audit_page": [
+      "SEARCH wallet_audit USING INTEGER PRIMARY KEY (rowid>?)"
+    ]
+  }
+}

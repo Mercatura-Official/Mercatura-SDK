@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.5",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "scope": "SQLite wallet financial persistence, operational resource policy and controller-only transition primitives; blockchain/signer/provider execution gates remain later subphases",
+  "source_storage_tests": 15,
+  "source_storage_seconds": 38.068,
+  "source_adjacent_tests": 38,
+  "source_accumulated_reuse": {
+    "prior_full_tests": 320,
+    "record": "SDK6_6_QUALIFICATION.json",
+    "basis": "Legacy SDK3/4 and production native crypto/Python bindings unchanged; all current affected wallet tests53 pass. Full relevant regression remains mandatory at meaningful integration/final gates."
+  },
+  "wheel_qualification": {
+    "initial_installed_tests": 57,
+    "latest_installed_tests": 15,
+    "exact_entries": 62,
+    "changed_content_entries": [
+      "mercatura/wallet/storage.py",
+      "mercatura_sdk-1.0.0.dev0.dist-info/RECORD"
+    ],
+    "reuse": "Final audit payload/claim-history correction changes only storage.py and RECORD; final fresh-wheel rerun covers every storage test, unchanged42 adjacent installed tests reused with exact matching bytes."
+  },
+  "database_schema_version": 5,
+  "migration_from": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "query_plans": 7,
+  "qualified": [
+    "Encrypted private/public ownership and derivation state retained unchanged",
+    "Immutable financial operation IDs and exact approval fingerprints, conflict rejection",
+    "Permanent UTXO/history/submission/reservation/audit records and stable explicit sequences",
+    "Versioned transactional schema upgrades; actual process termination during schema4 migration and checkpoint transaction",
+    "Concurrent claim exclusivity and claim-bound mutations; no claim expiration/reacquisition",
+    "Atomic input exclusion; exact integer observations; wallet coinbase eligibility101",
+    "Signed identity/raw hash evidence immutable and retained; unsigned-only cancellation guards",
+    "Canonical bounded JSON traversal/encoding; indexed keyset pages; no lifetime row ceiling",
+    "Independent page/batch/capacity/cache/free-space policies; controlled contention and actual SQLITE_FULL rollback",
+    "Reads and recovery metadata remain accessible when writes are provisionally blocked",
+    "History feeNone versus fee0 retained, version compare/update and full observation audit payloads",
+    "Snapshot/Core/frozen baseline integrity maintained"
+  ],
+  "evidence": [
+    "SDK6_5_QUERY_PLANS.json",
+    "SDK6_5_WHEEL_QUALIFICATION.json",
+    "SDK6_5_FINAL_WHEEL_QUALIFICATION.json",
+    "SDK6_5_STORAGE_DESIGN.md",
+    "../../wallet/STORAGE.md"
+  ],
+  "limitations": [
+    "Synthetic local storage tests, not live-chain accounting or large-wallet capacity/throughput claims",
+    "No archival implementation or additional database backend",
+    "Storage of signed bytes does not certify signature/fee/transaction validity; controllersSDK6.10/12/14 must verify before submission",
+    "Provider, discovery, selection, independent spending, PSBT and complete recovery gates remain open",
+    "Synthetic101012-byte evidence storage is distinct from preserved SDK4 actual101012-byte confirmation evidence",
+    "Restricted builds/no public distribution/no independent certification remain"
+  ],
+  "development_failure_disposition": "Interim unique-index schema-name parsing and independent policy-budget validation corrected. An adjacent subprocess saw schema text change during an unfinished development run; stable-source38 rerun passed. Unsuccessful attempts are not counted.",
+  "logs_sha256": {
+    "/tmp/sdk6-storage-tests.log": "7a748aea93538f93e31aaf48d556a8dc94b3f06bb8f52f34f4b8612d155f97c5",
+    "/tmp/sdk6-storage-adjacent-final.log": "05074d00b22820134c63f5baa04ef46657b3a54800e858fb71af7ce94351db8d",
+    "/tmp/sdk6-storage-wheel.log": "55abb8c294351d8e4df65206f88290686b38dc90ac160cf7e8b7be876c9908aa",
+    "/tmp/sdk6-storage-final-wheel.log": "f5a6db1f60c14dcb0929535f33bbcc76851af5e85d42e102c07909bef23bb08b",
+    "/tmp/sdk6-storage-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5"
+  },
+  "implementation_sha256": {
+    "sdk/python/src/mercatura/wallet/storage.py": "7bc6913fab0e1da586fc947f108288f5d59cdaac8638f31bf500ff063eb207d2",
+    "sdk/python/src/mercatura/wallet/storage_schema.py": "a2bf717a907e33cdd94557549dfeee3c8b70a3e7a8d06b89679a8e61d9ced7f8",
+    "sdk/python/src/mercatura/wallet/storage_policy.py": "0da0e81e870382bad39ff45346a210ad91ad8a32055ce39e6246b74ab268275e",
+    "sdk/python/src/mercatura/wallet/independent_store.py": "68ef685702549cc38893e6d02bc61ba19db44d4fa813078582d0c537865399cd"
+  }
+}

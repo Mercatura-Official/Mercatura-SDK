@@ -22,7 +22,14 @@ def validate(path):
             raise ValueError("incorrect distribution identity")
         if metadata.get_all("Requires-Dist"):
             raise ValueError("unexpected runtime dependencies")
-        license_text = pathlib.Path(__file__).resolve().parents[1].joinpath("LICENSE").read_bytes()
+        root = pathlib.Path(__file__).resolve().parents[1]
+        for name in expected:
+            if name.startswith("mercatura/"):
+                if wheel.read(name) != (root / "sdk/python/src" / name).read_bytes():
+                    raise ValueError("wheel SDK contents differ from reviewed source")
+        if wheel.read(prefix + "licenses/sdk/python/BECH32_LICENSE.txt") != (root / "sdk/python/BECH32_LICENSE.txt").read_bytes():
+            raise ValueError("incorrect third-party license contents")
+        license_text = root.joinpath("LICENSE").read_bytes()
         if wheel.read(prefix + "licenses/LICENSE") != license_text:
             raise ValueError("incorrect license contents")
     print("PASS: exact wheel inventory, identity, license and runtime dependency checks")

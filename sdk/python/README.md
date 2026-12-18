@@ -271,7 +271,7 @@ covers all integrator roles and the supported language boundary.
 SDK4's `mercatura.exchange` foundation adds network/node/instance-bound private
 SQLite records and auditable local operation ownership. `Exchange.open` explicitly
 opens the default SQLite backend; an injected store remains caller-owned, as does
-the SDK3 RPC client. Constructors do not contact Core or create/unlock wallets.
+the SDK3 RPC client. Exchange foundation constructors do not contact Core or create/unlock wallets.
 `observe`/`observe_async` provide read-only verified Core observations, never financial
 authorization. Exchange deposit policy defaults to 24 confirmations (about 60 minutes
 at target timing after prompt inclusion), with zero-confirmation settlement disabled.
@@ -279,9 +279,11 @@ This supersedes the historical six-confirmation exchange default; maturity remai
 100 candidate/101 wallet confirmations. Automated financial operations are disabled.
 
 For exchange integrators, MercaWeave groups eligible same-key spending inputs to
-reduce repeated PQ authorization bytes, fees and congestion in future qualified
-batching/consolidation workflows. The foundation does not yet implement those flows
-or promise savings from paying a v3 destination alone. Preserve group-aware UTXO
+reduce repeated PQ authorization bytes, fees and congestion in eligible qualified
+batching/consolidation workflows. SDK4 implements explicitly authorized withdrawals,
+ordered repeated-destination batches, group-aware consolidation and offline Core PSBT
+treasury workflows. Paying a v3 destination alone does not compress unrelated
+spending authorization. Preserve group-aware UTXO
 information, issued-range backups and complete recovery evidence; never merge
 customer outputs or bypass explicit authorization to obtain compression. See the
 [comprehensive MercaWeave specification](../../specifications/SDK_MERCAWEAVE_SPECIFICATION.md)
@@ -294,3 +296,23 @@ backups suspend withdrawal readiness. Hash verification and actual restore testi
 are distinct. A cold role label never proves offline isolation. See the
 [exchange wallet guide](../../docs/exchange/WALLETS.md) for MercaWeave capability,
 group-aware UTXO planning, issued-range backups, policy and qualified limitations.
+
+For the completed Core-backed exchange scope, start with the
+[exchange quickstart](../../docs/exchange/QUICKSTART.md),
+[API reference](../../docs/exchange/API.md) and
+[storage/reconciliation operating limits](../../docs/exchange/STORAGE.md).
+The ordinary settlement default is24 confirmations, with exact integer accounting
+and explicit operation authorization. MercaWeave optimization uses Core-qualified
+groups and measured transaction economics, with permanent customer/output identities
+and mandatory backup/recovery evidence. A bounded candidate view is not a whole-wallet
+balance. Ambiguous execution suspends affected work; never recreate or blindly retry
+a financial mutation.
+
+SDK4 implementation qualification is separate from unrestricted production release.
+The restricted builder finding remains open, source distributions/public publication
+are unqualified, and Core1.0.4 history RPC internals retain deferred resource costs.
+Archival/eviction and additional database backends are not implemented. Use the
+[security/deployment checklist](../../docs/exchange/SECURITY_OPERATIONS.md) and
+[listing/compatibility package](../../docs/exchange/LISTING.md) to plan deployment-
+specific approval, ledger, custody, recovery and capacity qualification. SDK5/native
+independent custody and cryptography are outside the completed SDK4 scope.

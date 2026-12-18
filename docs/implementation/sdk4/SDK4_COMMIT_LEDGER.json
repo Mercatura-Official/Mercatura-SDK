@@ -1,0 +1,166 @@
+{
+  "scope": "All versioned work since accepted SDK3 through synchronized SDK4.17 acceptance; SDK4.18 commits recorded in final receipt and Git history",
+  "through_commit": "9f690538b232e64e5f88bdca2d2c6e26fb80b336",
+  "commits": [
+    {
+      "commit": "0178b76851657ea5985ef9cce20b76f8fdbc930f",
+      "subject": "SDK4.1: Implement exchange foundation, isolated storage and durable operation ownership"
+    },
+    {
+      "commit": "0ba3a86a4921c4fa2947bc7d12108d6cf9d1db42",
+      "subject": "SDK4.2: Implement explicit exchange wallet roles, identity and recovery readiness"
+    },
+    {
+      "commit": "9f7442c56a270af0b1a35b7fd265dfa4e80a2b9f",
+      "subject": "SDK4.3: durable deposit address allocation and issuance reconciliation"
+    },
+    {
+      "commit": "d4cf8d38ee3a0497e439ddf2606e1cfdf9f968a3",
+      "subject": "SDK4.4: durable output-level deposit monitoring and recovery"
+    },
+    {
+      "commit": "0321ef60721b3bf466c88455c1129a13d21fd540",
+      "subject": "SDK4.5: exact confirmation policy and durable settlement eligibility"
+    },
+    {
+      "commit": "6e3bc0a21f3b418a1768238adead1405e3e56394",
+      "subject": "SDK4.6: durable credit requests, ledger delivery and Core reconciliation"
+    },
+    {
+      "commit": "7302bca5daa719f8db46136a9a519572394fb186",
+      "subject": "SDK4.7: authorized withdrawals, durable reservations and safe submission"
+    },
+    {
+      "commit": "295a748841d0bf0669f519bb457678788c0ca52f",
+      "subject": "SDK4.8: qualify ordered repeated-output raw and Core PSBT transactions"
+    },
+    {
+      "commit": "7fb8b401f0892b094625bd5a1c122cc6aa2b766b",
+      "subject": "SDK4.9: authorized batches, exact output maps and economic input groups"
+    },
+    {
+      "commit": "44a2debe75400765736ddd9f4a7be880be3494ad",
+      "subject": "SDK4-BATCH-001: separate actual weight and configurable byte budgets"
+    },
+    {
+      "commit": "1f9461fbf672540df672a61205ce3c3db9a2b7f4",
+      "subject": "SDK4.10: exact fee policies, Core quotes and measured group savings"
+    },
+    {
+      "commit": "4fec2cff5d181c322c5179b0018afdc5fd092263",
+      "subject": "SDK4.11: Core group optimization and measured exchange workloads"
+    },
+    {
+      "commit": "0e765ff1d73cfda543da00831ea460ced2102d4e",
+      "subject": "SDK4-STORAGE-001: qualify indexed storage budgets and retention foundation"
+    },
+    {
+      "commit": "389ec88afc64acc5de38829886ac6751969193c6",
+      "subject": "SDK4-STORAGE-001: record seven-million-row capacity and recovery evidence"
+    },
+    {
+      "commit": "b068dbfc4d697564923bf2184ee00cafee9f3a31",
+      "subject": "SDK4-STORAGE-001: durable event sequences and bounded historical consumer replay"
+    },
+    {
+      "commit": "b759f63e25415f3f9bd9a24097d067403469181f",
+      "subject": "SDK4-STORAGE-001: remove shared journal lifetime ceilings and index safety holds"
+    },
+    {
+      "commit": "8b71a54a50e8cd9187cb9e621e26b74702e4222a",
+      "subject": "SDK4-STORAGE-001: bound financial hold updates and point eligibility checks"
+    },
+    {
+      "commit": "366b62d1757be96c89120455e020ce22b41147c0",
+      "subject": "SDK4-STORAGE-001: permit explicit larger streamed wallet backup budgets"
+    },
+    {
+      "commit": "23cd2286f3879d9c5d49fb5e4f2153cbb16cd50d",
+      "subject": "SDK4-STORAGE-001: add durable bounded source reconciliation batches"
+    },
+    {
+      "commit": "fcbbd042b5c52e39c59dc14b825c1709a5033fa9",
+      "subject": "SDK4-STORAGE-001: drain durable monitor events during chain catch-up"
+    },
+    {
+      "commit": "76ab8dafe932ababf7a99451bf4de5eb4732b11e",
+      "subject": "SDK4.12: add bounded group-aware consolidation previews"
+    },
+    {
+      "commit": "4223840bcada4f6171978ceeddda98fd988fdda1",
+      "subject": "SDK4-SUBMIT-001: hold all wallets during unresolved local submission handoff"
+    },
+    {
+      "commit": "d273f4796e8668963dc1eda2241c1735e3b0be1f",
+      "subject": "SDK4.12: qualify authorized consolidation and durable internal accounting"
+    },
+    {
+      "commit": "abe878265b39346de4fdcc3f25bb34c87af885bf",
+      "subject": "SDK4.12: record synchronized acceptance and SDK4.13 resume checkpoint"
+    },
+    {
+      "commit": "9267ddfe50d667332b172c5565bef3e55db5deec",
+      "subject": "SDK4-RESCAN-001: await native group catch-up without mutation retries"
+    },
+    {
+      "commit": "7924baa6779533701ed2b35f549d49fee7731c32",
+      "subject": "SDK4.13: qualify explicit hot and offline Core custody workflows"
+    },
+    {
+      "commit": "1064799c51098d92729955972cf83271509ec624",
+      "subject": "SDK4.13: record synchronized acceptance and recovery-phase checkpoint"
+    },
+    {
+      "commit": "9e9d97daa476b1ade22cd72fa35640589b5c8654",
+      "subject": "SDK4.14: qualify bounded operator recovery, crash durability and reorganizations"
+    },
+    {
+      "commit": "7c2fca2bbd870efa8b4f8127f7be903f7c4c5fd5",
+      "subject": "SDK4.14: record synchronized acceptance and monitoring resume checkpoint"
+    },
+    {
+      "commit": "64df3ce47604fb187b7527ace86fe86cef25641c",
+      "subject": "SDK4.15: qualify bounded monitoring and durable emergency execution control"
+    },
+    {
+      "commit": "5ef5e971cacdfe06591ca90d9f9c3a8ae4669360",
+      "subject": "SDK4.15: record synchronized acceptance and documentation checkpoint"
+    },
+    {
+      "commit": "91310c5049e1fe7142fcc20c7ce5878340b4a4fe",
+      "subject": "Record owner-directed SDK4 pause and preserve exact continuation evidence"
+    },
+    {
+      "commit": "b83a197c781a4e625d10429f49a7d51612ea4e34",
+      "subject": "SDK4.16: qualify exchange integration guides, listing facts and safe examples"
+    },
+    {
+      "commit": "6ac792dc57cf14e4086a8dbce1a91604aaf6af2d",
+      "subject": "SDK4.16: record synchronized acceptance and owner-authorized SDK4.17 checkpoint"
+    },
+    {
+      "commit": "5e8df101c69c90c1ac00e7a4136681fa0eb9d1e7",
+      "subject": "SDK4.17: qualify bounded settlement work and durable suspension gates"
+    },
+    {
+      "commit": "f466771c85c0d7cf7b19817bc8779bd43d5b56f4",
+      "subject": "Record owner-approved Core RPC resource separation and deferred history correction"
+    },
+    {
+      "commit": "28e444db84ee3d9642d846a65d9a0d38c1a74709",
+      "subject": "SDK4.17: qualify bounded native history and complete Core accounting"
+    },
+    {
+      "commit": "bd5c642d135e04f8d91d21ed0a3d67f0ae4a305d",
+      "subject": "Fix SDK4 reorganization pagination to seek the durable composite cursor"
+    },
+    {
+      "commit": "afd9c494de426bb8eccad9acc449b3b268cd4e91",
+      "subject": "SDK4.17: complete integrated qualification and coordinated storage closure evidence"
+    },
+    {
+      "commit": "9f690538b232e64e5f88bdca2d2c6e26fb80b336",
+      "subject": "SDK4.17: record synchronized acceptance and resolved storage finding"
+    }
+  ]
+}

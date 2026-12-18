@@ -39,7 +39,8 @@
       "status": "DEFERRED_CORE_MAINTENANCE_NOT_SDK4_BLOCKER",
       "consensus_next_candidate_confirmations": 100,
       "normal_wallet_selection_confirmations": 101,
-      "requirement": "Separate Core maintenance review; future behavior change requires joint Core/SDK compatibility audit and explicit baseline revision. SDK4 preserves pinned behavior."
+      "requirement": "Separate Core maintenance review; future behavior change requires joint Core/SDK compatibility audit and explicit baseline revision. SDK4 preserves pinned behavior.",
+      "latest_owner_timing": "Core modifications deferred until the entire SDK is complete; later separately authorized correction requires joint Core/SDK compatibility audit"
     },
     {
       "id": "SDK4-BATCH-001",

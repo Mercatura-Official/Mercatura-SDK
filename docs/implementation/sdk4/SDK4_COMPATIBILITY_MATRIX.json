@@ -54,7 +54,8 @@
         16
       ],
       "power_loss_hardware_qualification": false,
-      "status": "SDK4.17_SOURCE_QUALIFIED_PENDING_INTEGRATED_STORAGE_ACCEPTANCE"
+      "status": "QUALIFIED_ACCEPTED_SDK4.17",
+      "evidence": "SDK4_STORAGE_CLOSURE.json"
     },
     {
       "feature": "Dedicated hot/cold treasury provenance and offline workflow",
@@ -114,10 +115,11 @@
       "source_tests": 8,
       "focused_installed_tests": 63,
       "wheel_inventory": 48,
-      "strict_inventory_maximum": 1000,
       "live_core_cases": 4,
       "source_evidence": "SDK4_12_QUALIFICATION.json",
-      "commit": "d273f4796e8668963dc1eda2241c1735e3b0be1f"
+      "commit": "d273f4796e8668963dc1eda2241c1735e3b0be1f",
+      "candidate_maximum": 1000,
+      "candidate_view": "Bounded subset; completeness explicitly labeled, no whole-wallet balance or global optimization claim"
     },
     {
       "feature": "Explicit hot/cold treasury and offline Core PSBT public handoff",
@@ -137,6 +139,18 @@
       "status": "QUALIFIED_ACCEPTED_SDK4.15",
       "commit": "64df3ce47604fb187b7527ace86fe86cef25641c",
       "evidence": "SDK4_15_QUALIFICATION.json"
+    },
+    {
+      "feature": "Complete bounded SDK wallet history/settlement/source/Core accounting",
+      "status": "QUALIFIED_ACCEPTED_SDK4.17",
+      "commit": "28e444db84ee3d9642d846a65d9a0d38c1a74709",
+      "corrective_commit": "bd5c642d135e04f8d91d21ed0a3d67f0ae4a305d",
+      "evidence": "SDK4_17_QUALIFICATION.json"
+    },
+    {
+      "feature": "Role-specific exchange integration documentation and listing facts",
+      "status": "QUALIFIED_ACCEPTED_SDK4.16",
+      "evidence": "SDK4_17_DOCUMENTATION_FINAL.json"
     }
   ],
   "core_rpc_resource_disposition": {
@@ -146,5 +160,12 @@
     "core_history_prefix_work_bounded": false,
     "unrestricted_production_scalability": false,
     "future": "Core correction only after whole SDK completion, then SDK integration and joint compatibility qualification"
-  }
+  },
+  "current_sdk4_stage": "SDK4.18_QUALIFIED_PENDING_SYNC",
+  "qualified_current_wheel_inventory": 52,
+  "current_wheel_evidence": "SDK4_18_PACKAGE_QUALIFICATION.json",
+  "current_source_and_installed_test_evidence": "SDK4_17_FINAL_SOURCE_QUALIFICATION.json; SDK4_17_FINAL_PACKAGE_QUALIFICATION.json",
+  "final_sdk_runtime_byte_parity_files": 46,
+  "original_overall_completion_on_final_acceptance": 33,
+  "provisional_revised_overall_completion_on_final_acceptance": 40
 }

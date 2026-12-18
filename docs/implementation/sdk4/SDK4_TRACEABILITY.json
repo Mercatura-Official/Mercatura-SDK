@@ -275,130 +275,328 @@
       "id": "SDK4.18",
       "title": "Final audit and completion",
       "weight": 2,
-      "status": "NOT_STARTED",
-      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "acceptance": "All letter requirements and applicable Sections 26\u201331 gates; accumulated tests, historical/Core integrity, audited commit and verified authoritative push",
+      "evidence": [
+        "SDK4_18_FINAL_AUDIT.json",
+        "SDK4_18_QUALIFICATION.json",
+        "SDK4_COMPLETION_REPORT.md",
+        "SDK4_IMPLEMENTATION_INVENTORY.json"
+      ]
     }
   ],
   "requirements": [
     {
       "id": "SDK4.1.A",
       "source_line": 160,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.1.B",
       "source_line": 162,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.1.C",
       "source_line": 164,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.1.D",
       "source_line": 166,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.1.E",
       "source_line": 168,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.1.F",
       "source_line": 170,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.1.G",
       "source_line": 172,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.1.H",
       "source_line": 174,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.1.I",
       "source_line": 176,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.1.J",
       "source_line": 178,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.1.K",
       "source_line": 180,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.1.L",
       "source_line": 182,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange",
+        "sdk/python/tests/test_exchange_foundation.py",
+        "scripts/sdk4_foundation_qualify.py",
+        "SDK4_1_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CONTRACT.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.2.A",
       "source_line": 196,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/wallets.py",
+        "sdk/python/tests/test_exchange_wallets.py",
+        "scripts/sdk4_wallet_qualify.py",
+        "SDK4_2_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/WALLETS.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.2.B",
       "source_line": 198,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/wallets.py",
+        "sdk/python/tests/test_exchange_wallets.py",
+        "scripts/sdk4_wallet_qualify.py",
+        "SDK4_2_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/WALLETS.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.2.C",
       "source_line": 200,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/wallets.py",
+        "sdk/python/tests/test_exchange_wallets.py",
+        "scripts/sdk4_wallet_qualify.py",
+        "SDK4_2_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/WALLETS.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.2.D",
       "source_line": 202,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/wallets.py",
+        "sdk/python/tests/test_exchange_wallets.py",
+        "scripts/sdk4_wallet_qualify.py",
+        "SDK4_2_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/WALLETS.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.2.E",
       "source_line": 204,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/wallets.py",
+        "sdk/python/tests/test_exchange_wallets.py",
+        "scripts/sdk4_wallet_qualify.py",
+        "SDK4_2_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/WALLETS.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.2.F",
       "source_line": 206,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/wallets.py",
+        "sdk/python/tests/test_exchange_wallets.py",
+        "scripts/sdk4_wallet_qualify.py",
+        "SDK4_2_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/WALLETS.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.2.G",
       "source_line": 208,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/wallets.py",
+        "sdk/python/tests/test_exchange_wallets.py",
+        "scripts/sdk4_wallet_qualify.py",
+        "SDK4_2_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/WALLETS.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.2.H",
       "source_line": 210,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/wallets.py",
+        "sdk/python/tests/test_exchange_wallets.py",
+        "scripts/sdk4_wallet_qualify.py",
+        "SDK4_2_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/WALLETS.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.2.I",
       "source_line": 212,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/wallets.py",
+        "sdk/python/tests/test_exchange_wallets.py",
+        "scripts/sdk4_wallet_qualify.py",
+        "SDK4_2_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/WALLETS.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.2.J",
       "source_line": 214,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/wallets.py",
+        "sdk/python/tests/test_exchange_wallets.py",
+        "scripts/sdk4_wallet_qualify.py",
+        "SDK4_2_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/WALLETS.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.2.K",
       "source_line": 216,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/wallets.py",
+        "sdk/python/tests/test_exchange_wallets.py",
+        "scripts/sdk4_wallet_qualify.py",
+        "SDK4_2_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/WALLETS.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.2.L",
       "source_line": 218,
-      "status": "ACCEPTED"
+      "status": "ACCEPTED",
+      "evidence": [
+        "sdk/python/src/mercatura/exchange/wallets.py",
+        "sdk/python/tests/test_exchange_wallets.py",
+        "scripts/sdk4_wallet_qualify.py",
+        "SDK4_2_PACKAGE_QUALIFICATION.json",
+        "docs/exchange/WALLETS.md"
+      ],
+      "evidence_basis": "Explicit expansion of existing accepted subphase source/test/qualification references during final audit"
     },
     {
       "id": "SDK4.3.A",
@@ -2916,72 +3114,86 @@
     {
       "id": "SDK4.18.A",
       "source_line": 967,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.B",
       "source_line": 969,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.C",
       "source_line": 971,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.D",
       "source_line": 973,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.E",
       "source_line": 975,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.F",
       "source_line": 977,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.G",
       "source_line": 979,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.H",
       "source_line": 981,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.I",
       "source_line": 983,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.J",
       "source_line": 985,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.K",
       "source_line": 987,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.L",
       "source_line": 989,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.M",
       "source_line": 991,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     },
     {
       "id": "SDK4.18.N",
       "source_line": 993,
-      "status": "NOT_IMPLEMENTED"
+      "status": "QUALIFIED_PENDING_SYNC",
+      "evidence": "SDK4_18_QUALIFICATION.json"
     }
   ],
   "corrective_findings": [
@@ -3169,5 +3381,133 @@
     "evidence": "SDK4_SUBMIT_001_FINDING.json",
     "accepted_progress_change": false,
     "commit": "4223840bcada4f6171978ceeddda98fd988fdda1"
+  },
+  "global_financial_safety_audit": {
+    "count": 23,
+    "requirements": [
+      {
+        "requirement": "Exact integer base-unit monetary arithmetic.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "One MCA equals 100 base units.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "No floating-point financial accounting.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "Explicit network identity and compatibility verification.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "Fail closed on unknown or inconsistent security-critical evidence.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "Explicit wallet and operation identity.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "Explicit authorization before financial execution.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "Immutable approved withdrawal details.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "Durable operation identifiers.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "Durable input and fund reservations.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "Separate construction, funding, signing, verification and broadcasting.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "Signed transaction identity and submission evidence persisted before broadcast.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "No blind automatic financial mutation retries.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "No automatic recreation following ambiguous execution.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "No silent output merging.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "No unauthorized fee deduction.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "No fabricated settlement or ownership claims.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "No secret disclosure.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "No automatic wallet unlocking without authorization.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "No bypass of MercaWeave recovery requirements.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "No external exactly-once or distributed atomicity claims.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "No unapproved runtime dependencies.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      },
+      {
+        "requirement": "No independent cryptographic implementation during SDK4.",
+        "status": "VERIFIED",
+        "evidence": "SDK4_17_QUALIFICATION.json; SDK4_17_SECURITY_REVIEW.json; SDK4_STORAGE_CLOSURE.json"
+      }
+    ]
+  },
+  "mandatory_mercaweave_documentation_audit": {
+    "status": "VERIFIED",
+    "exchange_guides": 22,
+    "maintained_all_role_python_guide": 1,
+    "root_and_package_readme": "updated and locally linked",
+    "role_sections": "SDK4_18_FINAL_AUDIT.json documentation inventory; SDK4_16_QUALIFICATION.json editorial role mappings",
+    "future_roles_and_languages": "Maintained owner policy remains mandatory; no later SDK implementation"
   }
 }

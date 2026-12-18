@@ -1,0 +1,2477 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "python_minimum": "3.10",
+  "native_abi": 65536,
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "scope": "Reviewed SDK6 wallet integration entrypoints; lower-level storage methods are not financial authorization APIs",
+  "entrypoints": [
+    {
+      "qualified_name": "mercatura.wallet.independent.WalletIdentity",
+      "signature": "(wallet_id: str, kind: mercatura.wallet.independent.WalletKind, network: mercatura.network.NetworkParameters, root_commitment: str | None = None) -> None",
+      "parameters": [
+        {
+          "name": "wallet_id",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "kind",
+          "type": "mercatura.wallet.independent.WalletKind",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "mercatura.network.NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "root_commitment",
+          "type": "str | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "WalletIdentity",
+      "source": "sdk/python/src/mercatura/wallet/independent.py",
+      "source_sha256": "d30967a8d2085d15cb17c6546c39f68ceabb68c5579bdf542d4acba027ff4155"
+    },
+    {
+      "qualified_name": "mercatura.wallet.independent.WalletSession",
+      "signature": "(identity, *, master=None, maximum_loaded_imports=64, require_lock=False)",
+      "parameters": [
+        {
+          "name": "identity",
+          "type": "WalletIdentity | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "master",
+          "type": "MasterSeed | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "maximum_loaded_imports",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "64"
+        },
+        {
+          "name": "require_lock",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "WalletSession",
+      "source": "sdk/python/src/mercatura/wallet/independent.py",
+      "source_sha256": "d30967a8d2085d15cb17c6546c39f68ceabb68c5579bdf542d4acba027ff4155"
+    },
+    {
+      "qualified_name": "mercatura.wallet.independent.WalletSession.create",
+      "signature": "(kind, network, *, native=None, require_lock=False, maximum_loaded_imports=64)",
+      "parameters": [
+        {
+          "name": "kind",
+          "type": "WalletKind",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "native",
+          "type": "NativeLibrary | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "require_lock",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        },
+        {
+          "name": "maximum_loaded_imports",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "64"
+        }
+      ],
+      "returns": "WalletSession",
+      "source": "sdk/python/src/mercatura/wallet/independent.py",
+      "source_sha256": "d30967a8d2085d15cb17c6546c39f68ceabb68c5579bdf542d4acba027ff4155"
+    },
+    {
+      "qualified_name": "mercatura.wallet.independent.WalletSession.close",
+      "signature": "(self)",
+      "parameters": [],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/independent.py",
+      "source_sha256": "d30967a8d2085d15cb17c6546c39f68ceabb68c5579bdf542d4acba027ff4155"
+    },
+    {
+      "qualified_name": "mercatura.wallet.independent_store.WalletDatabase",
+      "signature": "(path, *, identity=None, busy_timeout_ms=5000, storage_policy=None)",
+      "parameters": [
+        {
+          "name": "path",
+          "type": "str | Path",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "identity",
+          "type": "WalletIdentity | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "busy_timeout_ms",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "5000"
+        },
+        {
+          "name": "storage_policy",
+          "type": "WalletStoragePolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "WalletDatabase",
+      "source": "sdk/python/src/mercatura/wallet/independent_store.py",
+      "source_sha256": "a8e31970cea5aede63e8e1431092b7738da6a4c66aa0a23481ca185ccc83a9fd"
+    },
+    {
+      "qualified_name": "mercatura.wallet.independent_store.WalletDatabase.open_session",
+      "signature": "(self, expected_identity, network, *, master=None, require_lock=False, maximum_loaded_imports=64)",
+      "parameters": [
+        {
+          "name": "expected_identity",
+          "type": "WalletIdentity",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "master",
+          "type": "MasterSeed | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "require_lock",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        },
+        {
+          "name": "maximum_loaded_imports",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "64"
+        }
+      ],
+      "returns": "WalletSession",
+      "source": "sdk/python/src/mercatura/wallet/independent_store.py",
+      "source_sha256": "a8e31970cea5aede63e8e1431092b7738da6a4c66aa0a23481ca185ccc83a9fd"
+    },
+    {
+      "qualified_name": "mercatura.wallet.independent_store.WalletDatabase.storage_status",
+      "signature": "(self)",
+      "parameters": [],
+      "returns": "dict[str, object]",
+      "source": "sdk/python/src/mercatura/wallet/independent_store.py",
+      "source_sha256": "a8e31970cea5aede63e8e1431092b7738da6a4c66aa0a23481ca185ccc83a9fd"
+    },
+    {
+      "qualified_name": "mercatura.wallet.independent_store.WalletDatabase.key_page",
+      "signature": "(self, *, after=0, limit=None)",
+      "parameters": [
+        {
+          "name": "after",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "limit",
+          "type": "int | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "tuple[tuple, ...]",
+      "source": "sdk/python/src/mercatura/wallet/independent_store.py",
+      "source_sha256": "a8e31970cea5aede63e8e1431092b7738da6a4c66aa0a23481ca185ccc83a9fd"
+    },
+    {
+      "qualified_name": "mercatura.wallet.independent_store.WalletDatabase.close",
+      "signature": "(self)",
+      "parameters": [],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/independent_store.py",
+      "source_sha256": "a8e31970cea5aede63e8e1431092b7738da6a4c66aa0a23481ca185ccc83a9fd"
+    },
+    {
+      "qualified_name": "mercatura.wallet.storage_policy.WalletStoragePolicy",
+      "signature": "(cache_kib: int = 8192, page_size: int = 128, maximum_page_size: int = 4096, mutation_batch: int = 128, maximum_transaction_bytes: int = 400000, maximum_database_bytes: int | None = None, minimum_free_bytes: int = 67108864, warning_used_percent: int = 80, critical_used_percent: int = 95) -> None",
+      "parameters": [
+        {
+          "name": "cache_kib",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "8192"
+        },
+        {
+          "name": "page_size",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "128"
+        },
+        {
+          "name": "maximum_page_size",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "4096"
+        },
+        {
+          "name": "mutation_batch",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "128"
+        },
+        {
+          "name": "maximum_transaction_bytes",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "400000"
+        },
+        {
+          "name": "maximum_database_bytes",
+          "type": "int | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "minimum_free_bytes",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "67108864"
+        },
+        {
+          "name": "warning_used_percent",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "80"
+        },
+        {
+          "name": "critical_used_percent",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "95"
+        }
+      ],
+      "returns": "WalletStoragePolicy",
+      "source": "sdk/python/src/mercatura/wallet/storage_policy.py",
+      "source_sha256": "0da0e81e870382bad39ff45346a210ad91ad8a32055ce39e6246b74ab268275e"
+    },
+    {
+      "qualified_name": "mercatura.wallet.encryption.EncryptedWallet",
+      "signature": "(database, native, *, automatic_lock_seconds=300, require_lock=False)",
+      "parameters": [
+        {
+          "name": "database",
+          "type": "WalletDatabase",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "native",
+          "type": "NativeLibrary",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "automatic_lock_seconds",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "300"
+        },
+        {
+          "name": "require_lock",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "EncryptedWallet",
+      "source": "sdk/python/src/mercatura/wallet/encryption.py",
+      "source_sha256": "68c9c15f0ed68e32fa351b03fbc471bcd59f98a9c07918f072eaabdfc243c925"
+    },
+    {
+      "qualified_name": "mercatura.wallet.encryption.EncryptedWallet.create",
+      "signature": "(path, network, password, *, native, kind=<WalletKind.PRIVATE: 'PRIVATE'>, automatic_lock_seconds=300, require_lock=False)",
+      "parameters": [
+        {
+          "name": "path",
+          "type": "str | Path",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "password",
+          "type": "bytes | bytearray",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "native",
+          "type": "NativeLibrary",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "kind",
+          "type": "WalletKind",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "<WalletKind.PRIVATE: 'PRIVATE'>"
+        },
+        {
+          "name": "automatic_lock_seconds",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "300"
+        },
+        {
+          "name": "require_lock",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "EncryptedWallet",
+      "source": "sdk/python/src/mercatura/wallet/encryption.py",
+      "source_sha256": "68c9c15f0ed68e32fa351b03fbc471bcd59f98a9c07918f072eaabdfc243c925"
+    },
+    {
+      "qualified_name": "mercatura.wallet.encryption.EncryptedWallet.unlock",
+      "signature": "(self, password)",
+      "parameters": [
+        {
+          "name": "password",
+          "type": "bytes | bytearray",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/encryption.py",
+      "source_sha256": "68c9c15f0ed68e32fa351b03fbc471bcd59f98a9c07918f072eaabdfc243c925"
+    },
+    {
+      "qualified_name": "mercatura.wallet.encryption.EncryptedWallet.lock",
+      "signature": "(self)",
+      "parameters": [],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/encryption.py",
+      "source_sha256": "68c9c15f0ed68e32fa351b03fbc471bcd59f98a9c07918f072eaabdfc243c925"
+    },
+    {
+      "qualified_name": "mercatura.wallet.encryption.EncryptedWallet.close",
+      "signature": "(self)",
+      "parameters": [],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/encryption.py",
+      "source_sha256": "68c9c15f0ed68e32fa351b03fbc471bcd59f98a9c07918f072eaabdfc243c925"
+    },
+    {
+      "qualified_name": "mercatura.wallet.encryption.EncryptedWallet.derive",
+      "signature": "(self, operation, *, account=0, branch=0)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "account",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "branch",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        }
+      ],
+      "returns": "PublicKeyRecord",
+      "source": "sdk/python/src/mercatura/wallet/encryption.py",
+      "source_sha256": "68c9c15f0ed68e32fa351b03fbc471bcd59f98a9c07918f072eaabdfc243c925"
+    },
+    {
+      "qualified_name": "mercatura.wallet.encryption.EncryptedWallet.import_child_seed",
+      "signature": "(self, operation, seed, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "seed",
+          "type": "bytes | bytearray",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "PublicKeyRecord",
+      "source": "sdk/python/src/mercatura/wallet/encryption.py",
+      "source_sha256": "68c9c15f0ed68e32fa351b03fbc471bcd59f98a9c07918f072eaabdfc243c925"
+    },
+    {
+      "qualified_name": "mercatura.wallet.encryption.EncryptedWallet.import_native_child",
+      "signature": "(self, operation, child, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "child",
+          "type": "MasterSeed",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "PublicKeyRecord",
+      "source": "sdk/python/src/mercatura/wallet/encryption.py",
+      "source_sha256": "68c9c15f0ed68e32fa351b03fbc471bcd59f98a9c07918f072eaabdfc243c925"
+    },
+    {
+      "qualified_name": "mercatura.wallet.encryption.EncryptedWallet.change_password",
+      "signature": "(self, old_password, new_password, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "old_password",
+          "type": "bytes | bytearray",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "new_password",
+          "type": "bytes | bytearray",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/encryption.py",
+      "source_sha256": "68c9c15f0ed68e32fa351b03fbc471bcd59f98a9c07918f072eaabdfc243c925"
+    },
+    {
+      "qualified_name": "mercatura.wallet.addresses.AddressManager",
+      "signature": "(database, *, wallet=None)",
+      "parameters": [
+        {
+          "name": "database",
+          "type": "WalletDatabase",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "wallet",
+          "type": "EncryptedWallet | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "AddressManager",
+      "source": "sdk/python/src/mercatura/wallet/addresses.py",
+      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+    },
+    {
+      "qualified_name": "mercatura.wallet.addresses.AddressManager.allocate",
+      "signature": "(self, operation, *, account=0, branch=0)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "account",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "branch",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        }
+      ],
+      "returns": "WalletAddress",
+      "source": "sdk/python/src/mercatura/wallet/addresses.py",
+      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+    },
+    {
+      "qualified_name": "mercatura.wallet.addresses.AddressManager.allocate_imported",
+      "signature": "(self, operation, key)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "key",
+          "type": "PublicKeyRecord",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "WalletAddress",
+      "source": "sdk/python/src/mercatura/wallet/addresses.py",
+      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+    },
+    {
+      "qualified_name": "mercatura.wallet.addresses.AddressManager.watch",
+      "signature": "(self, operation, address, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "address",
+          "type": "Address",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "WalletAddress",
+      "source": "sdk/python/src/mercatura/wallet/addresses.py",
+      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+    },
+    {
+      "qualified_name": "mercatura.wallet.addresses.AddressManager.destination",
+      "signature": "(self, text)",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "Address",
+      "source": "sdk/python/src/mercatura/wallet/addresses.py",
+      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+    },
+    {
+      "qualified_name": "mercatura.wallet.addresses.AddressManager.page",
+      "signature": "(self, *, after=0, limit=None)",
+      "parameters": [
+        {
+          "name": "after",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "limit",
+          "type": "int | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "tuple[WalletAddress, ...]",
+      "source": "sdk/python/src/mercatura/wallet/addresses.py",
+      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+    },
+    {
+      "qualified_name": "mercatura.wallet.addresses.AddressManager.lookup",
+      "signature": "(self, script)",
+      "parameters": [
+        {
+          "name": "script",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "WalletAddress | None",
+      "source": "sdk/python/src/mercatura/wallet/addresses.py",
+      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+    },
+    {
+      "qualified_name": "mercatura.wallet.provider.ProviderPolicy",
+      "signature": "(header_batch: int = 16, maximum_header_batch: int = 128, maximum_rpc_bytes: int = 67108864, maximum_block_transactions: int = 100000) -> None",
+      "parameters": [
+        {
+          "name": "header_batch",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "16"
+        },
+        {
+          "name": "maximum_header_batch",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "128"
+        },
+        {
+          "name": "maximum_rpc_bytes",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "67108864"
+        },
+        {
+          "name": "maximum_block_transactions",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "100000"
+        }
+      ],
+      "returns": "ProviderPolicy",
+      "source": "sdk/python/src/mercatura/wallet/provider.py",
+      "source_sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.provider.CoreBlockchainProvider",
+      "signature": "(rpc, network, *, policy=None)",
+      "parameters": [
+        {
+          "name": "rpc",
+          "type": "RPCClient",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "policy",
+          "type": "ProviderPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "CoreBlockchainProvider",
+      "source": "sdk/python/src/mercatura/wallet/provider.py",
+      "source_sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.provider.CoreBlockchainProvider.status",
+      "signature": "(self)",
+      "parameters": [],
+      "returns": "ProviderStatus",
+      "source": "sdk/python/src/mercatura/wallet/provider.py",
+      "source_sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.provider.CoreBlockchainProvider.header",
+      "signature": "(self, block_hash)",
+      "parameters": [
+        {
+          "name": "block_hash",
+          "type": "str | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "BlockHeader",
+      "source": "sdk/python/src/mercatura/wallet/provider.py",
+      "source_sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.provider.CoreBlockchainProvider.block_hash",
+      "signature": "(self, height)",
+      "parameters": [
+        {
+          "name": "height",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "str",
+      "source": "sdk/python/src/mercatura/wallet/provider.py",
+      "source_sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.provider.CoreBlockchainProvider.block",
+      "signature": "(self, block_hash)",
+      "parameters": [
+        {
+          "name": "block_hash",
+          "type": "str | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "BlockData",
+      "source": "sdk/python/src/mercatura/wallet/provider.py",
+      "source_sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.provider.CoreBlockchainProvider.header_page",
+      "signature": "(self, cursor=None, *, limit=None)",
+      "parameters": [
+        {
+          "name": "cursor",
+          "type": "BlockCursor | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "limit",
+          "type": "int | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "HeaderPage",
+      "source": "sdk/python/src/mercatura/wallet/provider.py",
+      "source_sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.provider.CoreBlockchainProvider.transaction",
+      "signature": "(self, txid, *, block_hash=None)",
+      "parameters": [
+        {
+          "name": "txid",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "block_hash",
+          "type": "str | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "TransactionEvidence",
+      "source": "sdk/python/src/mercatura/wallet/provider.py",
+      "source_sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.provider.CoreBlockchainProvider.previous_output",
+      "signature": "(self, outpoint, *, block_hash=None)",
+      "parameters": [
+        {
+          "name": "outpoint",
+          "type": "OutPoint",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "block_hash",
+          "type": "str | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "PreviousOutputEvidence",
+      "source": "sdk/python/src/mercatura/wallet/provider.py",
+      "source_sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.provider.CoreBlockchainProvider.unspent",
+      "signature": "(self, outpoint)",
+      "parameters": [
+        {
+          "name": "outpoint",
+          "type": "OutPoint",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "UTXOObservation",
+      "source": "sdk/python/src/mercatura/wallet/provider.py",
+      "source_sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.provider.CoreBlockchainProvider.mempool_snapshot",
+      "signature": "(self, *, maximum_transactions=10000)",
+      "parameters": [
+        {
+          "name": "maximum_transactions",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "10000"
+        }
+      ],
+      "returns": "MempoolSnapshot",
+      "source": "sdk/python/src/mercatura/wallet/provider.py",
+      "source_sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.provider.CoreBlockchainProvider.fee_quote",
+      "signature": "(self, serialized_bytes, verification_cost, *, limits, confirmation_target=6, rate=None)",
+      "parameters": [
+        {
+          "name": "serialized_bytes",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "verification_cost",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "limits",
+          "type": "FeeLimits",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "confirmation_target",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "6"
+        },
+        {
+          "name": "rate",
+          "type": "FeeRate | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "FeeQuote",
+      "source": "sdk/python/src/mercatura/wallet/provider.py",
+      "source_sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.sync.SyncPolicy",
+      "signature": "(events_per_step: int = 128, maximum_mempool_transactions: int = 10000, mempool: bool = True) -> None",
+      "parameters": [
+        {
+          "name": "events_per_step",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "128"
+        },
+        {
+          "name": "maximum_mempool_transactions",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "10000"
+        },
+        {
+          "name": "mempool",
+          "type": "bool",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "True"
+        }
+      ],
+      "returns": "SyncPolicy",
+      "source": "sdk/python/src/mercatura/wallet/sync.py",
+      "source_sha256": "1c5b3bbab822d07942459a2412bb555123b27ced11e35edc50dea2e22587f824"
+    },
+    {
+      "qualified_name": "mercatura.wallet.sync.WalletSynchronizer",
+      "signature": "(database, provider, *, policy=None)",
+      "parameters": [
+        {
+          "name": "database",
+          "type": "WalletDatabase",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "BlockchainProvider",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "policy",
+          "type": "SyncPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "WalletSynchronizer",
+      "source": "sdk/python/src/mercatura/wallet/sync.py",
+      "source_sha256": "1c5b3bbab822d07942459a2412bb555123b27ced11e35edc50dea2e22587f824"
+    },
+    {
+      "qualified_name": "mercatura.wallet.sync.WalletSynchronizer.step",
+      "signature": "(self)",
+      "parameters": [],
+      "returns": "SyncProgress",
+      "source": "sdk/python/src/mercatura/wallet/sync.py",
+      "source_sha256": "1c5b3bbab822d07942459a2412bb555123b27ced11e35edc50dea2e22587f824"
+    },
+    {
+      "qualified_name": "mercatura.wallet.sync.WalletSynchronizer.balances",
+      "signature": "(self)",
+      "parameters": [],
+      "returns": "BalanceSnapshot",
+      "source": "sdk/python/src/mercatura/wallet/sync.py",
+      "source_sha256": "1c5b3bbab822d07942459a2412bb555123b27ced11e35edc50dea2e22587f824"
+    },
+    {
+      "qualified_name": "mercatura.wallet.selection.SelectionPolicy",
+      "signature": "(strategy: str = 'largest_first', maximum_candidates: int = 4096, maximum_inputs: int = 128, page_size: int = 128) -> None",
+      "parameters": [
+        {
+          "name": "strategy",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "'largest_first'"
+        },
+        {
+          "name": "maximum_candidates",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "4096"
+        },
+        {
+          "name": "maximum_inputs",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "128"
+        },
+        {
+          "name": "page_size",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "128"
+        }
+      ],
+      "returns": "SelectionPolicy",
+      "source": "sdk/python/src/mercatura/wallet/selection.py",
+      "source_sha256": "fa4b6bd99a6c3a0066c323df89ee40e4a2d61d6b0947ee28ca3222cab50a89ed"
+    },
+    {
+      "qualified_name": "mercatura.wallet.selection.WalletCoinSelector",
+      "signature": "(database, provider, *, policy=None)",
+      "parameters": [
+        {
+          "name": "database",
+          "type": "WalletDatabase",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "BlockchainProvider",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "policy",
+          "type": "SelectionPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "WalletCoinSelector",
+      "source": "sdk/python/src/mercatura/wallet/selection.py",
+      "source_sha256": "fa4b6bd99a6c3a0066c323df89ee40e4a2d61d6b0947ee28ca3222cab50a89ed"
+    },
+    {
+      "qualified_name": "mercatura.wallet.selection.WalletCoinSelector.plan",
+      "signature": "(self, target, *, fee_rate, base_size, maximum_fee, explicit_inputs=None)",
+      "parameters": [
+        {
+          "name": "target",
+          "type": "Amount",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "fee_rate",
+          "type": "FeeRate",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "base_size",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "maximum_fee",
+          "type": "Amount",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "explicit_inputs",
+          "type": "tuple[OutPoint, ...] | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "SelectionPlan",
+      "source": "sdk/python/src/mercatura/wallet/selection.py",
+      "source_sha256": "fa4b6bd99a6c3a0066c323df89ee40e4a2d61d6b0947ee28ca3222cab50a89ed"
+    },
+    {
+      "qualified_name": "mercatura.wallet.selection.WalletCoinSelector.reserve",
+      "signature": "(self, operation, plan, *, wallet, intent, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "plan",
+          "type": "SelectionPlan",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "wallet",
+          "type": "EncryptedWallet",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "intent",
+          "type": "dict[str, object]",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "InputReservation",
+      "source": "sdk/python/src/mercatura/wallet/selection.py",
+      "source_sha256": "fa4b6bd99a6c3a0066c323df89ee40e4a2d61d6b0947ee28ca3222cab50a89ed"
+    },
+    {
+      "qualified_name": "mercatura.wallet.selection.WalletCoinSelector.reservation",
+      "signature": "(self, operation, *, claim)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "claim",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "InputReservation",
+      "source": "sdk/python/src/mercatura/wallet/selection.py",
+      "source_sha256": "fa4b6bd99a6c3a0066c323df89ee40e4a2d61d6b0947ee28ca3222cab50a89ed"
+    },
+    {
+      "qualified_name": "mercatura.wallet.selection.WalletCoinSelector.cancel_unsigned",
+      "signature": "(self, reservation, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "reservation",
+          "type": "InputReservation",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/selection.py",
+      "source_sha256": "fa4b6bd99a6c3a0066c323df89ee40e4a2d61d6b0947ee28ca3222cab50a89ed"
+    },
+    {
+      "qualified_name": "mercatura.wallet.fees.WalletFeePlanner",
+      "signature": "(wallet)",
+      "parameters": [
+        {
+          "name": "wallet",
+          "type": "EncryptedWallet",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "WalletFeePlanner",
+      "source": "sdk/python/src/mercatura/wallet/fees.py",
+      "source_sha256": "108e2d5849c0e3c5c962b1cee3297ffe5cc3611f85e0fe2d3ce5dbd3a747b306"
+    },
+    {
+      "qualified_name": "mercatura.wallet.fees.WalletFeePlanner.issue_change",
+      "signature": "(self, operation, *, account=0, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "account",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "WalletAddress",
+      "source": "sdk/python/src/mercatura/wallet/fees.py",
+      "source_sha256": "108e2d5849c0e3c5c962b1cee3297ffe5cc3611f85e0fe2d3ce5dbd3a747b306"
+    },
+    {
+      "qualified_name": "mercatura.wallet.fees.WalletFeePlanner.preview",
+      "signature": "(self, selection, recipients, *, change, limits, **options)",
+      "parameters": [
+        {
+          "name": "selection",
+          "type": "SelectionPlan",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "recipients",
+          "type": "tuple[TransactionOutput, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "change",
+          "type": "WalletAddress",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "limits",
+          "type": "FeeLimits",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "options",
+          "type": "dict[str, object]",
+          "kind": "VAR_KEYWORD",
+          "required": false,
+          "default": null
+        }
+      ],
+      "returns": "FundingPreview",
+      "source": "sdk/python/src/mercatura/wallet/fees.py",
+      "source_sha256": "108e2d5849c0e3c5c962b1cee3297ffe5cc3611f85e0fe2d3ce5dbd3a747b306"
+    },
+    {
+      "qualified_name": "mercatura.wallet.signing.StandardWalletSigner",
+      "signature": "(wallet, provider, *, dust_rate=FeeRate(numerator=1, denominator=1000))",
+      "parameters": [
+        {
+          "name": "wallet",
+          "type": "EncryptedWallet",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "BlockchainProvider",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "dust_rate",
+          "type": "FeeRate",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "FeeRate(numerator=1, denominator=1000)"
+        }
+      ],
+      "returns": "StandardWalletSigner",
+      "source": "sdk/python/src/mercatura/wallet/signing.py",
+      "source_sha256": "44e92a22dca83ee3f61983e2a9dc9c18ff2854dc9bb83af0b7bd37f2b1fba28b"
+    },
+    {
+      "qualified_name": "mercatura.wallet.signing.StandardWalletSigner.approve",
+      "signature": "(self, operation, preview, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "preview",
+          "type": "FundingPreview",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "InputReservation",
+      "source": "sdk/python/src/mercatura/wallet/signing.py",
+      "source_sha256": "44e92a22dca83ee3f61983e2a9dc9c18ff2854dc9bb83af0b7bd37f2b1fba28b"
+    },
+    {
+      "qualified_name": "mercatura.wallet.signing.StandardWalletSigner.sign",
+      "signature": "(self, operation, *, claim, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "claim",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "SignedPayment",
+      "source": "sdk/python/src/mercatura/wallet/signing.py",
+      "source_sha256": "44e92a22dca83ee3f61983e2a9dc9c18ff2854dc9bb83af0b7bd37f2b1fba28b"
+    },
+    {
+      "qualified_name": "mercatura.wallet.signing.StandardWalletSigner.evidence",
+      "signature": "(self, operation, *, claim)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "claim",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "SignedPayment",
+      "source": "sdk/python/src/mercatura/wallet/signing.py",
+      "source_sha256": "44e92a22dca83ee3f61983e2a9dc9c18ff2854dc9bb83af0b7bd37f2b1fba28b"
+    },
+    {
+      "qualified_name": "mercatura.transactions.independent.TransactionResources",
+      "signature": "(maximum_bytes: int = 400000, maximum_weight: int = 400000, maximum_verification_cost: int = 16000, maximum_inputs: int = 1000, maximum_outputs: int = 1000) -> None",
+      "parameters": [
+        {
+          "name": "maximum_bytes",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "400000"
+        },
+        {
+          "name": "maximum_weight",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "400000"
+        },
+        {
+          "name": "maximum_verification_cost",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "16000"
+        },
+        {
+          "name": "maximum_inputs",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "1000"
+        },
+        {
+          "name": "maximum_outputs",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "1000"
+        }
+      ],
+      "returns": "TransactionResources",
+      "source": "sdk/python/src/mercatura/transactions/independent.py",
+      "source_sha256": "80884ddbda22dea718d96cd81efe287822447b5fd4e00a4e77f0ad46a4a9d28b"
+    },
+    {
+      "qualified_name": "mercatura.transactions.psbt.StandardPSBT",
+      "signature": "(global_map: tuple, input_maps: tuple, output_maps: tuple) -> None",
+      "parameters": [
+        {
+          "name": "global_map",
+          "type": "tuple",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "input_maps",
+          "type": "tuple",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "output_maps",
+          "type": "tuple",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "StandardPSBT",
+      "source": "sdk/python/src/mercatura/transactions/psbt.py",
+      "source_sha256": "f4702e43fae9ff7bf2f25a7db2e25baeb71e899683d908c4d0178e48075d7c3e"
+    },
+    {
+      "qualified_name": "mercatura.transactions.psbt.StandardPSBT.parse",
+      "signature": "(value)",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "bytes | str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "StandardPSBT",
+      "source": "sdk/python/src/mercatura/transactions/psbt.py",
+      "source_sha256": "f4702e43fae9ff7bf2f25a7db2e25baeb71e899683d908c4d0178e48075d7c3e"
+    },
+    {
+      "qualified_name": "mercatura.transactions.psbt.StandardPSBT.encode",
+      "signature": "(self)",
+      "parameters": [],
+      "returns": "str",
+      "source": "sdk/python/src/mercatura/transactions/psbt.py",
+      "source_sha256": "f4702e43fae9ff7bf2f25a7db2e25baeb71e899683d908c4d0178e48075d7c3e"
+    },
+    {
+      "qualified_name": "mercatura.transactions.psbt.StandardPSBT.merge",
+      "signature": "(self, other)",
+      "parameters": [
+        {
+          "name": "other",
+          "type": "StandardPSBT",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "StandardPSBT",
+      "source": "sdk/python/src/mercatura/transactions/psbt.py",
+      "source_sha256": "f4702e43fae9ff7bf2f25a7db2e25baeb71e899683d908c4d0178e48075d7c3e"
+    },
+    {
+      "qualified_name": "mercatura.transactions.psbt.StandardPSBT.previous_outputs",
+      "signature": "(self, *, require_full=True)",
+      "parameters": [
+        {
+          "name": "require_full",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "True"
+        }
+      ],
+      "returns": "tuple[SpentOutput, ...]",
+      "source": "sdk/python/src/mercatura/transactions/psbt.py",
+      "source_sha256": "f4702e43fae9ff7bf2f25a7db2e25baeb71e899683d908c4d0178e48075d7c3e"
+    },
+    {
+      "qualified_name": "mercatura.transactions.psbt.StandardPSBT.finalize",
+      "signature": "(self, native, network, *, limits, resources=None)",
+      "parameters": [
+        {
+          "name": "native",
+          "type": "NativeLibrary",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "limits",
+          "type": "FeeLimits",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "resources",
+          "type": "TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "bytes",
+      "source": "sdk/python/src/mercatura/transactions/psbt.py",
+      "source_sha256": "f4702e43fae9ff7bf2f25a7db2e25baeb71e899683d908c4d0178e48075d7c3e"
+    },
+    {
+      "qualified_name": "mercatura.wallet.psbt.WalletPSBT",
+      "signature": "(database, *, wallet=None)",
+      "parameters": [
+        {
+          "name": "database",
+          "type": "WalletDatabase",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "wallet",
+          "type": "EncryptedWallet | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "WalletPSBT",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+    },
+    {
+      "qualified_name": "mercatura.wallet.psbt.WalletPSBT.approve",
+      "signature": "(self, operation, psbt, recipients, *, change_indexes=(), limits, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "psbt",
+          "type": "StandardPSBT",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "recipients",
+          "type": "tuple[TransactionOutput, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "change_indexes",
+          "type": "tuple[int, ...]",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "()"
+        },
+        {
+          "name": "limits",
+          "type": "FeeLimits",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "PSBTApproval",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+    },
+    {
+      "qualified_name": "mercatura.wallet.psbt.WalletPSBT.export",
+      "signature": "(self, ticket, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "ticket",
+          "type": "PSBTApproval",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "StandardPSBT",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+    },
+    {
+      "qualified_name": "mercatura.wallet.psbt.WalletPSBT.sign",
+      "signature": "(self, ticket, *, authorize=False, allow_partial=False)",
+      "parameters": [
+        {
+          "name": "ticket",
+          "type": "PSBTApproval",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        },
+        {
+          "name": "allow_partial",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "StandardPSBT",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+    },
+    {
+      "qualified_name": "mercatura.wallet.psbt.WalletPSBT.accept",
+      "signature": "(self, ticket, result, *, native, authorize=False)",
+      "parameters": [
+        {
+          "name": "ticket",
+          "type": "PSBTApproval",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "result",
+          "type": "StandardPSBT",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "native",
+          "type": "NativeLibrary",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "bytes",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+    },
+    {
+      "qualified_name": "mercatura.wallet.psbt.WalletPSBT.result",
+      "signature": "(self, ticket)",
+      "parameters": [
+        {
+          "name": "ticket",
+          "type": "PSBTApproval",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "StandardPSBT",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+    },
+    {
+      "qualified_name": "mercatura.wallet.psbt.WalletPSBT.cancel_unsigned",
+      "signature": "(self, ticket, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "ticket",
+          "type": "PSBTApproval",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+    },
+    {
+      "qualified_name": "mercatura.wallet.submission.WalletSubmitter",
+      "signature": "(database, provider, journal)",
+      "parameters": [
+        {
+          "name": "database",
+          "type": "WalletDatabase",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "CoreBlockchainProvider",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "journal",
+          "type": "SubmissionJournal",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "WalletSubmitter",
+      "source": "sdk/python/src/mercatura/wallet/submission.py",
+      "source_sha256": "63815f99002f134befd18e312c2cc69910dff31767aaf87fbb22b8a32d74139c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.submission.WalletSubmitter.broadcast",
+      "signature": "(self, operation, *, claim, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "claim",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "SubmissionStatus",
+      "source": "sdk/python/src/mercatura/wallet/submission.py",
+      "source_sha256": "63815f99002f134befd18e312c2cc69910dff31767aaf87fbb22b8a32d74139c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.submission.WalletSubmitter.reconcile",
+      "signature": "(self, operation, *, claim)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "claim",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "SubmissionStatus",
+      "source": "sdk/python/src/mercatura/wallet/submission.py",
+      "source_sha256": "63815f99002f134befd18e312c2cc69910dff31767aaf87fbb22b8a32d74139c"
+    },
+    {
+      "qualified_name": "mercatura.wallet.backup.BackupPolicy",
+      "signature": "(chunk_bytes: int = 65536, maximum_snapshot_bytes: int = 1073741824, maximum_seconds: int = 120, copy_pages: int = 128, minimum_free_bytes: int = 67108864) -> None",
+      "parameters": [
+        {
+          "name": "chunk_bytes",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "65536"
+        },
+        {
+          "name": "maximum_snapshot_bytes",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "1073741824"
+        },
+        {
+          "name": "maximum_seconds",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "120"
+        },
+        {
+          "name": "copy_pages",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "128"
+        },
+        {
+          "name": "minimum_free_bytes",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "67108864"
+        }
+      ],
+      "returns": "BackupPolicy",
+      "source": "sdk/python/src/mercatura/wallet/backup.py",
+      "source_sha256": "40e44d76a948323a545182dd05b6e978f33286f04761b1780fd7f85c8b5f36de"
+    },
+    {
+      "qualified_name": "mercatura.wallet.recovery.WalletRecovery",
+      "signature": "(database, provider=None, *, wallet=None, journal=None, sync_policy=None)",
+      "parameters": [
+        {
+          "name": "database",
+          "type": "WalletDatabase",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "BlockchainProvider | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "wallet",
+          "type": "EncryptedWallet | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "journal",
+          "type": "SubmissionJournal | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "sync_policy",
+          "type": "SyncPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "WalletRecovery",
+      "source": "sdk/python/src/mercatura/wallet/recovery.py",
+      "source_sha256": "5a3dfaecc1f29af4607f6516e98ce6bd51d0b366d26b9d0f5ca3d977616df013"
+    },
+    {
+      "qualified_name": "mercatura.wallet.recovery.WalletRecovery.attest_issuance",
+      "signature": "(self, ranges, *, evidence_sha256, authorize=False)",
+      "parameters": [
+        {
+          "name": "ranges",
+          "type": "tuple[tuple[int, int, int], ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "evidence_sha256",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/recovery.py",
+      "source_sha256": "5a3dfaecc1f29af4607f6516e98ce6bd51d0b366d26b9d0f5ca3d977616df013"
+    },
+    {
+      "qualified_name": "mercatura.wallet.recovery.WalletRecovery.attest_financial_reconciliation",
+      "signature": "(self, *, evidence_sha256, no_missing_operation_evidence=False, authorize=False)",
+      "parameters": [
+        {
+          "name": "evidence_sha256",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "no_missing_operation_evidence",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/recovery.py",
+      "source_sha256": "5a3dfaecc1f29af4607f6516e98ce6bd51d0b366d26b9d0f5ca3d977616df013"
+    },
+    {
+      "qualified_name": "mercatura.wallet.recovery.WalletRecovery.authorize_offline_custody",
+      "signature": "(self, *, evidence_sha256, authorize=False)",
+      "parameters": [
+        {
+          "name": "evidence_sha256",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "RecoveryProgress",
+      "source": "sdk/python/src/mercatura/wallet/recovery.py",
+      "source_sha256": "5a3dfaecc1f29af4607f6516e98ce6bd51d0b366d26b9d0f5ca3d977616df013"
+    },
+    {
+      "qualified_name": "mercatura.wallet.recovery.WalletRecovery.step",
+      "signature": "(self)",
+      "parameters": [],
+      "returns": "RecoveryProgress",
+      "source": "sdk/python/src/mercatura/wallet/recovery.py",
+      "source_sha256": "5a3dfaecc1f29af4607f6516e98ce6bd51d0b366d26b9d0f5ca3d977616df013"
+    },
+    {
+      "qualified_name": "mercatura.transactions.independent.construct_standard",
+      "signature": "(network, inputs, recipients, *, change=None, change_position=None, locktime=0, resources=None)",
+      "parameters": [
+        {
+          "name": "network",
+          "type": "NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "inputs",
+          "type": "tuple[TransactionInput, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "recipients",
+          "type": "tuple[TransactionOutput, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "change",
+          "type": "WalletAddress | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "change_position",
+          "type": "int | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "locktime",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "resources",
+          "type": "TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "UnsignedStandardTransaction",
+      "source": "sdk/python/src/mercatura/transactions/independent.py",
+      "source_sha256": "80884ddbda22dea718d96cd81efe287822447b5fd4e00a4e77f0ad46a4a9d28b"
+    },
+    {
+      "qualified_name": "mercatura.wallet.psbt.prepare_psbt",
+      "signature": "(unsigned_raw, previous_transactions, *, public_keys=None)",
+      "parameters": [
+        {
+          "name": "unsigned_raw",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "previous_transactions",
+          "type": "tuple[bytes, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "public_keys",
+          "type": "tuple[bytes | None, ...] | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "StandardPSBT",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+    },
+    {
+      "qualified_name": "mercatura.wallet.backup.create_backup",
+      "signature": "(source, destination, password, *, native=None, journal=None, authorize=False, policy=None)",
+      "parameters": [
+        {
+          "name": "source",
+          "type": "EncryptedWallet | WalletDatabase",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "destination",
+          "type": "str | Path",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "password",
+          "type": "bytes | bytearray",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "native",
+          "type": "NativeLibrary | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "journal",
+          "type": "SubmissionJournal | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        },
+        {
+          "name": "policy",
+          "type": "BackupPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "BackupReceipt",
+      "source": "sdk/python/src/mercatura/wallet/backup.py",
+      "source_sha256": "40e44d76a948323a545182dd05b6e978f33286f04761b1780fd7f85c8b5f36de"
+    },
+    {
+      "qualified_name": "mercatura.wallet.backup.restore_backup",
+      "signature": "(source, destination_directory, password, network, *, native, authorize=False, policy=None)",
+      "parameters": [
+        {
+          "name": "source",
+          "type": "str | Path",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "destination_directory",
+          "type": "str | Path",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "password",
+          "type": "bytes | bytearray",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "native",
+          "type": "NativeLibrary",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        },
+        {
+          "name": "policy",
+          "type": "BackupPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "Path",
+      "source": "sdk/python/src/mercatura/wallet/backup.py",
+      "source_sha256": "40e44d76a948323a545182dd05b6e978f33286f04761b1780fd7f85c8b5f36de"
+    },
+    {
+      "qualified_name": "mercatura.wallet.backup.backup_freshness",
+      "signature": "(database)",
+      "parameters": [
+        {
+          "name": "database",
+          "type": "WalletDatabase",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "str",
+      "source": "sdk/python/src/mercatura/wallet/backup.py",
+      "source_sha256": "40e44d76a948323a545182dd05b6e978f33286f04761b1780fd7f85c8b5f36de"
+    },
+    {
+      "qualified_name": "mercatura.wallet.recovery.export_seed_record",
+      "signature": "(wallet, destination, *, account=0, authorize=False)",
+      "parameters": [
+        {
+          "name": "wallet",
+          "type": "EncryptedWallet",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "destination",
+          "type": "str | Path",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "account",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "Path",
+      "source": "sdk/python/src/mercatura/wallet/backup.py",
+      "source_sha256": "40e44d76a948323a545182dd05b6e978f33286f04761b1780fd7f85c8b5f36de"
+    },
+    {
+      "qualified_name": "mercatura.wallet.recovery.export_private_record",
+      "signature": "(wallet, key, destination, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "wallet",
+          "type": "EncryptedWallet",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "key",
+          "type": "PublicKeyRecord",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "destination",
+          "type": "str | Path",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "Path",
+      "source": "sdk/python/src/mercatura/wallet/backup.py",
+      "source_sha256": "40e44d76a948323a545182dd05b6e978f33286f04761b1780fd7f85c8b5f36de"
+    },
+    {
+      "qualified_name": "mercatura.wallet.recovery.restore_portable",
+      "signature": "(source, destination_directory, password, network, *, native, format, kind=<WalletKind.PRIVATE: 'PRIVATE'>, authorize=False)",
+      "parameters": [
+        {
+          "name": "source",
+          "type": "str | Path",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "destination_directory",
+          "type": "str | Path",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "password",
+          "type": "bytes | bytearray",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "native",
+          "type": "NativeLibrary",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "format",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "kind",
+          "type": "WalletKind",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "<WalletKind.PRIVATE: 'PRIVATE'>"
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "Path",
+      "source": "sdk/python/src/mercatura/wallet/backup.py",
+      "source_sha256": "40e44d76a948323a545182dd05b6e978f33286f04761b1780fd7f85c8b5f36de"
+    }
+  ],
+  "native_contract": "../implementation/sdk6/SDK6_CURRENT_ABI.json",
+  "error_reference": "ERROR_REFERENCE.json"
+}

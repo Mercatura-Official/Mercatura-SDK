@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "authoritative_source": "../../specifications/SDK_ERROR_CODES.json",
+  "source_sha256": "5ad02a422bfa48d67464811437653cae270c0abc0cabd7ab6c34c6881c0a8983",
+  "categories": {
+    "transport": {
+      "minimum": 1000,
+      "maximum": 1999,
+      "errors": {
+        "1001": "CONNECTION_FAILED",
+        "1002": "CONNECTION_TIMEOUT",
+        "1003": "RESPONSE_TIMEOUT",
+        "1004": "REQUEST_DEADLINE_EXCEEDED",
+        "1005": "CONNECTION_LOST",
+        "1006": "CLIENT_CLOSED",
+        "1007": "REQUEST_CANCELLED",
+        "1008": "POOL_ACQUISITION_TIMEOUT",
+        "1009": "TRANSPORT_UNAVAILABLE",
+        "1010": "AMBIGUOUS_EXECUTION"
+      }
+    },
+    "http_authentication": {
+      "minimum": 2000,
+      "maximum": 2999,
+      "errors": {
+        "2001": "HTTP_ERROR",
+        "2002": "AUTHENTICATION_FAILED",
+        "2003": "AUTHORIZATION_FAILED",
+        "2004": "CREDENTIALS_UNAVAILABLE",
+        "2005": "INVALID_COOKIE",
+        "2006": "INSECURE_CREDENTIAL_STORAGE",
+        "2007": "TLS_VALIDATION_FAILED",
+        "2008": "INSECURE_TRANSPORT",
+        "2009": "REDIRECT_REJECTED",
+        "2010": "CREDENTIAL_PROVIDER_FAILED"
+      }
+    },
+    "protocol": {
+      "minimum": 3000,
+      "maximum": 3999,
+      "errors": {
+        "3001": "INVALID_JSON",
+        "3002": "INVALID_JSONRPC_VERSION",
+        "3003": "INVALID_RPC_RESPONSE",
+        "3004": "RESPONSE_ID_MISMATCH",
+        "3005": "DUPLICATE_JSON_KEY",
+        "3006": "INVALID_RPC_ERROR",
+        "3007": "MISSING_BATCH_RESPONSE",
+        "3008": "DUPLICATE_RESPONSE_ID",
+        "3009": "UNEXPECTED_RESPONSE_ID",
+        "3010": "CORE_RPC_ERROR",
+        "3011": "INVALID_BATCH_RESPONSE",
+        "3012": "INVALID_RPC_REQUEST"
+      }
+    },
+    "validation": {
+      "minimum": 4000,
+      "maximum": 4999,
+      "errors": {
+        "4001": "INVALID_PARAMETER",
+        "4002": "MISSING_PARAMETER",
+        "4003": "UNEXPECTED_PARAMETER",
+        "4004": "INVALID_PARAMETER_TYPE",
+        "4005": "INVALID_RESPONSE_FIELD",
+        "4006": "MISSING_RESPONSE_FIELD",
+        "4007": "INVALID_AMOUNT",
+        "4008": "AMOUNT_OUT_OF_RANGE",
+        "4009": "PRECISION_LOSS",
+        "4010": "ARITHMETIC_OVERFLOW",
+        "4011": "INVALID_FEE_RATE",
+        "4012": "INVALID_ADDRESS",
+        "4013": "INVALID_HASH",
+        "4014": "INVALID_TRANSACTION",
+        "4015": "INVALID_PSBT",
+        "4016": "INVALID_BLOCK_HEIGHT",
+        "4017": "INVALID_WALLET_NAME",
+        "4018": "INVALID_ENCODING",
+        "4019": "INVALID_OUTPOINT",
+        "4020": "INVALID_CONFIGURATION"
+      }
+    },
+    "compatibility": {
+      "minimum": 5000,
+      "maximum": 5999,
+      "errors": {
+        "5001": "NETWORK_MISMATCH",
+        "5002": "GENESIS_MISMATCH",
+        "5003": "UNSUPPORTED_CORE_VERSION",
+        "5004": "CAPABILITY_UNAVAILABLE",
+        "5005": "UNSUPPORTED_RPC_METHOD",
+        "5006": "UNSUPPORTED_SCHEMA_VERSION",
+        "5007": "NATIVE_ABI_MISMATCH",
+        "5008": "FEATURE_NOT_ACTIVE",
+        "5009": "UNQUALIFIED_COMPATIBILITY",
+        "5010": "NETWORK_CONFIGURATION_MISMATCH"
+      }
+    },
+    "wallet_recovery": {
+      "minimum": 6000,
+      "maximum": 6999,
+      "errors": {
+        "6001": "WALLET_REQUIRED",
+        "6002": "WALLET_NOT_FOUND",
+        "6003": "WALLET_NOT_LOADED",
+        "6004": "WALLET_LOCKED",
+        "6005": "WALLET_NOT_SYNCHRONIZED",
+        "6006": "RECOVERY_INCOMPLETE",
+        "6007": "ACCOUNTING_INCOMPLETE",
+        "6008": "INVALID_RECOVERY_RECORD",
+        "6009": "RECOVERY_AUTHENTICATION_FAILED",
+        "6010": "RECOVERY_NETWORK_MISMATCH",
+        "6011": "RECOVERY_RECORD_CONFLICT",
+        "6012": "RECOVERY_RANGE_EXCEEDED",
+        "6013": "ISSUANCE_RECONCILIATION_REQUIRED",
+        "6014": "WALLET_CAPABILITY_UNAVAILABLE",
+        "6015": "BACKUP_FAILED",
+        "6016": "RECOVERY_HISTORY_UNAVAILABLE"
+      }
+    },
+    "cryptography": {
+      "minimum": 7000,
+      "maximum": 7999,
+      "errors": {
+        "7001": "NATIVE_LIBRARY_UNAVAILABLE",
+        "7002": "SECURE_RANDOMNESS_UNAVAILABLE",
+        "7003": "KEY_GENERATION_FAILED",
+        "7004": "KEY_DERIVATION_FAILED",
+        "7005": "INVALID_PUBLIC_KEY",
+        "7006": "INVALID_PRIVATE_KEY",
+        "7007": "INVALID_SIGNATURE",
+        "7008": "SIGNING_FAILED",
+        "7009": "SIGNATURE_VERIFICATION_FAILED",
+        "7010": "KEY_COMMITMENT_MISMATCH",
+        "7011": "AUTHORIZATION_DIGEST_FAILED",
+        "7012": "UNSUPPORTED_WITNESS_VERSION",
+        "7013": "INVALID_GROUP_MANIFEST",
+        "7014": "INVALID_GROUP_REFERENCE",
+        "7015": "INCOMPLETE_AUTHORIZATION",
+        "7016": "CRYPTOGRAPHIC_OPERATION_FAILED"
+      }
+    },
+    "financial_safety": {
+      "minimum": 8000,
+      "maximum": 8999,
+      "errors": {
+        "8001": "AMBIGUOUS_BROADCAST",
+        "8002": "FEE_LIMIT_EXCEEDED",
+        "8003": "INSUFFICIENT_FUNDS",
+        "8004": "MISSING_PREVOUT",
+        "8005": "DUPLICATE_INPUT",
+        "8006": "INVALID_TRANSACTION_BALANCE",
+        "8007": "SPENDING_LIMIT_EXCEEDED",
+        "8008": "RECONCILIATION_REQUIRED",
+        "8009": "DUPLICATE_OPERATION",
+        "8010": "CHAIN_NOT_SYNCHRONIZED",
+        "8011": "FINANCIAL_READINESS_FAILED",
+        "8012": "TRANSACTION_NOT_FULLY_SIGNED",
+        "8013": "TRANSACTION_POLICY_REJECTED",
+        "8014": "OPERATION_JOURNAL_FAILED",
+        "8015": "CONFIRMATION_REQUIREMENT_NOT_MET",
+        "8016": "REORGANIZATION_DETECTED",
+        "8017": "AMBIGUOUS_PAYMENT",
+        "8018": "OPERATION_ID_CONFLICT"
+      }
+    },
+    "resource_internal": {
+      "minimum": 9000,
+      "maximum": 9999,
+      "errors": {
+        "9001": "REQUEST_SIZE_LIMIT_EXCEEDED",
+        "9002": "RESPONSE_SIZE_LIMIT_EXCEEDED",
+        "9003": "JSON_DEPTH_LIMIT_EXCEEDED",
+        "9004": "NUMERIC_TOKEN_LIMIT_EXCEEDED",
+        "9005": "BATCH_LIMIT_EXCEEDED",
+        "9006": "QUEUE_LIMIT_EXCEEDED",
+        "9007": "MEMORY_ALLOCATION_FAILED",
+        "9008": "RESOURCE_LIMIT_EXCEEDED",
+        "9009": "INTERNAL_ERROR",
+        "9010": "UNIMPLEMENTED_FEATURE",
+        "9011": "STORAGE_ERROR",
+        "9012": "DEPENDENCY_UNAVAILABLE"
+      }
+    }
+  },
+  "retired_codes": []
+}

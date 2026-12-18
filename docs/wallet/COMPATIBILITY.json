@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "stable_target": "1.0.0_NOT_RELEASED",
+  "python_required": ">=3.10",
+  "python_measured": "CPython3.10",
+  "native": {
+    "name": "libmercatura",
+    "abi": 65536,
+    "version": "1.0.0-dev",
+    "optional_for_rpc": true,
+    "current_capabilities": 511,
+    "current_exports": 47,
+    "qualified_platform": "Linux x86-64 GCC11.4 glibc2.35",
+    "unqualified_platforms": [
+      "Windows native wallet",
+      "macOS native wallet",
+      "ARM64 native wallet"
+    ],
+    "artifacts": "../implementation/sdk6/SDK6_RECOVERY_NATIVE_ARTIFACTS.json"
+  },
+  "core": {
+    "version": "1.0.4",
+    "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+    "mutation": "UNCHANGED",
+    "role": "Public blockchain data/broadcast; independent private custody/signing never delegated",
+    "live_network": "regtest synthetic funds only",
+    "network_profiles": "mainnet/testnet/signet/regtest address/derivation parity; not live financial qualification on public networks"
+  },
+  "authorization": {
+    "independent_inputs": "Standard PQ ML-DSA-65 witness-v2",
+    "recipients": [
+      "Standard PQ",
+      "Supported MercaWeave witness-v3"
+    ],
+    "independent_grouped_wallets": "SDK7_NOT_IMPLEMENTED",
+    "portable_seed_bytes": 144,
+    "portable_key_bytes": 160,
+    "full_backup": "MCA6BKP1_authenticated_bounded_SQLite_and_journal",
+    "wallet_schema": 14
+  },
+  "money": {
+    "ticker": "MCA",
+    "base_units_per_coin": 100,
+    "precision": 2
+  },
+  "maturity": {
+    "consensus_next_candidate_confirmations": 100,
+    "wallet_selection_confirmations": 101,
+    "change_policy": "Deferred separate Core review and mandatory joint compatibility audit"
+  },
+  "exchange_settlement": {
+    "default_confirmations": 24,
+    "scope": "SDK4 application policy, not consensus or independent-wallet maturity"
+  },
+  "maintenance_register": "../implementation/sdk5/SDK5_MAINTENANCE_REGISTER.json",
+  "restrictions": [
+    "Restricted local build/artifact inventories; source distribution separately qualified; no public stable release",
+    "Configured Core trust and internal history/mempool limits remain; no unrestricted production scalability",
+    "External freshness and financial reconciliation required for restoration; one active restored copy",
+    "No independent cryptographic certification or futureSDK7 workflow claim"
+  ]
+}

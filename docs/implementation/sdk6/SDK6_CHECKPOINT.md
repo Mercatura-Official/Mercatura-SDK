@@ -1,5 +1,33 @@
 # Current SDK6 continuation checkpoint
 
+SDK6.1-16 qualified; this SDK6.16 commit becomes accepted after authoritative push.
+Accepted after sync SDK6=91%, overall60.92%. Nine tailored MercaWeave guides,86 typed
+API entries, structured error/compatibility inventory,59 links/snippet syntaxPASS.
+Three executable safe examples plus1 full native/modeled payment helper contract
+passed in source and same fresh installed84-entry wheel. Runtime unchanged at15;
+142 source/installed, native17/17/13 and actual103-block full recovery reused.
+NEXT SDK6.17: establish A-S integrated checklist; full relevant source/fresh installed
+regressions with coverage, generated property/boundary/readiness/security/native
+interoperability, complete actual independent payment workflow against owned Core.
+Use active recovery-v3 wallet/journal (paths and details in previous checkpoint),
+original source/copies inactive. Reuse103-block synthetic fixture, no101-block mining.
+Suggested actual integration: public example preview/sign/broadcast two separate
+StandardPQ/MercaWeave recipients; watch observation, restored/native signing,
+ambiguous-response reconciliation and one new synthetic confirmation/reorg block.
+Keep original12/13 confirmed and immutable; never recreate or resubmit. No native
+code changed since834241b, so reuse current exact47-export/11-artifact/sanitizer
+qualification if hashes unchanged. Run complete3840 historical suite at17 and18,
+110hashes/snapshots139/215/410/Core integrity; no million-record benchmarks.
+After17commit/push proceed18all18trace/API/license/security/package/docs/deferred,
+current implementation inventory/final report and clean self-hosted synchronization.
+Stop for owner acceptance at18; do not beginSDK7. Four inherited issues and restricted
+Setuptools/public-distribution/platform/audit controls remain. No new dependency/Core
+edits/releases/tags/GitHub. All current jobs complete, owned Core nodeSTOPPED.
+
+## Previous checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 SDK6.1-15 qualified; this SDK6.15 commit becomes accepted after authoritative push.
 Accepted after sync: SDK6=87%, overall60.44%.142 source/142 fresh installed/84 entriesPASS.
 Native foundation834241b: Debug17/Release17/SAN13(leaks enabled), PythonSAN6,47 exports,

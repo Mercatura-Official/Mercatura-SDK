@@ -1,11 +1,11 @@
 {
-  "status": "SDK6_15_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_accepted_subphase": "SDK6.15_AFTER_PUSH",
-  "accepted_sdk6_percent": 87,
-  "revised_overall_sdk_percent": 60.44,
-  "current_subphase": "SDK6.16",
-  "qualification": "SDK6_15_QUALIFICATION.json",
-  "next": "Documentation16, integration17, final18; stop for owner acceptance beforeSDK7. Use recovered-v3 fixture for financial work; source clones inactive.",
+  "status": "SDK6_16_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_accepted_subphase": "SDK6.16_AFTER_PUSH",
+  "accepted_sdk6_percent": 91,
+  "revised_overall_sdk_percent": 60.92,
+  "current_subphase": "SDK6.17",
+  "qualification": "SDK6_16_QUALIFICATION.json",
+  "next": "Integrated17 A-S/source/fresh-wheel/native/property/live/security/historical; final18 audit and owner stop. NoSDK7.",
   "jobs": [],
   "owned_core_node": "STOPPED",
   "native_install": "build/sdk6-recovery-install"

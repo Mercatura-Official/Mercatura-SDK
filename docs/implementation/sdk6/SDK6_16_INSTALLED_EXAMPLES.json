@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "mode": "fresh_installed_wheel",
+  "example_programs": 3,
+  "full_payment_helper_contract": 1,
+  "results": [
+    {
+      "name": "python_independent_wallet.py",
+      "result": {
+        "network": "regtest",
+        "watch_only": true,
+        "restored_phase": "RECONCILIATION_REQUIRED",
+        "financial_operations": 0
+      }
+    },
+    {
+      "name": "python_independent_offline.py",
+      "result": {
+        "network": "regtest",
+        "offline": true,
+        "repeated_outputs": 2,
+        "fee_units": 20,
+        "serialized_bytes": 5407,
+        "broadcast": false,
+        "synthetic_previous_output": true
+      }
+    },
+    {
+      "name": "python_independent_payment.py",
+      "result": {
+        "mode": "API-contract-only",
+        "financial_operations": 0,
+        "required": "explicit funded wallet/provider/change/recipients/limits/authorization"
+      }
+    }
+  ],
+  "scope": "Synthetic/no financial execution CLIs; full helper uses real native signatures and modeled Core transport, not live integration",
+  "example_sha256": {
+    "python_independent_wallet.py": "2294bc769a4252620610f6bd86d7e8468d60fe17c81265a56fc28a8b2161b5f9",
+    "python_independent_offline.py": "31e78a5fe90b6c47e979dacf6a808fa8e6a2d089eeeed9bc5edafdfa0bcfae25",
+    "python_independent_payment.py": "5648c879733cebb10ddeab56004b608bbb837eeb56c77abe970861522f22c2b6"
+  },
+  "seconds": 3.607
+}

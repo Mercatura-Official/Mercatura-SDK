@@ -436,33 +436,38 @@
           "status": "ACCEPTED",
           "evidence": "SDK6_15_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "d646b61b08b3fdf2e8b92d8efa77c333911e3e52"
     },
     {
       "id": "SDK6.16",
       "title": "Developer documentation",
       "weight": 4,
-      "status": "IN_PROGRESS",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.16.1",
           "requirement": "Tested accessible Markdown quickstart/lifecycle/encryption/addresses/reception/balances/selection/construction/signing/broadcast",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_16_QUALIFICATION.json"
         },
         {
           "id": "SDK6.16.2",
           "requirement": "Watch-only/offline PSBT/backup/provider/errors/security guides",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_16_QUALIFICATION.json"
         },
         {
           "id": "SDK6.16.3",
           "requirement": "Machine-readable typed API/error inventory and version compatibility; required vs optional config",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_16_QUALIFICATION.json"
         },
         {
           "id": "SDK6.16.4",
           "requirement": "Role-specific StandardPQ/MercaWeave grouping/size/fee/congestion/key/recovery/SDK7 limits",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_16_QUALIFICATION.json"
         }
       ]
     },
@@ -470,7 +475,7 @@
       "id": "SDK6.17",
       "title": "Integrated wallet qualification",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "requirements": [
         {
           "id": "SDK6.17.1",
@@ -513,8 +518,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 87,
-  "revised_overall_sdk_percent": 60.44,
+  "accepted_sdk6_percent": 91,
+  "revised_overall_sdk_percent": 60.92,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.16",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "integration_guides": [
+    "ADDRESSES.md",
+    "API_REFERENCE.md",
+    "BACKUP_RECOVERY.md",
+    "COIN_SELECTION.md",
+    "ENCRYPTED_CUSTODY.md",
+    "FEES_AND_CHANGE.md",
+    "LIFECYCLE_ADDRESSES.md",
+    "OFFLINE_PSBT.md",
+    "PAYMENTS.md",
+    "PROVIDERS.md",
+    "PROVIDERS_BALANCES.md",
+    "README.md",
+    "SECURITY_ERRORS.md",
+    "SIGNING.md",
+    "STORAGE.md",
+    "SUBMISSION_RECOVERY.md",
+    "SYNCHRONIZATION.md",
+    "TRANSACTION_CONTAINERS.md"
+  ],
+  "role_specific_mercaweave_guides": 9,
+  "reviewed_typed_api_entries": 86,
+  "validated_markdown_links": 59,
+  "structured_errors": "docs/wallet/ERROR_REFERENCE.json; exact frozen registry source hash retained; current8007 authorization-gate usage explicitly distinguished from registry symbol",
+  "compatibility": "docs/wallet/COMPATIBILITY.json",
+  "source_examples": "SDK6_16_SOURCE_EXAMPLES.json",
+  "installed_examples": "SDK6_16_INSTALLED_EXAMPLES.json",
+  "example_scope": "3 safe standalone executable examples plus1 complete payment-helper contract in each source/unchanged fresh installed84-entry wheel. Real native offline signatures; modeled Core submission explicitly not live qualification.",
+  "covered": [
+    "Lifecycle/private/watch/offline/Core roles, explicit network/genesis and native loading, installation/compatibility",
+    "Encryption/lock/autolock/imported keys/durable addresses, recovery/ownership/index guarantees",
+    "Public provider/Core setup, synchronization/balances/maturity/trust/privacy and bounded monitoring",
+    "Input selection/reservation, repeated outputs/construction/change/exact fees/native signing/broadcast",
+    "Watch/offline PSBT and current proprietary fields, backup/portable restoration/reorg/crash reconciliation",
+    "Structured errors/operational suspension/security/build/platform/production limits",
+    "Required vs optional configuration, typed machine API/error inventory and nine tailored MercaWeave explanations"
+  ],
+  "regression_reuse": "Runtime bytes unchanged from SDK6.15;142 source/installed plus native17/17/13 and live103-block qualification retained. No redundant package build, mining or capacity benchmark.",
+  "baseline": "PASS frozen110/snapshots139/215/410/pinned Core source and binaries",
+  "open_findings": "Four inherited maintenance/restricted-build items preserved. SDK6-RECOVERY-001 remains resolved. No SDK7.",
+  "logs_sha256": {
+    "/tmp/sdk6-16-docs.log": "1c35098c858964509f0c4c7963034eaaf814d309270e9c369f801a4a201b6237",
+    "/tmp/sdk6-16-source-examples.log": "28127781f8f54f2ddc5b525c8b6fad9ce3268ee5a26b9597c5234067dd02fb7e",
+    "/tmp/sdk6-16-installed-examples.log": "8ff9e01ecaa4ae3e47a87208177028425d7cfeb29a04d9177938e6695a530805",
+    "/tmp/sdk6-16-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5"
+  }
+}

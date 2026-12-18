@@ -45,22 +45,25 @@
       "id": "SDK6.2",
       "title": "Wallet types and lifecycle",
       "weight": 4,
-      "status": "IN_PROGRESS",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK6.2.1",
           "requirement": "PRIVATE/WATCH_ONLY/OFFLINE_SIGNER/RPC_BACKED identities and network binding",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_2_QUALIFICATION.json"
         },
         {
           "id": "SDK6.2.2",
           "requirement": "Create open close readiness/capabilities and native cleanup",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_2_QUALIFICATION.json"
         },
         {
           "id": "SDK6.2.3",
           "requirement": "Prevent cross-wallet/network operations and watch-only signing",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_2_QUALIFICATION.json"
         }
       ]
     },

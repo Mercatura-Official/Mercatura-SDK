@@ -65,3 +65,70 @@ class IndependentLifecycleTests(unittest.TestCase):
         with self.assertRaises(ValidationError):WalletSession.create('PRIVATE',network)
         with self.assertRaises(CompatibilityError):WalletSession.create(WalletKind.PRIVATE,network)
         with self.assertRaises(ValidationError):WalletSession.create(WalletKind.WATCH_ONLY,network,require_lock=True)
+
+
+class WalletIdentityPersistenceTests(unittest.TestCase):
+    def test_create_reopen_roles_and_no_plaintext_private_record(self):
+        import tempfile
+        from pathlib import Path
+        from mercatura.wallet.independent_store import WalletDatabase
+        from mercatura.crypto import NativeLibrary
+        native=NativeLibrary(os.environ['SDK5_NATIVE_LIBRARY'])
+        with tempfile.TemporaryDirectory() as directory:
+            for kind in WalletKind:
+                with WalletSession.create(kind,network_parameters('regtest'),native=native if kind in (WalletKind.PRIVATE,WalletKind.OFFLINE_SIGNER) else None) as session:
+                    path=Path(directory)/(kind.value+'.sqlite');identity=session.identity
+                    with WalletDatabase(path,identity=identity) as db:self.assertEqual(db.identity,identity)
+                    with WalletDatabase(path) as db,db.open_session(identity,identity.network) as reopened:
+                        self.assertEqual(reopened.identity,identity)
+                        self.assertFalse(reopened.readiness.private_key_loaded)
+                        self.assertFalse(reopened.readiness.financial_ready)
+                    self.assertEqual(path.stat().st_mode & 0o777,0o600)
+                    with self.assertRaises(Exception):WalletDatabase(path,identity=identity)
+
+    def test_substitution_corrupt_and_future_schema_fail_closed(self):
+        import tempfile,sqlite3
+        from pathlib import Path
+        from mercatura.wallet.independent_store import WalletDatabase
+        from mercatura.errors import WalletError
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'wallet.sqlite'
+            with WalletSession.create(WalletKind.WATCH_ONLY,network_parameters('regtest')) as session:
+                identity=session.identity
+                with WalletDatabase(path,identity=identity) as db:
+                    other=WalletIdentity(str(uuid.uuid4()),identity.kind,identity.network)
+                    with self.assertRaises(WalletError):db.open_session(other,identity.network)
+                    with self.assertRaises(WalletError):db.open_session(identity,network_parameters('testnet'))
+                raw=sqlite3.connect(path)
+                with self.assertRaises(sqlite3.IntegrityError):raw.execute('UPDATE wallet_identity SET id=?',(str(uuid.uuid4()),))
+                raw.rollback();raw.execute('PRAGMA user_version=2');raw.commit();raw.close()
+                with self.assertRaises(CompatibilityError):WalletDatabase(path)
+
+    def test_symlink_rejected_and_public_import_needs_no_native(self):
+        import tempfile,subprocess,sys
+        from pathlib import Path
+        from mercatura.wallet.independent_store import WalletDatabase
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'wallet.sqlite';path.symlink_to(Path(directory)/'elsewhere')
+            with self.assertRaises(ValidationError):WalletDatabase(path)
+        script="import ctypes,sys;sys.addaudithook(lambda event,args: (_ for _ in ()).throw(RuntimeError('unexpected native load')) if event=='ctypes.dlopen' else None);import mercatura.wallet.independent_store,mercatura.rpc"
+        subprocess.run([sys.executable,'-c',script],check=True,capture_output=True)
+
+    def test_process_restart_and_initialization_failure_preserves_file(self):
+        import tempfile,subprocess,sys
+        from pathlib import Path
+        from unittest.mock import patch
+        from mercatura.wallet.independent_store import WalletDatabase
+        from mercatura.errors import ResourceError
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'wallet.sqlite'
+            with WalletSession.create(WalletKind.WATCH_ONLY,network_parameters('regtest')) as session:
+                identity=session.identity
+                with WalletDatabase(path,identity=identity):pass
+                script="from mercatura.wallet.independent_store import WalletDatabase;import sys;w=WalletDatabase(sys.argv[1]);assert w.identity.wallet_id==sys.argv[2];w.close()"
+                subprocess.run([sys.executable,'-c',script,str(path),identity.wallet_id],check=True,capture_output=True)
+                failed=Path(directory)/'failed.sqlite'
+                with patch('mercatura.wallet.independent_store.os.fsync',side_effect=OSError('injected')):
+                    with self.assertRaises(ResourceError):WalletDatabase(failed,identity=identity)
+                self.assertTrue(failed.exists())
+                with self.assertRaises(CompatibilityError):WalletDatabase(failed)

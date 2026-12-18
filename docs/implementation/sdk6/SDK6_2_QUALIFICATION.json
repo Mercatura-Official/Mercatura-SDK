@@ -1,0 +1,33 @@
+{
+  "subphase": "SDK6.2",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "scope": "Wallet identity/session lifecycle and public persistence; encrypted custody and financial workflows retain later gates",
+  "accumulated_source_tests": 295,
+  "accumulated_seconds": 161.023,
+  "subsequent_focused_tests": 10,
+  "focused_reason": "Additional database record bounds, descriptor cleanup and real subprocess reopen test; adjacent legacy runtime unchanged",
+  "fresh_installed_tests": 19,
+  "wheel_files": 56,
+  "runtime_dependencies": [],
+  "qualified": [
+    "Four explicit wallet roles; reuse existing WalletClient for Core-backed execution",
+    "UUID/full network/root binding; wrong wallet/network/native root rejected",
+    "Native ownership transfer, cleanup, concurrent idempotent close, failed-open ownership retained",
+    "Durable immutable public identity create/locked reopen with exact schema/application/version checks",
+    "No overwrite or implicit empty-file reinitialization; secure file paths/permissions; initialization-failure evidence retained",
+    "No native requirement for public/Core-backed roles; no unintended watch-only signing authority",
+    "Capabilities/readiness truthful and financial operations fail closed"
+  ],
+  "remaining_later_phases": [
+    "Full encrypted private persistence/lock/unlock in6.5/6.6",
+    "Key/address issuance and financial readiness in later numbered subphases"
+  ],
+  "security_findings": "No known blocking HIGH/CRITICAL/UNKNOWN; inherited buildMEDIUM and Core policy/history restrictions retained",
+  "input_sha256": {
+    "sdk/python/src/mercatura/wallet/independent.py": "a5c2075ec785470533d5b96b15275d92e38cafcaeff8c195d02b51eea9115e75",
+    "sdk/python/src/mercatura/wallet/independent_store.py": "bb08a85b7b9ee0973f42c13183a3dc9f924c7f7a1f21fd47f67f2b3820623757",
+    "sdk/python/tests/test_independent_lifecycle.py": "cdc9a4c07a570a0c62705f84709bea83f4f0b19b30426476745bd43b7e81626a"
+  },
+  "wheel_evidence": "SDK6_2_WHEEL_QUALIFICATION.json",
+  "upstream_benchmarks_repeated": false
+}

@@ -21,7 +21,7 @@ from .checkpoint_integrity import record as record_cursor_integrity
 from .independent import WalletIdentity,WalletKind,WalletSession
 
 APPLICATION_ID=0x4d435750
-SCHEMA_VERSION=13
+SCHEMA_VERSION=14
 SCHEMA=(
     'CREATE TABLE wallet_identity (singleton INTEGER PRIMARY KEY CHECK(singleton=1),id TEXT NOT NULL UNIQUE CHECK(length(id)=36),payload TEXT NOT NULL CHECK(length(payload)<=4096))',
     "CREATE TRIGGER immutable_identity_update BEFORE UPDATE ON wallet_identity BEGIN SELECT RAISE(ABORT,'immutable wallet identity'); END",
@@ -75,6 +75,8 @@ SCHEMA_V11=SCHEMA
 SCHEMA=SCHEMA+PSBT_SCHEMA_V12
 SCHEMA_V12=SCHEMA
 SCHEMA=SCHEMA+SUBMISSION_SCHEMA
+SCHEMA_V13=SCHEMA
+SCHEMA=SCHEMA+("CREATE INDEX pending_recovery_checkpoint ON wallet_checkpoints(name) WHERE complete=0",)
 
 
 
@@ -169,8 +171,8 @@ class WalletDatabase:
                     db.execute("INSERT INTO wallet_checkpoints VALUES('__sdk6_bootstrap',?,1,0)",(bootstrap,))
                     db.execute('INSERT INTO wallet_identity VALUES(1,?,?)',(identity.wallet_id,_encode(identity)))
                     db.execute('PRAGMA application_id='+str(APPLICATION_ID));db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
-                elif version in (1,2,3,4,5,6,7,8,9,10,11,12) and application==APPLICATION_ID:
-                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3,4:SCHEMA_V4,5:SCHEMA_V5,6:SCHEMA_V6,7:SCHEMA_V7,8:SCHEMA_V8,9:SCHEMA_V9,10:SCHEMA_V10,11:SCHEMA_V11,12:SCHEMA_V12}[version]
+                elif version in (1,2,3,4,5,6,7,8,9,10,11,12,13) and application==APPLICATION_ID:
+                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3,4:SCHEMA_V4,5:SCHEMA_V5,6:SCHEMA_V6,7:SCHEMA_V7,8:SCHEMA_V8,9:SCHEMA_V9,10:SCHEMA_V10,11:SCHEMA_V11,12:SCHEMA_V12,13:SCHEMA_V13}[version]
                     old=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 256"))
                     if old!={_schema_name(statement):statement for statement in expected}:raise CompatibilityError(5009)
                     self._space()
@@ -271,6 +273,9 @@ class WalletDatabase:
                 if row[0]=='READY':
                     if row[1]!=public_key or row[2]!=commitment:raise WalletError(6011)
                 else:db.execute("UPDATE wallet_keys SET state='READY',public_key=?,commitment=? WHERE operation=?",(public_key,commitment,operation))
+            if row is None or row[0]!='READY':
+                from .storage import WalletStateStore
+                WalletStateStore._audit(db,'KEY_PUBLIC_READY',dict(operation=operation),None)
 
     def key_page(self,*,after=0,limit=None):
         limit=self.storage_policy.page_size if limit is None else limit
@@ -341,6 +346,8 @@ class WalletDatabase:
                 return
             db.execute("UPDATE wallet_keys SET state='READY',public_key=?,commitment=? WHERE sequence=?",(public_key,commitment,row[0]))
             db.execute('INSERT INTO encrypted_imports VALUES(?,?)',(row[0],cipher))
+            from .storage import WalletStateStore
+            WalletStateStore._audit(db,'IMPORTED_KEY_READY',dict(operation=operation),None)
 
     def encrypted_import(self,sequence):
         if type(sequence) is not int or not 1<=sequence<=9223372036854775807:raise ValidationError(4001)

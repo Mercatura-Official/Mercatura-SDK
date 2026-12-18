@@ -74,7 +74,9 @@ class WalletSynchronizer:
             values=totals(db);state,height,anchor,revision=db.execute('SELECT state,height,block_hash,revision FROM wallet_sync WHERE singleton=1').fetchone()
             unresolved=db.execute("SELECT 1 WHERE EXISTS(SELECT 1 FROM wallet_operations WHERE state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION','CONFLICTED')) OR EXISTS(SELECT 1 FROM wallet_signing_claims WHERE phase='STARTED')").fetchone()
         if state=='READY' and (bootstrap is None or bootstrap.get('done') is not True or cursor is None or cursor.get('height')!=height+1 or cursor.get('phase')!='inputs'):raise WalletError(6008)
-        ready=state=='READY' and unresolved is None
+        from .recovery_state import recovery_held
+        with self.database._atomic(write=False) as db:held=recovery_held(db)
+        ready=state=='READY' and unresolved is None and not held
         if ready:
             status=self.provider.status();ready=status.synchronized and status.height==height and status.block_hash==anchor
             with self.database._atomic(write=False) as db:

@@ -60,6 +60,8 @@ class KeyManager:
         identity=self._database.identity;self._session.require_context(identity,identity.network)
 
     def derive(self,operation,*,account=0,branch=0):
+        from .recovery_state import require_issuance
+        with self._database._atomic(write=False) as db:require_issuance(db)
         operation_id(operation);coordinate(account);coordinate(branch,1);self._context()
         with self._session._private_material() as master:
             self._database.reserve_key(operation,account,branch)

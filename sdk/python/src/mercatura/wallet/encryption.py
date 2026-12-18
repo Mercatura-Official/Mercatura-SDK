@@ -119,8 +119,16 @@ class EncryptedWallet:
     def import_child_seed(self,operation,seed,*,authorize=False):
         operation_id(operation)
         if authorize is not True:raise FinancialSafetyError(8011)
-        with self._custody() as key,self._native.master_seed(seed,require_lock=self._require_lock) as child:
-            secret,public=child.keypair()
+        with self._native.master_seed(seed,require_lock=self._require_lock) as child:
+            return self.import_native_child(operation,child,authorize=True)
+
+    def import_native_child(self,operation,child,*,authorize=False):
+        from mercatura.crypto import MasterSeed
+        operation_id(operation)
+        if authorize is not True:raise FinancialSafetyError(8011)
+        if type(child) is not MasterSeed or child._owner is not self._native:raise ValidationError(4001)
+        with self._custody() as key:
+            secret,public=child.keypair(require_lock=self._require_lock)
             with secret,public:data=public.export();commitment=public.standard_commitment().hex()
             self._db.reserve_import(operation,self._generation)
             record=PublicKeyRecord(*self._db.key_record(operation))

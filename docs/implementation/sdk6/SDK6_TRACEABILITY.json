@@ -403,33 +403,38 @@
           "status": "ACCEPTED",
           "evidence": "SDK6_14_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "d716f270b411607f554ec5fa0fb67936614c15d5"
     },
     {
       "id": "SDK6.15",
       "title": "Backup restoration and rescanning",
       "weight": 7,
-      "status": "IN_PROGRESS",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.15.1",
           "requirement": "Encrypted full wallet, master/imported/watch-only backup and authenticated formats",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_15_QUALIFICATION.json"
         },
         {
           "id": "SDK6.15.2",
           "requirement": "Exact Core pqseed/pqkey interoperability and safe files/new destinations",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_15_QUALIFICATION.json"
         },
         {
           "id": "SDK6.15.3",
           "requirement": "Restore issuance/derivation metadata; bounded resumable rescan/readiness",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_15_QUALIFICATION.json"
         },
         {
           "id": "SDK6.15.4",
           "requirement": "Seed-only limitations; no complete recovery claims until discovery complete; SDK7 recovery boundary",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_15_QUALIFICATION.json"
         }
       ]
     },
@@ -437,7 +442,7 @@
       "id": "SDK6.16",
       "title": "Developer documentation",
       "weight": 4,
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "requirements": [
         {
           "id": "SDK6.16.1",
@@ -508,8 +513,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 80,
-  "revised_overall_sdk_percent": 59.6,
+  "accepted_sdk6_percent": 87,
+  "revised_overall_sdk_percent": 60.44,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

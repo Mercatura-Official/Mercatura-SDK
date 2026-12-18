@@ -40,6 +40,21 @@
       "status": "RESOLVED_PRIVATE_ARGON2_AND_SODIUM_NAMESPACES",
       "details": "Compiler-only per-dependency namespaces preserve upstream bytes; static definition audit,43-only shared ABI and host sodium independence pass.",
       "evidence": "SDK6_WALLET_DEPENDENCY_MANIFEST.json; SDK6_ENCRYPTION_NATIVE_ARTIFACTS.json"
+    },
+    {
+      "id": "SDK6-RECOVERY-001",
+      "classification": "HIGH_DEVELOPMENT_CORRECTNESS",
+      "status": "RESOLVED_QUALIFIED_BEFORE_SUBPHASE_ACCEPTANCE",
+      "cause": "Unaccepted full restore initially reset existing-address dirty flags without rewinding saved chain cursor, allowing a false historical completion claim",
+      "impact": "Recovery/accounting completeness could be overstated; no accepted SDK6.15 functionality or actual financial mutation used this draft",
+      "resolution": "Reuse qualified bounded rollback/anchor/output recovery, explicit complete historical replay, separate financial verification and final holds",
+      "evidence": [
+        "SDK6_15_QUALIFICATION.json",
+        "SDK6_15_LIVE_QUALIFICATION.json",
+        "test_wallet_backup.test_existing_complete_snapshot_recovery_replays_historical_blocks",
+        "test_wallet_backup.test_backup_from_detached_chain_keeps_uncertain_deposits_held"
+      ],
+      "preserved_invalidated_evidence": "SDK6_15_INITIAL_BACKUP_ONLY_EVIDENCE.json"
     }
   ]
 }

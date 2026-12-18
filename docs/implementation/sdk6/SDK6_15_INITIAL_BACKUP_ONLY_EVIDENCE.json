@@ -1,0 +1,32 @@
+{
+  "status": "PARTIAL_BACKUP_EVIDENCE_HISTORICAL_REPLAY_INVALIDATED",
+  "source_height": 103,
+  "recovery_steps": 9,
+  "balances": {
+    "confirmed": 7134690,
+    "unconfirmed": 0,
+    "immature": 237823412,
+    "unknown": 0,
+    "conflicted": 0,
+    "reserved": 0,
+    "available": 7134690,
+    "height": 103,
+    "block_hash": "7078eead8f5f5bec32ce620f22c68b1cf87c24d3620afd0502a92950225ee284",
+    "complete_at_anchor": true
+  },
+  "preserved_addresses": 4,
+  "preserved_signed_transactions": 2,
+  "permanent_ownership_and_submission_evidence": true,
+  "independent_external_fixture_evidence_sha256": "fa830111b6228ec12584f3b31712d37aec17bdff8f2a04ff74701f9ae1213628",
+  "indexed_pending_recovery_query": [
+    "SEARCH wallet_checkpoints USING INDEX pending_recovery_checkpoint (name>? AND name<?)"
+  ],
+  "blocks_mined": 0,
+  "transactions_broadcast": 0,
+  "signatures_generated": 0,
+  "core_wallets_created": 0,
+  "seconds": 6.755,
+  "restored_directory": "/tmp/mercatura-sdk6-wallet-live-k6zy1slf/sdk6-15-full-restored",
+  "owned_node_state": "STOPPED",
+  "limitation": "Existing-address dirty flags did not rewind retained chain cursor; historical recovery claim invalidated before SDK6.15 acceptance. Preserve balance/evidence backup facts only."
+}

@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "scope": "Current bounded snapshot-to-journal scope/hash checks on actual restored live Core wallet evidence; no node required",
+  "seconds": 0.019
+}

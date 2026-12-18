@@ -1,5 +1,39 @@
 # Current SDK6 continuation checkpoint
 
+SDK6.1-15 qualified; this SDK6.15 commit becomes accepted after authoritative push.
+Accepted after sync: SDK6=87%, overall60.44%.142 source/142 fresh installed/84 entriesPASS.
+Native foundation834241b: Debug17/Release17/SAN13(leaks enabled), PythonSAN6,47 exports,
+11 native entries. Current install build/sdk6-recovery-install/capability511/ABI65536.
+Core seed144/key160 exact parity; salt32/private namespaces unchanged. Full/watch backup,
+portable recovery, actual interruption/failed migration, bounded key/history replay,
+external freshness/financial holds and offline custody readiness qualified. Schema14.
+Unaccepted rescan-cursor defect SDK6-RECOVERY-001 corrected/qualified: current actual
+103-block full replay via qualified rollback,854 bounded steps, exact balances and
+4 address/2 signed originals retained. Initial false history claim explicitly invalidated
+in SDK6_15_INITIAL_BACKUP_ONLY_EVIDENCE.json; don't reuse it for historical completeness.
+Owned Core fixture STOPPED, height103. Original12/13 remain CONFIRMED; never recreate,
+re-sign or resubmit. For further independent wallet live workflows use the recovered
+active candidate /tmp/mercatura-sdk6-wallet-live-k6zy1slf/sdk6-15-full-restored-v3/
+wallet.sqlite and journal.sqlite with synthetic backup password in qualification
+script; keep original independent.sqlite inactive/read-only for old evidence. Copies
+retain same wallet identity: NEVER run concurrent financial workers on source/copies.
+Do not rerun earlier8/9/11 unspent assumptions. No new mining at15. Ledger/backups and
+source/refreshed examples/evidence saved under owned fixture and docs/sdk6 records.
+NEXT SDK6.16 developer documentation: accessible standalone examples, exact typed API
+inventory/errors, creation/encryption/address/deposits/balances/provider/coin selection/
+construction/fees/signing/broadcast/watch/offline/backup/reorg/security and production
+limitations; role-specific MercaWeave explanations in every applicable guide. Reuse
+three current wallet guides and all qualified interfaces/evidence. No unrelated code.
+Then17 integrated native/source/wheel/property/live/financial/reorg/recovery gates and
+18 all18records/final3840/110/snapshots/Core/packaging/security/audit and ownerSTOP.
+Four inherited maintenance/restricted-build issues preserved. No Core/dependency changes,
+SDK7, GitHub, releases/tags/publication. Completed logs in/tmp/sdk6-15-*; no active node
+or capacity benchmark. Continue autonomously after synchronization.
+
+## Previous checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 SDK6.1-14 accepted/synchronizedd716f270b411607f554ec5fa0fb67936614c15d5.
 Accepted SDK6=80%, overall59.60%. SDK6.15 IN_PROGRESS, NOT ACCEPTED.
 This commit saves qualified native recovery foundation only. Read

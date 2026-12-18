@@ -47,6 +47,8 @@ class AddressManager:
         return record
 
     def allocate(self,operation,*,account=0,branch=0):
+        from .recovery_state import require_issuance
+        with self._db._atomic(write=False) as db:require_issuance(db)
         operation_id(operation)
         if self._wallet is None:raise WalletError(6014)
         with self._wallet._custody():
@@ -56,6 +58,8 @@ class AddressManager:
             return self._record(self._db.register_address(operation,address,key_sequence=key.sequence,origin='DERIVED',generation=self._wallet._generation,fresh_derivation=fresh))
 
     def allocate_imported(self,operation,key):
+        from .recovery_state import require_issuance
+        with self._db._atomic(write=False) as db:require_issuance(db)
         operation_id(operation)
         if self._wallet is None or type(key) is not PublicKeyRecord or key.origin!='IMPORTED':raise WalletError(6014)
         with self._wallet._custody(),self._wallet.imported_seed(key) as seed:
@@ -66,6 +70,8 @@ class AddressManager:
             return self._record(self._db.register_address(operation,address,key_sequence=key.sequence,origin='IMPORTED',generation=self._wallet._generation))
 
     def watch(self,operation,address,*,authorize=False):
+        from .recovery_state import require_issuance
+        with self._db._atomic(write=False) as db:require_issuance(db)
         operation_id(operation)
         if authorize is not True:raise FinancialSafetyError(8011)
         if self._wallet is not None:raise WalletError(6014)

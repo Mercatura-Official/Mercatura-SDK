@@ -34,6 +34,8 @@ class WalletSigningStore:
         operation_id(operation);envelope=approval_envelope(self.database,raw,request);payload=_json(request,1048576)
         if len(raw)>self.database.storage_policy.maximum_transaction_bytes:raise ValidationError(4001)
         with self.database._atomic() as db:
+            from .recovery_state import require_issuance
+            require_issuance(db)
             if db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()!=(generation,):raise WalletError(6004)
             op=self.store._operation(db.execute('SELECT '+_OPERATION_COLUMNS+' FROM wallet_operations WHERE operation=?',(operation,)).fetchone())
             if op is None or op.approval.get('intent')!=envelope:raise WalletError(6011)
@@ -48,6 +50,8 @@ class WalletSigningStore:
     def complete_reservation(self,operation,*,claim,generation):
         operation_id(operation)
         with self.database._atomic() as db:
+            from .recovery_state import require_issuance
+            require_issuance(db)
             if db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()!=(generation,):raise WalletError(6004)
             op=self.store._operation(db.execute('SELECT '+_OPERATION_COLUMNS+' FROM wallet_operations WHERE operation=?',(operation,)).fetchone())
             if op is None or op.claim is None or op.claim!=claim or op.state not in ('RESERVED','CONSTRUCTED') or db.execute('SELECT 1 FROM wallet_constructions WHERE operation_sequence=?',(op.sequence,)).fetchone() is None:raise WalletError(6011)
@@ -71,6 +75,8 @@ class WalletSigningStore:
         envelope=approval_envelope(self.database,construction.raw,construction.request)
         owner=str(uuid.uuid4())
         with self.database._atomic() as db:
+            from .recovery_state import require_issuance
+            require_issuance(db)
             if db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()!=(generation,):raise WalletError(6004)
             op=self.store._operation(db.execute('SELECT '+_OPERATION_COLUMNS+' FROM wallet_operations WHERE operation=?',(construction.operation,)).fetchone())
             if op is None or op.claim is None or op.claim!=construction.claim or op.version!=construction.operation_version or op.state!='CONSTRUCTED':raise WalletError(6011)

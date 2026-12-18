@@ -71,6 +71,8 @@ class WalletPSBT:
 
     def approve(self,operation,psbt,recipients,*,change_indexes=(),limits,authorize=False):
         if authorize is not True:raise FinancialSafetyError(8007)
+        from .recovery_state import require_issuance
+        with self.database._atomic(write=False) as db:require_issuance(db)
         operation_id(operation);tx,spent,fee=self._verify_expected(psbt,recipients,change_indexes,limits)
         if self.wallet is not None:verify_psbt_signatures(psbt,self.wallet._native,self.database.identity.network)
         original=base64.b64decode(psbt.encode());approval=dict(identity=json.loads(_encode(self.database.identity)),recipients=[dict(address=item.address.text,units=item.amount.units) for item in recipients],change_indexes=list(change_indexes),maximum_fee=limits.maximum_fee.units,maximum_rate=[limits.maximum_rate.numerator,limits.maximum_rate.denominator],fee=fee.units)
@@ -120,6 +122,8 @@ class WalletPSBT:
         if self.wallet is None:raise WalletError(6014)
         if type(allow_partial) is not bool:raise ValidationError(4001)
         with self.wallet._custody():
+            from .recovery_state import require_issuance
+            with self.database._atomic(write=False) as db:require_issuance(db)
             op,psbt,approval,limits,exported,started=self._load(ticket)
             if op.state!='CONSTRUCTED' or started or exported:raise WalletError(6011)
             tx=psbt.unsigned;spent=psbt.previous_outputs();owned=[]

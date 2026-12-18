@@ -5,7 +5,7 @@
     {
       "id": "SDK6-DEP-001",
       "classification": "DEPENDENCY_ACCEPTANCE_GATE",
-      "status": "OWNER_APPROVED_QUALIFICATION_PENDING",
+      "status": "QUALIFIED_RESOLVED_PENDING_SYNCHRONIZATION",
       "scope": "SDK6.6 and dependent private persistence/recovery workflows",
       "cause": "libsodium public Argon2id salt16 conflicts with frozen salt32; use approved Argon2 reference API supporting full salt32, no truncation/folding",
       "candidates": [
@@ -25,18 +25,20 @@
         }
       ],
       "owner_decision": "Both approved subject to full qualification before vendoring; if failure retain gate",
-      "vendor_status": "NOT_VENDORED",
-      "next": "Temporary source provenance/security/license/build/vectors/failure/cleanup/symbol qualification",
+      "vendor_status": "ADOPTED_AFTER_CANDIDATE_QUALIFICATION",
+      "next": "Preserve exact subset, namespaces, profile and package controls; final phase audits remain mandatory",
       "preliminary_evidence": [
         "SDK6_DEPENDENCY_PREQUALIFICATION.json",
         "SDK6_DEPENDENCY_SOURCE_REVIEW.json"
-      ]
+      ],
+      "evidence": "SDK6_6_QUALIFICATION.json"
     },
     {
       "id": "SDK6-DEP-002",
       "classification": "SYMBOL_INTEGRATION_GATE",
-      "status": "TEMPORARY_NAMESPACE_TESTED_NOT_YET_ADOPTED",
-      "details": "16 original global symbol overlaps between Argon2 and sodium. Compiler-injected private mercatura_sdk6_argon2_ namespace eliminates overlapping defined symbols without algorithm changes; preserve map/source/config hashes and requalify actual native integration before vendoring/acceptance."
+      "status": "RESOLVED_PRIVATE_ARGON2_AND_SODIUM_NAMESPACES",
+      "details": "Compiler-only per-dependency namespaces preserve upstream bytes; static definition audit,43-only shared ABI and host sodium independence pass.",
+      "evidence": "SDK6_WALLET_DEPENDENCY_MANIFEST.json; SDK6_ENCRYPTION_NATIVE_ARTIFACTS.json"
     }
   ]
 }

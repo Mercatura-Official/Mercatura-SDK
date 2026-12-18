@@ -74,6 +74,7 @@ class KeyManager:
         operation_id(operation);self._context()
         if authorize is not True:raise FinancialSafetyError(8011)
         if type(network) is not NetworkParameters or network!=self._database.identity.network:raise WalletError(6010)
+        if self._database.vault() is not None:raise WalletError(6014)
         with self._session._private_material() as master:
             child=master._owner.master_seed(seed,require_lock=self._session._requires_locked_memory)
             try:

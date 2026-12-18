@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.6",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "execution_order": "Dependency-first: completes encryption before address distribution and full financial storage acceptance. SDK6.4/5 remain open; do not report cumulative32%.",
+  "design": "SDK6_ENCRYPTION_DESIGN.md",
+  "scope": "Authenticated native custody, encrypted master/import persistence, explicit locking/unlocking, automatic locking, password changes and interrupted-operation recovery. No independent financial readiness claimed.",
+  "qualification": {
+    "source_tests": 320,
+    "source_seconds": 176.021,
+    "fresh_installed_tests": 50,
+    "exact_wheel_entries": 58,
+    "debug_native_tests": 16,
+    "release_native_tests": 16,
+    "native_sanitizer_tests": 12,
+    "python_encrypted_lifecycle_tests": 8,
+    "python_binding_tests": 4,
+    "adjacent_lifecycle_key_tests": 22,
+    "native_artifact_entries": 11,
+    "public_native_symbols": 43,
+    "adopted_upstream_files": 105,
+    "upstream_source_edits": 0,
+    "frozen_hashes": 110,
+    "preserved_snapshots": [
+      139,
+      215,
+      410
+    ],
+    "pinned_core_source_and_binary_integrity": "PASS"
+  },
+  "evidence": [
+    "SDK6_WALLET_DEPENDENCY_QUALIFICATION.json",
+    "SDK6_WALLET_DEPENDENCY_MANIFEST.json",
+    "SDK6_ENCRYPTION_WHEEL_QUALIFICATION.json",
+    "SDK6_ENCRYPTION_NATIVE_ARTIFACTS.json",
+    "SDK6_CURRENT_ABI.json",
+    "../../wallet/ENCRYPTED_CUSTODY.md"
+  ],
+  "safety": [
+    "Salt32 preserved without folding/truncation; exact Argon2id1.3 profile and actual independent reference parity",
+    "Native opaque data key, native seal/open; no implicit private export",
+    "Fresh OS randomness and recoverable entropy failure including sodium initializer",
+    "Authentication before handle publication; altered password/salt/header/cipher/wallet/network/record rejected",
+    "Secure password/workspace/key cleanup and truthful required-lock failure",
+    "Separate private Argon2 and sodium namespaces; host sodium independence; no public dependency/test symbols",
+    "Schema1/2->3 migrations; durable encrypted imported-key/public records atomic",
+    "Password rewrap compare/update generation; stale sessions rejected; before/after commit process termination recovery",
+    "Timer and monotonic deadlines; old timer exclusion; explicit close and locked reopen",
+    "No private financial readiness, unqualified synchronization or backup completeness claim"
+  ],
+  "restrictions": [
+    "Linux x86-64 native wallet profile only; other platforms remain planned",
+    "No independent audit/certification or unrestricted production approval",
+    "Source distribution and public release remain unqualified/unauthorized",
+    "Full address/UTXO/transaction/reservation/history/recovery qualification remains later subphases",
+    "Earlier backups retain earlier passwords; host/caller plaintext copies not universally protected",
+    "Storage ownership/issuance and financial reconciliation gates remain open underSDK6.4/5/8/9/14/15"
+  ],
+  "failed_attempt_disposition": "Sandbox-constrained accumulated run interrupted, not counted. Successful320-test run used owned loopback fixtures with required permissions. Early development tests with wrong field/environment names corrected and rerun; not counted as passing.",
+  "logs_sha256": {
+    "/tmp/sdk6-wallet-subset-tests.log": "a75edb9f8c0eacc2747f9263257262f8eb5b2cd1435e2d01602fda0478b6de48",
+    "/tmp/sdk6-wallet-debug-tests.log": "2c028519f5895835cd310187870cea2a912b3682b9de7a4ff6a6bf99c23b6900",
+    "/tmp/sdk6-wallet-release-tests.log": "d20cacb904721a330486497de963b188de7cd8bf21ae695106935a3631c83b98",
+    "/tmp/sdk6-wallet-sanitize-tests.log": "f32646ca7eaee6defbcecfee5f39a6149b83b5fde29389762e493d6d44e372da",
+    "/tmp/sdk6-vault-tests.log": "7ef0b5d58ba0881097da94687cfe7c58232a5b3e61e322922c881fe4aa53f5e2",
+    "/tmp/sdk6-vault-adjacent.log": "00164056273aaa567d45ffa462f74efd63610e1bc621a37767f127399f93e072",
+    "/tmp/sdk6-wallet-python-focused.log": "1d15f2321d9807686e26809dc7e51d4097fb5c83f86973a057123b9f4cd900aa",
+    "/tmp/sdk6-encryption-accumulated.log": "6eb6852b7e3ebbb26e70f27687280136e6ecae1c0bda5583872a984e78d0cced",
+    "/tmp/sdk6-encryption-wheel.log": "11df82733e6b309f38c35e68183648b0a7262ea8c6a1c2e1537e724244416acd",
+    "/tmp/sdk6-encryption-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5"
+  },
+  "implementation_sha256": {
+    "native/src/wallet_crypto.cpp": "6bef8996534408a64dbd8d1f1b16bcbfe6287f91050dcb598eab53e6f45cf872",
+    "native/include/mercatura/mercatura.h": "c73b09e068342494220c0aadf7f0cc75c02d2a716e1d77ab16f27bcf3a8a12b9",
+    "sdk/python/src/mercatura/crypto/native.py": "e965aa2015bc676acf825c3773a1bdfb551886f0d67fce8ca637ad483aefa1bb",
+    "sdk/python/src/mercatura/wallet/encryption.py": "1428830e4c2233742dbe38e244b1ec5816e7755b0d181d64d6ae24637e093d60",
+    "sdk/python/src/mercatura/wallet/independent.py": "d30967a8d2085d15cb17c6546c39f68ceabb68c5579bdf542d4acba027ff4155",
+    "sdk/python/src/mercatura/wallet/independent_store.py": "6524df14299e294661916f15b124932ff3452620ae82f64a3cd9a9c4e728aa50"
+  },
+  "diff_audit": "First-party diff --check clean. Three inherited whitespace diagnostics retained in exact upstream LICENSE/encoding.c/chacha20_ietf_ext.h; source hashes verified, no edits to hide upstream bytes."
+}

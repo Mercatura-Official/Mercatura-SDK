@@ -6,8 +6,9 @@ from enum import Enum
 from threading import RLock
 import re
 import uuid
+import time
 from mercatura.network import NetworkParameters
-from mercatura.errors import ValidationError, CompatibilityError, WalletError,ResourceError
+from mercatura.errors import ValidationError, CompatibilityError, WalletError,ResourceError,MercaturaError
 
 
 class WalletKind(str, Enum):
@@ -59,7 +60,7 @@ class WalletSession:
     Identity is public metadata, never a backup or synchronization proof. Financial
     execution stays closed until later SDK6 storage/readiness/signing qualification.
     """
-    __slots__=('__identity','__master','__lock','__closed','__imports','__import_limit','__store','__require_lock')
+    __slots__=('__identity','__master','__lock','__closed','__imports','__import_limit','__store','__require_lock','__custody_generation','__deadline')
 
     def __init__(self,identity,*,master=None,maximum_loaded_imports=64,require_lock=False):
         if type(require_lock) is not bool:raise ValidationError(4001)
@@ -73,7 +74,7 @@ class WalletSession:
             if type(master) is not MasterSeed:raise ValidationError(4001)
             if require_lock and not master.memory_locked:raise ResourceError(9008)
             if _root(master,identity.network,require_lock)!=identity.root_commitment:raise ValidationError(4001)
-        self.__lock=RLock();self.__imports={};self.__import_limit=maximum_loaded_imports;self.__store=None;self.__require_lock=require_lock;self.__identity=identity;self.__master=master;self.__closed=False
+        self.__custody_generation=None;self.__deadline=None;self.__lock=RLock();self.__imports={};self.__import_limit=maximum_loaded_imports;self.__store=None;self.__require_lock=require_lock;self.__identity=identity;self.__master=master;self.__closed=False
 
     @classmethod
     def create(cls,kind,network,*,native=None,require_lock=False,maximum_loaded_imports=64):
@@ -100,8 +101,11 @@ class WalletSession:
             loaded=self.__master is not None and not self.__closed
             durable=False
             if self.__store is not None:
-                try:durable=self.__store.identity==self.__identity
-                except WalletError:pass
+                try:
+                    durable=self.__store.identity==self.__identity
+                    if self.__store.vault() is not None:self.__store.require_generation(self.__custody_generation)
+                except MercaturaError:durable=False
+            if self.__deadline is not None and time.monotonic()>=self.__deadline:loaded=False
             return SessionReadiness(self.__closed,loaded,loaded and durable,False,False,False,
                 'CLOSED' if self.__closed else 'DURABLE_STORAGE_AND_CHAIN_READINESS_NOT_ESTABLISHED')
 
@@ -116,6 +120,10 @@ class WalletSession:
             if self.__closed:raise WalletError(6003)
             if self.__identity.kind not in (WalletKind.PRIVATE,WalletKind.OFFLINE_SIGNER):raise WalletError(6014)
             if self.__master is None:raise WalletError(6004)
+            if self.__deadline is not None and time.monotonic()>=self.__deadline:
+                self.close();raise WalletError(6004)
+            if self.__store is not None:
+                if self.__store.vault() is not None:self.__store.require_generation(self.__custody_generation)
             yield self.__master
 
     @property
@@ -125,6 +133,12 @@ class WalletSession:
         with self.__lock:
             self.require_context(store.identity,store.identity.network)
             self.__store=store
+
+    def _bind_custody(self,generation,deadline=None):
+        with self.__lock:
+            if self.__store is None:raise WalletError(6008)
+            self.__store.require_generation(generation)
+            self.__custody_generation=generation;self.__deadline=deadline
 
     def _retain_import(self,commitment,seed):
         if commitment in self.__imports:return False

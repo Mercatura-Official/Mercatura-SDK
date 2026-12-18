@@ -1,5 +1,31 @@
 # Current SDK6 continuation checkpoint
 
+Accepted synchronized SDK6.1/2/3 at31506f5a9cbb0da7f447b64626930275d261491b;
+SDK6 accepted12%, revised overall51.44%.
+SDK6.6 now fully locally qualified pending commit/push:320 source,50 fresh-wheel,
+16 Debug/16 Release native,12 strict native sanitizer tests;105 exact upstream files,
+11 native artifacts,58 wheel entries,43 public C exports; frozen110/prior snapshots/CorePASS.
+Source-distribution/public release/independent audit are NOT qualified/authorized.
+After synchronization record SDK6.6 accepted: accepted phases1,2,3,6 total19%, overall52.28%.
+SDK6.4/5 remain open: do not confuse dependency-first acceptance with cumulative32%.
+Next: SDK6.4 independent v2 address issuance/watch-only ownership, then completeSDK6.5
+UTXO/history/reservation/signed/recovery storage; reuse encrypted custody and existing
+ordered transaction/submission components. Continue remaining phases through18.
+Both approved dependencies now adopted only after successful candidate qualification.
+Preserve Argon2id salt32, private Argon2 AND sodium namespaces, exact source/profile
+manifest and licensing. SeeSDK6_6_QUALIFICATION.json. Native library remains optional
+for RPC-only SDK3/4 APIs. Existing maintenance restrictions remain.
+Builds:build/sdk6-{debug,release,sanitize}; installed current crypto:build/sdk6-wallet-install.
+No Core node, capacity benchmark or background qualification job remains running.
+All tests collected. /tmp/sdk6-encryption-* and/tmp/sdk6-wallet-* logs retained;
+source test success320/176.021s; initial sandbox attempt interrupted and uncounted.
+Dependency candidate fixtures:/tmp/mercatura-sdk6-dependency-review.u1XaV8.
+Do not modify Core, publish packages/tags, change remotes or beginSDK7.
+
+## Prior checkpoint chronology (superseded where inconsistent)
+
+# Current SDK6 continuation checkpoint
+
 Last accepted SDK6.2: a550e4fb18322fbf8f310b052fe820c847c8066a, SDK6 7%, overall50.84%.
 SDK6.3 qualified pending this commit/push: 305 accumulated source, final22focused,
 38 isolated-wheel/57entries, Debug15/Release15/nativeSAN12/PythonSAN20 PASS.

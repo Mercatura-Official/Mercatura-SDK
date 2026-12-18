@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "CANDIDATE_QUALIFICATION_PASS_BEFORE_VENDOR",
+  "pins": {
+    "sodium": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+    "argon2": "62358ba2123abd17fccf2a108a301d4b52c01a7c"
+  },
+  "prior_evidence": "SDK6_DEPENDENCY_SOURCE_REVIEW.json and SDK6_DEPENDENCY_PREQUALIFICATION.json: upstream sodium101, Argon2 reference/KAT, license/advisory review, fullsalt32 sensitivity and cleanup",
+  "native_adapter": {
+    "sanitizers": "ASan+UBSan+LeakSanitizer strict halt_on_error PASS",
+    "portable_sodium_sources": 29,
+    "profile": "Argon2id1.3 m65536KiB t3 lanes4 worker1 salt32; actual independent raw4-thread reference decrypt parity",
+    "log": "/tmp/sdk6-wallet-subset-tests.log",
+    "result": "PASS native wallet candidate adapter; elapsed=6.82 seconds peak_rss=214712 KiB",
+    "cases": [
+      "Eight native API operations and output capacities",
+      "All88 encrypted-seed bytes tampered; wallet/genesis/network/record/kind context rejection",
+      "Wrong password and final32-byte-salt-byte tamper rejected",
+      "Independent Argon2id+AEAD decrypt of actual wrapped key and sealed seed",
+      "Nonce entropy and sodium-init entropy failure return7002; no output/handle publication",
+      "Allocation/required-lock failures; sensitive32byte and64MiB workspace cleanup observed",
+      "Eight concurrent KDF calls: active bound2 and controlled9008 excess",
+      "Unsupported profile rejected before KDF; no plaintext private API output"
+    ]
+  },
+  "private_symbols": "Argon2 and sodium separate compiler namespaces; no algorithm modifications; private host-conflict controls",
+  "remaining": [
+    "Final native shared/static build and exact symbol/artifact inventory",
+    "Installed native/Python binding and encrypted wallet lifecycle integration",
+    "SDK6.6 acceptance including interrupted password-change and locking controls"
+  ],
+  "sha256": {
+    "native/src/wallet_crypto.cpp": "6bef8996534408a64dbd8d1f1b16bcbfe6287f91050dcb598eab53e6f45cf872",
+    "native/src/wallet_crypto.hpp": "21b6ffea49c7abc655c7a4e5aa57c9f41545c917ef6e75f112a2294558257793",
+    "native/tests/sdk6/wallet_crypto.cpp": "361f9980d790a1d7c8b731f7de92240e66f663a002e8ecd3f4270d3dca96ff72"
+  }
+}

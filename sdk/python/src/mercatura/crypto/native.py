@@ -34,6 +34,16 @@ _SIGNATURES = {
     'pqh384': [_P, _N, _P, _N, _P, _N],
 }
 
+_WALLET_SIGNATURES = {
+    'wallet_crypto_profile': [_U, _P, _P, _P],
+    'wallet_key_generate': [_U, _P], 'wallet_key_memory_status': [_P, _P],
+    'wallet_key_destroy': [_P],
+    'wallet_key_wrap': [_P, _P, _N, _P, _N, _P, _N],
+    'wallet_key_unwrap': [_P, _N, _P, _N, _P, _N, _U, _P],
+    'wallet_key_seal_seed': [_P, _P, _P, _N, _P, _N],
+    'wallet_key_open_seed': [_P, _P, _N, _P, _N, _U, _P],
+}
+
 def _check(code):
     if code == 0:
         return
@@ -117,6 +127,12 @@ class NativeLibrary:
                 f.argtypes = [_P, _U, _P, _P]
                 f.restype = _U
                 functions['master_seed_keypair'] = f
+            if self.capabilities & 64:
+                for name, args in _WALLET_SIGNATURES.items():
+                    f = getattr(lib, 'mca_' + name)
+                    f.argtypes = args
+                    f.restype = None if name.endswith('_destroy') else _U
+                    functions[name] = f
         except (AttributeError, UnicodeError):
             _check(5007)
         self._library, self._functions = lib, functions
@@ -143,6 +159,35 @@ class NativeLibrary:
                 pointer, length = _input(data)
                 code = self._functions['master_seed_import'](pointer, length, flags, _c.byref(result._ptr))
             _check(code)
+            return result
+        except BaseException:
+            result.close()
+            raise
+
+    def wallet_crypto_profile(self):
+        self._require(64)
+        memory, passes, lanes = _U(), _U(), _U()
+        _check(self._functions['wallet_crypto_profile'](1, _c.byref(memory), _c.byref(passes), _c.byref(lanes)))
+        return {'profile': 1, 'memory_kib': memory.value, 'passes': passes.value, 'lanes': lanes.value, 'salt_bytes': 32}
+
+    def wallet_key(self, *, require_lock=False):
+        self._require(64)
+        result = WalletKey(self, _TOKEN)
+        try:
+            _check(self._functions['wallet_key_generate'](_flag(require_lock), _c.byref(result._ptr)))
+            return result
+        except BaseException:
+            result.close()
+            raise
+
+    def unwrap_wallet_key(self, password, context, envelope, *, require_lock=False):
+        self._require(64)
+        p, pl = _input(password)
+        c, cl = _input(context)
+        e, el = _input(envelope)
+        result = WalletKey(self, _TOKEN)
+        try:
+            _check(self._functions['wallet_key_unwrap'](p, pl, c, cl, e, el, _flag(require_lock), _c.byref(result._ptr)))
             return result
         except BaseException:
             result.close()
@@ -284,6 +329,40 @@ class _Handle:
             return output.raw
         finally:
             _c.memset(output, 0, size)
+
+
+class WalletKey(_Handle):
+    """Opaque data-encryption key: seal native seed handles, never export key bytes."""
+    __slots__ = ()
+    _kind = 'wallet_key'
+
+    def export_secret(self, *, consent=False):
+        _check(4001)
+
+    def wrap(self, password, context):
+        p, pl = _input(password)
+        c, cl = _input(context)
+        with self._use() as pointer:
+            return _output(124, self._owner._functions['wallet_key_wrap'], pointer, p, pl, c, cl)
+
+    def seal_seed(self, seed, context):
+        if type(seed) is not MasterSeed or seed._owner is not self._owner:
+            _check(4001)
+        c, cl = _input(context)
+        with self._use() as pointer, seed._use() as master:
+            return _output(88, self._owner._functions['wallet_key_seal_seed'], pointer, master, c, cl)
+
+    def open_seed(self, context, envelope, *, require_lock=False):
+        c, cl = _input(context)
+        e, el = _input(envelope)
+        result = MasterSeed(self._owner, _TOKEN)
+        try:
+            with self._use() as pointer:
+                _check(self._owner._functions['wallet_key_open_seed'](pointer, c, cl, e, el, _flag(require_lock), _c.byref(result._ptr)))
+            return result
+        except BaseException:
+            result.close()
+            raise
 
 
 class MasterSeed(_Handle):

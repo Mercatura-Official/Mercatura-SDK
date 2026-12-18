@@ -3,8 +3,8 @@
   "abi_minor": 0,
   "review_status": "REVIEWED_DEVELOPMENT_ABI",
   "reviewer": "Codex contract/implementation review; not independent certification",
-  "review": "SDK6_3_ABI_REVIEW.md",
-  "scope": "SDK5 compatible functions plus SDK6 additive opaque-seed operation",
+  "review": "SDK6_3_ABI_REVIEW.md; SDK6_ENCRYPTION_DESIGN.md",
+  "scope": "Backward compatible SDK5 and SDK6 optional key/custody capabilities",
   "functions": [
     {
       "name": "mca_get_abi_version",
@@ -180,6 +180,54 @@
       "name": "mca_master_seed_keypair",
       "return_type": "uint32_t",
       "parameters": "const mca_master_seed_t* seed, uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key"
+    },
+    {
+      "name": "mca_wallet_crypto_profile",
+      "return_type": "uint32_t",
+      "parameters": "uint32_t profile, uint32_t* memory_kib, uint32_t* passes, uint32_t* lanes",
+      "requires_capability": 64
+    },
+    {
+      "name": "mca_wallet_key_generate",
+      "return_type": "uint32_t",
+      "parameters": "uint32_t flags, mca_wallet_key_t** output",
+      "requires_capability": 64
+    },
+    {
+      "name": "mca_wallet_key_memory_status",
+      "return_type": "uint32_t",
+      "parameters": "const mca_wallet_key_t* key, uint32_t* flags",
+      "requires_capability": 64
+    },
+    {
+      "name": "mca_wallet_key_destroy",
+      "return_type": "void",
+      "parameters": "mca_wallet_key_t* key",
+      "requires_capability": 64
+    },
+    {
+      "name": "mca_wallet_key_wrap",
+      "return_type": "uint32_t",
+      "parameters": "const mca_wallet_key_t* key, const uint8_t* password, size_t password_length, const uint8_t* context, size_t context_length, uint8_t* output, size_t capacity",
+      "requires_capability": 64
+    },
+    {
+      "name": "mca_wallet_key_unwrap",
+      "return_type": "uint32_t",
+      "parameters": "const uint8_t* password, size_t password_length, const uint8_t* context, size_t context_length, const uint8_t* envelope, size_t envelope_length, uint32_t flags, mca_wallet_key_t** output",
+      "requires_capability": 64
+    },
+    {
+      "name": "mca_wallet_key_seal_seed",
+      "return_type": "uint32_t",
+      "parameters": "const mca_wallet_key_t* key, const mca_master_seed_t* seed, const uint8_t* context, size_t context_length, uint8_t* output, size_t capacity",
+      "requires_capability": 64
+    },
+    {
+      "name": "mca_wallet_key_open_seed",
+      "return_type": "uint32_t",
+      "parameters": "const mca_wallet_key_t* key, const uint8_t* context, size_t context_length, const uint8_t* envelope, size_t envelope_length, uint32_t flags, mca_master_seed_t** output",
+      "requires_capability": 64
     }
   ],
   "buffer_contract": "Header common rules; fixed outputs:PK1952/SK4032/seed32/signature3309/nonce32/SHA25632/SHA3/HMAC48;HKDF output_length0..12240 with capacity>=length; context0..255; domain outputs exact bytes without NUL plus written length",

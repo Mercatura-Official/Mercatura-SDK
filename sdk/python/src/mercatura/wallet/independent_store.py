@@ -13,7 +13,7 @@ from mercatura.network import Network,NetworkParameters
 from .independent import WalletIdentity,WalletKind,WalletSession
 
 APPLICATION_ID=0x4d435750
-SCHEMA_VERSION=2
+SCHEMA_VERSION=3
 SCHEMA=(
     'CREATE TABLE wallet_identity (singleton INTEGER PRIMARY KEY CHECK(singleton=1),id TEXT NOT NULL UNIQUE CHECK(length(id)=36),payload TEXT NOT NULL CHECK(length(payload)<=4096))',
     "CREATE TRIGGER immutable_identity_update BEFORE UPDATE ON wallet_identity BEGIN SELECT RAISE(ABORT,'immutable wallet identity'); END",
@@ -28,6 +28,16 @@ SCHEMA=SCHEMA+(
     "CREATE TRIGGER counter_no_delete BEFORE DELETE ON key_counters BEGIN SELECT RAISE(ABORT,'permanent derivation state'); END",
     "CREATE TRIGGER key_no_delete BEFORE DELETE ON wallet_keys BEGIN SELECT RAISE(ABORT,'permanent key ownership'); END",
     "CREATE TRIGGER key_immutable BEFORE UPDATE ON wallet_keys WHEN NEW.sequence!=OLD.sequence OR NEW.record_id!=OLD.record_id OR NEW.operation!=OLD.operation OR NEW.origin!=OLD.origin OR NEW.account IS NOT OLD.account OR NEW.branch IS NOT OLD.branch OR NEW.child_index IS NOT OLD.child_index OR OLD.state='READY' BEGIN SELECT RAISE(ABORT,'immutable key identity'); END",
+)
+
+SCHEMA_V2=SCHEMA
+SCHEMA=SCHEMA+(
+    "CREATE TABLE encrypted_vault (singleton INTEGER PRIMARY KEY CHECK(singleton=1),record_id TEXT NOT NULL UNIQUE CHECK(length(record_id)=36),generation INTEGER NOT NULL CHECK(generation BETWEEN 1 AND 9223372036854775807),wrapped_key BLOB NOT NULL CHECK(typeof(wrapped_key)='blob' AND length(wrapped_key)=124),master_cipher BLOB NOT NULL CHECK(typeof(master_cipher)='blob' AND length(master_cipher)=88))",
+    "CREATE TABLE encrypted_imports (key_sequence INTEGER PRIMARY KEY REFERENCES wallet_keys(sequence),cipher BLOB NOT NULL CHECK(typeof(cipher)='blob' AND length(cipher)=88))",
+    "CREATE TRIGGER vault_no_delete BEFORE DELETE ON encrypted_vault BEGIN SELECT RAISE(ABORT,'permanent encrypted custody'); END",
+    "CREATE TRIGGER vault_update BEFORE UPDATE ON encrypted_vault WHEN NEW.singleton!=OLD.singleton OR NEW.record_id!=OLD.record_id OR NEW.master_cipher!=OLD.master_cipher OR NEW.generation!=OLD.generation+1 BEGIN SELECT RAISE(ABORT,'invalid vault transition'); END",
+    "CREATE TRIGGER imported_cipher_no_update BEFORE UPDATE ON encrypted_imports BEGIN SELECT RAISE(ABORT,'permanent encrypted import'); END",
+    "CREATE TRIGGER imported_cipher_no_delete BEFORE DELETE ON encrypted_imports BEGIN SELECT RAISE(ABORT,'permanent encrypted import'); END",
 )
 
 
@@ -104,14 +114,15 @@ class WalletDatabase:
                     if version or application or db.execute("SELECT 1 FROM sqlite_master LIMIT 1").fetchone():raise WalletError(6008)
                     for statement in SCHEMA:db.execute(statement)
                     db.execute('INSERT INTO wallet_identity VALUES(1,?,?)',(identity.wallet_id,_encode(identity)))
-                    db.execute('PRAGMA application_id='+str(APPLICATION_ID));db.execute('PRAGMA user_version=2')
-                elif version==1 and application==APPLICATION_ID:
-                    old=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 32"))
-                    if old!={statement.split()[2]:statement for statement in SCHEMA_V1}:raise CompatibilityError(5009)
-                    for statement in SCHEMA[len(SCHEMA_V1):]:db.execute(statement)
-                    db.execute('PRAGMA user_version=2')
+                    db.execute('PRAGMA application_id='+str(APPLICATION_ID));db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version in (1,2) and application==APPLICATION_ID:
+                    expected=SCHEMA_V1 if version==1 else SCHEMA_V2
+                    old=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 64"))
+                    if old!={statement.split()[2]:statement for statement in expected}:raise CompatibilityError(5009)
+                    for statement in SCHEMA[len(expected):]:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION or application!=APPLICATION_ID:raise CompatibilityError(5009)
-                schema=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 32"))
+                schema=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 64"))
                 if schema!={statement.split()[2]:statement for statement in SCHEMA}:raise CompatibilityError(5009)
                 row=db.execute("SELECT CASE WHEN length(id)=36 THEN id ELSE NULL END,CASE WHEN typeof(payload)='text' AND length(payload)<=4096 THEN payload ELSE NULL END FROM wallet_identity WHERE singleton=1").fetchone()
                 if row is None:raise WalletError(6008)
@@ -197,6 +208,63 @@ class WalletDatabase:
         if type(after) is not int or not 0<=after<=9223372036854775807 or type(limit) is not int or not 1<=limit<=4096:raise ValidationError(4001)
         with self._atomic() as db:
             return tuple(db.execute('SELECT sequence,record_id,operation,origin,account,branch,child_index,state,public_key,commitment FROM wallet_keys WHERE sequence>? ORDER BY sequence LIMIT ?',(after,limit)))
+
+    def vault(self):
+        with self._atomic() as db:
+            return db.execute('SELECT record_id,generation,wrapped_key,master_cipher FROM encrypted_vault WHERE singleton=1').fetchone()
+
+    def initialize_vault(self,record_id,wrapped_key,master_cipher):
+        if type(wrapped_key) is not bytes or len(wrapped_key)!=124 or type(master_cipher) is not bytes or len(master_cipher)!=88:raise ValidationError(4001)
+        try:
+            parsed=uuid.UUID(record_id)
+            if str(parsed)!=record_id or parsed.version!=4:raise ValueError()
+        except (ValueError,TypeError,AttributeError):raise ValidationError(4001) from None
+        with self._atomic() as db:
+            # Prior RAM-only imports are not silently represented as recoverable custody.
+            if db.execute("SELECT 1 FROM wallet_keys WHERE origin='IMPORTED' LIMIT 1").fetchone():raise WalletError(6006)
+            db.execute('INSERT INTO encrypted_vault VALUES(1,?,1,?,?)',(record_id,wrapped_key,master_cipher))
+
+    def require_generation(self,generation):
+        if type(generation) is not int or not 1<=generation<=9223372036854775807:raise WalletError(6004)
+        with self._atomic() as db:
+            row=db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()
+            if row!=(generation,):raise WalletError(6004)
+
+    def rewrap_vault(self,generation,old_wrapped,new_wrapped):
+        if type(new_wrapped) is not bytes or len(new_wrapped)!=124:raise ValidationError(4001)
+        with self._atomic() as db:
+            if type(generation) is not int or not 1<=generation<9223372036854775807:raise WalletError(6012)
+            changed=db.execute('UPDATE encrypted_vault SET wrapped_key=?,generation=generation+1 WHERE singleton=1 AND generation=? AND wrapped_key=?',(new_wrapped,generation,old_wrapped)).rowcount
+            if changed!=1:raise WalletError(6011)
+
+    def reserve_import(self,operation,generation):
+        from .keys import operation_id
+        operation_id(operation)
+        with self._atomic() as db:
+            if db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()!=(generation,):raise WalletError(6004)
+            old=db.execute('SELECT origin FROM wallet_keys WHERE operation=?',(operation,)).fetchone()
+            if old:
+                if old!=('IMPORTED',):raise WalletError(6011)
+            else:db.execute("INSERT INTO wallet_keys(record_id,operation,origin,state) VALUES(?,?,'IMPORTED','PENDING')",(str(uuid.uuid4()),operation))
+
+    def finish_encrypted_import(self,operation,public_key,commitment,cipher,generation):
+        if type(public_key) is not bytes or len(public_key)!=1952 or type(commitment) is not str or len(commitment)!=64 or type(cipher) is not bytes or len(cipher)!=88:raise ValidationError(4001)
+        with self._atomic() as db:
+            if db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()!=(generation,):raise WalletError(6004)
+            row=db.execute('SELECT sequence,origin,state,public_key,commitment FROM wallet_keys WHERE operation=?',(operation,)).fetchone()
+            if row is None or row[1]!='IMPORTED':raise WalletError(6011)
+            if row[2]=='READY':
+                if row[3]!=public_key or row[4]!=commitment or db.execute('SELECT 1 FROM encrypted_imports WHERE key_sequence=?',(row[0],)).fetchone() is None:raise WalletError(6011)
+                return
+            db.execute("UPDATE wallet_keys SET state='READY',public_key=?,commitment=? WHERE sequence=?",(public_key,commitment,row[0]))
+            db.execute('INSERT INTO encrypted_imports VALUES(?,?)',(row[0],cipher))
+
+    def encrypted_import(self,sequence):
+        if type(sequence) is not int or not 1<=sequence<=9223372036854775807:raise ValidationError(4001)
+        with self._atomic() as db:
+            row=db.execute('SELECT cipher FROM encrypted_imports WHERE key_sequence=?',(sequence,)).fetchone()
+            if row is None:raise WalletError(6006)
+            return row[0]
 
 
     def close(self):

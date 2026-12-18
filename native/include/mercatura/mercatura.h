@@ -39,6 +39,10 @@ extern "C" {
 #define MCA_CAP_HASH_KDF UINT64_C(8)
 #define MCA_CAP_DOMAINS UINT64_C(16)
 #define MCA_CAP_OPAQUE_SEED_KEYPAIR UINT64_C(32)
+#define MCA_CAP_WALLET_ENCRYPTION UINT64_C(64)
+#define MCA_WALLET_CONTEXT_BYTES UINT32_C(112)
+#define MCA_WALLET_WRAPPED_KEY_BYTES UINT32_C(124)
+#define MCA_WALLET_ENCRYPTED_SEED_BYTES UINT32_C(88)
 #define MCA_DOMAIN_STANDARD_AUTH UINT32_C(4)
 #define MCA_DOMAIN_MERCAWEAVE_AUTH UINT32_C(9)
 #define MCA_DOMAIN_MERCAWEAVE_MONITORING UINT32_C(10)
@@ -46,6 +50,7 @@ extern "C" {
 #define MCA_INVALID_PARAMETER UINT32_C(4001)
 #define MCA_CAPABILITY_UNAVAILABLE UINT32_C(5004)
 #define MCA_INVALID_SIGNATURE UINT32_C(7007)
+typedef struct mca_wallet_key mca_wallet_key_t;
 typedef struct mca_master_seed mca_master_seed_t;
 typedef struct mca_secret_key mca_secret_key_t;
 typedef struct mca_public_key mca_public_key_t;
@@ -79,6 +84,17 @@ MCA_API uint32_t mca_secret_key_public_key(const mca_secret_key_t* key, mca_publ
 MCA_API uint32_t mca_secret_key_export(const mca_secret_key_t* key, uint8_t* output, size_t capacity, uint32_t consent) MCA_NOEXCEPT;
 MCA_API uint32_t mca_secret_key_memory_status(const mca_secret_key_t* key, uint32_t* flags) MCA_NOEXCEPT;
 MCA_API void mca_secret_key_destroy(mca_secret_key_t* key) MCA_NOEXCEPT;
+/* Encrypted custody: context112; profile1; password1..1024 explicit bytes.
+ * Immutable handle calls may run concurrently; destruction requires exclusion.
+ * Outputs remain unchanged on failure. No data-key export is provided. */
+MCA_API uint32_t mca_wallet_crypto_profile(uint32_t profile, uint32_t* memory_kib, uint32_t* passes, uint32_t* lanes) MCA_NOEXCEPT;
+MCA_API uint32_t mca_wallet_key_generate(uint32_t flags, mca_wallet_key_t** output) MCA_NOEXCEPT;
+MCA_API uint32_t mca_wallet_key_memory_status(const mca_wallet_key_t* key, uint32_t* flags) MCA_NOEXCEPT;
+MCA_API void mca_wallet_key_destroy(mca_wallet_key_t* key) MCA_NOEXCEPT;
+MCA_API uint32_t mca_wallet_key_wrap(const mca_wallet_key_t* key, const uint8_t* password, size_t password_length, const uint8_t* context, size_t context_length, uint8_t* output, size_t capacity) MCA_NOEXCEPT;
+MCA_API uint32_t mca_wallet_key_unwrap(const uint8_t* password, size_t password_length, const uint8_t* context, size_t context_length, const uint8_t* envelope, size_t envelope_length, uint32_t flags, mca_wallet_key_t** output) MCA_NOEXCEPT;
+MCA_API uint32_t mca_wallet_key_seal_seed(const mca_wallet_key_t* key, const mca_master_seed_t* seed, const uint8_t* context, size_t context_length, uint8_t* output, size_t capacity) MCA_NOEXCEPT;
+MCA_API uint32_t mca_wallet_key_open_seed(const mca_wallet_key_t* key, const uint8_t* context, size_t context_length, const uint8_t* envelope, size_t envelope_length, uint32_t flags, mca_master_seed_t** output) MCA_NOEXCEPT;
 MCA_API uint32_t mca_master_seed_keypair(const mca_master_seed_t* seed, uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key) MCA_NOEXCEPT;
 MCA_API uint32_t mca_mldsa65_keypair_generate(uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key) MCA_NOEXCEPT;
 MCA_API uint32_t mca_mldsa65_keypair_from_seed(const uint8_t* seed, size_t seed_length, uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key) MCA_NOEXCEPT;

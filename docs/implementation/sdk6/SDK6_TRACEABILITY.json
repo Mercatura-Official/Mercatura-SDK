@@ -72,27 +72,28 @@
       "id": "SDK6.3",
       "title": "Master seeds and key derivation",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.3.1",
           "requirement": "Native32byte secure master generation and exact Standard PQ derivation",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_3_QUALIFICATION.json"
         },
         {
           "id": "SDK6.3.2",
           "requirement": "Receive/change/account/imported child seeds",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_3_QUALIFICATION.json"
         },
         {
           "id": "SDK6.3.3",
           "requirement": "No overflow/reuse/rollback; Core recovery parity; SDK7 extension",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK6_3_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "31506f5a9cbb0da7f447b64626930275d261491b"
     },
     {
       "id": "SDK6.4",
@@ -144,27 +145,31 @@
       "id": "SDK6.6",
       "title": "Wallet encryption and locking",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK6.6.1",
           "requirement": "Argon2id/XChaCha20-Poly1305; salt32/key32/nonce24/tag16",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_6_QUALIFICATION.json"
         },
         {
           "id": "SDK6.6.2",
           "requirement": "Exact dependency provenance/license/security/configuration/vector/native/packaging qualification",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_6_QUALIFICATION.json"
         },
         {
           "id": "SDK6.6.3",
           "requirement": "Lock/unlock/autolock/password changes/authentication failure/interruption/cleanup",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_6_QUALIFICATION.json"
         },
         {
           "id": "SDK6.6.4",
           "requirement": "Bound untrusted parameters; authenticate canonical wallet/network/format/record identity",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_6_QUALIFICATION.json"
         }
       ]
     },
@@ -465,8 +470,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 7,
-  "revised_overall_sdk_percent": 50.84,
+  "accepted_sdk6_percent": 12,
+  "revised_overall_sdk_percent": 51.44,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

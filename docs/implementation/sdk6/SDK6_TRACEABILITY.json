@@ -343,33 +343,38 @@
           "status": "ACCEPTED",
           "evidence": "SDK6_12_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "e1ba7bcf152b64d9a7a35c0de5fc57e629d0ed76"
     },
     {
       "id": "SDK6.13",
       "title": "PSBT and offline signing",
       "weight": 6,
-      "status": "IN_PROGRESS",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.13.1",
           "requirement": "Core PSBTv0/proprietary fields/prevouts/watch-only preparation",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_13_QUALIFICATION.json"
         },
         {
           "id": "SDK6.13.2",
           "requirement": "Offline independent signing and supported partial signing",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_13_QUALIFICATION.json"
         },
         {
           "id": "SDK6.13.3",
           "requirement": "Conflicts/malformed rejection; recipient/input/change/fee verification and finalization",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_13_QUALIFICATION.json"
         },
         {
           "id": "SDK6.13.4",
           "requirement": "Core-to-SDK and SDK-to-Core parity; no running node offline",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_13_QUALIFICATION.json"
         }
       ]
     },
@@ -499,8 +504,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 69,
-  "revised_overall_sdk_percent": 58.28,
+  "accepted_sdk6_percent": 75,
+  "revised_overall_sdk_percent": 59.0,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

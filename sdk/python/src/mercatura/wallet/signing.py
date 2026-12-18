@@ -36,28 +36,32 @@ class SignedPayment:
     raw: bytes=field(repr=False)
 
 
+@contextmanager
+def owned_standard_key(wallet,address_sequence,script):
+    with wallet.database._atomic(write=False) as db:
+        row=db.execute("SELECT k.sequence,k.record_id,k.operation,k.origin,k.account,k.branch,k.child_index,k.state,CASE WHEN typeof(k.public_key)='blob' AND length(k.public_key)=1952 THEN k.public_key ELSE NULL END,k.commitment,a.script,a.origin FROM wallet_addresses a JOIN wallet_keys k ON k.sequence=a.key_sequence WHERE a.sequence=?",(address_sequence,)).fetchone()
+    if row is None or row[10]!=script or row[11]!=row[3]:raise WalletError(6014)
+    record=PublicKeyRecord(*row[:10])
+    if record.state!='READY':raise WalletError(6007)
+    with ExitStack() as stack:
+        if record.origin=='DERIVED':
+            master=stack.enter_context(wallet.session._private_material())
+            secret,public=master.derive_standard(wallet.identity.network.genesis_bytes,record.account,record.branch,record.index,require_lock=wallet._require_lock)
+        else:
+            child=stack.enter_context(wallet.imported_seed(record));secret,public=child.keypair(require_lock=wallet._require_lock)
+        stack.enter_context(secret);stack.enter_context(public)
+        if public.export()!=record.public_key or b'\x52\x20'+public.standard_commitment()!=script:raise WalletError(6008)
+        yield secret,public
+
+
 class StandardWalletSigner:
     def __init__(self,wallet,provider,*,dust_rate=DEFAULT_DUST_RATE):
         if type(wallet) is not EncryptedWallet or provider.network!=wallet.identity.network or type(dust_rate) is not FeeRate:raise ValidationError(4001)
         self.wallet=wallet;self.database=wallet.database;self.provider=provider;self.dust_rate=dust_rate
         self.store=WalletStateStore(self.database);self.signing=WalletSigningStore(self.database);self.selector=WalletCoinSelector(self.database,provider)
 
-    @contextmanager
     def _owned_key(self,address_sequence,script):
-        with self.database._atomic(write=False) as db:
-            row=db.execute("SELECT k.sequence,k.record_id,k.operation,k.origin,k.account,k.branch,k.child_index,k.state,CASE WHEN typeof(k.public_key)='blob' AND length(k.public_key)=1952 THEN k.public_key ELSE NULL END,k.commitment,a.script,a.origin FROM wallet_addresses a JOIN wallet_keys k ON k.sequence=a.key_sequence WHERE a.sequence=?",(address_sequence,)).fetchone()
-        if row is None or row[10]!=script or row[11]!=row[3]:raise WalletError(6014)
-        record=PublicKeyRecord(*row[:10])
-        if record.state!='READY':raise WalletError(6007)
-        with ExitStack() as stack:
-            if record.origin=='DERIVED':
-                master=stack.enter_context(self.wallet.session._private_material())
-                secret,public=master.derive_standard(self.wallet.identity.network.genesis_bytes,record.account,record.branch,record.index,require_lock=self.wallet._require_lock)
-            else:
-                child=stack.enter_context(self.wallet.imported_seed(record));secret,public=child.keypair(require_lock=self.wallet._require_lock)
-            stack.enter_context(secret);stack.enter_context(public)
-            if public.export()!=record.public_key or b'\x52\x20'+public.standard_commitment()!=script:raise WalletError(6008)
-            yield secret,public
+        return owned_standard_key(self.wallet,address_sequence,script)
 
     def _validate_preview(self,preview,*,verify_ownership=True):
         if type(preview) is not FundingPreview or preview.selection.wallet_id!=self.wallet.identity.wallet_id or preview.prepared.network!=self.wallet.identity.network:raise ValidationError(4001)

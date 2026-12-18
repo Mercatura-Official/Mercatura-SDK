@@ -15,11 +15,12 @@ from .storage_policy import WalletStoragePolicy
 from .storage_schema import FINANCIAL_SCHEMA
 from .sync_schema import SYNC_SCHEMA,SYNC_SCHEMA_V7
 from .signing_schema import SIGNING_SCHEMA
+from .psbt_schema import PSBT_SCHEMA,PSBT_SCHEMA_V12
 from .checkpoint_integrity import record as record_cursor_integrity
 from .independent import WalletIdentity,WalletKind,WalletSession
 
 APPLICATION_ID=0x4d435750
-SCHEMA_VERSION=10
+SCHEMA_VERSION=12
 SCHEMA=(
     'CREATE TABLE wallet_identity (singleton INTEGER PRIMARY KEY CHECK(singleton=1),id TEXT NOT NULL UNIQUE CHECK(length(id)=36),payload TEXT NOT NULL CHECK(length(payload)<=4096))',
     "CREATE TRIGGER immutable_identity_update BEFORE UPDATE ON wallet_identity BEGIN SELECT RAISE(ABORT,'immutable wallet identity'); END",
@@ -67,6 +68,10 @@ SCHEMA=SCHEMA+("CREATE INDEX selection_largest ON wallet_outputs(amount DESC,seq
                "CREATE INDEX selection_oldest ON wallet_outputs(height,sequence) WHERE state='CONFIRMED'",)
 SCHEMA_V9=SCHEMA
 SCHEMA=SCHEMA+SIGNING_SCHEMA
+SCHEMA_V10=SCHEMA
+SCHEMA=SCHEMA+PSBT_SCHEMA
+SCHEMA_V11=SCHEMA
+SCHEMA=SCHEMA+PSBT_SCHEMA_V12
 
 
 
@@ -161,8 +166,8 @@ class WalletDatabase:
                     db.execute("INSERT INTO wallet_checkpoints VALUES('__sdk6_bootstrap',?,1,0)",(bootstrap,))
                     db.execute('INSERT INTO wallet_identity VALUES(1,?,?)',(identity.wallet_id,_encode(identity)))
                     db.execute('PRAGMA application_id='+str(APPLICATION_ID));db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
-                elif version in (1,2,3,4,5,6,7,8,9) and application==APPLICATION_ID:
-                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3,4:SCHEMA_V4,5:SCHEMA_V5,6:SCHEMA_V6,7:SCHEMA_V7,8:SCHEMA_V8,9:SCHEMA_V9}[version]
+                elif version in (1,2,3,4,5,6,7,8,9,10,11) and application==APPLICATION_ID:
+                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3,4:SCHEMA_V4,5:SCHEMA_V5,6:SCHEMA_V6,7:SCHEMA_V7,8:SCHEMA_V8,9:SCHEMA_V9,10:SCHEMA_V10,11:SCHEMA_V11}[version]
                     old=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 256"))
                     if old!={_schema_name(statement):statement for statement in expected}:raise CompatibilityError(5009)
                     self._space()

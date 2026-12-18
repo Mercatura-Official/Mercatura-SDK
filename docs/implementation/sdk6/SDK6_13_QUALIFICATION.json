@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.13",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_tests": 55,
+  "fresh_installed_tests": 55,
+  "exact_wheel_entries": 79,
+  "schema_version_current": 12,
+  "live": "SDK6_13_LIVE_QUALIFICATION.json",
+  "migration": "SDK6_13_MIGRATION_QUALIFICATION.json",
+  "qualified": [
+    "Canonical bounded PSBTv0/DEFAULT0/proprietary field/complete prevout verification; unknown preservation and conflict preflight",
+    "Watch-only preparation/export, native independent offline signing while Core node stopped, partial signing and final native verification",
+    "Permanent outpoint reservations, one-time signer claims, atomic signed raw and PSBT persistence; concurrent worker exclusion and actual interrupted export/restart",
+    "Core-to-SDK conversion and Core finalization/import exact parity; actual mempool acceptance without mining or broadcasting",
+    "Recipient/input/change/fee immutability, repeated destinations retained; no private provider data",
+    "Explicit11->12 migration preserves original signed evidence/artifacts; reservation identity immutable"
+  ],
+  "development_correction": "Core strips previous witness in non-witness-UTXO; equivalent canonical full transaction bodies accepted, all other conflicts rejected. Continued existing signed artifact without re-signing.",
+  "native_reuse": "No native/dependency changes; previously qualified vectors, sanitizer and provenance evidence valid.",
+  "baseline": "PASS frozen110, snapshots139/215/410, pinned Core source and binaries",
+  "restrictions": [
+    "Offline authorization does not establish current chain spendability",
+    "No SDK7 independent MercaWeave input signing",
+    "No exactly-once external execution claim; exported/partial operations held indefinitely pending explicit reconciliation",
+    "Inherited restricted-build and Core maintenance limitations retained"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk6-13-final-source.log": "8cdce6befbc07aa41fa6504ddd096c03b5d7d5acd5ffab7fcf63780ec11b5cd3",
+    "/tmp/sdk6-13-wheel.log": "ac9446c4441ccae14b5bbe4c7f2bd2c03b5b29f7824f60acc04d3144aa824940",
+    "/tmp/sdk6-13-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5"
+  }
+}

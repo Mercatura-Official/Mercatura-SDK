@@ -115,6 +115,7 @@ class WalletCoinSelector:
                     examined+=1;old=row.observation
                     if explicit_inputs is None:cursor=(old.amount.units if self.policy.strategy=='largest_first' else old.height,row.sequence)
                     eligible=old.state=='CONFIRMED' and old.height is not None and old.height<=height and (not old.coinbase or height-old.height+1>=101) and db.execute('SELECT 1 FROM wallet_reservations WHERE output_sequence=? AND active=1',(row.sequence,)).fetchone() is None
+                    eligible=eligible and db.execute('SELECT 1 FROM wallet_psbt_reservations WHERE txid=? AND vout=? AND active=1',(old.outpoint.txid,old.outpoint.index)).fetchone() is None
                     if not eligible:
                         if explicit_inputs is not None:raise WalletError(6007)
                         continue

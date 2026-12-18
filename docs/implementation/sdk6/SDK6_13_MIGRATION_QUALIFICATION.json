@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "before": [
+    11,
+    2,
+    1
+  ],
+  "after": [
+    12,
+    2,
+    1
+  ],
+  "immutable_reservation_trigger": true,
+  "preserved_signed_evidence": true
+}

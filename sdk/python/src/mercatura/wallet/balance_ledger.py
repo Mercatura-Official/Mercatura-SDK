@@ -29,15 +29,15 @@ def contributions(bucket,reserved,units):
 
 
 def refresh_output_bucket(db,sequence):
-    row=db.execute('SELECT amount,state,height,coinbase FROM wallet_outputs WHERE sequence=?',(sequence,)).fetchone()
+    row=db.execute('SELECT amount,state,height,coinbase,txid,vout FROM wallet_outputs WHERE sequence=?',(sequence,)).fetchone()
     if row is None:raise WalletError(6008)
-    units,state,height,coinbase=row
+    units,state,height,coinbase,txid,vout=row
     tip=db.execute('SELECT height FROM wallet_sync WHERE singleton=1').fetchone()
     if tip is None:raise WalletError(6008)
     if state=='CONFIRMED':
         bucket='UNKNOWN' if height is None or height>tip[0] else 'IMMATURE' if coinbase and tip[0]-height+1<101 else 'CONFIRMED'
     else:bucket=state
-    reserved=int(db.execute('SELECT 1 FROM wallet_reservations WHERE output_sequence=? AND active=1',(sequence,)).fetchone() is not None)
+    reserved=int(db.execute('SELECT 1 FROM wallet_reservations WHERE output_sequence=? AND active=1',(sequence,)).fetchone() is not None or db.execute('SELECT 1 FROM wallet_psbt_reservations WHERE txid=? AND vout=? AND active=1',(txid,vout)).fetchone() is not None)
     old=db.execute('SELECT bucket,reserved,units FROM wallet_output_buckets WHERE output_sequence=?',(sequence,)).fetchone()
     if old==(bucket,reserved,units):return
     previous={key:0 for key in COLUMNS} if old is None else contributions(*old)

@@ -1,3 +1,24 @@
+# Current SDK6 continuation checkpoint
+
+SDK6.1-13 qualified; this SDK6.13 commit becomes accepted after authoritative push.
+Accepted after sync: SDK6=75%, overall=59.00%. Source55/fresh wheel55/79 entriesPASS.
+See SDK6_13_QUALIFICATION.json and live/migration records. Core finalization matches
+native offline signing; node stopped during signing. No new mining/broadcast at13.
+Owned fixture STOPPED, height102, now schema12. Original13 signed txid
+3464ebe7a0c8cc38877461ad8cda770557750bfb0eca825e6e118a208c947944
+is NOT broadcast; signed bytes and sdk6-13-ticket.json retained. Reuse original
+for14 submission; never re-sign/recreate. Original12 is confirmed and never resubmit.
+NEXT SDK6.14 explicit native submission using durable signed evidence + shared
+SubmissionJournal, one-time claim, original-only ambiguity reconciliation and
+confirmation/conflict/reorg tracking. No provider secrets or Core wallet required.
+Use qualified TransactionClient.test_acceptance (generic mutation RPC is blocked).
+Then15 exact Core portable records/backup,16docs,17integration,18audit and ownerSTOP.
+No active heavy jobs/Core node; native/dependencies unchanged. Salt32/private namespaces,
+frozen110, prior snapshots139/215/410, pinned Core and inherited four findings retained.
+No new dependencies/Core edits/releases/tags/GitHub or SDK7. Continue autonomously.
+
+## Previous checkpoint chronology
+
 # Current SDK6 execution-resource continuation checkpoint
 
 SDK6.1-12 accepted and synchronizede1ba7bcf152b64d9a7a35c0de5fc57e629d0ed76.

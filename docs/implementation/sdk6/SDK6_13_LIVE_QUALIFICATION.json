@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "operation": "sdk6-13-offline-psbt",
+  "txid": "3464ebe7a0c8cc38877461ad8cda770557750bfb0eca825e6e118a208c947944",
+  "core_to_sdk": true,
+  "sdk_to_core": true,
+  "core_finalized_psbt_import": true,
+  "node_stopped_during_signing": true,
+  "core_mempool_allowed": true,
+  "serialized_bytes": 5450,
+  "actual_fee_units": 6,
+  "recipient_units": [
+    10000,
+    10001
+  ],
+  "core_wallets_created": 0,
+  "blocks_mined": 0,
+  "transactions_broadcast": 0,
+  "seconds": 1.671,
+  "owned_node_state": "STOPPED"
+}

@@ -234,16 +234,18 @@ class WalletStateStore:
                 current=self._output(db.execute('SELECT '+_OUTPUT_COLUMNS+' FROM wallet_outputs WHERE sequence=?',(output.sequence,)).fetchone())
                 if current!=output or current.observation.state!='CONFIRMED' or current.observation.height is None or current.observation.height>sync[1]:raise WalletError(6007)
                 if current.observation.coinbase and sync[1]-current.observation.height+1<101:raise WalletError(6007)
+                if db.execute('SELECT 1 FROM wallet_psbt_reservations WHERE txid=? AND vout=? AND active=1',(current.observation.outpoint.txid,current.observation.outpoint.index)).fetchone():raise WalletError(6007)
                 db.execute('INSERT INTO wallet_reservations(output_sequence,operation_sequence,active) VALUES(?,?,1)',(output.sequence,op.sequence))
                 refresh_output_bucket(db,output.sequence)
             db.execute('UPDATE wallet_sync SET revision=revision+1 WHERE singleton=1')
             db.execute("UPDATE wallet_operations SET state='RESERVED',version=version+1 WHERE sequence=?",(op.sequence,));self._audit(db,'INPUTS_RESERVED',dict(count=len(outputs)),op.sequence)
 
-    def _persist_signed(self,operation,txid,raw,*,claim=None,signing_owner=None,expected_generation=None,expected_outputs=None):
+    def _persist_signed(self,operation,txid,raw,*,claim=None,signing_owner=None,expected_generation=None,expected_outputs=None,external_psbt=False,require_chain_ready=True,psbt_artifact=None):
         """Storage-only evidence primitive; signing controller verifies content first."""
         operation_id(operation);identifier(txid)
         if type(raw) is not bytes or not 1<=len(raw)<=self.database.storage_policy.maximum_transaction_bytes:raise ValidationError(4001)
         digest=hashlib.sha256(raw).hexdigest()
+        if psbt_artifact is not None and (not external_psbt or type(psbt_artifact) is not bytes or not 5<=len(psbt_artifact)<=8388608):raise ValidationError(4001)
         if expected_outputs is not None and (type(expected_outputs) is not tuple or len(expected_outputs)>self.database.storage_policy.mutation_batch):raise ValidationError(4001)
         with self.database._atomic() as db:
             op=self._operation(db.execute('SELECT '+_OPERATION_COLUMNS+' FROM wallet_operations WHERE operation=?',(operation,)).fetchone())
@@ -255,15 +257,18 @@ class WalletStateStore:
                 return op.state=='RECONCILIATION'
             if signing_owner is not None:
                 if op.state!='EXTERNAL_SIGNING' or db.execute('SELECT owner,phase FROM wallet_signing_claims WHERE operation_sequence=?',(op.sequence,)).fetchone()!=(signing_owner,'STARTED'):raise WalletError(6011)
+            elif external_psbt:
+                if op.kind!='PSBT' or op.state!='EXTERNAL_SIGNING' or db.execute('SELECT 1 FROM wallet_psbt_operations WHERE operation_sequence=? AND (exported=1 OR sign_started=1)',(op.sequence,)).fetchone() is None:raise WalletError(6011)
             elif op.state not in ('RESERVED','CONSTRUCTED'):raise WalletError(6011)
             quarantine=False
             if expected_generation is not None:
                 quarantine=db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()!=(expected_generation,)
-                quarantine=quarantine or db.execute('SELECT state FROM wallet_sync WHERE singleton=1').fetchone()!=('READY',)
+                quarantine=quarantine or require_chain_ready and db.execute('SELECT state FROM wallet_sync WHERE singleton=1').fetchone()!=('READY',)
                 quarantine=quarantine or db.execute("SELECT 1 FROM wallet_operations WHERE sequence!=? AND state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION') LIMIT 1",(op.sequence,)).fetchone() is not None
             if expected_outputs is not None:
                 for sequence,version in expected_outputs:
                     quarantine=quarantine or db.execute("SELECT o.version,o.state FROM wallet_outputs o JOIN wallet_reservations r ON r.output_sequence=o.sequence WHERE o.sequence=? AND r.operation_sequence=? AND r.active=1",(sequence,op.sequence)).fetchone()!=(version,'CONFIRMED')
+            if psbt_artifact is not None:db.execute("INSERT INTO wallet_psbt_artifacts(operation_sequence,kind,payload,sha256) VALUES(?,'SIGNED',?,?)",(op.sequence,psbt_artifact,hashlib.sha256(psbt_artifact).hexdigest()))
             db.execute('INSERT INTO wallet_signed_evidence VALUES(?,?,?,?)',(op.sequence,txid,raw,digest))
             db.execute('UPDATE wallet_operations SET state=?,version=version+1 WHERE sequence=?',('RECONCILIATION' if quarantine else 'SIGNED',op.sequence));self._audit(db,'SIGNED_EVIDENCE_PERSISTED',dict(txid=txid,sha256=digest,quarantined=quarantine),op.sequence)
             if signing_owner is not None:db.execute("UPDATE wallet_signing_claims SET phase='SIGNED' WHERE operation_sequence=?",(op.sequence,))

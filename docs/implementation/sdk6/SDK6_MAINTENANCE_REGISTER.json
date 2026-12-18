@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "scope": "SDK6 current inherited maintenance dispositions; SDK3/4/5 historical registers unchanged",
+  "items": [
+    {
+      "id": "SDK3-BUILD-001",
+      "severity": "MEDIUM",
+      "status": "MITIGATED_OPEN_RESTRICTED_BUILD",
+      "builder": "setuptools==84.2.1",
+      "reported_cve": "CVE-2026-145817",
+      "controls": [
+        "explicit packages",
+        "include-package-data=false",
+        "approved py.typed data only",
+        "exact allowlist and duplicate rejection",
+        "hash-pinned offline local build",
+        "artifact/provenance review"
+      ],
+      "current_wheel_inventory": 84,
+      "closure": "Qualify a verified upstream correction for both build_py.exclude_data_files and discovery._Filter; separately qualify source distributions. No automatic upgrade or public release.",
+      "current_wheel_inventory_evidence": "SDK6_17_WHEEL_QUALIFICATION.json",
+      "sdk5_security_review": "SDK5_SECURITY_REVIEW.json",
+      "sdk6_security_review": "SDK6_18_FINAL_AUDIT.json",
+      "historical_inventory_note": "The reused builder dependency description says46-file from an older baseline; the actual current exact reviewed wheel inventory is84. Neither46 nor SDK5 historical54 is the current acceptance limit."
+    },
+    {
+      "id": "REPEATED_DESTINATION_OUTPUTS",
+      "status": "RESOLVED_ACCEPTED_SDK4.8",
+      "core_restriction": "RPC ParseOutputs duplicate decoded destination check, not destination-uniqueness consensus",
+      "resolution": "Explicit ordered unsigned native wire construction, Core funding, raw signing or Core PSBT conversion/metadata-only enrichment/process/finalize, exact final output mapping and normal durable broadcast gates",
+      "evidence": [
+        "scripts/sdk4_ordered_qualify.py",
+        "docs/exchange/ORDERED_TRANSACTIONS.md",
+        "SDK4_8_HISTORICAL_QUALIFICATION.json",
+        "SDK4_8_PACKAGE_QUALIFICATION.json"
+      ],
+      "legacy": "Original SDK3 RPC constructors remain restrictive; new ordered API is explicit. No output merge, joinpsbts ordering, standalone utility or Core change.",
+      "commit": "295a748841d0bf0669f519bb457678788c0ca52f",
+      "sdk6_disposition": "Independent ordered construction, Standard PQ signing and PSBT workflows preserve individual repeated outputs. Actual pinned Core regtest acceptance and confirmation qualified; Core RPC constructor restriction unchanged."
+    },
+    {
+      "id": "CORE_WALLET_MATURITY_POLICY",
+      "status": "DEFERRED_CORE_MAINTENANCE_NOT_SDK4_BLOCKER",
+      "consensus_next_candidate_confirmations": 100,
+      "normal_wallet_selection_confirmations": 101,
+      "requirement": "Separate Core maintenance review; future behavior change requires joint Core/SDK compatibility audit and explicit baseline revision. SDK4 preserves pinned behavior.",
+      "latest_owner_timing": "Core modifications deferred until the entire SDK is complete; later separately authorized correction requires joint Core/SDK compatibility audit",
+      "sdk6_disposition": "Independent default coin selection preserves101; candidate consensus eligibility remains100. No Core change; defer until whole SDK complete and separately authorize joint Core/SDK compatibility audit."
+    },
+    {
+      "id": "SDK4-BATCH-001",
+      "severity": "LOW",
+      "status": "RESOLVED_ACCEPTED",
+      "root_cause": "Initial SDK serialized-byte bound was conservatively derived from conventional weight and unnecessarily rejected Core-standard native PQ transactions above100000 bytes.",
+      "resolution": "Separate configurable byte budget (default400000, bounded by existing transport limit), actual conventional weight<=400000 and verification cost<=16000; full-byte fees unchanged. Explicit audited policy revision only without active/uncertain batches; existing budgets preserved.",
+      "live_evidence": {
+        "serialized_bytes": 101012,
+        "conventional_weight": 103766,
+        "pq_signatures": 19,
+        "core_fee_size": 101012,
+        "broadcast_confirmed": true
+      },
+      "evidence": [
+        "scripts/sdk4_batch_resource_qualify.py",
+        "SDK4_BATCH_001_PACKAGE_QUALIFICATION.json"
+      ],
+      "commit": "44a2debe75400765736ddd9f4a7be880be3494ad"
+    },
+    {
+      "id": "SDK4-STORAGE-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED_ACCEPTED_SDK4.17",
+      "root_cause": "Arbitrary lifetime row guards and database cap coupled to historical full-table materialization/reconciliation; not demonstrated exchange capacity. No known record loss or duplicate execution.",
+      "impact": "Production-readiness capacity restriction; integrated/final acceptance require coordinated correction and measured qualification, not guard removal alone.",
+      "requirements": "SDK4_STORAGE_SCALABILITY_REQUIREMENTS.md",
+      "partial_resolution": "Locally qualified schema9 indexed storage foundation, optional quotas/capacity budgets, counters, bounded export pages, point lookup and metrics;154 source/wheel tests. Preliminary7-million-record fixture passed; final enhanced run ongoing. Bounded live history/reconciliation and consumer replay remain OPEN.",
+      "affected_acceptance_gates": [
+        "SDK4.17",
+        "SDK4.18"
+      ],
+      "retention": "Retain all permanent identity, financial evidence and audit records; no pruning or completed archival claim.",
+      "evidence": [
+        "SDK4_STORAGE_AUDIT.md",
+        "SDK4_STORAGE_CONTINUATION_DESIGN.md",
+        "SDK4_STORAGE_001_FOUNDATION_PACKAGE_QUALIFICATION.json",
+        "SDK4_STORAGE_CAPACITY_PRELIMINARY.json",
+        "scripts/sdk4_storage_capacity_qualify.py",
+        "sdk/python/tests/test_exchange_storage.py"
+      ],
+      "foundation_commit": "0e765ff1d73cfda543da00831ea460ced2102d4e",
+      "foundation_capacity": "PASS; source-hashed SDK4_STORAGE_CAPACITY_QUALIFICATION.json, up to7000157 linked records; full coordinated finding remains OPEN",
+      "remaining": "Bounded live monitor/settlement/accounting/reconciliation and complete historical audit; strict UTXO completeness overflow and per-operation histories; safe retention, no archive backend claim",
+      "stable_sequence_replay": {
+        "status": "ACCEPTED_COMPONENT",
+        "schema_version": 10,
+        "source_tests": 165,
+        "installed_tests": 165,
+        "maximum_historical_events": 1000003,
+        "maximum_linked_records": 10000219,
+        "evidence": [
+          "SDK4_STORAGE_001_REPLAY_SOURCE_QUALIFICATION.json",
+          "SDK4_STORAGE_REPLAY_QUALIFICATION.json"
+        ],
+        "commit": "b068dbfc4d697564923bf2184ee00cafee9f3a31"
+      },
+      "journal_component": {
+        "status": "ACCEPTED_COMPONENT",
+        "schema_version": 3,
+        "source_and_installed_tests": 171,
+        "boundary_operations": 100001,
+        "evidence": [
+          "SDK4_STORAGE_001_JOURNAL_SOURCE_QUALIFICATION.json",
+          "SDK4_JOURNAL_CAPACITY_QUALIFICATION.json"
+        ],
+        "commit": "b759f63e25415f3f9bd9a24097d067403469181f"
+      },
+      "bounded_holds": {
+        "status": "ACCEPTED_COMPONENT",
+        "schema_version": 11,
+        "focused_installed_tests": 49,
+        "retained_operations": 1000003,
+        "history_wide_hold_updates": "REPLACED_BY_DURABLE_EPOCH",
+        "evidence": "SDK4_FINANCIAL_HOLD_QUALIFICATION.json",
+        "commit": "8b71a54a50e8cd9187cb9e621e26b74702e4222a"
+      },
+      "backup_budget": {
+        "status": "ACCEPTED_COMPONENT",
+        "default_bytes": 268435456,
+        "configured_maximum": "positive signed64-bit, finite and explicit",
+        "source_tests": 4,
+        "installed_tests": 4,
+        "streaming_and_safety_checks": "UNCHANGED",
+        "commit": "366b62d1757be96c89120455e020ce22b41147c0"
+      },
+      "source_accumulation": {
+        "status": "ACCEPTED_LOCAL_COMPONENT_PARENT_OPEN",
+        "schema": 12,
+        "source_tests": 7,
+        "installed_tests": 34,
+        "generated_status_updates": 100,
+        "financial_authorization": false,
+        "remaining": "Core history and financial reconciliation integration required",
+        "commit": "23cd2286f3879d9c5d49fb5e4f2153cbb16cd50d"
+      },
+      "bounded_settlement": {
+        "status": "QUALIFIED_LOCAL_COMPONENT_PARENT_OPEN",
+        "schema": 16,
+        "evidence": "SDK4_17_SETTLEMENT_COMPONENT_QUALIFICATION.json",
+        "closure": false
+      },
+      "blocking_history_disposition": "Owner-approved SDK/Core resource separation; SDK4-HISTORY-001 deferred until whole SDK complete. Complete bounded SDK reconciliation remains mandatory.",
+      "closure_evidence": "SDK4_STORAGE_CLOSURE.json",
+      "source_installed_tests": 273,
+      "normalized_history_schema": 17,
+      "qualification_commit": "afd9c494de426bb8eccad9acc449b3b268cd4e91",
+      "core_resource_limitation": "SDK4-HISTORY-001_DEFERRED_OWNER_APPROVED",
+      "archival": "DEFERRED_RETAIN_ALL_NO_EVICTION"
+    },
+    {
+      "finding_id": "SDK4-SUBMIT-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "evidence": "SDK4_SUBMIT_001_FINDING.json",
+      "blocking_open_security": false,
+      "commit": "4223840bcada4f6171978ceeddda98fd988fdda1"
+    },
+    {
+      "finding_id": "SDK4-RESCAN-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "evidence": "SDK4_RESCAN_001_FINDING.json",
+      "blocking_open_security": false
+    },
+    {
+      "id": "SDK4-HISTORY-001",
+      "severity": "MEDIUM",
+      "status": "DEFERRED_OWNER_APPROVED_CORE_RPC_LIMITATION",
+      "parent": "SDK4-STORAGE-001",
+      "evidence": "SDK4_17_CORE_HISTORY_FINDING.json",
+      "core_modified": false,
+      "sdk6_disposition": "Bounded independent public-block provider, durable cursor and fail-closed incomplete/pruned/mempool-budget handling preserved. Does not bound internal Core RPC allocation or establish unrestricted production scalability. Future Core correction needs SDK integration and joint compatibility qualification."
+    }
+  ],
+  "source_register": "../sdk4/SDK4_PATCH_REGISTER.json",
+  "core_modifications": "Deferred until entire SDK complete; future Core correction requires SDK integration and joint qualification; none performed in SDK5",
+  "historical_register": "../sdk5/SDK5_MAINTENANCE_REGISTER.json"
+}

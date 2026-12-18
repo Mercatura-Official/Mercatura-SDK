@@ -1,3 +1,27 @@
+# Current SDK6 completion checkpoint
+
+SDK6.1-17 accepted and synchronized at2e32d0a;98% SDK6/61.76% overall.
+SDK6.18 final technical audit PASS pending qualification commit/push and receipt.
+All18 records/61 grouped requirements;628 implementation/88 evidence files.
+Source465/fresh isolated wheel465/no skips; exact runtime/tests/native unchanged
+since17, evidence reused.1000 distinct generated cases;88.03% measured line coverage.
+Native Debug17/Release17/SAN13/PythonSAN6 reused with exact source/artifact hashes;
+47 exports/11 native installed entries/84 wheel entries/zero Python runtime deps.
+SDK6.18 complete3840/16 historical suites;110 hashes;prior139/215/410 snapshots;
+pinned Core source/binaries;105 wallet dependency files/private namespaces PASS.
+Source isolated-child import environment disposition preserved in17 records; no
+SDK/test weakening. No new Core mining, Python full rerun or capacity benchmark.
+No unresolved HIGH/CRITICAL; inherited4 maintenance matters/restricted build remain.
+Owner acceptance PENDING; no production certification/stable/public release.
+All owned nodes STOPPED. Active fixture recovery-v3; original12/13/17 confirmed.
+Mixed17 candidate SIGNED_NOT_SUBMITTED permanently held; never auto submit/recreate.
+Next: inspect intended final diff, commit/push18 qualification, verify authoritative
+sync, record acceptance receipt/100% SDK6/62% overall, commit/push, final clean
+HEAD=origin/main=authoritative main. STOP_FOR_SDK6_OWNER_ACCEPTANCE; NO SDK7.
+Full details SDK6_COMPLETION_REPORT.md,SDK6_18_FINAL_AUDIT.json and resume JSON.
+
+## Superseded execution chronology (preserved)
+
 # Current SDK6 continuation checkpoint
 
 SDK6.1-17 qualified; this SDK6.17 commit becomes accepted after authoritative push.

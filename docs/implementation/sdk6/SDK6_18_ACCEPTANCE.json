@@ -1,0 +1,18 @@
+{
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "owner_acceptance": "PENDING",
+  "qualification_commit": null,
+  "qualification_commit_lookup": "Latest SDK6.18 qualification commit preceding the accepted completion receipt",
+  "completion_commit_lookup": "Latest commit modifying this receipt after status ACCEPTED; final response reports exact synchronized HEAD",
+  "authoritative_repository": "https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK",
+  "branch": "main",
+  "audit": "SDK6_18_FINAL_AUDIT.json",
+  "report": "SDK6_COMPLETION_REPORT.md",
+  "accepted_sdk6_percent": 98,
+  "revised_overall_sdk_percent": 61.76,
+  "final_qualified_sdk6_percent_after_sync": 100,
+  "final_overall_percent_after_sync": 62.0,
+  "production_release": "NOT_AUTHORIZED",
+  "sdk7": "NOT_STARTED",
+  "next": "Synchronize qualified18, then completion receipt; STOP for owner acceptance"
+}

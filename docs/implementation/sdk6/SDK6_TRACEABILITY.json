@@ -233,7 +233,8 @@
           "status": "ACCEPTED",
           "evidence": "SDK6_8_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "cc9214e6d1c85f583956156f079131ce89cebdf6"
     },
     {
       "id": "SDK6.9",
@@ -259,7 +260,8 @@
           "status": "ACCEPTED",
           "evidence": "SDK6_9_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "c9bd34787c092b79ae9aecf34b6977c5e55648cf"
     },
     {
       "id": "SDK6.10",
@@ -285,7 +287,8 @@
           "status": "ACCEPTED",
           "evidence": "SDK6_10_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "1591c76e2e5ddb027e5f5646c81aa8c505808ea2"
     },
     {
       "id": "SDK6.11",
@@ -311,7 +314,8 @@
           "status": "ACCEPTED",
           "evidence": "SDK6_11_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "13c86a5d624b026820107c0948b4087457a5f92a"
     },
     {
       "id": "SDK6.12",
@@ -496,28 +500,32 @@
           "status": "ACCEPTED",
           "evidence": "SDK6_17_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "2e32d0a0ce1640ed2d6be6a06872498927da6333"
     },
     {
       "id": "SDK6.18",
       "title": "Final audit and acceptance",
       "weight": 2,
-      "status": "IN_PROGRESS",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK6.18.1",
           "requirement": "All18 acceptance records/traceability/API/dependency/license/security/packaging/docs/deferred audit",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_18_QUALIFICATION.json"
         },
         {
           "id": "SDK6.18.2",
           "requirement": "Accumulated regression/3840historical/110hashes/SDK3-5 snapshots/Core integrity",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_18_QUALIFICATION.json"
         },
         {
           "id": "SDK6.18.3",
           "requirement": "Final report/synchronized clean authoritative main; STOPowner beforeSDK7",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_18_QUALIFICATION.json"
         }
       ]
     }

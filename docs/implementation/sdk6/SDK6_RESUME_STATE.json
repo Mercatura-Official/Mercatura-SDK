@@ -1,12 +1,15 @@
 {
-  "status": "SDK6_17_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_accepted_subphase": "SDK6.17_AFTER_PUSH",
+  "status": "SDK6_18_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_accepted_subphase": "SDK6.17",
+  "last_synchronized_commit": "2e32d0a0ce1640ed2d6be6a06872498927da6333",
   "accepted_sdk6_percent": 98,
   "revised_overall_sdk_percent": 61.76,
   "current_subphase": "SDK6.18",
-  "qualification": "SDK6_17_QUALIFICATION.json",
-  "next": "Final18 audit/inventory/trace/API/security/license/docs/final3840/110/snapshots/Core; reuse unchanged17 full qualification; final clean authoritative sync and owner STOP. NoSDK7.",
+  "qualification": "SDK6_18_QUALIFICATION.json",
+  "audit": "SDK6_18_FINAL_AUDIT.json",
+  "next": "Audit intended final diff; commit/push SDK6.18 qualification; verify authoritative synchronization; commit completion receipt and final clean sync; STOP for SDK6 owner acceptance. Do not begin SDK7.",
   "jobs": [],
-  "owned_core_node": "STOPPED",
-  "native_install": "build/sdk6-recovery-install"
+  "owned_core_nodes": "STOPPED",
+  "native_install": "build/sdk6-recovery-install",
+  "synthetic_mixed_candidate": "SIGNED_NOT_SUBMITTED; permanent evidence/reservation retained; never automatically submit/recreate/re-sign"
 }

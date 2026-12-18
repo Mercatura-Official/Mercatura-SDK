@@ -59,7 +59,7 @@
     "default_confirmations": 24,
     "scope": "SDK4 application policy, not consensus or independent-wallet maturity"
   },
-  "maintenance_register": "../implementation/sdk5/SDK5_MAINTENANCE_REGISTER.json",
+  "maintenance_register": "../implementation/sdk6/SDK6_MAINTENANCE_REGISTER.json",
   "restrictions": [
     "Restricted local build/artifact inventories; source distribution separately qualified; no public stable release",
     "Configured Core trust and internal history/mempool limits remain; no unrestricted production scalability",

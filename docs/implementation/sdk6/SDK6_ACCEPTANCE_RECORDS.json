@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "scope": "Technical subphase acceptance within approved SDK6 scope; final project-owner acceptance pending",
+  "subphases": [
+    {
+      "id": "SDK6.1",
+      "title": "Architecture and baseline audit",
+      "weight": 3,
+      "status": "ACCEPTED",
+      "commit": "f92faf2f95b2a86f2de4624b029906f382b44ff2",
+      "qualification": "SDK6_1_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.1.1",
+        "SDK6.1.2",
+        "SDK6.1.3",
+        "SDK6.1.4",
+        "SDK6.1.5"
+      ]
+    },
+    {
+      "id": "SDK6.2",
+      "title": "Wallet types and lifecycle",
+      "weight": 4,
+      "status": "ACCEPTED",
+      "commit": "a550e4fb18322fbf8f310b052fe820c847c8066a",
+      "qualification": "SDK6_2_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.2.1",
+        "SDK6.2.2",
+        "SDK6.2.3"
+      ]
+    },
+    {
+      "id": "SDK6.3",
+      "title": "Master seeds and key derivation",
+      "weight": 5,
+      "status": "ACCEPTED",
+      "commit": "31506f5a9cbb0da7f447b64626930275d261491b",
+      "qualification": "SDK6_3_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.3.1",
+        "SDK6.3.2",
+        "SDK6.3.3"
+      ]
+    },
+    {
+      "id": "SDK6.4",
+      "title": "Standard PQ address management",
+      "weight": 5,
+      "status": "ACCEPTED",
+      "commit": "9cba682632dfb803585d8fa0f906be8a09b2357b",
+      "qualification": "SDK6_4_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.4.1",
+        "SDK6.4.2",
+        "SDK6.4.3"
+      ]
+    },
+    {
+      "id": "SDK6.5",
+      "title": "Persistent wallet storage",
+      "weight": 8,
+      "status": "ACCEPTED",
+      "commit": "6f6a9b5da04a80801a64cb0ec02c1bafbecbdc35",
+      "qualification": "SDK6_5_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.5.1",
+        "SDK6.5.2",
+        "SDK6.5.3"
+      ]
+    },
+    {
+      "id": "SDK6.6",
+      "title": "Wallet encryption and locking",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "commit": "6e501ce4b102d67650883a2e50791e84479654a6",
+      "qualification": "SDK6_6_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.6.1",
+        "SDK6.6.2",
+        "SDK6.6.3",
+        "SDK6.6.4"
+      ]
+    },
+    {
+      "id": "SDK6.7",
+      "title": "Blockchain data interfaces",
+      "weight": 5,
+      "status": "ACCEPTED",
+      "commit": "9cdbe30ce65e0fdad46f1583267edb505de801b2",
+      "qualification": "SDK6_7_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.7.1",
+        "SDK6.7.2",
+        "SDK6.7.3"
+      ]
+    },
+    {
+      "id": "SDK6.8",
+      "title": "UTXO discovery and balances",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "commit": "cc9214e6d1c85f583956156f079131ce89cebdf6",
+      "qualification": "SDK6_8_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.8.1",
+        "SDK6.8.2",
+        "SDK6.8.3"
+      ]
+    },
+    {
+      "id": "SDK6.9",
+      "title": "Coin selection and reservations",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "commit": "c9bd34787c092b79ae9aecf34b6977c5e55648cf",
+      "qualification": "SDK6_9_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.9.1",
+        "SDK6.9.2",
+        "SDK6.9.3"
+      ]
+    },
+    {
+      "id": "SDK6.10",
+      "title": "Independent transaction construction",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "commit": "1591c76e2e5ddb027e5f5646c81aa8c505808ea2",
+      "qualification": "SDK6_10_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.10.1",
+        "SDK6.10.2",
+        "SDK6.10.3"
+      ]
+    },
+    {
+      "id": "SDK6.11",
+      "title": "Fee estimation and change",
+      "weight": 5,
+      "status": "ACCEPTED",
+      "commit": "13c86a5d624b026820107c0948b4087457a5f92a",
+      "qualification": "SDK6_11_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.11.1",
+        "SDK6.11.2",
+        "SDK6.11.3"
+      ]
+    },
+    {
+      "id": "SDK6.12",
+      "title": "Standard PQ transaction signing",
+      "weight": 8,
+      "status": "ACCEPTED",
+      "commit": "e1ba7bcf152b64d9a7a35c0de5fc57e629d0ed76",
+      "qualification": "SDK6_12_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.12.1",
+        "SDK6.12.2",
+        "SDK6.12.3",
+        "SDK6.12.4"
+      ]
+    },
+    {
+      "id": "SDK6.13",
+      "title": "PSBT and offline signing",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "commit": "2d5eb750921e8d961e0a83360d255eaa1f7dc170",
+      "qualification": "SDK6_13_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.13.1",
+        "SDK6.13.2",
+        "SDK6.13.3",
+        "SDK6.13.4"
+      ]
+    },
+    {
+      "id": "SDK6.14",
+      "title": "Broadcasting and submission recovery",
+      "weight": 5,
+      "status": "ACCEPTED",
+      "commit": "d716f270b411607f554ec5fa0fb67936614c15d5",
+      "qualification": "SDK6_14_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.14.1",
+        "SDK6.14.2",
+        "SDK6.14.3"
+      ]
+    },
+    {
+      "id": "SDK6.15",
+      "title": "Backup restoration and rescanning",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "commit": "d646b61b08b3fdf2e8b92d8efa77c333911e3e52",
+      "qualification": "SDK6_15_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.15.1",
+        "SDK6.15.2",
+        "SDK6.15.3",
+        "SDK6.15.4"
+      ]
+    },
+    {
+      "id": "SDK6.16",
+      "title": "Developer documentation",
+      "weight": 4,
+      "status": "ACCEPTED",
+      "commit": "8a79db3066e744d459e9b2b1df5457bd0e58dc28",
+      "qualification": "SDK6_16_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.16.1",
+        "SDK6.16.2",
+        "SDK6.16.3",
+        "SDK6.16.4"
+      ]
+    },
+    {
+      "id": "SDK6.17",
+      "title": "Integrated wallet qualification",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "commit": "2e32d0a0ce1640ed2d6be6a06872498927da6333",
+      "qualification": "SDK6_17_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.17.1",
+        "SDK6.17.2",
+        "SDK6.17.3"
+      ]
+    },
+    {
+      "id": "SDK6.18",
+      "title": "Final audit and acceptance",
+      "weight": 2,
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "commit": null,
+      "qualification": "SDK6_18_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK6.18.1",
+        "SDK6.18.2",
+        "SDK6.18.3"
+      ]
+    }
+  ],
+  "final_commit_lookup": "SDK6_18_ACCEPTANCE.json completion receipt; final response reports exact synchronized HEAD"
+}

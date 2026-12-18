@@ -3,8 +3,15 @@
 SDK version1.0.0-dev, ABI target1.0. Linux x86-64 is the initial qualification
 platform. Windows/macOS/ARM64 portability is planned, not certified. There is no
 Core daemon, wallet, blockchain, RPC, mining or Qt requirement for native operations.
-Current staged build foundation does not yet qualify cryptographic operations or
-freeze function signatures; the maintained SDK5 checkpoint records accepted scope.
+The reviewed development ABI and cryptographic primitives have local SDK5 qualification.
+This is not independent audit or unrestricted production certification. The maintained
+[SDK5 checkpoint](../docs/implementation/sdk5/SDK5_CHECKPOINT.md) records accepted scope.
+
+Start with [build/installation](../docs/native/BUILD_INSTALLATION.md),
+[C API and ownership](../docs/native/C_API.md),
+[Python integration](../docs/native/PYTHON_INTEGRATION.md),
+[key management](../docs/native/KEY_MANAGEMENT.md) and
+[native MercaWeave boundaries](../docs/native/MERCAWEAVE.md).
 
 ## Local build
 

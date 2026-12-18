@@ -350,59 +350,64 @@
       "id": "SDK5.12",
       "title": "Security and robustness",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK5.12.1",
           "requirement": "KAT, malformed/boundary/resource/lifecycle tests",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_12_ROBUSTNESS_QUALIFICATION.json"
         },
         {
           "id": "SDK5.12.2",
           "requirement": "Sanitizers, concurrency, RNG failures and error translation",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_12_ROBUSTNESS_QUALIFICATION.json"
         },
         {
           "id": "SDK5.12.3",
           "requirement": "Dependency/symbol inventory and production exclusion of test APIs",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_12_ROBUSTNESS_QUALIFICATION.json"
         },
         {
           "id": "SDK5.12.4",
           "requirement": "No unresolved blockingHIGH/CRITICAL; lower findings justified, no certification claim",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_12_ROBUSTNESS_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "cd9ff5c9830e48d5068149b58d2e77a25d24d7fe"
     },
     {
       "id": "SDK5.13",
       "title": "Packaging and documentation",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK5.13.1",
           "requirement": "Native artifacts/header/build/install/API/ownership/key guidance",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_13_DOCUMENTATION_QUALIFICATION.json"
         },
         {
           "id": "SDK5.13.2",
           "requirement": "Python guide, native dependency/license records/checksums/matrix/restricted build",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_13_DOCUMENTATION_QUALIFICATION.json"
         },
         {
           "id": "SDK5.13.3",
           "requirement": "Every applicable guide: StandardPQ/MercaWeave, eligible groups, size/fees/congestion benefits, use cases, key management and limits",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_13_DOCUMENTATION_QUALIFICATION.json"
         },
         {
           "id": "SDK5.13.4",
           "requirement": "No SDK6/7 functionality claim; verified usable artifacts/docs",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_13_DOCUMENTATION_QUALIFICATION.json"
         }
       ]
     },
@@ -440,8 +445,8 @@
       ]
     }
   ],
-  "accepted_sdk5_percent": 83,
-  "revised_overall_sdk_percent": 48.3,
+  "accepted_sdk5_percent": 90,
+  "revised_overall_sdk_percent": 49.0,
   "progress_formula": "40+0.10*acceptedSDK5percent",
   "scope_exclusions": [
     "Independent wallet/transaction authorization workflows",
@@ -452,7 +457,7 @@
     "Stable/public release",
     "SDK6"
   ],
-  "maintenance_register": "../sdk4/SDK4_PATCH_REGISTER.json",
+  "maintenance_register": "SDK5_MAINTENANCE_REGISTER.json",
   "security": "No secrets/logged diagnostics; OS randomness fail closed; all Core interoperability mandatory; no production certification/independent audit claim",
   "execution": "Focused tests, reuse unchanged expensive evidence, mandatory integration/final gates, commit/push/verify each phase, preserve partial work and checkpoint on genuine blocker/resource exhaustion"
 }

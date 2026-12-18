@@ -1,0 +1,47 @@
+{
+  "sdk": "1.0.0-dev",
+  "abi": "1.0",
+  "backend": "mldsa-nativev2.0.0/834a90d",
+  "core_reference": "1.0.4/a2e485b",
+  "native_daemon_required": false,
+  "rpc_native_library_required": false,
+  "qualified": [
+    {
+      "os": "Linux",
+      "architecture": "x86-64",
+      "compiler": "GCC11.4",
+      "builds": [
+        "Debug",
+        "Release",
+        "ASan/UBSan/LeakSanitizer"
+      ],
+      "core_oracle": true
+    },
+    {
+      "os": "Linux",
+      "architecture": "x86-64",
+      "compiler": "Clang14",
+      "builds": [
+        "Release"
+      ],
+      "core_oracle": false,
+      "limitation": "Pinned Core header consteval incompatibility; native library/consumer tests PASS"
+    }
+  ],
+  "python_tested": "3.10.12",
+  "python_supported_contract": ">=3.10",
+  "other_python_versions": "not tested here",
+  "system_runtime": "Ubuntu GLIBC2.35; libstdc++ and libgcc_s; no older libc/OS binary compatibility claim",
+  "planned_unqualified": [
+    "Windows",
+    "macOS",
+    "ARM64"
+  ],
+  "excluded": [
+    "WASM/browser",
+    "TypeScript/Go production bindings",
+    "independent native wallet/transaction authorization"
+  ],
+  "release": "Development local qualification only, no certification/stable publication",
+  "future_core_changes": "Mandatory joint Core/SDK interoperability, ABI/binding and regression audit; preserve current pinned baseline until separately authorized"
+}

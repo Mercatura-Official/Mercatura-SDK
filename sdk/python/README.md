@@ -316,3 +316,16 @@ Archival/eviction and additional database backends are not implemented. Use the
 [listing/compatibility package](../../docs/exchange/LISTING.md) to plan deployment-
 specific approval, ledger, custody, recovery and capacity qualification. SDK5/native
 independent custody and cryptography are outside the completed SDK4 scope.
+
+
+## Optional SDK5 native primitives
+
+The separate libmercatura development library supplies Core-compatible ML-DSA-65,
+hashing/KDF and Standard PQ/MercaWeave derivation primitives without a Core node.
+[Explicit ctypes loading and ownership](../../docs/native/PYTHON_INTEGRATION.md)
+keep native absence independent of existing RPC/exchange functions. This does not
+replace Core-managed financial signing or implement future independent wallets.
+For eligible MercaWeave inputs, group-aware Core-backed batching can reduce
+signature overhead, transaction fees, block-space use and congestion pressure.
+Preserve backup, group eligibility and recovery readiness before distribution;
+[SDK5 MercaWeave scope](../../docs/native/MERCAWEAVE.md) explains those boundaries.

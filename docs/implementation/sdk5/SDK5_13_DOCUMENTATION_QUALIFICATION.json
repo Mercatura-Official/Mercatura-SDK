@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "guides": 7,
+  "local_links": 45,
+  "api_functions": 34,
+  "role_specific_mercaweave": "build/deployment operators, C integrators, Python apps/exchanges, custodians/wallet developers; distinct explanations with comprehensive links",
+  "examples": "Python AST, actual source/fresh wheel run and installed-header C compile/run separately qualified",
+  "subphase": "SDK5.13",
+  "source_native_and_example_tests": 13,
+  "fresh_wheel_focused_tests": 17,
+  "wheel_inventory": 54,
+  "native_installed_entries": 8,
+  "native_artifacts": "SDK5_13_ARTIFACTS.json",
+  "compatibility": "SDK5_COMPATIBILITY_MATRIX.json",
+  "retained_maintenance": "SDK5_MAINTENANCE_REGISTER.json",
+  "build_finding": "MITIGATED_OPEN_RESTRICTED_BUILD",
+  "publication": "NOT_AUTHORIZED",
+  "source_distribution": "NOT_QUALIFIED"
+}

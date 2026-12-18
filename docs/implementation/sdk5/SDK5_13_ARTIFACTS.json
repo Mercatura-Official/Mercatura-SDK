@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "scope": "Linux x86-64 local development artifacts, not approved public distribution",
+  "install_prefix": "/home/gwestcot/projects/Mercatura-SDK/build/sdk5-install",
+  "entries": {
+    "include/mercatura/mercatura.h": {
+      "sha256": "9eb67749f846b409b13e0169702283ede18d8478132b3cf9374f3c605aa0d7e3",
+      "size": 7526,
+      "symlink": null
+    },
+    "lib/libmercatura.a": {
+      "sha256": "8398fd05f9424b2997ec9fb894ac715efba86e237d048f8b5d23796d7a11e3dd",
+      "size": 243168,
+      "symlink": null
+    },
+    "lib/libmercatura.so": {
+      "sha256": "5167a9daa2ba1f04ba3870a88aea2b1aa782f0bfc8d6bbfe6333d4de0d837a69",
+      "size": 187080,
+      "symlink": "libmercatura.so.1"
+    },
+    "lib/libmercatura.so.1": {
+      "sha256": "5167a9daa2ba1f04ba3870a88aea2b1aa782f0bfc8d6bbfe6333d4de0d837a69",
+      "size": 187080,
+      "symlink": "libmercatura.so.1.0.0"
+    },
+    "lib/libmercatura.so.1.0.0": {
+      "sha256": "5167a9daa2ba1f04ba3870a88aea2b1aa782f0bfc8d6bbfe6333d4de0d837a69",
+      "size": 187080,
+      "symlink": null
+    },
+    "share/libmercatura/licenses/CORE-COPYING": {
+      "sha256": "b028769f3852a9368ab10bd754ff01ebb741f84a2fa658c9aff82a631bc6ecfc",
+      "size": 1142,
+      "symlink": null
+    },
+    "share/libmercatura/licenses/MLDSA-LICENSE": {
+      "sha256": "22f7173776d0a36d3f13ec1f45d51e0502e67d17e384bddf39690d833974ff93",
+      "size": 16152,
+      "symlink": null
+    },
+    "share/libmercatura/licenses/SDK-LICENSE": {
+      "sha256": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc",
+      "size": 1086,
+      "symlink": null
+    }
+  },
+  "entry_count": 8,
+  "build_directory": "/home/gwestcot/projects/Mercatura-SDK/build/sdk5-gcc-release",
+  "compiler": "GCC11.4",
+  "build_type": "Release",
+  "version": "1.0.0-dev",
+  "abi_version": 65536,
+  "shared_exports": 34,
+  "test_interfaces": "none; tests/private injection wrappers not installed or linked in production targets",
+  "c_example": "Installed header/library C99-Wall-Wextra-Werror compile+run PASS",
+  "native_dependencies": [
+    "libstdc++.so.6",
+    "libgcc_s.so.1",
+    "libc.so.6"
+  ],
+  "soname": "libmercatura.so.1",
+  "source_distribution": "NOT_QUALIFIED",
+  "publication": "NOT_AUTHORIZED"
+}

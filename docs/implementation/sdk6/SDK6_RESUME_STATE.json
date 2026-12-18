@@ -1,11 +1,11 @@
 {
-  "status": "SDK6_13_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_accepted_subphase": "SDK6.13_AFTER_PUSH",
-  "accepted_sdk6_percent": 75,
-  "revised_overall_sdk_percent": 59.0,
-  "next_subphase": "SDK6.14",
-  "next": "Implement explicit submission/recovery; reuse original signed13 PSBT, never recreate/re-sign. Continue15-18 then owner stop.",
+  "status": "SDK6_14_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_accepted_subphase": "SDK6.14_AFTER_PUSH",
+  "accepted_sdk6_percent": 80,
+  "revised_overall_sdk_percent": 59.6,
+  "next_subphase": "SDK6.15",
+  "next": "Implement encrypted/watch backups and exact Core portable records; preserve original12/13 confirmed operations. Then16-18 and owner stop, noSDK7.",
   "jobs": [],
   "owned_core_node": "STOPPED",
-  "qualification": "SDK6_13_QUALIFICATION.json"
+  "qualification": "SDK6_14_QUALIFICATION.json"
 }

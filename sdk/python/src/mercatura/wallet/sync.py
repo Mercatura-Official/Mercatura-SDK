@@ -72,7 +72,7 @@ class WalletSynchronizer:
         with self.database._atomic(write=False) as db:
             bootstrap=_checkpoint(db,'__sdk6_bootstrap');cursor=_checkpoint(db,CURSOR)
             values=totals(db);state,height,anchor,revision=db.execute('SELECT state,height,block_hash,revision FROM wallet_sync WHERE singleton=1').fetchone()
-            unresolved=db.execute("SELECT 1 WHERE EXISTS(SELECT 1 FROM wallet_operations WHERE state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION')) OR EXISTS(SELECT 1 FROM wallet_signing_claims WHERE phase='STARTED')").fetchone()
+            unresolved=db.execute("SELECT 1 WHERE EXISTS(SELECT 1 FROM wallet_operations WHERE state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION','CONFLICTED')) OR EXISTS(SELECT 1 FROM wallet_signing_claims WHERE phase='STARTED')").fetchone()
         if state=='READY' and (bootstrap is None or bootstrap.get('done') is not True or cursor is None or cursor.get('height')!=height+1 or cursor.get('phase')!='inputs'):raise WalletError(6008)
         ready=state=='READY' and unresolved is None
         if ready:

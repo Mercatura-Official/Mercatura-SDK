@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.14",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_tests": 65,
+  "fresh_installed_tests": 65,
+  "exact_wheel_entries": 81,
+  "schema_version_current": 13,
+  "live": "SDK6_14_LIVE_QUALIFICATION.json",
+  "qualified": [
+    "Explicit public-only broadcast, locked wallet/no native loading required; exact original transaction, retained fee approval, network/genesis/Core identity and current readiness verified",
+    "Immutable one-time SQLite intent, shared journal and one controlled send; durable original raw, txid/wtxid and input reservations",
+    "Ambiguous disconnect/invalid response/journal failure/database post-send failure held without retry/recreation",
+    "Actual process termination at send boundary leaves prepared journal and SUBMITTING original; restart reconciles exact original",
+    "Concurrent workers excluded; duplicate execution rejected before/after submission",
+    "Positive current chain/mempool proof, unknown distinct from absence, current conflicting-spender evidence; reconciliation failures remain held",
+    "Actual Core original SDK6.13 submission confirmed, invalidated and reconsidered without new signature or repeated setup"
+  ],
+  "live_provenance": "Initial SDK API send succeeded; initial reconciliation correctly hit an unqualified-read RPC guard. Replaced with existing bounded provider and resumed the already-submitted original, never rebroadcast. Live record seconds describe saved-original continuation only.",
+  "migration": "Additive schema12->13 on existing owned wallet; original12/13 signed evidence, approvals, ownership and reservations preserved.",
+  "financial_safety": "Global unresolved/conflicted holds; permanent claims and evidence even after confirmation; no exactly-once external or distributed atomicity claim.",
+  "baseline": "Frozen110, SDK3/4/5 snapshots139/215/410 and pinned Core source/binaries PASS",
+  "native_reuse": "Native ABI/dependencies/backend unchanged; previous vectors/sanitizers/provenance reused",
+  "restrictions": [
+    "Configured trusted Core data, not independent consensus verification",
+    "Bounded mempool default10000 transactions; overflow/unavailable history fails closed; no unrestricted Core scalability claim",
+    "Inherited four maintenance/restricted-build findings retained",
+    "No independent MercaWeave input signing/SDK7"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk6-14-source.log": "79b5e56e0e9e8384bcd3bf2f89305e9655c437a8367c8c4af973b124a99c2a9a",
+    "/tmp/sdk6-14-wheel.log": "7d5b537fbce6db3b28b7eed722402d7c55ceed9ff239974b829ea1b7d43dcad0",
+    "/tmp/sdk6-14-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5",
+    "/tmp/sdk6-14-live.log": "4fd69d466f85fa9f22f633016dd8371d011f0c5705e5c93429b825e8f8d5450c",
+    "/tmp/sdk6-14-live-resume.log": "ba91a047a5dee8244d9518e878f4eeb2c7e0ed845422670e9089aa82365911d6"
+  }
+}

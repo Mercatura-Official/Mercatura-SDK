@@ -226,7 +226,7 @@ class WalletStateStore:
         with self.database._atomic() as db:
             if db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()!=(generation,):raise WalletError(6004)
             sync=db.execute('SELECT state,height FROM wallet_sync WHERE singleton=1').fetchone()
-            if sync is None or sync[0]!='READY' or db.execute("SELECT 1 WHERE EXISTS(SELECT 1 FROM wallet_operations WHERE state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION')) OR EXISTS(SELECT 1 FROM wallet_signing_claims WHERE phase='STARTED')").fetchone():raise WalletError(6007)
+            if sync is None or sync[0]!='READY' or db.execute("SELECT 1 WHERE EXISTS(SELECT 1 FROM wallet_operations WHERE state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION','CONFLICTED')) OR EXISTS(SELECT 1 FROM wallet_signing_claims WHERE phase='STARTED')").fetchone():raise WalletError(6007)
             if expected_sync_revision is not None and db.execute('SELECT revision FROM wallet_sync WHERE singleton=1').fetchone()!=(expected_sync_revision,):raise WalletError(6011)
             op=self._operation(db.execute('SELECT '+_OPERATION_COLUMNS+' FROM wallet_operations WHERE operation=?',(operation,)).fetchone())
             if op is None or op.state!='APPROVED' or op.claim is not None and op.claim!=claim:raise WalletError(6011)
@@ -264,7 +264,7 @@ class WalletStateStore:
             if expected_generation is not None:
                 quarantine=db.execute('SELECT generation FROM encrypted_vault WHERE singleton=1').fetchone()!=(expected_generation,)
                 quarantine=quarantine or require_chain_ready and db.execute('SELECT state FROM wallet_sync WHERE singleton=1').fetchone()!=('READY',)
-                quarantine=quarantine or db.execute("SELECT 1 FROM wallet_operations WHERE sequence!=? AND state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION') LIMIT 1",(op.sequence,)).fetchone() is not None
+                quarantine=quarantine or db.execute("SELECT 1 FROM wallet_operations WHERE sequence!=? AND state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION','CONFLICTED') LIMIT 1",(op.sequence,)).fetchone() is not None
             if expected_outputs is not None:
                 for sequence,version in expected_outputs:
                     quarantine=quarantine or db.execute("SELECT o.version,o.state FROM wallet_outputs o JOIN wallet_reservations r ON r.output_sequence=o.sequence WHERE o.sequence=? AND r.operation_sequence=? AND r.active=1",(sequence,op.sequence)).fetchone()!=(version,'CONFIRMED')

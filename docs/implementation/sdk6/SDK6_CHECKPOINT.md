@@ -1,5 +1,31 @@
 # Current SDK6 continuation checkpoint
 
+SDK6.1-14 qualified; this SDK6.14 commit becomes accepted after authoritative push.
+Accepted after sync: SDK6=80%, overall=59.60%.65 source/65 fresh wheel/81 entriesPASS.
+Actual original13 submitted once, confirmed, invalidated/reconsidered; one synthetic
+block, no new signature or Core wallet. Process exit at send, ambiguous response,
+SQL/journal errors, concurrency, unknown and conflict holds qualified. Native unchanged.
+Owned fixture STOPPED, nowheight103/schema13. Both original12 and13 transactions
+CONFIRMED. Do NOT resubmit/recreate/re-sign either. SDK6_14_LIVE_QUALIFICATION.json
+and saved sdk6-14 mining intent preserve evidence. Previous8/9/11 unspent assumptions
+are historical; don't rerun them against modified fixture. Four inherited findings kept.
+NEXT SDK6.15 full encrypted/watch backups and exact Core pqseed144/pqkey160 records,
+seed/imported-key restoration into NEW destinations, issuance highwater and bounded
+rescan/readiness. Authoritative Core pqportable.cpp/h reviewed: HMAC-SHA3-384 key =
+HMAC(seed,domain||rawGenesis); recordMAC=HMAC(authKey,payload). Portable records are
+PLAINTEXT private material; explicit secure export only. No seed-only complete-recovery
+claim. Preserve exact offsets and next-index uint32 limits, salt32/private namespaces.
+Reuse native crypto/AEAD, SQLite backup, existing bounded sync and owned fixtures.
+Qualify native additions/ABI/symbols/artifacts/sanitizers if materially changed.
+Then16docs,17integrated source/wheel/native/live/financial,18full3840/110/snapshots/Core
+and final ownerSTOP. No dependencies/Core changes/releases/tags/GitHub or SDK7.
+No active Core/heavy benchmark; completed65-case source/wheel/background outputs in/tmp
+sdk6-14-* logs with hashes in qualification. Continue autonomously through18.
+
+## Previous checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 SDK6.1-13 qualified; this SDK6.13 commit becomes accepted after authoritative push.
 Accepted after sync: SDK6=75%, overall=59.00%. Source55/fresh wheel55/79 entriesPASS.
 See SDK6_13_QUALIFICATION.json and live/migration records. Core finalization matches

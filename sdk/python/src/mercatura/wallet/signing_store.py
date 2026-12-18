@@ -75,7 +75,7 @@ class WalletSigningStore:
             op=self.store._operation(db.execute('SELECT '+_OPERATION_COLUMNS+' FROM wallet_operations WHERE operation=?',(construction.operation,)).fetchone())
             if op is None or op.claim is None or op.claim!=construction.claim or op.version!=construction.operation_version or op.state!='CONSTRUCTED':raise WalletError(6011)
             if op.approval.get('intent')!=envelope or db.execute('SELECT raw_hash,request_hash FROM wallet_constructions WHERE operation_sequence=?',(op.sequence,)).fetchone()!=(envelope['unsigned_sha256'],envelope['request_sha256']):raise WalletError(6008)
-            if db.execute("SELECT 1 WHERE EXISTS(SELECT 1 FROM wallet_operations WHERE state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION')) OR EXISTS(SELECT 1 FROM wallet_signing_claims WHERE phase='STARTED')").fetchone():raise WalletError(6007)
+            if db.execute("SELECT 1 WHERE EXISTS(SELECT 1 FROM wallet_operations WHERE state IN ('SUBMITTING','AMBIGUOUS','EXTERNAL_SIGNING','RECONCILIATION','CONFLICTED')) OR EXISTS(SELECT 1 FROM wallet_signing_claims WHERE phase='STARTED')").fetchone():raise WalletError(6007)
             if db.execute('SELECT 1 FROM wallet_signing_claims WHERE operation_sequence=?',(op.sequence,)).fetchone():raise WalletError(6011)
             db.execute("INSERT INTO wallet_signing_claims VALUES(?,?,'STARTED')",(op.sequence,owner))
             # Conservative global hold while another process can possess signing

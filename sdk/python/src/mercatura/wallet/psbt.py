@@ -79,7 +79,7 @@ class WalletPSBT:
         with self.database._atomic() as db:
             op=self.store._operation(db.execute('SELECT '+_OPERATION_COLUMNS+' FROM wallet_operations WHERE operation=?',(operation,)).fetchone())
             if op is None or op.state!='APPROVED' or op.claim is not None or op.approval!=intent:raise WalletError(6011)
-            if db.execute("SELECT 1 WHERE EXISTS(SELECT 1 FROM wallet_operations WHERE state IN ('EXTERNAL_SIGNING','AMBIGUOUS','SUBMITTING','RECONCILIATION')) OR EXISTS(SELECT 1 FROM wallet_signing_claims WHERE phase='STARTED')").fetchone():raise WalletError(6007)
+            if db.execute("SELECT 1 WHERE EXISTS(SELECT 1 FROM wallet_operations WHERE state IN ('EXTERNAL_SIGNING','AMBIGUOUS','SUBMITTING','RECONCILIATION','CONFLICTED')) OR EXISTS(SELECT 1 FROM wallet_signing_claims WHERE phase='STARTED')").fetchone():raise WalletError(6007)
             db.execute('INSERT INTO wallet_psbt_operations VALUES(?,?,?,?,?,0,0)',(op.sequence,original,payload,original_hash,approval_hash))
             for output in spent:
                 if db.execute('SELECT 1 FROM wallet_psbt_reservations WHERE txid=? AND vout=? AND active=1',(output.outpoint.txid,output.outpoint.index)).fetchone() or db.execute('SELECT 1 FROM wallet_outputs o JOIN wallet_reservations r ON r.output_sequence=o.sequence WHERE o.txid=? AND o.vout=? AND r.active=1',(output.outpoint.txid,output.outpoint.index)).fetchone():raise WalletError(6007)

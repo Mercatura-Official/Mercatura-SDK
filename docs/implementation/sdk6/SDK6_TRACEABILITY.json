@@ -376,28 +376,32 @@
           "status": "ACCEPTED",
           "evidence": "SDK6_13_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "2d5eb750921e8d961e0a83360d255eaa1f7dc170"
     },
     {
       "id": "SDK6.14",
       "title": "Broadcasting and submission recovery",
       "weight": 5,
-      "status": "NOT_STARTED",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.14.1",
           "requirement": "Separate explicit broadcast with durable signed evidence",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_14_QUALIFICATION.json"
         },
         {
           "id": "SDK6.14.2",
           "requirement": "Journal/ambiguity/original reconciliation/confirmation/conflict/restart/duplicate prevention",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_14_QUALIFICATION.json"
         },
         {
           "id": "SDK6.14.3",
           "requirement": "No automatic recreation or unsafe mutation retries",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_14_QUALIFICATION.json"
         }
       ]
     },
@@ -405,7 +409,7 @@
       "id": "SDK6.15",
       "title": "Backup restoration and rescanning",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "requirements": [
         {
           "id": "SDK6.15.1",
@@ -504,8 +508,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 75,
-  "revised_overall_sdk_percent": 59.0,
+  "accepted_sdk6_percent": 80,
+  "revised_overall_sdk_percent": 59.6,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

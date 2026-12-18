@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "txid": "3464ebe7a0c8cc38877461ad8cda770557750bfb0eca825e6e118a208c947944",
+  "submission": "SDK_PUBLIC_API",
+  "mempool_observed": true,
+  "confirmed": true,
+  "duplicate_rejected": true,
+  "reorganization_detected": "SUBMITTED",
+  "reconsidered_original": true,
+  "core_wallets_created": 0,
+  "blocks_mined": 1,
+  "signatures_generated": 0,
+  "transactions_broadcast": 1,
+  "seconds": 3.607,
+  "owned_node_state": "STOPPED"
+}

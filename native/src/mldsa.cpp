@@ -27,6 +27,9 @@ uint32_t mca_mldsa65_keypair_from_seed(const uint8_t* seed,size_t length,uint32_
         disjoint(seed,length,secret,sizeof(*secret));disjoint(seed,length,pub,sizeof(*pub));
         keypair(seed,flags,secret,pub);return 0;});
 }
+uint32_t mca_master_seed_keypair(const mca_master_seed_t* seed,uint32_t flags,mca_secret_key_t** secret,mca_public_key_t** pub) noexcept {
+    return boundary([&]()->uint32_t {valid(seed);return mca_mldsa65_keypair_from_seed(seed->bytes.data(),32,flags|seed->bytes.policy(),secret,pub);});
+}
 uint32_t mca_mldsa65_keypair_generate(uint32_t flags,mca_secret_key_t** secret,mca_public_key_t** pub) noexcept {
     return boundary([&]()->uint32_t {outputs(secret,pub);SecureBytes seed(32,flags);random_fill(seed.data(),32);
         keypair(seed.data(),flags,secret,pub);return 0;});

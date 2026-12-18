@@ -1,0 +1,19 @@
+{
+  "id": "SDK6-QUAL-001",
+  "classification": "UPSTREAM_TEST_FIXTURE",
+  "severity": "LOW",
+  "status": "RESOLVED_STRICT_RERUN_PASS",
+  "cause": "cmptest.h sets guard_page=NULL under ASan; AEAD short-ciphertext test violates nonnull API attribute under UBSan",
+  "correction": "Test-only poisoned nonnull16byte guard; no production dependency source changes, no sanitizer suppression",
+  "upstream_commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+  "file": "/tmp/mercatura-sdk6-dependency-review.u1XaV8/sodium-minimal-sanitize/test/default/cmptest.h",
+  "modified_sha256": "a5c27af4f56bbb336b9d263ebb5c902c45d8ea0998a90d6b5c308130ea78f569",
+  "original_sha256": "981d08ebce0d729f68cab3e8621848e7160a14dc5eead7e9700e44b7904554c7",
+  "tests": {
+    "selected": 3,
+    "passed": 3,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0
+  }
+}

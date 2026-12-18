@@ -101,7 +101,7 @@ class WalletIdentityPersistenceTests(unittest.TestCase):
                     with self.assertRaises(WalletError):db.open_session(identity,network_parameters('testnet'))
                 raw=sqlite3.connect(path)
                 with self.assertRaises(sqlite3.IntegrityError):raw.execute('UPDATE wallet_identity SET id=?',(str(uuid.uuid4()),))
-                raw.rollback();raw.execute('PRAGMA user_version=2');raw.commit();raw.close()
+                raw.rollback();raw.execute('PRAGMA user_version=999');raw.commit();raw.close()
                 with self.assertRaises(CompatibilityError):WalletDatabase(path)
 
     def test_symlink_rejected_and_public_import_needs_no_native(self):

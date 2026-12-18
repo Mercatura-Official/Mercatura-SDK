@@ -38,6 +38,7 @@ extern "C" {
 #define MCA_CAP_MLDSA65 UINT64_C(4)
 #define MCA_CAP_HASH_KDF UINT64_C(8)
 #define MCA_CAP_DOMAINS UINT64_C(16)
+#define MCA_CAP_OPAQUE_SEED_KEYPAIR UINT64_C(32)
 #define MCA_DOMAIN_STANDARD_AUTH UINT32_C(4)
 #define MCA_DOMAIN_MERCAWEAVE_AUTH UINT32_C(9)
 #define MCA_DOMAIN_MERCAWEAVE_MONITORING UINT32_C(10)
@@ -78,6 +79,7 @@ MCA_API uint32_t mca_secret_key_public_key(const mca_secret_key_t* key, mca_publ
 MCA_API uint32_t mca_secret_key_export(const mca_secret_key_t* key, uint8_t* output, size_t capacity, uint32_t consent) MCA_NOEXCEPT;
 MCA_API uint32_t mca_secret_key_memory_status(const mca_secret_key_t* key, uint32_t* flags) MCA_NOEXCEPT;
 MCA_API void mca_secret_key_destroy(mca_secret_key_t* key) MCA_NOEXCEPT;
+MCA_API uint32_t mca_master_seed_keypair(const mca_master_seed_t* seed, uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key) MCA_NOEXCEPT;
 MCA_API uint32_t mca_mldsa65_keypair_generate(uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key) MCA_NOEXCEPT;
 MCA_API uint32_t mca_mldsa65_keypair_from_seed(const uint8_t* seed, size_t seed_length, uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key) MCA_NOEXCEPT;
 MCA_API uint32_t mca_mldsa65_sign(const mca_secret_key_t* key, const uint8_t* message, size_t message_length, const uint8_t* context, size_t context_length, uint8_t* output, size_t capacity) MCA_NOEXCEPT;

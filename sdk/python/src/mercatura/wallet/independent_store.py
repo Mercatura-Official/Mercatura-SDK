@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 """Public wallet identity persistence. Never stores plaintext private material."""
 import json
+import uuid
+from contextlib import contextmanager
 import os
 from pathlib import Path
 import sqlite3
@@ -11,12 +13,23 @@ from mercatura.network import Network,NetworkParameters
 from .independent import WalletIdentity,WalletKind,WalletSession
 
 APPLICATION_ID=0x4d435750
-SCHEMA_VERSION=1
+SCHEMA_VERSION=2
 SCHEMA=(
     'CREATE TABLE wallet_identity (singleton INTEGER PRIMARY KEY CHECK(singleton=1),id TEXT NOT NULL UNIQUE CHECK(length(id)=36),payload TEXT NOT NULL CHECK(length(payload)<=4096))',
     "CREATE TRIGGER immutable_identity_update BEFORE UPDATE ON wallet_identity BEGIN SELECT RAISE(ABORT,'immutable wallet identity'); END",
     "CREATE TRIGGER immutable_identity_delete BEFORE DELETE ON wallet_identity BEGIN SELECT RAISE(ABORT,'immutable wallet identity'); END",
 )
+
+SCHEMA_V1=SCHEMA
+SCHEMA=SCHEMA+(
+    'CREATE TABLE key_counters (account INTEGER NOT NULL CHECK(account BETWEEN 0 AND 4294967295),branch INTEGER NOT NULL CHECK(branch IN (0,1)),next_index INTEGER NOT NULL CHECK(next_index BETWEEN 0 AND 4294967296),PRIMARY KEY(account,branch))',
+    "CREATE TABLE wallet_keys (sequence INTEGER PRIMARY KEY AUTOINCREMENT,record_id TEXT NOT NULL UNIQUE CHECK(length(record_id)=36),operation TEXT NOT NULL UNIQUE CHECK(length(operation) BETWEEN 1 AND 128),origin TEXT NOT NULL CHECK(origin IN ('DERIVED','IMPORTED')),account INTEGER,branch INTEGER,child_index INTEGER,state TEXT NOT NULL CHECK(state IN ('PENDING','READY')),public_key BLOB,commitment TEXT UNIQUE,CHECK((origin='DERIVED' AND account IS NOT NULL AND branch IS NOT NULL AND child_index IS NOT NULL AND account BETWEEN 0 AND 4294967295 AND branch IN (0,1) AND child_index BETWEEN 0 AND 4294967295) OR (origin='IMPORTED' AND account IS NULL AND branch IS NULL AND child_index IS NULL)),CHECK((state='PENDING' AND public_key IS NULL AND commitment IS NULL) OR (state='READY' AND public_key IS NOT NULL AND typeof(public_key)='blob' AND commitment IS NOT NULL AND length(public_key)=1952 AND length(commitment)=64)),UNIQUE(account,branch,child_index))",
+    "CREATE TRIGGER counter_no_rollback BEFORE UPDATE ON key_counters WHEN NEW.account!=OLD.account OR NEW.branch!=OLD.branch OR NEW.next_index<OLD.next_index BEGIN SELECT RAISE(ABORT,'derivation rollback'); END",
+    "CREATE TRIGGER counter_no_delete BEFORE DELETE ON key_counters BEGIN SELECT RAISE(ABORT,'permanent derivation state'); END",
+    "CREATE TRIGGER key_no_delete BEFORE DELETE ON wallet_keys BEGIN SELECT RAISE(ABORT,'permanent key ownership'); END",
+    "CREATE TRIGGER key_immutable BEFORE UPDATE ON wallet_keys WHEN NEW.sequence!=OLD.sequence OR NEW.record_id!=OLD.record_id OR NEW.operation!=OLD.operation OR NEW.origin!=OLD.origin OR NEW.account IS NOT OLD.account OR NEW.branch IS NOT OLD.branch OR NEW.child_index IS NOT OLD.child_index OR OLD.state='READY' BEGIN SELECT RAISE(ABORT,'immutable key identity'); END",
+)
+
 
 
 def _path(value):
@@ -91,9 +104,14 @@ class WalletDatabase:
                     if version or application or db.execute("SELECT 1 FROM sqlite_master LIMIT 1").fetchone():raise WalletError(6008)
                     for statement in SCHEMA:db.execute(statement)
                     db.execute('INSERT INTO wallet_identity VALUES(1,?,?)',(identity.wallet_id,_encode(identity)))
-                    db.execute('PRAGMA application_id='+str(APPLICATION_ID));db.execute('PRAGMA user_version=1')
+                    db.execute('PRAGMA application_id='+str(APPLICATION_ID));db.execute('PRAGMA user_version=2')
+                elif version==1 and application==APPLICATION_ID:
+                    old=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 32"))
+                    if old!={statement.split()[2]:statement for statement in SCHEMA_V1}:raise CompatibilityError(5009)
+                    for statement in SCHEMA[len(SCHEMA_V1):]:db.execute(statement)
+                    db.execute('PRAGMA user_version=2')
                 elif version!=SCHEMA_VERSION or application!=APPLICATION_ID:raise CompatibilityError(5009)
-                schema=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY name LIMIT 16"))
+                schema=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 32"))
                 if schema!={statement.split()[2]:statement for statement in SCHEMA}:raise CompatibilityError(5009)
                 row=db.execute("SELECT CASE WHEN length(id)=36 THEN id ELSE NULL END,CASE WHEN typeof(payload)='text' AND length(payload)<=4096 THEN payload ELSE NULL END FROM wallet_identity WHERE singleton=1").fetchone()
                 if row is None:raise WalletError(6008)
@@ -117,12 +135,69 @@ class WalletDatabase:
             if self.__closed:raise WalletError(6003)
             return self.__identity
 
-    def open_session(self,expected_identity,network,*,master=None):
+    def open_session(self,expected_identity,network,*,master=None,require_lock=False,maximum_loaded_imports=64):
         with self.__lock:
             identity=self.identity
             if type(expected_identity) is not WalletIdentity or expected_identity!=identity:raise WalletError(6011)
             if type(network) is not NetworkParameters or network!=identity.network:raise WalletError(6010)
-            return WalletSession(identity,master=master)
+            return WalletSession(identity,master=master,require_lock=require_lock,maximum_loaded_imports=maximum_loaded_imports)
+
+    @contextmanager
+    def _atomic(self):
+        with self.__lock:
+            if self.__closed:raise WalletError(6003)
+            try:
+                self.__db.execute('BEGIN IMMEDIATE')
+                try:
+                    yield self.__db
+                    self.__db.execute('COMMIT')
+                except BaseException:
+                    if self.__db.in_transaction:self.__db.execute('ROLLBACK')
+                    raise
+            except sqlite3.IntegrityError:raise WalletError(6011) from None
+            except sqlite3.DatabaseError:raise ResourceError(9008) from None
+
+    def key_record(self,operation):
+        from .keys import operation_id
+        operation_id(operation)
+        with self._atomic() as db:
+            row=db.execute('SELECT sequence,record_id,operation,origin,account,branch,child_index,state,public_key,commitment FROM wallet_keys WHERE operation=?',(operation,)).fetchone()
+            return row
+
+    def reserve_key(self,operation,account,branch):
+        from .keys import coordinate,operation_id
+        operation_id(operation);coordinate(account);coordinate(branch,1)
+        with self._atomic() as db:
+            old=db.execute('SELECT origin,account,branch FROM wallet_keys WHERE operation=?',(operation,)).fetchone()
+            if old:
+                if old!=('DERIVED',account,branch):raise WalletError(6011)
+                return
+            db.execute('INSERT OR IGNORE INTO key_counters VALUES(?,?,0)',(account,branch))
+            index=db.execute('SELECT next_index FROM key_counters WHERE account=? AND branch=?',(account,branch)).fetchone()[0]
+            if index==4294967296:raise WalletError(6012)
+            db.execute("INSERT INTO wallet_keys(record_id,operation,origin,account,branch,child_index,state) VALUES(?,?,'DERIVED',?,?,?,'PENDING')",(str(uuid.uuid4()),operation,account,branch,index))
+            db.execute('UPDATE key_counters SET next_index=? WHERE account=? AND branch=?',(index+1,account,branch))
+
+    def finish_key(self,operation,public_key,commitment,*,imported=False):
+        from .keys import operation_id
+        operation_id(operation)
+        if type(public_key) is not bytes or len(public_key)!=1952 or type(commitment) is not str or len(commitment)!=64:raise ValidationError(4001)
+        with self._atomic() as db:
+            row=db.execute('SELECT state,public_key,commitment,origin FROM wallet_keys WHERE operation=?',(operation,)).fetchone()
+            if row is None:
+                if not imported:raise WalletError(6008)
+                db.execute("INSERT INTO wallet_keys(record_id,operation,origin,state,public_key,commitment) VALUES(?,?,'IMPORTED','READY',?,?)",(str(uuid.uuid4()),operation,public_key,commitment))
+            else:
+                if (row[3]=='IMPORTED')!=imported:raise WalletError(6011)
+                if row[0]=='READY':
+                    if row[1]!=public_key or row[2]!=commitment:raise WalletError(6011)
+                else:db.execute("UPDATE wallet_keys SET state='READY',public_key=?,commitment=? WHERE operation=?",(public_key,commitment,operation))
+
+    def key_page(self,*,after=0,limit=128):
+        if type(after) is not int or not 0<=after<=9223372036854775807 or type(limit) is not int or not 1<=limit<=4096:raise ValidationError(4001)
+        with self._atomic() as db:
+            return tuple(db.execute('SELECT sequence,record_id,operation,origin,account,branch,child_index,state,public_key,commitment FROM wallet_keys WHERE sequence>? ORDER BY sequence LIMIT ?',(after,limit)))
+
 
     def close(self):
         with self.__lock:

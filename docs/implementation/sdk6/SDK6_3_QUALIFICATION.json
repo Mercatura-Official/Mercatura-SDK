@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.3",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "scope": "Standard PQ master/key primitives, native-only child seed expansion, account/receive/change coordinates and public imported-key records. Encrypted custody/portable restoration remain SDK6.5/6.6/6.15 gates.",
+  "evidence": {
+    "source_accumulated": {
+      "passed": 305,
+      "seconds": 141.414,
+      "log": "/tmp/sdk6-3-accumulated.log",
+      "reuse": "Run before final public-record validation and two additional focused cases; final 22 focused tests cover those changes."
+    },
+    "focused": {
+      "passed": 22,
+      "seconds": 6.36,
+      "log": "/tmp/sdk6-3-focused.log"
+    },
+    "installed_wheel": {
+      "passed": 38,
+      "inventory": 57,
+      "record": "SDK6_3_WHEEL_QUALIFICATION.json"
+    },
+    "native_debug": 15,
+    "native_release": 15,
+    "native_sanitizers": 12,
+    "python_sanitizers": 20,
+    "core_derivation_oracle_cases": 8,
+    "gate": "110 frozen hashes; SDK3/4/5 snapshots139/215/410; pinned Core source/binaries PASS"
+  },
+  "abi": "SDK6_CURRENT_ABI.json: backward-compatible optional capability32 and function35; ABI1.0 preserved, SDK5 legacy library absence of optional capability qualified.",
+  "safety": [
+    "Atomic durable index reservation before derivation; pending index never reused after process termination",
+    "Index exhaustion fails closed; explicit imported-key authorization/network binding",
+    "Native memory-lock policy propagated; no plaintext private persistence",
+    "Bounded imported-handle working set and indexed keyset pages; no lifetime record cap",
+    "Concurrent distinct database connections; schema1->2 migration and failed migration rollback; VACUUM stable sequence"
+  ],
+  "limitations": [
+    "No claim of complete encrypted wallet persistence, address distribution, transaction signing or portable recovery at this primitive milestone",
+    "No independent MercaWeave wallet implementation",
+    "Dependencies remain unvendored; approved candidate integration gates remain open"
+  ],
+  "log_sha256": {
+    "/tmp/sdk6-3-focused.log": "b33c5ca158520ac151b4f20e2be384e08402c338dbd607f2a30f9b318447492a",
+    "/tmp/sdk6-3-native-tests.log": "09fbb75918e2078e23f959a76d116bf4d1439fc524b6e570403dc9ecdc4d0d81",
+    "/tmp/sdk6-3-release-tests.log": "016a7fefc4c2c23a6a4a86b5420bbcf988289396b5b6a70af95bcdae211ff979",
+    "/tmp/sdk6-3-sanitize-tests.log": "de893e18872cd3f2380643b33a500ea94342eefbe591bfdd6a14120a5cc5efb9",
+    "/tmp/sdk6-3-python-sanitize.log": "1d97d16343454834696d7800d25ed3d6bb6d8c70cfcb30e94313193da7251252",
+    "/tmp/sdk6-3-accumulated.log": "31c53c448ec8d4ed2c8e245ef9c406d3abbed48cc79da4fe07df288a33e3ec2b"
+  }
+}

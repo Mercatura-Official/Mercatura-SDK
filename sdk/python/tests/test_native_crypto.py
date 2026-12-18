@@ -26,7 +26,7 @@ class NativeCryptoTests(unittest.TestCase):
     def test_explicit_identity_and_capabilities(self):
         self.assertEqual(self.lib.abi_version, 65536)
         self.assertEqual(self.lib.version, '1.0.0-dev')
-        self.assertEqual(self.lib.capabilities, 31)
+        self.assertEqual(self.lib.capabilities & 31, 31)
 
     def test_missing_relative_and_incompatible_library(self):
         for path in ['/nonexistent/disposable-library.so', 'libmercatura.so']:

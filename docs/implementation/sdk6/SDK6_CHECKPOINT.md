@@ -1,5 +1,24 @@
 # Current SDK6 continuation checkpoint
 
+Last accepted SDK6.2: a550e4fb18322fbf8f310b052fe820c847c8066a, SDK6 7%, overall50.84%.
+SDK6.3 qualified pending this commit/push: 305 accumulated source, final22focused,
+38 isolated-wheel/57entries, Debug15/Release15/nativeSAN12/PythonSAN20 PASS.
+Gate frozen110, prior snapshots139/215/410 and pinned Core PASS.
+See SDK6_3_QUALIFICATION.json and SDK6_3_KEY_SCOPE.md for exact evidence and scope.
+After synchronization record SDK6.3 accepted12%/overall51.44%, proceed SDK6.4 public
+address architecture while encrypted custody gates SDK6.5/6.6 remain explicit.
+Both dependency candidates conditionally approved: no further routine approval needed.
+They are NOT VENDORED: finish adapter/native integration/profile/minimal subset/license
+and packaging qualification first. Preserve salt32 and private Argon2 namespace.
+Strict candidate sanitizers PASS after documented test-only nonnull guard correction.
+No Core node or capacity benchmark started. No unfinished heavy qualification process.
+Temporary dependency fixtures remain at /tmp/mercatura-sdk6-dependency-review.u1XaV8.
+Continue throughSDK6.18, stop for owner acceptance beforeSDK7. No Core changes or releases.
+
+## Superseded checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 Accepted:SDK6.1 only, synchronizedf92faf2f95b2a86f2de4624b029906f382b44ff2.
 SDK6 accepted3%; revised overall50.36%. SDK5 formally owner-accepted.
 SDK6.2 partial six focused testsPASS; NOT ACCEPTED. SDK6.3-18 not accepted.
@@ -42,3 +61,5 @@ No expensive historical/storage benchmark repeated. All SDK7 independent groupin
 SDK6.1 accepted/synchronizedf92faf2;3% SDK6/50.36% overall. Exact candidate checkouts in/tmp/mercatura-sdk6-dependency-review.u1XaV8. Sodium upstream101/101;Argon2upstream+RFC9106/native candidate harnessPASS;NOTVENDORED.16raw symbol overlaps resolved in temporary candidate build by compiler namespace map; final integration/sanitizers/packaging pending. Backgroundsessions32460/13846/83931/76732 complete and collected. Next independent lifecycle module6.2; preserve candidate artifacts/logs; no benchmarks/Core daemon started.
 
 SDK6.2 public/session/native lifecycle qualified: accumulatedsource295PASS161.023s, subsequentfocused10PASS (record bounds/newsubprocess restart), freshwheel19PASS56entries no runtime deps. Frozen/Core/snapshots139/215/410PASS. Commit/push2 then accepted7%/overall50.84%, immediately3 key derivation/issuance foundation. Dependency minimal portable sanitized build nowfinished; terminal97950 needscollect; logs/tmp/sdk6-sodium-sanitize-*.log. No source vendored; qualification gates stillopen.
+
+SDK6.2 accepted a550e4f;7%/50.84%. SDK6.3 implementation in progress: optional35th Cfunction/rawopaque seed pair; nativeDebug15PASS; SQLitev1->2 key reservations/counters/imported public records with explicit durable sequence and boundedpages; focused19PASS including8 direct Core-source network/branch derivation cases, overflow/namespace/cache/migration/concurrent reservation. Strict candidateSAN fixture corrected test-only poisonednonnullguard; selected3/3PASS plus strict combinedcandidateharnessPASS; production dependency code unchanged, NOTVENDORED. Source fullregression terminal running; releaseNativebuild+install running. Do not count unfinished tests.

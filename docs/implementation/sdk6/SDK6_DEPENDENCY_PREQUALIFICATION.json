@@ -36,5 +36,13 @@
       "https://raw.githubusercontent.com/jedisct1/libsodium/77e1ce5d6dee871c49ef211222ba18ef0c486bda/ChangeLog"
     ],
     "observed": "Neither upstream advisory page displays published advisories; not proof of absence. Pinned sodium changelog includes previous Ed25519 fix (outside approved usage) and AEAD speculative-access fencing; no downgrade to installed1.0.18. Further subset/API review remains required."
+  },
+  "sanitizers": {
+    "strict_selected_sodium_tests": 3,
+    "passed": 3,
+    "skipped": 0,
+    "failed": 0,
+    "candidate_harness": "PASS with ASan/UBSan/LeakSanitizer; Argon2+minimal portable sodium instrumented",
+    "upstream_test_fixture": "SDK6_DEPENDENCY_SANITIZER_FIXTURE.json; test-only poisoned guard replaces invalid NULL, no production patch or suppression"
   }
 }

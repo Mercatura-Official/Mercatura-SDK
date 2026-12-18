@@ -112,6 +112,11 @@ class NativeLibrary:
                 f.argtypes = args
                 f.restype = None if name.endswith('_destroy') else _U
                 functions[name] = f
+            if self.capabilities & 32:
+                f = lib.mca_master_seed_keypair
+                f.argtypes = [_P, _U, _P, _P]
+                f.restype = _U
+                functions['master_seed_keypair'] = f
         except (AttributeError, UnicodeError):
             _check(5007)
         self._library, self._functions = lib, functions
@@ -284,6 +289,12 @@ class _Handle:
 class MasterSeed(_Handle):
     __slots__ = ()
     _kind = 'master_seed'
+
+    def keypair(self, *, require_lock=False):
+        self._owner._require(32 | 4)
+        flags = _flag(require_lock)
+        with self._use() as pointer:
+            return self._owner._pair('master_seed_keypair', pointer, flags)
 
     def _derive(self, group, genesis, account, purpose, index, require_lock):
         self._owner._require(16 | 4)

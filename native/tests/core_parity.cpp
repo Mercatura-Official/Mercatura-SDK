@@ -12,7 +12,30 @@
 #include <cstring>
 #include <string_view>
 #include <cstdio>
-int main(){
+#include <charconv>
+#include <string>
+int main(int argc,char** argv){
+    if(argc>1){
+        if(argc!=6 || std::string_view(argv[1])!="--sdk6-key" || std::strlen(argv[2])!=64)return 1;
+        std::array<uint8_t,32> master{},genesis{},digest{};
+        for(size_t i=0;i<32;++i){
+            unsigned byte=0;auto result=std::from_chars(argv[2]+i*2,argv[2]+i*2+2,byte,16);
+            if(result.ec!=std::errc{} || result.ptr!=argv[2]+i*2+2)return 1;
+            master[i]=static_cast<uint8_t>(i);genesis[i]=static_cast<uint8_t>(byte);
+        }
+        uint32_t coordinate[3]{};
+        for(int i=0;i<3;++i){auto end=argv[i+3]+std::strlen(argv[i+3]);auto result=std::from_chars(argv[i+3],end,coordinate[i]);if(result.ec!=std::errc{} || result.ptr!=end)return 1;}
+        if(coordinate[1]>1)return 1;
+        uint256 network;std::memcpy(network.begin(),genesis.data(),32);
+        auto seed=DeriveMercaturaPQChildSeed(master,network,coordinate[0],static_cast<uint8_t>(coordinate[1]),coordinate[2]);
+        if(!seed)return 1;
+        std::array<uint8_t,1952> pk{};std::array<uint8_t,4032> sk{};
+        bool ok=mercatura_mldsa65_keypair_from_seed(pk.data(),pk.size(),sk.data(),sk.size(),seed->data(),seed->size());
+        memory_cleanse(sk.data(),sk.size());memory_cleanse(seed->data(),seed->size());memory_cleanse(master.data(),master.size());
+        if(!ok)return 1;
+        CSHA256().Write(pk.data(),pk.size()).Finalize(digest.data());
+        for(auto byte:digest)std::printf("%02x",static_cast<unsigned>(byte));std::puts("");return 0;
+    }
     std::array<uint8_t,32> master{},genesis{},rnd{};for(size_t i=0;i<32;++i){master[i]=static_cast<uint8_t>(i);genesis[i]=static_cast<uint8_t>(31-i);rnd[i]=static_cast<uint8_t>(i+1);}
     uint256 network;std::memcpy(network.begin(),genesis.data(),32);
     mca_master_seed_t* m=nullptr;assert(mca_master_seed_import(master.data(),32,0,&m)==0);

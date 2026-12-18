@@ -56,3 +56,5 @@ SDK5.4 synchronized b3fc6fe;25%/42.5%. SDK5.5 Debug6/Release6 PASS, secure clean
 SDK5.5 synchronized0212ebe accepted33%/43.3%. Independent Release-test assertion correction4cc8d19 reran actual memory oracles. SDK5.6 Debug7/Release7 PASS; RNG partial/EINTR/failure cleanup and gate PASS. Commit/push6 then implement7 MLDSA, no active background jobs.
 
 SDK5.6 accepted155aaf3;41%/44.1%. SDK5.7 Debug8/Release8 PASS with approved upstream deterministic keypair/signature KAT projections, RNG failure and invalid-signature boundaries. Initial context fixture typo fixed16; final runs PASS. Commit/push7 then8 hashes/HMAC/HKDF.
+
+SDK5.7 accepted9a385a6;53%/45.3%. SDK5.8 Debug9/Release9 PASS independent hash/HMAC/HKDF reference incl max12240 and rejected12241; gatePASS. Commit/push8 then9 domains/network derivation.

@@ -1,0 +1,18 @@
+{
+  "subphase": "SDK5.8",
+  "debug_tests": 9,
+  "release_tests": 9,
+  "tests": "native/tests/hashes.py",
+  "reference": "independent Python hashlib/hmac",
+  "qualified": [
+    "SHA256",
+    "SHA3-384",
+    "doubleSHA256",
+    "taggedSHA256",
+    "HMAC-SHA3-384",
+    "HKDF-SHA3-384 extract+expand"
+  ],
+  "boundaries": "empty/abc/block104/long keys/4097bytes; HKDF0,1,32,48,49,96,12240, reject12241; NULL/capacity/overlap",
+  "implementation": "reviewed copied Core hash/HMAC primitives; RFC5869 expansion using Core HMAC; owned intermediates cleansed",
+  "integrity": "sdk5_gate PASS"
+}

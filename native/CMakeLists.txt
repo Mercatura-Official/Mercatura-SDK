@@ -16,6 +16,7 @@ endif()
 add_library(mercatura_objects OBJECT
   src/version.cpp
   src/abi.cpp
+  src/hashes.cpp
   src/mldsa.cpp
   src/random.cpp
   src/memory.cpp
@@ -129,6 +130,7 @@ if(BUILD_TESTING)
   endif()
   if(UNIX AND NOT APPLE)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME native_hash_kdf COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/hashes.py" $<TARGET_FILE:mercatura>)
     add_test(NAME native_public_symbol_inventory COMMAND ${Python3_EXECUTABLE}
       "${CMAKE_CURRENT_SOURCE_DIR}/tests/symbols.py" $<TARGET_FILE:mercatura>)
   endif()

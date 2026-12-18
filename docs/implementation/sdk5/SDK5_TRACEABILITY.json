@@ -197,54 +197,58 @@
       "id": "SDK5.7",
       "title": "ML-DSA-65",
       "weight": 12,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK5.7.1",
           "requirement": "Approved pinned backend; sizes32/1952/4032/3309/32, max context255",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_7_MLDSA_QUALIFICATION.json"
         },
         {
           "id": "SDK5.7.2",
           "requirement": "Secure key generation, deterministic derivation, public extraction, signing/verifying",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_7_MLDSA_QUALIFICATION.json"
         },
         {
           "id": "SDK5.7.3",
           "requirement": "Strict input/output and handle validation; invalid signature vs inability distinct",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_7_MLDSA_QUALIFICATION.json"
         },
         {
           "id": "SDK5.7.4",
           "requirement": "Core signing semantics and known-answer/functional qualification",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK5_7_MLDSA_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "9a385a65cb2ab199063b8699237ae96a610f4474"
     },
     {
       "id": "SDK5.8",
       "title": "Hashing and key derivation",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK5.8.1",
           "requirement": "SHA256, SHA3-384, double/taggedSHA256, required HMAC/HKDF-SHA3-384",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_8_HASH_QUALIFICATION.json"
         },
         {
           "id": "SDK5.8.2",
           "requirement": "Reuse Core-compatible reviewed code, no unused new algorithms",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_8_HASH_QUALIFICATION.json"
         },
         {
           "id": "SDK5.8.3",
           "requirement": "Exact bytes/lengths/errors; KAT and reference/Core parity",
-          "status": "PENDING"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK5_8_HASH_QUALIFICATION.json"
         }
       ]
     },
@@ -417,8 +421,8 @@
       ]
     }
   ],
-  "accepted_sdk5_percent": 41,
-  "revised_overall_sdk_percent": 44.1,
+  "accepted_sdk5_percent": 53,
+  "revised_overall_sdk_percent": 45.3,
   "progress_formula": "40+0.10*acceptedSDK5percent",
   "scope_exclusions": [
     "Independent wallet/transaction authorization workflows",

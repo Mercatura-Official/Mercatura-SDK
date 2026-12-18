@@ -2001,8 +2001,16 @@ class SQLiteExchangeStore:
         with self._read() as db:
             if kind=='affected':
                 if type(ancestor) is not int or ancestor<0 or type(after) is not list or len(after)!=2:raise ValidationError(4005)
-                return tuple(dict(txid=r[0],cursor=[r[1],r[0]]) for r in db.execute('SELECT txid,block_height FROM ex_history_transactions INDEXED BY ex_history_height WHERE instance=? AND alias=? AND block_height>? AND (block_height,txid)>(?,?) ORDER BY block_height,txid LIMIT ?',
-                    (instance,alias,ancestor,*after,limit)))
+                if type(after[0]) is not int or after[0]<-1:raise ValidationError(4005)
+                if after[1]!='':
+                    from mercatura.rpc.models import hash_identifier
+                    hash_identifier(after[1])
+                # A separate constant height predicate makes SQLite seek from the
+                # ancestor on every page, then filter the already-visited prefix.
+                # One composite lower bound seeks directly to the durable cursor.
+                lower=max((ancestor,'f'*64),tuple(after))
+                return tuple(dict(txid=r[0],cursor=[r[1],r[0]]) for r in db.execute('SELECT txid,block_height FROM ex_history_transactions INDEXED BY ex_history_height WHERE instance=? AND alias=? AND (block_height,txid)>(?,?) ORDER BY block_height,txid LIMIT ?',
+                    (instance,alias,*lower,limit)))
             if kind not in ('all','watch'):raise ValidationError(4005)
             condition=' AND watch=1' if kind=='watch' else ''
             return tuple(dict(txid=r[0],cursor=r[0]) for r in db.execute('SELECT txid FROM ex_history_transactions WHERE instance=? AND alias=?'+condition+' AND txid>? ORDER BY txid LIMIT ?',(instance,alias,after,limit)))

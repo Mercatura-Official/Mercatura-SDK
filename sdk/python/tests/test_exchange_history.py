@@ -7,6 +7,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
+from mercatura.amounts import Amount
+from mercatura.network import network_parameters
 from mercatura.exchange import SQLiteExchangeStore,SourceReconciliation
 from mercatura.errors import FinancialSafetyError,ResourceError
 from test_exchange_deposits import ExchangeDepositTests
@@ -101,6 +104,34 @@ class HistoryTests(unittest.TestCase):
             audit=store.advance_core_audit('exchange','deposit',maximum_rows=8)
             self.assertEqual(audit['value']['unknown'],1)
             self.assertFalse(store.history_ready('exchange','deposit',42))
+            store.recognize_deposit('exchange','deposit','allocation',f'{43:064x}',0,9,False,
+                dict(status='CONFIRMED',confirmations=24,active_chain=True))
+            for _ in range(20):
+                if source.advance(maximum_rows=8).local_complete:break
+            audit=store.advance_core_audit('exchange','deposit',maximum_rows=8)
+            self.assertEqual(audit['value']['missing'],1)
+            self.observe(store,token,index=43,units=9)
+            self.assertEqual(store.advance_core_audit('exchange','deposit',maximum_rows=8)['value']['missing'],0)
+
+    def test_reorg_pages_seek_cursor_without_rescanning_visited_prefix(self):
+        with tempfile.TemporaryDirectory() as directory,self.prepare(Path(directory)/'db') as store:
+            observation=json.dumps(dict(status='CONFIRMED',confirmations=24,active_chain=True))
+            with store._atomic() as db:
+                db.executemany('INSERT INTO ex_history_transactions VALUES (?,?,?,?,?,?,?)',
+                    (('exchange','deposit',f'{index:064x}',observation,1+index//64,0,'CONFIRMED') for index in range(2048)))
+                db.execute('UPDATE ex_history_state SET known=?,count_digest=?',(2048,store._history_digest('exchange','deposit',2048)))
+            def page(after):
+                steps=[0]
+                def tick():steps[0]+=1;return 0
+                store._db.set_progress_handler(tick,1)
+                try:rows=store.history_page('exchange','deposit',kind='affected',ancestor=0,after=after,limit=8)
+                finally:store._db.set_progress_handler(None,0)
+                return rows,steps[0]
+            early,early_steps=page([0,'']);late,late_steps=page([32,f'{1987:064x}'])
+            self.assertEqual([r['txid'] for r in late],[f'{index:064x}' for index in range(1988,1996)])
+            self.assertLessEqual(late_steps,early_steps+512)
+            only_newer=store.history_page('exchange','deposit',kind='affected',ancestor=31,after=[0,''],limit=8)
+            self.assertTrue(all(r['cursor'][0]>31 for r in only_newer))
 
     def test_schema16_migration_preserves_financial_records_and_rebuilds_totals(self):
         from mercatura.exchange.reconciliation import OLD_FIELDS
@@ -154,6 +185,55 @@ s.history_observe('exchange','deposit',token,'a'*64,dict(status='CONFIRMED',conf
                 with store._atomic() as db:db.execute('UPDATE ex_history_state SET lease=0')
                 token=store.history_claim('exchange','deposit');self.observe(store,token)
                 self.assertEqual(len(store.deposits('exchange','deposit')),1)
+
+
+class CoreAccountingTests(unittest.TestCase):
+    """Real durable SDK accounting with explicitly simulated Core balance replies."""
+    def prepare(self,path):
+        from mercatura.exchange import AccountingService
+        helper=HistoryTests();store=helper.prepare(path);token=store.history_claim('exchange','deposit')
+        helper.observe(store,token);count=[1]
+        state=store.history_state('exchange','deposit');state['value'].update(phase='HEAD',last_count=1,tip='b'*64,height=33)
+        store.history_save('exchange','deposit',token,state['revision'],state['value'])
+        store.bind_monitor('exchange','deposit',dict(start_height=0));store.update_monitor('exchange','deposit',status='READY',tip='b'*64)
+        client=SimpleNamespace(balances=lambda:SimpleNamespace(available=True,confirmed=Amount(100),trusted=Amount(100),unconfirmed_pending=Amount(0),immature=Amount(0)))
+        registry=SimpleNamespace(_binding=lambda alias:(None,client,None),journal=SimpleNamespace(has_unresolved=lambda:False))
+        def call(method):
+            if method=='getwalletinfo':return dict(txcount=count[0])
+            if method=='getbestblockhash':return 'b'*64
+            raise AssertionError(method)
+        monitor=SimpleNamespace(store=store,instance='exchange',alias='deposit',registry=registry,rpc=SimpleNamespace(call=call),
+            exchange=SimpleNamespace(identity=SimpleNamespace(network=network_parameters('regtest'))))
+        service=AccountingService(SimpleNamespace(monitor=monitor,advance=lambda **kwargs:dict(complete=True)))
+        for _ in range(20):
+            if service.reconcile(maximum_rows=1).ready:break
+        else:self.fail('bounded Core-backed accounting did not complete')
+        return store,service,token,count
+
+    def test_unexpected_native_identity_blocks_even_with_matching_balance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store,service,token,count=self.prepare(Path(directory)/'db')
+            with store:
+                store.history_observe('exchange','deposit',token,'c'*64,dict(status='CONFIRMED',confirmations=24,active_chain=True),10,False,[])
+                count[0]=2
+                result=service.reconcile(maximum_rows=1)
+                self.assertFalse(result.ready);self.assertEqual(result.value['difference_units'],0)
+                self.assertEqual(result.value['unexpected_count'],1)
+                self.assertIn('unexpected_transactions',result.value['reasons'])
+
+    def test_concurrent_source_update_cannot_publish_stale_ready_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store,service,token,count=self.prepare(Path(directory)/'db')
+            with store:
+                original=store.record_accounting_report
+                def change(instance,alias,report,**evidence):
+                    if evidence:
+                        store.recognize_deposit(instance,alias,'allocation',f'{1:064x}',0,100,False,
+                            dict(status='CONFLICTED',confirmations=-1,active_chain=False))
+                    return original(instance,alias,report,**evidence)
+                store.record_accounting_report=change
+                with self.assertRaises(FinancialSafetyError):service.reconcile(maximum_rows=1)
+                self.assertEqual(store._db.execute('SELECT status FROM ex_accounting_gates').fetchone()[0],'RECONCILIATION_REQUIRED')
 
 
 if __name__=='__main__':unittest.main()

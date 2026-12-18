@@ -1,0 +1,36 @@
+{
+  "status": "EXECUTION_RESOURCE_RESUME_CHECKPOINT_NOT_ACCEPTANCE",
+  "last_accepted_subphase": "SDK6.12",
+  "last_accepted_commit": "e1ba7bcf152b64d9a7a35c0de5fc57e629d0ed76",
+  "accepted_sdk6_percent": 69,
+  "revised_overall_sdk_percent": 58.28,
+  "current_subphase": "SDK6.13",
+  "uncommitted_files": {
+    "sdk/python/src/mercatura/transactions/psbt.py": "9d8e8c4967d713a8a66a38f2e7825a951151d45cb1434dfcdbc29db9f0e3d6b8"
+  },
+  "draft_scope": "Initial strict PSBTv0 parser/merge/previous-output/finalization prototype. py_compile only; no behavior tests or installed-wheel qualification. Do not count as accepted or replace valid work.",
+  "next": [
+    "Audit direct-construction/encode memory and entry-count budgets; current draft lacks complete constructor validation",
+    "Add focused PSBT parse/merge/conflict/unknown-field/previous-transaction/canonical-length/sighash/finalization tests",
+    "Implement explicit offline signing without provider, watch preparation, durable export/partial-signature holds and exact recipient/change/fee approval",
+    "Qualify Core->SDK and SDK->Core PSBT interoperability using existing owned fixture; preserve SDK7 group boundary",
+    "Complete SDK6.13 source/fresh-wheel/baseline gates then commit/push/verify",
+    "Continue14submission/recovery,15backup/portable records,16docs,17integration,18final owner stop"
+  ],
+  "authoritative_sources_reviewed": [
+    "specifications/SDK_STANDARD_PQ_SPECIFICATION.md sections19-21",
+    "Core src/psbt.h108-109 and src/psbt.cpp MercaturaPQPSBT field validation"
+  ],
+  "psbt_fields": {
+    "public_key": "fc094d657263617475726101",
+    "signature": "fc094d657263617475726102",
+    "identifier": "Mercatura",
+    "sighash": "omitted orDEFAULT0",
+    "key_data": "empty",
+    "format": "v0"
+  },
+  "jobs": [],
+  "owned_core_node": "STOPPED",
+  "core_fixture": "SDK6_8_FIXTURE_PREPARATION.json; now height102/first coinbase spent. Preserve original12 submission receipts and do not rerun earlier unspent assumptions.",
+  "restrictions": "No Core/dependency/baseline changes, no SDK7, no public release/tags/GitHub. Native salt32/private namespaces retained."
+}

@@ -349,7 +349,7 @@
       "id": "SDK6.13",
       "title": "PSBT and offline signing",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "requirements": [
         {
           "id": "SDK6.13.1",

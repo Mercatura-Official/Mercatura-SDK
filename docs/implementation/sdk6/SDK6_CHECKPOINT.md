@@ -1,3 +1,50 @@
+# Current SDK6 execution-resource continuation checkpoint
+
+SDK6.1-12 accepted and synchronizede1ba7bcf152b64d9a7a35c0de5fc57e629d0ed76.
+Accepted SDK6=69%; revised overall=58.28%. SDK6.13 IN_PROGRESS, NOT ACCEPTED.
+This is an execution-resource resume boundary, not final owner acceptance.
+Latest12 evidence:63 source/63 fresh installed tests, exact76-file wheel, actual
+independent native Core spend/confirmation,5 negative contexts rejected, fee6,
+5493 bytes/6162 weight, repeated payouts preserved, zero Core wallets.
+All native backend/dependency, Core and frozen historical baselines preserved.
+
+Preserve UNCOMMITTED sdk/python/src/mercatura/transactions/psbt.py prototype.
+Exact SHA/inventory and next steps in SDK6_RESUME_STATE.json. py_compile passed
+only; no behavioral test, finalization/signing or wheel acceptance claimed.
+The codec uses approved PSBTv0 Mercatura input proprietary fields, full prevout
+hash checks, unknown preservation and conflict preflight. Direct-construction/
+encoding resource guards require audit before use. Do not treat draft as released.
+
+NEXT qualify codec with focused fixtures, implement explicit offline signer and
+watch-only preparation using approved native ownership/digest/evidence, durable
+export/partial-signing holds and exact original recipient/input/change/fee approval.
+Offline authorization is not proof of current spendability; no node required for
+offline signing. Core PSBT interoperability/runtime finalization remains mandatory.
+Read Standard PQ spec19-21 and Core psbt.h/psbt.cpp; publickey proprietary body
+fc094d657263617475726101, signature...6102; emptykeydata,1952/3309 bytes,
+DEFAULT sighash0 only, no appended byte/classical partial-sig substitution.
+NativeLibrary.public_key(bytes) provides public verification without private custody.
+WireReader/decode/serialize and standard_auth_digest already reusable; no crypto
+algorithm duplication. Keep independent MercaWeave group workflows deferredSDK7.
+
+After13 acceptance continue14submission/recovery,15backup/Core pqseed/pqkey exact
+formats (read authoritative Core pqportable.cpp before coding),16docs,17integrated
+source/wheel/native/live/financial qualification,18final3840/110/snapshots/Core/audit
+and owner acceptance. Do not beginSDK7 or request routine approvals.
+
+Owned fixture identified by SDK6_8_FIXTURE_PREPARATION.json isSTOPPED, nowheight102.
+First coinbase spent by original sdk6-12-live-standard. Signature and pre-broadcast
+intent/result/confirmation receipts retained under owned fixture root. Do not
+resubmit/recreate that transaction. Mature second coinbase and self-payment/change
+outputs available for next tests; no new101-block fixture required. Earlier8/9/11
+scripts assume original first coinbase unspent: preserve their valid historical
+evidence rather than rerun them against changed fixture.
+No running Core node/background test. Current native build/sdk6-wallet-install
+unchanged; preserve salt32 and dual private namespaces. No new dependencies, Core
+edits, frozen manifest changes, public releases/tags/GitHub or SDK7.
+
+## Previous checkpoint chronology
+
 # Current SDK6 continuation checkpoint
 
 Accepted SDK6.1-11 at13c86a5; partial12 checkpoints292aab8 and401a6e0 synchronized.

@@ -1,5 +1,29 @@
 # Current SDK6 continuation checkpoint
 
+SDK6.1-9 accepted/synchronizedc9bd34787c092b79ae9aecf34b6977c5e55648cf.
+SDK6.10 locally qualified pending this coherent commit/push; after synchronization
+accept56% SDK6 /56.72% overall. Source24/fresh-wheel24 tests and1000 distinct public
+container property casesPASS;12 actual pinned Core decoder parity casesPASS.
+Exact71-entry wheel; inherited native/backend and storage functionality unchanged.
+Core/spec110/snapshots139/215/410PASS. No new mining/signing/broadcast.
+NEXT SDK6.11 exact fee estimation/dust/change issuance and funding preview; then12
+native Standard PQ signing/approved digest/witness and actual Core spending,13PSBT,
+14journal/recovery,15backup/Core portable records,16docs,17integration,18final.
+Construction is not signing authority: previous-output ownership, exact original
+requests, network, fee/change and explicit signing permission must bind later work.
+Generic container parsing is not consensus verification; synthetic witness test
+bytes are NOT valid signatures. Preserve separate bytes/weight/verification guards
+and full-byte fees. SDK4 repeated-address alternative/101012-byte evidence retained.
+Owned reusable Core fixture (SDK6_8_FIXTURE_PREPARATION.json) remainsSTOPPED with
+101 synthetic outputs and no Core wallets; reuse for12/13 rather than re-mine.
+Native build/sdk6-wallet-install; oraclebuild/sdk6-debug/mca_core_parity.
+No active qualification job; no new dependencies/Core changes/SDK7/releases/tags
+or GitHub. Continue automatically through18, then stop for owner acceptance.
+
+## Previous checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 SDK6.1-8 accepted/synchronizedcc9214e6d1c85f583956156f079131ce89cebdf6.
 SDK6.9 locally qualified pending this coherent commit/push. After authoritative
 synchronization accept49% SDK6 /55.88% overall. Current schema9 adds two selection

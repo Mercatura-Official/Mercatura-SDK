@@ -265,22 +265,25 @@
       "id": "SDK6.10",
       "title": "Independent transaction construction",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.10.1",
           "requirement": "Exact Core serialization and deterministic unsigned transactions",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_10_QUALIFICATION.json"
         },
         {
           "id": "SDK6.10.2",
           "requirement": "Multiple/repeated destinations/order/change/scripts/types/amount totals and recipient mapping",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_10_QUALIFICATION.json"
         },
         {
           "id": "SDK6.10.3",
           "requirement": "Separate bytes/weight/verification cost; reuse qualified ordered primitive",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_10_QUALIFICATION.json"
         }
       ]
     },
@@ -489,8 +492,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 49,
-  "revised_overall_sdk_percent": 55.88,
+  "accepted_sdk6_percent": 56,
+  "revised_overall_sdk_percent": 56.72,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

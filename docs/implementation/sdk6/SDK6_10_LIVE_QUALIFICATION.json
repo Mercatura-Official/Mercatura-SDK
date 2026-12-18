@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "core_decoder_cases": 12,
+  "repeated_identical_and_different_outputs": true,
+  "multiple_repeated_destinations": true,
+  "mixed_v2_v3_destinations": true,
+  "change_positions": 6,
+  "witness_values": "Synthetic zero-filled framing only, not valid signatures or mempool acceptance",
+  "blocks_mined": 0,
+  "transactions_broadcast": 0,
+  "core_wallets_created": 0,
+  "seconds": 2.889,
+  "owned_node_state": "STOPPED"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.10",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "focused_source_tests": 24,
+  "fresh_installed_tests": 24,
+  "generated_distinct_property_cases": 1000,
+  "property_scope": "Public container layouts, repeated outputs, sequences/locktime and unsigned/synthetic witness roundtrips. Same1000 cases run source and installed; not valid cryptographic signatures.",
+  "exact_wheel_entries": 71,
+  "core_decoder_cases": 12,
+  "qualified": [
+    "Reusable local ordered construction over existing SDK4 ordered_unsigned primitive",
+    "Explicit immutable SDK network context; no invented network field in Core wire container",
+    "Repeated identical/different outputs, multiple repeated destinations and mixed witness-v2/v3 recipients",
+    "Every change insertion position and exact recipient-to-output mapping",
+    "Strict bounded canonical local parsing and serialization; duplicate/truncated/unknown-flag/extra-data/superfluous-witness rejection",
+    "Exact integer amount and aggregate validation; no native-library or Core requirement for containers",
+    "Separate serialized-byte, Core weight and verification-cost limits, including predicted signed bytes beyond100000",
+    "Pinned Core TxId/WTxId/size/weight/full-byte fee-size/output parity"
+  ],
+  "live": "SDK6_10_LIVE_QUALIFICATION.json",
+  "wheel": "SDK6_10_WHEEL_QUALIFICATION.json",
+  "baseline": "PASS frozen110, SDK3/4/5 snapshots139/215/410, pinned Core source/binaries",
+  "reuse": "SDK4 confirmed101012-byte evidence and ordered raw/PSBT financial safeguards preserved. Wallet storage, dependency/native/sanitizer and unrelated RPC evidence unchanged; no capacity/mining rerun.",
+  "live_reuse": "Network metadata added to public SDK result after live decoder run; serialized bytes/Core-facing behavior unchanged. Final source/installed cases cover final API.",
+  "restrictions": [
+    "Wire parsing and synthetic witness framing do not prove valid signatures, ownership, previous-output accounting or mempool acceptance",
+    "Standard PQ spending estimate only; independent MercaWeave/mixed-input signing remainsSDK7",
+    "Financial authorization/fee/change ownership and independent signed Core acceptance remain later mandatory gates",
+    "Core policy limits are separate from application byte budgets; no unrestricted throughput/production claim",
+    "All inherited restricted-build/maintenance/public-release restrictions retained"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk6-10-source.log": "b0a43d47c4b77316a3cc4156c08ecd0d5d5380d38ed4b9531d45bc3394cc684b",
+    "/tmp/sdk6-10-live.log": "d6d53912b9da00854c5b156962ef6bf7eb991c006d6dd39fad9161a9e6c6f387",
+    "/tmp/sdk6-10-wheel.log": "0839921c799e9163f4a81336f2b148ac8395525fd19f30710e861b49cd5e93f5",
+    "/tmp/sdk6-10-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5"
+  }
+}

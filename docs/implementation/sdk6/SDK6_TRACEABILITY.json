@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "owner_authorization": "SDK6 master work order and subsequent conditional dependency-candidate approval",
+  "subphases": [
+    {
+      "id": "SDK6.1",
+      "title": "Architecture and baseline audit",
+      "weight": 3,
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "requirements": [
+        {
+          "id": "SDK6.1.1",
+          "requirement": "Record SDK5 owner acceptance",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_1_QUALIFICATION.json"
+        },
+        {
+          "id": "SDK6.1.2",
+          "requirement": "Verify authoritative main synchronization and pinned Core integrity",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_1_QUALIFICATION.json"
+        },
+        {
+          "id": "SDK6.1.3",
+          "requirement": "Verify110 frozen hashes and preserve SDK3/4/5 snapshots",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_1_QUALIFICATION.json"
+        },
+        {
+          "id": "SDK6.1.4",
+          "requirement": "Inventory reuse and define cryptography/orchestration/storage/provider boundaries",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_1_QUALIFICATION.json"
+        },
+        {
+          "id": "SDK6.1.5",
+          "requirement": "Establish traceability acceptance criteria and durable checkpoints",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK6_1_QUALIFICATION.json"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.2",
+      "title": "Wallet types and lifecycle",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.2.1",
+          "requirement": "PRIVATE/WATCH_ONLY/OFFLINE_SIGNER/RPC_BACKED identities and network binding",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.2.2",
+          "requirement": "Create open close readiness/capabilities and native cleanup",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.2.3",
+          "requirement": "Prevent cross-wallet/network operations and watch-only signing",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.3",
+      "title": "Master seeds and key derivation",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.3.1",
+          "requirement": "Native32byte secure master generation and exact Standard PQ derivation",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.3.2",
+          "requirement": "Receive/change/account/imported child seeds",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.3.3",
+          "requirement": "No overflow/reuse/rollback; Core recovery parity; SDK7 extension",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.4",
+      "title": "Standard PQ address management",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.4.1",
+          "requirement": "Independent v2 Bech32m main/test/signet/regtest addresses",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.4.2",
+          "requirement": "Durable issuance and permanent ownership; watch-only records",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.4.3",
+          "requirement": "Core parity; recognize v3 destinations without independent issuance",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.5",
+      "title": "Persistent wallet storage",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.5.1",
+          "requirement": "SQLite identity/encrypted material/addresses/derivation/UTXO/history/reservations/evidence/recovery",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.5.2",
+          "requirement": "Atomic state and versioned migrations; bounded indexed pages and processing",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.5.3",
+          "requirement": "Durable continuation/restart/concurrency and configurable budgets; no lifetime ceilings",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.6",
+      "title": "Wallet encryption and locking",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.6.1",
+          "requirement": "Argon2id/XChaCha20-Poly1305; salt32/key32/nonce24/tag16",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.6.2",
+          "requirement": "Exact dependency provenance/license/security/configuration/vector/native/packaging qualification",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.6.3",
+          "requirement": "Lock/unlock/autolock/password changes/authentication failure/interruption/cleanup",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.6.4",
+          "requirement": "Bound untrusted parameters; authenticate canonical wallet/network/format/record identity",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.7",
+      "title": "Blockchain data interfaces",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.7.1",
+          "requirement": "Replaceable Core-backed data provider, no private material",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.7.2",
+          "requirement": "Network/genesis/synchronization readiness; unavailable vs absent",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.7.3",
+          "requirement": "Bounded resumable sync; trust/privacy limits",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.8",
+      "title": "UTXO discovery and balances",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.8.1",
+          "requirement": "Owned confirmed/unconfirmed/immature/reserved/spent/conflicting outputs",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.8.2",
+          "requirement": "Exact balances; bounded resumable discovery; reorg/history/checkpoints",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.8.3",
+          "requirement": "Fail closed incomplete scans; default wallet selection101 vs consensus100; Core history limits",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.9",
+      "title": "Coin selection and reservations",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.9.1",
+          "requirement": "Deterministic/explicit/fee-aware selection and eligibility",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.9.2",
+          "requirement": "Durable concurrency-safe reservations, safe cancellation/restart/reconciliation",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.9.3",
+          "requirement": "Unresolved submission holds never expire to nonexecution; SDK7 group extension",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.10",
+      "title": "Independent transaction construction",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.10.1",
+          "requirement": "Exact Core serialization and deterministic unsigned transactions",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.10.2",
+          "requirement": "Multiple/repeated destinations/order/change/scripts/types/amount totals and recipient mapping",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.10.3",
+          "requirement": "Separate bytes/weight/verification cost; reuse qualified ordered primitive",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.11",
+      "title": "Fee estimation and change",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.11.1",
+          "requirement": "Exact full-byte/rational fees; absolute/rate bounds; Core estimates",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.11.2",
+          "requirement": "Signed v2 size/dust/change/issuance and actual fees",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.11.3",
+          "requirement": "Reject unauthorized fees; SDK7 estimation extension",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.12",
+      "title": "Standard PQ transaction signing",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.12.1",
+          "requirement": "Exact PQ authorization digest/domain/genesis and trusted ordered prevouts",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.12.2",
+          "requirement": "Input ownership and immutable explicit signing approval",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.12.3",
+          "requirement": "SDK5 signer/local verification/witness; no private provider data",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.12.4",
+          "requirement": "Actual isolated Core spend acceptance",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.13",
+      "title": "PSBT and offline signing",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.13.1",
+          "requirement": "Core PSBTv0/proprietary fields/prevouts/watch-only preparation",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.13.2",
+          "requirement": "Offline independent signing and supported partial signing",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.13.3",
+          "requirement": "Conflicts/malformed rejection; recipient/input/change/fee verification and finalization",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.13.4",
+          "requirement": "Core-to-SDK and SDK-to-Core parity; no running node offline",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.14",
+      "title": "Broadcasting and submission recovery",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.14.1",
+          "requirement": "Separate explicit broadcast with durable signed evidence",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.14.2",
+          "requirement": "Journal/ambiguity/original reconciliation/confirmation/conflict/restart/duplicate prevention",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.14.3",
+          "requirement": "No automatic recreation or unsafe mutation retries",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.15",
+      "title": "Backup restoration and rescanning",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.15.1",
+          "requirement": "Encrypted full wallet, master/imported/watch-only backup and authenticated formats",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.15.2",
+          "requirement": "Exact Core pqseed/pqkey interoperability and safe files/new destinations",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.15.3",
+          "requirement": "Restore issuance/derivation metadata; bounded resumable rescan/readiness",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.15.4",
+          "requirement": "Seed-only limitations; no complete recovery claims until discovery complete; SDK7 recovery boundary",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.16",
+      "title": "Developer documentation",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.16.1",
+          "requirement": "Tested accessible Markdown quickstart/lifecycle/encryption/addresses/reception/balances/selection/construction/signing/broadcast",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.16.2",
+          "requirement": "Watch-only/offline PSBT/backup/provider/errors/security guides",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.16.3",
+          "requirement": "Machine-readable typed API/error inventory and version compatibility; required vs optional config",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.16.4",
+          "requirement": "Role-specific StandardPQ/MercaWeave grouping/size/fee/congestion/key/recovery/SDK7 limits",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.17",
+      "title": "Integrated wallet qualification",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.17.1",
+          "requirement": "Integrated workflows A-S from owner work order in isolated regtest",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.17.2",
+          "requirement": "Property/boundary/native/fresh-installed tests; readiness fails closed",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.17.3",
+          "requirement": "Reorg/crash/reservations/migrations/portable record/provider-custody separation",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK6.18",
+      "title": "Final audit and acceptance",
+      "weight": 2,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK6.18.1",
+          "requirement": "All18 acceptance records/traceability/API/dependency/license/security/packaging/docs/deferred audit",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.18.2",
+          "requirement": "Accumulated regression/3840historical/110hashes/SDK3-5 snapshots/Core integrity",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK6.18.3",
+          "requirement": "Final report/synchronized clean authoritative main; STOPowner beforeSDK7",
+          "status": "NOT_STARTED"
+        }
+      ]
+    }
+  ],
+  "accepted_sdk6_percent": 0,
+  "revised_overall_sdk_percent": 50,
+  "formula": "50+0.12*acceptedSDK6percent",
+  "maintained_register": "SDK6_FINDINGS.json"
+}

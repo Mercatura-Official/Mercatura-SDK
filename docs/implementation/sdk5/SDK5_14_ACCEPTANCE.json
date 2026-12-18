@@ -4,7 +4,7 @@
   "completion_commit_lookup": "Latest commit modifying docs/implementation/sdk5/SDK5_14_ACCEPTANCE.json after status ACCEPTED; final response reports exact HEAD",
   "authoritative_repository": "https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK",
   "branch": "main",
-  "owner_acceptance": "PENDING_PROJECT_OWNER_REVIEW",
+  "owner_acceptance": "FORMALLY_ACCEPTED_BY_PROJECT_OWNER",
   "source_accumulated_tests": 285,
   "additional_source_example": 1,
   "full_installed_tests": 286,
@@ -14,8 +14,8 @@
   "native_installed_entries": 8,
   "wheel_entries": 54,
   "production_release": "NOT_AUTHORIZED",
-  "sdk6": "NOT_STARTED",
-  "next": "STOP for owner acceptance; no SDK6/P2Pool/unrelated implementation",
+  "sdk6": "OWNER_AUTHORIZED",
+  "next": "SDK6 master work order controls execution; preserve SDK5 qualification and release restrictions",
   "verified_qualification_head_origin_equal": true,
   "verified_clean_tree_before_receipt": true,
   "sdk5_weighted_percent": 100,
@@ -23,5 +23,6 @@
   "subphases": 14,
   "grouped_requirements": 54,
   "implementation_inventory_files": 410,
-  "final_receipt_synchronization": "Commit/push this receipt; final response must verify clean HEAD=origin/main=authoritative main"
+  "final_receipt_synchronization": "Commit/push this receipt; final response must verify clean HEAD=origin/main=authoritative main",
+  "owner_acceptance_basis": "SDK6 owner-approved master work order; SDK5 completion96671a0 formally accepted"
 }

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "inherited_register": "../sdk5/SDK5_MAINTENANCE_REGISTER.json",
+  "items": [
+    {
+      "id": "SDK6-DEP-001",
+      "classification": "DEPENDENCY_ACCEPTANCE_GATE",
+      "status": "OWNER_APPROVED_QUALIFICATION_PENDING",
+      "scope": "SDK6.6 and dependent private persistence/recovery workflows",
+      "cause": "libsodium public Argon2id salt16 conflicts with frozen salt32; use approved Argon2 reference API supporting full salt32, no truncation/folding",
+      "candidates": [
+        {
+          "name": "libsodium",
+          "version": "1.0.22",
+          "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+          "usage": "XChaCha20-Poly1305 and necessary support only",
+          "license": "ISC"
+        },
+        {
+          "name": "Argon2 reference",
+          "version": "20190702",
+          "commit": "62358ba2123abd17fccf2a108a301d4b52c01a7c",
+          "usage": "Argon2id1.3 full salt32",
+          "license_selection": "Apache-2.0"
+        }
+      ],
+      "owner_decision": "Both approved subject to full qualification before vendoring; if failure retain gate",
+      "vendor_status": "NOT_VENDORED",
+      "next": "Temporary source provenance/security/license/build/vectors/failure/cleanup/symbol qualification"
+    }
+  ]
+}

@@ -50,9 +50,10 @@ class AddressManager:
         operation_id(operation)
         if self._wallet is None:raise WalletError(6014)
         with self._wallet._custody():
+            fresh=self._db.key_record(operation) is None
             key=self._wallet.derive(operation,account=account,branch=branch)
             address=Address(self._db.identity.network,2,bytes.fromhex(key.commitment))
-            return self._record(self._db.register_address(operation,address,key_sequence=key.sequence,origin='DERIVED',generation=self._wallet._generation))
+            return self._record(self._db.register_address(operation,address,key_sequence=key.sequence,origin='DERIVED',generation=self._wallet._generation,fresh_derivation=fresh))
 
     def allocate_imported(self,operation,key):
         operation_id(operation)

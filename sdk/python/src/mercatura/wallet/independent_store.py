@@ -13,10 +13,12 @@ from mercatura.errors import ValidationError,WalletError,ResourceError,Compatibi
 from mercatura.network import Network,NetworkParameters
 from .storage_policy import WalletStoragePolicy
 from .storage_schema import FINANCIAL_SCHEMA
+from .sync_schema import SYNC_SCHEMA,SYNC_SCHEMA_V7
+from .checkpoint_integrity import record as record_cursor_integrity
 from .independent import WalletIdentity,WalletKind,WalletSession
 
 APPLICATION_ID=0x4d435750
-SCHEMA_VERSION=5
+SCHEMA_VERSION=8
 SCHEMA=(
     'CREATE TABLE wallet_identity (singleton INTEGER PRIMARY KEY CHECK(singleton=1),id TEXT NOT NULL UNIQUE CHECK(length(id)=36),payload TEXT NOT NULL CHECK(length(payload)<=4096))',
     "CREATE TRIGGER immutable_identity_update BEFORE UPDATE ON wallet_identity BEGIN SELECT RAISE(ABORT,'immutable wallet identity'); END",
@@ -53,6 +55,12 @@ SCHEMA=SCHEMA+(
 
 SCHEMA_V4=SCHEMA
 SCHEMA=SCHEMA+FINANCIAL_SCHEMA
+SCHEMA_V5=SCHEMA
+SCHEMA=SCHEMA+SYNC_SCHEMA
+SCHEMA_V6=SCHEMA
+SCHEMA=SCHEMA+SYNC_SCHEMA_V7
+SCHEMA_V7=SCHEMA
+SCHEMA=SCHEMA+('CREATE INDEX signed_evidence_transaction ON wallet_signed_evidence(txid,operation_sequence)',)
 
 
 
@@ -142,15 +150,26 @@ class WalletDatabase:
                     self._space()
                     for statement in SCHEMA:db.execute(statement)
                     db.execute("INSERT INTO wallet_sync VALUES(1,'UNSYNCED',-1,NULL,0)")
+                    db.execute("INSERT INTO wallet_balance_totals VALUES(1,'0','0','0','0','0','0','0',0)")
+                    bootstrap=json.dumps(dict(address_after=0,address_target=0,output_after=0,output_target=0,done=True),sort_keys=True,separators=(',',':')).encode('ascii')
+                    db.execute("INSERT INTO wallet_checkpoints VALUES('__sdk6_bootstrap',?,1,0)",(bootstrap,))
                     db.execute('INSERT INTO wallet_identity VALUES(1,?,?)',(identity.wallet_id,_encode(identity)))
                     db.execute('PRAGMA application_id='+str(APPLICATION_ID));db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
-                elif version in (1,2,3,4) and application==APPLICATION_ID:
-                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3,4:SCHEMA_V4}[version]
+                elif version in (1,2,3,4,5,6,7) and application==APPLICATION_ID:
+                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3,4:SCHEMA_V4,5:SCHEMA_V5,6:SCHEMA_V6,7:SCHEMA_V7}[version]
                     old=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 256"))
                     if old!={_schema_name(statement):statement for statement in expected}:raise CompatibilityError(5009)
                     self._space()
                     for statement in SCHEMA[len(expected):]:db.execute(statement)
-                    db.execute("INSERT INTO wallet_sync VALUES(1,'UNSYNCED',-1,NULL,0)")
+                    if version<6:
+                        if version<5:db.execute("INSERT INTO wallet_sync VALUES(1,'UNSYNCED',-1,NULL,0)")
+                        db.execute("UPDATE wallet_sync SET state='UNSYNCED',revision=revision+1 WHERE singleton=1")
+                        db.execute("INSERT INTO wallet_balance_totals VALUES(1,'0','0','0','0','0','0','0',0)")
+                        address_target=db.execute('SELECT coalesce(max(sequence),0) FROM wallet_addresses').fetchone()[0]
+                        output_target=db.execute('SELECT coalesce(max(sequence),0) FROM wallet_outputs').fetchone()[0]
+                        done=address_target==0 and output_target==0
+                        bootstrap=json.dumps(dict(address_after=0,address_target=address_target,output_after=0,output_target=output_target,done=done),sort_keys=True,separators=(',',':')).encode('ascii')
+                        db.execute("INSERT INTO wallet_checkpoints VALUES('__sdk6_bootstrap',?,?,0)",(bootstrap,int(done)))
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION or application!=APPLICATION_ID:raise CompatibilityError(5009)
                 schema=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 256"))
@@ -159,6 +178,9 @@ class WalletDatabase:
                 if row is None:raise WalletError(6008)
                 self.__identity=_decode(row[1])
                 if self.__identity.wallet_id!=row[0]:raise WalletError(6008)
+                if identity is not None or version<7:
+                    for name in ('__sdk6_bootstrap','__sdk6_chain','__sdk6_reorg','__sdk6_mempool_transaction'):
+                        if db.execute('SELECT 1 FROM wallet_checkpoints WHERE name=?',(name,)).fetchone():record_cursor_integrity(db,name)
                 db.execute('COMMIT')
             except BaseException:
                 if db.in_transaction:db.execute('ROLLBACK')
@@ -314,7 +336,7 @@ class WalletDatabase:
             if row[0] is None:raise WalletError(6008)
             return row[0]
 
-    def register_address(self,operation,address,*,key_sequence=None,origin='WATCH_ONLY',generation=None):
+    def register_address(self,operation,address,*,key_sequence=None,origin='WATCH_ONLY',generation=None,fresh_derivation=False):
         from .keys import operation_id
         from mercatura.addresses import Address,AddressKind
         operation_id(operation)
@@ -334,7 +356,14 @@ class WalletDatabase:
             if prior:
                 if prior!=approved:raise WalletError(6011)
             else:db.execute('INSERT INTO wallet_addresses(record_id,operation,key_sequence,address,script,origin) VALUES(?,?,?,?,?,?)',(str(uuid.uuid4()),operation,*approved))
-            return db.execute('SELECT sequence,record_id,operation,key_sequence,address,script,origin FROM wallet_addresses WHERE operation=?',(operation,)).fetchone()
+            record=db.execute('SELECT sequence,record_id,operation,key_sequence,address,script,origin FROM wallet_addresses WHERE operation=?',(operation,)).fetchone()
+            if not prior:
+                sync=db.execute('SELECT state,height,block_hash FROM wallet_sync WHERE singleton=1').fetchone()
+                height=sync[1] if fresh_derivation is True and origin=='DERIVED' and sync is not None and sync[0]!='RECONCILIATION' and sync[1]>=0 and sync[2] is not None else 0
+                anchor=sync[2] if height>0 else None
+                db.execute('INSERT INTO wallet_address_scan VALUES(?,?,?,1)',(record[0],height,anchor))
+                db.execute("UPDATE wallet_sync SET state=CASE WHEN state='RECONCILIATION' THEN state ELSE 'UNSYNCED' END,revision=revision+1 WHERE singleton=1")
+            return record
 
     def address_page(self,*,after=0,limit=None):
         limit=self.storage_policy.page_size if limit is None else limit

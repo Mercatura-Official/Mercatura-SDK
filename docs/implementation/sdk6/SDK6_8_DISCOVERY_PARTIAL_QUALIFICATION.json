@@ -1,0 +1,19 @@
+{
+  "status": "STAGED_DISCOVERY_PASS_NOT_SDK6_8_ACCEPTANCE",
+  "fixture_root": "/tmp/mercatura-sdk6-wallet-live-k6zy1slf",
+  "height": 101,
+  "steps": 4,
+  "confirmed_units": 2378234,
+  "immature_units": 237823400,
+  "available_units": 2378234,
+  "core_wallets_created": 0,
+  "blocks_mined": 0,
+  "remaining": [
+    "Full bounded reorg rollback and100/101 rollback recovery",
+    "Stale/replaced mempool recovery",
+    "Birth-horizon/concurrent issuance qualification",
+    "Final SDK6.8 source/wheel and acceptance gates"
+  ],
+  "seconds": 2.825,
+  "owned_node_state": "STOPPED"
+}

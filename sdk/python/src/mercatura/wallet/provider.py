@@ -2,6 +2,8 @@
 """Public blockchain data only. No wallet custody, signing or broadcast channel."""
 from dataclasses import dataclass,field
 from enum import Enum
+import hashlib
+import heapq
 from decimal import Decimal
 from typing import Protocol
 from mercatura.network import NetworkParameters
@@ -82,6 +84,15 @@ class PreviousOutputEvidence:
     reason: str
 
 
+@dataclass(frozen=True)
+class MempoolSnapshot:
+    node_sequence: int
+    transaction_ids: tuple[str,...]
+    fingerprint: str
+    tip_hash: str
+
+
+
 class BlockchainProvider(Protocol):
     """Implementations must verify explicit identity and preserve unknown status."""
     network: NetworkParameters
@@ -93,6 +104,7 @@ class BlockchainProvider(Protocol):
     def transaction(self,txid:str,*,block_hash:str|None=None)->TransactionEvidence:...
     def previous_output(self,outpoint:OutPoint,*,block_hash:str|None=None)->PreviousOutputEvidence:...
     def unspent(self,outpoint:OutPoint)->UTXOObservation:...
+    def mempool_snapshot(self,*,maximum_transactions:int=10000)->MempoolSnapshot:...
 
 
 class BlockData:
@@ -224,6 +236,42 @@ class CoreBlockchainProvider:
         if evidence.availability!=Availability.PRESENT:return PreviousOutputEvidence(Availability.UNKNOWN,None,None,evidence.reason)
         if outpoint.index>=len(evidence.transaction.outputs):return PreviousOutputEvidence(Availability.ABSENT,None,evidence.transaction,'INDEX_NOT_IN_KNOWN_TRANSACTION')
         return PreviousOutputEvidence(Availability.PRESENT,evidence.transaction.outputs[outpoint.index],evidence.transaction,'HISTORICAL_OUTPUT_NOT_UNSPENT_PROOF')
+
+    def mempool_snapshot(self,*,maximum_transactions=10000):
+        self._context()
+        if type(maximum_transactions) is not int or not 1<=maximum_transactions<=100000:raise ValidationError(4001)
+        before=self._rpc.call('getrawmempool',[False,True])
+        if type(before) is not dict or type(before.get('txids')) is not list or type(before.get('mempool_sequence')) is not int:raise ValidationError(4005)
+        ids=before['txids'];sequence=before['mempool_sequence']
+        if len(ids)>maximum_transactions:raise ResourceError(9008)
+        if not 0<=sequence<=2**64-1:raise ValidationError(4005)
+        normalized=tuple(hash_identifier(value) for value in ids)
+        if len(set(normalized))!=len(normalized):raise ValidationError(4005)
+        tip=self.status().block_hash
+        verbose=self._rpc.call('getrawmempool',[True])
+        after=self._rpc.call('getrawmempool',[False,True])
+        if type(after) is not dict or after.get('mempool_sequence')!=sequence or type(after.get('txids')) is not list:raise WalletError(6007)
+        if len(after['txids'])>maximum_transactions or set(hash_identifier(value) for value in after['txids'])!=set(normalized):raise WalletError(6007)
+        if type(verbose) is not dict or set(verbose)!=set(normalized):raise WalletError(6007)
+        dependencies={};children={value:[] for value in normalized};ready=[]
+        for txid in normalized:
+            value=verbose[txid]
+            if type(value) is not dict or type(value.get('depends')) is not list:raise ValidationError(4005)
+            parents=tuple(hash_identifier(parent) for parent in value['depends'])
+            if len(parents)>maximum_transactions or len(set(parents))!=len(parents) or any(parent not in children for parent in parents):raise WalletError(6007)
+            dependencies[txid]=len(parents)
+            for parent in parents:children[parent].append(txid)
+            if not parents:heapq.heappush(ready,txid)
+        ordered=[]
+        while ready:
+            txid=heapq.heappop(ready);ordered.append(txid)
+            for child in children[txid]:
+                dependencies[child]-=1
+                if dependencies[child]==0:heapq.heappush(ready,child)
+        if len(ordered)!=len(normalized):raise WalletError(6007)
+        if self.status().block_hash!=tip:raise FinancialSafetyError(8016)
+        fingerprint=hashlib.sha256(''.join(ordered).encode('ascii')).hexdigest()
+        return MempoolSnapshot(sequence,tuple(ordered),fingerprint,tip)
 
     def unspent(self,outpoint):
         self._context()

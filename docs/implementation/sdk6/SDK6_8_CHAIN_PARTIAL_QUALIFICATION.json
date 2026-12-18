@@ -1,0 +1,22 @@
+{
+  "status": "STAGED_CHAIN_PATH_PASS_NOT_SDK6_8_ACCEPTANCE",
+  "scope": "SDK6.8 staged chain/aggregate path only",
+  "fixture_root": "/tmp/mercatura-sdk6-wallet-live-k6zy1slf",
+  "steps": 407,
+  "maximum_step_events": 5,
+  "height": 101,
+  "owned_coinbases": 101,
+  "confirmed_units": 2378234,
+  "immature_units": 237823400,
+  "available": null,
+  "financial_ready": false,
+  "remaining": [
+    "mempool snapshot/recovery",
+    "bounded reorg rollback",
+    "birthday-anchor/cycle qualification",
+    "full source/wheel/integratedSDK6.8 gates"
+  ],
+  "seconds": 26.963,
+  "core_wallets_created": 0,
+  "owned_node_state": "STOPPED"
+}

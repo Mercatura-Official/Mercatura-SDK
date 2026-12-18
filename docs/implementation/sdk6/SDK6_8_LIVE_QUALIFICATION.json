@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "fixture_root": "/tmp/mercatura-sdk6-wallet-live-k6zy1slf",
+  "steps": {
+    "initial": 1,
+    "rollback": 15,
+    "reconsider": 8,
+    "fresh_address_horizon": 8
+  },
+  "blocks_mined": 0,
+  "core_wallets_created": 0,
+  "retained_owned_outputs": 101,
+  "confirmed_101": 2378234,
+  "available_100": 0,
+  "consensus_candidate_mature_100": true,
+  "coinbase_conflict_units": 2378234,
+  "restart_during_rollback": true,
+  "fresh_address_minimum_cursor_height": 100,
+  "query_plans": {
+    "dirty": [
+      "SCAN wallet_address_scan USING INDEX dirty_address_sequence"
+    ],
+    "maturity": [
+      "SEARCH wallet_outputs USING COVERING INDEX output_coinbase_height_sequence (coinbase=? AND height>? AND height<?)"
+    ],
+    "history": [
+      "SEARCH wallet_history USING INDEX history_height_sequence (height>?)"
+    ]
+  },
+  "seconds": 6.718,
+  "owned_node_state": "STOPPED"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_FIXTURE_NOT_SUBPHASE_ACCEPTANCE",
+  "fixture_root": "/tmp/mercatura-sdk6-wallet-live-k6zy1slf",
+  "wallet_path": "/tmp/mercatura-sdk6-wallet-live-k6zy1slf/independent.sqlite",
+  "core_version": "1.0.4",
+  "native_sha256": "533a01a872f56d415a4ea321754db652aa329b1a8e66787402f5f007435fa0cf",
+  "purpose": "SDK6 maturity/signing/PSBT/recovery qualification; synthetic funds only",
+  "blocks_mined": 101,
+  "height": 101,
+  "first_coinbase_txid": "b3c14f97ddecfcf6f19216e561b9a313e5d40ca1f1643924e3e0577d1b8247b8",
+  "confirmations": 101,
+  "core_wallets_created": 0,
+  "seconds": 49.318,
+  "restart": "Use scripts.sdk6_core_fixture.core_fixture(record.fixture_root); owned marker/flock and pinned binaries checked; node is stopped after preparation",
+  "node_state": "STOPPED"
+}

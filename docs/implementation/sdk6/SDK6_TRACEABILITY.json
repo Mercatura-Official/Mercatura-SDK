@@ -213,22 +213,25 @@
       "id": "SDK6.8",
       "title": "UTXO discovery and balances",
       "weight": 6,
-      "status": "IN_PROGRESS",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK6.8.1",
           "requirement": "Owned confirmed/unconfirmed/immature/reserved/spent/conflicting outputs",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_8_QUALIFICATION.json"
         },
         {
           "id": "SDK6.8.2",
           "requirement": "Exact balances; bounded resumable discovery; reorg/history/checkpoints",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_8_QUALIFICATION.json"
         },
         {
           "id": "SDK6.8.3",
           "requirement": "Fail closed incomplete scans; default wallet selection101 vs consensus100; Core history limits",
-          "status": "NOT_STARTED"
+          "status": "ACCEPTED",
+          "evidence": "SDK6_8_QUALIFICATION.json"
         }
       ]
     },
@@ -483,8 +486,8 @@
       ]
     }
   ],
-  "accepted_sdk6_percent": 37,
-  "revised_overall_sdk_percent": 54.44,
+  "accepted_sdk6_percent": 43,
+  "revised_overall_sdk_percent": 55.16,
   "formula": "50+0.12*acceptedSDK6percent",
   "maintained_register": "SDK6_FINDINGS.json"
 }

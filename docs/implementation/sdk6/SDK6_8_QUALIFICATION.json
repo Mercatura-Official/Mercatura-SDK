@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK6.8",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "focused_source_distinct_cases": 80,
+  "fresh_final_wheel_tests": 15,
+  "unchanged_installed_cases_reused": 43,
+  "qualified_installed_distinct_cases": 58,
+  "exact_wheel_entries": 68,
+  "source_method": "Final15 discovery/recovery/migration cases plus43 affected provider/storage/address/encryption cases and22 prior key/lifecycle cases. Prerequisite failures were corrected with exact target reruns; failed runs are not counted as passed.",
+  "qualified": [
+    "Atomic bounded chain/mempool events and immutable public output identities",
+    "Checksum-bound durable cursors; inconsistent or corrupted cursor holds readiness",
+    "Exact current-output balance aggregates; confirmed/unconfirmed/immature/reserved/unknown/conflicted distinction",
+    "Indexed keyset rollback and bounded common-ancestor/maturity/history recovery; restart during rollback",
+    "Captured parent-first mempool work; unavailable transactions and vanished payments retain unknown evidence",
+    "Permanent reservations and signed-operation reconciliation holds; no automatic recreation or release",
+    "Fresh derivation horizons, conservative watch/imported recovery and concurrent issuance continuation",
+    "Explicit schema5->8 migration; bounded legacy backfill; actual terminated DDL transaction recovery",
+    "Native-free watch-only discovery; full network/genesis and Core1.0.4 identity",
+    "Live101-output chain discovery,100/101 policy separation, rollback/reconsider and fresh-address horizon"
+  ],
+  "live": "SDK6_8_LIVE_QUALIFICATION.json",
+  "packaging": [
+    "SDK6_8_WHEEL_QUALIFICATION.json",
+    "SDK6_8_FINAL_WHEEL_QUALIFICATION.json"
+  ],
+  "reuse": "Only sync.py changed between initial57 installed cases and final15 focused installed cases.43 provider/storage/custody/address cases retain unchanged relevant paths. Native crypto/dependencies/sanitizers and SDK3/4 runtime remain unchanged; no million-record rerun or repeated fixture mining. Final full integration remains mandatory17/18.",
+  "baseline_integrity": "PASS frozen110, SDK3/4/5 snapshots139/215/410, pinned Core source and binaries; unchanged historical semantic evidence reused until final mandatory3840 suite.",
+  "development_dispositions": [
+    "Synthetic provider missing unspent method corrected; not a production provider defect",
+    "Migration fixture incorrectly copied post-v5 reserved cursors corrected to represent actual schema5",
+    "Required SDK6_CORE_ORACLE and legacy SDK5_NATIVE_LIBRARY test variables supplied; exact affected cases rerun",
+    "Partial-transaction rollback/history and final cursor-consistency protections added during implementation and covered by focused tests"
+  ],
+  "limitations": [
+    "Trusted configured node, not independent consensus validation",
+    "Finite configured RPC/block/mempool and operation budgets; no unrestricted throughput claim",
+    "Historical Core blocks required for initial/watch/imported discovery; pruning fails closed",
+    "Unknown evidence can suspend financial availability pending supported reconciliation",
+    "No general archival implementation; permanent financial retention and operator disk monitoring required",
+    "Balances do not authorize construction/signing/broadcast; later SDK6 subphases remain unaccepted",
+    "Independent MercaWeave issuance/discovery/group spending remains SDK7",
+    "Inherited four maintenance findings and restricted-build/public-release restrictions remain"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk6-8-affected-source.log": "0fc6389d1a6da142fa58208c307705b4a87bcce9e84e20b364aace1aa11f2ce2",
+    "/tmp/sdk6-8-final-targets.log": "8a9fb667a7a53655e715d03cd0b776e5b36b853297fbfab7c5449f7c000af68c",
+    "/tmp/sdk6-8-final-discovery-source.log": "5ae026de6c2a07ef52f0b438015fefa0807cea610b1f3ca1a3b831788edd643d",
+    "/tmp/sdk6-8-key-lifecycle-source.log": "153625e44503fb8654a97d4755e37a753cb30705ebd623f568e4a7800fced40f",
+    "/tmp/sdk6-8-lifecycle-final.log": "b71c625e1f12adc46be58e7aa59727a1785b2289dab2f8970e3b9b0fa12f5d84",
+    "/tmp/sdk6-8-provider-tests.log": "8c473dbe1cfb4f536d4b34789274e2f9c1a6803703cd2705197255e3a2c2ee13",
+    "/tmp/sdk6-8-spend-reorg.log": "76c284bffbe316cd1f7b8ec844dfd87b892bcfb6232534e47a8e0a566c8e5bfe",
+    "/tmp/sdk6-8-baseline.log": "09ef36b8d2a8fd30ae356f21e11d57c61c321fed8aad07db84923a50104126b5",
+    "/tmp/sdk6-8-live.log": "1411d743621f6a13c06f6a18d05d1e1fddc60fd15680313e7342f87bac1dd895",
+    "/tmp/sdk6-8-wheel.log": "961c38d7f16fdb043f0a99e866434b9f8d70966547c50312aef3bb1c1721659f",
+    "/tmp/sdk6-8-wheel-spend.log": "caa266e5b796c30b1a0c8d52236169eb5453d8fc363718aeee8bcecb3b3c3a36",
+    "/tmp/sdk6-8-final-wheel.log": "9141648d15ee67a3a46a9514c8c61da87bdf30bac2806d18519ac10507c43739"
+  },
+  "final_artifact_content_changes": [
+    "mercatura/wallet/sync.py",
+    "mercatura_sdk-1.0.0.dev0.dist-info/RECORD"
+  ]
+}

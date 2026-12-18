@@ -13,6 +13,7 @@ from mercatura.amounts import Amount,MAX_MONEY
 from mercatura.blockchain.utxo import OutPoint
 from mercatura.errors import ValidationError,WalletError,FinancialSafetyError
 from .independent_store import WalletDatabase
+from .balance_ledger import refresh_output_bucket
 from .keys import coordinate,operation_id
 
 I64=9223372036854775807
@@ -169,6 +170,7 @@ class WalletStateStore:
             db.execute('UPDATE wallet_outputs SET state=?,height=?,block_hash=?,spending_txid=?,version=version+1 WHERE sequence=? AND version=?',(v.state,v.height,v.block_hash,v.spending_txid,old.sequence,expected_version))
         new=self._output(db.execute('SELECT '+_OUTPUT_COLUMNS+' FROM wallet_outputs WHERE txid=? AND vout=?',(v.outpoint.txid,v.outpoint.index)).fetchone())
         db.execute("UPDATE wallet_sync SET state=CASE WHEN state='READY' THEN 'SCANNING' ELSE state END,revision=revision+1 WHERE singleton=1")
+        refresh_output_bucket(db,new.sequence)
         self._audit(db,'OUTPUT_OBSERVED',dict(txid=v.outpoint.txid,vout=v.outpoint.index,version=new.version,state=v.state,height=v.height,block_hash=v.block_hash,spending_txid=v.spending_txid))
         return new
 
@@ -231,6 +233,8 @@ class WalletStateStore:
                 if current!=output or current.observation.state!='CONFIRMED' or current.observation.height is None or current.observation.height>sync[1]:raise WalletError(6007)
                 if current.observation.coinbase and sync[1]-current.observation.height+1<101:raise WalletError(6007)
                 db.execute('INSERT INTO wallet_reservations(output_sequence,operation_sequence,active) VALUES(?,?,1)',(output.sequence,op.sequence))
+                refresh_output_bucket(db,output.sequence)
+            db.execute('UPDATE wallet_sync SET revision=revision+1 WHERE singleton=1')
             db.execute("UPDATE wallet_operations SET state='RESERVED',version=version+1 WHERE sequence=?",(op.sequence,));self._audit(db,'INPUTS_RESERVED',dict(count=len(outputs)),op.sequence)
 
     def _persist_signed(self,operation,txid,raw,*,claim=None):
@@ -262,7 +266,11 @@ class WalletStateStore:
         with self.database._atomic() as db:
             op=self._operation(db.execute('SELECT '+_OPERATION_COLUMNS+' FROM wallet_operations WHERE operation=?',(operation,)).fetchone())
             if op is None or op.claim is not None and op.claim!=claim or op.state not in ('APPROVED','RESERVED','CONSTRUCTED') or db.execute('SELECT 1 FROM wallet_signed_evidence WHERE operation_sequence=?',(op.sequence,)).fetchone():raise WalletError(6011)
-            db.execute("UPDATE wallet_operations SET state='CANCELLED',version=version+1 WHERE sequence=?",(op.sequence,));db.execute('UPDATE wallet_reservations SET active=0 WHERE operation_sequence=? AND active=1',(op.sequence,));self._audit(db,'UNSIGNED_OPERATION_CANCELLED',{},op.sequence)
+            reserved=tuple(r[0] for r in db.execute('SELECT output_sequence FROM wallet_reservations WHERE operation_sequence=? AND active=1 LIMIT 16385',(op.sequence,)))
+            if len(reserved)>16384:raise WalletError(6008)
+            db.execute("UPDATE wallet_operations SET state='CANCELLED',version=version+1 WHERE sequence=?",(op.sequence,));db.execute('UPDATE wallet_reservations SET active=0 WHERE operation_sequence=? AND active=1',(op.sequence,))
+            for sequence in reserved:refresh_output_bucket(db,sequence)
+            db.execute('UPDATE wallet_sync SET revision=revision+1 WHERE singleton=1');self._audit(db,'UNSIGNED_OPERATION_CANCELLED',{},op.sequence)
 
     def observe_transaction(self,txid,state,*,height=None,block_hash=None,fee=None,expected_version=None):
         identifier(txid)
@@ -304,7 +312,9 @@ class WalletStateStore:
             return tuple(result)
 
     def save_checkpoint(self,name,cursor,*,expected_revision=None,complete=False):
-        operation_id(name);data=_json(cursor,16384)
+        operation_id(name)
+        if name.startswith('__sdk6_'):raise ValidationError(4001)
+        data=_json(cursor,16384)
         if type(complete) is not bool:raise ValidationError(4001)
         if expected_revision is not None:coordinate(expected_revision,I64-1)
         with self.database._atomic() as db:

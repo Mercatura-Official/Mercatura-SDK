@@ -1,5 +1,33 @@
 # Current SDK6 continuation checkpoint
 
+SDK6.1-7 synchronized794decf989cf3125401d5dd316c3799922d40d56.
+SDK6.8 locally qualified pending this coherent commit/push. Accept43% SDK6 and
+55.16% overall only after authoritative origin/main matches this commit.
+SDK6.8:80 distinct focused source cases;58 installed cases across original57 and
+final15 retargeted cases (43 unchanged paths reused); exact68-file final wheel.
+Live owned Core fixture:101 retained coinbase outputs;100/101 maturity distinction,
+rollback/restart/reconsider, fresh-address horizon and indexed query plansPASS.
+Initial101-block mining49.318s reused; no capacity benchmark repeated.
+Frozen110/snapshots139/215/410/pinned Core source+binariesPASS.
+Current schema8: chain anchors, permanent output ledger, bounded mempool/cursors and
+recovery state. Unknown evidence never releases reservations or recreates transactions.
+Read SDK6_8_QUALIFICATION.json and final wheel/live records for exact reuse/limitations.
+NEXT SDK6.9 deterministic/explicit fee-aware selection and claim-bound reservations;
+then10 construction,11 fees/change,12 independent signing/Core acceptance,13 PSBT,
+14 broadcast/recovery,15 backup/Core portable records,16 docs,17 integration,18 final.
+Continue autonomously through18; stop for owner acceptance beforeSDK7.
+Native/current dependencies unchanged: build/sdk6-wallet-install; oracle
+build/sdk6-debug/mca_core_parity. Preserve salt32 and dual private namespaces.
+Owned reusable Core fixture root is recorded in SDK6_8_FIXTURE_PREPARATION.json;
+nodeSTOPPED after qualification. Retain its data/synthetic encrypted wallet for
+signing/PSBT reuse; don't re-mine or touch unrelated nodes.
+Full historical3840 and comprehensive source/wheel integration remain mandatory17/18.
+No Core changes, new dependencies, release/tags, GitHub pushes or SDK7.
+
+## Previous checkpoint chronology
+
+# Current SDK6 continuation checkpoint
+
 Accepted phases1-7 synchronized9cdbe30ce65e0fdad46f1583267edb505de801b2.
 SDK6 accepted37%, revised overall54.44%. SDK6.8 IN_PROGRESS, not accepted.
 This partial checkpoint extracts transaction-local output/history helpers while

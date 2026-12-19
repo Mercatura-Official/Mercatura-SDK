@@ -1,10 +1,10 @@
 # Mercatura SDK8 final qualification report
 
-All SDK8 local qualification gates have passed. Accepted synchronized progress remains98% (overall75.92%) until the final commit and authoritative synchronization gates close. Target100%/76% is not yet counted.
+SDK8 accepted implementation progress is100%; overall SDK progress is76%. Project-owner completion acceptance is pending. SDK9 has not begun.
 
 SDK version1.0.0-dev, stable target1.0.0. Branch main. Authorized authoritative origin: https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK. Pinned unmodified Core1.0.4: a2e485bfa85c621a9dbace3e6a587544ac3fafdd.
 
-SDK8.16 completion commit and final receipt HEAD: pending the explicitly required commit/push/direct-verification step.
+Synchronized SDK8.16 completion commit: `a6087801d8c0647f8dce54f261e7232aff6b9440`. The subsequent completion-receipt commit contains this report and the complete accepted commit table; its exact authoritative HEAD is recorded in persistent final-sync evidence and the owner handoff.
 
 | Subphase | Acceptance | Commit |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ SDK8.16 completion commit and final receipt HEAD: pending the explicitly require
 | SDK8.13 — Integration APIs and access controls | ACCEPTED | 0de68ae7131661df755c68abd1302caaf0d996a9 |
 | SDK8.14 — Documentation and examples | ACCEPTED | 76720b4f5b88026f424621de037cdc9814cb182b |
 | SDK8.15 — Integrated qualification | ACCEPTED | c90636c211afb72c46f2274e1486503c66a4235e |
-| SDK8.16 — Final audit and acceptance | QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION | commit carrying the qualified final audit; synchronization pending |
+| SDK8.16 — Final audit and acceptance | ACCEPTED | a6087801d8c0647f8dce54f261e7232aff6b9440 |
 
 Requirements traceability covers all16subphases and83requirements in SDK8_TRACEABILITY.json. The approved webhook contract and SDK7 owner acceptance remain recorded. Exact prior accepted SDK7 records report596source and596installed checks,2000generated cases,3840historical checks and110frozen specification hashes; these are inherited recorded counts rather than estimates or claims of new expensive execution.
 

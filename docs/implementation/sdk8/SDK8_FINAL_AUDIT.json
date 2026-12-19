@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "PASS_LOCAL_QUALIFICATION_PENDING_FINAL_SYNCHRONIZATION",
+  "status": "PASS_SYNCHRONIZED_SDK8_IMPLEMENTATION",
   "subphases": 16,
   "requirements": 83,
   "source_qualified_inventory": 798,
@@ -18,5 +18,11 @@
   "core_unchanged": true,
   "owner_sdk8_acceptance": "PENDING",
   "sdk9_started": false,
-  "final_commit_push_authoritative_clean_check": "PENDING"
+  "final_commit_push_authoritative_clean_check": "Implementationcommit synced; receiptHEAD clean-authoritative verification must finish before handoff",
+  "completion_commit": "a6087801d8c0647f8dce54f261e7232aff6b9440",
+  "sdk8_accepted_percent": 100,
+  "overall_sdk_percent": 76,
+  "security_findings": 11,
+  "source_unique_cases": 792,
+  "installed_unique_cases": 792
 }

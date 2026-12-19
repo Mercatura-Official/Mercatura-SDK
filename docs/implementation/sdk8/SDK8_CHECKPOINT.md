@@ -1,7 +1,9 @@
-# SDK8.16 qualified checkpoint
+# SDK8 complete — owner acceptance pending
 
-Last accepted SDK8.15, synchronized c90636c211afb72c46f2274e1486503c66a4235e; accepted SDK8 98%, overall 75.92%.
+All16subphases and83requirements are qualified, committed and synchronized. SDK8implementation100%; overall SDK76%. SynchronizedSDK8.16completioncommit: a6087801d8c0647f8dce54f261e7232aff6b9440. The receipt-bearing Git revision records the final handoff; .qualification/sdk8/CONTINUATION.json and FINAL_SYNC.json preserve its exact authoritativeHEAD after publication.
 
-SDK8.16 mandatory gates qualified; acceptance remains pending commit, push and direct authoritative verification. See SDK8_16_QUALIFICATION.json for exact evidence.
+Current qualification:792unique test IDs/798discovery entries per source andinstalled mode;816accepted executions each from full796+current20,18superseded and6inheritedduplicates explicitly accounted. Allmandatoryacceptedgates passed; no skips/failures/errors in acceptedruns.
 
-All indispensable logs, original signed bytes, reusable owned regtest fixtures and checkpoints remain in .qualification/sdk8/. Main128 and cold125 owned daemons STOPPED. No SDK9. Continue the next approved SDK8 subphase after synchronization; stop for owner acceptance after SDK8.16.
+Original main128/cold125fixtures STOPPED; no activejobs. All important original signedbytes, private backups/journals, monitoring proofs, TLS/delivery/inboxstate, retainedwheels and logs persist in Gitignored .qualification/sdk8/. Some preSDK8sole/tmp logs remainlost and are not claimed recovered. See complete report, receipt, evidence reuse and testaccounting records.
+
+STOP FOR PROJECT-OWNER SDK8 ACCEPTANCE. Do not begin SDK9.

@@ -714,43 +714,48 @@
       "id": "SDK8.16",
       "title": "Final audit and acceptance",
       "weight": 2,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.16.1",
           "requirement": "All16 acceptance records/traceability/evidence/current implementation snapshots/dependency/package/document inventories",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_16_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_16_QUALIFICATION.json",
+          "commit": "a6087801d8c0647f8dce54f261e7232aff6b9440"
         },
         {
           "id": "SDK8.16.2",
           "requirement": "Core source/binaries unchanged and no unresolved SDK8HIGH/CRITICAL",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_16_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_16_QUALIFICATION.json",
+          "commit": "a6087801d8c0647f8dce54f261e7232aff6b9440"
         },
         {
           "id": "SDK8.16.3",
           "requirement": "Preserve inherited maintenance/release/platform/production restrictions",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_16_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_16_QUALIFICATION.json",
+          "commit": "a6087801d8c0647f8dce54f261e7232aff6b9440"
         },
         {
           "id": "SDK8.16.4",
           "requirement": "Final report/receipt/commit/push/clean authoritative synchronization and exact accepted100%/overall76%",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_16_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_16_QUALIFICATION.json",
+          "commit": "a6087801d8c0647f8dce54f261e7232aff6b9440"
         },
         {
           "id": "SDK8.16.5",
           "requirement": "Stop for owner acceptance, no SDK9",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_16_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_16_QUALIFICATION.json",
+          "commit": "a6087801d8c0647f8dce54f261e7232aff6b9440"
         }
       ]
     }
   ],
-  "accepted_sdk8_percent": 98,
-  "overall_sdk_percent": 75.92,
+  "accepted_sdk8_percent": 100,
+  "overall_sdk_percent": 76.0,
   "formula": "72 + (0.04 * accepted SDK8 percentage)",
   "no_sdk9": true
 }

@@ -93,14 +93,14 @@
     {
       "id": "SDK8-ACCOUNTING-001",
       "severity": "LOW",
-      "status": "RESOLVED_VERIFIED_PENDING_SYNCHRONIZATION",
+      "status": "RESOLVED_VERIFIED_SYNCHRONIZED",
       "problem": "Six inherited duplicated discovery IDs were included in full execution counts; early798distinct label was inaccurate",
       "correction": "Preserve all original executions; separately record798executions and792unique cases per currentmode, with exact IDs/counters and18superseded cases. No tests removed/changed.",
-      "evidence": "SDK8_16_TEST_ACCOUNTING.json; full796zeroerror/sourcewheel andcurrent20zeroerror/sourcewheel evidence unchanged"
+      "evidence": "SDK8_16_TEST_ACCOUNTING.json; full796zeroerror/sourcewheel andcurrent20zeroerror/sourcewheel evidence unchanged",
+      "commit": "a6087801d8c0647f8dce54f261e7232aff6b9440"
     }
   ],
-  "open_implementation_gates": [
-    "SDK8.16 final commit/push/direct synchronization and owner stop"
-  ],
-  "no_unresolved_high_or_critical": true
+  "open_implementation_gates": [],
+  "no_unresolved_high_or_critical": true,
+  "owner_acceptance": "PENDING"
 }

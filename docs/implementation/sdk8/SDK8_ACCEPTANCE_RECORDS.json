@@ -218,8 +218,8 @@
     {
       "id": "SDK8.16",
       "weight": 2,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "a6087801d8c0647f8dce54f261e7232aff6b9440",
       "requirement_ids": [
         "SDK8.16.1",
         "SDK8.16.2",

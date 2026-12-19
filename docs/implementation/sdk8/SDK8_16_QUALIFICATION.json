@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "subphase": "SDK8.16",
-  "status": "PASS_PENDING_COMMIT_AND_SYNCHRONIZATION",
+  "status": "PASS_SYNCHRONIZED_COMPLETION_OWNER_ACCEPTANCE_PENDING",
   "sdk8_accepted_percent_before_sync": 98,
   "overall_sdk_percent_before_sync": 75.92,
   "target_sdk8_percent_after_sync": 100,
@@ -37,10 +37,10 @@
   },
   "remaining_restrictions": "SDK8_MAINTENANCE_REGISTER.json andSDK8_15_EXECUTION_LIMITS.json; restrictedbuild;100candidate/101wallet maturity; repeateddestinationCoreRPC/orderedSDK;SDK4-HISTORY-001; no unrestrictedproduction/finality/physicalairgap/hostileinprocesssandbox",
   "financial_fixture_safety": "Owneddisposableisolatedregtest/synthetickeys+funds only; productionwalletdatauntouched; originalsignedbytes/reservations/submissionproofpermanent; main128STOPPED/cold125STOPPED; noactivejobs",
-  "owner_acceptance": "PENDING; stop after final synchronizedcompletionreceipt",
+  "owner_acceptance": "PENDING",
   "sdk9_started": false,
   "public_release_or_tags": false,
-  "final_sync_gate": "PENDING: commit qualifiedaudit, push authorized main, directverify; then record actual completioncommit in synchronizedreceipt and require clean authoritative tree before declaring100%/76%",
+  "final_sync_gate": "SDK8.16 implementationcommit directlyverified authoritative main; final completion-receipt publication and clean-HEAD verification recorded in persistent final-sync evidence",
   "source_executions_inventory": 798,
   "installed_executions_inventory": 798,
   "accepted_actual_run_executions_per_mode": 816,
@@ -49,5 +49,8 @@
   "persistent_important_files": 380,
   "local_final_audit_log": ".qualification/sdk8/final-audit-qualified.txt",
   "local_final_audit_sha256": "23f191a3c434f9fb107e0bbb22d6e2b603704156b0afe95ed5b54a5238e53059",
-  "failed_audit_attempts": "Legacy PASSrequirementlabels normalized toACCEPTED using verified phasecommit records; inherited6duplicate discovery IDs accountedseparately; ignored auditgenerator Path variable shadow corrected; runtime tests/evidence unchanged"
+  "failed_audit_attempts": "Legacy PASSrequirementlabels normalized toACCEPTED using verified phasecommit records; inherited6duplicate discovery IDs accountedseparately; ignored auditgenerator Path variable shadow corrected; runtime tests/evidence unchanged",
+  "completion_commit": "a6087801d8c0647f8dce54f261e7232aff6b9440",
+  "sdk8_accepted_percent": 100,
+  "overall_sdk_percent": 76
 }

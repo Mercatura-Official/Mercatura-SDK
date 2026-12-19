@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.3",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "design": "SDK7_3_LIFECYCLE_DESIGN.md",
+  "integration_guide": "../../../docs/wallet/GROUPS.md",
+  "api_contract": "SDK7_3_API_CONTRACT.json",
+  "typed_group_entrypoints": 26,
+  "wallet_schema": 16,
+  "source_tests": 35,
+  "source_scope": "Current focused lifecycle/record grammar/authentication/storage tests; no skipped cases",
+  "installed_tests": 35,
+  "wheel": "SDK7_3_WHEEL_QUALIFICATION.json",
+  "wheel_entries": 88,
+  "prior_partial_wheel": "SDK7_3_PRE_FINAL_WHEEL_QUALIFICATION.json",
+  "native_reuse": "Exact SDK7.2 production library/header/dependency/artifact bytes unchanged;48 exports/11 entries/18Debug/18Release/14SAN/4PythonSAN retained. Test-only Core oracle extended, compiled clean and current parity executed.",
+  "core_parity": {
+    "key_derivation_cross_signature": 15,
+    "record_hmac_serialization": 8,
+    "new_group_container_boundaries": [
+      1,
+      64,
+      253,
+      4096
+    ],
+    "new_container_scope": "Actual unmodified Core serializer/portable header constants; test-only digest CLI, not live node"
+  },
+  "qualified": [
+    "Opaque private/offline native group creation,64 prepared positions,purpose/account separation",
+    "Immutable wallet/genesis-bound group identity; restart/idempotence/explicit authorization",
+    "Concurrent private creation, label and irreversible retirement without custody removal",
+    "Exact Core public grammar, canonical bounds/network/order, private MAC plus deterministic ownership",
+    "Monitoring certificate verifies exact records/context and independently enrolled signer; explicit trust rotation",
+    "Watch-only authority separation and explicit recovery hold after authenticated imports",
+    "Durable immutable original authentication records/certificates/trust/provenance inside shared database",
+    "Immutable import IDs/fingerprints and durable group continuation; interrupted import resumes without index reuse",
+    "Schema15->16 additive migration and actual process death preserve original group data; earlier14 financial migration regressions pass",
+    "Core custody receive delegates qualified SDK3 client; endpoint/wallet pin prevents substitution; no invented enumeration RPC"
+  ],
+  "role_limits": "Core controls its own group lifecycle; independent enumeration/retirement unavailable in Core mode, explicit capabilities/errors. Watch-only cannot derive private children.",
+  "recovery_disposition": "Local group custody/metadata restore qualified; complete group wallet financial/issuance-freshness/historical recovery remains held/capability5004 until mandatorySDK7.15, never claimed complete.",
+  "documentation": "86 existing typed entrypoints plus26 group contracts;10 tailored guides/63 links/snippets validated",
+  "baseline": "Frozen110/prior139/215/410/628 snapshots/pinned Core source+binaries PASS; historical3840 evidence unchanged/reused",
+  "dependencies": "No new dependency; exact88-entry restricted local wheel/negative content guards/zero mandatory runtime deps",
+  "security": "No unresolved HIGH/CRITICAL; inherited4 matters retained; no public release/certification",
+  "core_nodes_started": 0,
+  "blocks_mined": 0,
+  "jobs": [],
+  "logs_sha256": {
+    "/tmp/sdk7-3-final-source.log": "23172f4487be1efdfa9596aa8bda1dfe17b11298cce2b639d19d3eb1a405acef",
+    "/tmp/sdk7-3-final-wheel.log": "3d1e1f99a068c29b090d159f35f322d7b019cd9e22b76d114af8e69e8f35ab8b",
+    "/tmp/sdk7-3-final-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311",
+    "/tmp/sdk7-3-current-docs.log": "e1b1a504257068959f714e95185c247323e6f5ffa0acb814fc322dad521d9358",
+    "/tmp/sdk7-3-core-parity.log": "e563de0901433684e72d92a689721bab3871703ca9f7b681e567a2c3197bb1c2",
+    "/tmp/sdk7-3-core-oracle-final-build.log": "5215469f511e0a18e4cce0a43e4657e4925ffd12c43138997eaadf4bc4fa16dc",
+    "/tmp/sdk7-3-lifecycle-focused.log": "37991ee3d1913f9347e2d7c7b4c90c85db021a8e8e9f56f1ff0e478788f64985",
+    "/tmp/sdk7-3-lifecycle-storage.log": "2cc23008b43890bc1fa61df8cb5c9ec60d3582a8b6208ef0412c8f4e673c0f52",
+    "/tmp/sdk7-3-current-source.log": "aea1e6f0492813d02aa50aa76b40be95010f1f986737ab6265c3e9e9e759321a",
+    "/tmp/sdk7-3-records-focused.log": "24bf8decb542952e0c39f241a10daad7a51171f3f2c5be7c49079a69487648fc"
+  },
+  "next": "After authoritative push accepted7.1+7.2+7.3+7.5=19% SDK7/63.90% overall. Immediately7.4 explicit group address distribution/Core parity; all later gates remain mandatory."
+}

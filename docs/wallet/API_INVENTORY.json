@@ -167,7 +167,7 @@
       ],
       "returns": "WalletDatabase",
       "source": "sdk/python/src/mercatura/wallet/independent_store.py",
-      "source_sha256": "821e1a1ef438d424c3ca7e66159a2fe8cde3901be2ece01c779f6ec5e2186eeb"
+      "source_sha256": "9b93319625447473dcd5e63ca93fd53c8c5bc495916dad1adf32c318d33eeb6b"
     },
     {
       "qualified_name": "mercatura.wallet.independent_store.WalletDatabase.open_session",
@@ -211,7 +211,7 @@
       ],
       "returns": "WalletSession",
       "source": "sdk/python/src/mercatura/wallet/independent_store.py",
-      "source_sha256": "821e1a1ef438d424c3ca7e66159a2fe8cde3901be2ece01c779f6ec5e2186eeb"
+      "source_sha256": "9b93319625447473dcd5e63ca93fd53c8c5bc495916dad1adf32c318d33eeb6b"
     },
     {
       "qualified_name": "mercatura.wallet.independent_store.WalletDatabase.storage_status",
@@ -219,7 +219,7 @@
       "parameters": [],
       "returns": "dict[str, object]",
       "source": "sdk/python/src/mercatura/wallet/independent_store.py",
-      "source_sha256": "821e1a1ef438d424c3ca7e66159a2fe8cde3901be2ece01c779f6ec5e2186eeb"
+      "source_sha256": "9b93319625447473dcd5e63ca93fd53c8c5bc495916dad1adf32c318d33eeb6b"
     },
     {
       "qualified_name": "mercatura.wallet.independent_store.WalletDatabase.key_page",
@@ -242,7 +242,7 @@
       ],
       "returns": "tuple[tuple, ...]",
       "source": "sdk/python/src/mercatura/wallet/independent_store.py",
-      "source_sha256": "821e1a1ef438d424c3ca7e66159a2fe8cde3901be2ece01c779f6ec5e2186eeb"
+      "source_sha256": "9b93319625447473dcd5e63ca93fd53c8c5bc495916dad1adf32c318d33eeb6b"
     },
     {
       "qualified_name": "mercatura.wallet.independent_store.WalletDatabase.close",
@@ -250,7 +250,7 @@
       "parameters": [],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/independent_store.py",
-      "source_sha256": "821e1a1ef438d424c3ca7e66159a2fe8cde3901be2ece01c779f6ec5e2186eeb"
+      "source_sha256": "9b93319625447473dcd5e63ca93fd53c8c5bc495916dad1adf32c318d33eeb6b"
     },
     {
       "qualified_name": "mercatura.wallet.storage_policy.WalletStoragePolicy",
@@ -2026,7 +2026,7 @@
       ],
       "returns": "WalletRecovery",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "ca51aedbbc6a7df9f316c2095c38f24c4dbd14893574306ca8b62f65235f28d4"
+      "source_sha256": "ef9c23c4e955511944801ac1504183d119ce6fc75c5794f05a93a37f81315092"
     },
     {
       "qualified_name": "mercatura.wallet.recovery.WalletRecovery.attest_issuance",
@@ -2056,7 +2056,7 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "ca51aedbbc6a7df9f316c2095c38f24c4dbd14893574306ca8b62f65235f28d4"
+      "source_sha256": "ef9c23c4e955511944801ac1504183d119ce6fc75c5794f05a93a37f81315092"
     },
     {
       "qualified_name": "mercatura.wallet.recovery.WalletRecovery.attest_financial_reconciliation",
@@ -2086,7 +2086,7 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "ca51aedbbc6a7df9f316c2095c38f24c4dbd14893574306ca8b62f65235f28d4"
+      "source_sha256": "ef9c23c4e955511944801ac1504183d119ce6fc75c5794f05a93a37f81315092"
     },
     {
       "qualified_name": "mercatura.wallet.recovery.WalletRecovery.authorize_offline_custody",
@@ -2109,7 +2109,7 @@
       ],
       "returns": "RecoveryProgress",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "ca51aedbbc6a7df9f316c2095c38f24c4dbd14893574306ca8b62f65235f28d4"
+      "source_sha256": "ef9c23c4e955511944801ac1504183d119ce6fc75c5794f05a93a37f81315092"
     },
     {
       "qualified_name": "mercatura.wallet.recovery.WalletRecovery.step",
@@ -2117,7 +2117,7 @@
       "parameters": [],
       "returns": "RecoveryProgress",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "ca51aedbbc6a7df9f316c2095c38f24c4dbd14893574306ca8b62f65235f28d4"
+      "source_sha256": "ef9c23c4e955511944801ac1504183d119ce6fc75c5794f05a93a37f81315092"
     },
     {
       "qualified_name": "mercatura.transactions.independent.construct_standard",

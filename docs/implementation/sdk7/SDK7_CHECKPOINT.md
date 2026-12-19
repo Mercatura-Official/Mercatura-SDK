@@ -1,3 +1,32 @@
+# Current SDK7 lifecycle checkpoint
+
+Accepted/synchronized phases7.1+7.2+7.5=14%,overall63.40%, latest89d3823.
+SDK7.3 current35 source/35 fresh installed PASS;88 exact wheel entries; pending
+this coherent commit/push. After authoritative sync accepted19%/overall63.90%.
+Native production unchanged7.2,48 exports/11 artifacts;Core oracle test-only extended
+with1/64/253/4096 actual serializer/header parity, compiled clean;15/8 parityPASS.
+GroupManager/GroupRecords extend existing native/SQLite wallet. Private/offline
+creation64 positions, watch trust/cert/private import verification, labels/retirement,
+concurrency and idempotence qualified. Schema16 stores original records/certificates
+and trust provenance permanently; additive15 migration/process-kill recoveryPASS.
+Imports checkpoint each committed group, preserve fingerprints/claims and remain
+MERCAWEAVE_RECORDS recovery-held. GroupWalletRecovery completion/offline readiness
+explicitly5004 untilSDK7.15; DO NOT treat localREADY group as complete recovery.
+Core roles delegate existing journaled WalletClient.receive, pin node/wallet/network;
+unsupported Core enumeration/retirement fails closed, no fabricated RPC interfaces.
+New GROUPS.md + typed26 group API contract; current86 APIs/10 guides/63 linksPASS.
+No Core node/mining/large capacity benchmark; all jobs complete. Frozen110/prior
+139/215/410/628/Core unchangedPASS. Four inherited maintenance matters preserved.
+NEXT verify3 authoritative sync, implement7.4 public explicit-group address allocation
+using boundWalletGroup/GroupStore.issue, native ownership check before return and
+Core Bech32m/commitment parity. Preserve permanent distribution even if caller
+interrupts; no auto merge/reassign/nonce reuse. Core mode continues qualified
+WalletClient.receive path. Then7.6 discovery/7.7selection/remaining approved roadmap.
+SDK6 mixed signed candidate/old native install remain untouched; nodes stopped.
+Continue through7.18, STOPowner; noSDK8.
+
+## Prior qualification checkpoints
+
 # Current SDK7 qualified storage boundary
 
 7.1/7.2 accepted/synchronized, latest271e05e9c923fdd808e625f48c44cc1a053a862f.

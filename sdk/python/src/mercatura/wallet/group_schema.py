@@ -30,6 +30,16 @@ GROUP_SCHEMA = (
     "CREATE TRIGGER group_action_identity BEFORE UPDATE ON wallet_group_actions BEGIN SELECT RAISE(ABORT,'immutable group action'); END",
 )
 
+GROUP_PROOF_SCHEMA = (
+    "CREATE TABLE wallet_group_proofs (sequence INTEGER PRIMARY KEY AUTOINCREMENT,operation TEXT NOT NULL UNIQUE CHECK(length(operation) BETWEEN 1 AND 128),fingerprint TEXT NOT NULL CHECK(length(fingerprint)=64),records BLOB NOT NULL CHECK(typeof(records)='blob' AND length(records) BETWEEN 2098 AND 8179815),certificate BLOB CHECK(certificate IS NULL OR (typeof(certificate)='blob' AND length(certificate)=5265)),trusted_commitment BLOB CHECK(trusted_commitment IS NULL OR (typeof(trusted_commitment)='blob' AND length(trusted_commitment)=32)),authentication TEXT NOT NULL CHECK(authentication IN ('PRIVATE_DERIVATION','MONITORING_CERTIFICATE')),CHECK((authentication='PRIVATE_DERIVATION' AND certificate IS NULL AND trusted_commitment IS NULL) OR (authentication='MONITORING_CERTIFICATE' AND certificate IS NOT NULL AND trusted_commitment IS NOT NULL)))",
+    "CREATE TRIGGER group_proof_keep BEFORE DELETE ON wallet_group_proofs BEGIN SELECT RAISE(ABORT,'permanent group authentication evidence'); END",
+    "CREATE TRIGGER group_proof_identity BEFORE UPDATE ON wallet_group_proofs BEGIN SELECT RAISE(ABORT,'immutable group authentication evidence'); END",
+    'CREATE TABLE wallet_group_proof_links (group_sequence INTEGER NOT NULL REFERENCES wallet_groups(sequence),proof_sequence INTEGER NOT NULL REFERENCES wallet_group_proofs(sequence),PRIMARY KEY(group_sequence,proof_sequence))',
+    'CREATE INDEX group_proof_link_source ON wallet_group_proof_links(proof_sequence,group_sequence)',
+    "CREATE TRIGGER group_proof_link_keep BEFORE DELETE ON wallet_group_proof_links BEGIN SELECT RAISE(ABORT,'permanent group provenance'); END",
+    "CREATE TRIGGER group_proof_link_identity BEFORE UPDATE ON wallet_group_proof_links BEGIN SELECT RAISE(ABORT,'immutable group provenance'); END",
+)
+
 
 def migrate_addresses(db, previous_schema):
     """Standard SQLite transactional rebuild; called only by the unopened constructor.

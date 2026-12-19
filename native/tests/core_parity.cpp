@@ -19,6 +19,21 @@
 #include <util/strencodings.h>
 #include <string>
 int main(int argc,char** argv){
+    if(argc==4 && std::string_view(argv[1])=="--sdk7-record-container"){
+        if(std::strlen(argv[2])!=64)return 1;
+        wallet::PQGroupRecords records;
+        for(size_t i=0;i<32;++i){unsigned byte=0;auto r=std::from_chars(argv[2]+i*2,argv[2]+i*2+2,byte,16);if(r.ec!=std::errc{} || r.ptr!=argv[2]+i*2+2)return 1;records.genesis[i]=static_cast<uint8_t>(byte);}
+        uint32_t count=0;auto end=argv[3]+std::strlen(argv[3]);auto result=std::from_chars(argv[3],end,count);
+        if(result.ec!=std::errc{} || result.ptr!=end || count==0 || count>4096)return 1;
+        for(uint32_t i=0;i<count;++i){wallet::PQGroupRecord row;row.group=i/64;row.address=i%64;for(size_t j=0;j<4;++j)row.nonce[j]=static_cast<uint8_t>(i>>(j*8));records.issued.push_back(row);}
+        auto payload=mercaweave::SerializeBytes(records);
+        std::vector<uint8_t> container(wallet::pqportable::GROUP_HEADER_SIZE+payload.size());
+        std::copy(wallet::pqportable::GROUP_MAGIC.begin(),wallet::pqportable::GROUP_MAGIC.end(),container.begin());
+        for(size_t i=0;i<4;++i)container[8+i]=static_cast<uint8_t>(wallet::pqportable::FORMAT_VERSION>>(i*8));
+        std::copy(payload.begin(),payload.end(),container.begin()+wallet::pqportable::GROUP_HEADER_SIZE);
+        std::array<uint8_t,32> hash{};CSHA256().Write(container.data(),container.size()).Finalize(hash.data());
+        for(auto byte:hash)std::printf("%02x",static_cast<unsigned>(byte));std::puts("");return 0;
+    }
     if(argc==4 && std::string_view(argv[1])=="--sdk6-encode"){
         if(std::strlen(argv[3])!=64)return 1;
         std::array<uint8_t,32> program{};

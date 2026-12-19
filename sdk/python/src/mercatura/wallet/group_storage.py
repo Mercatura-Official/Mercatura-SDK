@@ -11,7 +11,7 @@ from mercatura.errors import ValidationError,WalletError,ResourceError
 from .independent import WalletKind
 from .independent_store import WalletDatabase
 from .keys import coordinate,operation_id
-from .recovery_state import require_issuance
+from .recovery_state import require_issuance,recovery_state
 from .storage import WalletStateStore
 
 _GROUP_COLUMNS="sequence,record_id,operation,account,purpose,group_index,CASE WHEN typeof(public_key)='blob' AND length(public_key)=1952 THEN public_key END,origin,vault_record_id,state,CASE WHEN typeof(label)='text' AND length(label)<=256 THEN label END,retired,version"
@@ -80,6 +80,20 @@ class GroupStore:
             row=db.execute('SELECT '+_GROUP_COLUMNS+' FROM wallet_groups WHERE operation=?',(operation,)).fetchone()
             return None if row is None else StoredGroup(*row)
 
+    def by_coordinates(self,account: int,purpose: int,group_index: int) -> StoredGroup|None:
+        coordinate(account);coordinate(purpose,2);coordinate(group_index)
+        with self.database._atomic(write=False) as db:
+            row=db.execute('SELECT '+_GROUP_COLUMNS+' FROM wallet_groups WHERE account=? AND purpose=? AND group_index=?',(account,purpose,group_index)).fetchone()
+            return None if row is None else StoredGroup(*row)
+
+    @staticmethod
+    def _import_context(db,recovery_import):
+        if type(recovery_import) is not bool:raise ValidationError(4001)
+        if not recovery_import:require_issuance(db)
+        else:
+            state=recovery_state(db)
+            if state is None or state['category']!='MERCAWEAVE_RECORDS' or state['phase'] in ('COMPLETE','OFFLINE_CUSTODY_READY'):raise WalletError(6007)
+
     def next_group(self,account: int,purpose: int) -> int:
         coordinate(account);coordinate(purpose,2)
         with self.database._atomic(write=False) as db:
@@ -97,11 +111,12 @@ class GroupStore:
         with self.database._atomic(write=False) as db:
             return tuple(StoredGroup(*row) for row in db.execute('SELECT '+_GROUP_COLUMNS+' FROM wallet_groups WHERE '+where+' ORDER BY sequence LIMIT ?',(*values,limit)))
 
-    def reserve(self,operation: str,account: int,purpose: int,group_index: int,public_key: bytes,*,origin: str='DERIVED',generation: int|None=None,label: str='') -> StoredGroup:
+    def reserve(self,operation: str,account: int,purpose: int,group_index: int,public_key: bytes,*,origin: str='DERIVED',generation: int|None=None,label: str='',recovery_import: bool=False) -> StoredGroup:
         operation_id(operation);coordinate(account);coordinate(purpose,2);coordinate(group_index);_label(label)
         if type(public_key) is not bytes or len(public_key)!=1952 or origin not in ('DERIVED','RECOVERED','WATCH_ONLY','CORE_BACKED'):raise ValidationError(4001)
         with self.database._atomic() as db:
-            require_issuance(db);vault=None
+            self._import_context(db,recovery_import);vault=None
+            if recovery_import and origin=='DERIVED':raise WalletError(6014)
             if origin in ('DERIVED','RECOVERED'):
                 if self.database.identity.kind not in (WalletKind.PRIVATE,WalletKind.OFFLINE_SIGNER):raise WalletError(6014)
                 vault=db.execute('SELECT record_id,generation FROM encrypted_vault WHERE singleton=1').fetchone()
@@ -122,7 +137,7 @@ class GroupStore:
             WalletStateStore._audit(db,'GROUP_RESERVED',dict(group=record_id),None)
             return self._row(db,record_id)
 
-    def finish(self,record_id: str,members: tuple[tuple[int,bytes,Address],...],*,generation: int|None=None) -> StoredGroup:
+    def finish(self,record_id: str,members: tuple[tuple[int,bytes,Address],...],*,generation: int|None=None,recovery_import: bool=False) -> StoredGroup:
         _uuid(record_id)
         if type(members) is not tuple or not members or len(members)>64 or len(members)>self.database.storage_policy.mutation_batch:raise ResourceError(9008)
         for position,item in enumerate(members):
@@ -130,7 +145,7 @@ class GroupStore:
             index,nonce,address=item
             if type(index) is not int or index!=position or type(nonce) is not bytes or len(nonce)!=32 or type(address) is not Address or address.network!=self.database.identity.network or address.kind!=AddressKind.MERCAWEAVE:raise ValidationError(4001)
         with self.database._atomic() as db:
-            require_issuance(db);group=self._row(db,record_id)
+            self._import_context(db,recovery_import);group=self._row(db,record_id)
             if group is None:raise WalletError(6006)
             if group.origin in ('DERIVED','RECOVERED'):
                 if len(members)!=64 or db.execute('SELECT record_id,generation FROM encrypted_vault WHERE singleton=1').fetchone()!=(group.vault_record_id,generation):raise WalletError(6004)

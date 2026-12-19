@@ -66,22 +66,25 @@
       "id": "SDK7.3",
       "title": "Group creation and lifecycle",
       "weight": 5,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.3.1",
           "requirement": "Create import restore inspect enumerate and label immutable groups",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_3_QUALIFICATION.json"
         },
         {
           "id": "SDK7.3.2",
           "requirement": "Support private watch-only offline and applicable Core-backed roles without granting unintended authority",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_3_QUALIFICATION.json"
         },
         {
           "id": "SDK7.3.3",
           "requirement": "Retire groups from new issuance while permanently preserving custody and recovery identities",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_3_QUALIFICATION.json"
         }
       ]
     },
@@ -112,27 +115,28 @@
       "id": "SDK7.5",
       "title": "Wallet storage and group persistence",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.5.1",
           "requirement": "Extend existing SQLite with encrypted custody, group identities, membership and issuance metadata",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_5_QUALIFICATION.json"
         },
         {
           "id": "SDK7.5.2",
           "requirement": "Preserve UTXOs reservations authorizations and recovery evidence; no plaintext private keys",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_5_QUALIFICATION.json"
         },
         {
           "id": "SDK7.5.3",
           "requirement": "Atomic versioned migrations, indexed keyset access, restart/VACUUM and bounded operations without arbitrary lifetime ceilings",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_5_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "89d38230e2225e489b3bcea8203a66105488f32d"
     },
     {
       "id": "SDK7.6",
@@ -469,8 +473,8 @@
       ]
     }
   ],
-  "accepted_sdk7_percent": 9,
-  "overall_sdk_percent": 62.9,
+  "accepted_sdk7_percent": 14,
+  "overall_sdk_percent": 63.4,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
   "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
 }

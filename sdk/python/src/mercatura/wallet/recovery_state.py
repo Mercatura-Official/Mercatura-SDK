@@ -15,7 +15,7 @@ def recovery_state(db):
         return None
     verify(db,RECOVERY,row[0],row[1]);value=_decode(row[0],16384)
     if set(value)!={'category','phase','freshness','provenance','address_after','address_target','issuance_evidence','financial_evidence'} or value['phase'] not in PHASES or value['freshness'] not in ('UNKNOWN','VERIFIED_EXTERNAL') or any(type(value[k]) is not int or not 0<=value[k]<2**63 for k in ('address_after','address_target')) or value['address_after']>value['address_target']:raise WalletError(6008)
-    if value['category'] not in ('FULL_ENCRYPTED_WALLET','WATCH_ONLY','MASTER_SEED','PRIVATE_CHILD_KEY') or type(value['provenance']) is not dict:raise WalletError(6008)
+    if value['category'] not in ('FULL_ENCRYPTED_WALLET','WATCH_ONLY','MASTER_SEED','PRIVATE_CHILD_KEY','MERCAWEAVE_RECORDS') or type(value['provenance']) is not dict:raise WalletError(6008)
     for name in ('issuance_evidence','financial_evidence'):
         proof=value[name]
         if proof is not None:

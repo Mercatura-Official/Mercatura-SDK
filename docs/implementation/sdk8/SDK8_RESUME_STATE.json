@@ -1,19 +1,18 @@
 {
-  "status": "SDK8_3_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_accepted_subphase": "SDK8.2",
-  "last_synchronized_commit": "1b7e8eef4787884d457f25434ff419db898dae75",
-  "accepted_sdk8_percent": 10,
-  "overall_sdk_percent": 72.4,
-  "current_subphase": "SDK8.3",
+  "status": "SDK8_4_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_accepted_subphase": "SDK8.3",
+  "last_synchronized_commit": "502cdaeaa47e8ede6e5dcf6021557f4e0ab01d19",
+  "accepted_sdk8_percent": 17,
+  "overall_sdk_percent": 72.68,
+  "current_subphase": "SDK8.4",
   "unfinished": [
-    "Review/commit/push/verify SDK8.3 =>17%/72.68%",
-    "Then implement SDK8.4 immutable invoice lifecycle with idempotent original terms and configurable expiry/confirmations"
+    "Commit/push/verify SDK8.4 =>25%/73%",
+    "Then SDK8.5 authoritative payment recognition/exact aggregate accounting using SDK4/6 providers/monitoring"
   ],
   "uncommitted_scope": [
-    "Existing exchange schema18 merchant metadata",
-    "Merchant store/issuance facades and focused tests",
-    "SDK8.3 documentation/API/qualification records",
-    "Explicit webhook contract approval"
+    "Invoice DTO/policy/read/lifecycle/create module and typed exports",
+    "Directly affected error registry mapping correction with exact regressions",
+    "SDK8.4 API/docs/evidence/allowlist"
   ],
   "passed": [
     "SDK7 final audit18subphases62requirements596source596installed/2000generated unchanged PASS",
@@ -23,21 +22,23 @@
     "SDK8.1 authoritative8fe864f verified",
     "SDK8.2 source11/freshinstalled11/Coreparser10/1000generated/101exactwheelPASS",
     "SDK8.2 authoritative1b7e8ee verified",
-    "SDK8.3 current source22/freshinstalled22/104exactwheelPASS; native Std+MW issuance, original-only reconciliation after retirement, snapshot/restart/process-exit73/migration/concurrency/queryplan PASS"
+    "SDK8.3 current source22/freshinstalled22/104exactwheelPASS; native Std+MW issuance, original-only reconciliation after retirement, snapshot/restart/process-exit73/migration/concurrency/queryplan PASS",
+    "SDK8.3 authoritative502cdae verified",
+    "SDK8.4 source24/freshinstalled24/105exactwheel PASS (11invoice+13storage/allocation); process exit73/retry clock/backpressure/expiry/watch scopes/nativeStd+MW"
   ],
   "failed": [
     "First8.1push transient TLS handshake failure;unchangedretryPASS"
   ],
   "outstanding": [
-    "SDK8.3 synchronization",
-    "SDK8.4\u201316 implementation and qualification"
+    "SDK8.4 synchronization",
+    "SDK8.5\u201316 implementation and mandatory qualification"
   ],
   "persistent_evidence": ".qualification/sdk8/",
   "owned_fixtures": [
     "Persistent test-only .qualification/sdk8/uri/core_uri_oracle; no active Core node or live funds fixture"
   ],
   "active_jobs": [],
-  "next_action": "Commit/push/verify SDK8.3, mark17%/72.68%; continue SDK8.4. No routine approvals; webhook approval granted. No SDK9.",
+  "next_action": "Commit/push/verify SDK8.4, accept25%/73%; continue SDK8.5. Do not use untrusted notification/input as authority; do not aggregate SQL floats or lose spent receipt history.",
   "sdk9_started": false,
   "webhook_approval": "SDK8_WEBHOOK_APPROVAL.json OWNER_APPROVED; fresh perretry timestamp/MAC with stable eventID/body,300s,6attempts15/60/300/900/3600,constant-time,durable dedup,qualifiedconfiglimits,crosslanguagevectors; NOTfinancialauthorization"
 }

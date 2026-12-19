@@ -1,6 +1,15 @@
 {
   "schema_version": 1,
-  "items": [],
+  "items": [
+    {
+      "id": "SDK8-ERROR-001",
+      "severity": "LOW",
+      "status": "RESOLVED_QUALIFIED_SDK8_4",
+      "problem": "Merchant authority/identity rejections were mapped to AMBIGUOUS_BROADCAST/FEE_LIMIT_EXCEEDED registry labels despite safe rejection",
+      "correction": "Use existing FINANCIAL_READINESS_FAILED8011 and OPERATION_ID_CONFLICT8018; no change to authorization, accounting, ownership or uncertain-operation holds",
+      "evidence": "SDK8_4_QUALIFICATION.json current24source/24freshinstalled cases incl exact registry names"
+    }
+  ],
   "open_implementation_gates": [
     "SDK8.8 webhook contract now owner-approved; actual implementation, bounded delivery/durable replay and cross-language reference vectors still required"
   ],

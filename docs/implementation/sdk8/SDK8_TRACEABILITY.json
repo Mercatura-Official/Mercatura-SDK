@@ -78,70 +78,76 @@
       "id": "SDK8.3",
       "title": "Merchant identities, storage and address allocation",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.3.1",
           "requirement": "Merchant and wallet identity bindings, invoice/order/receiving/payment/settlement/refund/delivery/reconciliation records in existing storage",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_3_QUALIFICATION.json"
         },
         {
           "id": "SDK8.3.2",
           "requirement": "Dedicated durable ownership-authenticated address allocation through qualified wallet interfaces",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_3_QUALIFICATION.json"
         },
         {
           "id": "SDK8.3.3",
           "requirement": "Permanent assignments across expiry, retirement, restoration and ambiguous cross-system allocation",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_3_QUALIFICATION.json"
         },
         {
           "id": "SDK8.3.4",
           "requirement": "Versioned transactional migrations, concurrent allocation and restart recovery",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_3_QUALIFICATION.json"
         },
         {
           "id": "SDK8.3.5",
           "requirement": "Bounded indexed keyset queries and resumable work without lifetime ceilings",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_3_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "502cdaeaa47e8ede6e5dcf6021557f4e0ab01d19"
     },
     {
       "id": "SDK8.4",
       "title": "Invoice generation and lifecycle",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.4.1",
           "requirement": "Typed immutable merchant/invoice/order/wallet/network/address/scheme/amount/time/policy terms",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_4_QUALIFICATION.json"
         },
         {
           "id": "SDK8.4.2",
           "requirement": "Create retrieve enumerate and lifecycle operations with bounded queries",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_4_QUALIFICATION.json"
         },
         {
           "id": "SDK8.4.3",
           "requirement": "Idempotent identical requests recover original invoice and conflicting reuse fails",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_4_QUALIFICATION.json"
         },
         {
           "id": "SDK8.4.4",
           "requirement": "Persist configurable positive expiry and confirmation policy",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_4_QUALIFICATION.json"
         },
         {
           "id": "SDK8.4.5",
           "requirement": "Separate expiry/lifecycle from permanent ownership and receipt accounting",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_4_QUALIFICATION.json"
         }
       ]
     },
@@ -562,8 +568,8 @@
       ]
     }
   ],
-  "accepted_sdk8_percent": 10,
-  "overall_sdk_percent": 72.4,
+  "accepted_sdk8_percent": 17,
+  "overall_sdk_percent": 72.68,
   "formula": "72 + (0.04 * accepted SDK8 percentage)",
   "no_sdk9": true
 }

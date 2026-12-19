@@ -72,41 +72,41 @@ class MerchantStore:
         return row
 
     def register(self,merchant: str,*,details: dict|None=None,authorize: bool=False):
-        if authorize is not True:raise FinancialSafetyError(8001)
+        if authorize is not True:raise FinancialSafetyError(8011)
         identifier(merchant);details={} if details is None else details
         if type(details) is not dict:raise ValidationError(4005)
         encoded=canonical(dict(merchant=merchant,network=network_scope(self.identity.network),details=details))
         with self.store._atomic() as db:
             prior=db.execute('SELECT identity FROM m_merchants WHERE instance=? AND id=?',(self.instance,merchant)).fetchone()
             if prior is not None:
-                if prior[0]!=encoded:raise FinancialSafetyError(8002)
+                if prior[0]!=encoded:raise FinancialSafetyError(8018)
             else:db.execute('INSERT INTO m_merchants(instance,id,identity) VALUES (?,?,?)',(self.instance,merchant,encoded))
         return merchant
 
     def retire(self,merchant: str,*,authorize: bool=False):
-        if authorize is not True:raise FinancialSafetyError(8001)
+        if authorize is not True:raise FinancialSafetyError(8011)
         with self.store._atomic() as db:
             self._merchant(db,merchant);db.execute('UPDATE m_merchants SET retired=1 WHERE instance=? AND id=?',(self.instance,merchant))
 
     def bind_wallet(self,merchant: str,binding: MerchantWalletBinding,*,authorize: bool=False):
-        if authorize is not True:raise FinancialSafetyError(8001)
+        if authorize is not True:raise FinancialSafetyError(8011)
         if type(binding) is not MerchantWalletBinding or binding.network!=self.identity.network:raise CompatibilityError(5001)
         encoded=canonical(binding.to_dict())
         with self.store._atomic() as db:
             self._merchant(db,merchant,active=True)
             prior=db.execute('SELECT binding FROM m_wallets WHERE instance=? AND merchant=? AND id=?',(self.instance,merchant,binding.wallet_id)).fetchone()
             if prior is not None:
-                if prior[0]!=encoded:raise FinancialSafetyError(8002)
+                if prior[0]!=encoded:raise FinancialSafetyError(8018)
                 return
-            if db.execute('SELECT 1 FROM m_wallets WHERE source=?',(binding.source_key,)).fetchone():raise FinancialSafetyError(8001)
+            if db.execute('SELECT 1 FROM m_wallets WHERE source=?',(binding.source_key,)).fetchone():raise FinancialSafetyError(8011)
             db.execute('INSERT INTO m_wallets VALUES (?,?,?,?,?,?)',(self.instance,merchant,binding.wallet_id,binding.network.genesis_hash,binding.source_key,encoded))
 
     def _binding(self,db,merchant,wallet,*,issuance=False):
         self._merchant(db,merchant,active=issuance);identifier(wallet)
         row=db.execute('SELECT binding FROM m_wallets WHERE instance=? AND merchant=? AND id=?',(self.instance,merchant,wallet)).fetchone()
-        if row is None:raise FinancialSafetyError(8001)
+        if row is None:raise FinancialSafetyError(8011)
         value=json.loads(row[0])
-        if issuance and 'issue' not in value['capabilities']:raise FinancialSafetyError(8001)
+        if issuance and 'issue' not in value['capabilities']:raise FinancialSafetyError(8011)
         return value
 
     def wallet(self,merchant: str,wallet: str):
@@ -125,7 +125,7 @@ class MerchantStore:
 
     def reserve_allocation(self,merchant: str,invoice: str,order_reference: str,wallet: str,*,scheme: str='STANDARD_PQ',details: dict|None=None,authorize: bool=False):
         """Commit immutable intent/claim before calling any external issuer."""
-        if authorize is not True:raise FinancialSafetyError(8001)
+        if authorize is not True:raise FinancialSafetyError(8011)
         for value in (invoice,order_reference,wallet):identifier(value)
         if scheme not in ('STANDARD_PQ','MERCAWEAVE') or (details is not None and type(details) is not dict):raise ValidationError(4005)
         request=canonical(dict(wallet=wallet,scheme=scheme,details={} if details is None else details))
@@ -134,7 +134,7 @@ class MerchantStore:
             self._binding(db,merchant,wallet,issuance=True)
             prior=db.execute('SELECT invoice,order_ref,wallet,request,token FROM m_allocations WHERE instance=? AND merchant=? AND (invoice=? OR order_ref=?)',(self.instance,merchant,invoice,order_reference)).fetchone()
             if prior is not None:
-                if prior[:4]!=(invoice,order_reference,wallet,request):raise FinancialSafetyError(8002)
+                if prior[:4]!=(invoice,order_reference,wallet,request):raise FinancialSafetyError(8018)
                 return self._allocation(db,merchant,invoice),prior[4],False
             token=uuid.uuid4().hex
             db.execute("INSERT INTO m_allocations VALUES (?,?,?,?,?,?,?,?,?,'CLAIMED')",(self.instance,merchant,invoice,order_reference,wallet,request,operation,token,int(time.time())))
@@ -147,18 +147,18 @@ class MerchantStore:
         encoded=canonical(evidence)
         with self.store._atomic() as db:
             row=self._allocation(db,merchant,invoice)
-            if row is None:raise FinancialSafetyError(8001)
+            if row is None:raise FinancialSafetyError(8011)
             # Reconcile an already authorized original even after merchant
             # retirement. New claims still require active issuance authority.
             binding=self._binding(db,merchant,row.wallet_id)
-            if 'issue' not in binding['capabilities']:raise FinancialSafetyError(8001)
+            if 'issue' not in binding['capabilities']:raise FinancialSafetyError(8011)
             old=db.execute('SELECT token FROM m_allocations WHERE instance=? AND merchant=? AND invoice=?',(self.instance,merchant,invoice)).fetchone()
-            if old!=(token,) or row.request['scheme']!=address.kind.value:raise FinancialSafetyError(8001)
+            if old!=(token,) or row.request['scheme']!=address.kind.value:raise FinancialSafetyError(8011)
             previous=db.execute('SELECT address,evidence FROM m_addresses WHERE instance=? AND merchant=? AND invoice=?',(self.instance,merchant,invoice)).fetchone()
             if previous is not None:
-                if previous!=(address.text,encoded):raise FinancialSafetyError(8002)
+                if previous!=(address.text,encoded):raise FinancialSafetyError(8018)
             else:
-                if db.execute('SELECT 1 FROM m_addresses WHERE genesis=? AND script=?',(address.network.genesis_hash,address.script_pub_key.hex())).fetchone():raise FinancialSafetyError(8001)
+                if db.execute('SELECT 1 FROM m_addresses WHERE genesis=? AND script=?',(address.network.genesis_hash,address.script_pub_key.hex())).fetchone():raise FinancialSafetyError(8011)
                 db.execute('INSERT INTO m_addresses VALUES (?,?,?,?,?,?,?)',(self.instance,merchant,invoice,address.network.genesis_hash,address.script_pub_key.hex(),address.text,encoded))
             db.execute("UPDATE m_allocations SET state='READY' WHERE instance=? AND merchant=? AND invoice=?",(self.instance,merchant,invoice))
             return self._allocation(db,merchant,invoice)

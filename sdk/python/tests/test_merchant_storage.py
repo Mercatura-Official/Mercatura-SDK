@@ -39,6 +39,15 @@ class MerchantStorageTests(unittest.TestCase):
         self.merchants.bind_wallet('b',watch,authorize=True)
         with self.assertRaises(MercaturaError):self.merchants.reserve_allocation('b','i','o','watch',authorize=True)
 
+    def test_error_registry_names_match_authority_and_identity_rejection(self):
+        with self.assertRaises(FinancialSafetyError) as missing:self.merchants.register('no-authority')
+        self.assertEqual((missing.exception.sdk_code,missing.exception.name),(8011,'FINANCIAL_READINESS_FAILED'))
+        with self.assertRaises(FinancialSafetyError) as conflict:self.merchants.register('a',details={'different':True},authorize=True)
+        self.assertEqual((conflict.exception.sdk_code,conflict.exception.name),(8018,'OPERATION_ID_CONFLICT'))
+        self.merchants.reserve_allocation('a','invoice','order','wallet',authorize=True)
+        with self.assertRaises(FinancialSafetyError) as reused:self.merchants.reserve_allocation('a','invoice','other','wallet',authorize=True)
+        self.assertEqual(reused.exception.sdk_code,8018)
+
     def test_original_intent_order_and_explicit_authority(self):
         with self.assertRaises(MercaturaError):self.merchants.reserve_allocation('a','i','o','wallet')
         first,token,new=self.merchants.reserve_allocation('a','i','o','wallet',details={'amount':'100'},authorize=True)

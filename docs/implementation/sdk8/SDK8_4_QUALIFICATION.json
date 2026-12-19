@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.4",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_cases": 24,
+  "installed_cases": 24,
+  "invoice_cases": 11,
+  "affected_current_storage_allocation_cases": 13,
+  "skipped": 0,
+  "wheel_entries": 105,
+  "new_runtime_dependencies": [],
+  "core_modified": false,
+  "native_modified": false,
+  "schema_modified": false,
+  "scope": "Focused current source and fresh installed-wheel execution; not full accumulated regression",
+  "results": [
+    "Immutable merchant/invoice/order/wallet/group/network/amount/address/time/confirmation policy terms",
+    "Idempotent retries retain original server reservation creation timestamp; changed amount/order/policy/source fail8018",
+    "Initial/unpaid expiry boundary and conservative cancellation retain ownership; receipt evidence blocks unsafe cancellation",
+    "Scoped bounded read-only access without issuer/provider/private keys",
+    "Actual StandardPQ and MercaWeave native issuance with unit provider activation profile; unknown/incompatible source gates failclosed",
+    "Process exit73 inside invoice/outbox transaction rolls back metadata; original committed wallet address is recovered without new issuance",
+    "Backpressure rolls back invoice event/state and preserves original allocated address/clock",
+    "Merchant6/configurable and separate exchange24 policy snapshots preserved"
+  ],
+  "correction": "SDK8-ERROR-001 LOW: merchant authority/readiness rejection8011 and idempotency conflicts8018 corrected from misleading broadcast/fee labels; rejection behavior unchanged; exact registry regressions pass",
+  "runtime_gate_limits": "Invoice/payment/settlement/refund fulfillment are separate; no settlement or finality claim from invoice creation. Actual Core merchant integration remains mandatorySDK8.15.",
+  "api": "SDK8_4_API_CONTRACT.json",
+  "documentation": "docs/merchant/INVOICES.md",
+  "persistent_evidence": {
+    ".qualification/sdk8/invoices/source-current.txt": "92e5e734b040dd8fb65b7e537f461cf18b21d5ec357b72e90e2fd4541a31605a",
+    ".qualification/sdk8/invoices/source-final.txt": "659ddb7bf54aad961841c302fe89cd1a08d140c16bd4b5a9756aefe73b25a9b2",
+    ".qualification/sdk8/invoices/source-initial.txt": "e464ce5ba668ac80c5b63b465eeaa453451fea3e4dd008e948c24f0ac1e411bc",
+    ".qualification/sdk8/invoices/wheel.json": "86a4c3600850bacd981011a075b869f44aee734080bff78af97daf73b0881fb3",
+    ".qualification/sdk8/invoices/wheel.txt": "e31007c6dcaf7ce60682c615962b98d6be1ce34c039676111bffa989e3657bb3"
+  },
+  "sdk9_started": false
+}

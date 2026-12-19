@@ -31,7 +31,7 @@ class IndependentMerchantIssuer:
             raise CompatibilityError(5001)
 
     def issue(self,operation: str,scheme: str,*,authorize: bool=False):
-        if authorize is not True:raise FinancialSafetyError(8001)
+        if authorize is not True:raise FinancialSafetyError(8011)
         self.check_binding()
         if type(self.manager) is AddressManager:
             if scheme!='STANDARD_PQ':raise CompatibilityError(5004)
@@ -44,7 +44,7 @@ class IndependentMerchantIssuer:
         return address,evidence
 
     def recover(self,operation: str,scheme: str,*,authorize: bool=False):
-        if authorize is not True:raise FinancialSafetyError(8001)
+        if authorize is not True:raise FinancialSafetyError(8011)
         # No missing record can become a new issuance during reconciliation.
         with self.database._atomic(write=False) as db:
             table='wallet_addresses' if type(self.manager) is AddressManager else 'wallet_group_issuance'
@@ -69,13 +69,13 @@ class RPCMerchantIssuer:
             raise CompatibilityError(5001)
 
     def issue(self,operation: str,scheme: str,*,authorize: bool=False):
-        if authorize is not True:raise FinancialSafetyError(8001)
+        if authorize is not True:raise FinancialSafetyError(8011)
         self.check_binding()
         result=self.allocator.allocate('merchant-'+_hash([operation]),self.alias,policy=AddressPolicy(scheme),operation_id=operation,backup_path=self.backup_path,authorize=True)
         return result.address,dict(allocation_id=result.allocation_id,wallet=self.binding.wallet_id)
 
     def recover(self,operation: str,scheme: str,*,authorize: bool=False):
-        if authorize is not True:raise FinancialSafetyError(8001)
+        if authorize is not True:raise FinancialSafetyError(8011)
         self.check_binding()
         result=self.allocator.reconcile(operation,backup_path=self.backup_path,authorize=True)
         if result.address.kind.value!=scheme:raise CompatibilityError(5004)
@@ -107,7 +107,7 @@ class MerchantAddressAllocator:
         return self.store.complete_allocation(self.merchant,invoice,token,address,evidence=evidence)
 
     def reconcile(self,invoice: str,*,authorize: bool=False):
-        if authorize is not True:raise FinancialSafetyError(8001)
+        if authorize is not True:raise FinancialSafetyError(8011)
         self._verify_binding();row=self.store.allocation(self.merchant,invoice)
         if row is None:raise FinancialSafetyError(8008)
         if row.request['details'].get('issuer')!=freeze(self.issuer.context):raise CompatibilityError(5001)

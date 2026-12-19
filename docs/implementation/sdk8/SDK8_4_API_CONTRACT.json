@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "entrypoints": {
+    "Invoice": "(invoice_id: str, merchant_id: str, wallet_id: str, order_reference: str, address: mercatura.addresses.Address, amount: mercatura.amounts.Amount, created_at: int, expires_at: int, required_confirmations: int, state: mercatura.merchant.invoices.InvoiceState, revision: int) -> None",
+    "Invoice.expired_at": "(self, timestamp: int) -> bool",
+    "Invoice.payment_request": "(self, *, label: str = '', message: str = '') -> mercatura.merchant.uri.PaymentURI",
+    "InvoicePolicy": "(lifetime_seconds: int = 1800, required_confirmations: int = 6) -> None",
+    "InvoiceReader": "(store: mercatura.merchant.storage.MerchantStore, merchant: str)",
+    "InvoiceReader.get": "(self, invoice: str) -> mercatura.merchant.invoices.Invoice | None",
+    "InvoiceReader.page": "(self, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.invoices.Invoice, ...]",
+    "InvoiceLifecycle": "(store: mercatura.merchant.storage.MerchantStore, merchant: str)",
+    "InvoiceLifecycle.expire": "(self, invoice: str, *, now: int | None = None, authorize: bool = False) -> mercatura.merchant.invoices.Invoice",
+    "InvoiceLifecycle.cancel": "(self, invoice: str, *, authorize: bool = False) -> mercatura.merchant.invoices.Invoice",
+    "InvoiceService": "(allocator: mercatura.merchant.addresses.MerchantAddressAllocator, provider: mercatura.wallet.provider.BlockchainProvider, *, policy: mercatura.merchant.invoices.InvoicePolicy | None = None)",
+    "InvoiceService.create": "(self, invoice: str, order_reference: str, amount: mercatura.amounts.Amount, *, scheme: str = 'STANDARD_PQ', created_at: int | None = None, lifetime_seconds: int | None = None, required_confirmations: int | None = None, authorize: bool = False) -> mercatura.merchant.invoices.Invoice"
+  },
+  "states": [
+    "CREATED",
+    "AWAITING_PAYMENT",
+    "PAYMENT_DETECTED",
+    "PARTIALLY_PAID",
+    "CONFIRMING",
+    "PAID",
+    "COMPLETED",
+    "EXPIRED",
+    "CANCELLED",
+    "REORGANIZED",
+    "RECONCILIATION_REQUIRED"
+  ],
+  "source_sha256": {
+    "sdk/python/src/mercatura/merchant/invoices.py": "aa6a49393e97db13cdb34c73d0b24e59d30556bb7e11cc5040b977505816d494",
+    "sdk/python/src/mercatura/merchant/storage.py": "cd209967e3a405b9156456e1c03ab97ead8a8b203e66f9e22387d4c0fea776c3",
+    "sdk/python/src/mercatura/merchant/addresses.py": "e0d5de28fd4c576793a4a6a7ad39a50ec76ed83325af0ce370068b1d915389a9",
+    "sdk/python/src/mercatura/merchant/__init__.py": "0a7c25e00c225f22d9fdcdeeb2651a86ef659241303872a7cc5be902d5fb60fd"
+  }
+}

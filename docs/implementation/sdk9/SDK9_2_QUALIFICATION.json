@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "subphase": "SDK9.2",
+  "source_entrypoints": [
+    {
+      "name": "PINNED_CORE_COMMIT",
+      "runtime": true,
+      "type": "string",
+      "declarations": "Exact full declarations recorded perfile; no invented callable signatures"
+    },
+    {
+      "name": "PINNED_CORE_VERSION",
+      "runtime": true,
+      "type": "string",
+      "declarations": "Exact full declarations recorded perfile; no invented callable signatures"
+    },
+    {
+      "name": "SDK_VERSION",
+      "runtime": true,
+      "type": "string",
+      "declarations": "Exact full declarations recorded perfile; no invented callable signatures"
+    }
+  ],
+  "type_only_exports": [
+    "NetworkName",
+    "CapabilityState",
+    "QualificationState",
+    "ExecutionOutcome",
+    "ExactIntegerText",
+    "Hash256Text",
+    "TransactionId",
+    "WitnessTransactionId",
+    "BlockHash",
+    "GenesisHash",
+    "QualificationEvidence",
+    "OperationIdentity",
+    "OperationClaim",
+    "ExplicitFinancialAuthorization",
+    "ResourceBudget",
+    "BoundedPage",
+    "CancellationOptions"
+  ],
+  "declaration_files": {
+    "dist/cjs/contracts.d.ts": "/** Representation contracts. Identifiers never grant financial authorization. */\nexport type NetworkName = 'mainnet' | 'testnet' | 'signet' | 'regtest';\nexport type CapabilityState = 'AVAILABLE' | 'UNAVAILABLE' | 'UNKNOWN';\nexport type QualificationState = 'NOT_TESTED' | 'IN_PROGRESS' | 'QUALIFIED' | 'QUALIFIED_WITH_RESTRICTIONS' | 'INCOMPATIBLE';\nexport type ExecutionOutcome = 'NOT_SUBMITTED' | 'REJECTED' | 'COMPLETED' | 'RPC_ERROR' | 'AMBIGUOUS';\nexport type ExactIntegerText = string & {\n    readonly __exactIntegerText: unique symbol;\n};\nexport type Hash256Text = string & {\n    readonly __hash256: unique symbol;\n};\nexport type TransactionId = Hash256Text & {\n    readonly __transactionId: unique symbol;\n};\nexport type WitnessTransactionId = Hash256Text & {\n    readonly __witnessTransactionId: unique symbol;\n};\nexport type BlockHash = Hash256Text & {\n    readonly __blockHash: unique symbol;\n};\nexport type GenesisHash = Hash256Text & {\n    readonly __genesisHash: unique symbol;\n};\nexport interface QualificationEvidence {\n    readonly state: QualificationState;\n    readonly scope: string;\n    readonly sourceCommit: string;\n    readonly evidenceReferences: readonly string[];\n}\nexport interface OperationIdentity {\n    readonly instanceId: string;\n    readonly operationId: string;\n    readonly genesisHash: GenesisHash;\n}\nexport interface OperationClaim extends OperationIdentity {\n    readonly claimToken: string;\n}\nexport interface ExplicitFinancialAuthorization {\n    readonly authorize: true;\n    readonly spendingPolicyId: string;\n    readonly approvalEvidence: unknown;\n}\nexport interface ResourceBudget {\n    readonly maximumRows: number;\n    readonly maximumBytes: number;\n    readonly deadlineMilliseconds: number;\n}\nexport interface BoundedPage<T, Cursor> {\n    readonly records: readonly T[];\n    readonly next: Cursor | null;\n    readonly complete: boolean;\n}\nexport interface CancellationOptions {\n    readonly signal?: AbortSignal;\n}\n",
+    "dist/cjs/index.d.ts": "/** Importing the package performs no network, wallet, financial or native operation. */\nexport declare const SDK_VERSION: '1.0.0-dev';\nexport declare const PINNED_CORE_VERSION: '1.0.4';\nexport declare const PINNED_CORE_COMMIT: 'a2e485bfa85c621a9dbace3e6a587544ac3fafdd';\nexport type { NetworkName, CapabilityState, QualificationState, ExecutionOutcome, ExactIntegerText, Hash256Text, TransactionId, WitnessTransactionId, BlockHash, GenesisHash, QualificationEvidence, OperationIdentity, OperationClaim, ExplicitFinancialAuthorization, ResourceBudget, BoundedPage, CancellationOptions, } from './contracts.js';\n",
+    "dist/esm/contracts.d.ts": "/** Representation contracts. Identifiers never grant financial authorization. */\nexport type NetworkName = 'mainnet' | 'testnet' | 'signet' | 'regtest';\nexport type CapabilityState = 'AVAILABLE' | 'UNAVAILABLE' | 'UNKNOWN';\nexport type QualificationState = 'NOT_TESTED' | 'IN_PROGRESS' | 'QUALIFIED' | 'QUALIFIED_WITH_RESTRICTIONS' | 'INCOMPATIBLE';\nexport type ExecutionOutcome = 'NOT_SUBMITTED' | 'REJECTED' | 'COMPLETED' | 'RPC_ERROR' | 'AMBIGUOUS';\nexport type ExactIntegerText = string & {\n    readonly __exactIntegerText: unique symbol;\n};\nexport type Hash256Text = string & {\n    readonly __hash256: unique symbol;\n};\nexport type TransactionId = Hash256Text & {\n    readonly __transactionId: unique symbol;\n};\nexport type WitnessTransactionId = Hash256Text & {\n    readonly __witnessTransactionId: unique symbol;\n};\nexport type BlockHash = Hash256Text & {\n    readonly __blockHash: unique symbol;\n};\nexport type GenesisHash = Hash256Text & {\n    readonly __genesisHash: unique symbol;\n};\nexport interface QualificationEvidence {\n    readonly state: QualificationState;\n    readonly scope: string;\n    readonly sourceCommit: string;\n    readonly evidenceReferences: readonly string[];\n}\nexport interface OperationIdentity {\n    readonly instanceId: string;\n    readonly operationId: string;\n    readonly genesisHash: GenesisHash;\n}\nexport interface OperationClaim extends OperationIdentity {\n    readonly claimToken: string;\n}\nexport interface ExplicitFinancialAuthorization {\n    readonly authorize: true;\n    readonly spendingPolicyId: string;\n    readonly approvalEvidence: unknown;\n}\nexport interface ResourceBudget {\n    readonly maximumRows: number;\n    readonly maximumBytes: number;\n    readonly deadlineMilliseconds: number;\n}\nexport interface BoundedPage<T, Cursor> {\n    readonly records: readonly T[];\n    readonly next: Cursor | null;\n    readonly complete: boolean;\n}\nexport interface CancellationOptions {\n    readonly signal?: AbortSignal;\n}\n",
+    "dist/esm/index.d.ts": "/** Importing the package performs no network, wallet, financial or native operation. */\nexport declare const SDK_VERSION: '1.0.0-dev';\nexport declare const PINNED_CORE_VERSION: '1.0.4';\nexport declare const PINNED_CORE_COMMIT: 'a2e485bfa85c621a9dbace3e6a587544ac3fafdd';\nexport type { NetworkName, CapabilityState, QualificationState, ExecutionOutcome, ExactIntegerText, Hash256Text, TransactionId, WitnessTransactionId, BlockHash, GenesisHash, QualificationEvidence, OperationIdentity, OperationClaim, ExplicitFinancialAuthorization, ResourceBudget, BoundedPage, CancellationOptions, } from './contracts.js';\n"
+  },
+  "controlled_runtime_exports": [
+    "PINNED_CORE_COMMIT",
+    "PINNED_CORE_VERSION",
+    "SDK_VERSION"
+  ],
+  "package_files": [
+    "LICENSE",
+    "README.md",
+    "dist/cjs/contracts.d.ts",
+    "dist/cjs/contracts.js",
+    "dist/cjs/index.d.ts",
+    "dist/cjs/index.js",
+    "dist/cjs/package.json",
+    "dist/esm/contracts.d.ts",
+    "dist/esm/contracts.js",
+    "dist/esm/index.d.ts",
+    "dist/esm/index.js",
+    "package.json"
+  ],
+  "package_inventory_count": 12,
+  "content_sha256": {
+    "LICENSE": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc",
+    "README.md": "92f2d10770fec4efe44f61d96f041a4894fb620189725c9be298e0e48cbd1f87",
+    "dist/cjs/contracts.d.ts": "9558d0f697b8228d21fdec420c74dd8074c2d9824687835881506eba68cb432d",
+    "dist/cjs/contracts.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+    "dist/cjs/index.d.ts": "ccab27d7e78bd853344a0b5d42b2bac5f32e0ac958abd648344ab9cb4b4781fa",
+    "dist/cjs/index.js": "22c2a20390d69272557bbd608600378cfe432fa81556478f754436e276b806ea",
+    "dist/cjs/package.json": "dbf8353f77358bc12169b7bb7301e1978d5b503e002ee927229a8993672818fc",
+    "dist/esm/contracts.d.ts": "9558d0f697b8228d21fdec420c74dd8074c2d9824687835881506eba68cb432d",
+    "dist/esm/contracts.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "dist/esm/index.d.ts": "ccab27d7e78bd853344a0b5d42b2bac5f32e0ac958abd648344ab9cb4b4781fa",
+    "dist/esm/index.js": "8870b62e21ad5e5161c80d69227f0a9ff0a6242dfa53280211b18cdaa70e5fdb",
+    "package.json": "2e04e9bc842c3a53d205a83354c3f4c8e8baa1f8d8da033e2c240cba0479b986"
+  },
+  "archive": ".qualification/sdk9/package/mercatura-sdk-1.0.0-dev.tgz",
+  "archive_sha256": "48cc84c87110c0c7949705c9127f9c15b05b3db0d2bec8ebe69c0058c53370b5",
+  "isolated_cases": [
+    "22/esm/independent-import-no-Python-no-native",
+    "22/esm/strict-positive-and-negative-declarations",
+    "22/cjs/independent-import-no-Python-no-native",
+    "22/cjs/strict-positive-and-negative-declarations",
+    "24/esm/independent-import-no-Python-no-native",
+    "24/esm/strict-positive-and-negative-declarations",
+    "24/cjs/independent-import-no-Python-no-native",
+    "24/cjs/strict-positive-and-negative-declarations"
+  ],
+  "isolated_case_count": 8,
+  "runtime_dependencies": [],
+  "build_compiler": "TypeScript7.1.2 strict",
+  "runtime_scope": [
+    "Node22.24.0/Linuxx86-64",
+    "Node24.24.0/Linuxx86-64"
+  ],
+  "implemented_scope": "Controlleddualformatpackage, complete declarationinformationforactualfoundationexports, noimportoperations; noRPC/native/wallet/storage/exchange/merchant implementation claim",
+  "public_publication": "NOT_AUTHORIZED",
+  "native_or_python_required_for_import": false,
+  "source_node_test_cases": 2,
+  "source_log": ".qualification/sdk9/package-source-tests-local.txt",
+  "package_consumer_log": ".qualification/sdk9/package-isolated-local.txt",
+  "declaration_inventory": "SDK9_API_INVENTORY.json",
+  "failed_attempts": [
+    {
+      "log": ".qualification/sdk9/package-build-attempt1.txt",
+      "disposition": "TypeScript7 removedlegacy node10 resolution. Bothformats nowstrictNodeNext with identicalsourcecopy and explicitCommonJSpackagetype; no compilercheckdisabled."
+    },
+    {
+      "log": ".qualification/sdk9/package-isolated-qualification.txt",
+      "disposition": "TypeScript7compiler package has no legacyJavaScriptcompilerAPI. Inventory nowrecords exactemitteddeclarationcontents andrealruntimeexports; no addedparserdependency."
+    },
+    {
+      "log": ".qualification/sdk9/package-isolated-current.txt",
+      "disposition": "RestrictedNodechildIPC returnedEPERM alongside status0; harness explicitlychecks error/signal aswellasstatus. ProperlocalIPC rerun2source+8isolatedPASS. Earlier restrictedresults notaccepted."
+    },
+    {
+      "log": ".qualification/sdk9/test-runner-negative-control.txt",
+      "disposition": "DeliberateinprocessNodeTestnegativecontrol fails asrequired; not countedpassed"
+    }
+  ]
+}

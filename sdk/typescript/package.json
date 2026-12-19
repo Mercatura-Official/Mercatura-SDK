@@ -1,0 +1,40 @@
+{
+  "name": "@mercatura/sdk",
+  "version": "1.0.0-dev",
+  "description": "Mercatura TypeScript SDK \u2014 controlled development implementation",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.24.0 || ^24.24.0"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/prepare-cjs.mjs && tsc -p tsconfig.cjs.json && node scripts/package-layout.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

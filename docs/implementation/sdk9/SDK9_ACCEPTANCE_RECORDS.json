@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
   "owner_authorization": "CombinedSDK9\u2013SDK10directive; SDK8accepted; automaticSDK10afterSDK9; stopafterSDK10/noSDK11",
-  "sdk9_accepted_percent": 0,
+  "sdk9_accepted_percent": 3,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 76,
+  "overall_sdk_percent": 76.18,
   "subphases": [
     {
       "id": "SDK9.1",
       "title": "Baseline and architecture",
       "weight": 3,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "7623ead00910fdac50e9c972b7a269b8d249ac7b",
       "qualification": "SDK9_1_QUALIFICATION.json"
     },
     {
       "id": "SDK9.2",
       "title": "Package and public interfaces",
       "weight": 3,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
       "commit": null,
       "qualification": "SDK9_2_QUALIFICATION.json"
     },

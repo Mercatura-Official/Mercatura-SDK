@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","compilerOptions":{"module":"NodeNext","moduleResolution":"NodeNext","rootDir":"build/cjs-src","outDir":"dist/cjs"},"include":["build/cjs-src/**/*.ts"]}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "ACTUAL_FOUNDATION_EXPORTS",
+  "runtime": [
+    {
+      "name": "PINNED_CORE_COMMIT",
+      "runtime": true,
+      "type": "string",
+      "declarations": "Exact full declarations recorded perfile; no invented callable signatures"
+    },
+    {
+      "name": "PINNED_CORE_VERSION",
+      "runtime": true,
+      "type": "string",
+      "declarations": "Exact full declarations recorded perfile; no invented callable signatures"
+    },
+    {
+      "name": "SDK_VERSION",
+      "runtime": true,
+      "type": "string",
+      "declarations": "Exact full declarations recorded perfile; no invented callable signatures"
+    }
+  ],
+  "type_only": [
+    "NetworkName",
+    "CapabilityState",
+    "QualificationState",
+    "ExecutionOutcome",
+    "ExactIntegerText",
+    "Hash256Text",
+    "TransactionId",
+    "WitnessTransactionId",
+    "BlockHash",
+    "GenesisHash",
+    "QualificationEvidence",
+    "OperationIdentity",
+    "OperationClaim",
+    "ExplicitFinancialAuthorization",
+    "ResourceBudget",
+    "BoundedPage",
+    "CancellationOptions"
+  ],
+  "exact_declarations": {
+    "dist/cjs/contracts.d.ts": "/** Representation contracts. Identifiers never grant financial authorization. */\nexport type NetworkName = 'mainnet' | 'testnet' | 'signet' | 'regtest';\nexport type CapabilityState = 'AVAILABLE' | 'UNAVAILABLE' | 'UNKNOWN';\nexport type QualificationState = 'NOT_TESTED' | 'IN_PROGRESS' | 'QUALIFIED' | 'QUALIFIED_WITH_RESTRICTIONS' | 'INCOMPATIBLE';\nexport type ExecutionOutcome = 'NOT_SUBMITTED' | 'REJECTED' | 'COMPLETED' | 'RPC_ERROR' | 'AMBIGUOUS';\nexport type ExactIntegerText = string & {\n    readonly __exactIntegerText: unique symbol;\n};\nexport type Hash256Text = string & {\n    readonly __hash256: unique symbol;\n};\nexport type TransactionId = Hash256Text & {\n    readonly __transactionId: unique symbol;\n};\nexport type WitnessTransactionId = Hash256Text & {\n    readonly __witnessTransactionId: unique symbol;\n};\nexport type BlockHash = Hash256Text & {\n    readonly __blockHash: unique symbol;\n};\nexport type GenesisHash = Hash256Text & {\n    readonly __genesisHash: unique symbol;\n};\nexport interface QualificationEvidence {\n    readonly state: QualificationState;\n    readonly scope: string;\n    readonly sourceCommit: string;\n    readonly evidenceReferences: readonly string[];\n}\nexport interface OperationIdentity {\n    readonly instanceId: string;\n    readonly operationId: string;\n    readonly genesisHash: GenesisHash;\n}\nexport interface OperationClaim extends OperationIdentity {\n    readonly claimToken: string;\n}\nexport interface ExplicitFinancialAuthorization {\n    readonly authorize: true;\n    readonly spendingPolicyId: string;\n    readonly approvalEvidence: unknown;\n}\nexport interface ResourceBudget {\n    readonly maximumRows: number;\n    readonly maximumBytes: number;\n    readonly deadlineMilliseconds: number;\n}\nexport interface BoundedPage<T, Cursor> {\n    readonly records: readonly T[];\n    readonly next: Cursor | null;\n    readonly complete: boolean;\n}\nexport interface CancellationOptions {\n    readonly signal?: AbortSignal;\n}\n",
+    "dist/cjs/index.d.ts": "/** Importing the package performs no network, wallet, financial or native operation. */\nexport declare const SDK_VERSION: '1.0.0-dev';\nexport declare const PINNED_CORE_VERSION: '1.0.4';\nexport declare const PINNED_CORE_COMMIT: 'a2e485bfa85c621a9dbace3e6a587544ac3fafdd';\nexport type { NetworkName, CapabilityState, QualificationState, ExecutionOutcome, ExactIntegerText, Hash256Text, TransactionId, WitnessTransactionId, BlockHash, GenesisHash, QualificationEvidence, OperationIdentity, OperationClaim, ExplicitFinancialAuthorization, ResourceBudget, BoundedPage, CancellationOptions, } from './contracts.js';\n",
+    "dist/esm/contracts.d.ts": "/** Representation contracts. Identifiers never grant financial authorization. */\nexport type NetworkName = 'mainnet' | 'testnet' | 'signet' | 'regtest';\nexport type CapabilityState = 'AVAILABLE' | 'UNAVAILABLE' | 'UNKNOWN';\nexport type QualificationState = 'NOT_TESTED' | 'IN_PROGRESS' | 'QUALIFIED' | 'QUALIFIED_WITH_RESTRICTIONS' | 'INCOMPATIBLE';\nexport type ExecutionOutcome = 'NOT_SUBMITTED' | 'REJECTED' | 'COMPLETED' | 'RPC_ERROR' | 'AMBIGUOUS';\nexport type ExactIntegerText = string & {\n    readonly __exactIntegerText: unique symbol;\n};\nexport type Hash256Text = string & {\n    readonly __hash256: unique symbol;\n};\nexport type TransactionId = Hash256Text & {\n    readonly __transactionId: unique symbol;\n};\nexport type WitnessTransactionId = Hash256Text & {\n    readonly __witnessTransactionId: unique symbol;\n};\nexport type BlockHash = Hash256Text & {\n    readonly __blockHash: unique symbol;\n};\nexport type GenesisHash = Hash256Text & {\n    readonly __genesisHash: unique symbol;\n};\nexport interface QualificationEvidence {\n    readonly state: QualificationState;\n    readonly scope: string;\n    readonly sourceCommit: string;\n    readonly evidenceReferences: readonly string[];\n}\nexport interface OperationIdentity {\n    readonly instanceId: string;\n    readonly operationId: string;\n    readonly genesisHash: GenesisHash;\n}\nexport interface OperationClaim extends OperationIdentity {\n    readonly claimToken: string;\n}\nexport interface ExplicitFinancialAuthorization {\n    readonly authorize: true;\n    readonly spendingPolicyId: string;\n    readonly approvalEvidence: unknown;\n}\nexport interface ResourceBudget {\n    readonly maximumRows: number;\n    readonly maximumBytes: number;\n    readonly deadlineMilliseconds: number;\n}\nexport interface BoundedPage<T, Cursor> {\n    readonly records: readonly T[];\n    readonly next: Cursor | null;\n    readonly complete: boolean;\n}\nexport interface CancellationOptions {\n    readonly signal?: AbortSignal;\n}\n",
+    "dist/esm/index.d.ts": "/** Importing the package performs no network, wallet, financial or native operation. */\nexport declare const SDK_VERSION: '1.0.0-dev';\nexport declare const PINNED_CORE_VERSION: '1.0.4';\nexport declare const PINNED_CORE_COMMIT: 'a2e485bfa85c621a9dbace3e6a587544ac3fafdd';\nexport type { NetworkName, CapabilityState, QualificationState, ExecutionOutcome, ExactIntegerText, Hash256Text, TransactionId, WitnessTransactionId, BlockHash, GenesisHash, QualificationEvidence, OperationIdentity, OperationClaim, ExplicitFinancialAuthorization, ResourceBudget, BoundedPage, CancellationOptions, } from './contracts.js';\n"
+  },
+  "declaration_sha256": {
+    "dist/cjs/contracts.d.ts": "9558d0f697b8228d21fdec420c74dd8074c2d9824687835881506eba68cb432d",
+    "dist/cjs/index.d.ts": "ccab27d7e78bd853344a0b5d42b2bac5f32e0ac958abd648344ab9cb4b4781fa",
+    "dist/esm/contracts.d.ts": "9558d0f697b8228d21fdec420c74dd8074c2d9824687835881506eba68cb432d",
+    "dist/esm/index.d.ts": "ccab27d7e78bd853344a0b5d42b2bac5f32e0ac958abd648344ab9cb4b4781fa"
+  },
+  "scope": "Controlleddualformatpackage, complete declarationinformationforactualfoundationexports, noimportoperations; noRPC/native/wallet/storage/exchange/merchant implementation claim"
+}

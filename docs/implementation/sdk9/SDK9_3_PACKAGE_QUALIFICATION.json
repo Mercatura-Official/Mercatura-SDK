@@ -258,7 +258,7 @@
   "content_sha256": {
     "BECH32_LICENSE.txt": "46b71a311ea1ecf22cba1c5594949f0f5d120d5780236fdcecda2e3bc572479b",
     "LICENSE": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc",
-    "README.md": "92f2d10770fec4efe44f61d96f041a4894fb620189725c9be298e0e48cbd1f87",
+    "README.md": "c63a03200503ee5a3bd92da1d2167c44f2400008646cabcf41e97ad3fbc29e65",
     "dist/cjs/addresses.d.ts": "3ae9bf511eb80b0a611caab992e0d3f80fc71601855a4c2449ac0d83fac61a31",
     "dist/cjs/addresses.js": "df810a6875d29718daf33aaa2d6db5daa20b87f0a729a4610feda782d34e0aed",
     "dist/cjs/amounts.d.ts": "93a8722ebe45b19264653c5cf4b4bb99b1e840fa90e5dd5121d39459f5593546",
@@ -287,7 +287,7 @@
     "package.json": "70f136d6e1add8ed2aa8b9c96e3e2175d7a138cb554059bb6c6d3fbf72d95c12"
   },
   "archive": ".qualification/sdk9/package-3/mercatura-sdk-1.0.0-dev.tgz",
-  "archive_sha256": "ea27e7ecba3acc6564b7387d03b5c3d028270c6c715b969762b764850404e23f",
+  "archive_sha256": "81b4ceb01c4e67a373c3ae35f22fc457bebca9d15d45396b6fa94075929450ad",
   "isolated_cases": [
     "22/esm/independent-import-no-Python-no-native",
     "22/esm/strict-positive-and-negative-declarations",
@@ -333,5 +333,8 @@
   ],
   "implemented_scope": "Exactamounts/signedamounts/RPCdecimal tokens/fees/transactionandhistoricaltotals;4explicitnetworkprofiles/activation/signetidentity/capacity;StandardPQandMercaWeaveaddressencoding/scripts. No wallet/signing/RPC/financialservice parityclaim.",
   "public_publication": "NOT_AUTHORIZED",
-  "native_or_python_required_for_import": false
+  "native_or_python_required_for_import": false,
+  "runtime_qualified_archive": ".qualification/sdk9/package-3/mercatura-sdk-1.0.0-dev-ea27e7ecba3acc65.tgz",
+  "runtime_qualified_archive_sha256": "ea27e7ecba3acc6564b7387d03b5c3d028270c6c715b969762b764850404e23f",
+  "documentation_refresh": "OnlyREADME scope description updated; all28otherpayloads byteidentical to40installedfunctional+8consumer checks. Originalqualifiedarchive retained withSHA. No runtime retest required."
 }

@@ -1,3 +1,17 @@
+# SDK7.14 qualified checkpoint
+
+6finalfocusedsource+21unchangedadjacent source/27freshinstalledPASS,99exactentries.
+OwnedCore6inputs/2groups/2sigs11059B/weight11956/cost14/fee12confirmed;
+1937unitsremain,129addresses/6prior signed originals preserved.
+Defaultownedissued destination/externaloptin/read-onlypreview/commonfinancial
+controllers, noauto sweep/newDB/noCorechanges. FourinheritedfindingsOPEN.
+Pushverify14 =>87%SDK7/70.70%overall(actual1-15). Next16docs/examples,
+17integratedaccumulated/property/source/wheel/historical/nativeABI,18final.
+Reuseexistingownedfixtureheight112STOPPED,currentrestoredcustodyonly+sharedjournal.
+Noactivejobs.NoSDK8.
+
+## Earlier checkpoint
+
 # SDK7.13 qualified checkpoint
 
 23 source/23freshinstalledPASS(98exactentries),correctedchildfixture1PASS.

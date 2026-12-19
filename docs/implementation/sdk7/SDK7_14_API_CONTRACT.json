@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "entrypoints": [
+    {
+      "name": "mercatura.wallet.group_consolidation.GroupConsolidationPolicy",
+      "signature": "(minimum_inputs: int = 2, minimum_input_total: mercatura.amounts.Amount = Amount(units=1), minimum_output: mercatura.amounts.Amount = Amount(units=1), allow_external_destinations: bool = False) -> None",
+      "source": "sdk/python/src/mercatura/wallet/group_consolidation.py",
+      "source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2"
+    },
+    {
+      "name": "mercatura.wallet.group_consolidation.GroupConsolidationPreview",
+      "signature": "(funding: mercatura.wallet.group_fees.GroupFundingPreview, comparison: mercatura.wallet.group_fees.GroupCostComparison, owned_destination: bool) -> None",
+      "source": "sdk/python/src/mercatura/wallet/group_consolidation.py",
+      "source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2"
+    },
+    {
+      "name": "mercatura.wallet.group_consolidation.GroupConsolidationPlanner",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, provider, *, policy: mercatura.wallet.group_consolidation.GroupConsolidationPolicy | None = None, selection_policy: mercatura.wallet.group_selection.GroupSelectionPolicy | None = None, resources: mercatura.transactions.independent.TransactionResources | None = None)",
+      "source": "sdk/python/src/mercatura/wallet/group_consolidation.py",
+      "source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2"
+    },
+    {
+      "name": "mercatura.wallet.group_consolidation.GroupConsolidationPlanner.preview",
+      "signature": "(self, destination: mercatura.addresses.Address, *, rate: mercatura.amounts.FeeRate, limits: mercatura.amounts.FeeLimits, explicit_inputs: tuple[mercatura.blockchain.utxo.OutPoint, ...] | None = None) -> mercatura.wallet.group_consolidation.GroupConsolidationPreview",
+      "source": "sdk/python/src/mercatura/wallet/group_consolidation.py",
+      "source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2"
+    }
+  ]
+}

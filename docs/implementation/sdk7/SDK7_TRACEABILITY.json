@@ -348,48 +348,52 @@
       "id": "SDK7.13",
       "title": "Submission and reconciliation",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.13.1",
           "requirement": "Reuse shared journal and one-time explicit submission claims",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_13_QUALIFICATION.json"
         },
         {
           "id": "SDK7.13.2",
           "requirement": "Ambiguous response, confirmation loss, conflict and restart recovery for original transaction",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_13_QUALIFICATION.json"
         },
         {
           "id": "SDK7.13.3",
           "requirement": "Preserve evidence/authorization/reservations; no automatic recreation/re-sign/blind retries",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_13_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "d077f575eeaec31f0f594cefc0a84b493cde8ce9"
     },
     {
       "id": "SDK7.14",
       "title": "Group consolidation and management",
       "weight": 5,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.14.1",
           "requirement": "Reuse qualified consolidation with group-aware previews eligibility fees and exact accounting",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_14_QUALIFICATION.json"
         },
         {
           "id": "SDK7.14.2",
           "requirement": "Explicitly authorized group-management transfers for applicable wallet roles",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_14_QUALIFICATION.json"
         },
         {
           "id": "SDK7.14.3",
           "requirement": "Preserve exchange customer identities/internal transfers; no duplicate or automatic unsafe infrastructure",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_14_QUALIFICATION.json"
         }
       ]
     },

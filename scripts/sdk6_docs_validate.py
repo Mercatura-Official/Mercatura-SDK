@@ -70,7 +70,7 @@ def validate(write=False):
         path.write_text(json.dumps(current,indent=2)+'\n')
         errors=json.loads((ROOT/'specifications/SDK_ERROR_CODES.json').read_text());(directory/'ERROR_REFERENCE.json').write_text(json.dumps(dict(schema_version=1,sdk_version='1.0.0-dev',authoritative_source='../../specifications/SDK_ERROR_CODES.json',source_sha256=hashlib.sha256((ROOT/'specifications/SDK_ERROR_CODES.json').read_bytes()).hexdigest(),categories=errors['categories'],retired_codes=errors['retired_codes']),indent=2)+'\n')
     assert json.loads(path.read_text())==current,'API inventory drift'
-    guide_names=['README.md','LIFECYCLE_ADDRESSES.md','PROVIDERS_BALANCES.md','PAYMENTS.md','OFFLINE_PSBT.md','SUBMISSION_RECOVERY.md','BACKUP_RECOVERY.md','SECURITY_ERRORS.md','API_REFERENCE.md','GROUPS.md']
+    guide_names=['README.md','LIFECYCLE_ADDRESSES.md','PROVIDERS_BALANCES.md','PAYMENTS.md','OFFLINE_PSBT.md','SUBMISSION_RECOVERY.md','BACKUP_RECOVERY.md','SECURITY_ERRORS.md','API_REFERENCE.md','GROUPS.md','CONSOLIDATION.md']
     links=0
     for name in guide_names:
         path=directory/name;body=path.read_text();assert 'MercaWeave' in body and 'MERCAWEAVE.md' in body

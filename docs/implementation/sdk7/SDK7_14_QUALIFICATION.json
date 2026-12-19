@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.14",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_qualification": {
+    "current_focused_tests": 6,
+    "unchanged_adjacent_passing_tests": 21,
+    "unique_passing_cases": 27,
+    "scope": "6 consolidation +11 group selection +6 signer +4 existing exchange consolidation; initial fixture failures corrected and all6 focused rerun"
+  },
+  "installed_tests": 27,
+  "wheel": "SDK7_14_WHEEL_QUALIFICATION.json",
+  "wheel_entries": 99,
+  "live": "SDK7_14_LIVE_QUALIFICATION.json",
+  "api": "SDK7_14_API_CONTRACT.json",
+  "qualified": [
+    "One bounded preview helper composing existing selection/funding; no replacement wallet, storage, reservation, signing, broadcast or automation engine",
+    "Exact one-output payout/inputtotal/fee, nochange, byte/weight/full-byte fee/cost measures and separate Standard counterfactual comparison",
+    "Already owned/issued destination default; explicitexternaldestinationpolicy grants nofinancialauthority; group-management transfers preserve all prior ownership and evidence",
+    "Minimuminputs/value/output and exact manual order, candidate/input/page/resource budgets, unavailablepreviousouts/reservations/readiness failclosed",
+    "ExplicitcommonSigner approval/sign plus WalletSubmitter shared journal; duplicate rejects, actual Core-confirmed6-input2-group transfer,fee12,final1937units,129addresses/6prior signed originals retained",
+    "ExistingSDK4group-awareCoreconsolidation/customerinternal-transfer primitives unchanged,4adjacent regressioncasesPASS; noexchange customerdata rewritten"
+  ],
+  "source_failures": "Initial27 run had2fixtureissues: unsupported fabricatednetwork and unspent-unknown flag wrongly used to simulate missing previous transaction. Corrected actualtestnet profile/absent previous transaction; final6PASS. Production code unchanged and all current27 wheelPASS.",
+  "native": "No new native/schema/dependency; exact99entrywheel/7pinneddevdependencies494RECORD21licenses/0runtime",
+  "baseline": "Frozen110/prior139/215/410/628/pinnedCore unchangedPASS;full3840at17/18",
+  "docs": "CONSOLIDATION.md exact API/explicit operation sample/role-specific MercaWeave;86legacyAPIs11guides76linksPASS",
+  "restrictions": [
+    "Read-only bounded candidate observation is not guaranteed complete lifetime inventory or global optimization",
+    "Automation disabled; external ledger/internal-transfer classification remains integrator responsibility",
+    "Four inherited maintenance/restricted-build limitations preserved"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk7-14-source.log": "9656b4b89b84020133f6cd53b5b4576876138583d32b8dc107bd4c8c0e9d77ba",
+    "/tmp/sdk7-14-corrected-source.log": "1684f9dd6b1e297802cefc538842bc5939c55157316984031fef0be8857a6ca9",
+    "/tmp/sdk7-14-live.log": "ee4d9a0efa98cd64159fb62f31e2891fd174e67e4e50ba3710ee1d583049db3e",
+    "/tmp/sdk7-14-wheel.log": "17a54c313145614e65c7d8f8bb13ab7ff66570dd0f6183b75c2210326032e771",
+    "/tmp/sdk7-14-docs.log": "8b59c823459db2fbf95a9d6d0e5abedcb2b62f5d6023eb493b5bebdd141b22aa",
+    "/tmp/sdk7-14-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311"
+  }
+}

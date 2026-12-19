@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "owner_acceptance": "PENDING; stop before SDK8",
+  "synchronization": "Final acceptance requires clean containing commit equal to authoritative origin/main; actual receipt in persistent .qualification/FINAL_SYNC_RECEIPT.json",
+  "subphases": [
+    {
+      "id": "SDK7.1",
+      "title": "Baseline and architecture",
+      "weight": 3,
+      "status": "ACCEPTED",
+      "commit": "a892430a2d9ac87454f08ac3a809623f38f321b3",
+      "qualification": "SDK7_1_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.1.1",
+        "SDK7.1.2",
+        "SDK7.1.3",
+        "SDK7.1.4"
+      ]
+    },
+    {
+      "id": "SDK7.2",
+      "title": "Native MercaWeave cryptographic parity",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "commit": "271e05e9c923fdd808e625f48c44cc1a053a862f",
+      "qualification": "SDK7_2_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.2.1",
+        "SDK7.2.2",
+        "SDK7.2.3"
+      ]
+    },
+    {
+      "id": "SDK7.3",
+      "title": "Group creation and lifecycle",
+      "weight": 5,
+      "status": "ACCEPTED",
+      "commit": "f0e59cd622e7761376fe82e9d1feaa6df4f5f353",
+      "qualification": "SDK7_3_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.3.1",
+        "SDK7.3.2",
+        "SDK7.3.3"
+      ]
+    },
+    {
+      "id": "SDK7.4",
+      "title": "Independent address generation",
+      "weight": 5,
+      "status": "ACCEPTED",
+      "commit": "40afb7c033f14f184f13529bf17c3a814f8a40fb",
+      "qualification": "SDK7_4_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.4.1",
+        "SDK7.4.2",
+        "SDK7.4.3"
+      ]
+    },
+    {
+      "id": "SDK7.5",
+      "title": "Wallet storage and group persistence",
+      "weight": 5,
+      "status": "ACCEPTED",
+      "commit": "89d38230e2225e489b3bcea8203a66105488f32d",
+      "qualification": "SDK7_5_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.5.1",
+        "SDK7.5.2",
+        "SDK7.5.3"
+      ]
+    },
+    {
+      "id": "SDK7.6",
+      "title": "Group discovery and balances",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "commit": "7e702dc0145d73d3fe14478c2acf39f29c487b7f",
+      "qualification": "SDK7_6_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.6.1",
+        "SDK7.6.2",
+        "SDK7.6.3"
+      ]
+    },
+    {
+      "id": "SDK7.7",
+      "title": "Group-aware coin selection",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "commit": "b7967dd4da98414962c64dae64bff96b60033bda",
+      "qualification": "SDK7_7_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.7.1",
+        "SDK7.7.2",
+        "SDK7.7.3"
+      ]
+    },
+    {
+      "id": "SDK7.8",
+      "title": "Independent transaction construction",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "commit": "400f3bf07d70d713204757070a4fbe9e4e5c8311",
+      "qualification": "SDK7_8_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.8.1",
+        "SDK7.8.2",
+        "SDK7.8.3"
+      ]
+    },
+    {
+      "id": "SDK7.9",
+      "title": "Fee and transaction-size optimization",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "commit": "77d32675a1daa258e907b11a342056c330815905",
+      "qualification": "SDK7_9_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.9.1",
+        "SDK7.9.2",
+        "SDK7.9.3"
+      ]
+    },
+    {
+      "id": "SDK7.10",
+      "title": "Grouped transaction signing",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "commit": "c04ac9cbbdce9553a34aaf3f8285c859eb62f29e",
+      "qualification": "SDK7_10_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.10.1",
+        "SDK7.10.2",
+        "SDK7.10.3",
+        "SDK7.10.4"
+      ]
+    },
+    {
+      "id": "SDK7.11",
+      "title": "Mixed Standard PQ/MercaWeave transactions",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "commit": "3129a22b0f29a9f54192fb6289c52d9eecbd8f11",
+      "qualification": "SDK7_11_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.11.1",
+        "SDK7.11.2",
+        "SDK7.11.3"
+      ]
+    },
+    {
+      "id": "SDK7.12",
+      "title": "PSBT and offline signing",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "commit": "540a8e07674296a2f9da8845c65e20403d96134c",
+      "qualification": "SDK7_12_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.12.1",
+        "SDK7.12.2",
+        "SDK7.12.3",
+        "SDK7.12.4"
+      ]
+    },
+    {
+      "id": "SDK7.13",
+      "title": "Submission and reconciliation",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "commit": "d077f575eeaec31f0f594cefc0a84b493cde8ce9",
+      "qualification": "SDK7_13_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.13.1",
+        "SDK7.13.2",
+        "SDK7.13.3"
+      ]
+    },
+    {
+      "id": "SDK7.14",
+      "title": "Group consolidation and management",
+      "weight": 5,
+      "status": "ACCEPTED",
+      "commit": "8387fe2bd059416f9c4aff21a7e56de614928356",
+      "qualification": "SDK7_14_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.14.1",
+        "SDK7.14.2",
+        "SDK7.14.3"
+      ]
+    },
+    {
+      "id": "SDK7.15",
+      "title": "Backup restoration and recovery",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "commit": "8520357e4471c0187c20cb6476d452a55de0ae84",
+      "qualification": "SDK7_15_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.15.1",
+        "SDK7.15.2",
+        "SDK7.15.3",
+        "SDK7.15.4"
+      ]
+    },
+    {
+      "id": "SDK7.16",
+      "title": "Developer documentation and examples",
+      "weight": 4,
+      "status": "ACCEPTED",
+      "commit": "faebb60446725269619887431f03dbc8189864e8",
+      "qualification": "SDK7_16_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.16.1",
+        "SDK7.16.2",
+        "SDK7.16.3",
+        "SDK7.16.4"
+      ]
+    },
+    {
+      "id": "SDK7.17",
+      "title": "Integrated qualification",
+      "weight": 7,
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "commit": "e52ddfb644d0c59b462a3c58d74cdb193ba750dd",
+      "qualification": "SDK7_17_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.17.1",
+        "SDK7.17.2",
+        "SDK7.17.3",
+        "SDK7.17.4",
+        "SDK7.17.5",
+        "SDK7.17.6"
+      ]
+    },
+    {
+      "id": "SDK7.18",
+      "title": "Final audit and acceptance",
+      "weight": 2,
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "commit": null,
+      "qualification": "SDK7_18_QUALIFICATION.json",
+      "requirement_ids": [
+        "SDK7.18.1",
+        "SDK7.18.2",
+        "SDK7.18.3"
+      ]
+    }
+  ]
+}

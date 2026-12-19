@@ -1,3 +1,17 @@
+# SDK7.18 final qualification checkpoint
+
+All18 subphases/62 requirements qualified; final audit/inventories PASS.
+Retirement correction3f3e8f6 independently synchronized; integrated qualification
+commit e52ddfb awaits push authentication. Final phase commit/report ready.
+Acceptance remains91% SDK7/71.1% overall until synchronization; final verified
+receipt establishes100%/72%. No new token generated. Owner must restore existing
+credential interactively; no credentials in chat.
+All new logs/state in persistent Git-ignored .qualification/. Original tmp
+fixture and raw logs lost; no backup, no claimed recovery. Durable accepted
+reports reused against verified unchanged inputs; no live/mining repeats.
+No active jobs/owned nodes. STOP for owner after clean final self-hosted sync.
+No Core modifications; SDK8 not begun. See SDK7_COMPLETION_REPORT.md.
+
 # Restart recovery checkpoint
 
 Original /tmp logs/activated custody fixture are absent after restart. Do not claim

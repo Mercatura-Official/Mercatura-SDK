@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "subphases": 18,
+  "requirements": 62,
+  "runtime_modules": 92,
+  "source_cases": 596,
+  "installed_cases": 596,
+  "regression": "COMPOSITE; original full runs each 594 pass/1 error; current 13-case supplement replaces 12 cases",
+  "generated_cases": 2000,
+  "historical_checks": 3840,
+  "frozen_hashes": 110,
+  "wheel_entries": 99,
+  "native_artifacts": 11,
+  "native_exports": 48,
+  "dependencies": {
+    "status": "PASS",
+    "files": 105,
+    "source_edits": 0,
+    "namespaces": "private Argon2 and sodium",
+    "archive_checked": "/home/gwestcot/projects/Mercatura-SDK/build/sdk7-native-install/lib/libmercatura.a"
+  },
+  "documentation": {
+    "status": "PASS",
+    "api_entries": 102,
+    "role_guides": 14,
+    "links": 75,
+    "scope": "Actual callable/signature/source hashes; reviewed parameter/return types, local links and snippet syntax; executable examples separately tested"
+  },
+  "core_modified": false,
+  "sdk8_started": false,
+  "live_reuse": "Git-preserved accepted reports; runtime/native/protocol input hashes reverified; no new live run or recovery of deleted /tmp fixture claimed",
+  "owner_acceptance": "PENDING final self-hosted synchronization and owner review",
+  "implementation_inventory_files": 698,
+  "evidence_inventory_files": 83
+}

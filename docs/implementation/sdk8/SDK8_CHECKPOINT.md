@@ -1,12 +1,21 @@
-# SDK8.2 qualified continuation
+# SDK8.3 qualified continuation
 
-SDK7owneraccepted100%/overall72;receipt92eb949. SDK8.1 accepted8fe864f=>4%/72.16%.
-SDK8.2 source11/freshwheel11/1000generated/PinnedCoreQtparser10/exact101wheelPASS.
-No native/Core/dependency change; explicit merchant package added.
-Commit/push/verify8.2=>10%/72.40%, then8.3 existing SQLiteExchangeStore migration/
-merchant and wallet bindings/invoice allocation intents and permanentownership.
-No activejobs/nodes. Persistent .qualification/sdk8/uri contains oracle, source,
-wheel logs/reports; preserve acrossrestart. Source test envSDK8_URI_ORACLE=
-absolute .qualification/sdk8/uri/core_uri_oracle, TMPDIR=.qualification/sdk8.
-Webhookproposal awaitingownerresponse under frozenmerchant28–29; no8.8approvalyet.
-Stopownerafter8.16,noSDK9.
+SDK7 accepted100%/72%;ownerreceipt92eb949. SDK8.1 accepted8fe864f;
+SDK8.2 accepted1b7e8ee =>10%SDK8/72.40%overall. SDK8.3 source22/current
+installed22/exact104wheel PASS, pending commit/push =>17%/72.68%.
+Existing SQLiteExchangeStore schema18 adds11merchantmetadata tables; no
+newwalletengine/backend/Core/native/dependency changes. Actual nativeStd+MW
+issuance and pinnedgroup/sourcecontext; original-only reconciliation after
+merchantretirement;12merchant+5exchangeStorage+5exchangeAllocation casesPASS.
+Snapshots/process exit73/SQLmigrationrollback/8workerclaims/keyset/queryplansPASS.
+RPCwrappercontract tested; actual newCoremerchantfinancialflow mandatory8.15.
+Webhookproposal OWNER_APPROVED explicitly; exactconditions in
+SDK8_WEBHOOK_APPROVAL.json. Notimplemented/qualifiedyet, no further routine
+approvalneeded. Next8.4 immutableinvoice/requestidempotency/policies/expiry.
+Use existing allocation.reserved_at as durable servercreationclock if caller
+omits explicit timestamp; do not regenerate creationtime on retry. Original
+request terms/policy must persist, no mutable obligation or addressreuse.
+All indispensable logs under .qualification/sdk8/storage and uri. No activejobs
+orCore/livefixture. Later recreate indispensable regtest once, persistent .qualification.
+Full source/freshwheel/live/property/ABI/package/history/Core gates mandatory8.15.
+Continue through8.16 and STOPowner;noSDK9.

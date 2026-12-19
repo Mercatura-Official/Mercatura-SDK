@@ -2,7 +2,7 @@
   "schema_version": 1,
   "items": [],
   "open_implementation_gates": [
-    "SDK8.8 concrete webhook authentication envelope/replay tolerance/retry contract approval required by frozen merchant sections28-29; reference HMAC vectors are not production envelope qualification"
+    "SDK8.8 webhook contract now owner-approved; actual implementation, bounded delivery/durable replay and cross-language reference vectors still required"
   ],
   "no_unresolved_high_or_critical": true
 }

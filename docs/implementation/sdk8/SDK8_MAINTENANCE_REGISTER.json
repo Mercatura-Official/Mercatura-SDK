@@ -62,5 +62,7 @@
       "sdk7_disposition": "Bounded SDKprovider/groupreplay/accounting and failclosed incomplete/pruned/mempoolbudget behavior qualified. No boundsclaimedonCoreinternalRPC work. FutureCorecorrectionthenSDKintegration+jointqualification,afterentireSDKcomplete."
     }
   ],
-  "production": "Inherited restricted Linux development qualification; no unrestricted production, additional platform, public release/sdist, independent audit or guaranteed finality claims"
+  "production": "Inherited restricted Linux development qualification; no unrestricted production, additional platform, public release/sdist, independent audit or guaranteed finality claims",
+  "sdk8_current_wheel_entries": 104,
+  "sdk8_package_evidence": "SDK8_3_WHEEL_QUALIFICATION.json"
 }

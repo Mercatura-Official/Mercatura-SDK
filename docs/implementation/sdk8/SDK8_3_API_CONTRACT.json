@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "entrypoints": {
+    "MerchantStore": "(store: mercatura.exchange.store.SQLiteExchangeStore, identity: mercatura.exchange.models.ExchangeIdentity)",
+    "MerchantStore.register": "(self, merchant: str, *, details: dict | None = None, authorize: bool = False)",
+    "MerchantStore.retire": "(self, merchant: str, *, authorize: bool = False)",
+    "MerchantStore.bind_wallet": "(self, merchant: str, binding: mercatura.merchant.storage.MerchantWalletBinding, *, authorize: bool = False)",
+    "MerchantStore.wallet": "(self, merchant: str, wallet: str)",
+    "MerchantStore.allocation": "(self, merchant: str, invoice: str) -> mercatura.merchant.storage.MerchantAllocation | None",
+    "MerchantStore.reserve_allocation": "(self, merchant: str, invoice: str, order_reference: str, wallet: str, *, scheme: str = 'STANDARD_PQ', details: dict | None = None, authorize: bool = False)",
+    "MerchantStore.complete_allocation": "(self, merchant: str, invoice: str, token: str, address: mercatura.addresses.Address, *, evidence: dict)",
+    "MerchantStore.allocations": "(self, merchant: str, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.storage.MerchantAllocation, ...]",
+    "MerchantWalletBinding": "(wallet_id: str, network: mercatura.network.NetworkParameters, mode: str, source_identity: str, capabilities: tuple[str, ...] = ('monitor',)) -> None",
+    "MerchantWalletBinding.to_dict": "(self)",
+    "MerchantAllocation": "(merchant_id: str, invoice_id: str, order_reference: str, wallet_id: str, operation_id: str, state: str, reserved_at: int, address: mercatura.addresses.Address | None, request: object) -> None",
+    "MerchantAddressAllocator": "(store: mercatura.merchant.storage.MerchantStore, merchant: str, issuer: mercatura.merchant.addresses.IndependentMerchantIssuer | mercatura.merchant.addresses.RPCMerchantIssuer)",
+    "MerchantAddressAllocator.allocate": "(self, invoice: str, order_reference: str, *, scheme: str = 'STANDARD_PQ', details: dict | None = None, authorize: bool = False)",
+    "MerchantAddressAllocator.reconcile": "(self, invoice: str, *, authorize: bool = False)",
+    "IndependentMerchantIssuer": "(manager: mercatura.wallet.addresses.AddressManager | mercatura.wallet.group_addresses.GroupAddressManager, *, group=None)",
+    "IndependentMerchantIssuer.check_binding": "(self)",
+    "IndependentMerchantIssuer.issue": "(self, operation: str, scheme: str, *, authorize: bool = False)",
+    "IndependentMerchantIssuer.recover": "(self, operation: str, scheme: str, *, authorize: bool = False)",
+    "RPCMerchantIssuer": "(allocator: mercatura.exchange.addresses.AddressAllocator, alias: str, backup_path: pathlib.Path)",
+    "RPCMerchantIssuer.check_binding": "(self)",
+    "RPCMerchantIssuer.issue": "(self, operation: str, scheme: str, *, authorize: bool = False)",
+    "RPCMerchantIssuer.recover": "(self, operation: str, scheme: str, *, authorize: bool = False)"
+  },
+  "source_sha256": {
+    "sdk/python/src/mercatura/exchange/store.py": "9684f60d123437097202938b438d610b4bbf05281813b2c388e4c9e8d8c6ca27",
+    "sdk/python/src/mercatura/exchange/merchant_schema.py": "64a674eb8d7653f1bf97879e0634e628dfed78aede90084d297155d651b35e4b",
+    "sdk/python/src/mercatura/merchant/__init__.py": "0f71c86f14368d899b9bbd2e2f7c08146440be03ce42cf2ca1105ff81426ffa9",
+    "sdk/python/src/mercatura/merchant/storage.py": "d31ec5a6b790ce83fe29c62d0fa3f9e67412828414bb1bc8c6bb8c86d2889ce1",
+    "sdk/python/src/mercatura/merchant/addresses.py": "e7ae29765ba4e6a659f0793c0fd7fa7a9b00bd04c0aa38f8f589333f482b808e"
+  },
+  "scope": "Typed merchant identities/allocation records and existing-store/qualified-issuer adapters; financial controllers later gates"
+}

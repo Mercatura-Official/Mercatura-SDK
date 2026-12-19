@@ -39,70 +39,76 @@
       "id": "SDK8.2",
       "title": "Payment URIs and QR integration",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.2.1",
           "requirement": "Core-compatible mercatura URI generation parsing and supported native destinations with explicit network",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_2_QUALIFICATION.json"
         },
         {
           "id": "SDK8.2.2",
           "requirement": "Exact integer amounts, canonical two-decimal output and UTF-8 label/message encoding",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_2_QUALIFICATION.json"
         },
         {
           "id": "SDK8.2.3",
           "requirement": "Required and optional parameters, duplicates/req-alias ambiguity and malformed-input rejection",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_2_QUALIFICATION.json"
         },
         {
           "id": "SDK8.2.4",
           "requirement": "QR255-byte profile distinct from Core GUI/protocol constraints, no truncation or unapproved dependency",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_2_QUALIFICATION.json"
         },
         {
           "id": "SDK8.2.5",
           "requirement": "Qualified rendering adapter or payload contract with honest rendering/scanning limits",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_2_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "1b7e8eef4787884d457f25434ff419db898dae75"
     },
     {
       "id": "SDK8.3",
       "title": "Merchant identities, storage and address allocation",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.3.1",
           "requirement": "Merchant and wallet identity bindings, invoice/order/receiving/payment/settlement/refund/delivery/reconciliation records in existing storage",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_3_QUALIFICATION.json"
         },
         {
           "id": "SDK8.3.2",
           "requirement": "Dedicated durable ownership-authenticated address allocation through qualified wallet interfaces",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_3_QUALIFICATION.json"
         },
         {
           "id": "SDK8.3.3",
           "requirement": "Permanent assignments across expiry, retirement, restoration and ambiguous cross-system allocation",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_3_QUALIFICATION.json"
         },
         {
           "id": "SDK8.3.4",
           "requirement": "Versioned transactional migrations, concurrent allocation and restart recovery",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_3_QUALIFICATION.json"
         },
         {
           "id": "SDK8.3.5",
           "requirement": "Bounded indexed keyset queries and resumable work without lifetime ceilings",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_3_QUALIFICATION.json"
         }
       ]
     },
@@ -556,8 +562,8 @@
       ]
     }
   ],
-  "accepted_sdk8_percent": 4,
-  "overall_sdk_percent": 72.16,
+  "accepted_sdk8_percent": 10,
+  "overall_sdk_percent": 72.4,
   "formula": "72 + (0.04 * accepted SDK8 percentage)",
   "no_sdk9": true
 }

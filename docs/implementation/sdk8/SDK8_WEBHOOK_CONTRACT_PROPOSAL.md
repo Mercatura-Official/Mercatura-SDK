@@ -1,6 +1,6 @@
-# SDK8.8 webhook contract proposal — approval pending
+# SDK8.8 approved webhook contract
 
-Frozen SDK_MERCHANT_SPECIFICATION.md sections28–29 require the canonical authentication format and exact timestamp tolerance/retry schedule to be approved before implementation. This is a concrete proposal, not accepted implementation or qualification.
+Frozen SDK_MERCHANT_SPECIFICATION.md sections28–29 require the canonical authentication format and exact timestamp tolerance/retry schedule to be approved before implementation. Owner explicitly approved this contract with the conditions in SDK8_WEBHOOK_APPROVAL.json. Implementation and execution qualification remain open.
 
 Version1. Event payload is the exact UTF-8 JSON byte sequence sent; use existing canonical event serialization (sorted keys, compact separators, no binary floating-point amounts). Preserve original event_id and body across delivery attempts. Fresh delivery timestamp is an unsigned64 UTC Unix second. Authentication bytes are exactly:
 

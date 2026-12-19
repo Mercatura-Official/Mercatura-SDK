@@ -3,3 +3,7 @@
 from .uri import PaymentURI, QRPayload, QRRenderer, parse_payment_uri
 
 __all__ = ['PaymentURI', 'QRPayload', 'QRRenderer', 'parse_payment_uri']
+
+from .storage import MerchantStore, MerchantWalletBinding, MerchantAllocation
+from .addresses import IndependentMerchantIssuer, RPCMerchantIssuer, MerchantAddressAllocator
+__all__ += ["MerchantStore", "MerchantWalletBinding", "MerchantAllocation", "IndependentMerchantIssuer", "RPCMerchantIssuer", "MerchantAddressAllocator"]

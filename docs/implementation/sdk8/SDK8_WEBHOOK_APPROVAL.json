@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "OWNER_APPROVED",
+  "authorization": "Explicit follow-up approving SDK8_WEBHOOK_CONTRACT_PROPOSAL.md subject to enumerated requirements",
+  "scope": "Notification delivery only; webhook events never financial authorization",
+  "format": "ASCII Mercatura/MerchantWebhook/v1 then NUL, uint64_be timestamp, uint16_be event-id byte length, event-id UTF8bytes, uint32_be body length, exact original body bytes",
+  "authentication": "HMAC-SHA3-384;dedicated secret;constant-time verification",
+  "timestamp_tolerance_seconds": 300,
+  "maximum_total_delivery_attempts": 6,
+  "retry_delays_seconds": [
+    15,
+    60,
+    300,
+    900,
+    3600
+  ],
+  "retry_authentication": "Fresh timestamp and authentication code every retry; original event ID and body unchanged",
+  "durability": "Persist deduplication and delivery state across restarts",
+  "configuration": "Retry configuration only within qualified safety/resource limits",
+  "required_documentation": "Exact authentication format and cross-language reference vectors for future TypeScript/Go",
+  "implementation_status": "NOT_IMPLEMENTED",
+  "qualification_status": "NOT_QUALIFIED"
+}

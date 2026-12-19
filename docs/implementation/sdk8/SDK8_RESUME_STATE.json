@@ -1,20 +1,19 @@
 {
-  "status": "SDK8_2_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_accepted_subphase": "SDK8.1",
-  "last_synchronized_commit": "8fe864fc321ea7b454edcaf5312369041d0b179c",
-  "accepted_sdk8_percent": 4,
-  "overall_sdk_percent": 72.16,
-  "current_subphase": "SDK8.2",
+  "status": "SDK8_3_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_accepted_subphase": "SDK8.2",
+  "last_synchronized_commit": "1b7e8eef4787884d457f25434ff419db898dae75",
+  "accepted_sdk8_percent": 10,
+  "overall_sdk_percent": 72.4,
+  "current_subphase": "SDK8.3",
   "unfinished": [
-    "Review/commit/push/verify8.2",
-    "SDK8.3 existing-store merchant metadata/migration and wallet allocation"
+    "Review/commit/push/verify SDK8.3 =>17%/72.68%",
+    "Then implement SDK8.4 immutable invoice lifecycle with idempotent original terms and configurable expiry/confirmations"
   ],
   "uncommitted_scope": [
-    "merchantURI/newpkg/test",
-    "pyprojectexplicitpackage/wheelexactallowlist",
-    "test-onlyCoreQtURIadapter",
-    "docs/merchant/paymentURIs and phase2evidence",
-    "SDK8.8 webhookproposal pendingownerresponse"
+    "Existing exchange schema18 merchant metadata",
+    "Merchant store/issuance facades and focused tests",
+    "SDK8.3 documentation/API/qualification records",
+    "Explicit webhook contract approval"
   ],
   "passed": [
     "SDK7 final audit18subphases62requirements596source596installed/2000generated unchanged PASS",
@@ -22,21 +21,23 @@
     "SDK8 frozen/Core/historical/prior snapshot gate PASS",
     "SDK8.1 baseline16phases83requirements exactpriorcounts merchant6/exchange24PASS",
     "SDK8.1 authoritative8fe864f verified",
-    "SDK8.2 source11/freshinstalled11/Coreparser10/1000generated/101exactwheelPASS"
+    "SDK8.2 source11/freshinstalled11/Coreparser10/1000generated/101exactwheelPASS",
+    "SDK8.2 authoritative1b7e8ee verified",
+    "SDK8.3 current source22/freshinstalled22/104exactwheelPASS; native Std+MW issuance, original-only reconciliation after retirement, snapshot/restart/process-exit73/migration/concurrency/queryplan PASS"
   ],
   "failed": [
     "First8.1push transient TLS handshake failure;unchangedretryPASS"
   ],
   "outstanding": [
-    "SDK8.2sync",
-    "SDK8.3\u201316implementation/qualification",
-    "SDK8.8 exactwebhookproposalapproval"
+    "SDK8.3 synchronization",
+    "SDK8.4\u201316 implementation and qualification"
   ],
   "persistent_evidence": ".qualification/sdk8/",
   "owned_fixtures": [
-    ".qualification/sdk8/uri/core_uri_oracle test-onlyQt5Coreparser, no node/custody"
+    "Persistent test-only .qualification/sdk8/uri/core_uri_oracle; no active Core node or live funds fixture"
   ],
   "active_jobs": [],
-  "next_action": "Commit/push/verify8.2=>10%/72.40%; then SDK8.3 extend existing SQLiteExchangeStore with merchant metadata and durable allocation. No separate merchantwallet engine.",
-  "sdk9_started": false
+  "next_action": "Commit/push/verify SDK8.3, mark17%/72.68%; continue SDK8.4. No routine approvals; webhook approval granted. No SDK9.",
+  "sdk9_started": false,
+  "webhook_approval": "SDK8_WEBHOOK_APPROVAL.json OWNER_APPROVED; fresh perretry timestamp/MAC with stable eventID/body,300s,6attempts15/60/300/900/3600,constant-time,durable dedup,qualifiedconfiglimits,crosslanguagevectors; NOTfinancialauthorization"
 }

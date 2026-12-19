@@ -6,7 +6,7 @@ import {readFile,writeFile,mkdir,copyFile,rm} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 import * as runtime from '../sdk/typescript/dist/esm/index.js';
-const phase=process.argv[2]??'2';assert.ok(['2','3'].includes(phase));const modules=phase==='2'?['index','contracts']:['index','contracts','reference','network','amounts','addresses'];
+const phase=process.argv[2]??'2';assert.ok(['2','3','4'].includes(phase));const modules=phase==='2'?['index','contracts']:['index','contracts','reference','network','amounts','addresses',...(phase==='4'?['errors','error-registry']:[])];
 const root=process.cwd(),pkg=path.join(root,'sdk/typescript'),out=path.join(root,phase==='2'?'.qualification/sdk9/package':`.qualification/sdk9/package-${phase}`);await mkdir(out,{recursive:true,mode:0o700});
 function run(exe,args,cwd,name,env=process.env){const r=spawnSync(exe,args,{cwd,env,encoding:'utf8',timeout:120000,maxBuffer:8*1024*1024});return writeFile(path.join(out,name),(r.stdout??'')+(r.stderr??'')).then(()=>{assert.equal(r.error,undefined,`${name}: childprocess failed`);assert.equal(r.signal,null,`${name}: childprocess signalled`);assert.equal(r.status,0,`${name}: ${r.stderr??r.error}`);return r.stdout;});}
 const npm=path.join(path.dirname(process.execPath),'npm');const packed=JSON.parse(await run(process.execPath,[npm,'pack','--ignore-scripts','--json','--pack-destination',out],pkg,'pack.json'))[0];
@@ -27,16 +27,24 @@ for(const major of [22,24]){
   const consumer=`import {SDK_VERSION,type NetworkName,type ExplicitFinancialAuthorization,type BoundedPage} from '@mercatura/sdk';\nconst n:NetworkName='regtest';const a:ExplicitFinancialAuthorization={authorize:true,spendingPolicyId:'trusted',approvalEvidence:null};const p:BoundedPage<bigint,string>={records:[100n],next:null,complete:true};\n// @ts-expect-error unsupportednetwork\nconst bad:NetworkName='bitcoin';\n// @ts-expect-error financialauthorization mustbeexplicittrue\nconst denied:ExplicitFinancialAuthorization={authorize:false,spendingPolicyId:'trusted',approvalEvidence:null};\nvoid [SDK_VERSION,n,a,p,bad,denied];\n`;
   const filename=path.join(folder,format==='esm'?'consume.mts':'consume.cts');await writeFile(filename,consumer);
   await run(node,[path.join(pkg,'node_modules/typescript/bin/tsc'),'--noEmit','--strict','--target','ES2022','--lib','ES2022,DOM','--module','NodeNext','--moduleResolution','NodeNext',filename],folder,`declarations-${major}-${format}.txt`);cases.push(`${major}/${format}/strict-positive-and-negative-declarations`);
-  if(phase==='3'){
+  if(phase!=='2'){
    await mkdir(path.join(folder,'vectors'),{recursive:true});await copyFile(path.join(pkg,'tests/vectors/primitives.json'),path.join(folder,'vectors/primitives.json'));
    let body=await readFile(path.join(pkg,'tests/primitives.test.mjs'),'utf8');
    if(format==='esm')body=body.replace("from'../dist/esm/index.js'","from'@mercatura/sdk'");
    else body=body.replace(/import \{([^}]+)\}from'\.\.\/dist\/esm\/index\.js';/,"import{createRequire}from'node:module';const {$1}=createRequire(import.meta.url)('@mercatura/sdk');");
-   const target=path.join(folder,`functional-${format}.test.mjs`);await writeFile(target,body);
-   const output=await run(node,['--test',target],folder,`functional-${major}-${format}.txt`);assert.match(output,/(?:tests 10|# tests 10)/);assert.match(output,/(?:fail 0|# fail 0)/);assert.match(output,/(?:skipped 0|# skipped 0)/);installedFunctional.push({node:version,format,tests:10,generated_cases:1000});
+   const target=path.join(folder,`functional-${format}.test.mjs`);await writeFile(target,body);const targets=[target];
+   if(phase==='4'){
+    let errors=await readFile(path.join(pkg,'tests/errors.test.mjs'),'utf8');
+    errors=errors.replaceAll("'../dist/esm/index.js'","'@mercatura/sdk'");
+    if(format==='cjs')errors=errors.replace(/import\{([^}]+)\}from'@mercatura\/sdk';/,(_match,names)=>`import{createRequire}from'node:module';const {${names.replace(/\s+as\s+/g,':')}}=createRequire(import.meta.url)('@mercatura/sdk');`);
+    const errorTarget=path.join(folder,`errors-${format}.test.mjs`);await writeFile(errorTarget,errors);targets.push(errorTarget);
+   }
+   const tests=phase==='4'?17:10;
+   const output=await run(node,['--test',...targets],folder,`functional-${major}-${format}.txt`);assert.match(output,new RegExp(`(?:tests ${tests}|# tests ${tests})`));assert.match(output,/(?:fail 0|# fail 0)/);assert.match(output,/(?:skipped 0|# skipped 0)/);installedFunctional.push({node:version,format,tests,generated_cases:1000});
   }
  }
 }
 const hashes=Object.fromEntries(await Promise.all(files.map(async f=>[f,createHash('sha256').update(await readFile(path.join(pkg,f))).digest('hex')])));
 const record={schema_version:1,status:'PASS',subphase:`SDK9.${phase}`,source_entrypoints:inventory,type_only_exports:typeOnlyNames,declaration_files:declarations,controlled_runtime_exports:inventory.filter(x=>x.runtime).map(x=>x.name),package_files:files,package_inventory_count:files.length,content_sha256:hashes,archive: path.relative(root,archive),archive_sha256:archiveSha,isolated_cases:cases,isolated_case_count:cases.length,installed_functional_runs:installedFunctional,runtime_dependencies:[],build_compiler:'TypeScript7.1.2 strict',runtime_scope:['Node22.24.0/Linuxx86-64','Node24.24.0/Linuxx86-64'],implemented_scope:'Version/pinconstants andtyped representationcontracts; laterfunctionalmodules remainopen. No completeSDK9parityclaim.',public_publication:'NOT_AUTHORIZED',native_or_python_required_for_import:false};
-await writeFile(path.join(root,`docs/implementation/sdk9/SDK9_${phase==='2'?'2':'3_PACKAGE'}_QUALIFICATION.json`),JSON.stringify(record,null,2)+'\n');console.log(`PASS: ${files.length}exactpackagefiles;${cases.length}isolatedimport/declarationcases;controlledexports;0runtime dependencies; noPython/nativeimport`);
+record.implemented_scope=phase==='2'?record.implemented_scope:phase==='3'?'Exact monetary, network and address primitives; no wallet, RPC or financial service parity claim.':'Exact monetary, network and address primitives plus all 124 stable SDK errors and execution uncertainty metadata; RPC, wallet and financial services remain open.';
+await writeFile(path.join(root,`docs/implementation/sdk9/SDK9_${phase==='2'?'2':`${phase}_PACKAGE`}_QUALIFICATION.json`),JSON.stringify(record,null,2)+'\n');console.log(`PASS: ${files.length}exactpackagefiles;${cases.length}isolatedimport/declarationcases;controlledexports;0runtime dependencies; noPython/nativeimport`);

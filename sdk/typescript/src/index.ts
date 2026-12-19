@@ -15,3 +15,5 @@ export {NetworkParameters,networkParameters,PROTOCOL,PROTOCOL_VERSION,CURRENT_TR
 export type {NetworkOptions} from './network.js';
 export {Address,ScriptPubKey,recognizeAddress} from './addresses.js';
 export type {AddressKind} from './addresses.js';
+export {MercaturaError,TransportError,HTTPError,AuthenticationError,SecurityError,ProtocolError,ValidationError,CompatibilityError,WalletError,RecoveryError,CryptographyError,FinancialSafetyError,ResourceError,InternalError,CoreRPCError,ExecutionState,ErrorCode,REGISTRY} from './errors.js';
+export type {ErrorOptions,ErrorRecord,RegistryEntry} from './errors.js';

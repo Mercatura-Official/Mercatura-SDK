@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "owner_authorization": "CombinedSDK9\u2013SDK10directive; SDK8accepted; automaticSDK10afterSDK9; stopafterSDK10/noSDK11",
-  "sdk9_accepted_percent": 6,
+  "sdk9_accepted_percent": 10,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 76.36,
+  "overall_sdk_percent": 76.6,
   "subphases": [
     {
       "id": "SDK9.1",
@@ -25,15 +25,15 @@
       "id": "SDK9.3",
       "title": "Network and monetary primitives",
       "weight": 4,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "5d8265f99635e65caa64f2bab649c6a0dd7a5b0b",
       "qualification": "SDK9_3_QUALIFICATION.json"
     },
     {
       "id": "SDK9.4",
       "title": "Unified error architecture",
       "weight": 3,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "commit": null,
       "qualification": "SDK9_4_QUALIFICATION.json"
     },

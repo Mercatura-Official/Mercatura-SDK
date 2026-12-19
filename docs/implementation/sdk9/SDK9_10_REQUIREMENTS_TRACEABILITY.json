@@ -1401,10 +1401,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ExecutionState",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1435,10 +1435,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MercaturaError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1456,10 +1456,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.TransportError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1477,10 +1477,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.HTTPError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1498,10 +1498,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.AuthenticationError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1519,10 +1519,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.SecurityError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1540,10 +1540,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ProtocolError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1561,10 +1561,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ValidationError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1582,10 +1582,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.CompatibilityError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1603,10 +1603,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1624,10 +1624,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.RecoveryError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1645,10 +1645,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.CryptographyError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1666,10 +1666,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.FinancialSafetyError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1687,10 +1687,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ResourceError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1708,10 +1708,10 @@
       "source_sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.InternalError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"
@@ -1736,10 +1736,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.CoreRPCError",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_4_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
       "authoritative_requirement_ids": [
         "RPC-003",
         "RPC-002"

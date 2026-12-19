@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK9.4",
+  "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "stable_error_codes": 124,
+  "source_unique_cases": 17,
+  "new_error_cases": 7,
+  "adjacent_primitives_cases": 10,
+  "source_executions": 34,
+  "source_runtimes": [
+    "22.24.0",
+    "24.24.0"
+  ],
+  "installed_executions": 68,
+  "installed_runs": [
+    {
+      "node": "22.24.0",
+      "format": "esm",
+      "tests": 17,
+      "generated_cases": 1000
+    },
+    {
+      "node": "22.24.0",
+      "format": "cjs",
+      "tests": 17,
+      "generated_cases": 1000
+    },
+    {
+      "node": "24.24.0",
+      "format": "esm",
+      "tests": 17,
+      "generated_cases": 1000
+    },
+    {
+      "node": "24.24.0",
+      "format": "cjs",
+      "tests": 17,
+      "generated_cases": 1000
+    }
+  ],
+  "package_files": 37,
+  "package_qualification": "SDK9_4_PACKAGE_QUALIFICATION.json",
+  "failed_attempts": [
+    {
+      "log": ".qualification/sdk9/errors-package-qualification-failed-adapter.txt",
+      "finding": "CJS test adapter retained ESM as alias syntax in destructuring; product ESM passed; adapter corrected and both formats rerun",
+      "disposition": "CORRECTED; failed log retained"
+    }
+  ],
+  "errors": "All 124 frozen identifiers/categories; secret-safe Core code preservation; immutable structured metadata; financial uncertainty requires reconciliation; retry eligibility requires read-only nonfinancial operation",
+  "financial_integrations_qualified": false,
+  "source_logs": [
+    ".qualification/sdk9/errors-adjacent-node22.txt",
+    ".qualification/sdk9/errors-adjacent-node24.txt"
+  ],
+  "installed_logs": ".qualification/sdk9/package-4/functional-*.txt",
+  "source_sha256": {
+    "sdk/typescript/src/contracts.ts": "a77d5b5acd5db814b5b8e2002a1718126ff130825520c292980c387f3ff9da6f",
+    "sdk/typescript/src/addresses.ts": "99d2560d253dcde55b9382cd4282cb3aec4e234720d1d98970b2d25d825c7271",
+    "sdk/typescript/src/error-registry.ts": "dc4de0efc30cc49ca015d19cfa65eaec91037fbd2c0c5a14081822831a5dffa5",
+    "sdk/typescript/src/amounts.ts": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+    "sdk/typescript/src/reference.ts": "9d0a79042ac24ccf7d8ea3474dc5f1c426e40a3e009c6dc1682d7ced76aeef51",
+    "sdk/typescript/src/index.ts": "8efd934db0979a563b2105450cce072c11e8d9edc2c2deb3ca974e8a5a9f2e7a",
+    "sdk/typescript/src/network.ts": "20517e6ac738ece5ac92b84841c0627ad412a5fb2cdcc6143571d666dcaa244b",
+    "sdk/typescript/src/errors.ts": "acc619a8b364dbc2cc44cdc182995564dffcddf5da2f13512ecefa7c863b73be"
+  },
+  "core_modified": false,
+  "runtime_dependencies": [],
+  "sdk10_started": false,
+  "sdk11_started": false
+}

@@ -1,0 +1,1148 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK9.9",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-19T19:55:03.211660+00:00",
+  "scope": "Independent Standard PQ custody, permanent issuance, public discovery, exact financial planning, native signing, retained-byte submission, offline PSBT, authenticated backup and explicitly attested recovery",
+  "prior_synchronized_commit": "abc8387a0176ae42a16392e12bee8f8843396b3d",
+  "accepted_sdk9_percent_before_synchronization": 41,
+  "accepted_overall_percent_before_synchronization": 78.46,
+  "qualified_pending_weight": 9,
+  "accepted_sdk9_percent_after_verified_synchronization": 50,
+  "accepted_overall_percent_after_verified_synchronization": 79,
+  "source_wallet_unique_cases": 66,
+  "source_wallet_current_qualified_executions": 132,
+  "source_node22_valid_prior_cases_reused": 63,
+  "source_node22_corrected_gate_executions": 1,
+  "source_node24_complete_run_tests": 64,
+  "installed_wallet_current_qualified_executions": 264,
+  "strict_isolated_import_declaration_checks": 8,
+  "adjacent_source_executions": 126,
+  "generated_public_property_cases": 256,
+  "generated_authorization_digests": 490,
+  "all_preserved_unit_attempt_totals": {
+    "tests": 596,
+    "pass": 592,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "all_preserved_unit_logs": [
+    {
+      "path": ".qualification/sdk9/wallet-custody/adjacent-node22-first.txt",
+      "sha256": "08f63059630aa139dc025a3e31b779ba1fd7832b793e094f4bacdde60c2d1418",
+      "counts": {
+        "tests": 63,
+        "pass": 63,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/adjacent-node24-first.txt",
+      "sha256": "3331d77e3cb6f9159b0b70c7217e36df935e11f5446f01d09bf74609715ccfd3",
+      "counts": {
+        "tests": 63,
+        "pass": 63,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/backup-node24-first.txt",
+      "sha256": "b74705c047d2a6913ae560d5982d25cfc82995bfe02ec53d1bcd15d0e6ddd10a",
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/fees-node24-first.txt",
+      "sha256": "68706e2710c872953404a23c035730b81037d52e228bc7927c4888bf83ccb25e",
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/interop-node24-first.txt",
+      "sha256": "0d8b697b0b84e1f147b045aa41048f1433555532b4f3299edcfb7ad76e0c084b",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/psbt-node24-002.txt",
+      "sha256": "1a09741447b2012b02f19f29db84e9a0b87d0471400c65096f415b68902dc25e",
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/psbt-node24-first.txt",
+      "sha256": "eb23fbc51fdbbdce4a2c1dc66bd1f4e17c62d4cecc7a1113510764ca66ab315c",
+      "counts": {
+        "tests": 6,
+        "pass": 4,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/recovery-node24-first.txt",
+      "sha256": "7d465332517843cf4090eacab067904c8f297432bff623ea7349709bc33eca99",
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/secret-cleanup-source-node22-002.txt",
+      "sha256": "d1696a3421a0b36f4d36e6477cb7c6bbd3fed00509542d9c6d3a4e5381058810",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/secret-cleanup-source-node22.txt",
+      "sha256": "b2752724ece3b0e55622f029bf41d5894c5db160de56397510dcfc56b82e9414",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/secret-cleanup-source-node24-002.txt",
+      "sha256": "7015e46de3b33745b8d59276287ff0671411e09b767dbe5d57b306a2dd28416f",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/secret-cleanup-source-node24.txt",
+      "sha256": "f1d7b646f7fd548fff3d25bb9dc1262e55b8a24d81967152ed0c996652ff749d",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/signing-node24-first.txt",
+      "sha256": "c714f9ba2d4235533d732df47c0557e3ac3bac7f4014e7b3c354693d36de57f5",
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/source-node22-complete-001.txt",
+      "sha256": "03bf2e89eec4bf03069ef4d23a805b01495259046fee665cf3504a36af46b274",
+      "counts": {
+        "tests": 64,
+        "pass": 63,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/source-node22-missing-journal-supplement-001.txt",
+      "sha256": "ebefc3fa0157f136228ce24bb8f17ee3a47c77983aed68e53fee9a05fa1a950d",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/source-node24-complete-002.txt",
+      "sha256": "c8e58e78b79127db4ef83422084ff3e35aa190c2c2292afc54d49c05d65db4af",
+      "counts": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/source-node24-first.txt",
+      "sha256": "e6bcfeab6260871159a314c96ee3cdcfd4c6e2cb6ce91215b848988a5af227cf",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/state-node24-first.txt",
+      "sha256": "29839bca9ec877c90c27c274c7b31d9ea9b9d806f35aa2929d6c1348d0f88652",
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/submission-node24-first.txt",
+      "sha256": "8624a5952beb53fa2a750687300ce21add6a40ee155bc6608aa2f6a885bf333b",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/sync-node24-first.txt",
+      "sha256": "6062534b22aeb6d7030e65b685892d2aa7b1951915169917863d2f6d58d86ffb",
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/package-9/wallets-22-cjs-001.txt",
+      "sha256": "4f9e02e5afd053f1753f16bb958fece8968942f4f1e3bef0e4529fb46152778d",
+      "counts": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/package-9/wallets-22-esm-001.txt",
+      "sha256": "cc0516cedd91c4724a78bfa826b5eddb32729798f02c4de425ef839ff257259f",
+      "counts": {
+        "tests": 64,
+        "pass": 63,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/package-9/wallets-22-esm-missing-journal-supplement-001.txt",
+      "sha256": "15460b88d8745a544e31399714d6d9a57599d3108a307c435f2b3c02d4436920",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/package-9/wallets-24-cjs-001.txt",
+      "sha256": "47c798e007bc33753d9dc7dedea2d275a13712edfde1f352ffe69418e992ae78",
+      "counts": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/package-9/wallets-24-esm-001.txt",
+      "sha256": "99916b773e205a0a08dad64881d6a14a4514db335ae384951c1d45c651c4587b",
+      "counts": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-cleanup/cleanup-22-cjs.txt",
+      "sha256": "d5645a01891090e022e05a86006132be259ccfb725e99714fa76a58ae09da1a5",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-cleanup/cleanup-22-esm.txt",
+      "sha256": "e6bd889282e5f77d39d409c2c40560426da868803ad469b9d2f4e4ee12212dd8",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-cleanup/cleanup-24-cjs.txt",
+      "sha256": "d865c49a1b250caa817f62cf833600d4e5273cb64316c78a2e17d0df9c2adced",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": ".qualification/sdk9/wallet-cleanup/cleanup-24-esm.txt",
+      "sha256": "e6e907adb510f34a7b791fd54a42d47aee3b22a43b957b03ba6b6d03133fdce3",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "failed_build_attempts": [
+    {
+      "path": ".qualification/sdk9/sdk9-9-state-build.txt",
+      "sha256": "87e78653186f0085d02e4acd80bc64483d23510390b7a8db23205756f539732e",
+      "typescript_diagnostics": 1,
+      "disposition": "Corrected strict compilation errors; final source/package build passes"
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/fees-build-first.txt",
+      "sha256": "b5a8a95e44268ceb96b25150f7f9daba45cbde202dee9d49f87b29f925e3b297",
+      "typescript_diagnostics": 2,
+      "disposition": "Corrected strict compilation errors; final source/package build passes"
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/portable-build-first.txt",
+      "sha256": "644bfa26aa204623ed4023da9ae921170102da2ebd244a7b332260e2fc6f9ba7",
+      "typescript_diagnostics": 2,
+      "disposition": "Corrected strict compilation errors; final source/package build passes"
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/recovery-build-first.txt",
+      "sha256": "1287b59ac9bb0025a44c7abb9fb6200539b97cdf8d58501e8338a4c89d9ab1fc",
+      "typescript_diagnostics": 1,
+      "disposition": "Corrected strict compilation errors; final source/package build passes"
+    },
+    {
+      "path": ".qualification/sdk9/wallet-custody/signing-store-build-first.txt",
+      "sha256": "4afe948160faa0ae8150278129e687e9a23b89bdd0959a3596a5a5f9c3d1b9d0",
+      "typescript_diagnostics": 1,
+      "disposition": "Corrected strict compilation errors; final source/package build passes"
+    }
+  ],
+  "failed_attempt_dispositions": [
+    {
+      "scope": "Two initial source PSBT assertions",
+      "actual": "Equal binary content with Buffer versus Uint8Array prototype distinction",
+      "correction": "Compare every byte rather than implementation-specific subclass prototype",
+      "product_modified": false
+    },
+    {
+      "scope": "One Node22 source and one installed missing-journal setup",
+      "actual": "15-character synthetic journal identity violated the approved69-character SQLite check before entering backup",
+      "correction": "Use the established mca6: plus64hex identity; retain63 unchanged completed cases after exact artifact/test input checks and rerun the affected gate",
+      "product_modified": false
+    },
+    {
+      "scope": "Two live reorganization harness attempts",
+      "actual": "Expected zero available before required financial reconciliation, then expected a new hold after the same prior hold had already been explicitly reconciled",
+      "correction": "Verify original null availability and permanent financial-hold audit evidence, then reconcile the original transaction; resume the same invalidated block and signed bytes",
+      "financial_transaction_recreated": false,
+      "product_modified": false
+    },
+    {
+      "scope": "Initial snapshot adapter probe",
+      "actual": "The probe assumed wallet schema15; both actual source and snapshot are schema16",
+      "correction": "Correlate the actual complete source schema, identity and sync metadata, and verify unchanged source hash",
+      "product_modified": false
+    }
+  ],
+  "live_integration": {
+    "archive_sha256": "e550782cba2ee077ae71e317f62eb7810509b9e76a68d212d21f6f972e546797",
+    "bootstrap": {
+      "fee_units": "6",
+      "original_signed_bytes_retained": true,
+      "scope": "One owned synthetic funding transaction; qualified Core-backed reuse",
+      "status": "PASS",
+      "txid": "3d336d92d020b2bc8495860c7c494a786c8fb1df794351794e9efe47cd4a43b0"
+    },
+    "confirmation_is_guaranteed_finality": false,
+    "core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+    "core_modified": false,
+    "final_height": 132,
+    "fixture_nonce": "66dbf56c-98ce-47e4-8ff6-65e6ce1a36b5",
+    "independent_native_wallet_workflows": [
+      {
+        "available_units": "9494",
+        "change_index": 1,
+        "change_units": "9494",
+        "checks": [
+          "independent native encrypted wallet and permanent receiving/change issuance",
+          "complete public-only active-chain and mempool discovery",
+          "exact native-wallet accounting and fresh relay-aware quote",
+          "actual independent native Standard PQ signing; no Core custody or signer",
+          "actual pinned Core verifies native authorization and exact encoded fee",
+          "actual confirmation and original submission reconciliation",
+          "exact recipient mapping, fee and available change after confirmed spend"
+        ],
+        "confirmation_is_guaranteed_finality": false,
+        "confirmed_units": "9494",
+        "context": "node22-esm",
+        "core_private_keys_used_for_independent_payment": false,
+        "fee_units": "6",
+        "independent_native_signing": true,
+        "node_application_requires_python": false,
+        "original_funding_units": "10000",
+        "recipient_indexes": [
+          0,
+          2
+        ],
+        "recipient_units": [
+          "250",
+          "250"
+        ],
+        "schema_version": 1,
+        "signed_raw_sha256": "000fd19b16a8afa715c93af1a97ff7675a2d6e42118b9cacc009b38605bd32d5",
+        "status": "PASS",
+        "txid": "598bf858a016e7f66dfd5d9530c071f6366be090ab23f045e45608570483e715",
+        "wtxid": "55743a781f2ddb31cacbb8fbcedd996722b4afcb75bdb8c92fa201e1cac57784"
+      },
+      {
+        "available_units": "9494",
+        "change_index": 1,
+        "change_units": "9494",
+        "checks": [
+          "independent native encrypted wallet and permanent receiving/change issuance",
+          "complete public-only active-chain and mempool discovery",
+          "exact native-wallet accounting and fresh relay-aware quote",
+          "actual independent native Standard PQ signing; no Core custody or signer",
+          "actual pinned Core verifies native authorization and exact encoded fee",
+          "actual confirmation and original submission reconciliation",
+          "exact recipient mapping, fee and available change after confirmed spend"
+        ],
+        "confirmation_is_guaranteed_finality": false,
+        "confirmed_units": "9494",
+        "context": "node22-cjs",
+        "core_private_keys_used_for_independent_payment": false,
+        "fee_units": "6",
+        "independent_native_signing": true,
+        "node_application_requires_python": false,
+        "original_funding_units": "10000",
+        "recipient_indexes": [
+          0,
+          2
+        ],
+        "recipient_units": [
+          "250",
+          "250"
+        ],
+        "schema_version": 1,
+        "signed_raw_sha256": "e7bf669b309672481924ee9ea7aa60dfae9ea0d66ef7e6d1de5555b7f1f3bf97",
+        "status": "PASS",
+        "txid": "1b3fa69ef36d72eed0e43a98e9e4568bb26998c54a9501b82de076778e54ad9b",
+        "wtxid": "a26831d2e6c0bf54b2ba2c1bc95bbc2b8efe61312d9734f80151812c5eed797a"
+      },
+      {
+        "available_units": "9494",
+        "change_index": 1,
+        "change_units": "9494",
+        "checks": [
+          "independent native encrypted wallet and permanent receiving/change issuance",
+          "complete public-only active-chain and mempool discovery",
+          "exact native-wallet accounting and fresh relay-aware quote",
+          "actual independent native Standard PQ signing; no Core custody or signer",
+          "actual pinned Core verifies native authorization and exact encoded fee",
+          "actual confirmation and original submission reconciliation",
+          "exact recipient mapping, fee and available change after confirmed spend",
+          "actual owned-block invalidation and bounded reorganization recovery"
+        ],
+        "confirmation_is_guaranteed_finality": false,
+        "confirmed_units": "9494",
+        "context": "node24-esm",
+        "core_private_keys_used_for_independent_payment": false,
+        "fee_units": "6",
+        "independent_native_signing": true,
+        "node_application_requires_python": false,
+        "original_funding_units": "10000",
+        "recipient_indexes": [
+          0,
+          2
+        ],
+        "recipient_units": [
+          "250",
+          "250"
+        ],
+        "schema_version": 1,
+        "signed_raw_sha256": "40986b093a12ab93da88dff421fecbe5d19ada36f9f555464f32351a14c00a8f",
+        "status": "PASS",
+        "txid": "c8272455161b32a0d4f87d41e630d6388706e8eab23c3af7b27d5a21189b7d34",
+        "wtxid": "8d5508b048d7f64dddde3e56fee120a26a0a3afae9fb3084c51cd845049c1793"
+      },
+      {
+        "available_units": "9494",
+        "change_index": 1,
+        "change_units": "9494",
+        "checks": [
+          "independent native encrypted wallet and permanent receiving/change issuance",
+          "complete public-only active-chain and mempool discovery",
+          "exact native-wallet accounting and fresh relay-aware quote",
+          "actual independent native Standard PQ signing; no Core custody or signer",
+          "actual pinned Core verifies native authorization and exact encoded fee",
+          "actual confirmation and original submission reconciliation",
+          "exact recipient mapping, fee and available change after confirmed spend"
+        ],
+        "confirmation_is_guaranteed_finality": false,
+        "confirmed_units": "9494",
+        "context": "node24-cjs",
+        "core_private_keys_used_for_independent_payment": false,
+        "fee_units": "6",
+        "independent_native_signing": true,
+        "node_application_requires_python": false,
+        "original_funding_units": "10000",
+        "recipient_indexes": [
+          0,
+          2
+        ],
+        "recipient_units": [
+          "250",
+          "250"
+        ],
+        "schema_version": 1,
+        "signed_raw_sha256": "4008363f00ab5ec4161ed23bc49e4618bcf9cf00cd1a339e39938b8f5e6b71f6",
+        "status": "PASS",
+        "txid": "b61190b8f81b213f859d74815d73d8d89754278a831720f3844eba0063a1abba",
+        "wtxid": "58a97132f5937aaef1cbe5f1eeeb83dbc7298c7985e6225eda94ffdcc1dcd8ea"
+      }
+    ],
+    "initial_height": 130,
+    "journal_backed_recovery": {
+      "exact_available_units": "9494",
+      "explicit_financial_evidence_sha256": "435c85b2aa15ce1c3dfd15009dce2df80521533723dd8ca82e2cfce0a7606ee2",
+      "explicit_issuance_evidence_sha256": "28a7aab756557882f4897becca3e059f6068be24b0be32efa82d0efe8179600f",
+      "original_signed_transactions": 1,
+      "original_submission_intents": 1,
+      "original_transaction_recreated": false,
+      "permanent_addresses": 2,
+      "public_history_replayed": true,
+      "restored_copy_is_verification_only": true,
+      "restored_locked": true,
+      "restored_wallet_id": "9fd114b0-8860-427d-b881-89053bb35111",
+      "status": "PASS",
+      "supported_format": "MCA6BKP1"
+    },
+    "mature_chain_regenerated": false,
+    "module_formats": [
+      "esm",
+      "cjs"
+    ],
+    "net_new_heights": 2,
+    "node_applications_require_python": false,
+    "node_versions": [
+      "22.24.0",
+      "24.24.0"
+    ],
+    "offline_psbt": {
+      "actual_native_signatures_verified_by_pinned_core": true,
+      "financial_submission": false,
+      "offline_operation": "sdk9.9.offline.node22-cjs",
+      "psbt_sha256": "3e7b5bd457607c3371237b8d75c448a150f9544d86dfd917bb5f18795a20117c",
+      "python_application_runtime": false,
+      "signed_raw_sha256": "d0daf9e92d1d68b331bc2510372b22a3ec9ade51f3ad45297e86cc4a9ce039e0",
+      "source_outpoint_retained": "1b3fa69ef36d72eed0e43a98e9e4568bb26998c54a9501b82de076778e54ad9b:1",
+      "status": "PASS"
+    },
+    "original_signed_bytes_retained": true,
+    "owned_confirmation_loss_events": 1,
+    "owned_mining_calls": 3,
+    "permanent_offline_inputs": {
+      "outpoints": [
+        "1b3fa69ef36d72eed0e43a98e9e4568bb26998c54a9501b82de076778e54ad9b:1"
+      ],
+      "owner": "SDK9_INDEPENDENT_WALLET_QUALIFICATION",
+      "reason": "Original independently signed offline PSBT retained; never spend or reassign this input"
+    },
+    "python_role": "Maintainer-only owned Core lifecycle, existing fixture checks, synthetic address provisioning and bounded mining; no application wallet implementation",
+    "reorganization": {
+      "available_units": "0",
+      "confirmed_units": "0",
+      "financial_hold_verified_before_explicit_reconciliation": true,
+      "financial_transaction_recreated": false,
+      "ordinary_confirmation_is_finality": false,
+      "original_signed_bytes_preserved": true,
+      "original_txid": "c8272455161b32a0d4f87d41e630d6388706e8eab23c3af7b27d5a21189b7d34",
+      "status": "PASS",
+      "unconfirmed_units": "9494"
+    },
+    "schema_version": 1,
+    "scope": "Actual independent Standard PQ wallet operations in isolated pinned Core regtest using synthetic funds only",
+    "source_coinbase_height": 8,
+    "source_outpoint": "f2f16dfd04e9b14337bfdd2235492f2deae75b5ce7cad1c391a41e9250f39039:0",
+    "status": "PASS",
+    "watch_only": {
+      "available_units": "9494",
+      "confirmed_units": "9494",
+      "native_addon_disabled": true,
+      "permanent_addresses": 2,
+      "private_wallet_handle_exposed": false,
+      "python_runtime_required": false,
+      "status": "PASS"
+    }
+  },
+  "final_error_path_cleanup_qualification": {
+    "schema_version": 1,
+    "status": "PASS",
+    "finding": "SDK9-WALLET-001LOW transient managed password cleanup on rejected operations",
+    "resolution": "Validate closed custody and unsupported role before copying passwords; put malformed portable input reading inside owned-password cleanup scope",
+    "unchanged_successful_financial_paths": true,
+    "original_native_signatures_and_transactions_reused": true,
+    "original_live_archive_sha256": "e550782cba2ee077ae71e317f62eb7810509b9e76a68d212d21f6f972e546797",
+    "final_archive_sha256": "9bbd460b0c5f5249685de69695a6a3db91e06f2c4d0fdd669b1752aa8134f5bb",
+    "changed_package_files": [
+      "dist/cjs/wallet-custody.js",
+      "dist/cjs/wallet-portable.js",
+      "dist/esm/wallet-custody.js",
+      "dist/esm/wallet-portable.js"
+    ],
+    "unchanged_package_files": [
+      "BECH32_LICENSE.txt",
+      "LICENSE",
+      "NODE_API_LICENSE.txt",
+      "README.md",
+      "dist/cjs/addresses.d.ts",
+      "dist/cjs/addresses.js",
+      "dist/cjs/amounts.d.ts",
+      "dist/cjs/amounts.js",
+      "dist/cjs/blockchain.d.ts",
+      "dist/cjs/blockchain.js",
+      "dist/cjs/canonical-json.d.ts",
+      "dist/cjs/canonical-json.js",
+      "dist/cjs/contracts.d.ts",
+      "dist/cjs/contracts.js",
+      "dist/cjs/error-registry.d.ts",
+      "dist/cjs/error-registry.js",
+      "dist/cjs/errors.d.ts",
+      "dist/cjs/errors.js",
+      "dist/cjs/exchange-models.d.ts",
+      "dist/cjs/exchange-models.js",
+      "dist/cjs/exchange-store.d.ts",
+      "dist/cjs/exchange-store.js",
+      "dist/cjs/fees.d.ts",
+      "dist/cjs/fees.js",
+      "dist/cjs/index.d.ts",
+      "dist/cjs/index.js",
+      "dist/cjs/native.d.ts",
+      "dist/cjs/native.js",
+      "dist/cjs/network.d.ts",
+      "dist/cjs/network.js",
+      "dist/cjs/package.json",
+      "dist/cjs/reference.d.ts",
+      "dist/cjs/reference.js",
+      "dist/cjs/rpc-catalogue.d.ts",
+      "dist/cjs/rpc-catalogue.js",
+      "dist/cjs/rpc-client.d.ts",
+      "dist/cjs/rpc-client.js",
+      "dist/cjs/rpc-codec.d.ts",
+      "dist/cjs/rpc-codec.js",
+      "dist/cjs/rpc-config.d.ts",
+      "dist/cjs/rpc-config.js",
+      "dist/cjs/rpc-methods.d.ts",
+      "dist/cjs/rpc-methods.js",
+      "dist/cjs/rpc-models.d.ts",
+      "dist/cjs/rpc-models.js",
+      "dist/cjs/rpc-transport.d.ts",
+      "dist/cjs/rpc-transport.js",
+      "dist/cjs/storage-internal.d.ts",
+      "dist/cjs/storage-internal.js",
+      "dist/cjs/storage-migration.d.ts",
+      "dist/cjs/storage-migration.js",
+      "dist/cjs/storage-policy.d.ts",
+      "dist/cjs/storage-policy.js",
+      "dist/cjs/storage-schemas.d.ts",
+      "dist/cjs/storage-schemas.js",
+      "dist/cjs/storage-snapshot.d.ts",
+      "dist/cjs/storage-snapshot.js",
+      "dist/cjs/storage-versioned.d.ts",
+      "dist/cjs/storage-versioned.js",
+      "dist/cjs/submission-journal.d.ts",
+      "dist/cjs/submission-journal.js",
+      "dist/cjs/transactions-independent.d.ts",
+      "dist/cjs/transactions-independent.js",
+      "dist/cjs/transactions-psbt.d.ts",
+      "dist/cjs/transactions-psbt.js",
+      "dist/cjs/transactions-wire.d.ts",
+      "dist/cjs/transactions-wire.js",
+      "dist/cjs/transactions.d.ts",
+      "dist/cjs/transactions.js",
+      "dist/cjs/utxo.d.ts",
+      "dist/cjs/utxo.js",
+      "dist/cjs/wallet-addresses.d.ts",
+      "dist/cjs/wallet-addresses.js",
+      "dist/cjs/wallet-backup.d.ts",
+      "dist/cjs/wallet-backup.js",
+      "dist/cjs/wallet-checkpoints.d.ts",
+      "dist/cjs/wallet-checkpoints.js",
+      "dist/cjs/wallet-custody.d.ts",
+      "dist/cjs/wallet-database.d.ts",
+      "dist/cjs/wallet-database.js",
+      "dist/cjs/wallet-fees.d.ts",
+      "dist/cjs/wallet-fees.js",
+      "dist/cjs/wallet-identity.d.ts",
+      "dist/cjs/wallet-identity.js",
+      "dist/cjs/wallet-keys.d.ts",
+      "dist/cjs/wallet-keys.js",
+      "dist/cjs/wallet-ledger.d.ts",
+      "dist/cjs/wallet-ledger.js",
+      "dist/cjs/wallet-portable.d.ts",
+      "dist/cjs/wallet-provider.d.ts",
+      "dist/cjs/wallet-provider.js",
+      "dist/cjs/wallet-psbt.d.ts",
+      "dist/cjs/wallet-psbt.js",
+      "dist/cjs/wallet-readiness.d.ts",
+      "dist/cjs/wallet-readiness.js",
+      "dist/cjs/wallet-recovery-state.d.ts",
+      "dist/cjs/wallet-recovery-state.js",
+      "dist/cjs/wallet-recovery.d.ts",
+      "dist/cjs/wallet-recovery.js",
+      "dist/cjs/wallet-selection.d.ts",
+      "dist/cjs/wallet-selection.js",
+      "dist/cjs/wallet-signing-store.d.ts",
+      "dist/cjs/wallet-signing-store.js",
+      "dist/cjs/wallet-signing.d.ts",
+      "dist/cjs/wallet-signing.js",
+      "dist/cjs/wallet-state.d.ts",
+      "dist/cjs/wallet-state.js",
+      "dist/cjs/wallet-submission.d.ts",
+      "dist/cjs/wallet-submission.js",
+      "dist/cjs/wallet-sync.d.ts",
+      "dist/cjs/wallet-sync.js",
+      "dist/esm/addresses.d.ts",
+      "dist/esm/addresses.js",
+      "dist/esm/amounts.d.ts",
+      "dist/esm/amounts.js",
+      "dist/esm/blockchain.d.ts",
+      "dist/esm/blockchain.js",
+      "dist/esm/canonical-json.d.ts",
+      "dist/esm/canonical-json.js",
+      "dist/esm/contracts.d.ts",
+      "dist/esm/contracts.js",
+      "dist/esm/error-registry.d.ts",
+      "dist/esm/error-registry.js",
+      "dist/esm/errors.d.ts",
+      "dist/esm/errors.js",
+      "dist/esm/exchange-models.d.ts",
+      "dist/esm/exchange-models.js",
+      "dist/esm/exchange-store.d.ts",
+      "dist/esm/exchange-store.js",
+      "dist/esm/fees.d.ts",
+      "dist/esm/fees.js",
+      "dist/esm/index.d.ts",
+      "dist/esm/index.js",
+      "dist/esm/native.d.ts",
+      "dist/esm/native.js",
+      "dist/esm/network.d.ts",
+      "dist/esm/network.js",
+      "dist/esm/reference.d.ts",
+      "dist/esm/reference.js",
+      "dist/esm/rpc-catalogue.d.ts",
+      "dist/esm/rpc-catalogue.js",
+      "dist/esm/rpc-client.d.ts",
+      "dist/esm/rpc-client.js",
+      "dist/esm/rpc-codec.d.ts",
+      "dist/esm/rpc-codec.js",
+      "dist/esm/rpc-config.d.ts",
+      "dist/esm/rpc-config.js",
+      "dist/esm/rpc-methods.d.ts",
+      "dist/esm/rpc-methods.js",
+      "dist/esm/rpc-models.d.ts",
+      "dist/esm/rpc-models.js",
+      "dist/esm/rpc-transport.d.ts",
+      "dist/esm/rpc-transport.js",
+      "dist/esm/storage-internal.d.ts",
+      "dist/esm/storage-internal.js",
+      "dist/esm/storage-migration.d.ts",
+      "dist/esm/storage-migration.js",
+      "dist/esm/storage-policy.d.ts",
+      "dist/esm/storage-policy.js",
+      "dist/esm/storage-schemas.d.ts",
+      "dist/esm/storage-schemas.js",
+      "dist/esm/storage-snapshot.d.ts",
+      "dist/esm/storage-snapshot.js",
+      "dist/esm/storage-versioned.d.ts",
+      "dist/esm/storage-versioned.js",
+      "dist/esm/submission-journal.d.ts",
+      "dist/esm/submission-journal.js",
+      "dist/esm/transactions-independent.d.ts",
+      "dist/esm/transactions-independent.js",
+      "dist/esm/transactions-psbt.d.ts",
+      "dist/esm/transactions-psbt.js",
+      "dist/esm/transactions-wire.d.ts",
+      "dist/esm/transactions-wire.js",
+      "dist/esm/transactions.d.ts",
+      "dist/esm/transactions.js",
+      "dist/esm/utxo.d.ts",
+      "dist/esm/utxo.js",
+      "dist/esm/wallet-addresses.d.ts",
+      "dist/esm/wallet-addresses.js",
+      "dist/esm/wallet-backup.d.ts",
+      "dist/esm/wallet-backup.js",
+      "dist/esm/wallet-checkpoints.d.ts",
+      "dist/esm/wallet-checkpoints.js",
+      "dist/esm/wallet-custody.d.ts",
+      "dist/esm/wallet-database.d.ts",
+      "dist/esm/wallet-database.js",
+      "dist/esm/wallet-fees.d.ts",
+      "dist/esm/wallet-fees.js",
+      "dist/esm/wallet-identity.d.ts",
+      "dist/esm/wallet-identity.js",
+      "dist/esm/wallet-keys.d.ts",
+      "dist/esm/wallet-keys.js",
+      "dist/esm/wallet-ledger.d.ts",
+      "dist/esm/wallet-ledger.js",
+      "dist/esm/wallet-portable.d.ts",
+      "dist/esm/wallet-provider.d.ts",
+      "dist/esm/wallet-provider.js",
+      "dist/esm/wallet-psbt.d.ts",
+      "dist/esm/wallet-psbt.js",
+      "dist/esm/wallet-readiness.d.ts",
+      "dist/esm/wallet-readiness.js",
+      "dist/esm/wallet-recovery-state.d.ts",
+      "dist/esm/wallet-recovery-state.js",
+      "dist/esm/wallet-recovery.d.ts",
+      "dist/esm/wallet-recovery.js",
+      "dist/esm/wallet-selection.d.ts",
+      "dist/esm/wallet-selection.js",
+      "dist/esm/wallet-signing-store.d.ts",
+      "dist/esm/wallet-signing-store.js",
+      "dist/esm/wallet-signing.d.ts",
+      "dist/esm/wallet-signing.js",
+      "dist/esm/wallet-state.d.ts",
+      "dist/esm/wallet-state.js",
+      "dist/esm/wallet-submission.d.ts",
+      "dist/esm/wallet-submission.js",
+      "dist/esm/wallet-sync.d.ts",
+      "dist/esm/wallet-sync.js",
+      "dist/native/mercatura.node",
+      "package.json"
+    ],
+    "unchanged_declarations": true,
+    "native_backend_and_cpp_adapter_unchanged": true,
+    "independent_cases": 2,
+    "source_current_executions": 4,
+    "installed_current_executions": 8,
+    "installed_results": [
+      {
+        "node": "22.24.0",
+        "format": "esm",
+        "tests": 2,
+        "status": "PASS"
+      },
+      {
+        "node": "22.24.0",
+        "format": "cjs",
+        "tests": 2,
+        "status": "PASS"
+      },
+      {
+        "node": "24.24.0",
+        "format": "esm",
+        "tests": 2,
+        "status": "PASS"
+      },
+      {
+        "node": "24.24.0",
+        "format": "cjs",
+        "tests": 2,
+        "status": "PASS"
+      }
+    ],
+    "base_qualified_wallet_cases": 64,
+    "base_installed_wallet_executions_reused": 256,
+    "private_fixture_and_signature_evidence_preserved": true
+  },
+  "final_installed_original_financial_evidence_revalidation": {
+    "contexts": [
+      {
+        "actual_fee_measurement": null,
+        "available_units": "9494",
+        "confirmed_units": "9494",
+        "context": "node22-esm",
+        "financial_signatures_created": 0,
+        "financial_submissions": 0,
+        "new_addresses": 0,
+        "new_blocks": 0,
+        "original_offline_input_preserved": false,
+        "root_and_original_signed_bytes_verified": true,
+        "source_scope": "Final installed error-path correction; original actual financial records independently reverified",
+        "status": "PASS"
+      },
+      {
+        "actual_fee_measurement": {
+          "fee_size": "5407",
+          "fee_units": "6",
+          "original_input_retained": true,
+          "serialized_bytes": "5407",
+          "signatures": "1",
+          "verification_cost": "4"
+        },
+        "available_units": "0",
+        "confirmed_units": "9494",
+        "context": "node22-cjs",
+        "financial_signatures_created": 0,
+        "financial_submissions": 0,
+        "new_addresses": 0,
+        "new_blocks": 0,
+        "original_offline_input_preserved": true,
+        "root_and_original_signed_bytes_verified": true,
+        "source_scope": "Final installed error-path correction; original actual financial records independently reverified",
+        "status": "PASS"
+      },
+      {
+        "actual_fee_measurement": null,
+        "available_units": "9494",
+        "confirmed_units": "9494",
+        "context": "node24-esm",
+        "financial_signatures_created": 0,
+        "financial_submissions": 0,
+        "new_addresses": 0,
+        "new_blocks": 0,
+        "original_offline_input_preserved": false,
+        "root_and_original_signed_bytes_verified": true,
+        "source_scope": "Final installed error-path correction; original actual financial records independently reverified",
+        "status": "PASS"
+      },
+      {
+        "actual_fee_measurement": null,
+        "available_units": "9494",
+        "confirmed_units": "9494",
+        "context": "node24-cjs",
+        "financial_signatures_created": 0,
+        "financial_submissions": 0,
+        "new_addresses": 0,
+        "new_blocks": 0,
+        "original_offline_input_preserved": false,
+        "root_and_original_signed_bytes_verified": true,
+        "source_scope": "Final installed error-path correction; original actual financial records independently reverified",
+        "status": "PASS"
+      }
+    ],
+    "final_archive_sha256": "9bbd460b0c5f5249685de69695a6a3db91e06f2c4d0fdd669b1752aa8134f5bb",
+    "original_live_archive_sha256": "e550782cba2ee077ae71e317f62eb7810509b9e76a68d212d21f6f972e546797",
+    "original_live_evidence_reused": true,
+    "owned_fixture_stopped_after_qualification": true,
+    "status": "PASS",
+    "total_new_blocks": 0,
+    "total_new_signatures": 0,
+    "total_new_submissions": 0
+  },
+  "live_attempts": {
+    "total": 25,
+    "passed": 23,
+    "failed_preserved": 2
+  },
+  "public_interoperability": {
+    "native_sha256": "d1a9045178cb86fc408885e88a63addbbe0740e336d826f18cca7c5564f413e2",
+    "node_authorization_vectors": 2,
+    "node_backup_restored_by_python": true,
+    "node_backup_source": {
+      "path": ".qualification/sdk9/wallet-signing/backup-private-61836b28-3116-4628-9599-de4e322cb7e1/wallet.mca6",
+      "sha256": "94d687119437365f47a72fdf3d42a9a578f6de0696732bfb04f5f523990aceb4"
+    },
+    "node_psbt_finalization_identical": true,
+    "node_signatures_independently_verified": 2,
+    "oracle_sha256": "d7c3cb4fa825a963a0f441159c94a2092ae97ee8c9f0f5d82f0c0ae4bdb1522f",
+    "psbt_source": {
+      "path": ".qualification/sdk9/wallet-signing/psbt-91250c2a-236e-4ec1-a32d-15d3329cc71f/wallet.sqlite",
+      "payload_sha256": "d277ee1be0f5ac5b2e75d3cfc5d839e4c688ebbb50c94101e6cc3c81a94f506f",
+      "sha256": "994c706ebbb21ce950a186303e67cc9b34bf5b53946b00f8dba585a449f3e63c"
+    },
+    "python_backup": {
+      "path": ".qualification/sdk9/wallet-interop/python-generated.mca6",
+      "sha256": "b0ab78d509db1546c42bf025300609e8e3b1ac9376c50748d5aef19f23dc47bb"
+    },
+    "python_is_qualification_oracle_only": true,
+    "restored_addresses": 2,
+    "restored_encrypted_imports": 1,
+    "scope": "Offline supported format interoperability only; no direct concurrent/live database interchange claim",
+    "source_databases": [
+      {
+        "path": ".qualification/sdk9/wallet-signing/standard-bb9ea57c-17dc-4bf4-b3fa-4602e47505ce/wallet.sqlite",
+        "sha256": "1771cce33a172eec216b8243b9d5a9f6df4db14574a0badde3af3d9fbd49b371"
+      },
+      {
+        "path": ".qualification/sdk9/wallet-signing/imported-06b570d8-8686-437c-bc06-96aeb5ec0aa7/wallet.sqlite",
+        "sha256": "6ef5ea12f8a73a4bcc597720545c77dd4808312771eb14a23236d04bc9202ebd"
+      }
+    ],
+    "status": "PASS"
+  },
+  "package_qualification": "SDK9_9_PACKAGE_QUALIFICATION.json",
+  "package_archive_sha256": "9bbd460b0c5f5249685de69695a6a3db91e06f2c4d0fdd669b1752aa8134f5bb",
+  "package_inventory_count": 223,
+  "typescript_source_sha256": {
+    "sdk/typescript/src/addresses.ts": "99d2560d253dcde55b9382cd4282cb3aec4e234720d1d98970b2d25d825c7271",
+    "sdk/typescript/src/amounts.ts": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+    "sdk/typescript/src/blockchain.ts": "2934564881724a0cd456811d55c6fb8abad71317cc5229bac82a03f61a5cc245",
+    "sdk/typescript/src/canonical-json.ts": "db7b0896a073e9e28fe10fa2f18b169eed93cdc47a7ca81d7439781f20ecb9da",
+    "sdk/typescript/src/contracts.ts": "a77d5b5acd5db814b5b8e2002a1718126ff130825520c292980c387f3ff9da6f",
+    "sdk/typescript/src/error-registry.ts": "dc4de0efc30cc49ca015d19cfa65eaec91037fbd2c0c5a14081822831a5dffa5",
+    "sdk/typescript/src/errors.ts": "acc619a8b364dbc2cc44cdc182995564dffcddf5da2f13512ecefa7c863b73be",
+    "sdk/typescript/src/exchange-models.ts": "5f2e114c9f9515d6341ce38475b7a33ab61aee32745633bc1ed16db6ae77b6b1",
+    "sdk/typescript/src/exchange-store.ts": "d46eacb4243b3112f0bacaf467502902a0e00206a0d25a52e068a9e13000ba97",
+    "sdk/typescript/src/fees.ts": "daa5fa623cf810f3b5041639cf4fc58ba6a0d6e881742d0e6436edc2953e05eb",
+    "sdk/typescript/src/index.ts": "3e5e4de548f15698aabe2fd08220048fcf1df1250855f20450d7c1ba5238adab",
+    "sdk/typescript/src/native.ts": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a",
+    "sdk/typescript/src/network.ts": "3d09d42d09e66d6bcaa0945e02ede29a165900bf1ecdcbfd101f9452108dc618",
+    "sdk/typescript/src/reference.ts": "9d0a79042ac24ccf7d8ea3474dc5f1c426e40a3e009c6dc1682d7ced76aeef51",
+    "sdk/typescript/src/rpc-catalogue.ts": "371634fd93527d9d2bdba499ebb0950a2d9a5e8b3f306636fafda17308a9e434",
+    "sdk/typescript/src/rpc-client.ts": "3381808446587e3c4d41fffc4ef05d621dfa4f358a94d8081e65955e7ab4ab0c",
+    "sdk/typescript/src/rpc-codec.ts": "dc2a53e3ec1ea0cb4973d6bb6799b99ada063dd6c28b65dc010bfbdc92409af0",
+    "sdk/typescript/src/rpc-config.ts": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8",
+    "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002",
+    "sdk/typescript/src/rpc-models.ts": "07c8078629b9b0ac88bac5c7589de9a9ea02a0232200f1a30462d4a2aaee831a",
+    "sdk/typescript/src/rpc-transport.ts": "8f908563c2e24bdfa3cd4b7336785aa97d6a56e6d0dc6e3f8e954727063cccfa",
+    "sdk/typescript/src/storage-internal.ts": "33f00d326120ad4121775a2c9a5c38d601d7c0990385f586b82b9eb1808a5bd9",
+    "sdk/typescript/src/storage-migration.ts": "7db4cc960f1e806769173bb63dfccd7cf212115ec04b43135a3546e88adf0d51",
+    "sdk/typescript/src/storage-policy.ts": "b1156d4adb1198372c697481fd4ec9fe47e53a08036d1b553aa00fcb28db950b",
+    "sdk/typescript/src/storage-schemas.ts": "621e1b4c0dc4847274df8083bb685f2c82ceba146edb8df495427ee865f7a116",
+    "sdk/typescript/src/storage-snapshot.ts": "76717f5270ddf50efad1b7afa7c99cf23d595add1954627e75d9d8658e14d8dd",
+    "sdk/typescript/src/storage-versioned.ts": "4a94f6dd3508cd4a19b993541a5cf8eb7ba566645a21c542d75ccd0f6a5b724f",
+    "sdk/typescript/src/submission-journal.ts": "8e59e65267a5b2f6d1e88d49529e8b93f6b58a235866c135afd49c7112db867b",
+    "sdk/typescript/src/transactions-independent.ts": "766416a53a87689a87d6f226184f3597cc7bba48e275fc1035c328587f5a5bff",
+    "sdk/typescript/src/transactions-psbt.ts": "bd18a5e844c2fce5bf00002601843c1d9db7c4d0067c46cbd0f024cb4c9bc183",
+    "sdk/typescript/src/transactions-wire.ts": "cbfb292dd11236c3183162990bd0e2f95509b28023f31263b7d9b4cf429c7a87",
+    "sdk/typescript/src/transactions.ts": "c5c8f53ab07daa1426f984b1da55f9fc734e4ece0da30efa7e65222834214ad3",
+    "sdk/typescript/src/utxo.ts": "1c597461eb2f6bb132beb92581594ad21074255180e2acee3a4b9aec303ed75d",
+    "sdk/typescript/src/wallet-addresses.ts": "548f452a7509896483173c7f2f38ad6bceffc9999103ea230caf51596e919d88",
+    "sdk/typescript/src/wallet-backup.ts": "8d68032ac423016faa1ba15de51599656c4567a3081fdf65837ac4fda84d9110",
+    "sdk/typescript/src/wallet-checkpoints.ts": "818c1f6a2da7109a204ff816a3a2b44f1917b7bb9805283ec83b0b4f82c10653",
+    "sdk/typescript/src/wallet-custody.ts": "353a96586f731b1b0378c5b1eb669fb466ee17cc9105e1d385b74f4a05938b2c",
+    "sdk/typescript/src/wallet-database.ts": "c89dce61c215bb521c7482b0b7d1bac5dfd95a06dfe5794fac4200c190507b9a",
+    "sdk/typescript/src/wallet-fees.ts": "02c569f9169b8b02ca0f2c71d065deaa3a6b358cb3f1fa86f60237309e3ebc1d",
+    "sdk/typescript/src/wallet-identity.ts": "ffcb732fc7f76c0c9050345adb36fea223b87cb57bfc137414d4980624458581",
+    "sdk/typescript/src/wallet-keys.ts": "8c6d80ca46e2122c23f8ed89935e447119c0115b29746626ee166335e4d16106",
+    "sdk/typescript/src/wallet-ledger.ts": "cc88ba122158fa5c059226b657252b2b047a4a89a100346d3df354eb6ab2b367",
+    "sdk/typescript/src/wallet-portable.ts": "07b90a8f5b46b59b1eca3e6699846e308ad39178cb12b3bf3be4c2285679ff2a",
+    "sdk/typescript/src/wallet-provider.ts": "8a5ef7e0a8ca5be8f700ff7d3c2614e976bbd76ec3e08be595f0f1da0279201c",
+    "sdk/typescript/src/wallet-psbt.ts": "bdae7b606b1930ab23dac984c736bf658a973694a6b30803120f5d4b58bf0a75",
+    "sdk/typescript/src/wallet-readiness.ts": "2f4cc00c0553ec570f92865abdcd89801958cb7a01a2d0d272c5ca7e3148528b",
+    "sdk/typescript/src/wallet-recovery-state.ts": "9547244aa9ea844edeb8a11cbd6950ef22a5db0c11612b9bcc0c714c22febf6f",
+    "sdk/typescript/src/wallet-recovery.ts": "7d9dfbd5c108ba4f889c1174cc233c6739c0ed860118ecbca985c8ebb062d5a3",
+    "sdk/typescript/src/wallet-selection.ts": "7e29a0d6c76b3e7f86d669d98a3b4a5132a5625e81258a2702a56a5049851510",
+    "sdk/typescript/src/wallet-signing-store.ts": "25ef4e39c2b10fd0cf3c0257d9493225e8f87cfa48218b7b2f39cacc8eed66cb",
+    "sdk/typescript/src/wallet-signing.ts": "83f4497d35e47ac89fed800943b1c6b049644b9d9d2d9a3a3335e6cae7945996",
+    "sdk/typescript/src/wallet-state.ts": "4e7174c9c01226173e253e0c67da32dbc91c45691bc1b92c8710e300c037cc7d",
+    "sdk/typescript/src/wallet-submission.ts": "8f93a621fc638bbc6fe87edb62bdeac18dde5c8bb802292abb89b429b6c32463",
+    "sdk/typescript/src/wallet-sync.ts": "a2c9bfa0b501de38483a339c77277a66db8ee7731ff126acda28e45ceedf59cc"
+  },
+  "evidence_sha256": {
+    ".qualification/sdk9/live-wallets/RESULT.json": "f0bef4ed44af212de8829df547a3fa97184a77867d6e8cf2f1db7f847efbbc52",
+    ".qualification/sdk9/live-wallets/ATTEMPTS.json": "f1c9bbf0df46c86120b41617f4419d76af38feab0109bd351b5edcd75a2cbe15",
+    ".qualification/sdk9/live-wallets/REORGANIZATION_HOLD_DIAGNOSIS.json": "d0f7086c6ac2f7796032187ea05cdf8fefd390203a41815d12142b6ba86fe16a",
+    ".qualification/sdk9/wallet-interop/PYTHON_RESULT.json": "8cef83271e2eb7c5e23ae51b930cad929675f9a47eaf836475d2bb0bce4b6467",
+    ".qualification/sdk9/wallet-interop/vectors-python.json": "d7c3cb4fa825a963a0f441159c94a2092ae97ee8c9f0f5d82f0c0ae4bdb1522f",
+    ".qualification/sdk9/package-9/FIRST_ATTEMPT_INPUTS.json": "291b32ae2d6035ecea8f9c1b65d919de3edb53949d9c827faa237d4cd5603c19",
+    ".qualification/sdk9/wallet-custody/MISSING_JOURNAL_SETUP_DIAGNOSIS.json": "7d79fca3a8a4889be66e21cf64c15d74223de3dc8830f99b86ead439484d56c5",
+    ".qualification/sdk9/wallet-custody/snapshot-adapter-002.txt": "3e9fd7fd296c28f91149e6cc8dc9d002b38403f5e8c08b737cdce44dffd0b74e",
+    ".qualification/sdk9/wallet-custody/integrity-first.txt": "c4812b9c6193f0cf13af86d419799193a47718ba20f230aa2f76f7dd885778e1",
+    ".qualification/sdk9/wallet-cleanup/RESULT.json": "b0f8f3380d376e9e1e3cf75ad6a9ba03fd416310bddf179d2c9bb46eed38f240",
+    ".qualification/sdk9/wallet-cleanup/LIVE_RESULT.json": "dc9d275dd596ecfbb6af89394f6a89f1ad4f47d0a5b1b26abca67e2884cee232",
+    ".qualification/sdk9/wallet-cleanup/RUNTIME_DELTA.patch": "ab6933cf9621e8f30f823cbf10f58cfbc7f552a19d9a1e3e935aa6ffdb2a1af2"
+  },
+  "native_backend_and_cpp_adapter_unchanged": true,
+  "core_source_and_binaries_unchanged": true,
+  "frozen_specification_hashes_verified": 110,
+  "historical_checks_reused": 3840,
+  "historical_evidence_reuse": "Matching accepted input/source hashes and sdk3 integrity validation; no repeated expensive historical/live/native qualification",
+  "python_source_and_installed_wheel_accepted_unique_checks_reused": 792,
+  "python_runtime_required_by_typescript_applications": false,
+  "security": {
+    "unresolved_high": 0,
+    "unresolved_critical": 0,
+    "resolved_findings": [
+      {
+        "id": "SDK9-WALLET-001",
+        "severity": "LOW",
+        "status": "RESOLVED",
+        "scope": "Transient owned password cleanup on malformed portable input or already-closed/unsupported custody context",
+        "correction": "Context/role validation before password allocation and unconditional cleanup scope around portable input reading",
+        "qualification": "Two new regression cases on both source runtimes and all4installed consumers; original live wallet records reverified with no new financial actions"
+      }
+    ],
+    "local_revocation_during_async_signing": "Completed original bytes retained and quarantined; subsequent private actions require current custody",
+    "inherited_restriction": "SDK9-NATIVE-003LOW: Node24 OpenSSL exit-allocation diagnostic remains open; Node22 native sanitizer evidence is retained without suppressing the Node24 failed invocation"
+  },
+  "maintenance": [
+    "SDK3-BUILD-001",
+    "100-confirmation candidate eligibility versus101-confirmation normal wallet selection",
+    "Ordered repeated destinations without merging",
+    "SDK4-HISTORY-001"
+  ],
+  "remaining_scope": [
+    "SDK9.10 MercaWeave wallet qualification",
+    "SDK9.11 exchange integration",
+    "SDK9.12 merchant integration including SDK8-ACCESS-001",
+    "SDK9.13 durable events/webhooks and final legacy Core-managed WalletClient parity adapter",
+    "SDK9.14 documentation/examples",
+    "SDK9.15 integrated language qualification",
+    "SDK9.16 final audit",
+    "All SDK10 Go implementation and qualification"
+  ],
+  "restrictions": [
+    "Qualified Linux x86_64 environment only",
+    "No unrestricted production or cross-platform release claim",
+    "Ordinary confirmations are not guaranteed finality",
+    "No direct concurrent/live Python-TypeScript database interchange claim",
+    "No SDK11 or external package publication"
+  ],
+  "private_owner_decision_records_excluded": true
+}

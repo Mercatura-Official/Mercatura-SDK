@@ -17,6 +17,8 @@ interface NativeResult{handles:Box[];bytes:Uint8Array[];numbers:number[];}
 interface Addon{open(path:string):Box;close(box:Box):void;inspect(box:Box):NativeInfo;call(owner:Box,op:string,handles:Box[],bytes:readonly Uint8Array[],numbers:readonly number[],complete:(code:number,result:NativeResult|undefined)=>void):()=>void;}
 const INSPECT=Symbol.for('nodejs.util.inspect.custom');
 let seedHandle:(owner:NativeLibrary,box:Box)=>MasterSeed;let secretHandle:(owner:NativeLibrary,box:Box)=>SecretKey;let publicHandle:(owner:NativeLibrary,box:Box)=>PublicKey;let walletHandle:(owner:NativeLibrary,box:Box)=>WalletKey;
+const owners=new WeakMap<object,NativeLibrary>();
+export function nativeOwner(handle:MasterSeed|SecretKey|PublicKey|WalletKey):NativeLibrary{const owner=owners.get(handle);if(!owner)throw failure();return owner;}
 const TOKEN=Symbol('native ownership');const INTERNAL=Symbol('native invocation');const BOX=Symbol('native handle');const DISPOSE=Symbol('native dispose');
 function failure(code=4001):MercaturaError{code=Object.hasOwn(REGISTRY,code)?code:9009;const category=REGISTRY[code]!.category;const Constructor=category==='validation'?ValidationError:category==='compatibility'?CompatibilityError:category==='cryptography'?CryptographyError:category==='resource_internal'?ResourceError:MercaturaError;return new Constructor(code,undefined,{executionState:ExecutionState.NOT_SUBMITTED});}
 function translate(e:unknown):MercaturaError{if(e instanceof MercaturaError)return e;const code=typeof e==='object'&&e!==null&&'nativeCode'in e?e.nativeCode:9009;return failure(typeof code==='number'?code:9009);}
@@ -27,7 +29,7 @@ function blob(b:Uint8Array):Uint8Array{if(!(b instanceof Uint8Array)||!(b.buffer
 async function trustedFile(file:string,expected:string|undefined):Promise<string>{if(typeof file!=='string'||!path.isAbsolute(file)||file.includes('\0'))throw failure();const actual=await realpath(file);if(expected!==undefined){if(!/^[0-9a-f]{64}$/.test(expected)||createHash('sha256').update(await readFile(actual)).digest('hex')!==expected)throw failure(5007);}return actual;}
 abstract class Handle{
  readonly #owner:NativeLibrary;#box:Box|undefined;
- protected constructor(token:symbol,owner:NativeLibrary,box:Box){if(token!==TOKEN)throw failure();this.#owner=owner;this.#box=box;Object.freeze(this);}
+ protected constructor(token:symbol,owner:NativeLibrary,box:Box){if(token!==TOKEN)throw failure();this.#owner=owner;this.#box=box;owners.set(this,owner);Object.freeze(this);}
  [BOX](owner:NativeLibrary):Box{if(owner!==this.#owner||this.#box===undefined)throw failure();return this.#box;}
  protected operation(op:string,bytes:readonly Uint8Array[]=[],numbers:readonly number[]=[],options:NativeOperationOptions={},other:readonly Handle[]=[]):Promise<NativeResult>{return this.#owner[INTERNAL](op,[this,...other],bytes,numbers,options);}
  protected get owner():NativeLibrary{return this.#owner;}

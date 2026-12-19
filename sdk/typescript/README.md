@@ -12,24 +12,28 @@ Blockchain and UTXO clients preserve checked chain context and source uncertaint
 Core-backed transaction interfaces provide exact ordered construction, funding,
 signing, PSBT handoffs, fee checks and durable submission/reconciliation. SQLite
 submission journals retain permanent original evidence through interruption.
-It does not yet claim independent wallet, exchange or merchant parity. Availability is defined by actual public
-exports and recorded acceptance evidence, never by planned interfaces.
+Independent Standard PQ controllers now cover encrypted custody, permanent receiving
+and change addresses, bounded discovery, exact selection and fees, explicit signing,
+retained-byte submission, offline PSBT, authenticated backups and attested recovery.
+Their qualification is recorded separately from complete language parity. Exchange,
+merchant, MercaWeave wallet and event parity remain subsequent SDK9 gates. Availability
+is defined by actual public exports and recorded acceptance evidence.
 
 Qualified build/runtime baselines are Node22.24.0 and24.24.0 on Linuxx86-64,
 TypeScript7.1.2 and pinned build-only Node declarations. Run the controlled local
 build with the qualified Node runtime and `npm run build`. ESM and CommonJS are
 consumed independently through the package exports. Declaration information is
 shipped with each format. No third-party runtime package is required at this
-foundation stage. Native cryptography is loaded only through an explicit trusted-path call to
-`NativeLibrary.load`; SQLite journals open explicitly. These foundations do not
-provide independent wallet or financial service qualification by themselves.
+development stage. Native cryptography is loaded only through an explicit trusted-path call to
+`NativeLibrary.load`; SQLite journals open explicitly. Storage or cryptographic foundations alone do not establish financial readiness;
+use the qualified controllers and preserve their durable evidence.
 
 Imports perform no network, financial, wallet or native loading operation.
 Public representation types are not financial authorization, custody evidence or
 readiness proof. Do not publish this private development package. Production and additional-platform qualification remain open. Independent
-wallets and financial service parity require their later acceptance gates.
+MercaWeave wallet and financial service parity require their later acceptance gates.
 
-MercaWeave functionality will be exposed only after its implementation gates pass.
+Complete MercaWeave wallet workflows require their separate implementation gates.
 Its applicable use is eligible shared authorization under approved custody;
 transaction-size, fee, storage and congestion benefits depend on actual inputs.
 Preserve group distribution, retirement, backup and recovery evidence, configure
@@ -88,3 +92,20 @@ by reopening and validating the same file. Cancellation may race a commit and
 therefore does not prove rollback. No Python runtime or new database provider is
 required. Historical offline fixture migration does not qualify concurrent live
 Python/TypeScript database interchange. See SDK9 storage qualification records.
+
+Independent wallets open locked through `EncryptedWallet.create` or `EncryptedWallet.open`.
+Unlocking establishes custody access; `WalletSynchronizer` must independently finish
+public-chain and mempool discovery before spending readiness. Selection, signing and
+submission each require the established explicit financial controls. `WalletPSBT`
+supports watch-only handoff and separately authorized offline signing. A portable
+private export is sensitive custody material and requires explicit authorization.
+
+`createBackup` writes the authenticated MCA6BKP1 container without overwriting an
+existing destination. SQLite snapshots use a bounded owned Node child; encrypted
+chunks use the existing native wallet key. `restoreBackup` publishes a new locked
+private directory only after authentication and integrity checks. `WalletRecovery`
+requires independently trusted complete issuance and financial evidence, then bounded
+public replay. A valid password never proves backup freshness. Supported offline
+format interoperability does not establish direct concurrent/live database interchange.
+Keep original signed bytes, reservations, submission journals and recovery checkpoints
+in durable private project storage; an uncertain operation is never recreated automatically.

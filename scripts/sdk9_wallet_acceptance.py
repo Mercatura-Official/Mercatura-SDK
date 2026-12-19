@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Assemble independently verifiable SDK9.9 evidence; never grants synchronization in advance."""
+import hashlib,json,re,subprocess
+from datetime import datetime,timezone
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];DOC=ROOT/'docs/implementation/sdk9';LOCAL=ROOT/'.qualification/sdk9';OUT=LOCAL/'wallet-custody'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(p):return json.loads(p.read_text())
+def write(p,v):p.write_text(json.dumps(v,indent=2)+'\n')
+def stats(p):
+ text=p.read_text();values={}
+ for key in ('tests','pass','fail','cancelled','skipped'):
+  found=re.findall(r'(?m)^(?:# |ℹ )'+key+r' (\d+)\s*$',text)
+  if not found:return None
+  values[key]=int(found[-1])
+ return values
+
+def main():
+ assert subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip()=='main'
+ assert not subprocess.check_output(['git','diff','b534ecedce97c4fef61610d289ff28c2e6f4a9c0','--','sdk/python'],cwd=ROOT)
+ package=read(DOC/'SDK9_9_PACKAGE_QUALIFICATION.json');assert package['status']=='PASS' and package['installed_wallet_executions']==264 and package['package_inventory_count']==223
+ for name,digest in package['content_sha256'].items():assert sha(ROOT/'sdk/typescript'/name)==digest
+ archive=ROOT/package['archive'];assert sha(archive)==package['archive_sha256'];cleanup=read(LOCAL/'wallet-cleanup/RESULT.json');cleanup_live=read(LOCAL/'wallet-cleanup/LIVE_RESULT.json');assert cleanup['status']==cleanup_live['status']=='PASS' and cleanup_live['final_archive_sha256']==package['archive_sha256'] and cleanup_live['total_new_signatures']==cleanup_live['total_new_submissions']==cleanup_live['total_new_blocks']==0
+ for name,expected in [('source-node22-complete-001.txt',(64,63,1)),('source-node22-missing-journal-supplement-001.txt',(1,1,0)),('source-node24-complete-002.txt',(64,64,0)),('adjacent-node22-first.txt',(63,63,0)),('adjacent-node24-first.txt',(63,63,0)),('secret-cleanup-source-node22-002.txt',(2,2,0)),('secret-cleanup-source-node24-002.txt',(2,2,0))]:
+  current=stats(OUT/name);assert (current['tests'],current['pass'],current['fail'])==expected and current['cancelled']==current['skipped']==0
+ live=read(LOCAL/'live-wallets/RESULT.json');assert live['status']=='PASS' and len(live['independent_native_wallet_workflows'])==4
+ assert live['journal_backed_recovery']['exact_available_units']=='9494' and live['watch_only']['native_addon_disabled'] is True and live['offline_psbt']['financial_submission'] is False
+ assert live['core_commit']=='a2e485bfa85c621a9dbace3e6a587544ac3fafdd' and live['archive_sha256']==cleanup['original_live_archive_sha256']
+ assert all(r['fee_units']=='6' and r['change_units']=='9494' and r['recipient_units']==['250','250'] and r['recipient_indexes']==[0,2] for r in live['independent_native_wallet_workflows'])
+ owned=read(LOCAL/'live-wallets/owned-config.json');assert read(ROOT/'.qualification/sdk8/fixtures/merchant-main/process.json')['state']=='STOPPED'
+ mining=[read(LOCAL/'live-wallets'/(n+'-mining.json')) for n in ('bootstrap','financial','reconfirmation')];assert all(r['stage']=='MINED' for r in mining) and len({r['block_hash'] for r in mining})==3
+ assert live['net_new_heights']==2 and live['owned_mining_calls']==3 and live['owned_confirmation_loss_events']==1
+ attempts=read(LOCAL/'live-wallets/ATTEMPTS.json')['attempts'];assert len(attempts)==25 and sum(r['status']=='FAIL' for r in attempts)==2 and all(r['status'] in ('PASS','FAIL') for r in attempts)
+ assert 'PASS: 110 baseline hashes' in (OUT/'integrity-first.txt').read_text()
+ logs=[];totals={k:0 for k in ('tests','pass','fail','cancelled','skipped')}
+ for parent in (OUT,LOCAL/'package-9',LOCAL/'wallet-cleanup'):
+  for p in sorted(parent.glob('*.txt')):
+   counts=stats(p)
+   if counts:
+    logs.append(dict(path=str(p.relative_to(ROOT)),sha256=sha(p),counts=counts))
+    for k,n in counts.items():totals[k]+=n
+ assert totals['fail']==4 and totals['cancelled']==totals['skipped']==0
+ inputs={str(p.relative_to(ROOT)):sha(p) for p in sorted((ROOT/'sdk/typescript/src').glob('*.ts'))};vectors=read(ROOT/'sdk/typescript/tests/vectors/standard-auth.json');assert vectors['case_count']==256 and vectors['digest_count']==490
+ py=read(LOCAL/'wallet-interop/PYTHON_RESULT.json');assert py['status']=='PASS' and py['node_signatures_independently_verified']==2 and py['node_psbt_finalization_identical'] is True
+ evidence=[LOCAL/'live-wallets/RESULT.json',LOCAL/'live-wallets/ATTEMPTS.json',LOCAL/'live-wallets/REORGANIZATION_HOLD_DIAGNOSIS.json',LOCAL/'wallet-interop/PYTHON_RESULT.json',LOCAL/'wallet-interop/vectors-python.json',LOCAL/'package-9/FIRST_ATTEMPT_INPUTS.json',OUT/'MISSING_JOURNAL_SETUP_DIAGNOSIS.json',OUT/'snapshot-adapter-002.txt',OUT/'integrity-first.txt',LOCAL/'wallet-cleanup/RESULT.json',LOCAL/'wallet-cleanup/LIVE_RESULT.json']
+ build_failures=[]
+ for p in sorted([*OUT.glob('*build*.txt'),*LOCAL.glob('sdk9-9-*build*.txt')]):
+  errors=re.findall(r'error TS\d+',p.read_text())
+  if errors:build_failures.append(dict(path=str(p.relative_to(ROOT)),sha256=sha(p),typescript_diagnostics=len(errors),disposition='Corrected strict compilation errors; final source/package build passes'))
+ record=dict(schema_version=1,subphase='SDK9.9',status='QUALIFIED_PENDING_SYNCHRONIZATION',recorded_utc=datetime.now(timezone.utc).isoformat(),scope='Independent Standard PQ custody, permanent issuance, public discovery, exact financial planning, native signing, retained-byte submission, offline PSBT, authenticated backup and explicitly attested recovery',prior_synchronized_commit='abc8387a0176ae42a16392e12bee8f8843396b3d',accepted_sdk9_percent_before_synchronization=41,accepted_overall_percent_before_synchronization=78.46,qualified_pending_weight=9,accepted_sdk9_percent_after_verified_synchronization=50,accepted_overall_percent_after_verified_synchronization=79,source_wallet_unique_cases=66,source_wallet_current_qualified_executions=132,source_node22_valid_prior_cases_reused=63,source_node22_corrected_gate_executions=1,source_node24_complete_run_tests=64,installed_wallet_current_qualified_executions=264,strict_isolated_import_declaration_checks=8,adjacent_source_executions=126,generated_public_property_cases=256,generated_authorization_digests=490,all_preserved_unit_attempt_totals=totals,all_preserved_unit_logs=logs,failed_build_attempts=build_failures,failed_attempt_dispositions=[dict(scope='Two initial source PSBT assertions',actual='Equal binary content with Buffer versus Uint8Array prototype distinction',correction='Compare every byte rather than implementation-specific subclass prototype',product_modified=False),dict(scope='One Node22 source and one installed missing-journal setup',actual='15-character synthetic journal identity violated the approved69-character SQLite check before entering backup',correction='Use the established mca6: plus64hex identity; retain63 unchanged completed cases after exact artifact/test input checks and rerun the affected gate',product_modified=False),dict(scope='Two live reorganization harness attempts',actual='Expected zero available before required financial reconciliation, then expected a new hold after the same prior hold had already been explicitly reconciled',correction='Verify original null availability and permanent financial-hold audit evidence, then reconcile the original transaction; resume the same invalidated block and signed bytes',financial_transaction_recreated=False,product_modified=False),dict(scope='Initial snapshot adapter probe',actual='The probe assumed wallet schema15; both actual source and snapshot are schema16',correction='Correlate the actual complete source schema, identity and sync metadata, and verify unchanged source hash',product_modified=False)],live_integration=live,final_error_path_cleanup_qualification=cleanup,final_installed_original_financial_evidence_revalidation=cleanup_live,live_attempts=dict(total=25,passed=23,failed_preserved=2),public_interoperability=py,package_qualification='SDK9_9_PACKAGE_QUALIFICATION.json',package_archive_sha256=package['archive_sha256'],package_inventory_count=223,typescript_source_sha256=inputs,evidence_sha256={str(p.relative_to(ROOT)):sha(p) for p in evidence},native_backend_and_cpp_adapter_unchanged=True,core_source_and_binaries_unchanged=True,frozen_specification_hashes_verified=110,historical_checks_reused=3840,historical_evidence_reuse='Matching accepted input/source hashes and sdk3 integrity validation; no repeated expensive historical/live/native qualification',python_source_and_installed_wheel_accepted_unique_checks_reused=792,python_runtime_required_by_typescript_applications=False,security=dict(unresolved_high=0,unresolved_critical=0,resolved_findings=[dict(id='SDK9-WALLET-001',severity='LOW',status='RESOLVED',scope='Transient owned password cleanup on malformed portable input or already-closed/unsupported custody context',correction='Context/role validation before password allocation and unconditional cleanup scope around portable input reading',qualification='Two new regression cases on both source runtimes and all4installed consumers; original live wallet records reverified with no new financial actions')],local_revocation_during_async_signing='Completed original bytes retained and quarantined; subsequent private actions require current custody',inherited_restriction='SDK9-NATIVE-003LOW: Node24 OpenSSL exit-allocation diagnostic remains open; Node22 native sanitizer evidence is retained without suppressing the Node24 failed invocation'),maintenance=['SDK3-BUILD-001','100-confirmation candidate eligibility versus101-confirmation normal wallet selection','Ordered repeated destinations without merging','SDK4-HISTORY-001'],remaining_scope=['SDK9.10 MercaWeave wallet qualification','SDK9.11 exchange integration','SDK9.12 merchant integration including SDK8-ACCESS-001','SDK9.13 durable events/webhooks and final legacy Core-managed WalletClient parity adapter','SDK9.14 documentation/examples','SDK9.15 integrated language qualification','SDK9.16 final audit','All SDK10 Go implementation and qualification'],restrictions=['Qualified Linux x86_64 environment only','No unrestricted production or cross-platform release claim','Ordinary confirmations are not guaranteed finality','No direct concurrent/live Python-TypeScript database interchange claim','No SDK11 or external package publication'],private_owner_decision_records_excluded=True)
+ write(DOC/'SDK9_9_QUALIFICATION.json',record)
+ acceptance=read(DOC/'SDK9_ACCEPTANCE_RECORDS.json');phase=next(r for r in acceptance['subphases'] if r['id']=='SDK9.9');phase['status']='QUALIFIED_PENDING_SYNCHRONIZATION';assert acceptance['sdk9_accepted_percent']==41;write(DOC/'SDK9_ACCEPTANCE_RECORDS.json',acceptance)
+ print('PASS: SDK9.9 mandatory independent-wallet gates assembled;66unique wallet cases/132source/264installed/126adjacent/8strictconsumerchecks; accepted progress unchanged pending synchronization')
+if __name__=='__main__':main()

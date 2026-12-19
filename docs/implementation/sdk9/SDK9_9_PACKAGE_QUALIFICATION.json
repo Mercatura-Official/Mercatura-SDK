@@ -1,0 +1,1948 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK9.9",
+  "status": "PASS",
+  "archive": ".qualification/sdk9/wallet-cleanup/9bbd460b0c5f5249685de69695a6a3db91e06f2c4d0fdd669b1752aa8134f5bb.tgz",
+  "archive_sha256": "9bbd460b0c5f5249685de69695a6a3db91e06f2c4d0fdd669b1752aa8134f5bb",
+  "package_files": [
+    "BECH32_LICENSE.txt",
+    "LICENSE",
+    "NODE_API_LICENSE.txt",
+    "README.md",
+    "dist/cjs/addresses.d.ts",
+    "dist/cjs/addresses.js",
+    "dist/cjs/amounts.d.ts",
+    "dist/cjs/amounts.js",
+    "dist/cjs/blockchain.d.ts",
+    "dist/cjs/blockchain.js",
+    "dist/cjs/canonical-json.d.ts",
+    "dist/cjs/canonical-json.js",
+    "dist/cjs/contracts.d.ts",
+    "dist/cjs/contracts.js",
+    "dist/cjs/error-registry.d.ts",
+    "dist/cjs/error-registry.js",
+    "dist/cjs/errors.d.ts",
+    "dist/cjs/errors.js",
+    "dist/cjs/exchange-models.d.ts",
+    "dist/cjs/exchange-models.js",
+    "dist/cjs/exchange-store.d.ts",
+    "dist/cjs/exchange-store.js",
+    "dist/cjs/fees.d.ts",
+    "dist/cjs/fees.js",
+    "dist/cjs/index.d.ts",
+    "dist/cjs/index.js",
+    "dist/cjs/native.d.ts",
+    "dist/cjs/native.js",
+    "dist/cjs/network.d.ts",
+    "dist/cjs/network.js",
+    "dist/cjs/package.json",
+    "dist/cjs/reference.d.ts",
+    "dist/cjs/reference.js",
+    "dist/cjs/rpc-catalogue.d.ts",
+    "dist/cjs/rpc-catalogue.js",
+    "dist/cjs/rpc-client.d.ts",
+    "dist/cjs/rpc-client.js",
+    "dist/cjs/rpc-codec.d.ts",
+    "dist/cjs/rpc-codec.js",
+    "dist/cjs/rpc-config.d.ts",
+    "dist/cjs/rpc-config.js",
+    "dist/cjs/rpc-methods.d.ts",
+    "dist/cjs/rpc-methods.js",
+    "dist/cjs/rpc-models.d.ts",
+    "dist/cjs/rpc-models.js",
+    "dist/cjs/rpc-transport.d.ts",
+    "dist/cjs/rpc-transport.js",
+    "dist/cjs/storage-internal.d.ts",
+    "dist/cjs/storage-internal.js",
+    "dist/cjs/storage-migration.d.ts",
+    "dist/cjs/storage-migration.js",
+    "dist/cjs/storage-policy.d.ts",
+    "dist/cjs/storage-policy.js",
+    "dist/cjs/storage-schemas.d.ts",
+    "dist/cjs/storage-schemas.js",
+    "dist/cjs/storage-snapshot.d.ts",
+    "dist/cjs/storage-snapshot.js",
+    "dist/cjs/storage-versioned.d.ts",
+    "dist/cjs/storage-versioned.js",
+    "dist/cjs/submission-journal.d.ts",
+    "dist/cjs/submission-journal.js",
+    "dist/cjs/transactions-independent.d.ts",
+    "dist/cjs/transactions-independent.js",
+    "dist/cjs/transactions-psbt.d.ts",
+    "dist/cjs/transactions-psbt.js",
+    "dist/cjs/transactions-wire.d.ts",
+    "dist/cjs/transactions-wire.js",
+    "dist/cjs/transactions.d.ts",
+    "dist/cjs/transactions.js",
+    "dist/cjs/utxo.d.ts",
+    "dist/cjs/utxo.js",
+    "dist/cjs/wallet-addresses.d.ts",
+    "dist/cjs/wallet-addresses.js",
+    "dist/cjs/wallet-backup.d.ts",
+    "dist/cjs/wallet-backup.js",
+    "dist/cjs/wallet-checkpoints.d.ts",
+    "dist/cjs/wallet-checkpoints.js",
+    "dist/cjs/wallet-custody.d.ts",
+    "dist/cjs/wallet-custody.js",
+    "dist/cjs/wallet-database.d.ts",
+    "dist/cjs/wallet-database.js",
+    "dist/cjs/wallet-fees.d.ts",
+    "dist/cjs/wallet-fees.js",
+    "dist/cjs/wallet-identity.d.ts",
+    "dist/cjs/wallet-identity.js",
+    "dist/cjs/wallet-keys.d.ts",
+    "dist/cjs/wallet-keys.js",
+    "dist/cjs/wallet-ledger.d.ts",
+    "dist/cjs/wallet-ledger.js",
+    "dist/cjs/wallet-portable.d.ts",
+    "dist/cjs/wallet-portable.js",
+    "dist/cjs/wallet-provider.d.ts",
+    "dist/cjs/wallet-provider.js",
+    "dist/cjs/wallet-psbt.d.ts",
+    "dist/cjs/wallet-psbt.js",
+    "dist/cjs/wallet-readiness.d.ts",
+    "dist/cjs/wallet-readiness.js",
+    "dist/cjs/wallet-recovery-state.d.ts",
+    "dist/cjs/wallet-recovery-state.js",
+    "dist/cjs/wallet-recovery.d.ts",
+    "dist/cjs/wallet-recovery.js",
+    "dist/cjs/wallet-selection.d.ts",
+    "dist/cjs/wallet-selection.js",
+    "dist/cjs/wallet-signing-store.d.ts",
+    "dist/cjs/wallet-signing-store.js",
+    "dist/cjs/wallet-signing.d.ts",
+    "dist/cjs/wallet-signing.js",
+    "dist/cjs/wallet-state.d.ts",
+    "dist/cjs/wallet-state.js",
+    "dist/cjs/wallet-submission.d.ts",
+    "dist/cjs/wallet-submission.js",
+    "dist/cjs/wallet-sync.d.ts",
+    "dist/cjs/wallet-sync.js",
+    "dist/esm/addresses.d.ts",
+    "dist/esm/addresses.js",
+    "dist/esm/amounts.d.ts",
+    "dist/esm/amounts.js",
+    "dist/esm/blockchain.d.ts",
+    "dist/esm/blockchain.js",
+    "dist/esm/canonical-json.d.ts",
+    "dist/esm/canonical-json.js",
+    "dist/esm/contracts.d.ts",
+    "dist/esm/contracts.js",
+    "dist/esm/error-registry.d.ts",
+    "dist/esm/error-registry.js",
+    "dist/esm/errors.d.ts",
+    "dist/esm/errors.js",
+    "dist/esm/exchange-models.d.ts",
+    "dist/esm/exchange-models.js",
+    "dist/esm/exchange-store.d.ts",
+    "dist/esm/exchange-store.js",
+    "dist/esm/fees.d.ts",
+    "dist/esm/fees.js",
+    "dist/esm/index.d.ts",
+    "dist/esm/index.js",
+    "dist/esm/native.d.ts",
+    "dist/esm/native.js",
+    "dist/esm/network.d.ts",
+    "dist/esm/network.js",
+    "dist/esm/reference.d.ts",
+    "dist/esm/reference.js",
+    "dist/esm/rpc-catalogue.d.ts",
+    "dist/esm/rpc-catalogue.js",
+    "dist/esm/rpc-client.d.ts",
+    "dist/esm/rpc-client.js",
+    "dist/esm/rpc-codec.d.ts",
+    "dist/esm/rpc-codec.js",
+    "dist/esm/rpc-config.d.ts",
+    "dist/esm/rpc-config.js",
+    "dist/esm/rpc-methods.d.ts",
+    "dist/esm/rpc-methods.js",
+    "dist/esm/rpc-models.d.ts",
+    "dist/esm/rpc-models.js",
+    "dist/esm/rpc-transport.d.ts",
+    "dist/esm/rpc-transport.js",
+    "dist/esm/storage-internal.d.ts",
+    "dist/esm/storage-internal.js",
+    "dist/esm/storage-migration.d.ts",
+    "dist/esm/storage-migration.js",
+    "dist/esm/storage-policy.d.ts",
+    "dist/esm/storage-policy.js",
+    "dist/esm/storage-schemas.d.ts",
+    "dist/esm/storage-schemas.js",
+    "dist/esm/storage-snapshot.d.ts",
+    "dist/esm/storage-snapshot.js",
+    "dist/esm/storage-versioned.d.ts",
+    "dist/esm/storage-versioned.js",
+    "dist/esm/submission-journal.d.ts",
+    "dist/esm/submission-journal.js",
+    "dist/esm/transactions-independent.d.ts",
+    "dist/esm/transactions-independent.js",
+    "dist/esm/transactions-psbt.d.ts",
+    "dist/esm/transactions-psbt.js",
+    "dist/esm/transactions-wire.d.ts",
+    "dist/esm/transactions-wire.js",
+    "dist/esm/transactions.d.ts",
+    "dist/esm/transactions.js",
+    "dist/esm/utxo.d.ts",
+    "dist/esm/utxo.js",
+    "dist/esm/wallet-addresses.d.ts",
+    "dist/esm/wallet-addresses.js",
+    "dist/esm/wallet-backup.d.ts",
+    "dist/esm/wallet-backup.js",
+    "dist/esm/wallet-checkpoints.d.ts",
+    "dist/esm/wallet-checkpoints.js",
+    "dist/esm/wallet-custody.d.ts",
+    "dist/esm/wallet-custody.js",
+    "dist/esm/wallet-database.d.ts",
+    "dist/esm/wallet-database.js",
+    "dist/esm/wallet-fees.d.ts",
+    "dist/esm/wallet-fees.js",
+    "dist/esm/wallet-identity.d.ts",
+    "dist/esm/wallet-identity.js",
+    "dist/esm/wallet-keys.d.ts",
+    "dist/esm/wallet-keys.js",
+    "dist/esm/wallet-ledger.d.ts",
+    "dist/esm/wallet-ledger.js",
+    "dist/esm/wallet-portable.d.ts",
+    "dist/esm/wallet-portable.js",
+    "dist/esm/wallet-provider.d.ts",
+    "dist/esm/wallet-provider.js",
+    "dist/esm/wallet-psbt.d.ts",
+    "dist/esm/wallet-psbt.js",
+    "dist/esm/wallet-readiness.d.ts",
+    "dist/esm/wallet-readiness.js",
+    "dist/esm/wallet-recovery-state.d.ts",
+    "dist/esm/wallet-recovery-state.js",
+    "dist/esm/wallet-recovery.d.ts",
+    "dist/esm/wallet-recovery.js",
+    "dist/esm/wallet-selection.d.ts",
+    "dist/esm/wallet-selection.js",
+    "dist/esm/wallet-signing-store.d.ts",
+    "dist/esm/wallet-signing-store.js",
+    "dist/esm/wallet-signing.d.ts",
+    "dist/esm/wallet-signing.js",
+    "dist/esm/wallet-state.d.ts",
+    "dist/esm/wallet-state.js",
+    "dist/esm/wallet-submission.d.ts",
+    "dist/esm/wallet-submission.js",
+    "dist/esm/wallet-sync.d.ts",
+    "dist/esm/wallet-sync.js",
+    "dist/native/mercatura.node",
+    "package.json"
+  ],
+  "package_inventory_count": 223,
+  "content_sha256": {
+    "BECH32_LICENSE.txt": "46b71a311ea1ecf22cba1c5594949f0f5d120d5780236fdcecda2e3bc572479b",
+    "LICENSE": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc",
+    "NODE_API_LICENSE.txt": "fbc04dcc36cecba7c042277274bbbd510ec34c496bd1ebbaf8d5febd1f403ac3",
+    "README.md": "54c1c796d2179e22157cb3c42033409bbf3a407fddeb9d539fd89977eb0d342c",
+    "dist/cjs/addresses.d.ts": "3ae9bf511eb80b0a611caab992e0d3f80fc71601855a4c2449ac0d83fac61a31",
+    "dist/cjs/addresses.js": "90c0f3660ea7ccabe20e47dd7baa3efdcfb58db118e49566bda3b98149c69c9f",
+    "dist/cjs/amounts.d.ts": "93a8722ebe45b19264653c5cf4b4bb99b1e840fa90e5dd5121d39459f5593546",
+    "dist/cjs/amounts.js": "099d69e0db19725e2a840241eba3226249c312851f549f9457682ec9d1e9dd34",
+    "dist/cjs/blockchain.d.ts": "e57a3d11b088286aef84d41936d39a1a5378afcd89b38852b7996139c232b403",
+    "dist/cjs/blockchain.js": "8eca48cefb858b5a7f518fee50be43351d816354498f3561c24d9c184f231933",
+    "dist/cjs/canonical-json.d.ts": "970bd525b217b9ff166c3a4a600a18ceac2c9290f0796a279e71263e33c193c5",
+    "dist/cjs/canonical-json.js": "5378bbb955d89d54b7da20ec96844975b01c78a3f1180f3be7eed1eef772b199",
+    "dist/cjs/contracts.d.ts": "9558d0f697b8228d21fdec420c74dd8074c2d9824687835881506eba68cb432d",
+    "dist/cjs/contracts.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+    "dist/cjs/error-registry.d.ts": "01bf2ac96bc777b1f6fb3bd266e65d15aa30b4f0fb0ac16b650817490bc98bd1",
+    "dist/cjs/error-registry.js": "5e268b3d4373c2f19b3a3f792859c34f4709cad5c8b9b57777b926de373f2988",
+    "dist/cjs/errors.d.ts": "8083f38005224ade8ef2617cf8e86f51296bcb5d327eb8a0c3454885c251908b",
+    "dist/cjs/errors.js": "bdbf97475a0a3e78282d1a3db11b85a22ad35514032135a91c32fbeed3b3c507",
+    "dist/cjs/exchange-models.d.ts": "4158de4e6e0caefe2bf00484a8cb082f86ca6e11d406fda8acaee1350a5d89ad",
+    "dist/cjs/exchange-models.js": "191968eac91aa0cff7791c970007e0a1a2644eda13a1b62325ff95a9ca052ea8",
+    "dist/cjs/exchange-store.d.ts": "c9e54275ae5a18fa952a19aa113cf932797203e20fbae6ff3b5582d4a9151dc5",
+    "dist/cjs/exchange-store.js": "b9393a54d4082634fe27fa9c8bc4d92f09bc27c24aae1b83b465b3f60285c167",
+    "dist/cjs/fees.d.ts": "59dd42bc58dca019a15ee2f9efbbd75b40d646f88d0496c48f0de03d57af9949",
+    "dist/cjs/fees.js": "547b7c8651a80887a55d6b365c4a02b32d9b0688f09367ee87dc44a79cb5e98b",
+    "dist/cjs/index.d.ts": "76b4bef393b6020a34bcdffb64071a501e5d2a577ca6ffcba8fcc96326857af3",
+    "dist/cjs/index.js": "58114eda6f626a8d871cad17a545234ca4769010a36e527df6bce5dc9ae93dd9",
+    "dist/cjs/native.d.ts": "4c6711318e02c5b5a2d57c0832894f96f7c056b4322177a74c1cf55ee0bb6d58",
+    "dist/cjs/native.js": "6180a81ef097f54f8b39d2e143b76c129877685aab3152364719baddd525b996",
+    "dist/cjs/network.d.ts": "0fd29e4a0ec554af28c36d8f04d834893fe805a08c3dbce7d2f75531a347a31f",
+    "dist/cjs/network.js": "fc1d4de5a8bdd42a01d5e7feee550f9f2cc079e4fb2b8050658a14a8b95d8146",
+    "dist/cjs/package.json": "dbf8353f77358bc12169b7bb7301e1978d5b503e002ee927229a8993672818fc",
+    "dist/cjs/reference.d.ts": "d51d7680b5fbf56f1ec52f129e5ee7590761d948497f9ccfd2986708152f30b3",
+    "dist/cjs/reference.js": "fa2da29a20ec6c687fd941c8be9579aa69fe80f3a1c2e98327a11ab5805f253f",
+    "dist/cjs/rpc-catalogue.d.ts": "90a7e7732938cebfa913b7dc2c9278d11ba89618c918627ef73881e58a2ff370",
+    "dist/cjs/rpc-catalogue.js": "cf939dc0270665c0d9c68d004cc6cfb6bb008b9fa64b6213edc5119e44e1113d",
+    "dist/cjs/rpc-client.d.ts": "0fc481ec7e2a1604ba63101b66ba7f9e1b7d5e99a021dcd26d630dc3c3cb322b",
+    "dist/cjs/rpc-client.js": "e3c15a26c95f01b8880f6a9c831cb8792dda4f9a4fe002d38df4dce840fcfdbf",
+    "dist/cjs/rpc-codec.d.ts": "2587f7f2e714fe7cd54a594af3fac0e02eae694bbc39ea0204207d97b938a175",
+    "dist/cjs/rpc-codec.js": "dc13c492409b6a75ae074346bfa43abfa872090c37ee88fc437115e540a6a57a",
+    "dist/cjs/rpc-config.d.ts": "081b8c04d8715dc61e46acadb53513a0fd44494736ea2e7349c060964915fa22",
+    "dist/cjs/rpc-config.js": "921d3e3d9acccf882c12c9f97fd82dbb875cdfe3905844021fae5706e4043a8d",
+    "dist/cjs/rpc-methods.d.ts": "79379c8025163cabfdde5b8e8ab8382776116ec4009727d6ed4607d857167550",
+    "dist/cjs/rpc-methods.js": "348b1624d72e6efccb2862cadba736693ced1a45d98421fc31243f732ac12dfc",
+    "dist/cjs/rpc-models.d.ts": "24b6df4486484aca5d314580ac6b99f00ae70ca0749483f335f262a875c30468",
+    "dist/cjs/rpc-models.js": "3135c9669a2537ba4ef79970aa1f980296834d39f6952bb0cd409f230c2f9f80",
+    "dist/cjs/rpc-transport.d.ts": "533e5e72303dd89b12c481894f5795718766b4553a28bba363e5058e1e7f2621",
+    "dist/cjs/rpc-transport.js": "35e69f934dd025e5c7684f75cf27e849e0fcb6d34ba44f6aa0bb17a57ad856e5",
+    "dist/cjs/storage-internal.d.ts": "8f017296d93a3df01bfb0b74b3c294fffd71db2c6cbc13c290a679333a844ca0",
+    "dist/cjs/storage-internal.js": "0afb8ec7a5d5dd4fdad00d61cf80a27b537869474c09f9cd8558051b7b658522",
+    "dist/cjs/storage-migration.d.ts": "7495cdd80dd6411807a4ce05a46f906cde139044d7cb7bb59424d79f7d4ea9e1",
+    "dist/cjs/storage-migration.js": "13b01fd6891b25a8e7a11cc6c2153ca8a3d990508a2bae74499de2450cfe39d0",
+    "dist/cjs/storage-policy.d.ts": "f112577772f116469584f8fcd226f7f83c8cbc95e26314a4ed7626ac5a1e3f97",
+    "dist/cjs/storage-policy.js": "aff34fc1c0434abd3cbdec92877597550c66c109ba41e052e54d3a59267c7c27",
+    "dist/cjs/storage-schemas.d.ts": "62f71d2048ddcd1fb18f184f9d2bbb01dd819c9e8a52a2d5395483aab7e25bd3",
+    "dist/cjs/storage-schemas.js": "0fe14a466107caf0b3defacf05c2f3c6cf46eb907344fd842dfeae3b7165b7f7",
+    "dist/cjs/storage-snapshot.d.ts": "4e4a9b91c85863e2905568b2757a9c03a2d5d375f284498371fe01de1d939a8f",
+    "dist/cjs/storage-snapshot.js": "b631cd2533b205b133b067c8912b35662c8e8c2caa4cad43cdc50422597ad4fc",
+    "dist/cjs/storage-versioned.d.ts": "8fe18ac32ab142d6a0c06ac15005df6b2889c893af875cb4c9f9f5f26e9acdd7",
+    "dist/cjs/storage-versioned.js": "0dd2e9b86218ec7504da441a1f84a895575698ff29abea6beef6c91893b62b1e",
+    "dist/cjs/submission-journal.d.ts": "cadf81c4b15a9b8c90a190ff3a44e37eca63aecb4aaceda8389bf19dfd7c0fc3",
+    "dist/cjs/submission-journal.js": "257f5b1ae5e8f791a85ad577c2ca632d4da13f7bc4b30bf96adaf2a863a8d425",
+    "dist/cjs/transactions-independent.d.ts": "b0df39b39e05375da8f22fe7143c4ec1c6e68a2b97b87337daed143e86060def",
+    "dist/cjs/transactions-independent.js": "05120eaf021a0c172d9796e95d283b5343bc21408f03d4a73d28402afc1045f9",
+    "dist/cjs/transactions-psbt.d.ts": "183c5138731d91405b7c801d3e35fc9adac83ea194935391b28d85d8a4c5da8c",
+    "dist/cjs/transactions-psbt.js": "4f820f927e24897980d0438e0fa8ff1a808a30386919371b1ccf703b8f02f48d",
+    "dist/cjs/transactions-wire.d.ts": "fc2c8e99115fcac0e3bd1e20d7409b3d7e2e4d3110aa35e3d191d436d7d1f0d7",
+    "dist/cjs/transactions-wire.js": "758daef2f80d62e1fe00e549809545ba85792f9ae906f98df19815ef0b2f2c2b",
+    "dist/cjs/transactions.d.ts": "9448a209fa485457af4362cd80bc950e9ffcb1cd3e78247107cb139c96084d4c",
+    "dist/cjs/transactions.js": "13e4a58d35453b0ed0d504a7320956ed841cd4381eb2703617d7f14fdc1bada9",
+    "dist/cjs/utxo.d.ts": "6862c1b542e67ee7cab424b58bfda33d2400485f26ee7b7a826fa6fa877d7b18",
+    "dist/cjs/utxo.js": "eb79dbe676a3a625ca56b0159715b8d6bcc01c9b76024ffa2be9d1db02aff9f8",
+    "dist/cjs/wallet-addresses.d.ts": "aa6817246de3df883830a6118bc6ab974ce08dbcce53da160e235823b6e8468c",
+    "dist/cjs/wallet-addresses.js": "5d7f3c4d04449cc2559a95423cb446a27c88b628b129251b9e5b43de2f883381",
+    "dist/cjs/wallet-backup.d.ts": "06911f2dac4dcdb2c9e9e172b82838f1bddd475b71a1c5092e9c7a0143db9c4f",
+    "dist/cjs/wallet-backup.js": "c2d15339227b80a23173c36e7b6a3d0f58f069e571b8cb644600d1a6b2a963d9",
+    "dist/cjs/wallet-checkpoints.d.ts": "7de96e6ba5bb5cc6e99ad49f86377d17e52d9f3369b4d3c3f53a47c5d93f80b9",
+    "dist/cjs/wallet-checkpoints.js": "bbe551229ec21360a57e0d6267b3c440ce7d182a9ab08ab14706bf7c0d0368a4",
+    "dist/cjs/wallet-custody.d.ts": "1c3a45ae139638e3c45050d10e547119651ef1f9ff1edcbe7a07c9072dd19261",
+    "dist/cjs/wallet-custody.js": "1c98e55f11d29ddc11d631423bc3d512b58e1424c2db7b92d093f2d878e62881",
+    "dist/cjs/wallet-database.d.ts": "912f5fa5e7f033ae0229109cb887c32043e8b8951e19475d092c7689972072c0",
+    "dist/cjs/wallet-database.js": "e24dfa5be1f40336b818d38c9eb7328a74fd82f5fa51b4ed8c249601551c7f6d",
+    "dist/cjs/wallet-fees.d.ts": "e3ff54a2afd0d2034222911fdeab97d0938f9093f10193c5d5fbc84f71771789",
+    "dist/cjs/wallet-fees.js": "fdfdb55abda250df9acf00905aa38284f8857a578ac558bb44a738fb6c616221",
+    "dist/cjs/wallet-identity.d.ts": "eaaa98675c4a510077584c3d977d2c9609e4b9d4e4e6fa5a0d3cbf7953a814d8",
+    "dist/cjs/wallet-identity.js": "d3fae55d3fff41566e91388c64f54e9842eabeb17abfb99e49bc536667b32fe6",
+    "dist/cjs/wallet-keys.d.ts": "170e2bfc91e2efae9c070faa1c39594bcbc7e7874c4572dccbf31190874cdaaf",
+    "dist/cjs/wallet-keys.js": "96c1104701cf6ca06aeefc1ffe41fe4717dc4c4c933da1e5fc13b7160a957a5d",
+    "dist/cjs/wallet-ledger.d.ts": "ed6be7b9ff0d0403fe77e90db401dc8391d129db3c7bd8203a7eee18e6aeea5d",
+    "dist/cjs/wallet-ledger.js": "07dc86108951fb6e4f56a638116cd6be5fa1ea75dcf461e797412a9d2c2719dd",
+    "dist/cjs/wallet-portable.d.ts": "7466a6e6178846b67350c68845d88eaf3df4c47b793b8ffc30fba98b59b56e60",
+    "dist/cjs/wallet-portable.js": "f99c4de6fd211c49b825408aeb70e0a7cf84565c56beee7cb28befc6c611c535",
+    "dist/cjs/wallet-provider.d.ts": "8cdaad7791230ca24bec70e3862a2837708958117eeb8b33eba4e77e9e2f1cf1",
+    "dist/cjs/wallet-provider.js": "31140981204aea78a526e1278448db47882d9f44786dc5456cf01884ef6e62aa",
+    "dist/cjs/wallet-psbt.d.ts": "7f260dc425409f05ccd5b8e3e61454a24098501a17b5bf0a03c5af40b901cee6",
+    "dist/cjs/wallet-psbt.js": "4b06dbf5d1fce6e5682bce5477afd9c410a58996d0d21a6d27843fcf82f67179",
+    "dist/cjs/wallet-readiness.d.ts": "7b783e59d0bf40e8c3221e0152de91eb5f7c1ee7c5cdf1e1e3a1652ed1d3fafe",
+    "dist/cjs/wallet-readiness.js": "7ef2d5f1a7fb387aa38bd9bfe8d7baff5c59dc839103757067711ee1ee7086f8",
+    "dist/cjs/wallet-recovery-state.d.ts": "4e9e1e2a5d8a59c867c9bd68067c86a47d3c7e33940f3db301bb54cfebab6e3d",
+    "dist/cjs/wallet-recovery-state.js": "2714e863e171bfa8a325d8be4c93efe667c9c0ee51d7407be4e5070d55939077",
+    "dist/cjs/wallet-recovery.d.ts": "f798a1d76c16d5516bbe571944d2eb362ed8aaaef4f3b34582cfa11621a136e9",
+    "dist/cjs/wallet-recovery.js": "ab283700f945f318233661ee0179278689a329f7636ff1c79c14f0b345323b19",
+    "dist/cjs/wallet-selection.d.ts": "bb34d2c806184113d5c41ddfe59646cef1514c354e30cf93687764886ee88fec",
+    "dist/cjs/wallet-selection.js": "f1c6be9856cebf73557d7be4741739021f57f125aa9478fefdd2db23affc0044",
+    "dist/cjs/wallet-signing-store.d.ts": "743f28d7c3024f1338eb0cdcda218c5cc8bbcca4cc6c4d2bf0f2bd0448ccb88f",
+    "dist/cjs/wallet-signing-store.js": "7cafa76db58f65e6565b5dfcd1cc233a939e1692235464cd0b02c608dc7db9ee",
+    "dist/cjs/wallet-signing.d.ts": "227925153419c21ad7073c6c60ab6d41d36f639c8b2b43a5f6cd31a5bd8462cc",
+    "dist/cjs/wallet-signing.js": "aca9bf95a77bffd37443910ad5a73a4d9a5f3877908d1b8543f8d4f78aaed760",
+    "dist/cjs/wallet-state.d.ts": "28a38673bcc73f38e9f151f0d94f1a3883f954ea2d01aa1b4a729d2363f51af3",
+    "dist/cjs/wallet-state.js": "0c9dae54fd5d9c8df2554993e0ee082f79eb4c7ad8b11355683ec72f812ebe57",
+    "dist/cjs/wallet-submission.d.ts": "51df0d6f05b37a5495d2f0d38317ef25cf281c7535003e949a5a28dc66936111",
+    "dist/cjs/wallet-submission.js": "685934f816b01b3638a0096b9c12b8bb66773fa0ab4c6f9a2d8fc78dcfe545fa",
+    "dist/cjs/wallet-sync.d.ts": "2556a26cb1fb7b988b86ecb90525356621b154b834714bf70a0ee137b731c833",
+    "dist/cjs/wallet-sync.js": "623566719ba724074030a8c303215c1cc68f947794f394b40a0ef1309e2c8080",
+    "dist/esm/addresses.d.ts": "3ae9bf511eb80b0a611caab992e0d3f80fc71601855a4c2449ac0d83fac61a31",
+    "dist/esm/addresses.js": "ccb626ff75ff8724adb07117bc06634d94989a961c082bc627b7a0d01312fb84",
+    "dist/esm/amounts.d.ts": "93a8722ebe45b19264653c5cf4b4bb99b1e840fa90e5dd5121d39459f5593546",
+    "dist/esm/amounts.js": "1d69e890578f8c695cc74d7290f43ae8b4799029dc560d3d15967655b8e00a81",
+    "dist/esm/blockchain.d.ts": "e57a3d11b088286aef84d41936d39a1a5378afcd89b38852b7996139c232b403",
+    "dist/esm/blockchain.js": "ea960cf4b416f4bba9b77b86a9e7280ecfe9b4f53f30b812d73491d2ce45675e",
+    "dist/esm/canonical-json.d.ts": "970bd525b217b9ff166c3a4a600a18ceac2c9290f0796a279e71263e33c193c5",
+    "dist/esm/canonical-json.js": "ae08bffa4d5661bd94cb2ce08c5add2a9d96ad9a874290d553f6ce0be403e5a1",
+    "dist/esm/contracts.d.ts": "9558d0f697b8228d21fdec420c74dd8074c2d9824687835881506eba68cb432d",
+    "dist/esm/contracts.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "dist/esm/error-registry.d.ts": "01bf2ac96bc777b1f6fb3bd266e65d15aa30b4f0fb0ac16b650817490bc98bd1",
+    "dist/esm/error-registry.js": "2f09ea33ce2a5514a1448ba636ae44a899d297af286827cbce2fe0efc2477762",
+    "dist/esm/errors.d.ts": "8083f38005224ade8ef2617cf8e86f51296bcb5d327eb8a0c3454885c251908b",
+    "dist/esm/errors.js": "83a477f5288aac128a7cff75302c5a1ec06043b55caff19553d44422f620ea8e",
+    "dist/esm/exchange-models.d.ts": "4158de4e6e0caefe2bf00484a8cb082f86ca6e11d406fda8acaee1350a5d89ad",
+    "dist/esm/exchange-models.js": "3bd35ff014b331ae0f86a3592af2fa6a123c457840c70b0e0e8c6984c7e1a1dd",
+    "dist/esm/exchange-store.d.ts": "c9e54275ae5a18fa952a19aa113cf932797203e20fbae6ff3b5582d4a9151dc5",
+    "dist/esm/exchange-store.js": "e53acc1cbf567974da7522137ac513c00ccb59c25c22d93a95a2e6369ed96142",
+    "dist/esm/fees.d.ts": "59dd42bc58dca019a15ee2f9efbbd75b40d646f88d0496c48f0de03d57af9949",
+    "dist/esm/fees.js": "506d5338b6e27f00d7d86ff083c917d823d42e784b014cb8221460ed32a20d7e",
+    "dist/esm/index.d.ts": "76b4bef393b6020a34bcdffb64071a501e5d2a577ca6ffcba8fcc96326857af3",
+    "dist/esm/index.js": "e0267b14c233708a4cb783b6465bc57b2d89fd827a1947aad4cac053fa106f46",
+    "dist/esm/native.d.ts": "4c6711318e02c5b5a2d57c0832894f96f7c056b4322177a74c1cf55ee0bb6d58",
+    "dist/esm/native.js": "2de399e4bbc1ef9b17f3e7c8cd0adc21e9b011c6dc992dd602e1348738d69a2c",
+    "dist/esm/network.d.ts": "0fd29e4a0ec554af28c36d8f04d834893fe805a08c3dbce7d2f75531a347a31f",
+    "dist/esm/network.js": "3f247852fd50aacb558c027e3af7f2a2df7e27071500988184e89559d74cb425",
+    "dist/esm/reference.d.ts": "d51d7680b5fbf56f1ec52f129e5ee7590761d948497f9ccfd2986708152f30b3",
+    "dist/esm/reference.js": "1d9f66f18043ae3a1c68ff03b789d3e0152c87f11606fb93bbeabe1b96e4e0df",
+    "dist/esm/rpc-catalogue.d.ts": "90a7e7732938cebfa913b7dc2c9278d11ba89618c918627ef73881e58a2ff370",
+    "dist/esm/rpc-catalogue.js": "7e5056d27f25df646f4e948bb3e20c2601bb3d8f64ad0fd5bd8a9dd7ee11a427",
+    "dist/esm/rpc-client.d.ts": "0fc481ec7e2a1604ba63101b66ba7f9e1b7d5e99a021dcd26d630dc3c3cb322b",
+    "dist/esm/rpc-client.js": "3c579b93d90dbbef87a0fd312846ba5c6c944ded00d09c21549b4c6498b4dfdf",
+    "dist/esm/rpc-codec.d.ts": "2587f7f2e714fe7cd54a594af3fac0e02eae694bbc39ea0204207d97b938a175",
+    "dist/esm/rpc-codec.js": "ca1cb419579fd8e553b4e5515fd98452969c33070424007cf1231d9297f23f58",
+    "dist/esm/rpc-config.d.ts": "081b8c04d8715dc61e46acadb53513a0fd44494736ea2e7349c060964915fa22",
+    "dist/esm/rpc-config.js": "01b2adebd4ed406bebbc12518fbe6d0469ae0d0ecd0cd0e2b22953dbb8b85a4e",
+    "dist/esm/rpc-methods.d.ts": "79379c8025163cabfdde5b8e8ab8382776116ec4009727d6ed4607d857167550",
+    "dist/esm/rpc-methods.js": "964a13961bb312eccb56fe04574116b5f16ba69992a5d07e7c8c8a8a8db87424",
+    "dist/esm/rpc-models.d.ts": "24b6df4486484aca5d314580ac6b99f00ae70ca0749483f335f262a875c30468",
+    "dist/esm/rpc-models.js": "1f3b96ed0635b1133f00fcc077a1ac29833a2899a3a2ef7b2387a8c15c9cebf1",
+    "dist/esm/rpc-transport.d.ts": "533e5e72303dd89b12c481894f5795718766b4553a28bba363e5058e1e7f2621",
+    "dist/esm/rpc-transport.js": "eb539dcacefb44546e7d1a0c7233cc2708449572e667d149a13ca0e765154590",
+    "dist/esm/storage-internal.d.ts": "8f017296d93a3df01bfb0b74b3c294fffd71db2c6cbc13c290a679333a844ca0",
+    "dist/esm/storage-internal.js": "7de76b3a9fb3c4a82b7f89fdb6521a02e73dc88069196e2a4666513935f46758",
+    "dist/esm/storage-migration.d.ts": "7495cdd80dd6411807a4ce05a46f906cde139044d7cb7bb59424d79f7d4ea9e1",
+    "dist/esm/storage-migration.js": "cb81707c57b01c8dbb890febbea04b8a1f31b1fbcb770adc90d460aebc608ce4",
+    "dist/esm/storage-policy.d.ts": "f112577772f116469584f8fcd226f7f83c8cbc95e26314a4ed7626ac5a1e3f97",
+    "dist/esm/storage-policy.js": "c151baf958458297277ecaeb19034de8f0e871d3498ecb24384e78c32a980e57",
+    "dist/esm/storage-schemas.d.ts": "62f71d2048ddcd1fb18f184f9d2bbb01dd819c9e8a52a2d5395483aab7e25bd3",
+    "dist/esm/storage-schemas.js": "5c603aefaa2d2a00113ab7ca6480647fcaf4ed54316b3269d3e4f163bf23b940",
+    "dist/esm/storage-snapshot.d.ts": "4e4a9b91c85863e2905568b2757a9c03a2d5d375f284498371fe01de1d939a8f",
+    "dist/esm/storage-snapshot.js": "9c9c55f17f8164a06012447d7aaac63a49a681dcc036477247b99c8a5d9ab40f",
+    "dist/esm/storage-versioned.d.ts": "8fe18ac32ab142d6a0c06ac15005df6b2889c893af875cb4c9f9f5f26e9acdd7",
+    "dist/esm/storage-versioned.js": "c558ff457707116e125cf2d1d3a7bf1e3c98c2d0e0340afa3cd604014d2ae2ac",
+    "dist/esm/submission-journal.d.ts": "cadf81c4b15a9b8c90a190ff3a44e37eca63aecb4aaceda8389bf19dfd7c0fc3",
+    "dist/esm/submission-journal.js": "8612b56b8308a070316094ed74ca49ad3a52b2154fe5741cf3f4f02f2df76e4e",
+    "dist/esm/transactions-independent.d.ts": "b0df39b39e05375da8f22fe7143c4ec1c6e68a2b97b87337daed143e86060def",
+    "dist/esm/transactions-independent.js": "ae110a9f2d6c699d8ab1d6493a5d88377861f47239dfc6bfc2e6b8bd9e84e796",
+    "dist/esm/transactions-psbt.d.ts": "183c5138731d91405b7c801d3e35fc9adac83ea194935391b28d85d8a4c5da8c",
+    "dist/esm/transactions-psbt.js": "048e064dcd32f46010eaad123eaaf5a5140d193dbe299ea21d2023d814ddecbf",
+    "dist/esm/transactions-wire.d.ts": "fc2c8e99115fcac0e3bd1e20d7409b3d7e2e4d3110aa35e3d191d436d7d1f0d7",
+    "dist/esm/transactions-wire.js": "fb26c41903a9bb98b4f04965b01cacacf3f4f721d1eb71197ce854f32a0a7ef9",
+    "dist/esm/transactions.d.ts": "9448a209fa485457af4362cd80bc950e9ffcb1cd3e78247107cb139c96084d4c",
+    "dist/esm/transactions.js": "b781836ab7339a4926876f79420c126fd42135facd622de16cd611324149a4a2",
+    "dist/esm/utxo.d.ts": "6862c1b542e67ee7cab424b58bfda33d2400485f26ee7b7a826fa6fa877d7b18",
+    "dist/esm/utxo.js": "164657fd693f507e86b13edccd78fcc1cddfb91f08d3f909a1b2a2fb9beb33b4",
+    "dist/esm/wallet-addresses.d.ts": "aa6817246de3df883830a6118bc6ab974ce08dbcce53da160e235823b6e8468c",
+    "dist/esm/wallet-addresses.js": "60cc1b7714b91bd229c64fee6e6eb6415bbf7d0be2c1dff77f7f02a92a3af4f1",
+    "dist/esm/wallet-backup.d.ts": "06911f2dac4dcdb2c9e9e172b82838f1bddd475b71a1c5092e9c7a0143db9c4f",
+    "dist/esm/wallet-backup.js": "15aeaaa8c560eefe46436becff362e77df2dde7fe68bba2f54f607107b79cd1c",
+    "dist/esm/wallet-checkpoints.d.ts": "7de96e6ba5bb5cc6e99ad49f86377d17e52d9f3369b4d3c3f53a47c5d93f80b9",
+    "dist/esm/wallet-checkpoints.js": "a8bca21e58fc6ca92650d5403870b3232176e78bc24d43b2145bb4d5a9820bd3",
+    "dist/esm/wallet-custody.d.ts": "1c3a45ae139638e3c45050d10e547119651ef1f9ff1edcbe7a07c9072dd19261",
+    "dist/esm/wallet-custody.js": "51f73c95f1dfd91c77dc1e0b5c47b9404e7d6682425cfee7c22fc0eb0858978b",
+    "dist/esm/wallet-database.d.ts": "912f5fa5e7f033ae0229109cb887c32043e8b8951e19475d092c7689972072c0",
+    "dist/esm/wallet-database.js": "737478738ddb5fc8d3f75211941ec8b0445960a57943ed8560919190a83d3aab",
+    "dist/esm/wallet-fees.d.ts": "e3ff54a2afd0d2034222911fdeab97d0938f9093f10193c5d5fbc84f71771789",
+    "dist/esm/wallet-fees.js": "43d5b061a06b82c8fe68bda943f7b126313bc40842d97ce99307ffff0d89cb98",
+    "dist/esm/wallet-identity.d.ts": "eaaa98675c4a510077584c3d977d2c9609e4b9d4e4e6fa5a0d3cbf7953a814d8",
+    "dist/esm/wallet-identity.js": "cacb9b33c0acbd3b6fd5d4544adfa6a26f4f3486e79ca3b27eb18949f0d04986",
+    "dist/esm/wallet-keys.d.ts": "170e2bfc91e2efae9c070faa1c39594bcbc7e7874c4572dccbf31190874cdaaf",
+    "dist/esm/wallet-keys.js": "c8725262ef1d72adf50b62944bbbe940a21dbfc29eb54f9408081e60c50fb508",
+    "dist/esm/wallet-ledger.d.ts": "ed6be7b9ff0d0403fe77e90db401dc8391d129db3c7bd8203a7eee18e6aeea5d",
+    "dist/esm/wallet-ledger.js": "1ec9f1063f78f54e3d60ce7bfb27256e73042dd7c2ce91b8fb5613b964fbd81e",
+    "dist/esm/wallet-portable.d.ts": "7466a6e6178846b67350c68845d88eaf3df4c47b793b8ffc30fba98b59b56e60",
+    "dist/esm/wallet-portable.js": "c6800d1adad2ae4775603ee6d24835c29df5d72e560af5dac5eab9759ba22706",
+    "dist/esm/wallet-provider.d.ts": "8cdaad7791230ca24bec70e3862a2837708958117eeb8b33eba4e77e9e2f1cf1",
+    "dist/esm/wallet-provider.js": "01f9ea86e57d8f9c01994c74fef28eb6cf13840e4b0e776a96a37e36a22bba2e",
+    "dist/esm/wallet-psbt.d.ts": "7f260dc425409f05ccd5b8e3e61454a24098501a17b5bf0a03c5af40b901cee6",
+    "dist/esm/wallet-psbt.js": "dd44076e8bb6fb39e38fcd63821dcb0668e86b95a1139fc3add2b7ae4b3df86d",
+    "dist/esm/wallet-readiness.d.ts": "7b783e59d0bf40e8c3221e0152de91eb5f7c1ee7c5cdf1e1e3a1652ed1d3fafe",
+    "dist/esm/wallet-readiness.js": "c2c5c5eae888a677d134f78445e50cd9ec092f9175ec2f0ae68251f59063626c",
+    "dist/esm/wallet-recovery-state.d.ts": "4e9e1e2a5d8a59c867c9bd68067c86a47d3c7e33940f3db301bb54cfebab6e3d",
+    "dist/esm/wallet-recovery-state.js": "ddd78bb09728e21b8272948bfa9b009997e4e83811b7f7512739f0d212950b47",
+    "dist/esm/wallet-recovery.d.ts": "f798a1d76c16d5516bbe571944d2eb362ed8aaaef4f3b34582cfa11621a136e9",
+    "dist/esm/wallet-recovery.js": "a2a53c66e8475475e727e05ae3c25c2a1c1c982cb3bc67ef69dc6bb857b92e88",
+    "dist/esm/wallet-selection.d.ts": "bb34d2c806184113d5c41ddfe59646cef1514c354e30cf93687764886ee88fec",
+    "dist/esm/wallet-selection.js": "231c7cb0f2bbb0ab5ecc569adb5c9a8307ff8f7e1160a10066dc3822ebccad29",
+    "dist/esm/wallet-signing-store.d.ts": "743f28d7c3024f1338eb0cdcda218c5cc8bbcca4cc6c4d2bf0f2bd0448ccb88f",
+    "dist/esm/wallet-signing-store.js": "c46fac2e8398dabe7c0051626fc55e291b019da4060ba5ac98d8c64709140782",
+    "dist/esm/wallet-signing.d.ts": "227925153419c21ad7073c6c60ab6d41d36f639c8b2b43a5f6cd31a5bd8462cc",
+    "dist/esm/wallet-signing.js": "910c5499265b9f1a81645234e90346dede23d76082772a855f4cf81dc3377446",
+    "dist/esm/wallet-state.d.ts": "28a38673bcc73f38e9f151f0d94f1a3883f954ea2d01aa1b4a729d2363f51af3",
+    "dist/esm/wallet-state.js": "37136cb1fa0ebf6e6433cd3273a494c4b42a51fdf21ff3445b2cb435e7ee794d",
+    "dist/esm/wallet-submission.d.ts": "51df0d6f05b37a5495d2f0d38317ef25cf281c7535003e949a5a28dc66936111",
+    "dist/esm/wallet-submission.js": "161ef0e44512c6c676e76a9c9b6f92045290e47d6e8e3b13d4fe932238a47bf1",
+    "dist/esm/wallet-sync.d.ts": "2556a26cb1fb7b988b86ecb90525356621b154b834714bf70a0ee137b731c833",
+    "dist/esm/wallet-sync.js": "674f4c4da344f4f3d14dd80fb866b3ed1b50b2533c60ccfc58d1941471fc6e5c",
+    "dist/native/mercatura.node": "02ee6c94a15a111a50e1f5738d7b3ca6dd1029e67c8885dd9871e8195d8cb5e8",
+    "package.json": "9a3675e80ceb15b4bc1cb8c1c40e80020d1967b8425d9b7172089746a8b82803"
+  },
+  "unchanged_prior_qualified_files": [
+    "BECH32_LICENSE.txt",
+    "LICENSE",
+    "NODE_API_LICENSE.txt",
+    "dist/cjs/addresses.d.ts",
+    "dist/cjs/addresses.js",
+    "dist/cjs/amounts.d.ts",
+    "dist/cjs/amounts.js",
+    "dist/cjs/blockchain.d.ts",
+    "dist/cjs/blockchain.js",
+    "dist/cjs/canonical-json.d.ts",
+    "dist/cjs/canonical-json.js",
+    "dist/cjs/contracts.d.ts",
+    "dist/cjs/contracts.js",
+    "dist/cjs/error-registry.d.ts",
+    "dist/cjs/error-registry.js",
+    "dist/cjs/errors.d.ts",
+    "dist/cjs/errors.js",
+    "dist/cjs/exchange-models.d.ts",
+    "dist/cjs/exchange-models.js",
+    "dist/cjs/exchange-store.d.ts",
+    "dist/cjs/exchange-store.js",
+    "dist/cjs/network.d.ts",
+    "dist/cjs/network.js",
+    "dist/cjs/package.json",
+    "dist/cjs/reference.d.ts",
+    "dist/cjs/reference.js",
+    "dist/cjs/rpc-catalogue.d.ts",
+    "dist/cjs/rpc-catalogue.js",
+    "dist/cjs/rpc-client.d.ts",
+    "dist/cjs/rpc-client.js",
+    "dist/cjs/rpc-codec.d.ts",
+    "dist/cjs/rpc-codec.js",
+    "dist/cjs/rpc-config.d.ts",
+    "dist/cjs/rpc-config.js",
+    "dist/cjs/rpc-methods.d.ts",
+    "dist/cjs/rpc-methods.js",
+    "dist/cjs/rpc-models.d.ts",
+    "dist/cjs/rpc-models.js",
+    "dist/cjs/rpc-transport.d.ts",
+    "dist/cjs/rpc-transport.js",
+    "dist/cjs/storage-internal.d.ts",
+    "dist/cjs/storage-internal.js",
+    "dist/cjs/storage-migration.d.ts",
+    "dist/cjs/storage-migration.js",
+    "dist/cjs/storage-policy.d.ts",
+    "dist/cjs/storage-policy.js",
+    "dist/cjs/storage-schemas.d.ts",
+    "dist/cjs/storage-schemas.js",
+    "dist/cjs/storage-versioned.d.ts",
+    "dist/cjs/storage-versioned.js",
+    "dist/cjs/transactions-wire.d.ts",
+    "dist/cjs/transactions-wire.js",
+    "dist/cjs/utxo.d.ts",
+    "dist/cjs/utxo.js",
+    "dist/cjs/wallet-identity.d.ts",
+    "dist/cjs/wallet-identity.js",
+    "dist/cjs/wallet-readiness.d.ts",
+    "dist/cjs/wallet-readiness.js",
+    "dist/esm/addresses.d.ts",
+    "dist/esm/addresses.js",
+    "dist/esm/amounts.d.ts",
+    "dist/esm/amounts.js",
+    "dist/esm/blockchain.d.ts",
+    "dist/esm/blockchain.js",
+    "dist/esm/canonical-json.d.ts",
+    "dist/esm/canonical-json.js",
+    "dist/esm/contracts.d.ts",
+    "dist/esm/contracts.js",
+    "dist/esm/error-registry.d.ts",
+    "dist/esm/error-registry.js",
+    "dist/esm/errors.d.ts",
+    "dist/esm/errors.js",
+    "dist/esm/exchange-models.d.ts",
+    "dist/esm/exchange-models.js",
+    "dist/esm/exchange-store.d.ts",
+    "dist/esm/exchange-store.js",
+    "dist/esm/network.d.ts",
+    "dist/esm/network.js",
+    "dist/esm/reference.d.ts",
+    "dist/esm/reference.js",
+    "dist/esm/rpc-catalogue.d.ts",
+    "dist/esm/rpc-catalogue.js",
+    "dist/esm/rpc-client.d.ts",
+    "dist/esm/rpc-client.js",
+    "dist/esm/rpc-codec.d.ts",
+    "dist/esm/rpc-codec.js",
+    "dist/esm/rpc-config.d.ts",
+    "dist/esm/rpc-config.js",
+    "dist/esm/rpc-methods.d.ts",
+    "dist/esm/rpc-methods.js",
+    "dist/esm/rpc-models.d.ts",
+    "dist/esm/rpc-models.js",
+    "dist/esm/rpc-transport.d.ts",
+    "dist/esm/rpc-transport.js",
+    "dist/esm/storage-internal.d.ts",
+    "dist/esm/storage-internal.js",
+    "dist/esm/storage-migration.d.ts",
+    "dist/esm/storage-migration.js",
+    "dist/esm/storage-policy.d.ts",
+    "dist/esm/storage-policy.js",
+    "dist/esm/storage-schemas.d.ts",
+    "dist/esm/storage-schemas.js",
+    "dist/esm/storage-versioned.d.ts",
+    "dist/esm/storage-versioned.js",
+    "dist/esm/transactions-wire.d.ts",
+    "dist/esm/transactions-wire.js",
+    "dist/esm/utxo.d.ts",
+    "dist/esm/utxo.js",
+    "dist/esm/wallet-identity.d.ts",
+    "dist/esm/wallet-identity.js",
+    "dist/esm/wallet-readiness.d.ts",
+    "dist/esm/wallet-readiness.js",
+    "dist/native/mercatura.node",
+    "package.json"
+  ],
+  "unchanged_prior_count": 114,
+  "prior_evidence": "SDK9_8_PACKAGE_QUALIFICATION.json",
+  "source_entrypoints": [
+    {
+      "name": "Address",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "AddressManager",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "Amount",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ApplicationCredentials",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ApprovedConstruction",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "AuthenticationError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "Availability",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "BackupPolicy",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "Balance",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "BlockCursor",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "BlockData",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "BlockHashRequest",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "BlockHeader",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "BlockHeaderRequest",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "BlockchainClient",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "CURRENT_TRANSACTION_VERSION",
+      "runtime": true,
+      "type": "number"
+    },
+    {
+      "name": "Capability",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "ChainInfo",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ChainObservation",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "CompatibilityError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ConfirmationObservation",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ConnectionState",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "CookieCredentials",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "CoreBlockchainProvider",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "CoreRPCError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "Credentials",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "CryptographyError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "DEFAULT_DUST_RATE",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "DecodedBlock",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "DecodedOutput",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "EmissionInfo",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "EncryptedWallet",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "Endpoint",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "EnvironmentCredentials",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ErrorCode",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "ExactDecimal",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ExchangeFeeQuote",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ExchangeIdentity",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ExchangeOperationClaim",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ExecutionClass",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "ExecutionState",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "FeeLimits",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "FeeManager",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "FeeMeasurement",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "FeeQuote",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "FeeRate",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "FeeSize",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "FinancialSafetyError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "FundedTransaction",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "FundingPreview",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "HTTPError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "HTTPTransport",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "HistoricalAvailability",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "InputReservation",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "InternalError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "JSONRPCCodec",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "JournalStoragePolicy",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "KeyManager",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "MAX_MONEY",
+      "runtime": true,
+      "type": "bigint"
+    },
+    {
+      "name": "MAX_PSBT_BYTES",
+      "runtime": true,
+      "type": "number"
+    },
+    {
+      "name": "MAX_RAW_BYTES",
+      "runtime": true,
+      "type": "number"
+    },
+    {
+      "name": "METHODS",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "MISSING",
+      "runtime": true,
+      "type": "symbol"
+    },
+    {
+      "name": "MasterSeed",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "MercaturaError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "NativeLibrary",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "NetworkInfo",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "NetworkParameters",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "Operation",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "OutPoint",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "OutputObservation",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "PINNED_CORE_COMMIT",
+      "runtime": true,
+      "type": "string"
+    },
+    {
+      "name": "PINNED_CORE_VERSION",
+      "runtime": true,
+      "type": "string"
+    },
+    {
+      "name": "PROTOCOL",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "PROTOCOL_VERSION",
+      "runtime": true,
+      "type": "number"
+    },
+    {
+      "name": "PSBTApproval",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "PSBTResult",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "PSBT_PUBLIC_KEY",
+      "runtime": true,
+      "type": "string"
+    },
+    {
+      "name": "PSBT_SIGNATURE",
+      "runtime": true,
+      "type": "string"
+    },
+    {
+      "name": "ProtocolError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ProviderPolicy",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ProviderStatus",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "PublicKey",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "PublicKeyRecord",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "REGISTRY",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "RPCClient",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "RPCDomain",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "RPCRequest",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "RecoveryError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ResourceError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "SDK_VERSION",
+      "runtime": true,
+      "type": "string"
+    },
+    {
+      "name": "SQLiteExchangeStore",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "STANDARD_CONTEXT",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "ScriptPubKey",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "SecretKey",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "SecurityError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "SelectionPlan",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "SelectionPolicy",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "SignedAmount",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "SignedPayment",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "SigningResult",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "SpentOutput",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "StandardPSBT",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "StandardWalletSigner",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "StaticCredentials",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "StoragePolicy",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "StoredOperation",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "StoredOutput",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "SubmissionJournal",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "SyncPolicy",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "Transaction",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "TransactionClient",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "TransactionID",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "TransactionInput",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "TransactionOutput",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "TransactionResources",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "TransactionState",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "TransactionStatus",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "TransportError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "TxOutRequest",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "TypedCall",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "TypedRPC",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "UTXOClient",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "UTXOInfo",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "UTXOObservation",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "UTXOState",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "UnsignedStandardTransaction",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "ValidationError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletAddress",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletCoinSelector",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletDatabase",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletError",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletFeePlanner",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletIdentity",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletInfo",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletKey",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletKind",
+      "runtime": true,
+      "type": "object"
+    },
+    {
+      "name": "WalletPSBT",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletReadiness",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletRecovery",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletSession",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletSigningStore",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletStateStore",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletStoragePolicy",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletSubmitter",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletSynchronizer",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletTransaction",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletUTXO",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WalletUTXOCandidates",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WireReader",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "WitnessTransactionID",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "authorizationCost",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "authorizationWitnessSize",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "backupFreshness",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "checkedTotal",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "coinbaseMature",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "compact",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "compareFeeOutcomes",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "constructStandard",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "createBackup",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "custodyContext",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "decodeTransaction",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "dustThreshold",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "exportPrivateRecord",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "exportSeedRecord",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "fieldValue",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "fundStandard",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "hashIdentifier",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "hexBytes",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "historicalTotal",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "measureAuthorization",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "networkParameters",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "observationState",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "orderedUnsigned",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "preparePSBT",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "recognizeAddress",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "restoreBackup",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "restorePortable",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "rpcUnits",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "serializeTransaction",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "standardAuthDigest",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "standardContext",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "transactionBalance",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "transactionDigest",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "uint",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "validatePSBT",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "vector",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "verifyOrderedOutputs",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "verifyPSBTSignatures",
+      "runtime": true,
+      "type": "function"
+    },
+    {
+      "name": "verifySignedFees",
+      "runtime": true,
+      "type": "function"
+    }
+  ],
+  "declaration_sha256": {
+    "dist/cjs/addresses.d.ts": "3ae9bf511eb80b0a611caab992e0d3f80fc71601855a4c2449ac0d83fac61a31",
+    "dist/cjs/amounts.d.ts": "93a8722ebe45b19264653c5cf4b4bb99b1e840fa90e5dd5121d39459f5593546",
+    "dist/cjs/blockchain.d.ts": "e57a3d11b088286aef84d41936d39a1a5378afcd89b38852b7996139c232b403",
+    "dist/cjs/canonical-json.d.ts": "970bd525b217b9ff166c3a4a600a18ceac2c9290f0796a279e71263e33c193c5",
+    "dist/cjs/contracts.d.ts": "9558d0f697b8228d21fdec420c74dd8074c2d9824687835881506eba68cb432d",
+    "dist/cjs/error-registry.d.ts": "01bf2ac96bc777b1f6fb3bd266e65d15aa30b4f0fb0ac16b650817490bc98bd1",
+    "dist/cjs/errors.d.ts": "8083f38005224ade8ef2617cf8e86f51296bcb5d327eb8a0c3454885c251908b",
+    "dist/cjs/exchange-models.d.ts": "4158de4e6e0caefe2bf00484a8cb082f86ca6e11d406fda8acaee1350a5d89ad",
+    "dist/cjs/exchange-store.d.ts": "c9e54275ae5a18fa952a19aa113cf932797203e20fbae6ff3b5582d4a9151dc5",
+    "dist/cjs/fees.d.ts": "59dd42bc58dca019a15ee2f9efbbd75b40d646f88d0496c48f0de03d57af9949",
+    "dist/cjs/index.d.ts": "76b4bef393b6020a34bcdffb64071a501e5d2a577ca6ffcba8fcc96326857af3",
+    "dist/cjs/native.d.ts": "4c6711318e02c5b5a2d57c0832894f96f7c056b4322177a74c1cf55ee0bb6d58",
+    "dist/cjs/network.d.ts": "0fd29e4a0ec554af28c36d8f04d834893fe805a08c3dbce7d2f75531a347a31f",
+    "dist/cjs/reference.d.ts": "d51d7680b5fbf56f1ec52f129e5ee7590761d948497f9ccfd2986708152f30b3",
+    "dist/cjs/rpc-catalogue.d.ts": "90a7e7732938cebfa913b7dc2c9278d11ba89618c918627ef73881e58a2ff370",
+    "dist/cjs/rpc-client.d.ts": "0fc481ec7e2a1604ba63101b66ba7f9e1b7d5e99a021dcd26d630dc3c3cb322b",
+    "dist/cjs/rpc-codec.d.ts": "2587f7f2e714fe7cd54a594af3fac0e02eae694bbc39ea0204207d97b938a175",
+    "dist/cjs/rpc-config.d.ts": "081b8c04d8715dc61e46acadb53513a0fd44494736ea2e7349c060964915fa22",
+    "dist/cjs/rpc-methods.d.ts": "79379c8025163cabfdde5b8e8ab8382776116ec4009727d6ed4607d857167550",
+    "dist/cjs/rpc-models.d.ts": "24b6df4486484aca5d314580ac6b99f00ae70ca0749483f335f262a875c30468",
+    "dist/cjs/rpc-transport.d.ts": "533e5e72303dd89b12c481894f5795718766b4553a28bba363e5058e1e7f2621",
+    "dist/cjs/storage-internal.d.ts": "8f017296d93a3df01bfb0b74b3c294fffd71db2c6cbc13c290a679333a844ca0",
+    "dist/cjs/storage-migration.d.ts": "7495cdd80dd6411807a4ce05a46f906cde139044d7cb7bb59424d79f7d4ea9e1",
+    "dist/cjs/storage-policy.d.ts": "f112577772f116469584f8fcd226f7f83c8cbc95e26314a4ed7626ac5a1e3f97",
+    "dist/cjs/storage-schemas.d.ts": "62f71d2048ddcd1fb18f184f9d2bbb01dd819c9e8a52a2d5395483aab7e25bd3",
+    "dist/cjs/storage-snapshot.d.ts": "4e4a9b91c85863e2905568b2757a9c03a2d5d375f284498371fe01de1d939a8f",
+    "dist/cjs/storage-versioned.d.ts": "8fe18ac32ab142d6a0c06ac15005df6b2889c893af875cb4c9f9f5f26e9acdd7",
+    "dist/cjs/submission-journal.d.ts": "cadf81c4b15a9b8c90a190ff3a44e37eca63aecb4aaceda8389bf19dfd7c0fc3",
+    "dist/cjs/transactions-independent.d.ts": "b0df39b39e05375da8f22fe7143c4ec1c6e68a2b97b87337daed143e86060def",
+    "dist/cjs/transactions-psbt.d.ts": "183c5138731d91405b7c801d3e35fc9adac83ea194935391b28d85d8a4c5da8c",
+    "dist/cjs/transactions-wire.d.ts": "fc2c8e99115fcac0e3bd1e20d7409b3d7e2e4d3110aa35e3d191d436d7d1f0d7",
+    "dist/cjs/transactions.d.ts": "9448a209fa485457af4362cd80bc950e9ffcb1cd3e78247107cb139c96084d4c",
+    "dist/cjs/utxo.d.ts": "6862c1b542e67ee7cab424b58bfda33d2400485f26ee7b7a826fa6fa877d7b18",
+    "dist/cjs/wallet-addresses.d.ts": "aa6817246de3df883830a6118bc6ab974ce08dbcce53da160e235823b6e8468c",
+    "dist/cjs/wallet-backup.d.ts": "06911f2dac4dcdb2c9e9e172b82838f1bddd475b71a1c5092e9c7a0143db9c4f",
+    "dist/cjs/wallet-checkpoints.d.ts": "7de96e6ba5bb5cc6e99ad49f86377d17e52d9f3369b4d3c3f53a47c5d93f80b9",
+    "dist/cjs/wallet-custody.d.ts": "1c3a45ae139638e3c45050d10e547119651ef1f9ff1edcbe7a07c9072dd19261",
+    "dist/cjs/wallet-database.d.ts": "912f5fa5e7f033ae0229109cb887c32043e8b8951e19475d092c7689972072c0",
+    "dist/cjs/wallet-fees.d.ts": "e3ff54a2afd0d2034222911fdeab97d0938f9093f10193c5d5fbc84f71771789",
+    "dist/cjs/wallet-identity.d.ts": "eaaa98675c4a510077584c3d977d2c9609e4b9d4e4e6fa5a0d3cbf7953a814d8",
+    "dist/cjs/wallet-keys.d.ts": "170e2bfc91e2efae9c070faa1c39594bcbc7e7874c4572dccbf31190874cdaaf",
+    "dist/cjs/wallet-ledger.d.ts": "ed6be7b9ff0d0403fe77e90db401dc8391d129db3c7bd8203a7eee18e6aeea5d",
+    "dist/cjs/wallet-portable.d.ts": "7466a6e6178846b67350c68845d88eaf3df4c47b793b8ffc30fba98b59b56e60",
+    "dist/cjs/wallet-provider.d.ts": "8cdaad7791230ca24bec70e3862a2837708958117eeb8b33eba4e77e9e2f1cf1",
+    "dist/cjs/wallet-psbt.d.ts": "7f260dc425409f05ccd5b8e3e61454a24098501a17b5bf0a03c5af40b901cee6",
+    "dist/cjs/wallet-readiness.d.ts": "7b783e59d0bf40e8c3221e0152de91eb5f7c1ee7c5cdf1e1e3a1652ed1d3fafe",
+    "dist/cjs/wallet-recovery-state.d.ts": "4e9e1e2a5d8a59c867c9bd68067c86a47d3c7e33940f3db301bb54cfebab6e3d",
+    "dist/cjs/wallet-recovery.d.ts": "f798a1d76c16d5516bbe571944d2eb362ed8aaaef4f3b34582cfa11621a136e9",
+    "dist/cjs/wallet-selection.d.ts": "bb34d2c806184113d5c41ddfe59646cef1514c354e30cf93687764886ee88fec",
+    "dist/cjs/wallet-signing-store.d.ts": "743f28d7c3024f1338eb0cdcda218c5cc8bbcca4cc6c4d2bf0f2bd0448ccb88f",
+    "dist/cjs/wallet-signing.d.ts": "227925153419c21ad7073c6c60ab6d41d36f639c8b2b43a5f6cd31a5bd8462cc",
+    "dist/cjs/wallet-state.d.ts": "28a38673bcc73f38e9f151f0d94f1a3883f954ea2d01aa1b4a729d2363f51af3",
+    "dist/cjs/wallet-submission.d.ts": "51df0d6f05b37a5495d2f0d38317ef25cf281c7535003e949a5a28dc66936111",
+    "dist/cjs/wallet-sync.d.ts": "2556a26cb1fb7b988b86ecb90525356621b154b834714bf70a0ee137b731c833",
+    "dist/esm/addresses.d.ts": "3ae9bf511eb80b0a611caab992e0d3f80fc71601855a4c2449ac0d83fac61a31",
+    "dist/esm/amounts.d.ts": "93a8722ebe45b19264653c5cf4b4bb99b1e840fa90e5dd5121d39459f5593546",
+    "dist/esm/blockchain.d.ts": "e57a3d11b088286aef84d41936d39a1a5378afcd89b38852b7996139c232b403",
+    "dist/esm/canonical-json.d.ts": "970bd525b217b9ff166c3a4a600a18ceac2c9290f0796a279e71263e33c193c5",
+    "dist/esm/contracts.d.ts": "9558d0f697b8228d21fdec420c74dd8074c2d9824687835881506eba68cb432d",
+    "dist/esm/error-registry.d.ts": "01bf2ac96bc777b1f6fb3bd266e65d15aa30b4f0fb0ac16b650817490bc98bd1",
+    "dist/esm/errors.d.ts": "8083f38005224ade8ef2617cf8e86f51296bcb5d327eb8a0c3454885c251908b",
+    "dist/esm/exchange-models.d.ts": "4158de4e6e0caefe2bf00484a8cb082f86ca6e11d406fda8acaee1350a5d89ad",
+    "dist/esm/exchange-store.d.ts": "c9e54275ae5a18fa952a19aa113cf932797203e20fbae6ff3b5582d4a9151dc5",
+    "dist/esm/fees.d.ts": "59dd42bc58dca019a15ee2f9efbbd75b40d646f88d0496c48f0de03d57af9949",
+    "dist/esm/index.d.ts": "76b4bef393b6020a34bcdffb64071a501e5d2a577ca6ffcba8fcc96326857af3",
+    "dist/esm/native.d.ts": "4c6711318e02c5b5a2d57c0832894f96f7c056b4322177a74c1cf55ee0bb6d58",
+    "dist/esm/network.d.ts": "0fd29e4a0ec554af28c36d8f04d834893fe805a08c3dbce7d2f75531a347a31f",
+    "dist/esm/reference.d.ts": "d51d7680b5fbf56f1ec52f129e5ee7590761d948497f9ccfd2986708152f30b3",
+    "dist/esm/rpc-catalogue.d.ts": "90a7e7732938cebfa913b7dc2c9278d11ba89618c918627ef73881e58a2ff370",
+    "dist/esm/rpc-client.d.ts": "0fc481ec7e2a1604ba63101b66ba7f9e1b7d5e99a021dcd26d630dc3c3cb322b",
+    "dist/esm/rpc-codec.d.ts": "2587f7f2e714fe7cd54a594af3fac0e02eae694bbc39ea0204207d97b938a175",
+    "dist/esm/rpc-config.d.ts": "081b8c04d8715dc61e46acadb53513a0fd44494736ea2e7349c060964915fa22",
+    "dist/esm/rpc-methods.d.ts": "79379c8025163cabfdde5b8e8ab8382776116ec4009727d6ed4607d857167550",
+    "dist/esm/rpc-models.d.ts": "24b6df4486484aca5d314580ac6b99f00ae70ca0749483f335f262a875c30468",
+    "dist/esm/rpc-transport.d.ts": "533e5e72303dd89b12c481894f5795718766b4553a28bba363e5058e1e7f2621",
+    "dist/esm/storage-internal.d.ts": "8f017296d93a3df01bfb0b74b3c294fffd71db2c6cbc13c290a679333a844ca0",
+    "dist/esm/storage-migration.d.ts": "7495cdd80dd6411807a4ce05a46f906cde139044d7cb7bb59424d79f7d4ea9e1",
+    "dist/esm/storage-policy.d.ts": "f112577772f116469584f8fcd226f7f83c8cbc95e26314a4ed7626ac5a1e3f97",
+    "dist/esm/storage-schemas.d.ts": "62f71d2048ddcd1fb18f184f9d2bbb01dd819c9e8a52a2d5395483aab7e25bd3",
+    "dist/esm/storage-snapshot.d.ts": "4e4a9b91c85863e2905568b2757a9c03a2d5d375f284498371fe01de1d939a8f",
+    "dist/esm/storage-versioned.d.ts": "8fe18ac32ab142d6a0c06ac15005df6b2889c893af875cb4c9f9f5f26e9acdd7",
+    "dist/esm/submission-journal.d.ts": "cadf81c4b15a9b8c90a190ff3a44e37eca63aecb4aaceda8389bf19dfd7c0fc3",
+    "dist/esm/transactions-independent.d.ts": "b0df39b39e05375da8f22fe7143c4ec1c6e68a2b97b87337daed143e86060def",
+    "dist/esm/transactions-psbt.d.ts": "183c5138731d91405b7c801d3e35fc9adac83ea194935391b28d85d8a4c5da8c",
+    "dist/esm/transactions-wire.d.ts": "fc2c8e99115fcac0e3bd1e20d7409b3d7e2e4d3110aa35e3d191d436d7d1f0d7",
+    "dist/esm/transactions.d.ts": "9448a209fa485457af4362cd80bc950e9ffcb1cd3e78247107cb139c96084d4c",
+    "dist/esm/utxo.d.ts": "6862c1b542e67ee7cab424b58bfda33d2400485f26ee7b7a826fa6fa877d7b18",
+    "dist/esm/wallet-addresses.d.ts": "aa6817246de3df883830a6118bc6ab974ce08dbcce53da160e235823b6e8468c",
+    "dist/esm/wallet-backup.d.ts": "06911f2dac4dcdb2c9e9e172b82838f1bddd475b71a1c5092e9c7a0143db9c4f",
+    "dist/esm/wallet-checkpoints.d.ts": "7de96e6ba5bb5cc6e99ad49f86377d17e52d9f3369b4d3c3f53a47c5d93f80b9",
+    "dist/esm/wallet-custody.d.ts": "1c3a45ae139638e3c45050d10e547119651ef1f9ff1edcbe7a07c9072dd19261",
+    "dist/esm/wallet-database.d.ts": "912f5fa5e7f033ae0229109cb887c32043e8b8951e19475d092c7689972072c0",
+    "dist/esm/wallet-fees.d.ts": "e3ff54a2afd0d2034222911fdeab97d0938f9093f10193c5d5fbc84f71771789",
+    "dist/esm/wallet-identity.d.ts": "eaaa98675c4a510077584c3d977d2c9609e4b9d4e4e6fa5a0d3cbf7953a814d8",
+    "dist/esm/wallet-keys.d.ts": "170e2bfc91e2efae9c070faa1c39594bcbc7e7874c4572dccbf31190874cdaaf",
+    "dist/esm/wallet-ledger.d.ts": "ed6be7b9ff0d0403fe77e90db401dc8391d129db3c7bd8203a7eee18e6aeea5d",
+    "dist/esm/wallet-portable.d.ts": "7466a6e6178846b67350c68845d88eaf3df4c47b793b8ffc30fba98b59b56e60",
+    "dist/esm/wallet-provider.d.ts": "8cdaad7791230ca24bec70e3862a2837708958117eeb8b33eba4e77e9e2f1cf1",
+    "dist/esm/wallet-psbt.d.ts": "7f260dc425409f05ccd5b8e3e61454a24098501a17b5bf0a03c5af40b901cee6",
+    "dist/esm/wallet-readiness.d.ts": "7b783e59d0bf40e8c3221e0152de91eb5f7c1ee7c5cdf1e1e3a1652ed1d3fafe",
+    "dist/esm/wallet-recovery-state.d.ts": "4e9e1e2a5d8a59c867c9bd68067c86a47d3c7e33940f3db301bb54cfebab6e3d",
+    "dist/esm/wallet-recovery.d.ts": "f798a1d76c16d5516bbe571944d2eb362ed8aaaef4f3b34582cfa11621a136e9",
+    "dist/esm/wallet-selection.d.ts": "bb34d2c806184113d5c41ddfe59646cef1514c354e30cf93687764886ee88fec",
+    "dist/esm/wallet-signing-store.d.ts": "743f28d7c3024f1338eb0cdcda218c5cc8bbcca4cc6c4d2bf0f2bd0448ccb88f",
+    "dist/esm/wallet-signing.d.ts": "227925153419c21ad7073c6c60ab6d41d36f639c8b2b43a5f6cd31a5bd8462cc",
+    "dist/esm/wallet-state.d.ts": "28a38673bcc73f38e9f151f0d94f1a3883f954ea2d01aa1b4a729d2363f51af3",
+    "dist/esm/wallet-submission.d.ts": "51df0d6f05b37a5495d2f0d38317ef25cf281c7535003e949a5a28dc66936111",
+    "dist/esm/wallet-sync.d.ts": "2556a26cb1fb7b988b86ecb90525356621b154b834714bf70a0ee137b731c833"
+  },
+  "isolated_cases": [
+    "22/esm/lazy-no-native-no-Python-import",
+    "22/esm/strict-financial-wallet-declarations",
+    "22/esm/64-independent-wallet-cases",
+    "22/cjs/lazy-no-native-no-Python-import",
+    "22/cjs/strict-financial-wallet-declarations",
+    "22/cjs/64-independent-wallet-cases",
+    "24/esm/lazy-no-native-no-Python-import",
+    "24/esm/strict-financial-wallet-declarations",
+    "24/esm/64-independent-wallet-cases",
+    "24/cjs/lazy-no-native-no-Python-import",
+    "24/cjs/strict-financial-wallet-declarations",
+    "24/cjs/64-independent-wallet-cases"
+  ],
+  "isolated_import_and_declaration_cases": 8,
+  "installed_unique_wallet_cases": 66,
+  "installed_wallet_executions": 264,
+  "reused_valid_completed_executions": 63,
+  "affected_setup_gate_rerun_executions": 1,
+  "reuse_input_manifest": ".qualification/sdk9/package-9/FIRST_ATTEMPT_INPUTS.json",
+  "preserved_failed_attempts": 1,
+  "generated_property_cases": 256,
+  "generated_authorization_digests": 490,
+  "external_npm_runtime_dependencies": [],
+  "runtime_dependencies": [
+    "Qualified Node22.24.0 or24.24.0",
+    "Node-bundledSQLite3.54.1",
+    "Qualified libmercatura C ABI and packaged Node-API addon for private custody",
+    "Owned bounded Node child for migration and authenticated SQLite snapshots"
+  ],
+  "node_applications_require_python": false,
+  "scope": "Independent Standard PQ wallets and supported offline format interoperability. Actual financial regtest is a separate indispensable qualification gate. MercaWeave wallet, exchange, merchant and events remain subsequent subphases.",
+  "restrictions": [
+    "Linux x86_64 qualified environment only",
+    "No unrestricted production or direct concurrent/live database interchange claim",
+    "Inherited Node24 OpenSSL exit-allocation sanitizer restriction remains documented"
+  ],
+  "base_qualification_archive_sha256": "e550782cba2ee077ae71e317f62eb7810509b9e76a68d212d21f6f972e546797",
+  "base_qualification_preserved": ".qualification/sdk9/wallet-cleanup/BASE_PACKAGE_QUALIFICATION.json",
+  "cleanup_qualification": {
+    "schema_version": 1,
+    "status": "PASS",
+    "finding": "SDK9-WALLET-001LOW transient managed password cleanup on rejected operations",
+    "resolution": "Validate closed custody and unsupported role before copying passwords; put malformed portable input reading inside owned-password cleanup scope",
+    "unchanged_successful_financial_paths": true,
+    "original_native_signatures_and_transactions_reused": true,
+    "original_live_archive_sha256": "e550782cba2ee077ae71e317f62eb7810509b9e76a68d212d21f6f972e546797",
+    "final_archive_sha256": "9bbd460b0c5f5249685de69695a6a3db91e06f2c4d0fdd669b1752aa8134f5bb",
+    "changed_package_files": [
+      "dist/cjs/wallet-custody.js",
+      "dist/cjs/wallet-portable.js",
+      "dist/esm/wallet-custody.js",
+      "dist/esm/wallet-portable.js"
+    ],
+    "unchanged_package_files": [
+      "BECH32_LICENSE.txt",
+      "LICENSE",
+      "NODE_API_LICENSE.txt",
+      "README.md",
+      "dist/cjs/addresses.d.ts",
+      "dist/cjs/addresses.js",
+      "dist/cjs/amounts.d.ts",
+      "dist/cjs/amounts.js",
+      "dist/cjs/blockchain.d.ts",
+      "dist/cjs/blockchain.js",
+      "dist/cjs/canonical-json.d.ts",
+      "dist/cjs/canonical-json.js",
+      "dist/cjs/contracts.d.ts",
+      "dist/cjs/contracts.js",
+      "dist/cjs/error-registry.d.ts",
+      "dist/cjs/error-registry.js",
+      "dist/cjs/errors.d.ts",
+      "dist/cjs/errors.js",
+      "dist/cjs/exchange-models.d.ts",
+      "dist/cjs/exchange-models.js",
+      "dist/cjs/exchange-store.d.ts",
+      "dist/cjs/exchange-store.js",
+      "dist/cjs/fees.d.ts",
+      "dist/cjs/fees.js",
+      "dist/cjs/index.d.ts",
+      "dist/cjs/index.js",
+      "dist/cjs/native.d.ts",
+      "dist/cjs/native.js",
+      "dist/cjs/network.d.ts",
+      "dist/cjs/network.js",
+      "dist/cjs/package.json",
+      "dist/cjs/reference.d.ts",
+      "dist/cjs/reference.js",
+      "dist/cjs/rpc-catalogue.d.ts",
+      "dist/cjs/rpc-catalogue.js",
+      "dist/cjs/rpc-client.d.ts",
+      "dist/cjs/rpc-client.js",
+      "dist/cjs/rpc-codec.d.ts",
+      "dist/cjs/rpc-codec.js",
+      "dist/cjs/rpc-config.d.ts",
+      "dist/cjs/rpc-config.js",
+      "dist/cjs/rpc-methods.d.ts",
+      "dist/cjs/rpc-methods.js",
+      "dist/cjs/rpc-models.d.ts",
+      "dist/cjs/rpc-models.js",
+      "dist/cjs/rpc-transport.d.ts",
+      "dist/cjs/rpc-transport.js",
+      "dist/cjs/storage-internal.d.ts",
+      "dist/cjs/storage-internal.js",
+      "dist/cjs/storage-migration.d.ts",
+      "dist/cjs/storage-migration.js",
+      "dist/cjs/storage-policy.d.ts",
+      "dist/cjs/storage-policy.js",
+      "dist/cjs/storage-schemas.d.ts",
+      "dist/cjs/storage-schemas.js",
+      "dist/cjs/storage-snapshot.d.ts",
+      "dist/cjs/storage-snapshot.js",
+      "dist/cjs/storage-versioned.d.ts",
+      "dist/cjs/storage-versioned.js",
+      "dist/cjs/submission-journal.d.ts",
+      "dist/cjs/submission-journal.js",
+      "dist/cjs/transactions-independent.d.ts",
+      "dist/cjs/transactions-independent.js",
+      "dist/cjs/transactions-psbt.d.ts",
+      "dist/cjs/transactions-psbt.js",
+      "dist/cjs/transactions-wire.d.ts",
+      "dist/cjs/transactions-wire.js",
+      "dist/cjs/transactions.d.ts",
+      "dist/cjs/transactions.js",
+      "dist/cjs/utxo.d.ts",
+      "dist/cjs/utxo.js",
+      "dist/cjs/wallet-addresses.d.ts",
+      "dist/cjs/wallet-addresses.js",
+      "dist/cjs/wallet-backup.d.ts",
+      "dist/cjs/wallet-backup.js",
+      "dist/cjs/wallet-checkpoints.d.ts",
+      "dist/cjs/wallet-checkpoints.js",
+      "dist/cjs/wallet-custody.d.ts",
+      "dist/cjs/wallet-database.d.ts",
+      "dist/cjs/wallet-database.js",
+      "dist/cjs/wallet-fees.d.ts",
+      "dist/cjs/wallet-fees.js",
+      "dist/cjs/wallet-identity.d.ts",
+      "dist/cjs/wallet-identity.js",
+      "dist/cjs/wallet-keys.d.ts",
+      "dist/cjs/wallet-keys.js",
+      "dist/cjs/wallet-ledger.d.ts",
+      "dist/cjs/wallet-ledger.js",
+      "dist/cjs/wallet-portable.d.ts",
+      "dist/cjs/wallet-provider.d.ts",
+      "dist/cjs/wallet-provider.js",
+      "dist/cjs/wallet-psbt.d.ts",
+      "dist/cjs/wallet-psbt.js",
+      "dist/cjs/wallet-readiness.d.ts",
+      "dist/cjs/wallet-readiness.js",
+      "dist/cjs/wallet-recovery-state.d.ts",
+      "dist/cjs/wallet-recovery-state.js",
+      "dist/cjs/wallet-recovery.d.ts",
+      "dist/cjs/wallet-recovery.js",
+      "dist/cjs/wallet-selection.d.ts",
+      "dist/cjs/wallet-selection.js",
+      "dist/cjs/wallet-signing-store.d.ts",
+      "dist/cjs/wallet-signing-store.js",
+      "dist/cjs/wallet-signing.d.ts",
+      "dist/cjs/wallet-signing.js",
+      "dist/cjs/wallet-state.d.ts",
+      "dist/cjs/wallet-state.js",
+      "dist/cjs/wallet-submission.d.ts",
+      "dist/cjs/wallet-submission.js",
+      "dist/cjs/wallet-sync.d.ts",
+      "dist/cjs/wallet-sync.js",
+      "dist/esm/addresses.d.ts",
+      "dist/esm/addresses.js",
+      "dist/esm/amounts.d.ts",
+      "dist/esm/amounts.js",
+      "dist/esm/blockchain.d.ts",
+      "dist/esm/blockchain.js",
+      "dist/esm/canonical-json.d.ts",
+      "dist/esm/canonical-json.js",
+      "dist/esm/contracts.d.ts",
+      "dist/esm/contracts.js",
+      "dist/esm/error-registry.d.ts",
+      "dist/esm/error-registry.js",
+      "dist/esm/errors.d.ts",
+      "dist/esm/errors.js",
+      "dist/esm/exchange-models.d.ts",
+      "dist/esm/exchange-models.js",
+      "dist/esm/exchange-store.d.ts",
+      "dist/esm/exchange-store.js",
+      "dist/esm/fees.d.ts",
+      "dist/esm/fees.js",
+      "dist/esm/index.d.ts",
+      "dist/esm/index.js",
+      "dist/esm/native.d.ts",
+      "dist/esm/native.js",
+      "dist/esm/network.d.ts",
+      "dist/esm/network.js",
+      "dist/esm/reference.d.ts",
+      "dist/esm/reference.js",
+      "dist/esm/rpc-catalogue.d.ts",
+      "dist/esm/rpc-catalogue.js",
+      "dist/esm/rpc-client.d.ts",
+      "dist/esm/rpc-client.js",
+      "dist/esm/rpc-codec.d.ts",
+      "dist/esm/rpc-codec.js",
+      "dist/esm/rpc-config.d.ts",
+      "dist/esm/rpc-config.js",
+      "dist/esm/rpc-methods.d.ts",
+      "dist/esm/rpc-methods.js",
+      "dist/esm/rpc-models.d.ts",
+      "dist/esm/rpc-models.js",
+      "dist/esm/rpc-transport.d.ts",
+      "dist/esm/rpc-transport.js",
+      "dist/esm/storage-internal.d.ts",
+      "dist/esm/storage-internal.js",
+      "dist/esm/storage-migration.d.ts",
+      "dist/esm/storage-migration.js",
+      "dist/esm/storage-policy.d.ts",
+      "dist/esm/storage-policy.js",
+      "dist/esm/storage-schemas.d.ts",
+      "dist/esm/storage-schemas.js",
+      "dist/esm/storage-snapshot.d.ts",
+      "dist/esm/storage-snapshot.js",
+      "dist/esm/storage-versioned.d.ts",
+      "dist/esm/storage-versioned.js",
+      "dist/esm/submission-journal.d.ts",
+      "dist/esm/submission-journal.js",
+      "dist/esm/transactions-independent.d.ts",
+      "dist/esm/transactions-independent.js",
+      "dist/esm/transactions-psbt.d.ts",
+      "dist/esm/transactions-psbt.js",
+      "dist/esm/transactions-wire.d.ts",
+      "dist/esm/transactions-wire.js",
+      "dist/esm/transactions.d.ts",
+      "dist/esm/transactions.js",
+      "dist/esm/utxo.d.ts",
+      "dist/esm/utxo.js",
+      "dist/esm/wallet-addresses.d.ts",
+      "dist/esm/wallet-addresses.js",
+      "dist/esm/wallet-backup.d.ts",
+      "dist/esm/wallet-backup.js",
+      "dist/esm/wallet-checkpoints.d.ts",
+      "dist/esm/wallet-checkpoints.js",
+      "dist/esm/wallet-custody.d.ts",
+      "dist/esm/wallet-database.d.ts",
+      "dist/esm/wallet-database.js",
+      "dist/esm/wallet-fees.d.ts",
+      "dist/esm/wallet-fees.js",
+      "dist/esm/wallet-identity.d.ts",
+      "dist/esm/wallet-identity.js",
+      "dist/esm/wallet-keys.d.ts",
+      "dist/esm/wallet-keys.js",
+      "dist/esm/wallet-ledger.d.ts",
+      "dist/esm/wallet-ledger.js",
+      "dist/esm/wallet-portable.d.ts",
+      "dist/esm/wallet-provider.d.ts",
+      "dist/esm/wallet-provider.js",
+      "dist/esm/wallet-psbt.d.ts",
+      "dist/esm/wallet-psbt.js",
+      "dist/esm/wallet-readiness.d.ts",
+      "dist/esm/wallet-readiness.js",
+      "dist/esm/wallet-recovery-state.d.ts",
+      "dist/esm/wallet-recovery-state.js",
+      "dist/esm/wallet-recovery.d.ts",
+      "dist/esm/wallet-recovery.js",
+      "dist/esm/wallet-selection.d.ts",
+      "dist/esm/wallet-selection.js",
+      "dist/esm/wallet-signing-store.d.ts",
+      "dist/esm/wallet-signing-store.js",
+      "dist/esm/wallet-signing.d.ts",
+      "dist/esm/wallet-signing.js",
+      "dist/esm/wallet-state.d.ts",
+      "dist/esm/wallet-state.js",
+      "dist/esm/wallet-submission.d.ts",
+      "dist/esm/wallet-submission.js",
+      "dist/esm/wallet-sync.d.ts",
+      "dist/esm/wallet-sync.js",
+      "dist/native/mercatura.node",
+      "package.json"
+    ],
+    "unchanged_declarations": true,
+    "native_backend_and_cpp_adapter_unchanged": true,
+    "independent_cases": 2,
+    "source_current_executions": 4,
+    "installed_current_executions": 8,
+    "installed_results": [
+      {
+        "node": "22.24.0",
+        "format": "esm",
+        "tests": 2,
+        "status": "PASS"
+      },
+      {
+        "node": "22.24.0",
+        "format": "cjs",
+        "tests": 2,
+        "status": "PASS"
+      },
+      {
+        "node": "24.24.0",
+        "format": "esm",
+        "tests": 2,
+        "status": "PASS"
+      },
+      {
+        "node": "24.24.0",
+        "format": "cjs",
+        "tests": 2,
+        "status": "PASS"
+      }
+    ],
+    "base_qualified_wallet_cases": 64,
+    "base_installed_wallet_executions_reused": 256,
+    "private_fixture_and_signature_evidence_preserved": true
+  }
+}

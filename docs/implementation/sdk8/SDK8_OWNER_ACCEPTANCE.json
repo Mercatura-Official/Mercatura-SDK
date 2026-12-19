@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "OWNER_ACCEPTED",
+  "owner_authorization": "Explicit combined SDK9\u2013SDK10 implementation directive in this session",
+  "accepted_sdk8_receipt": "b534ecedce97c4fef61610d289ff28c2e6f4a9c0",
+  "sdk8_completion_commit": "a6087801d8c0647f8dce54f261e7232aff6b9440",
+  "recorded_utc": "2026-12-19T14:30:50.479316+00:00",
+  "overall_sdk_percent": 76,
+  "sdk9_sdk10_sequential_execution_authorized": true,
+  "sdk9_intermediate_owner_acceptance_required": false,
+  "stop_after_sdk10": true,
+  "sdk11_authorized": false,
+  "historical_receipt_note": "SDK8completionreceipt remains immutable as written before this owner acceptance; this record establishes the subsequent owner decision."
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK9.1",
+  "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "source_baseline": "b534ecedce97c4fef61610d289ff28c2e6f4a9c0",
+  "sdk8_owner_acceptance": "../sdk8/SDK8_OWNER_ACCEPTANCE.json",
+  "python_public_declarations": 405,
+  "python_source_lines": 19714,
+  "public_rpc_commands": 160,
+  "sdk_error_codes": 124,
+  "pinned_core": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "core_version": "1.0.4",
+  "core_tracked_source_unchanged": true,
+  "native_artifacts": 11,
+  "native_exports": 48,
+  "frozen_hashes": 110,
+  "prior_snapshot_integrity": "sdk8/frozen/Core/historical input gates PASS; Python full suites not rerun for unrelated language changes",
+  "runtimes": [
+    {
+      "node": "v22.24.0",
+      "napi": "10",
+      "arch": "x64",
+      "platform": "linux"
+    },
+    {
+      "node": "v24.24.0",
+      "napi": "10",
+      "arch": "x64",
+      "platform": "linux"
+    }
+  ],
+  "typescript_compiler": "7.1.2",
+  "toolchain_smoke_assertions": 4,
+  "compiler_dependency_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "development_dependencies": [
+    {
+      "package": "node_modules/@types/node",
+      "version": "22.20.8",
+      "license": "MIT",
+      "integrity": "sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-22.20.8.tgz",
+      "optional": false,
+      "development": true,
+      "notices": [
+        {
+          "path": "sdk/typescript/node_modules/@types/node/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ]
+    },
+    {
+      "package": "node_modules/@typescript/typescript-linux-x64",
+      "version": "7.1.2",
+      "license": "Apache-2.0",
+      "integrity": "sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.1.2.tgz",
+      "optional": true,
+      "development": true,
+      "notices": [
+        {
+          "path": "sdk/typescript/node_modules/@typescript/typescript-linux-x64/LICENSE",
+          "sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61"
+        }
+      ]
+    },
+    {
+      "package": "node_modules/typescript",
+      "version": "7.1.2",
+      "license": "Apache-2.0",
+      "integrity": "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-7.1.2.tgz",
+      "optional": false,
+      "development": true,
+      "notices": [
+        {
+          "path": "sdk/typescript/node_modules/typescript/LICENSE",
+          "sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61"
+        }
+      ]
+    },
+    {
+      "package": "node_modules/undici-types",
+      "version": "6.21.0",
+      "license": "MIT",
+      "integrity": "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==",
+      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz",
+      "optional": false,
+      "development": true,
+      "notices": [
+        {
+          "path": "sdk/typescript/node_modules/undici-types/LICENSE",
+          "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+        }
+      ]
+    }
+  ],
+  "runtime_dependencies": [],
+  "sqlite_candidate": {
+    "library": "libsqlite3",
+    "version": "3.37.2",
+    "distribution_version": "3.37.2-2ubuntu0.10",
+    "state": "PROVIDER_QUALIFICATION_PENDING_SDK9_8",
+    "existing_engine_reuse": true,
+    "no_live_database_interchange_claim": true
+  },
+  "go_toolchain": "NOT_INSTALLED; SDK10 remains not started pending complete SDK9",
+  "qualification_limits": "Linuxx86-64 development only; no production/publication/crossplatform claim; complete language functionality remains unimplemented/open",
+  "sdk9_accepted_percent_before_sync": 0,
+  "overall_sdk_percent_before_sync": 76,
+  "logs": [
+    ".qualification/sdk9/sdk8-baseline-validation-correct-scope.txt",
+    ".qualification/sdk9/frozen-core-historical-validation.txt",
+    ".qualification/sdk9/compiler-install.txt",
+    ".qualification/sdk9/compiler-advisory-review.json"
+  ],
+  "failed_attempts": [
+    {
+      "log": ".qualification/sdk9/sdk8-baseline-validation.txt",
+      "disposition": "HistoricalSDK8 --verify-remote includesclean-treecheck; after recording authorizednewowneracceptance metadata tree intentionallychanged. InitialHEAD/authoritativesync+cleanstate were verified before writes. ImmutableSDK8implementation validation rerun without historicalclean-treeassumption andpasses; no product/test weakening."
+    }
+  ],
+  "sdk11_started": false
+}

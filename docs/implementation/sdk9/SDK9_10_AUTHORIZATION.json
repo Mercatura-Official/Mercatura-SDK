@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "OWNER_AUTHORIZED_SEQUENTIAL_EXECUTION",
+  "sdk8_owner_acceptance": "../sdk8/SDK8_OWNER_ACCEPTANCE.json",
+  "sdk9_type_script": true,
+  "sdk10_go_after_sdk9_complete": true,
+  "sdk9_intermediate_owner_acceptance_required": false,
+  "stop_after": "SDK10.16",
+  "sdk11_authorized": false,
+  "sdk12_authorized": false,
+  "overall_start": 76,
+  "sdk9_completed": 82,
+  "sdk10_completed": 88,
+  "scope": "CompleteacceptedSDK3\u2013SDK8 independentfunctionalparity; no Pythonruntime dependency; NodeAPI/cgo existinglibmercatura; originalfinancial/ownership/recovery/security gates preserved",
+  "core_changes_authorized": false,
+  "production_funds_authorized": false,
+  "unapproved_production_dependencies_authorized": false,
+  "publication_or_tags_authorized": false
+}

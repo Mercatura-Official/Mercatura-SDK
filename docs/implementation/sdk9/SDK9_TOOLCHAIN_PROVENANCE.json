@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "kind": "Node.js",
+      "version": "v22.24.0",
+      "release": {
+        "version": "v22.24.0",
+        "date": "2026-12-07",
+        "files": [
+          "aix-ppc64",
+          "headers",
+          "linux-arm64",
+          "linux-armv7l",
+          "linux-ppc64le",
+          "linux-s390x",
+          "linux-x64",
+          "linux-x64-musl",
+          "osx-arm64-tar",
+          "osx-x64-pkg",
+          "osx-x64-tar",
+          "src",
+          "win-arm64-7z",
+          "win-arm64-zip",
+          "win-x64-7z",
+          "win-x64-exe",
+          "win-x64-msi",
+          "win-x64-zip",
+          "win-x86-7z",
+          "win-x86-exe",
+          "win-x86-msi",
+          "win-x86-zip"
+        ],
+        "npm": "10.9.9",
+        "v8": "12.4.254.21",
+        "uv": "1.51.0",
+        "zlib": "1.4",
+        "openssl": "3.5.10",
+        "modules": "127",
+        "lts": "Jod",
+        "security": true
+      },
+      "source": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.xz",
+      "sha256": "d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2",
+      "path": ".qualification/sdk9-10/toolchains/node-v22.24.0-linux-x64",
+      "license_file": ".qualification/sdk9-10/toolchains/node-v22.24.0-linux-x64/LICENSE",
+      "license_sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+      "role": "BUILD_AND_RUNTIME_QUALIFICATION",
+      "scope": "Linuxx86-64,NodeAPIstableABI, no systeminstallationchange"
+    },
+    {
+      "kind": "Node.js",
+      "version": "v24.24.0",
+      "release": {
+        "version": "v24.24.0",
+        "date": "2026-12-07",
+        "files": [
+          "aix-ppc64",
+          "headers",
+          "linux-arm64",
+          "linux-ppc64le",
+          "linux-s390x",
+          "linux-x64",
+          "linux-x64-musl",
+          "osx-arm64-tar",
+          "osx-x64-pkg",
+          "osx-x64-tar",
+          "src",
+          "win-arm64-7z",
+          "win-arm64-zip",
+          "win-x64-7z",
+          "win-x64-exe",
+          "win-x64-msi",
+          "win-x64-zip"
+        ],
+        "npm": "11.21.3",
+        "v8": "13.6.233.17",
+        "uv": "1.52.1",
+        "zlib": "1.4",
+        "openssl": "3.5.10",
+        "modules": "137",
+        "lts": "Krypton",
+        "security": true
+      },
+      "source": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz",
+      "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
+      "path": ".qualification/sdk9-10/toolchains/node-v24.24.0-linux-x64",
+      "license_file": ".qualification/sdk9-10/toolchains/node-v24.24.0-linux-x64/LICENSE",
+      "license_sha256": "0d3371e921ea91519c5fb046f169eb2fb3ac3a9cee53d06a7e87604425dc491b",
+      "role": "BUILD_AND_RUNTIME_QUALIFICATION",
+      "scope": "Linuxx86-64,NodeAPIstableABI, no systeminstallationchange"
+    },
+    {
+      "kind": "typescript",
+      "version": "7.1.2",
+      "license": "Apache-2.0",
+      "git_head": "715a8bf8d11b6ffac48be74167ea8caefa09e7a7",
+      "repository": {
+        "url": "git+https://github.com/microsoft/TypeScript.git",
+        "type": "git"
+      },
+      "source": "https://registry.npmjs.org/typescript/-/typescript-7.1.2.tgz",
+      "registry_integrity": "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==",
+      "sha256": "872601793d27fede54afa4842ee90c697f2c7406e08481a67b78ed0e8474a79a",
+      "archive": ".qualification/sdk9-10/toolchains/typescript-7.1.2.tgz",
+      "dependencies": {
+        "@typescript/typescript-aix-ppc64": "7.1.2",
+        "@typescript/typescript-linux-arm": "7.1.2",
+        "@typescript/typescript-linux-x64": "7.1.2",
+        "@typescript/typescript-sunos-x64": "7.1.2",
+        "@typescript/typescript-win32-x64": "7.1.2",
+        "@typescript/typescript-darwin-x64": "7.1.2",
+        "@typescript/typescript-netbsd-x64": "7.1.2",
+        "@typescript/typescript-freebsd-x64": "7.1.2",
+        "@typescript/typescript-linux-arm64": "7.1.2",
+        "@typescript/typescript-linux-ppc64": "7.1.2",
+        "@typescript/typescript-linux-s390x": "7.1.2",
+        "@typescript/typescript-openbsd-x64": "7.1.2",
+        "@typescript/typescript-win32-arm64": "7.1.2",
+        "@typescript/typescript-darwin-arm64": "7.1.2",
+        "@typescript/typescript-netbsd-arm64": "7.1.2",
+        "@typescript/typescript-android-arm64": "7.1.2",
+        "@typescript/typescript-freebsd-arm64": "7.1.2",
+        "@typescript/typescript-linux-loong64": "7.1.2",
+        "@typescript/typescript-linux-riscv64": "7.1.2",
+        "@typescript/typescript-openbsd-arm64": "7.1.2",
+        "@typescript/typescript-linux-mips64el": "7.1.2"
+      },
+      "role": "DEVELOPMENT_ONLY",
+      "state": "CANDIDATE_SOURCE_VERIFIED_NOT_YET_ADOPTED"
+    },
+    {
+      "kind": "@types/node",
+      "version": "22.20.8",
+      "license": "MIT",
+      "git_head": null,
+      "repository": {
+        "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+        "type": "git",
+        "directory": "types/node"
+      },
+      "source": "https://registry.npmjs.org/@types/node/-/node-22.20.8.tgz",
+      "registry_integrity": "sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==",
+      "sha256": "fb244d4bf3bfd174eb853db642507100ffab9061b7f5d4584fdc75e16b1f7fe2",
+      "archive": ".qualification/sdk9-10/toolchains/types-node-22.20.8.tgz",
+      "dependencies": {
+        "undici-types": "~6.21.0"
+      },
+      "role": "DEVELOPMENT_ONLY",
+      "state": "CANDIDATE_SOURCE_VERIFIED_NOT_YET_ADOPTED"
+    }
+  ],
+  "dependency_licenses": [
+    {
+      "package": "node_modules/@types/node",
+      "version": "22.20.8",
+      "license": "MIT",
+      "integrity": "sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-22.20.8.tgz",
+      "optional": false,
+      "development": true,
+      "notices": [
+        {
+          "path": "sdk/typescript/node_modules/@types/node/LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ]
+    },
+    {
+      "package": "node_modules/@typescript/typescript-linux-x64",
+      "version": "7.1.2",
+      "license": "Apache-2.0",
+      "integrity": "sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.1.2.tgz",
+      "optional": true,
+      "development": true,
+      "notices": [
+        {
+          "path": "sdk/typescript/node_modules/@typescript/typescript-linux-x64/LICENSE",
+          "sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61"
+        }
+      ]
+    },
+    {
+      "package": "node_modules/typescript",
+      "version": "7.1.2",
+      "license": "Apache-2.0",
+      "integrity": "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-7.1.2.tgz",
+      "optional": false,
+      "development": true,
+      "notices": [
+        {
+          "path": "sdk/typescript/node_modules/typescript/LICENSE",
+          "sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61"
+        }
+      ]
+    },
+    {
+      "package": "node_modules/undici-types",
+      "version": "6.21.0",
+      "license": "MIT",
+      "integrity": "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==",
+      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz",
+      "optional": false,
+      "development": true,
+      "notices": [
+        {
+          "path": "sdk/typescript/node_modules/undici-types/LICENSE",
+          "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+        }
+      ]
+    }
+  ],
+  "advisory_sources": [
+    "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+    "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+    "https://github.com/microsoft/TypeScript/security/advisories"
+  ],
+  "review": "Node22.24.0/24.24.0 are named securityfixed releases; Node26JSON.parseadvisory explicitly says22/24 unaffected. Existing20.20.1 below approved minimum and EOL is notqualified. npmcompiler dependency audit reports0vulnerabilities; build-only Apache2/MITlicenses reviewed, production eligibility remainsrestricted."
+}

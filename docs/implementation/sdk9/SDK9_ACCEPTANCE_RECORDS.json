@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "owner_authorization": "CombinedSDK9\u2013SDK10directive; SDK8accepted; automaticSDK10afterSDK9; stopafterSDK10/noSDK11",
+  "sdk9_accepted_percent": 0,
+  "sdk10_accepted_percent": 0,
+  "overall_sdk_percent": 76,
+  "subphases": [
+    {
+      "id": "SDK9.1",
+      "title": "Baseline and architecture",
+      "weight": 3,
+      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
+      "commit": null,
+      "qualification": "SDK9_1_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.2",
+      "title": "Package and public interfaces",
+      "weight": 3,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_2_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.3",
+      "title": "Network and monetary primitives",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_3_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.4",
+      "title": "Unified error architecture",
+      "weight": 3,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_4_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.5",
+      "title": "RPC transport and compatibility",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_5_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.6",
+      "title": "Blockchain and transaction interfaces",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_6_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.7",
+      "title": "Native Node-API binding",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_7_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.8",
+      "title": "Storage and durable state",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_8_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.9",
+      "title": "Independent Standard PQ wallets",
+      "weight": 9,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_9_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.10",
+      "title": "MercaWeave wallets and transactions",
+      "weight": 9,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_10_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.11",
+      "title": "Exchange integration",
+      "weight": 10,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_11_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.12",
+      "title": "Merchant integration",
+      "weight": 9,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_12_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.13",
+      "title": "Events and webhooks",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_13_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.14",
+      "title": "Documentation and examples",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_14_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.15",
+      "title": "Integrated qualification",
+      "weight": 11,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_15_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.16",
+      "title": "Final audit",
+      "weight": 2,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "qualification": "SDK9_16_QUALIFICATION.json"
+    }
+  ]
+}

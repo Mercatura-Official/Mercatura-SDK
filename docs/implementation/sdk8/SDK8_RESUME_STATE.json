@@ -1,0 +1,31 @@
+{
+  "status": "SDK8_1_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_accepted_subphase": null,
+  "last_synchronized_commit": "92eb94937ad04fd4045ca35f1c45c5d075b4510e",
+  "accepted_sdk8_percent": 0,
+  "overall_sdk_percent": 72,
+  "current_subphase": "SDK8.1",
+  "unfinished": [
+    "Commit/push/verify8.1 then implement8.2"
+  ],
+  "uncommitted_scope": [
+    "docs/implementation/sdk8/",
+    "scripts/sdk8_gate.py"
+  ],
+  "passed": [
+    "SDK7 final audit18subphases62requirements596source596installed/2000generated unchanged PASS",
+    "SDK7 owner receipt synchronized92eb949",
+    "SDK8 frozen/Core/historical/prior snapshot gate PASS",
+    "SDK8.1 baseline16phases83requirements exactpriorcounts merchant6/exchange24PASS"
+  ],
+  "failed": [],
+  "outstanding": [
+    "SDK8.1 synchronization",
+    "SDK8.2\u201316 implementation and qualification"
+  ],
+  "persistent_evidence": ".qualification/sdk8/",
+  "owned_fixtures": [],
+  "active_jobs": [],
+  "next_action": "Commit/push/verify8.1, then paymentURI/QRimplementation without new dependencies.",
+  "sdk9_started": false
+}

@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "owner_sdk8_completion_acceptance": "PENDING",
+  "subphases": [
+    {
+      "id": "SDK8.1",
+      "weight": 4,
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.1.1",
+        "SDK8.1.2",
+        "SDK8.1.3",
+        "SDK8.1.4"
+      ],
+      "qualification": "SDK8_1_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.2",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.2.1",
+        "SDK8.2.2",
+        "SDK8.2.3",
+        "SDK8.2.4",
+        "SDK8.2.5"
+      ],
+      "qualification": "SDK8_2_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.3",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.3.1",
+        "SDK8.3.2",
+        "SDK8.3.3",
+        "SDK8.3.4",
+        "SDK8.3.5"
+      ],
+      "qualification": "SDK8_3_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.4",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.4.1",
+        "SDK8.4.2",
+        "SDK8.4.3",
+        "SDK8.4.4",
+        "SDK8.4.5"
+      ],
+      "qualification": "SDK8_4_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.5",
+      "weight": 10,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.5.1",
+        "SDK8.5.2",
+        "SDK8.5.3",
+        "SDK8.5.4",
+        "SDK8.5.5",
+        "SDK8.5.6"
+      ],
+      "qualification": "SDK8_5_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.6",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.6.1",
+        "SDK8.6.2",
+        "SDK8.6.3",
+        "SDK8.6.4",
+        "SDK8.6.5"
+      ],
+      "qualification": "SDK8_6_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.7",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.7.1",
+        "SDK8.7.2",
+        "SDK8.7.3",
+        "SDK8.7.4",
+        "SDK8.7.5"
+      ],
+      "qualification": "SDK8_7_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.8",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.8.1",
+        "SDK8.8.2",
+        "SDK8.8.3",
+        "SDK8.8.4",
+        "SDK8.8.5",
+        "SDK8.8.6"
+      ],
+      "qualification": "SDK8_8_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.9",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.9.1",
+        "SDK8.9.2",
+        "SDK8.9.3",
+        "SDK8.9.4",
+        "SDK8.9.5"
+      ],
+      "qualification": "SDK8_9_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.10",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.10.1",
+        "SDK8.10.2",
+        "SDK8.10.3",
+        "SDK8.10.4",
+        "SDK8.10.5"
+      ],
+      "qualification": "SDK8_10_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.11",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.11.1",
+        "SDK8.11.2",
+        "SDK8.11.3",
+        "SDK8.11.4",
+        "SDK8.11.5"
+      ],
+      "qualification": "SDK8_11_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.12",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.12.1",
+        "SDK8.12.2",
+        "SDK8.12.3",
+        "SDK8.12.4",
+        "SDK8.12.5"
+      ],
+      "qualification": "SDK8_12_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.13",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.13.1",
+        "SDK8.13.2",
+        "SDK8.13.3",
+        "SDK8.13.4",
+        "SDK8.13.5"
+      ],
+      "qualification": "SDK8_13_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.14",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.14.1",
+        "SDK8.14.2",
+        "SDK8.14.3",
+        "SDK8.14.4",
+        "SDK8.14.5"
+      ],
+      "qualification": "SDK8_14_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.15",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.15.1",
+        "SDK8.15.2",
+        "SDK8.15.3",
+        "SDK8.15.4",
+        "SDK8.15.5",
+        "SDK8.15.6",
+        "SDK8.15.7"
+      ],
+      "qualification": "SDK8_15_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK8.16",
+      "weight": 2,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirement_ids": [
+        "SDK8.16.1",
+        "SDK8.16.2",
+        "SDK8.16.3",
+        "SDK8.16.4",
+        "SDK8.16.5"
+      ],
+      "qualification": "SDK8_16_QUALIFICATION.json"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "sdk7_completion_commit": "52194766c759043f9e11cf68e688000f30d0787d",
+  "sdk7_owner_receipt_commit": "92eb94937ad04fd4045ca35f1c45c5d075b4510e",
+  "core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "specifications": {
+    "specifications/SDK_MERCHANT_SPECIFICATION.md": "d7ab85999d6d4f237c8c57785febe1dafbf907cd6201c34150d271a86ea76c1d",
+    "specifications/MERCHANT_INTERFACE_DEFAULTS.json": "c39f58d3ba4360ca5c9b2fdb240770294f563dc7919cfd6a144a5523f9536c4d",
+    "specifications/SDK_EVENT_SPECIFICATION.md": "81ccd95c08498f4258353e76ec2b7af6da0a1ef40b59e1815d515e20c80cbab1",
+    "specifications/EVENT_INTERFACE_DEFAULTS.json": "ffcb9bad152ee25ce51a444ab44ea63a6705af60defc467b1ceb0c4b69c82edc",
+    "specifications/SDK_EXCHANGE_SPECIFICATION.md": "6f100c90209bfe4b15b3c6fcfb196274409eb74853ca11ee2fe45cc42b48a4c3",
+    "specifications/SDK_MONETARY_SPECIFICATION.md": "be4c75d22e8064e72911df999955c5e2d8faf8aa7483744ab5887cd5612609a8",
+    "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md": "5c8bc100ac2329ebbd8fa54eda94c0f8c2393a478be1aebd9f014ea3da4947a2",
+    "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md": "650ffb984964061426d56c3efe462d3423a761c0c2d7b7959ac0457c62b0d86c",
+    "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md": "509381db31fcb3cf51ae0f83281b9604653d5243b30dccfeaff5b1ac097ca17f",
+    "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md": "70edfb120c4e20604184d9a537990c718b05d327da60a1f4526473426c9a1726",
+    "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md": "9172a217e6cb8a209cba6b1ae54181fbb19048ff60fb18c16ba37ac477988e4a",
+    "specifications/SDK_IMPLEMENTATION_ROADMAP.md": "ae892b682b88cb1bddd5f2760c4311301a5955007c2068a3596c39c903b03c86",
+    "specifications/SDK_REQUIREMENTS_TRACEABILITY.json": "6b161167e43cd7f76abb0c0821cf84bf26c5e7044e4363545aa01313fc84b7c1",
+    "specifications/SDK_DEFERRED_REQUIREMENTS.json": "e9369c0b249ac9357f928efb29858de91f513ddcce52b664e795c9398a9aaacb"
+  },
+  "core_sources": {
+    "src/qt/guiutil.cpp": "ca6553d4664e01f265221b629bf18e49666c1faeff5b88faa3d36f608763b508",
+    "src/qt/guiutil.h": "9a4595fb1a88faac44b608b5b5a2cf69e8c90b36715f9fa788f1afbc89b66ba9",
+    "src/qt/paymentserver.cpp": "26728092de66e087fc5a7b432479a6c87ee4a40b3c955cd492425a8e5c506613",
+    "src/qt/test/uritests.cpp": "831a9f0bd48d1502cca924094df141fb506bc53c3ee75c444cdf12619bf96905",
+    "src/qt/qrimagewidget.cpp": "9f140df326652eac47e1eb50d2f3bb7e25f1d1fbf6b6dc9318925eba18d618a6",
+    "src/qt/guiconstants.h": "2e0e90d74e2c273b2e1c8f3b08b8ad440e0fe76e8d9b01087b6f8947ffefa144",
+    "src/qt/bitcoinunits.cpp": "95df8217e7d209a08cb3b0d669ede80264229e16ecfb23f350d551bf810c6b44"
+  },
+  "implementation_audit": [
+    "network",
+    "amounts",
+    "addresses",
+    "rpc",
+    "blockchain",
+    "events/store",
+    "exchange/store",
+    "exchange/addresses",
+    "exchange/deposits",
+    "exchange/settlement",
+    "exchange/treasury",
+    "exchange/consolidation",
+    "wallet/addresses",
+    "wallet/group_addresses",
+    "wallet/group_consolidation",
+    "wallet/submission",
+    "wallet/backup",
+    "wallet/group_recovery"
+  ]
+}

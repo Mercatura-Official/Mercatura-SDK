@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "inherited_register": "../sdk7/SDK7_MAINTENANCE_REGISTER.json",
+  "inherited_register_sha256": "aff22180205f0ff58cdcfd206de5b94e356918b49d26c7a12071f46790966c33",
+  "items": [
+    {
+      "id": "SDK3-BUILD-001",
+      "severity": "MEDIUM",
+      "status": "MITIGATED_OPEN_RESTRICTED_BUILD",
+      "builder": "setuptools==84.2.1",
+      "reported_cve": "CVE-2026-145817",
+      "controls": [
+        "explicit packages",
+        "include-package-data=false",
+        "approved py.typed data only",
+        "exact allowlist and duplicate rejection",
+        "hash-pinned offline local build",
+        "artifact/provenance review"
+      ],
+      "current_wheel_inventory": 99,
+      "closure": "Qualify a verified upstream correction for both build_py.exclude_data_files and discovery._Filter; separately qualify source distributions. No automatic upgrade or public release.",
+      "current_wheel_inventory_evidence": "SDK7_17_WHEEL_QUALIFICATION.json:99exactfiles/3negativeartifactchecks/596compositedistinctcases",
+      "sdk5_security_review": "SDK5_SECURITY_REVIEW.json",
+      "sdk6_security_review": "SDK6_18_FINAL_AUDIT.json",
+      "historical_inventory_note": "The reused builder dependency description says46-file from an older baseline; the actual current exact reviewed wheel inventory is84. Neither46 nor SDK5 historical54 is the current acceptance limit.",
+      "sdk7_disposition": "Mitigated/open; exact new99fileallowlist/content/duplicatechecks and offlinepinnedbuild retained,notunrestricteddistribution approval"
+    },
+    {
+      "id": "REPEATED_DESTINATION_OUTPUTS",
+      "status": "RESOLVED_ACCEPTED_SDK4.8",
+      "core_restriction": "RPC ParseOutputs duplicate decoded destination check, not destination-uniqueness consensus",
+      "resolution": "Explicit ordered unsigned native wire construction, Core funding, raw signing or Core PSBT conversion/metadata-only enrichment/process/finalize, exact final output mapping and normal durable broadcast gates",
+      "evidence": [
+        "scripts/sdk4_ordered_qualify.py",
+        "docs/exchange/ORDERED_TRANSACTIONS.md",
+        "SDK4_8_HISTORICAL_QUALIFICATION.json",
+        "SDK4_8_PACKAGE_QUALIFICATION.json"
+      ],
+      "legacy": "Original SDK3 RPC constructors remain restrictive; new ordered API is explicit. No output merge, joinpsbts ordering, standalone utility or Core change.",
+      "commit": "295a748841d0bf0669f519bb457678788c0ca52f",
+      "sdk6_disposition": "Independent ordered construction, Standard PQ signing and PSBT workflows preserve individual repeated outputs. Actual pinned Core regtest acceptance and confirmation qualified; Core RPC constructor restriction unchanged.",
+      "sdk7_disposition": "Core RPC restriction retained,not consensus. Independent group/mixed/Standard ordered raw and PSBT outputs repeatedly qualified with actual confirmed Core spends; no silentmerge/joinpsbtorder assumption."
+    },
+    {
+      "id": "CORE_WALLET_MATURITY_POLICY",
+      "status": "DEFERRED_CORE_MAINTENANCE_NOT_SDK4_BLOCKER",
+      "consensus_next_candidate_confirmations": 100,
+      "normal_wallet_selection_confirmations": 101,
+      "requirement": "Separate Core maintenance review; future behavior change requires joint Core/SDK compatibility audit and explicit baseline revision. SDK4 preserves pinned behavior.",
+      "latest_owner_timing": "Core modifications deferred until the entire SDK is complete; later separately authorized correction requires joint Core/SDK compatibility audit",
+      "sdk6_disposition": "Independent default coin selection preserves101; candidate consensus eligibility remains100. No Core change; defer until whole SDK complete and separately authorize joint Core/SDK compatibility audit.",
+      "sdk7_disposition": "Default group/Standard selection preserves101confirmations;100candidate consensus distinction retained. Core correction deferred untilwholeSDKcomplete,thenjointCore/SDKqualification required."
+    },
+    {
+      "id": "SDK4-HISTORY-001",
+      "severity": "MEDIUM",
+      "status": "DEFERRED_OWNER_APPROVED_CORE_RPC_LIMITATION",
+      "parent": "SDK4-STORAGE-001",
+      "evidence": "SDK4_17_CORE_HISTORY_FINDING.json",
+      "core_modified": false,
+      "sdk6_disposition": "Bounded independent public-block provider, durable cursor and fail-closed incomplete/pruned/mempool-budget handling preserved. Does not bound internal Core RPC allocation or establish unrestricted production scalability. Future Core correction needs SDK integration and joint compatibility qualification.",
+      "sdk7_disposition": "Bounded SDKprovider/groupreplay/accounting and failclosed incomplete/pruned/mempoolbudget behavior qualified. No boundsclaimedonCoreinternalRPC work. FutureCorecorrectionthenSDKintegration+jointqualification,afterentireSDKcomplete."
+    }
+  ],
+  "production": "Inherited restricted Linux development qualification; no unrestricted production, additional platform, public release/sdist, independent audit or guaranteed finality claims"
+}

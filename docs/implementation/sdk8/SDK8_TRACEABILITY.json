@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "authorization": "Project-owner SDK8 master implementation order",
+  "subphases": [
+    {
+      "id": "SDK8.1",
+      "title": "Baseline and architecture",
+      "weight": 4,
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "requirements": [
+        {
+          "id": "SDK8.1.1",
+          "requirement": "Verify SDK7 qualification, exact counts, clean authoritative synchronization and owner acceptance",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_1_QUALIFICATION.json"
+        },
+        {
+          "id": "SDK8.1.2",
+          "requirement": "Audit frozen merchant/shared specifications and Core and reusable SDK3-7 implementations",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_1_QUALIFICATION.json"
+        },
+        {
+          "id": "SDK8.1.3",
+          "requirement": "Establish service boundaries, wallet roles, financial readiness and persistent evidence storage",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_1_QUALIFICATION.json"
+        },
+        {
+          "id": "SDK8.1.4",
+          "requirement": "Establish all16 requirements, acceptance gates, actual-weight progress and continuation records",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_1_QUALIFICATION.json"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.2",
+      "title": "Payment URIs and QR integration",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.2.1",
+          "requirement": "Core-compatible mercatura URI generation parsing and supported native destinations with explicit network",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.2.2",
+          "requirement": "Exact integer amounts, canonical two-decimal output and UTF-8 label/message encoding",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.2.3",
+          "requirement": "Required and optional parameters, duplicates/req-alias ambiguity and malformed-input rejection",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.2.4",
+          "requirement": "QR255-byte profile distinct from Core GUI/protocol constraints, no truncation or unapproved dependency",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.2.5",
+          "requirement": "Qualified rendering adapter or payload contract with honest rendering/scanning limits",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.3",
+      "title": "Merchant identities, storage and address allocation",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.3.1",
+          "requirement": "Merchant and wallet identity bindings, invoice/order/receiving/payment/settlement/refund/delivery/reconciliation records in existing storage",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.3.2",
+          "requirement": "Dedicated durable ownership-authenticated address allocation through qualified wallet interfaces",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.3.3",
+          "requirement": "Permanent assignments across expiry, retirement, restoration and ambiguous cross-system allocation",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.3.4",
+          "requirement": "Versioned transactional migrations, concurrent allocation and restart recovery",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.3.5",
+          "requirement": "Bounded indexed keyset queries and resumable work without lifetime ceilings",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.4",
+      "title": "Invoice generation and lifecycle",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.4.1",
+          "requirement": "Typed immutable merchant/invoice/order/wallet/network/address/scheme/amount/time/policy terms",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.4.2",
+          "requirement": "Create retrieve enumerate and lifecycle operations with bounded queries",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.4.3",
+          "requirement": "Idempotent identical requests recover original invoice and conflicting reuse fails",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.4.4",
+          "requirement": "Persist configurable positive expiry and confirmation policy",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.4.5",
+          "requirement": "Separate expiry/lifecycle from permanent ownership and receipt accounting",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.5",
+      "title": "Payment detection and accounting",
+      "weight": 10,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.5.1",
+          "requirement": "Reuse authoritative providers/history/deposit monitoring/wallet accounting with watch-only support",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.5.2",
+          "requirement": "Attribute network+txid+vout output identities to owned invoices, enforce immutable amount/destination and deduplication across sources",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.5.3",
+          "requirement": "Mempool and confirmed recognition, multiple receipts and exact aggregate totals",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.5.4",
+          "requirement": "Separate requested observed confirmed settled refunded and accounted amounts",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.5.5",
+          "requirement": "Durable checkpoints, bounded historical replay and restart recovery",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.5.6",
+          "requirement": "Fail closed on incomplete ownership/history and conflicting observations",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.6",
+      "title": "Confirmations, settlement and reorganizations",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.6.1",
+          "requirement": "Merchant default6 configurable positive confirmations, preserve exchange24 and maturity100/101 distinctions",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.6.2",
+          "requirement": "Confirmation progression and settlement eligibility with durable idempotent effects",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.6.3",
+          "requirement": "Confirmation loss/reorg/conflict/reconciliation holds with auditable reversals",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.6.4",
+          "requirement": "Reevaluate thresholds on tip depth changes even while receipt block remains active",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.6.5",
+          "requirement": "Separate observation settlement fulfillment and nonguaranteed future finality",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.7",
+      "title": "Partial, excess, expired and late payments",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.7.1",
+          "requirement": "Exact/underpayment/multiple-partial/overpayment accounting with explicit configurable policies",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.7.2",
+          "requirement": "Expiry and late observation/discovery uncertainty with explicit merchant disposition",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.7.3",
+          "requirement": "Preserve original obligation and all received evidence/amounts",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.7.4",
+          "requirement": "Handle reorganized and duplicate observations without double effects",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.7.5",
+          "requirement": "No discarded funds, ownership erasure, automatic unauthorized refund or reassignment",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.8",
+      "title": "Notifications, events and webhooks",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.8.1",
+          "requirement": "Reuse durable sequences, stable event identities, independent consumers and bounded acknowledge/replay",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.8.2",
+          "requirement": "Invoice/payment/partial/received/excess/expiry/late/settlement/loss/refund/reconciliation event coverage",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.8.3",
+          "requirement": "Local callbacks, durable polling and authenticated outbound webhook integration",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.8.4",
+          "requirement": "Versioned canonical HMAC-SHA3-384 exact payload/identity/timestamp envelope and replay protection with dedicated secret",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.8.5",
+          "requirement": "Trusted administrator HTTPS destination policy, validated TLS, no redirects and bounded responses/timeouts/retries",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.8.6",
+          "requirement": "Persist delivery outcomes/restart replay and duplicate handling, separate financial authorization, no secrets or exactly-once claim",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.9",
+      "title": "Refund management",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.9.1",
+          "requirement": "Full and partial previews with exact refundable balances and explicit established destinations",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.9.2",
+          "requirement": "Reuse qualified construction/signing/submission and exact fee limits",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.9.3",
+          "requirement": "Durable identities/original-payment linkage and concurrent refund exclusion",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.9.4",
+          "requirement": "Multiple partial authorization cannot exceed remaining refundable balance",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.9.5",
+          "requirement": "Preserve uncertain signed originals/reservations and reconcile without recreation or input-address destination inference",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.10",
+      "title": "Merchant treasury and payouts",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.10.1",
+          "requirement": "Merchant balances/settlement previews distinct from available wallet liquidity",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.10.2",
+          "requirement": "Explicit treasury destinations, authorized payouts and batching through existing financial infrastructure",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.10.3",
+          "requirement": "Hot liquidity policy observations/schedules never constitute spending authorization",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.10.4",
+          "requirement": "Offline/cold custody and PSBT handoffs through qualified wallet workflows",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.10.5",
+          "requirement": "Fee and balance reconciliation, readiness/spending policies and no automatic custody assumption",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.11",
+      "title": "MercaWeave consolidation",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.11.1",
+          "requirement": "Configurable explicit address/group policies and merchant receipt grouping",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.11.2",
+          "requirement": "Reuse group-aware previews, thresholds, eligible inputs and authorized destinations",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.11.3",
+          "requirement": "Exact fee/bytes/weight/full-byte accounting size/verification cost remain distinct",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.11.4",
+          "requirement": "Explicit consolidation authorization and durable reservations/financial evidence",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.11.5",
+          "requirement": "No cross-merchant/custody grouping, eligibility-dependent savings documented",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.12",
+      "title": "Payment processor and multi-merchant support",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.12.1",
+          "requirement": "Single merchant, noncustodial processor, explicitly authorized custodial processor and watch gateway primitives",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.12.2",
+          "requirement": "Permanent isolated merchant/wallet/invoice/payment/refund/settlement/subscription/reconciliation identities",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.12.3",
+          "requirement": "Merchant-scoped spending authorization and no accidental cross-merchant attribution/spending",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.12.4",
+          "requirement": "Qualify read/watch/financial isolation across roles",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.12.5",
+          "requirement": "Reusable infrastructure only, no hosted/regulatory/marketplace platform",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.13",
+      "title": "Integration APIs and access controls",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.13.1",
+          "requirement": "Typed configuration/invoice/payment/event/balance/settlement/refund/treasury/reconciliation interfaces",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.13.2",
+          "requirement": "Separate read monitoring, issuance, financial mutation, administration and signing capabilities",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.13.3",
+          "requirement": "Online monitoring needs no private spending keys",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.13.4",
+          "requirement": "Reuse established errors, authorization and provider contracts",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.13.5",
+          "requirement": "Portable public semantics suitable for later TypeScript/Go, no unnecessary HTTP server/framework",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.14",
+      "title": "Documentation and examples",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.14.1",
+          "requirement": "Quickstart/checkout/POS/QR/processor/invoice/monitoring/watch/noncustodial/multi-merchant guides",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.14.2",
+          "requirement": "Events/webhooks/refund/treasury/consolidation/backup/restart/config/API/troubleshooting guides",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.14.3",
+          "requirement": "Applicable role-specific MercaWeave eligibility/fees/storage/congestion/custody/recovery/Standard alternatives/configurable policy guidance",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.14.4",
+          "requirement": "Typed APIs and machine inventories for human and AI-assisted integration",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.14.5",
+          "requirement": "Safe executable examples match actual qualified interfaces",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.15",
+      "title": "Integrated qualification",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.15.1",
+          "requirement": "Owned pinned regtest synthetic Standard/MercaWeave merchant receipts, invoices/ownership/idempotency and exact partial/excess/late/expired accounting",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.15.2",
+          "requirement": "Configurable thresholds, surviving-receipt-block depth loss/reorg/conflict/duplicates and settlement/reversal evidence",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.15.3",
+          "requirement": "Durable event/replay and actual authenticated webhook delivery",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.15.4",
+          "requirement": "Actual full/partial refunds/concurrent exclusion, payouts/treasury/consolidation financial evidence",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.15.5",
+          "requirement": "Multi-merchant isolation/watch monitoring/process interruption/restart and backup-dependent workflows",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.15.6",
+          "requirement": "Full accumulated source/freshwheel, relevant generated properties, dependency/package integrity",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.15.7",
+          "requirement": "Historical/frozen/prior implementation/Core integrity with valid input-hash evidence reuse",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK8.16",
+      "title": "Final audit and acceptance",
+      "weight": 2,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK8.16.1",
+          "requirement": "All16 acceptance records/traceability/evidence/current implementation snapshots/dependency/package/document inventories",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.16.2",
+          "requirement": "Core source/binaries unchanged and no unresolved SDK8HIGH/CRITICAL",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.16.3",
+          "requirement": "Preserve inherited maintenance/release/platform/production restrictions",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.16.4",
+          "requirement": "Final report/receipt/commit/push/clean authoritative synchronization and exact accepted100%/overall76%",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK8.16.5",
+          "requirement": "Stop for owner acceptance, no SDK9",
+          "status": "NOT_STARTED"
+        }
+      ]
+    }
+  ],
+  "accepted_sdk8_percent": 0,
+  "overall_sdk_percent": 72,
+  "formula": "72 + (0.04 * accepted SDK8 percentage)",
+  "no_sdk9": true
+}

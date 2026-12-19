@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.1",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "requirements": 4,
+  "total_sdk8_requirements": 83,
+  "prior_qualification": {
+    "source_cases": 596,
+    "installed_cases": 596,
+    "generated_cases": 2000,
+    "historical_checks": 3840,
+    "frozen_hashes": 110,
+    "wheel_entries": 99,
+    "native_artifacts": 11,
+    "native_exports": 48,
+    "runtime_modules": 92,
+    "implementation_inventory_files": 698,
+    "evidence_inventory_files": 83
+  },
+  "prior_counts_scope": "Reused accepted SDK7 records and hash-verified Git snapshots; no new full/live/native run claimed",
+  "owner_receipt_commit": "92eb94937ad04fd4045ca35f1c45c5d075b4510e",
+  "sdk7_acceptance": "ACCEPTED",
+  "core_modified": false,
+  "production_runtime_modified": false,
+  "new_dependencies": [],
+  "persistent_evidence": ".qualification/sdk8/baseline",
+  "sdk9_started": false,
+  "log_sha256": {
+    ".qualification/sdk8/baseline/gate.txt": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+    ".qualification/sdk8/baseline/sdk7-final-audit.txt": "e4735837a62a7dde7706142d3f1903a0af026582ae5b944752aa8adfbc114006",
+    ".qualification/sdk8/baseline/shared-specifications.txt": "5d54799802d8dd6aa5c8dd4c183d410b7c5a618f06836e038c89f3bee45e3d2c"
+  }
+}

@@ -1402,7 +1402,7 @@
       ],
       "returns": "StandardWalletSigner",
       "source": "sdk/python/src/mercatura/wallet/signing.py",
-      "source_sha256": "44e92a22dca83ee3f61983e2a9dc9c18ff2854dc9bb83af0b7bd37f2b1fba28b"
+      "source_sha256": "3bb22b147cea5516c1e884efcb4b04fd9c686dd0916fabf0cf756b0c29350537"
     },
     {
       "qualified_name": "mercatura.wallet.signing.StandardWalletSigner.approve",
@@ -1432,7 +1432,7 @@
       ],
       "returns": "InputReservation",
       "source": "sdk/python/src/mercatura/wallet/signing.py",
-      "source_sha256": "44e92a22dca83ee3f61983e2a9dc9c18ff2854dc9bb83af0b7bd37f2b1fba28b"
+      "source_sha256": "3bb22b147cea5516c1e884efcb4b04fd9c686dd0916fabf0cf756b0c29350537"
     },
     {
       "qualified_name": "mercatura.wallet.signing.StandardWalletSigner.sign",
@@ -1462,7 +1462,7 @@
       ],
       "returns": "SignedPayment",
       "source": "sdk/python/src/mercatura/wallet/signing.py",
-      "source_sha256": "44e92a22dca83ee3f61983e2a9dc9c18ff2854dc9bb83af0b7bd37f2b1fba28b"
+      "source_sha256": "3bb22b147cea5516c1e884efcb4b04fd9c686dd0916fabf0cf756b0c29350537"
     },
     {
       "qualified_name": "mercatura.wallet.signing.StandardWalletSigner.evidence",
@@ -1485,7 +1485,7 @@
       ],
       "returns": "SignedPayment",
       "source": "sdk/python/src/mercatura/wallet/signing.py",
-      "source_sha256": "44e92a22dca83ee3f61983e2a9dc9c18ff2854dc9bb83af0b7bd37f2b1fba28b"
+      "source_sha256": "3bb22b147cea5516c1e884efcb4b04fd9c686dd0916fabf0cf756b0c29350537"
     },
     {
       "qualified_name": "mercatura.transactions.independent.TransactionResources",

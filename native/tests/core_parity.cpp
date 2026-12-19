@@ -42,12 +42,21 @@ int main(int argc,char** argv){
             auto tx=mercaweave::DecodeTransaction(raw);auto mapping=mercaweave::Reconstruct(tx,spent);
             mercaweave::Statistics stats;mercaweave::CheckOwnership(mapping,spent,genesis,stats);
             auto sizes=mercaweave::Measure(tx);auto manifest=mercaweave::Manifest(mapping);
+            auto hashes=mercaweave::TransactionHashes(tx,spent,genesis,mapping);
+            std::array<uint8_t,32> components_hash{},final_hash{};CSHA256 components_sha,final_sha;
+            for(const auto* part:{&hashes.prev,&hashes.amount,&hashes.script,&hashes.sequence,&hashes.output,&hashes.tx,&hashes.manifest})components_sha.Write(part->data(),part->size());
+            components_sha.Finalize(components_hash.data());
+            for(const auto& group:mapping.groups){auto digest=mercaweave::Digest(genesis,hashes,group);final_sha.Write(digest.data(),digest.size());}
+            final_sha.Finalize(final_hash.data());
+            auto verification=mercaweave::Verify(tx,spent,genesis,{});
             auto stripped=mercaweave::Wire(tx,false);std::array<uint8_t,32> wire_hash{},manifest_hash{};
             CSHA256().Write(stripped.data(),stripped.size()).Finalize(wire_hash.data());
             CSHA256().Write(manifest.data(),manifest.size()).Finalize(manifest_hash.data());
             std::printf("{\"total\":%zu,\"stripped\":%zu,\"weight\":%zu,\"fee_bytes\":%zu,\"group_cost\":%zu,\"groups\":%zu,\"grouped_inputs\":%zu,\"stripped_sha256\":\"",sizes.total,sizes.stripped,sizes.weight,sizes.fee_bytes,4*mapping.groups.size()+mapping.inputs,mapping.groups.size(),mapping.inputs);
             for(auto byte:wire_hash)std::printf("%02x",static_cast<unsigned>(byte));std::printf("\",\"manifest_sha256\":\"");
-            for(auto byte:manifest_hash)std::printf("%02x",static_cast<unsigned>(byte));std::puts("\"}");return 0;
+            for(auto byte:manifest_hash)std::printf("%02x",static_cast<unsigned>(byte));std::printf("\",\"components_sha256\":\"");
+            for(auto byte:components_hash)std::printf("%02x",static_cast<unsigned>(byte));std::printf("\",\"final_sha256\":\"");
+            for(auto byte:final_hash)std::printf("%02x",static_cast<unsigned>(byte));std::printf("\",\"signatures_valid\":%s}\n",verification.valid?"true":"false");return 0;
         }catch(const std::exception&){return 1;}
     }
     if(argc==3 && std::string_view(argv[1])=="--sdk7-address"){

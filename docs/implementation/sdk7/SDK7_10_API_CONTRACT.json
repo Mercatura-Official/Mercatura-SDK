@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "scope": "Native grouped authorization and inherited durable signing lifecycle; mixed/offline gates remain separate",
+  "entrypoints": [
+    {
+      "name": "mercatura.transactions.group_authorization.GroupDigests",
+      "signature": "(components: tuple[bytes, ...], transaction: bytes, manifest: bytes, authorization: tuple[bytes, ...]) -> None",
+      "source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "source_sha256": "d81d5dda037c2cc3a0706c54b8ce55e81e4a90affb21774a7d8b4e9f6994afd4"
+    },
+    {
+      "name": "mercatura.transactions.group_authorization.grouped_digests",
+      "signature": "(native: mercatura.crypto.native.NativeLibrary, prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction) -> mercatura.transactions.group_authorization.GroupDigests",
+      "source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "source_sha256": "d81d5dda037c2cc3a0706c54b8ce55e81e4a90affb21774a7d8b4e9f6994afd4"
+    },
+    {
+      "name": "mercatura.transactions.group_authorization.attach_group_signatures",
+      "signature": "(prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction, signatures: tuple[bytes, ...], *, resources: mercatura.transactions.independent.TransactionResources | None = None) -> bytes",
+      "source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "source_sha256": "d81d5dda037c2cc3a0706c54b8ce55e81e4a90affb21774a7d8b4e9f6994afd4"
+    },
+    {
+      "name": "mercatura.transactions.group_authorization.verify_grouped",
+      "signature": "(native: mercatura.crypto.native.NativeLibrary, prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction, raw: bytes, *, resources: mercatura.transactions.independent.TransactionResources | None = None) -> bool",
+      "source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "source_sha256": "d81d5dda037c2cc3a0706c54b8ce55e81e4a90affb21774a7d8b4e9f6994afd4"
+    },
+    {
+      "name": "mercatura.wallet.group_signing.GroupWalletSigner",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, provider, *, selection_policy: mercatura.wallet.group_selection.GroupSelectionPolicy | None = None, resources: mercatura.transactions.independent.TransactionResources | None = None, dust_rate: mercatura.amounts.FeeRate = FeeRate(numerator=1, denominator=1000))",
+      "source": "sdk/python/src/mercatura/wallet/group_signing.py",
+      "source_sha256": "39733249591ff7cf43749c3cd2e06567aaebf8dc60f665162bbf3946e911ded7"
+    },
+    {
+      "name": "mercatura.wallet.group_signing.GroupWalletSigner.approve",
+      "signature": "(self, operation, preview, *, authorize=False)",
+      "source": "sdk/python/src/mercatura/wallet/signing.py",
+      "source_sha256": "3bb22b147cea5516c1e884efcb4b04fd9c686dd0916fabf0cf756b0c29350537"
+    },
+    {
+      "name": "mercatura.wallet.group_signing.GroupWalletSigner.sign",
+      "signature": "(self, operation, *, claim, authorize=False)",
+      "source": "sdk/python/src/mercatura/wallet/signing.py",
+      "source_sha256": "3bb22b147cea5516c1e884efcb4b04fd9c686dd0916fabf0cf756b0c29350537"
+    },
+    {
+      "name": "mercatura.wallet.group_signing.GroupWalletSigner.evidence",
+      "signature": "(self, operation, *, claim)",
+      "source": "sdk/python/src/mercatura/wallet/signing.py",
+      "source_sha256": "3bb22b147cea5516c1e884efcb4b04fd9c686dd0916fabf0cf756b0c29350537"
+    }
+  ]
+}

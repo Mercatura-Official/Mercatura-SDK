@@ -1,6 +1,6 @@
 # MercaWeave groups for independent wallet developers
 
-This guide describes the SDK7 lifecycle/address layer over the qualified SDK6 wallet engine. Complete independent grouped payments, group-aware selection and full group recovery still have later SDK7 acceptance gates. Version1.0.0-dev is restricted development software, not a public stable release or independent security certification. Keep private files in owned0700 directories and load only explicitly trusted native artifacts.
+This guide describes the SDK7 group lifecycle, monitoring, selection, funding and grouped signing layers over the qualified SDK6 wallet engine. Complete mixed/offline workflows and full group recovery still have later SDK7 acceptance gates. Version1.0.0-dev is restricted development software, not a public stable release or independent security certification. Keep private files in owned0700 directories and load only explicitly trusted native artifacts.
 
 ## Create and inspect a private or offline group
 
@@ -190,6 +190,40 @@ remainder handling. Below-dust surplus is rejected by default; setting
 deducts a fee from a recipient or overrides the approved absolute/rate/resource caps.
 Group addresses do not compress the current spending authorization when all inputs
 are Standard PQ. See the [MercaWeave economics and recovery guide](../native/MERCAWEAVE.md).
+
+## Authorize and sign with independent group custody
+
+`GroupWalletSigner(groups, provider)` extends the existing wallet signing lifecycle.
+`approve(operation, preview, authorize=True)` retains immutable transaction intent
+and exact input/change/fee evidence before obtaining the one-time claim and durable
+reservations. `sign(operation, claim=ticket.claim, authorize=True)` independently
+reconstructs that request, verifies trusted public previous-output evidence and
+uses opaque native group keys. Every signature must succeed and verify locally
+before signed bytes become durable transaction evidence.
+
+At this checkpoint the controller supports MercaWeave spending inputs and Standard
+PQ or MercaWeave recipients, including repeated outputs and owned change. Mixed
+spending-input authorization remains the separate SDK7.11 gate. The exact
+transaction/body/manifest/final digests and signatures match unmodified Core;
+isolated activated regtest accepted and confirmed an actual two-input, one-group
+transaction with two separate750-unit outputs and a6-unit fee. This is a specific
+measured fixture, not a universal fee or throughput guarantee.
+
+`evidence(operation, claim=...)` retrieves the original signed artifact while locked.
+Unknown previous outputs stop before signing starts. Native failure after signing
+begins retains an explicit financial hold; expired callers cannot obtain another
+claim or silently cancel/recreate the payment. Concurrent workers cannot sign the
+same claim twice. Custody revocation during signing quarantines durable evidence.
+Treat local signature validity, Core policy acceptance, submission and confirmation
+as distinct facts. Generic RPC financial mutations remain guarded; the independent
+submission/reconciliation integration has its own SDK7.13 qualification gate.
+
+Choose actual eligible groups according to custody risk and recovery boundaries.
+Shared-key compromise can affect associated funds; keep master/child material in
+qualified native handles, retain all issuance/financial evidence and never trade
+recovery readiness for compression. Paying a grouped destination alone does not
+reduce Standard PQ input signatures. Read the [comprehensive MercaWeave guide](../native/MERCAWEAVE.md)
+and the outstanding recovery limitations above before integrating signing.
 
 ## Existing Core custody
 

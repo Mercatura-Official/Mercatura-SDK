@@ -1,3 +1,42 @@
+# Current SDK7 grouped signing acceptance checkpoint
+
+SDK7.1-9 accepted/synchronized49%,overall66.90%,latest77d3267.
+SDK7.10 qualified16 distinct source/16 fresh installed PASS,95 exact wheel entries.
+Pending this commit/push; after authoritative sync56%SDK7/67.60%overall.
+Native group digests/domain/manifest/final bytes match actual unmodified Core;
+1/2/64 inputs and2-group native signatures verify in Core. Existing Standard signer
+financial lifecycle extended by narrow hooks; GroupWalletSigner inherits approved
+claims/requests/trusted prior outputs/reservations/evidence. Unknown/RNG failure/
+concurrent signers/revoked custody/locked evidence PASS. No new native implementation
+or ABI/export/dependency change; qualified native production stays48exports/11files.
+ACTUAL live Core PASS:2 v3 inputs,1 group/signature,2 separate750-unit repeated
+recipient outputs,6-unit fee,5563 bytes/6226 weight/6 cost,confirmed1,remaining1994.
+Three new blocks total on existing activated103-block fixture; final106. No capacity
+benchmark or repeated maturity chain. New SDK7 private material NEVER sent to Core;
+only old disposable SDK6 faucet seed imported; protected temporary pqseed deleted.
+Initial genericRPC5009 attempt made no mutation. CLI unquoted txid parsing failed
+AFTER faucet broadcast; original exact transaction reconciled without resubmission.
+Final live runPASS,NodeSTOPPED,original SDK6 fixture DB SHA unchanged. Failed logs
+retained, not passed. Frozen110/prior139/215/410/628/CorePASS. Four inherited matters
+and production/restricted-build limitations remain. All jobs complete.
+NEXT verify10 authoritative sync; SDK7.11 full mixed authorization and safe
+Standard-only GroupSelectionPlan dispatch. Current grouped verifier/signer/funder
+reject non-v3 input combinations rather than accept bypass callbacks. Existing
+standard_auth_digest rejects all previous-output scripts exceptv2; extend only
+according to pinned Core actual Standard PQ digest/verification semantics, preserving
+old Standard behavior. Use actual Core verifier callback, not a lambdaTrue bypass.
+Reuse activated fixture /tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r at106 and wallet
+sdk7-group-live/wallet.sqlite (synthetic password in qualification source); all nodes
+stopped. Private SDK7 group operation sdk7-live-grouped-spend remainsSIGNED with
+permanent raw evidence; Core confirms its original txid. Do not recreate/retry it.
+Test-node checkpoint sdk7-group-live/checkpoint.json recordsCONFIRMED originaltx.
+For11 fund/spend existing owned outputs with new explicit operations, preserving
+old SDK6 mixed candidate untouched. Source default fixture remains stopped/unchanged.
+Then PSBT12/submission13/consolidation14/full group recovery15/docs16/integrated17/
+final18 STOPowner. Mandatory group recovery still5004 until15; noSDK8.
+
+## Previous checkpoints
+
 # Current SDK7 fee qualification acceptance checkpoint
 
 SDK7.1-8 accepted/synchronized42%,overall66.20%,latest400f3bf.

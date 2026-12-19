@@ -55,6 +55,7 @@ def owned_standard_key(wallet,address_sequence,script):
 
 
 class StandardWalletSigner:
+    _verify_fees=staticmethod(verify_signed_fees)
     def __init__(self,wallet,provider,*,dust_rate=DEFAULT_DUST_RATE):
         if type(wallet) is not EncryptedWallet or provider.network!=wallet.identity.network or type(dust_rate) is not FeeRate:raise ValidationError(4001)
         self.wallet=wallet;self.database=wallet.database;self.provider=provider;self.dust_rate=dust_rate
@@ -62,6 +63,12 @@ class StandardWalletSigner:
 
     def _owned_key(self,address_sequence,script):
         return owned_standard_key(self.wallet,address_sequence,script)
+
+    def _selection_from_saved(self,saved,outputs):
+        return SelectionPlan(saved['wallet_id'],saved['genesis_hash'],tuple(outputs),Amount(saved['target']),Amount(saved['estimated_fee']),saved['estimated_signed_size'],saved['base_size'],FeeRate(*saved['rate']),Amount(saved['maximum_fee']),saved['height'],saved['block_hash'],saved['revision'],saved['strategy'])
+
+    def _fund_preview(self,selection,recipients,**options):
+        return fund_standard(self.wallet.identity.network,selection,recipients,**options)
 
     def _validate_preview(self,preview,*,verify_ownership=True):
         if type(preview) is not FundingPreview or preview.selection.wallet_id!=self.wallet.identity.wallet_id or preview.prepared.network!=self.wallet.identity.network:raise ValidationError(4001)
@@ -117,12 +124,12 @@ class StandardWalletSigner:
             for item in request['selected']:
                 observation=OutputObservation(OutPoint(item['txid'],item['vout']),Amount(item['units']),item['address_sequence'],item['state'],item['height'],item['block_hash'],item['coinbase'],item['spending_txid'])
                 outputs.append(StoredOutput(item['sequence'],observation,item['version']))
-            selection=SelectionPlan(saved['wallet_id'],saved['genesis_hash'],tuple(outputs),Amount(saved['target']),Amount(saved['estimated_fee']),saved['estimated_signed_size'],saved['base_size'],FeeRate(*saved['rate']),Amount(saved['maximum_fee']),saved['height'],saved['block_hash'],saved['revision'],saved['strategy'])
+            selection=self._selection_from_saved(saved,outputs)
             if selection.approval()!=saved:raise WalletError(6008)
             recipients=tuple(TransactionOutput(Address.parse(item['address'],self.wallet.identity.network),Amount(item['units'])) for item in request['recipients'])
             change=request['change'];change_address=Address.parse(change['address'],self.wallet.identity.network) if change is not None else ScriptPubKey(bytes.fromhex(request['selected'][0]['script'])).address(self.wallet.identity.network)
             limits=FeeLimits(Amount(request['limits']['fee']),FeeRate(*request['limits']['rate']))
-            preview=fund_standard(self.wallet.identity.network,selection,recipients,change_address=change_address,limits=limits,dust_rate=self.dust_rate,change_position=None if change is None else change['index'],locktime=request['locktime'],allow_fee_remainder=request['allow_fee_remainder'],resources=TransactionResources(**request['resources']),sequences=tuple(request['sequences']))
+            preview=self._fund_preview(selection,recipients,change_address=change_address,limits=limits,dust_rate=self.dust_rate,change_position=None if change is None else change['index'],locktime=request['locktime'],allow_fee_remainder=request['allow_fee_remainder'],resources=TransactionResources(**request['resources']),sequences=tuple(request['sequences']))
             if bytes.fromhex(preview.prepared.transaction.raw)!=construction.raw or preview.encoded_fee.units!=request['fee']:raise WalletError(6008)
             return self._validate_preview(preview,verify_ownership=verify_ownership)[0]
         except (KeyError,TypeError,ValueError,IndexError):raise WalletError(6008) from None
@@ -149,22 +156,30 @@ class StandardWalletSigner:
         if self.provider.status().block_hash!=status.block_hash:raise FinancialSafetyError(8016)
         return tuple(spent),tuple(current)
 
+    def _signing_context(self):
+        self.wallet._native.validate_protocol_context(4,STANDARD_CONTEXT)
+
+    def _sign_witnesses(self,preview,spent,current):
+        witnesses=[]
+        for index,row in enumerate(current):
+            digest=standard_auth_digest(self.wallet._native,self.wallet.identity.network,preview.prepared.transaction,spent,index)
+            with self._owned_key(row.observation.address_sequence,spent[index].script) as (secret,public):
+                signature=secret.sign(digest,context=STANDARD_CONTEXT)
+                if not public.verify(digest,signature,context=STANDARD_CONTEXT):raise FinancialSafetyError(8013)
+                witnesses.append((signature,public.export()))
+        return tuple(witnesses)
+
     def sign(self,operation,*,claim,authorize=False):
         if authorize is not True:raise FinancialSafetyError(8007)
         with self.wallet._custody():
             construction=self.signing.construction(operation,claim=claim)
             if construction.state!='CONSTRUCTED':raise WalletError(6011)
             preview=self._preview_from_request(construction);spent,current=self._trusted_context(construction,preview)
-            self.wallet._native.validate_protocol_context(4,STANDARD_CONTEXT)
-            owner=self.signing.begin_signing(construction,generation=self.wallet._generation);witnesses=[]
-            for index,row in enumerate(current):
-                digest=standard_auth_digest(self.wallet._native,self.wallet.identity.network,preview.prepared.transaction,spent,index)
-                with self._owned_key(row.observation.address_sequence,spent[index].script) as (secret,public):
-                    signature=secret.sign(digest,context=STANDARD_CONTEXT)
-                    if not public.verify(digest,signature,context=STANDARD_CONTEXT):raise FinancialSafetyError(8013)
-                    witnesses.append((signature,public.export()))
+            self._signing_context()
+            owner=self.signing.begin_signing(construction,generation=self.wallet._generation)
+            witnesses=self._sign_witnesses(preview,spent,current)
             raw=serialize_transaction(preview.prepared.transaction,witnesses=tuple(witnesses),maximum_bytes=preview.resources.maximum_bytes)
-            verify_signed_fees(preview,raw);signed=decode_transaction(raw,maximum_bytes=preview.resources.maximum_bytes)
+            self._verify_fees(preview,raw);signed=decode_transaction(raw,maximum_bytes=preview.resources.maximum_bytes)
             held=self.store._persist_signed(operation,signed.txid.value,raw,claim=claim,signing_owner=owner,expected_generation=self.wallet._generation,expected_outputs=tuple((row.sequence,row.version) for row in current))
             if held:raise FinancialSafetyError(8008)
             return SignedPayment(operation,signed.txid.value,signed.wtxid.value,preview.encoded_fee,'SIGNED',raw)
@@ -172,6 +187,6 @@ class StandardWalletSigner:
     def evidence(self,operation,*,claim):
         construction=self.signing.construction(operation,claim=claim);evidence=self.store.signed_evidence(operation)
         if evidence is None:raise WalletError(6008)
-        preview=self._preview_from_request(construction,verify_ownership=False);verify_signed_fees(preview,evidence[1]);signed=decode_transaction(evidence[1],maximum_bytes=preview.resources.maximum_bytes)
+        preview=self._preview_from_request(construction,verify_ownership=False);self._verify_fees(preview,evidence[1]);signed=decode_transaction(evidence[1],maximum_bytes=preview.resources.maximum_bytes)
         if signed.txid.value!=evidence[0]:raise WalletError(6008)
         return SignedPayment(operation,signed.txid.value,signed.wtxid.value,preview.encoded_fee,construction.state,evidence[1])

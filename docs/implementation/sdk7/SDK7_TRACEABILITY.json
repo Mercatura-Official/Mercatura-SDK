@@ -228,53 +228,58 @@
       "id": "SDK7.9",
       "title": "Fee and transaction-size optimization",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.9.1",
           "requirement": "Precise Standard PQ and eligible grouped strategy comparisons",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_9_QUALIFICATION.json"
         },
         {
           "id": "SDK7.9.2",
           "requirement": "Expose distinct bytes/full-byte fee size/weight/verification cost/group overhead/fee and exact savings",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_9_QUALIFICATION.json"
         },
         {
           "id": "SDK7.9.3",
           "requirement": "Qualify estimates against actual final transactions/Core; never claim universal historic savings",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_9_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "77d32675a1daa258e907b11a342056c330815905"
     },
     {
       "id": "SDK7.10",
       "title": "Grouped transaction signing",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.10.1",
           "requirement": "Independent native grouped authorization with exact signature and reference encoding",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_10_QUALIFICATION.json"
         },
         {
           "id": "SDK7.10.2",
           "requirement": "Bind explicit authorization and opaque custody to exact transaction and trusted previous outputs",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_10_QUALIFICATION.json"
         },
         {
           "id": "SDK7.10.3",
           "requirement": "Verify locally and reject unsupported/ineligible combinations",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_10_QUALIFICATION.json"
         },
         {
           "id": "SDK7.10.4",
           "requirement": "Actual independent MercaWeave spends accepted and confirmed by isolated pinned Core",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_10_QUALIFICATION.json"
         }
       ]
     },
@@ -493,8 +498,8 @@
       ]
     }
   ],
-  "accepted_sdk7_percent": 42,
-  "overall_sdk_percent": 66.2,
+  "accepted_sdk7_percent": 49,
+  "overall_sdk_percent": 66.9,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
   "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
 }

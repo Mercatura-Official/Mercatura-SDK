@@ -1,0 +1,32 @@
+{
+  "confirmations": 1,
+  "confirmed_balance": 1994,
+  "durable_original_submission_evidence": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r/sdk7-group-live/checkpoint.json",
+  "fee_units": 6,
+  "fixture": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r",
+  "funding_sync_steps": 320,
+  "grouped_inputs": 2,
+  "groups": 1,
+  "mined_blocks": 3,
+  "owned_node_state": "STOPPED",
+  "quoted_group_fee_units": 6,
+  "quoted_standard_fee_units": 11,
+  "recipient_units": [
+    750,
+    750
+  ],
+  "repeated_outputs": 2,
+  "runtime_seconds": 32.801,
+  "schema_version": 1,
+  "seed_scope": "Only disposable SDK6 faucet seed imported into isolated Core; SDK7 private custody never exported",
+  "serialized_bytes": 5563,
+  "signatures": 1,
+  "source_fixture_unchanged": true,
+  "spend_sync_steps": 7,
+  "standard_comparison": "COUNTERFACTUAL_ONLY",
+  "status": "PASS",
+  "txid": "22b5175f7f562a254ffaeaa9d260b06a968cbe1bf35580cf4a61c70dedea7bed",
+  "verification_cost": 6,
+  "wallet_id": "9a29684e-13a4-41b0-8a5f-78d1dc9e3f5f",
+  "weight": 6226
+}

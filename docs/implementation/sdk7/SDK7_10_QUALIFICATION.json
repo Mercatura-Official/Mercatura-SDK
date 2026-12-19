@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.10",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_tests": 16,
+  "installed_tests": 16,
+  "scope": "3 native authorization/6 group controller/7 inherited Standard signer cases; initial14 plus current financial boundaries3 (one repeated case) cover final16 distinct; zero skips",
+  "wheel": "SDK7_10_WHEEL_QUALIFICATION.json",
+  "wheel_entries": 95,
+  "api": "SDK7_10_API_CONTRACT.json",
+  "live": "SDK7_10_LIVE_QUALIFICATION.json",
+  "qualified": [
+    "Exact Core body components,296-byte transaction and2085-byte final payloads, canonical manifest/domain hashes using qualified native PQH384",
+    "Four exact Core digest/native signature parity layouts:1/2/64 single-group inputs and2 groups; invalid signature=False and malformed refs rejected",
+    "Opaque private group derivation, native secure signing randomness and key cleanup reused; no native cryptographic implementation duplication",
+    "Existing approval/request fingerprints, one-time claims/reservations, trusted previous outputs and durable signed evidence lifecycle extended through narrow private hooks",
+    "Unknown context stops before signing; native failure retains one-time hold, concurrent signer exclusion, revoked custody quarantines durable evidence",
+    "Independent local verification before financial evidence publication; signatures assembled only after all succeed",
+    "Actual pinned Core activated regtest:2 inputs/1 group/1 signature, repeated750+750 outputs,6-base-unit fee,5563 serialized bytes/6226 weight/6 cost,confirmed once and exact1994-unit remaining balance"
+  ],
+  "live_scope": "Owned stopped SDK6 activated fixture reused;3 new blocks total, no repeated100-block chain or capacity benchmark. New SDK7 custody never exported; only disposable old SDK6 faucet seed imported into isolated Core. Original source fixture SHA unchanged.",
+  "live_attempts": [
+    "Generic RPC guard correctly refused wallet creation with5009 before any mutation; test harness moved to pinned owned-node CLI without weakening SDK guard",
+    "CLI unquoted successful faucet txid caused response parsing3001 after broadcast; original signed transaction durably retained, later reconciled by exact Core transaction/hex presence; no resubmission/recreation/resigning",
+    "Final live runPASS,owned nodeSTOPPED; runtime32.801s for resumed successful qualification; total3 blocks across attempts"
+  ],
+  "remaining": "Full mixed/Standard-only GroupSelectionPlan dispatch7.11, PSBT/offline7.12, submission/reconciliation7.13, consolidation7.14, complete group recovery7.15 and integrated17 mandatory. Public grouped verifier rejects non-v3 inputs until qualified mixed support.",
+  "native_reuse": "SDK7.2 production bytes unchanged48exports/11artifacts; only Core test oracle extended, production native sanitizer evidence remains applicable",
+  "baseline": "Frozen110/prior139/215/410/628 snapshots/pinned Core source+binaries PASS; prior3840 semantic evidence valid until mandatory17/18 gates",
+  "logs_sha256": {
+    "/tmp/sdk7-10-core-build.log": "5215469f511e0a18e4cce0a43e4657e4925ffd12c43138997eaadf4bc4fa16dc",
+    "/tmp/sdk7-10-authorization-source.log": "c3b006f4d23acd804cc3d218661839e194c97fd8af20ae955244799b7f8e13c9",
+    "/tmp/sdk7-10-standard-signing-source.log": "9c9613af8ae44ab2275d9660ffe30ad91363d539ab1a12ed04b4fb6299988a71",
+    "/tmp/sdk7-10-signing-source.log": "2e687d88861e2325847ee2381e7824c630a6bd5fd0b8c5582e09e652018829ce",
+    "/tmp/sdk7-10-controller-source.log": "c7cf958043e1544d1e104a2b62d7d82e48e5fe73208dd4fd7be8f3fd546c4c3e",
+    "/tmp/sdk7-10-controller-wheel.log": "2623e5879193bf293056568f65603fc95e1a870517b77ecd3c6fae3aaf1cdf28",
+    "/tmp/sdk7-10-financial-boundaries.log": "05fadad915e542b991bb6815ed9561bef53fbf499494c51aa2a08f36e2aac8f9",
+    "/tmp/sdk7-10-final-wheel.log": "89150c5aad32ad9c66470d8da8f81d75de528a24c1f6bb22650ed390a2ab3e6d",
+    "/tmp/sdk7-10-live.log": "46cf3bde151d4a746b2fdb8b987d48d84519acfebfa2a72395573f673cd4a050",
+    "/tmp/sdk7-10-live-2.log": "39b9ec704e2953de075c58959f40d6a1f14f7850b683c28090da9a9081935ccf",
+    "/tmp/sdk7-10-live-3.log": "996751649dace398a36f8009fe59dfb8355f4c17910059b128e3a19bf06dfef1",
+    "/tmp/sdk7-10-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311",
+    "/tmp/sdk7-10-final-docs.log": "44ee70b62f33b55301012bf6f45e58adabc355ae141614652d4275dc22096c0a"
+  },
+  "next": "After authoritative sync56%SDK7/67.60%overall; immediately7.11 mixed and Standard interoperability. NoSDK8"
+}

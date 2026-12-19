@@ -412,75 +412,86 @@
       "id": "SDK8.11",
       "title": "MercaWeave consolidation",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.11.1",
           "requirement": "Configurable explicit address/group policies and merchant receipt grouping",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_11_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_11_COMMIT"
+          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf"
         },
         {
           "id": "SDK8.11.2",
           "requirement": "Reuse group-aware previews, thresholds, eligible inputs and authorized destinations",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_11_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_11_COMMIT"
+          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf"
         },
         {
           "id": "SDK8.11.3",
           "requirement": "Exact fee/bytes/weight/full-byte accounting size/verification cost remain distinct",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_11_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_11_COMMIT"
+          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf"
         },
         {
           "id": "SDK8.11.4",
           "requirement": "Explicit consolidation authorization and durable reservations/financial evidence",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_11_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_11_COMMIT"
+          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf"
         },
         {
           "id": "SDK8.11.5",
           "requirement": "No cross-merchant/custody grouping, eligibility-dependent savings documented",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_11_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_11_COMMIT"
+          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf"
         }
-      ]
+      ],
+      "commit": "9ea75153db4d862abf653e908fa0e3263e383baf"
     },
     {
       "id": "SDK8.12",
       "title": "Payment processor and multi-merchant support",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.12.1",
           "requirement": "Single merchant, noncustodial processor, explicitly authorized custodial processor and watch gateway primitives",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_12_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_12_COMMIT"
         },
         {
           "id": "SDK8.12.2",
           "requirement": "Permanent isolated merchant/wallet/invoice/payment/refund/settlement/subscription/reconciliation identities",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_12_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_12_COMMIT"
         },
         {
           "id": "SDK8.12.3",
           "requirement": "Merchant-scoped spending authorization and no accidental cross-merchant attribution/spending",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_12_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_12_COMMIT"
         },
         {
           "id": "SDK8.12.4",
           "requirement": "Qualify read/watch/financial isolation across roles",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_12_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_12_COMMIT"
         },
         {
           "id": "SDK8.12.5",
           "requirement": "Reusable infrastructure only, no hosted/regulatory/marketplace platform",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_12_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_12_COMMIT"
         }
       ]
     },

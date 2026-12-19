@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "finding": "SDK8-METADATA-001",
+  "original_fixture_reused": true,
+  "added_wallet_records": 1,
+  "added_consumer_records": 1,
+  "counts": {
+    "wallet_bindings": {
+      "records": 1001,
+      "pages": 5
+    },
+    "accounting_consumers": {
+      "records": 1001,
+      "pages": 5
+    }
+  },
+  "legacy_materialization_bounded": true,
+  "point_lookup_preserved": true,
+  "explicit_provisioning_budgets_and_active_custody": "separate6caseunitgatePASS",
+  "core_nodes_started": 0,
+  "private_keys": 0,
+  "financial_operations": 0,
+  "mining": 0,
+  "old_benchmark_repeated": false
+}

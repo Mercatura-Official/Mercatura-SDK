@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.12",
+  "status": "PASS_PENDING_COMMIT_AND_SYNCHRONIZATION",
+  "source_tests": 37,
+  "installed_tests": 37,
+  "scope": "13processor+6registrycapacity+5SDK4storage+13merchantstorage",
+  "source_log": ".qualification/sdk8/processor/source-final.txt",
+  "wheel": "SDK8_12_WHEEL_QUALIFICATION.json",
+  "wheel_inventory": 117,
+  "retained_wheel_sha256": "2a650cf0f032b2ff2dcae07f0eb7ff97dffae18f15b4f72db181188d3e65bf1e",
+  "live": "SDK8_12_LIVE_QUALIFICATION.json",
+  "metadata_gate": "SDK8_12_METADATA_QUALIFICATION.json",
+  "results": [
+    "Immutable explicit single/noncustodial/authorizedcustodial/watch profiles and merchant scopes; trusted admin setup, explicit permerchant custody and spending policy references, no implicit financialauthorization",
+    "Wallet roles subset permanentbinding, no source/merchant/network confusion or capabilitypromotion; unknownprofiles/roles failclosed; retirement preservesreadhistory but blocksnewactiveauthority",
+    "Genuine SDK6WATCH_ONLY/noVault source accepted for monitoring; private source rejected fromwatch/noncustodial; financial role requests rejected",
+    "Actualpreserved native/Core invoice/payment/refund/financialwallet/event sources isolated;10crossscope/unsafeoperations rejected; separateconsumerssameexternalname, nativeack leavesRPCpending",
+    "ExistingSDK4 UNIQUE(endpoint,wallet) rejectsreal sameCorewallet newalias evenwithdifferentownedanchor;0newfinancialoperations/wallets/blocks at126",
+    "SDK8-METADATA-001 actualdefault1001st wallet/consumer metadata cap reproduced withoutCore/keys; remove defaultlifetime quotas, retain explicitprovisioningbudgets and activecolddefault1000; legacywalletlist bounded and pointlookups+indexedkeysetexports preserveall1001 records",
+    "Existing1000record fixture reused: only1wallet+1consumer added, completebounded1001/1001export; no oldmillionbenchmark/nativebuild/maturechainrecovery repeat"
+  ],
+  "failed_incomplete_attempts": [],
+  "watch_scope": "Thisphase qualifies actualkeyfree source/role primitives and genuinewatchDB. End-to-end public invoice issuance and actualCorewatch receipt gate remains mandatorySDK8.13/15, notclaimedhere.",
+  "api": "SDK8_12_API_CONTRACT.json",
+  "guide": "docs/merchant/MULTI_MERCHANT_PROCESSING.md",
+  "integrity": "SDK8.11 full frozen110/prior snapshot/historical3840evidence/Core source+binary gate reused; approvedspec/Core sourcehashes and no trackedCorechanges reverified; owner untrackedCorebuildfiles leftuntouched",
+  "production_qualification": "Inherited production/platform/release and fourmaintenance matters preserved; no hostedbusiness/regulatory/marketplace/server, no unrestrictedqualification orfinality",
+  "sdk9_started": false,
+  "input_sha256": {
+    "sdk/python/src/mercatura/merchant/processor.py": "3fea228830ce250362f2c38f11e7d6774e7c19bed2ac8346cce3e3643742f146",
+    "sdk/python/src/mercatura/exchange/store.py": "b5e2b8338aac423c971671318481f5a46f1134c10750f79b044cbb6eb3fb0023",
+    "sdk/python/src/mercatura/exchange/merchant_schema.py": "0d756cfb5408217787b886854ab29f0a967f0974acfb7b43f00bcf5fd25707f3",
+    "sdk/python/tests/test_merchant_processor.py": "194b98f8eb195c5b3f4b48d6befc4bdea382270a1d1d1ae98afaf7ae78f1b8cc",
+    "sdk/python/tests/test_exchange_registry_capacity.py": "a0314ed423f3775ebcff8f6bcead2880b366bbd98924bca41d6cb506974d0c13",
+    "scripts/sdk8_processor_live_qualify.py": "377e54844a08f21055c2bcfa786ad85c4e6f5e7f5c8a7ccc647554b6e465ec95"
+  }
+}

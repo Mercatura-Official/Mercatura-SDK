@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.12",
+  "files": {
+    ".qualification/sdk8/processor/live-initial.txt": "46b13586fcb6ac50a195042ca4962c151c4c5547d2b867053a2e234ba3c25235",
+    ".qualification/sdk8/processor/metadata-capacity-final.txt": "0c0eceb997857698467da542c0a10e2488aaa7a9db018bf6c113565652736c32",
+    ".qualification/sdk8/processor/metadata-limit-reproduction.txt": "8dbc49cece150d4b7e4d43d731c9af7739bfe8ee52d11852fa1b2e394e426dc1",
+    ".qualification/sdk8/processor/source-final.txt": "b76380fc45c555c47aef6bfaaa581afffee14387f9297ad2f462468c81a2a2b0",
+    ".qualification/sdk8/processor/source-initial.txt": "278165ec64201dac0e7d2846b10486577d0056f25ed990aea38b46fdf5eac622",
+    ".qualification/sdk8/processor/wheel-final.txt": "bdb6ddce1a7f941fd0bab3ca2219d27bbeaf3cf46bdcce675df77d205690465e"
+  },
+  "metadata_fixture": ".qualification/sdk8/processor/metadata-reproduction persistent1001wallet/1001consumer noCore/keys/financialdata",
+  "actual_scope_fixture": ".qualification/sdk8/fixtures/merchant-main/processor/isolation.json andseparateeventstores",
+  "wheel": "SDK8_12_WHEEL_QUALIFICATION.json",
+  "persistence": "Preserve .qualification across restarts"
+}

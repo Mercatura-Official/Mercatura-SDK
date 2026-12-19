@@ -41,13 +41,15 @@ class StoragePolicy:
     cache_kib: int=8192
     maximum_instances: int=1000
     maximum_nodes_per_instance: int=100
-    maximum_wallets_per_instance: int=1000
-    maximum_consumers_per_instance: int=1000
+    maximum_wallets_per_instance: int|None=None
+    maximum_consumers_per_instance: int|None=None
     record_quotas: tuple=()
 
     def __post_init__(self):
-        for value in (self.page_size,self.maximum_page_size,self.maximum_materialized,self.maximum_pending_events,self.maximum_batch_queue,self.maximum_instances,self.maximum_nodes_per_instance,self.maximum_wallets_per_instance,self.maximum_consumers_per_instance):
+        for value in (self.page_size,self.maximum_page_size,self.maximum_materialized,self.maximum_pending_events,self.maximum_batch_queue,self.maximum_instances,self.maximum_nodes_per_instance):
             if type(value) is not int or not 1<=value<=65536:raise ValidationError(4005)
+        for value in (self.maximum_wallets_per_instance,self.maximum_consumers_per_instance):
+            if value is not None and (type(value) is not int or not 1<=value<2**63):raise ValidationError(4005)
         if self.page_size>self.maximum_page_size:raise ValidationError(4005)
         if self.maximum_database_bytes is not None and (type(self.maximum_database_bytes) is not int or not 1048576<=self.maximum_database_bytes<=2**63-1):raise ValidationError(4005)
         if type(self.minimum_free_bytes) is not int or self.minimum_free_bytes<0:raise ValidationError(4005)
@@ -757,6 +759,8 @@ class SQLiteExchangeStore:
         limit=self.policy.page_size if limit is None else limit
         if type(limit) is not int or not 1<=limit<=self.policy.maximum_page_size:raise ValidationError(4005)
         definitions={
+            'wallet_bindings':('ex_wallets',('alias',),'alias,node,wallet,anchor,roles,custody,backup',None),
+            'accounting_consumers':('ex_event_consumers',('id',),'id',None),
             'operations':('ex_operations',('id',),'id,node,kind,details,state,owner',None),
             'allocations':('ex_allocations',('id',),'id,alias,customer,policy,label,state,genesis,script,address,groups,backup','alias'),
             'deposits':('ex_deposits',('txid','vout'),'txid,vout,genesis,alias,allocation,units,coinbase,observation','alias'),
@@ -861,7 +865,7 @@ class SQLiteExchangeStore:
             if existing is not None:
                 if existing!=expected:raise FinancialSafetyError(8009)
                 return
-            if db.execute('SELECT count(*) FROM ex_wallets WHERE instance=?',(instance_id,)).fetchone()[0]>=self.policy.maximum_wallets_per_instance:raise ResourceError(9011)
+            if self.policy.maximum_wallets_per_instance is not None and db.execute('SELECT count(*) FROM ex_wallets WHERE instance=?',(instance_id,)).fetchone()[0]>=self.policy.maximum_wallets_per_instance:raise ResourceError(9011)
             try:db.execute('INSERT INTO ex_wallets VALUES (?,?,?,?,?,?,?,?,NULL)',(instance_id,alias,*expected))
             except sqlite3.IntegrityError:raise FinancialSafetyError(8009) from None
 
@@ -870,7 +874,8 @@ class SQLiteExchangeStore:
             sql='SELECT alias,node,wallet,anchor,roles,custody,backup FROM ex_wallets WHERE instance=?'
             params=[instance_id]
             if alias is not None:sql+=' AND alias=?';params.append(alias)
-            rows=db.execute(sql+' ORDER BY alias',params).fetchall()
+            rows=db.execute(sql+' ORDER BY alias LIMIT ?',(*params,self.policy.maximum_materialized+1)).fetchall()
+            if len(rows)>self.policy.maximum_materialized:raise ResourceError(9011)
             return tuple(dict(alias=r[0],node_id=r[1],wallet=r[2],anchor=r[3],roles=tuple(json.loads(r[4])),custody=r[5],backup=None if r[6] is None else json.loads(r[6])) for r in rows)
 
     def record_backup(self,instance_id,alias,evidence):
@@ -992,7 +997,8 @@ class SQLiteExchangeStore:
                 if current[1]!=payload or current[2]!=canonical(verification):raise FinancialSafetyError(8009)
                 return
             if current and json.loads(current[1])['owner_anchor']!=record['owner_anchor']:raise FinancialSafetyError(8009)
-            if current is None and db.execute('SELECT count(*) FROM ex_custody_profiles WHERE instance=? AND active=1',(instance,)).fetchone()[0]>=self.policy.maximum_wallets_per_instance:raise ResourceError(9011)
+            active_limit=1000 if self.policy.maximum_wallets_per_instance is None else self.policy.maximum_wallets_per_instance
+            if current is None and db.execute('SELECT count(*) FROM ex_custody_profiles WHERE instance=? AND active=1',(instance,)).fetchone()[0]>=active_limit:raise ResourceError(9011)
             for address in addresses:
                 scope=(record['scope']['genesis'],address.script_pub_key.hex())
                 old=db.execute('SELECT instance,owner_anchor,address FROM ex_custody_addresses WHERE genesis=? AND script=?',scope).fetchone()
@@ -1506,7 +1512,7 @@ class SQLiteExchangeStore:
         identifier(consumer)
         with self._atomic() as db:
             if db.execute('SELECT 1 FROM ex_event_consumers WHERE instance=? AND id=?',(instance,consumer)).fetchone():return
-            if db.execute('SELECT count(*) FROM ex_event_consumers WHERE instance=?',(instance,)).fetchone()[0]>=self.policy.maximum_consumers_per_instance:raise ResourceError(9011)
+            if self.policy.maximum_consumers_per_instance is not None and db.execute('SELECT count(*) FROM ex_event_consumers WHERE instance=?',(instance,)).fetchone()[0]>=self.policy.maximum_consumers_per_instance:raise ResourceError(9011)
             db.execute('INSERT INTO ex_event_consumers VALUES (?,?)',(instance,consumer))
             db.execute('INSERT INTO ex_consumer_offsets VALUES (?,?,0,?)',(instance,consumer,self._cursor_digest(instance,consumer,0)))
 

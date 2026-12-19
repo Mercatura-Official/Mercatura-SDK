@@ -41,3 +41,6 @@ __all__ += ["MerchantFinancialOperation", "PayoutPreview", "MerchantPayouts", "M
 
 from .consolidation import MerchantConsolidationPreview, MerchantConsolidation, IndependentMerchantConsolidation
 __all__ += ["MerchantConsolidationPreview", "MerchantConsolidation", "IndependentMerchantConsolidation"]
+
+from .processor import ProcessorMode, ProcessorPolicy, MerchantProcessor, MerchantScope
+__all__ += ["ProcessorMode", "ProcessorPolicy", "MerchantProcessor", "MerchantScope"]

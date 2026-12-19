@@ -18,6 +18,7 @@ def validate(path):
         expected.add("mercatura/merchant/refunds.py")
         expected.add("mercatura/merchant/treasury.py")
         expected.add("mercatura/merchant/consolidation.py")
+        expected.add("mercatura/merchant/processor.py")
         expected.update(("mercatura/merchant/__init__.py", "mercatura/merchant/uri.py", "mercatura/exchange/merchant_schema.py", "mercatura/merchant/storage.py", "mercatura/merchant/addresses.py", "mercatura/merchant/invoices.py", "mercatura/merchant/payments.py", "mercatura/merchant/settlement.py", "mercatura/merchant/handling.py", "mercatura/merchant/events.py", "mercatura/merchant/webhook_auth.py", "mercatura/merchant/webhook_transport.py", "mercatura/merchant/webhooks.py", "mercatura/merchant/payment_sources.py"))
         expected.update(prefix + name for name in
                         ("METADATA", "WHEEL", "top_level.txt", "RECORD", "licenses/LICENSE", "licenses/sdk/python/BECH32_LICENSE.txt"))

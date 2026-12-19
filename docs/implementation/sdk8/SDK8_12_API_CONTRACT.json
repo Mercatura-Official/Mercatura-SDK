@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.12",
+  "public_import": "mercatura.merchant",
+  "interfaces": {
+    "ProcessorMode": "SINGLE_MERCHANT,NONCUSTODIAL_PROCESSOR,AUTHORIZED_CUSTODIAL_PROCESSOR,WATCH_ONLY_GATEWAY",
+    "ProcessorPolicy": "Immutable deployment maximum policy; custodial requires explicit custody/spending references, noncustodial/watch cannot request financial roles; never transaction authorization",
+    "MerchantProcessor.configure": "Trusted explicit administration, matching original identity recovery, immutable mode/policy; indexed transactional single-merchant admission",
+    "MerchantProcessor.assign_wallet": "Immutable deployment subset of an existing same-merchant wallet maximum; no promotion/cross-merchant/spend role through noncustodial/watch profiles",
+    "MerchantProcessor.scope,MerchantScope": "Actual persisted profile recovery; immutable instance/deployment/merchant/policy context; no unchecked caller policy adoption",
+    "wallet_roles,require_wallet_role": "Fresh persisted exact binding/role checks; active authority respects merchant retirement",
+    "invoices,payments": "Existing scoped readers with permanent original invoice/payment identities and exact accounting",
+    "monitor,settlement": "Existing native/Core source validation, source/wallet/merchant/network separation; noncustodial/watch require genuine key-free native or qualified Core watch source",
+    "events": "Exact genesis/instance/merchant event identity and existing independent consumer state; no financial authorization"
+  },
+  "persistence": "Existing m_checkpoints/m_wallets/m_merchants and existing SDK4 financial/event/storage machinery; one additive checkpoint lookup index; no schema/backend/wallet engine change",
+  "capacity_correction": "SDK8-METADATA-001 optional defaultNone wallet/accounting-consumer metadata budgets; explicit quotas preserved; bounded legacy wallet materialization and existing keyset export; active cold custody default1000 preserved",
+  "qualification": "Focused genuine key-free watch source and actual preserved native/Core scope/financial/refund/events/alias rejection; complete watch invoice issuance and actual receipt qualification remain mandatory SDK8.13/15",
+  "authority": "Application authentication, fine application grants and actual financial authorizations remain separate; not a hosted HTTP/authentication platform",
+  "production_and_maintenance": "Inherited restrictions, explicit deployment custody, no unrestricted production/finality claim"
+}

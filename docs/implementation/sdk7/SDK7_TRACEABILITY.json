@@ -471,42 +471,42 @@
       "id": "SDK7.17",
       "title": "Integrated qualification",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.17.1",
           "requirement": "Core/native parity, group creation issuance ownership/balances and exact selection/fees",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_17_QUALIFICATION.json"
         },
         {
           "id": "SDK7.17.2",
           "requirement": "Actual single/multiple-group and supported mixed spends; offline PSBT/Core handoff",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_17_QUALIFICATION.json"
         },
         {
           "id": "SDK7.17.3",
           "requirement": "Confirmation/reorg/ambiguity/concurrency/migration/interruption/restart qualification",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_17_QUALIFICATION.json"
         },
         {
           "id": "SDK7.17.4",
           "requirement": "Authenticated full restore and bounded historical replay",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_17_QUALIFICATION.json"
         },
         {
           "id": "SDK7.17.5",
           "requirement": "Source/fresh wheel/full accumulated regression/generated property cases/changed native sanitizers",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_17_QUALIFICATION.json"
         },
         {
           "id": "SDK7.17.6",
           "requirement": "Dependency/native ABI/package inventories, historical and unchanged Core integrity",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_17_QUALIFICATION.json"
         }
       ],
@@ -516,31 +516,33 @@
       "id": "SDK7.18",
       "title": "Final audit and acceptance",
       "weight": 2,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.18.1",
           "requirement": "All18 acceptance records/traceability/deferred/current inventory/dependency/ABI/package/doc/historical audit",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_18_QUALIFICATION.json"
         },
         {
           "id": "SDK7.18.2",
           "requirement": "No unresolved SDK7 HIGH/CRITICAL; record all deployment and inherited maintenance restrictions",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_18_QUALIFICATION.json"
         },
         {
           "id": "SDK7.18.3",
           "requirement": "Final coherent commit/push/clean authoritative sync/report/receipt; STOP owner before SDK8",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_18_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "52194766c759043f9e11cf68e688000f30d0787d"
     }
   ],
-  "accepted_sdk7_percent": 91,
-  "overall_sdk_percent": 71.1,
+  "accepted_sdk7_percent": 100,
+  "overall_sdk_percent": 72,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
-  "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
+  "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json",
+  "owner_acceptance": "ACCEPTED by SDK8 master implementation order; SDK8 now authorized, SDK9 not authorized"
 }

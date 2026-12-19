@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "owner_acceptance": "PENDING; stop before SDK8",
-  "synchronization": "Final acceptance requires clean containing commit equal to authoritative origin/main; actual receipt in persistent .qualification/FINAL_SYNC_RECEIPT.json",
+  "owner_acceptance": "ACCEPTED by explicit project-owner SDK8 master implementation order",
+  "synchronization": "SDK7 completion HEAD=origin/main=direct remote refs/heads/main52194766c759043f9e11cf68e688000f30d0787d verified before this receipt; receipt commit requires own push",
   "subphases": [
     {
       "id": "SDK7.1",
@@ -220,7 +220,7 @@
       "id": "SDK7.17",
       "title": "Integrated qualification",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "commit": "e52ddfb644d0c59b462a3c58d74cdb193ba750dd",
       "qualification": "SDK7_17_QUALIFICATION.json",
       "requirement_ids": [
@@ -236,8 +236,8 @@
       "id": "SDK7.18",
       "title": "Final audit and acceptance",
       "weight": 2,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "52194766c759043f9e11cf68e688000f30d0787d",
       "qualification": "SDK7_18_QUALIFICATION.json",
       "requirement_ids": [
         "SDK7.18.1",

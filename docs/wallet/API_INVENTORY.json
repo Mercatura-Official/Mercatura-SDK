@@ -1559,7 +1559,7 @@
       ],
       "returns": "StandardPSBT",
       "source": "sdk/python/src/mercatura/transactions/psbt.py",
-      "source_sha256": "f4702e43fae9ff7bf2f25a7db2e25baeb71e899683d908c4d0178e48075d7c3e"
+      "source_sha256": "e52eca8a033b365dbef75da863d7375ed97a2234782f6075c6224ea41b8e1ca0"
     },
     {
       "qualified_name": "mercatura.transactions.psbt.StandardPSBT.parse",
@@ -1575,7 +1575,7 @@
       ],
       "returns": "StandardPSBT",
       "source": "sdk/python/src/mercatura/transactions/psbt.py",
-      "source_sha256": "f4702e43fae9ff7bf2f25a7db2e25baeb71e899683d908c4d0178e48075d7c3e"
+      "source_sha256": "e52eca8a033b365dbef75da863d7375ed97a2234782f6075c6224ea41b8e1ca0"
     },
     {
       "qualified_name": "mercatura.transactions.psbt.StandardPSBT.encode",
@@ -1583,7 +1583,7 @@
       "parameters": [],
       "returns": "str",
       "source": "sdk/python/src/mercatura/transactions/psbt.py",
-      "source_sha256": "f4702e43fae9ff7bf2f25a7db2e25baeb71e899683d908c4d0178e48075d7c3e"
+      "source_sha256": "e52eca8a033b365dbef75da863d7375ed97a2234782f6075c6224ea41b8e1ca0"
     },
     {
       "qualified_name": "mercatura.transactions.psbt.StandardPSBT.merge",
@@ -1599,7 +1599,7 @@
       ],
       "returns": "StandardPSBT",
       "source": "sdk/python/src/mercatura/transactions/psbt.py",
-      "source_sha256": "f4702e43fae9ff7bf2f25a7db2e25baeb71e899683d908c4d0178e48075d7c3e"
+      "source_sha256": "e52eca8a033b365dbef75da863d7375ed97a2234782f6075c6224ea41b8e1ca0"
     },
     {
       "qualified_name": "mercatura.transactions.psbt.StandardPSBT.previous_outputs",
@@ -1615,7 +1615,7 @@
       ],
       "returns": "tuple[SpentOutput, ...]",
       "source": "sdk/python/src/mercatura/transactions/psbt.py",
-      "source_sha256": "f4702e43fae9ff7bf2f25a7db2e25baeb71e899683d908c4d0178e48075d7c3e"
+      "source_sha256": "e52eca8a033b365dbef75da863d7375ed97a2234782f6075c6224ea41b8e1ca0"
     },
     {
       "qualified_name": "mercatura.transactions.psbt.StandardPSBT.finalize",
@@ -1652,7 +1652,7 @@
       ],
       "returns": "bytes",
       "source": "sdk/python/src/mercatura/transactions/psbt.py",
-      "source_sha256": "f4702e43fae9ff7bf2f25a7db2e25baeb71e899683d908c4d0178e48075d7c3e"
+      "source_sha256": "e52eca8a033b365dbef75da863d7375ed97a2234782f6075c6224ea41b8e1ca0"
     },
     {
       "qualified_name": "mercatura.wallet.psbt.WalletPSBT",
@@ -1675,7 +1675,7 @@
       ],
       "returns": "WalletPSBT",
       "source": "sdk/python/src/mercatura/wallet/psbt.py",
-      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
     },
     {
       "qualified_name": "mercatura.wallet.psbt.WalletPSBT.approve",
@@ -1726,7 +1726,7 @@
       ],
       "returns": "PSBTApproval",
       "source": "sdk/python/src/mercatura/wallet/psbt.py",
-      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
     },
     {
       "qualified_name": "mercatura.wallet.psbt.WalletPSBT.export",
@@ -1749,7 +1749,7 @@
       ],
       "returns": "StandardPSBT",
       "source": "sdk/python/src/mercatura/wallet/psbt.py",
-      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
     },
     {
       "qualified_name": "mercatura.wallet.psbt.WalletPSBT.sign",
@@ -1779,7 +1779,7 @@
       ],
       "returns": "StandardPSBT",
       "source": "sdk/python/src/mercatura/wallet/psbt.py",
-      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
     },
     {
       "qualified_name": "mercatura.wallet.psbt.WalletPSBT.accept",
@@ -1816,7 +1816,7 @@
       ],
       "returns": "bytes",
       "source": "sdk/python/src/mercatura/wallet/psbt.py",
-      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
     },
     {
       "qualified_name": "mercatura.wallet.psbt.WalletPSBT.result",
@@ -1832,7 +1832,7 @@
       ],
       "returns": "StandardPSBT",
       "source": "sdk/python/src/mercatura/wallet/psbt.py",
-      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
     },
     {
       "qualified_name": "mercatura.wallet.psbt.WalletPSBT.cancel_unsigned",
@@ -1855,7 +1855,7 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/psbt.py",
-      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
     },
     {
       "qualified_name": "mercatura.wallet.submission.WalletSubmitter",
@@ -2205,7 +2205,7 @@
       ],
       "returns": "StandardPSBT",
       "source": "sdk/python/src/mercatura/wallet/psbt.py",
-      "source_sha256": "36f5015dfd4dc08146d4cd6438649081db313ce039abd73d5e14c3094581bed9"
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
     },
     {
       "qualified_name": "mercatura.wallet.backup.create_backup",

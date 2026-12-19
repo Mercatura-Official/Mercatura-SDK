@@ -268,3 +268,29 @@ wallet developers may continue using the existing Standard-specific interfaces.
 Read [MercaWeave guidance](../native/MERCAWEAVE.md) when choosing group boundaries,
 Standard-only policy or mixed inputs; offline/PSBT and complete recovery remain their
 separate mandatory SDK7 gates.
+
+## PSBT and offline work in progress
+
+The SDK7.12 checkpoint adds `prepare_group_psbt`, `GroupPSBT` and
+`GroupWalletPSBT(groups, candidate_height=...)` over the shared PSBTv0 parser and
+offline operation tables. The Core namespace is `MercaWeave`: subtype1 nonce32,
+2 backward anchor reference4,3 public key1952 and4 signature3309. Group metadata
+does not activate a network feature. Complete previous transactions and matching
+witness-UTXO records remain required; partial signatures, references, namespaces,
+final witnesses, merges and resource budgets are validated explicitly.
+
+Public preparation needs no private custody or running node. The offline controller
+uses `approve`, `export`, `sign`, `accept`, `result` and `cancel_unsigned` with the
+same durable reservation and one-time lifecycle as Standard PQ. An exported or
+started operation cannot be silently re-signed or cancelled. A real process-exit
+test preserves the original exported artifact and hold after restart. This is
+functional software/file-handoff evidence, not physical airgap certification.
+
+This subphase is **not yet accepted**: live Core PSBT interoperability and complete
+watch-only recovery-dependent integration remain mandatory. Imported watch-only
+groups cannot bypass their existing recovery hold. Do not use these development
+interfaces to claim complete restoration or production readiness. Keep private
+group material in the offline custody process; pass only public metadata and signed
+artifacts to online services. Shared authorization can reduce eligible input costs
+but increases the importance of group custody and backup completeness. Read the
+[MercaWeave guide](../native/MERCAWEAVE.md) and recovery limitations above.

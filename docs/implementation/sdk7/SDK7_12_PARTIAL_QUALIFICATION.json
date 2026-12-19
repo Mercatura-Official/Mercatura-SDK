@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.12",
+  "status": "PARTIAL_LOCALLY_QUALIFIED_NOT_ACCEPTED",
+  "source_tests": 31,
+  "installed_tests": 31,
+  "scope": "10 new protocol/offline cases+6 affected group signer+15 inherited PSBT cases; zero skips",
+  "wheel": "SDK7_12_PARTIAL_WHEEL_QUALIFICATION.json",
+  "wheel_entries": 97,
+  "api": "SDK7_12_PARTIAL_API_CONTRACT.json",
+  "passed": [
+    "Shared bounded PSBT parser reused with strict Core MercaWeave proprietary namespace/width/ref/previous-output rules",
+    "Typed partial inspection, supplied-signature verification, merge conflict preservation and native finalization",
+    "Existing offline WalletPSBT lifecycle extended by narrow hooks; no alternate database or financial engine",
+    "Actual offline-signer role signs without provider access; original approval/context/reservations/evidence persist",
+    "Actual process exit73 after export retains original GroupPSBT and financial hold; no local resign/cancel",
+    "Native signing failure leaves one-time hold with no partial financial evidence",
+    "Pending imported watch-only group recovery blocks financial approval6007",
+    "Frozen110/prior139/215/410/628/Core integrity PASS; native production unchanged48exports/11artifacts"
+  ],
+  "open_gates": [
+    "Actual Core PSBT preparation/finalization/cross-processing and public metadata parity",
+    "Full watch-only online/offline artifact handoff after external issuance/financial/group recovery qualification",
+    "Required SDK7.15 group crypto/issuance/counter/ownership/recovery completeness replacing temporary5004 guard",
+    "Final12 qualification/docs/audit/traceability and accepted synchronization"
+  ],
+  "accepted_sdk7_percent": 63,
+  "overall_sdk_percent": 68.3,
+  "logs_sha256": {
+    "/tmp/sdk7-12-psbt-source.log": "f3e53e81b5009ec7cb635920c072eadcc413458dc03bab2b8a7e9b52aab0cdaf",
+    "/tmp/sdk7-12-controller-source.log": "aea525c07e379131df471ff267fe9597d77261d74abf8a7a540272b577f64d70",
+    "/tmp/sdk7-12-recovery-boundaries.log": "0f6b7ed1a80a268845f5e8f118244b44d277736532dfb7f69a1e66153e8883ed",
+    "/tmp/sdk7-12-current-source.log": "902696bdb07a08f51764ed6c8747dbbed42a00f2f938a6ba4e5eb86955b47976",
+    "/tmp/sdk7-12-partial-wheel.log": "604010adbb1184a88ac57ccbac31d415faac611cdd6427d625d58242837e48e5",
+    "/tmp/sdk7-12-partial-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311",
+    "/tmp/sdk7-12-partial-docs.log": "167e1a984158e9922c62573127981ac52eab1fac0d2663a62df69490aeb5dd44"
+  },
+  "next": "Synchronize coherent partial checkpoint, continue Core PSBT interoperability; bring required15 recovery dependency forward before dependent acceptance. NoSDK8"
+}

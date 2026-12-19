@@ -1,3 +1,42 @@
+# Current SDK7 partial offline continuation checkpoint
+
+SDK7.1-11 accepted/synchronized63%,overall68.30%,latest3129a22.
+SDK7.12 PARTIAL locally qualified31 source/31 fresh installed PASS,97 exact wheel
+entries. NOT ACCEPTED, no weighted progress. This coherent partial commit/push
+preserves useful implementation and evidence without closing remaining gates.
+GroupPSBT/prepare_group_psbt extend shared parser, exact Core MercaWeave namespace
+nonce1/ref2/pk3/sig4, strict previous/final/partial/merge/unknown resource checks.
+GroupWalletPSBT inherits existing approval/claim/reservation/export/sign/accept/
+result/cancel architecture via private hooks. Native owned_group_key shared with
+online signer. No replacement engine/backend/schema/dependency/native ABI change.
+Ten new PSBT/offline cases plus6 group signer and15 Standard PSBT cases PASS.
+Offline-signer role never contacts provider; process exit73 after export preserves
+original and hold; pending watch import recovery blocks approval6007. Native
+failure cannot retry/sign/cancel. Current package97 includes both new modules.
+Frozen110/prior139/215/410/628/CorePASS; native7.2 production48exports/11files unchanged.
+All jobs complete, no Core node/mining/capacity benchmark in12. Last activated
+fixture109 remains stopped, existing confirmed originals/evidence untouched.
+OPEN mandatory12: actual Core PSBT conversion/enrichment/finalization/signature
+interop and full independent online watch/offline handoff. Watch financial readiness
+requires15's group crypto/external issuance/financial/history recovery; current
+WalletRecovery group guard5004 remains deliberately OPEN. Do not remove it without
+replacement validation. Dependency reordering approved; count actual accepted weights.
+NEXT verify partial synchronization, then Core PSBT interoperability against owned
+fixture109; read exact pqgroup_psbt.cpp/context. GroupPSBT prepared/inspect/finalize
+are strict public/native operations; never mistake partial/dummy witness bytes for
+complete authorization. Reuse Native/Core signature evidence where unchanged.
+Implement required15 GroupWalletRecovery extension through existing WalletRecovery,
+not a second recovery engine. Require externally verified complete group/namespace/
+distribution freshness, crypto membership and financial evidence; old chain cursor
+or authenticated backup alone cannot complete recovery. Core portable records omit
+SDK distribution operation identities; prevent any reissue/reassignment after import
+until explicit authoritative history/recovery controls establish safety. Preserve
+all ownership/operation/evidence records, bounded keyset continuation and global holds.
+Then finish12 acceptance,13submission/14consolidation/16docs/17integrated/18final.
+Stopowner after18, noSDK8. Four inherited maintenance matters remain tracked.
+
+## Previous checkpoints
+
 # Current SDK7 mixed interoperability acceptance checkpoint
 
 SDK7.1-10 accepted/synchronized56%,overall67.60%,latestc04ac9c.

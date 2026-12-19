@@ -288,33 +288,34 @@
       "id": "SDK7.11",
       "title": "Mixed Standard PQ/MercaWeave transactions",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.11.1",
           "requirement": "Supported Standard and MercaWeave destinations, grouped inputs and multiple groups",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_11_QUALIFICATION.json"
         },
         {
           "id": "SDK7.11.2",
           "requirement": "Qualify mixed input signing/verification without weakening existing Standard PQ",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_11_QUALIFICATION.json"
         },
         {
           "id": "SDK7.11.3",
           "requirement": "Document unsupported combinations; do not invent protocol behavior",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_11_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "3129a22b0f29a9f54192fb6289c52d9eecbd8f11"
     },
     {
       "id": "SDK7.12",
       "title": "PSBT and offline signing",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "requirements": [
         {
           "id": "SDK7.12.1",
@@ -502,8 +503,8 @@
       ]
     }
   ],
-  "accepted_sdk7_percent": 56,
-  "overall_sdk_percent": 67.6,
+  "accepted_sdk7_percent": 63,
+  "overall_sdk_percent": 68.3,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
   "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
 }

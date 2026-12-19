@@ -45,10 +45,41 @@ def prepare_psbt(unsigned_raw,previous_transactions,*,public_keys=None):
 
 
 class WalletPSBT:
+    _psbt_type=StandardPSBT
     def __init__(self,database,*,wallet=None):
         if type(database) is not WalletDatabase or wallet is not None and (type(wallet) is not EncryptedWallet or wallet.database is not database):raise ValidationError(4001)
         if wallet is None and database.identity.kind!=WalletKind.WATCH_ONLY:raise WalletError(6014)
         self.database=database;self.wallet=wallet;self.store=WalletStateStore(database)
+
+    def _approval_extra(self):return {}
+
+    def _verify_approval(self,approval):pass
+
+    def _verify_supplied(self,psbt,native):return verify_psbt_signatures(psbt,native,self.database.identity.network)
+
+    def _finalize(self,psbt,native,limits):return psbt.finalize(native,self.database.identity.network,limits=limits)
+
+    def _owned_inputs(self,spent):
+        with self.database._atomic(write=False) as db:
+            return tuple(None if (row:=db.execute('SELECT sequence FROM wallet_addresses WHERE script=? AND key_sequence IS NOT NULL',(output.script,)).fetchone()) is None else row[0] for output in spent)
+
+    def _verify_change_key(self,address_sequence,script):
+        with owned_standard_key(self.wallet,address_sequence,script):pass
+
+    def _sign_maps(self,psbt,spent,owned):
+        maps=[];tx=psbt.unsigned
+        for index,(entries,address_sequence) in enumerate(zip(psbt.input_maps,owned)):
+            values=dict(entries)
+            if address_sequence is not None and SIGNATURE not in values and b'\x08' not in values:
+                with owned_standard_key(self.wallet,address_sequence,spent[index].script) as (secret,public):
+                    signature=secret.sign(standard_auth_digest(self.wallet._native,self.database.identity.network,tx,spent,index),context=STANDARD_CONTEXT)
+                    if not public.verify(standard_auth_digest(self.wallet._native,self.database.identity.network,tx,spent,index),signature,context=STANDARD_CONTEXT):raise FinancialSafetyError(8013)
+                    if PUBLIC_KEY in values and values[PUBLIC_KEY]!=public.export() or SIGNATURE in values:raise FinancialSafetyError(8006)
+                    values[PUBLIC_KEY]=public.export();values[SIGNATURE]=signature
+            maps.append(tuple(sorted(values.items())))
+        return self._psbt_type(psbt.global_map,tuple(maps),psbt.output_maps)
+
+    def _complete(self,psbt):return all(SIGNATURE in dict(entries) or b'\x08' in dict(entries) for entries in psbt.input_maps)
 
     def _verify_expected(self,psbt,recipients,change_indexes,limits):
         if type(psbt) is not StandardPSBT or type(recipients) is not tuple or not recipients or len(recipients)>1000 or any(type(item) is not TransactionOutput or item.address.network!=self.database.identity.network for item in recipients) or type(change_indexes) is not tuple or type(limits) is not FeeLimits:raise ValidationError(4001)
@@ -74,9 +105,9 @@ class WalletPSBT:
         from .recovery_state import require_issuance
         with self.database._atomic(write=False) as db:require_issuance(db)
         operation_id(operation);tx,spent,fee=self._verify_expected(psbt,recipients,change_indexes,limits)
-        if self.wallet is not None:verify_psbt_signatures(psbt,self.wallet._native,self.database.identity.network)
+        if self.wallet is not None:self._verify_supplied(psbt,self.wallet._native)
         original=base64.b64decode(psbt.encode());approval=dict(identity=json.loads(_encode(self.database.identity)),recipients=[dict(address=item.address.text,units=item.amount.units) for item in recipients],change_indexes=list(change_indexes),maximum_fee=limits.maximum_fee.units,maximum_rate=[limits.maximum_rate.numerator,limits.maximum_rate.denominator],fee=fee.units)
-        payload=_json(approval,1048576);original_hash=hashlib.sha256(original).hexdigest();approval_hash=hashlib.sha256(payload).hexdigest();intent=dict(original_hash=original_hash,approval_hash=approval_hash)
+        approval.update(self._approval_extra());payload=_json(approval,1048576);original_hash=hashlib.sha256(original).hexdigest();approval_hash=hashlib.sha256(payload).hexdigest();intent=dict(original_hash=original_hash,approval_hash=approval_hash)
         self.store.record_operation(operation,'PSBT',intent);claim=str(uuid.uuid4())
         with self.database._atomic() as db:
             op=self.store._operation(db.execute('SELECT '+_OPERATION_COLUMNS+' FROM wallet_operations WHERE operation=?',(operation,)).fetchone())
@@ -99,7 +130,7 @@ class WalletPSBT:
             if op is None or op.kind!='PSBT' or op.claim!=ticket.claim:raise WalletError(6011)
             row=db.execute("SELECT CASE WHEN typeof(original)='blob' AND length(original)<=8388608 THEN original ELSE NULL END,CASE WHEN typeof(approval)='blob' AND length(approval)<=1048576 THEN approval ELSE NULL END,original_hash,approval_hash,exported,sign_started FROM wallet_psbt_operations WHERE operation_sequence=?",(op.sequence,)).fetchone()
         if row is None or row[0] is None or row[1] is None or hashlib.sha256(row[0]).hexdigest()!=row[2] or hashlib.sha256(row[1]).hexdigest()!=row[3] or op.approval!=dict(original_hash=row[2],approval_hash=row[3]):raise WalletError(6008)
-        psbt=StandardPSBT.parse(row[0]);approval=_decode(row[1],1048576)
+        psbt=self._psbt_type.parse(row[0]);approval=_decode(row[1],1048576);self._verify_approval(approval)
         if approval['identity']!=json.loads(_encode(self.database.identity)) or psbt.unsigned.txid.value!=ticket.unsigned_txid:raise WalletError(6010)
         limits=FeeLimits(Amount(approval['maximum_fee']),FeeRate(*approval['maximum_rate']))
         recipients=tuple(TransactionOutput(Address.parse(item['address'],self.database.identity.network),Amount(item['units'])) for item in approval['recipients'])
@@ -126,31 +157,17 @@ class WalletPSBT:
             with self.database._atomic(write=False) as db:require_issuance(db)
             op,psbt,approval,limits,exported,started=self._load(ticket)
             if op.state!='CONSTRUCTED' or started or exported:raise WalletError(6011)
-            tx=psbt.unsigned;spent=psbt.previous_outputs();owned=[]
-            verify_psbt_signatures(psbt,self.wallet._native,self.database.identity.network)
-            with self.database._atomic(write=False) as db:
-                for output in spent:
-                    row=db.execute('SELECT sequence FROM wallet_addresses WHERE script=? AND key_sequence IS NOT NULL',(output.script,)).fetchone();owned.append(None if row is None else row[0])
+            tx=psbt.unsigned;spent=psbt.previous_outputs()
+            self._verify_supplied(psbt,self.wallet._native);owned=self._owned_inputs(spent)
             if not any(value is not None for value in owned) or not allow_partial and any(value is None for value in owned):raise WalletError(6014)
             for index in approval['change_indexes']:
                 with self.database._atomic(write=False) as db:address_sequence=db.execute('SELECT sequence FROM wallet_addresses WHERE script=?',(tx.outputs[index].script,)).fetchone()[0]
-                with owned_standard_key(self.wallet,address_sequence,tx.outputs[index].script):pass
+                self._verify_change_key(address_sequence,tx.outputs[index].script)
             with self.database._atomic() as db:
                 if db.execute('SELECT state,version FROM wallet_operations WHERE sequence=?',(op.sequence,)).fetchone()!=('CONSTRUCTED',op.version):raise WalletError(6011)
                 db.execute('UPDATE wallet_psbt_operations SET sign_started=1 WHERE operation_sequence=?',(op.sequence,));db.execute("UPDATE wallet_operations SET state='EXTERNAL_SIGNING',version=version+1 WHERE sequence=?",(op.sequence,))
-            maps=[]
-            for index,(entries,address_sequence) in enumerate(zip(psbt.input_maps,owned)):
-                values=dict(entries)
-                if address_sequence is not None and SIGNATURE not in values and b'\x08' not in values:
-                    with owned_standard_key(self.wallet,address_sequence,spent[index].script) as (secret,public):
-                        signature=secret.sign(standard_auth_digest(self.wallet._native,self.database.identity.network,tx,spent,index),context=STANDARD_CONTEXT)
-                        if not public.verify(standard_auth_digest(self.wallet._native,self.database.identity.network,tx,spent,index),signature,context=STANDARD_CONTEXT):raise FinancialSafetyError(8013)
-                        if PUBLIC_KEY in values and values[PUBLIC_KEY]!=public.export() or SIGNATURE in values:raise FinancialSafetyError(8006)
-                        values[PUBLIC_KEY]=public.export();values[SIGNATURE]=signature
-                maps.append(tuple(sorted(values.items())))
-            result=StandardPSBT(psbt.global_map,tuple(maps),psbt.output_maps)
-            complete=all(SIGNATURE in dict(entries) or b'\x08' in dict(entries) for entries in result.input_maps)
-            raw=result.finalize(self.wallet._native,self.database.identity.network,limits=limits) if complete else None
+            result=self._sign_maps(psbt,spent,owned);complete=self._complete(result)
+            raw=self._finalize(result,self.wallet._native,limits) if complete else None
             if not complete:
                 with self.database._atomic() as db:self._artifact(db,op.sequence,'PARTIAL',result)
             if raw is not None:
@@ -160,11 +177,11 @@ class WalletPSBT:
 
     def accept(self,ticket,result,*,native,authorize=False):
         if authorize is not True:raise FinancialSafetyError(8007)
-        if type(native) is not NativeLibrary or type(result) is not StandardPSBT:raise ValidationError(4001)
+        if type(native) is not NativeLibrary or type(result) is not self._psbt_type:raise ValidationError(4001)
         op,original,approval,limits,exported,started=self._load(ticket)
         if op.state!='EXTERNAL_SIGNING' or not (exported or started):raise WalletError(6011)
         result=original.merge(result)  # preserve original unknown/evidence fields
-        raw=result.finalize(native,self.database.identity.network,limits=limits)
+        raw=self._finalize(result,native,limits)
         self.store._persist_signed(op.operation,result.unsigned.txid.value,raw,claim=op.claim,external_psbt=True,psbt_artifact=base64.b64decode(result.encode()))
         return raw
 
@@ -172,7 +189,7 @@ class WalletPSBT:
         op,*_=self._load(ticket)
         with self.database._atomic(write=False) as db:row=db.execute("SELECT CASE WHEN typeof(payload)='blob' AND length(payload) BETWEEN 5 AND 8388608 THEN payload ELSE NULL END,sha256 FROM wallet_psbt_artifacts WHERE operation_sequence=? ORDER BY sequence DESC LIMIT 1",(op.sequence,)).fetchone()
         if row is None or row[0] is None or hashlib.sha256(row[0]).hexdigest()!=row[1]:raise WalletError(6008)
-        return StandardPSBT.parse(row[0])
+        return self._psbt_type.parse(row[0])
 
     def cancel_unsigned(self,ticket,*,authorize=False):
         if authorize is not True:raise FinancialSafetyError(8007)

@@ -18,6 +18,17 @@ from .fees import DEFAULT_DUST_RATE
 from .signing import StandardWalletSigner
 
 
+@contextmanager
+def owned_group_key(groups: GroupManager,group_id: str):
+    wallet=groups.wallet;group=groups.store.lookup(group_id)
+    if wallet is None or group is None or group.state!='READY' or group.origin not in ('DERIVED','RECOVERED'):raise WalletError(6014)
+    with wallet.session._private_material() as master:
+        secret,public=master.derive_mercaweave(wallet.identity.network.genesis_bytes,group.account,group.purpose,group.group_index,require_lock=wallet._require_lock)
+        with secret,public:
+            if public.export()!=group.public_key:raise WalletError(6008)
+            yield secret,public
+
+
 class GroupWalletSigner(StandardWalletSigner):
     _verify_fees=staticmethod(verify_grouped_fees)
 
@@ -26,15 +37,8 @@ class GroupWalletSigner(StandardWalletSigner):
         super().__init__(groups.wallet,provider,dust_rate=dust_rate)
         self.groups=groups;self.selector=GroupCoinSelector(groups,provider,policy=selection_policy,resources=resources)
 
-    @contextmanager
     def _owned_group(self,group_id):
-        group=self.groups.store.lookup(group_id)
-        if group is None or group.state!='READY' or group.origin not in ('DERIVED','RECOVERED'):raise WalletError(6014)
-        with self.wallet.session._private_material() as master:
-            secret,public=master.derive_mercaweave(self.wallet.identity.network.genesis_bytes,group.account,group.purpose,group.group_index,require_lock=self.wallet._require_lock)
-            with secret,public:
-                if public.export()!=group.public_key:raise WalletError(6008)
-                yield secret,public
+        return owned_group_key(self.groups,group_id)
 
     def _selection_from_saved(self,saved,outputs):
         with self.database._atomic(write=False) as db:

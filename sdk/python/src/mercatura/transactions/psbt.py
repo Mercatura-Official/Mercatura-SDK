@@ -143,7 +143,7 @@ class StandardPSBT:
         return tuple(result)
 
     def merge(self,other):
-        if type(other) is not StandardPSBT or dict(self.global_map)[b'\0']!=dict(other.global_map)[b'\0']:raise FinancialSafetyError(8006)
+        if type(other) is not type(self) or dict(self.global_map)[b'\0']!=dict(other.global_map)[b'\0']:raise FinancialSafetyError(8006)
         def combine(left,right,*,previous=False):
             merged=dict(left)
             for key,value in right:
@@ -155,8 +155,8 @@ class StandardPSBT:
                     value=a_raw
                 merged[key]=value
             return tuple(sorted(merged.items()))
-        candidate=StandardPSBT(combine(self.global_map,other.global_map),tuple(combine(left,right,previous=True) for left,right in zip(self.input_maps,other.input_maps)),tuple(combine(left,right) for left,right in zip(self.output_maps,other.output_maps)))
-        return StandardPSBT.parse(candidate.encode())
+        candidate=type(self)(combine(self.global_map,other.global_map),tuple(combine(left,right,previous=True) for left,right in zip(self.input_maps,other.input_maps)),tuple(combine(left,right) for left,right in zip(self.output_maps,other.output_maps)))
+        return type(self).parse(candidate.encode())
 
     def finalize(self,native,network,*,limits,resources=None):
         if type(native) is not NativeLibrary or type(network) is not NetworkParameters or type(limits) is not FeeLimits:raise ValidationError(4001)

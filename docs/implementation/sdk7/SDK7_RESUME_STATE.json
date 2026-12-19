@@ -1,23 +1,22 @@
 {
-  "status": "SDK7_11_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_synchronized_commit": "c04ac9cbbdce9553a34aaf3f8285c859eb62f29e",
-  "accepted_sdk7_percent": 56,
-  "overall_sdk_percent": 67.6,
-  "current_subphase": "SDK7.11",
-  "next": "Commit/push/verify SDK7.11 acceptance63%/68.30%; then12 PSBT/offline, with15 group-recovery dependency before watch-only financial readiness. Reuse fixture109; never recreate prior confirmed operations.",
+  "status": "SDK7_12_PARTIAL_QUALIFIED_PENDING_CHECKPOINT_SYNC",
+  "last_synchronized_commit": "3129a22b0f29a9f54192fb6289c52d9eecbd8f11",
+  "accepted_sdk7_percent": 63,
+  "overall_sdk_percent": 68.3,
+  "current_subphase": "SDK7.12",
+  "next": "Commit/push/verify coherent partial12 checkpoint without increasing accepted63%/68.30%. Continue actual Core PSBT interop on owned fixture109, and required15 group recovery/freshness dependency before complete watch/offline handoff and12 acceptance. Never recreate existing confirmed originals.",
   "jobs": [],
   "owned_core_nodes": "STOPPED",
   "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r at109; sdk7-group-live/wallet.sqlite current custody; group-live and mixed-live stage filesCONFIRMED, nodeSTOPPED. Original default SDK6 fixture unchanged/stopped.",
-  "last_accepted_subphase": "SDK7.10",
-  "qualification": "SDK7_11_QUALIFICATION.json",
+  "last_accepted_subphase": "SDK7.11",
+  "qualification": "SDK7_12_PARTIAL_QUALIFICATION.json",
   "native_install": "build/sdk7-native-install",
   "passed": [
-    "32 source/32 installed;95 exact wheel entries",
-    "Exact Core Standard/mixed cryptographic verification with no bypass callback",
-    "3 Core-confirmed two-group/mixed/Standard-only cases, exact final1961-unit balance at109",
+    "31 source/31 fresh installed partial tests;97 exact wheel entries",
+    "Offline role/no provider,process exit73/native failure/held watch recovery PASS",
     "Frozen110/prior139/215/410/628/Core unchanged; native7.2 production unchanged"
   ],
   "required_later_group_recovery": "WalletRecovery.step/authorize_offline_custody explicitly5004 for group-containing recoveries until SDK7.15 implements/qualifies group attestations; group records retained/held",
   "unfinished_files": [],
-  "remaining_required_interoperability": "PSBT12, submission13, consolidation14, full group recovery15, docs16/integrated17/final18. Current group recovery still fail-closed5004 until15."
+  "remaining_required_interoperability": "12 Core PSBT and complete recovery-dependent watch handoff still open;15 full group recovery currently5004, must replace with bounded crypto/membership/issuance/namespace/financial validation, preserving no reissue after imported history. Then13/14/16/17/18."
 }

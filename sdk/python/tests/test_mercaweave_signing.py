@@ -14,6 +14,7 @@ from mercatura.blockchain.utxo import OutPoint
 from mercatura.transactions.models import SpentOutput,TransactionOutput
 from mercatura.transactions.group_authorization import verify_grouped
 from mercatura.wallet.encryption import EncryptedWallet
+from mercatura.wallet.independent import WalletKind
 from mercatura.wallet.groups import GroupManager
 from mercatura.wallet.group_addresses import GroupAddressManager
 from mercatura.wallet.group_selection import GroupCoinSelector
@@ -30,7 +31,7 @@ import test_mercaweave_authorization as authorization_fixture
 class GroupSigningTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.network=replace(network_parameters('regtest'),mercaweave_height=0)
-        self.native=NativeLibrary(os.environ['SDK7_NATIVE_LIBRARY']);self.wallet=EncryptedWallet.create(Path(self.temp.name)/'wallet.sqlite',self.network,b'fixture-password',native=self.native);self.wallet.unlock(b'fixture-password')
+        self.native=NativeLibrary(os.environ['SDK7_NATIVE_LIBRARY']);self.wallet=EncryptedWallet.create(Path(self.temp.name)/'wallet.sqlite',self.network,b'fixture-password',native=self.native,kind=getattr(self,'wallet_kind',WalletKind.PRIVATE));self.wallet.unlock(b'fixture-password')
         self.groups=GroupManager(self.wallet.database,wallet=self.wallet);self.group=self.groups.create('receiving',authorize=True);self.change_group=self.groups.create('change',purpose=1,authorize=True)
         self.addresses=GroupAddressManager(self.groups).page(self.group,limit=2)
         self.planner=GroupFeePlanner(self.groups);self.change=self.planner.issue_change('change-0',self.change_group,authorize=True)

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK9.3",
+  "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "source_cases_per_runtime": 10,
+  "source_runtimes": [
+    "22.24.0",
+    "24.24.0"
+  ],
+  "source_executions": 20,
+  "installed_cases_per_runtime_and_format": 10,
+  "installed_executions": 40,
+  "installed_runs": [
+    {
+      "node": "22.24.0",
+      "format": "esm",
+      "tests": 10,
+      "generated_cases": 1000
+    },
+    {
+      "node": "22.24.0",
+      "format": "cjs",
+      "tests": 10,
+      "generated_cases": 1000
+    },
+    {
+      "node": "24.24.0",
+      "format": "esm",
+      "tests": 10,
+      "generated_cases": 1000
+    },
+    {
+      "node": "24.24.0",
+      "format": "cjs",
+      "tests": 10,
+      "generated_cases": 1000
+    }
+  ],
+  "shared_generated_cases_per_run": 1000,
+  "shared_vector_source": "acceptedPythonSDK8; actualTypeScript executes eachvector independently",
+  "package_files": 29,
+  "package_qualification": "SDK9_3_PACKAGE_QUALIFICATION.json",
+  "implemented_scope": "Exactamounts/signedamounts/RPCdecimal tokens/fees/transactionandhistoricaltotals;4explicitnetworkprofiles/activation/signetidentity/capacity;StandardPQandMercaWeaveaddressencoding/scripts. No wallet/signing/RPC/financialservice parityclaim.",
+  "financial_floating_point": false,
+  "individual_money_bound": "999999999999999999",
+  "historical_aggregates": "arbitraryprecisionbigint with peroperationboundedentries/digits; noindividualAmountboundreusedforhistory",
+  "network_identity": "explicitnetwork/genesis/signet challenge; no mainnetfallback; publicoverride/unsupportedregtestactivationfailclosed",
+  "fee_distinctions": "serialized/stripped/weight/virtual/effective/verificationcost separate andexact",
+  "runtime_dependencies": [],
+  "native_required_for_primitives": false,
+  "python_required_at_runtime": false,
+  "source_logs": [
+    ".qualification/sdk9/primitives-node22.txt",
+    ".qualification/sdk9/primitives-node24.txt"
+  ],
+  "installed_logs": ".qualification/sdk9/package-3/functional-*.txt",
+  "reference_vectors": "sdk/typescript/tests/vectors/primitives.json",
+  "source_sha256": {
+    "sdk/typescript/src/contracts.ts": "a77d5b5acd5db814b5b8e2002a1718126ff130825520c292980c387f3ff9da6f",
+    "sdk/typescript/src/addresses.ts": "23880a47b18a29db66a8fbf6a318583853d32d09036aebfcd6c4d825942f4f2b",
+    "sdk/typescript/src/amounts.ts": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+    "sdk/typescript/src/reference.ts": "9d0a79042ac24ccf7d8ea3474dc5f1c426e40a3e009c6dc1682d7ced76aeef51",
+    "sdk/typescript/src/index.ts": "c2a991ea6a9302725739208cc9d2d9c34397225f7265266ae870ed0a31a179b5",
+    "sdk/typescript/src/network.ts": "20517e6ac738ece5ac92b84841c0627ad412a5fb2cdcc6143571d666dcaa244b"
+  },
+  "core_modified": false,
+  "sdk10_started": false,
+  "sdk11_started": false
+}

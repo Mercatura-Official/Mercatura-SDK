@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "owner_authorization": "CombinedSDK9\u2013SDK10directive; SDK8accepted; automaticSDK10afterSDK9; stopafterSDK10/noSDK11",
-  "sdk9_accepted_percent": 3,
+  "sdk9_accepted_percent": 6,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 76.18,
+  "overall_sdk_percent": 76.36,
   "subphases": [
     {
       "id": "SDK9.1",
@@ -17,15 +17,15 @@
       "id": "SDK9.2",
       "title": "Package and public interfaces",
       "weight": 3,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "1fe501d492db542a6d27cee6b45293f15dc23616",
       "qualification": "SDK9_2_QUALIFICATION.json"
     },
     {
       "id": "SDK9.3",
       "title": "Network and monetary primitives",
       "weight": 4,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
       "commit": null,
       "qualification": "SDK9_3_QUALIFICATION.json"
     },

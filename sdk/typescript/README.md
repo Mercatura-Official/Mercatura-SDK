@@ -1,9 +1,10 @@
 # @mercatura/sdk
 
 Development version1.0.0-dev. SDK9 is being implemented against accepted Python
-SDK3–SDK8 and pinned Mercatura Core1.0.4. This early package currently exports
-version/pin constants and typed representation contracts. It does not yet claim
-RPC, wallet, exchange or merchant parity. Availability is defined by actual public
+SDK3–SDK8 and pinned Mercatura Core1.0.4. This package currently exports exact monetary/fee primitives, explicit network
+profiles and activation/identity rules, Standard PQ/MercaWeave address and script
+encoding, version/pin constants and typed representation contracts. It does not
+yet claim RPC, wallet, exchange or merchant parity. Availability is defined by actual public
 exports and recorded acceptance evidence, never by planned interfaces.
 
 Qualified build/runtime baselines are Node22.24.0 and24.24.0 on Linuxx86-64,

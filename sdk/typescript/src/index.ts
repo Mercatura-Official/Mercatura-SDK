@@ -10,3 +10,8 @@ export type {
   OperationClaim, ExplicitFinancialAuthorization, ResourceBudget,
   BoundedPage, CancellationOptions,
 } from './contracts.js';
+export {Amount,SignedAmount,ExactDecimal,FeeRate,FeeSize,FeeQuote,FeeLimits,Balance,MAX_MONEY,rpcUnits,checkedTotal,transactionBalance,historicalTotal,authorizationWitnessSize,authorizationCost} from './amounts.js';
+export {NetworkParameters,networkParameters,PROTOCOL,PROTOCOL_VERSION,CURRENT_TRANSACTION_VERSION} from './network.js';
+export type {NetworkOptions} from './network.js';
+export {Address,ScriptPubKey,recognizeAddress} from './addresses.js';
+export type {AddressKind} from './addresses.js';

@@ -11,6 +11,7 @@
   "files": [
     "dist",
     "LICENSE",
+    "BECH32_LICENSE.txt",
     "README.md"
   ],
   "devDependencies": {

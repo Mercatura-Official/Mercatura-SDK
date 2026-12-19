@@ -3333,10 +3333,10 @@
       "source_sha256": "a0b1c0cad9852f8b10b5cf587adbcfa00721b7f4e330de6be8d998e9588473ba",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ExchangeIdentity",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_8_QUALIFICATION.json (TypeScript foundation scope); Go NOT_IMPLEMENTED",
+      "restriction": "Full domain/session behavior remains explicit later gates: WalletDatabase.open_session/WalletSession andfinancialstate9.9;groupcontrollers9.10;fullSQLiteExchangeStorebusinessoperations9.11\u20139.13. SQLmetadata alone is not financial readiness. Only actual qualified interfaces inventoried.",
       "authoritative_requirement_ids": [
         "EX-001",
         "EX-002",
@@ -3386,10 +3386,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.Operation",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_8_QUALIFICATION.json (TypeScript foundation scope); Go NOT_IMPLEMENTED",
+      "restriction": "Full domain/session behavior remains explicit later gates: WalletDatabase.open_session/WalletSession andfinancialstate9.9;groupcontrollers9.10;fullSQLiteExchangeStorebusinessoperations9.11\u20139.13. SQLmetadata alone is not financial readiness. Only actual qualified interfaces inventoried.",
       "authoritative_requirement_ids": [
         "EX-001",
         "EX-002",
@@ -3409,10 +3409,10 @@
       "source_sha256": "a0b1c0cad9852f8b10b5cf587adbcfa00721b7f4e330de6be8d998e9588473ba",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ExchangeOperationClaim",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_8_QUALIFICATION.json (TypeScript foundation scope); Go NOT_IMPLEMENTED",
+      "restriction": "Full domain/session behavior remains explicit later gates: WalletDatabase.open_session/WalletSession andfinancialstate9.9;groupcontrollers9.10;fullSQLiteExchangeStorebusinessoperations9.11\u20139.13. SQLmetadata alone is not financial readiness. Only actual qualified interfaces inventoried.",
       "authoritative_requirement_ids": [
         "EX-001",
         "EX-002",
@@ -3928,10 +3928,10 @@
       "source_sha256": "b5e2b8338aac423c971671318481f5a46f1134c10750f79b044cbb6eb3fb0023",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.StoragePolicy",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_8_QUALIFICATION.json (TypeScript foundation scope); Go NOT_IMPLEMENTED",
+      "restriction": "Full domain/session behavior remains explicit later gates: WalletDatabase.open_session/WalletSession andfinancialstate9.9;groupcontrollers9.10;fullSQLiteExchangeStorebusinessoperations9.11\u20139.13. SQLmetadata alone is not financial readiness. Only actual qualified interfaces inventoried.",
       "authoritative_requirement_ids": [
         "EX-001",
         "EX-002",
@@ -5206,10 +5206,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.SQLiteExchangeStore",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_8_QUALIFICATION.json (TypeScript foundation scope); Go NOT_IMPLEMENTED",
+      "restriction": "Full domain/session behavior remains explicit later gates: WalletDatabase.open_session/WalletSession andfinancialstate9.9;groupcontrollers9.10;fullSQLiteExchangeStorebusinessoperations9.11\u20139.13. SQLmetadata alone is not financial readiness. Only actual qualified interfaces inventoried.",
       "authoritative_requirement_ids": [
         "EX-001",
         "EX-002",
@@ -13837,10 +13837,10 @@
       "source_sha256": "d30967a8d2085d15cb17c6546c39f68ceabb68c5579bdf542d4acba027ff4155",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletKind",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_8_QUALIFICATION.json (TypeScript foundation scope); Go NOT_IMPLEMENTED",
+      "restriction": "Full domain/session behavior remains explicit later gates: WalletDatabase.open_session/WalletSession andfinancialstate9.9;groupcontrollers9.10;fullSQLiteExchangeStorebusinessoperations9.11\u20139.13. SQLmetadata alone is not financial readiness. Only actual qualified interfaces inventoried.",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13863,10 +13863,10 @@
       "source_sha256": "d30967a8d2085d15cb17c6546c39f68ceabb68c5579bdf542d4acba027ff4155",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletIdentity",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_8_QUALIFICATION.json (TypeScript foundation scope); Go NOT_IMPLEMENTED",
+      "restriction": "Full domain/session behavior remains explicit later gates: WalletDatabase.open_session/WalletSession andfinancialstate9.9;groupcontrollers9.10;fullSQLiteExchangeStorebusinessoperations9.11\u20139.13. SQLmetadata alone is not financial readiness. Only actual qualified interfaces inventoried.",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -14093,10 +14093,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletDatabase",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_8_QUALIFICATION.json (TypeScript foundation scope); Go NOT_IMPLEMENTED",
+      "restriction": "Full domain/session behavior remains explicit later gates: WalletDatabase.open_session/WalletSession andfinancialstate9.9;groupcontrollers9.10;fullSQLiteExchangeStorebusinessoperations9.11\u20139.13. SQLmetadata alone is not financial readiness. Only actual qualified interfaces inventoried.",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -15688,10 +15688,10 @@
       "source_sha256": "1a19ccb989ec3e077ec554bf19280712147df87d5556169286ff3120aef789da",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletStoragePolicy",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_8_QUALIFICATION.json (TypeScript foundation scope); Go NOT_IMPLEMENTED",
+      "restriction": "Full domain/session behavior remains explicit later gates: WalletDatabase.open_session/WalletSession andfinancialstate9.9;groupcontrollers9.10;fullSQLiteExchangeStorebusinessoperations9.11\u20139.13. SQLmetadata alone is not financial readiness. Only actual qualified interfaces inventoried.",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -15949,7 +15949,7 @@
     11,
     2
   ],
-  "sdk9_accepted_percent": 0,
+  "sdk9_accepted_percent": 34,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 76
+  "overall_sdk_percent": 78.04
 }

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "authoritative_python_receipt": "b534ecedce97c4fef61610d289ff28c2e6f4a9c0",
+  "source_sha256": {
+    "sdk/python/src/mercatura/events/store.py": "0965636dc01a3aabdf5ccf48f16c4027fa5d8fff64047fdbeaaf07e84f0961af",
+    "sdk/python/src/mercatura/exchange/merchant_schema.py": "0d756cfb5408217787b886854ab29f0a967f0974acfb7b43f00bcf5fd25707f3",
+    "sdk/python/src/mercatura/exchange/reconciliation.py": "e80ca1547c719bb92b7524ec386626790d1e7e7a825fdcaa40f8a95d410f4db3",
+    "sdk/python/src/mercatura/exchange/store.py": "b5e2b8338aac423c971671318481f5a46f1134c10750f79b044cbb6eb3fb0023",
+    "sdk/python/src/mercatura/transactions/journal.py": "68549575207951bd8c11e8ec3dcd20e64d095a8b7c569d09279a2d08f60b0551",
+    "sdk/python/src/mercatura/wallet/group_schema.py": "f291e516279392b13ce49aa2252ad3a6d9e75ad63c75e50e565b577d95dee8d0",
+    "sdk/python/src/mercatura/wallet/independent_store.py": "9b93319625447473dcd5e63ca93fd53c8c5bc495916dad1adf32c318d33eeb6b",
+    "sdk/python/src/mercatura/wallet/psbt_schema.py": "26759c337ecf1ad3565b489d4a437daa865f37301ebcaeaaa546da9943b9356b",
+    "sdk/python/src/mercatura/wallet/signing_schema.py": "2ec6c143d2cde64c642cf88d2367cdde7b22a131c6a3f4d6f9f027d3c20d5c84",
+    "sdk/python/src/mercatura/wallet/storage_schema.py": "a2bf717a907e33cdd94557549dfeee3c8b70a3e7a8d06b89679a8e61d9ced7f8",
+    "sdk/python/src/mercatura/wallet/submission_schema.py": "875c249346494e16cb7cdc5844ba5521cf00c3f06923c681ca551212051f096b",
+    "sdk/python/src/mercatura/wallet/sync_schema.py": "3753579d0bb6070e2689be40d2ff53bfea0c07e5b8b48e6914ea01563adcb54f"
+  },
+  "statements": 483,
+  "objects": {
+    "wallet": 123,
+    "exchange": 345,
+    "journal": 8,
+    "events": 13
+  },
+  "runtime_python_required": false
+}

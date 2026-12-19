@@ -72,3 +72,19 @@ queued work; an already-running native operation drains safely. No notification
 or cryptographic result alone authorizes a transaction. Plaintext secret or
 portable-recovery export requires explicit consent; callers must protect and
 clear exported managed buffers. Wallet encryption keys have no byte-export API.
+
+Typed `WalletDatabase` and `SQLiteExchangeStore` provide the accepted wallet16
+and exchange22 SQLite schemas, immutable identities, permanent allocation and
+local claims, encrypted-custody records and bounded keyset pages. These storage
+foundations do not establish independent signing, financial readiness or complete
+exchange/merchant service parity. Use dedicated private local directories;
+explicitly close every store. Record quotas are optional operator capacity policy,
+separate from financial authorization. Existing wallet records remain readable
+when new writes cannot meet the free-space policy.
+
+Legacy migrations run in an owned Node process with bounded input/output and a
+configured deadline. An interruption preserves SQLite recovery evidence; resume
+by reopening and validating the same file. Cancellation may race a commit and
+therefore does not prove rollback. No Python runtime or new database provider is
+required. Historical offline fixture migration does not qualify concurrent live
+Python/TypeScript database interchange. See SDK9 storage qualification records.

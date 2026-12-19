@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "owner_authorization": "CombinedSDK9\u2013SDK10directive; SDK8accepted; automaticSDK10afterSDK9; stopafterSDK10/noSDK11",
-  "sdk9_accepted_percent": 26,
+  "sdk9_accepted_percent": 34,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 77.56,
+  "overall_sdk_percent": 78.04,
   "subphases": [
     {
       "id": "SDK9.1",
@@ -57,15 +57,15 @@
       "id": "SDK9.7",
       "title": "Native Node-API binding",
       "weight": 8,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "649350bdd505d9999ebfbfc5fd5c6b280a8453c1",
       "qualification": "SDK9_7_QUALIFICATION.json"
     },
     {
       "id": "SDK9.8",
       "title": "Storage and durable state",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "commit": null,
       "qualification": "SDK9_8_QUALIFICATION.json"
     },

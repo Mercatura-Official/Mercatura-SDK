@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: MIT
+import test from'node:test';import assert from'node:assert/strict';import{mkdir}from'node:fs/promises';import{randomUUID}from'node:crypto';import path from'node:path';
+import{SQLiteExchangeStore,StoragePolicy,ExchangeIdentity,networkParameters,MercaturaError}from'../dist/esm/index.js';
+import{exchangeDatabaseRaw}from'../dist/esm/exchange-store.js';
+const root=process.env.SDK_REPOSITORY_ROOT??path.resolve(import.meta.dirname,'../../..');
+test('storage maximum configured materialization retains one bounded overflow sentinel',async()=>{const dir=path.join(root,'.qualification/sdk9/storage/materialization-'+randomUUID());await mkdir(dir,{recursive:true,mode:0o700});const store=await SQLiteExchangeStore.open(dir+'/store.sqlite',{policy:new StoragePolicy({maximumMaterialized:65536})});try{store.bindInstance(new ExchangeIdentity('boundary',networkParameters('regtest')));assert.deepEqual(store.wallets('boundary'),[]);assert.deepEqual(store.history('boundary','absent'),[]);const db=exchangeDatabaseRaw(store);assert.equal(db.rows('SELECT 1 AS value',[],65537)[0].value,1n);assert.throws(()=>db.rows('SELECT 1 AS value',[],65538),e=>e instanceof MercaturaError&&e.sdkCode===9011);}finally{store.close();}});

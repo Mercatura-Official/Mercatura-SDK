@@ -32,6 +32,7 @@ export class NetworkParameters{
  get p2pPort():number{return this.defaults.p2p_port;}
  get bech32Hrp():string{return this.defaults.bech32_hrp;}
  get genesisBytes():Uint8Array{return Uint8Array.from(Buffer.from(this.genesisHash,'hex').reverse());}
+ get signetChallenge():Uint8Array|null{return this.#challenge===null?null:Uint8Array.from(this.#challenge);}
  get expectedSignetChallenge():Uint8Array|null{return this.network!=='signet'?null:Uint8Array.from(this.#challenge??Buffer.from(SIGNET_CHALLENGE,'hex'));}
  get messageStart():Uint8Array{if(this.#challenge!==null){const n=this.#challenge.length,length=n<253?Buffer.from([n]):Buffer.from([253,n&255,n>>>8]);return createHash('sha256').update(createHash('sha256').update(Buffer.concat([length,this.#challenge])).digest()).digest().subarray(0,4);}return Uint8Array.from(Buffer.from(this.defaults.message_start_hex,'hex'));}
  verifyIdentity(chain:string,genesisHash:string,signetChallenge:Uint8Array|null=null):void{hash(genesisHash);if(chain!==this.rpcChain||genesisHash!==this.genesisHash)throw new RangeError('Node network identity mismatch');const expected=this.expectedSignetChallenge;if(expected!==null&&(!(signetChallenge instanceof Uint8Array)||!Buffer.from(expected).equals(signetChallenge)))throw new RangeError('Signet challenge evidence missing/inconsistent');}

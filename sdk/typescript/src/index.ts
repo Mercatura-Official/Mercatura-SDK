@@ -40,3 +40,10 @@ export type {JournalPolicyOptions,JournalEvidence} from './submission-journal.js
 export {WalletReadiness} from './wallet-readiness.js';
 export {NativeLibrary,MasterSeed,SecretKey,PublicKey,WalletKey} from './native.js';
 export type {NativeLoadOptions,NativeOperationOptions,NativeLockOptions,NativeExportOptions,NativeInfo,NativeWalletProfile,NativeKeyPair,PortableImport} from './native.js';
+export {WalletKind,WalletIdentity} from './wallet-identity.js';
+export {WalletStoragePolicy,StoragePolicy} from './storage-policy.js';
+export type {WalletStoragePolicyOptions,StoragePolicyOptions,StorageStatus,WalletStorageStatus,ExchangeStorageStatus} from './storage-policy.js';
+export {WalletDatabase} from './wallet-database.js';
+export type {WalletDatabaseOptions,WalletKeyRecord,WalletAddressRecord,WalletVault} from './wallet-database.js';
+export {ExchangeIdentity,Operation,OperationClaim as ExchangeOperationClaim} from './exchange-models.js';
+export {SQLiteExchangeStore} from './exchange-store.js';

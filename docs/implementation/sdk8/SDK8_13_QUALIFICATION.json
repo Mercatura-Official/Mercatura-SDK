@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.13",
+  "status": "PASS_PENDING_COMMIT_AND_SYNCHRONIZATION",
+  "source_tests": 42,
+  "installed_tests": 42,
+  "exact_wheel_inventory": 118,
+  "qualification_composition": "current18API/finance +24unchangedinvoice/storage frombase41; API-only finalguard and extra case supersede17baseAPIcases",
+  "wheel": "SDK8_13_WHEEL_QUALIFICATION.json",
+  "reused_wheel": "SDK8_13_BASE_WHEEL_QUALIFICATION.json",
+  "changed_wheel_entries": [
+    "mercatura/merchant/api.py",
+    "mercatura_sdk-1.0.0.dev0.dist-info/RECORD"
+  ],
+  "live": [
+    "SDK8_13_WATCH_LIVE_QUALIFICATION.json",
+    "SDK8_13_WATCH_RESTART.json"
+  ],
+  "results": [
+    "Immutable explicit grants, one-way durable revocation, per-call checks, separate read/issue/mutation/monitor/events/notification/authorize/prepare/fund/sign/submit/reconcile",
+    "Existing same-merchant financial controllers/policy identities and explicit authorization retained; NOT_SUBMITTED access denials preserve subsequent engine uncertainty",
+    "Owner-only qualified issuer mirrors actual public watch-local address records, verifies same merchant owner+public bindings; no missing original replacement issuance",
+    "Actual certified SDK7 public groups with current owner distribution/digests/namespaces and completed bounded recovery; actual Standard123/MercaWeave234 publickeyfree receipt recognition/mempool/2confirmations/duplicates",
+    "Actual daemon/public DB restart preserves original357 and original signed bytes; no vault/private imports/signer; five forbidden permissions rejected; existing maturechain/nativeartifacts reused"
+  ],
+  "failed_incomplete_attempts": [
+    {
+      "log": ".qualification/sdk8/api/watch-live-attempt1.txt",
+      "disposition": "Qualification script queried nonexistent imported_keys; actual schema uses encrypted_imports. Corrected harness only; original invoices/public recovery retained. No replacement financials or product change."
+    }
+  ],
+  "source_logs": [
+    ".qualification/sdk8/api/source-api-current.txt",
+    ".qualification/sdk8/api/source-invoices.txt",
+    ".qualification/sdk8/api/source-storage.txt"
+  ],
+  "production": "Existing production/platform/release restrictions remain; no hostile in-process isolation, identityserver, unrestricted finality or webhook financial authority",
+  "sdk9_started": false,
+  "input_sha256": {
+    "sdk/python/src/mercatura/merchant/payments.py": "b9b80b8938318628d633e40e06a6446638f9e9214abaa2ab886f8f6e51cd783d",
+    "sdk/python/src/mercatura/merchant/treasury.py": "7390be65707672f992104dcd0fc3b7f5580d8240fc7e1fa5e58d3b56e86a6cdc",
+    "sdk/python/src/mercatura/merchant/handling.py": "974eb9881e9e807f47ff09e898c9b383ce0a6878f56f200d280ea742b6b11ba6",
+    "sdk/python/src/mercatura/merchant/storage.py": "cd209967e3a405b9156456e1c03ab97ead8a8b203e66f9e22387d4c0fea776c3",
+    "sdk/python/src/mercatura/merchant/processor.py": "3fea228830ce250362f2c38f11e7d6774e7c19bed2ac8346cce3e3643742f146",
+    "sdk/python/src/mercatura/merchant/refunds.py": "7c81f80fc4f8d8b07f25e84ae1474e9b137bb2aa6c817d0170290ae2dc07a0ea",
+    "sdk/python/src/mercatura/merchant/webhook_auth.py": "aabd71643ac7b5a6f7b5a312e98c5875a31f73c8ce5f847ad226564e1d1d436a",
+    "sdk/python/src/mercatura/merchant/consolidation.py": "a1ce738d524d082149c47bc8dfb664d2a48b252feebe55a77e5225d3a4c46326",
+    "sdk/python/src/mercatura/merchant/invoices.py": "0a170270d8c190849b10790904932537ef80cd07b3c082fbeef76421b762c3f3",
+    "sdk/python/src/mercatura/merchant/payment_sources.py": "7157f83805162b3ca5632b4c36e2d7a9f1388c656fc60dacad226507c1f495d4",
+    "sdk/python/src/mercatura/merchant/__init__.py": "50b49032ede973f2cd3bd12b686d73dae06fb79b33e0e8968d4f98f26fb7fb2f",
+    "sdk/python/src/mercatura/merchant/addresses.py": "9c238b1c717b78d525ca9f72c3f6549749187109937307185c6281ef99cc4303",
+    "sdk/python/src/mercatura/merchant/webhooks.py": "0f5de6d1d0e9a3d6ef56ed522099b89688a12e7328025004d586196fea3168c3",
+    "sdk/python/src/mercatura/merchant/events.py": "db075085cc819667f58118ff2744262a058f3e599b07ada05bc6172f7522ac30",
+    "sdk/python/src/mercatura/merchant/webhook_transport.py": "a03cb4dd7675d554b5ea21a3d438a51d1839e0e4c49fb5bf5e1a02a7ae755fb6",
+    "sdk/python/src/mercatura/merchant/api.py": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+    "sdk/python/src/mercatura/merchant/settlement.py": "9ce9410e6563cb26eabfc5b82d506f2f1ec49774f2d603cf614dcbc3e528dc88",
+    "sdk/python/src/mercatura/merchant/uri.py": "68437b3bca140367e57b6e1a75e6d1b6ff004da269d4293de08ade812f191605",
+    "sdk/python/tests/test_merchant_api.py": "25870ed0276723eb12feffbd74dd053602325daa3c41663de356d8d9b246e461",
+    "sdk/python/tests/test_merchant_api_finance.py": "64b9b5a9513ce05cca118db8b4f640f88905beb0ba9ca5de71d9b733a1281b85",
+    "scripts/sdk8_watch_live_qualify.py": "0b86d95a6efa1c09c284191c45dfae288722dcc7e813765f795ed55ced7bf662",
+    "scripts/sdk8_watch_restart_qualify.py": "a00c56d38a44a1b38d2f43e454a44c106074242aab8a28f7f08979d1099d31be"
+  }
+}

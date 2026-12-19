@@ -82,16 +82,69 @@ class RPCMerchantIssuer:
         return result.address,dict(allocation_id=result.allocation_id,wallet=self.binding.wallet_id)
 
 
+class WatchOnlyMerchantIssuer:
+    """Owner-side issuance mirrored into a separate, key-free monitoring ledger.
+
+    Keep this coordinator in the owner process. Gateways receive only the public
+    database and immutable invoice records, never this issuer or its owner handle.
+    """
+    def __init__(self,owner: IndependentMerchantIssuer|RPCMerchantIssuer,public_manager: AddressManager|GroupAddressManager,*,group=None):
+        if type(owner) not in (IndependentMerchantIssuer,RPCMerchantIssuer):raise ValidationError(4005)
+        self.owner=owner;self.public=IndependentMerchantIssuer(public_manager,group=group)
+        self.database=self.public.database
+        identity=self.database.identity
+        if identity.kind.value!='WATCH_ONLY' or self.database.vault() is not None:raise FinancialSafetyError(8011)
+        if owner.binding.mode=='WATCH_ONLY' or 'issue' not in owner.binding.capabilities:raise FinancialSafetyError(8011)
+        self.binding=MerchantWalletBinding(identity.wallet_id,identity.network,'WATCH_ONLY',identity.wallet_id,('monitor','issue'))
+        self.context=dict(source=self.binding.source_key,owner=owner.context,group=self.public.context['group'],kind='OWNER_PUBLIC_MIRROR_V1')
+        self.check_binding()
+
+    def check_binding(self):
+        self.owner.check_binding();self.public.check_binding()
+        if self.database.identity.kind.value!='WATCH_ONLY' or self.database.vault() is not None or self.owner.binding.network!=self.binding.network:raise CompatibilityError(5001)
+        if self.public.group is not None:
+            if type(self.owner) is not IndependentMerchantIssuer or self.owner.group is None:raise CompatibilityError(5004)
+            a=self.owner.manager.groups._current(self.owner.group);b=self.public.manager.groups._current(self.public.group)
+            if (a.account,a.purpose,a.group_index,a.public_key)!=(b.account,b.purpose,b.group_index,b.public_key):raise CompatibilityError(5001)
+
+    def _mirror(self,operation,scheme,address,owner_evidence):
+        if type(self.public.manager) is AddressManager:
+            if scheme!='STANDARD_PQ':raise CompatibilityError(5004)
+            row=self.public.manager.watch(operation,address,authorize=True)
+            evidence=dict(record_id=row.record_id,sequence=row.sequence,wallet=self.binding.wallet_id)
+        else:
+            mirrored,evidence=self.public.issue(operation,scheme,authorize=True)
+            if mirrored!=address:raise FinancialSafetyError(8011)
+        evidence['owner']=owner_evidence
+        return address,evidence
+
+    def issue(self,operation: str,scheme: str,*,authorize: bool=False):
+        if authorize is not True:raise FinancialSafetyError(8011)
+        self.check_binding()
+        address,evidence=self.owner.issue(operation,scheme,authorize=True)
+        return self._mirror(operation,scheme,address,evidence)
+
+    def recover(self,operation: str,scheme: str,*,authorize: bool=False):
+        if authorize is not True:raise FinancialSafetyError(8011)
+        self.check_binding()
+        # Missing private originals cannot become replacement private issuance.
+        address,evidence=self.owner.recover(operation,scheme,authorize=True)
+        return self._mirror(operation,scheme,address,evidence)
+
+
 class MerchantAddressAllocator:
-    def __init__(self,store: MerchantStore,merchant: str,issuer: IndependentMerchantIssuer|RPCMerchantIssuer):
-        if type(store) is not MerchantStore or type(issuer) not in (IndependentMerchantIssuer,RPCMerchantIssuer):raise ValidationError(4005)
+    def __init__(self,store: MerchantStore,merchant: str,issuer: IndependentMerchantIssuer|RPCMerchantIssuer|WatchOnlyMerchantIssuer):
+        if type(store) is not MerchantStore or type(issuer) not in (IndependentMerchantIssuer,RPCMerchantIssuer,WatchOnlyMerchantIssuer):raise ValidationError(4005)
         self.store=store;self.merchant=merchant;self.issuer=issuer
-        if type(issuer) is RPCMerchantIssuer and (issuer.allocator.store is not store.store or issuer.allocator.instance!=store.instance):
+        original=issuer.owner if type(issuer) is WatchOnlyMerchantIssuer else issuer
+        if type(original) is RPCMerchantIssuer and (original.allocator.store is not store.store or original.allocator.instance!=store.instance):
             raise CompatibilityError(5001)
         self._verify_binding()
 
     def _verify_binding(self):
         self.issuer.check_binding()
+        if type(self.issuer) is WatchOnlyMerchantIssuer:
+            if self.store.wallet(self.merchant,self.issuer.owner.binding.wallet_id)!=freeze(self.issuer.owner.binding.to_dict()):raise CompatibilityError(5001)
         binding=self.issuer.binding
         if self.store.wallet(self.merchant,binding.wallet_id)!=freeze(binding.to_dict()):
             raise CompatibilityError(5001)

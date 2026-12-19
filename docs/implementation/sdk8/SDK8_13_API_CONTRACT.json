@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.13",
+  "public_import": "mercatura.merchant",
+  "permissions": [
+    "READ",
+    "ISSUE",
+    "MUTATE_INVOICE",
+    "MONITOR",
+    "EVENTS",
+    "NOTIFY",
+    "AUTHORIZE_REFUND",
+    "AUTHORIZE_TREASURY",
+    "AUTHORIZE_CONSOLIDATION",
+    "PREPARE",
+    "FUND",
+    "SIGN",
+    "SUBMIT",
+    "RECONCILE"
+  ],
+  "grant_identity": [
+    "instance",
+    "deployment",
+    "merchant",
+    "authenticated_application_actor",
+    "grant_id"
+  ],
+  "immutable": true,
+  "revocation": "one-way; fresh check every API call",
+  "interfaces": [
+    "MerchantAccessAdmin.grant/revoke",
+    "MerchantClient.invoice/invoices/payment_totals/lifecycle/issuer/monitor/events/finance",
+    "MerchantInvoiceAPI.create",
+    "MerchantMonitorAPI.step/settlement",
+    "MerchantEventsAPI.publish/subscribe/read/acknowledge/close_subscription",
+    "MerchantFinanceAPI existing refund/payout/batch/cold/consolidation lifecycle wrappers",
+    "WatchOnlyMerchantIssuer owner-only issuance/recovery"
+  ],
+  "portable_amounts": "exact integer baseunits, decimal strings on wire; unknown/current nullable",
+  "authentication": "external application authenticates actor; grant IDs are not credentials",
+  "authorization": "existing financial policy and explicit authorize=True remain mandatory; notifications never authorize spending",
+  "guide": "docs/merchant/INTEGRATION_APIS.md"
+}

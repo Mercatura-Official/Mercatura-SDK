@@ -1,0 +1,21 @@
+{
+  "actual_daemon_restart": true,
+  "actual_public_database_reopen": true,
+  "eligible_units": "357",
+  "exact_receipts": [
+    "123",
+    "234"
+  ],
+  "new_blocks": 0,
+  "new_financial_operations": 0,
+  "node_after_context": "STOPPED",
+  "original_invoices": [
+    "watch-standard",
+    "watch-mercaweave"
+  ],
+  "original_signed_bytes_preserved": true,
+  "private_vault": false,
+  "schema_version": 1,
+  "status": "PASS",
+  "subphase": "SDK8.13"
+}

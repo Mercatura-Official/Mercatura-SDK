@@ -456,75 +456,81 @@
       "id": "SDK8.12",
       "title": "Payment processor and multi-merchant support",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.12.1",
           "requirement": "Single merchant, noncustodial processor, explicitly authorized custodial processor and watch gateway primitives",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_12_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_12_COMMIT"
+          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
         },
         {
           "id": "SDK8.12.2",
           "requirement": "Permanent isolated merchant/wallet/invoice/payment/refund/settlement/subscription/reconciliation identities",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_12_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_12_COMMIT"
+          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
         },
         {
           "id": "SDK8.12.3",
           "requirement": "Merchant-scoped spending authorization and no accidental cross-merchant attribution/spending",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_12_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_12_COMMIT"
+          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
         },
         {
           "id": "SDK8.12.4",
           "requirement": "Qualify read/watch/financial isolation across roles",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_12_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_12_COMMIT"
+          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
         },
         {
           "id": "SDK8.12.5",
           "requirement": "Reusable infrastructure only, no hosted/regulatory/marketplace platform",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_12_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_12_COMMIT"
+          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
         }
-      ]
+      ],
+      "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
     },
     {
       "id": "SDK8.13",
       "title": "Integration APIs and access controls",
       "weight": 5,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.13.1",
           "requirement": "Typed configuration/invoice/payment/event/balance/settlement/refund/treasury/reconciliation interfaces",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_13_QUALIFICATION.json"
         },
         {
           "id": "SDK8.13.2",
           "requirement": "Separate read monitoring, issuance, financial mutation, administration and signing capabilities",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_13_QUALIFICATION.json"
         },
         {
           "id": "SDK8.13.3",
           "requirement": "Online monitoring needs no private spending keys",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_13_QUALIFICATION.json"
         },
         {
           "id": "SDK8.13.4",
           "requirement": "Reuse established errors, authorization and provider contracts",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_13_QUALIFICATION.json"
         },
         {
           "id": "SDK8.13.5",
           "requirement": "Portable public semantics suitable for later TypeScript/Go, no unnecessary HTTP server/framework",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_13_QUALIFICATION.json"
         }
       ]
     },

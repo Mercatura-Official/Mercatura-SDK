@@ -1,0 +1,38 @@
+{
+  "actual_watch_only": true,
+  "core_version": "1.0.4",
+  "duplicate_safe": true,
+  "funding_txid": "f6c6e4cb1683adcc435959678325105ad1c105d2ea17a4835f300d63aafe5fd6",
+  "height": 128,
+  "invoices": [
+    "watch-standard",
+    "watch-mercaweave"
+  ],
+  "mempool_observation": true,
+  "mercaweave_units": "234",
+  "monitoring_certificate": "existing SDK7authenticated public records, owner-current distribution/digests/namespaces, recovery COMPLETE",
+  "new_blocks": 2,
+  "new_mature_chains": 0,
+  "new_native_builds": 0,
+  "node_after_context": "STOPPED",
+  "original_signed_bytes": ".qualification/sdk8/fixtures/merchant-main/watch/checkpoint.json",
+  "owner_issuance": "qualified SDK6Standard + SDK7group, separate owner process lifetime",
+  "private_keys_in_gateway": false,
+  "public_source_reopen": true,
+  "received_units": "357",
+  "rejected_permissions": [
+    "ISSUE",
+    "MUTATE_INVOICE",
+    "AUTHORIZE_REFUND",
+    "SIGN",
+    "SUBMIT"
+  ],
+  "required_confirmations": 2,
+  "schema_version": 1,
+  "seconds": 91.421,
+  "settlement": true,
+  "standard_units": "123",
+  "status": "PASS",
+  "subphase": "SDK8.13",
+  "synthetic_regtest": true
+}

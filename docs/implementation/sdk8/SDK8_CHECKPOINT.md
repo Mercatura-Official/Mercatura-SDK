@@ -1,9 +1,7 @@
-# SDK8.12 qualified continuation
+# SDK8.13 qualified checkpoint
 
-SDK8.1–11 accepted77%/overall75.08%, synchronized9ea75153db4d862abf653e908fa0e3263e383baf. SDK8.12 current37source/37installed/117retainedexactwheel PASS; explicit immutable4modeprofiles, permerchant bounded roles, genuineWATCH_ONLY/noVault source,10actualpreservedCore/native scope/alias/financial/event rejections andindependentconsumer ack PASS. No newfinancialoperations/wallets/blocks. Commit/push/directverify=>83%/75.32%.
+Last accepted SDK8.12, synchronized fdde92a106d166f51f7a8535122bf4224b4a7153; accepted SDK8 83%, overall 75.32%.
 
-SDK8-METADATA-001 MEDIUM: existingdefault wallet/consumer lifetime1000caps reproduced; defaultNone optionalbudgets +boundedlegacywalletmaterialization +existingindexed keysetexports; explicitbudgets andactivecolddefault1000 preserved. Reusedpersistent1000each fixture,addedonly2original1001st records, completeboundedexports1001each; no oldbenchmark/Core/keys/mining. NoHIGH/CRITICAL.
+SDK8.13 mandatory gates qualified; acceptance remains pending commit, push and direct authoritative verification. See SDK8_13_QUALIFICATION.json for exact evidence.
 
-PersistentMain126STOPPED/finance15114/native33500oldreceipts; Cold125STOPPED/1744sameownershiporiginal+restored; originalsignedfinancials/privateclaims/backup/PSBT/TLS andmetadatafixture under.qualification. Newprocessor eventstores/profile checkpoints preserveall scopedhistory.
-
-Next13–16: typedrole/action grants+per-callchecks/revocation; completeactualkeyfreewatchinvoice/receiptflow (12onlyclaims source/role primitives, notfullgateway). Reuseownerqualifiedissuer andpublicSDK6/SDK7walletinterfaces inowner-only coordinator, no newwalletengine/crypto/backend. Gatewaymustnotreceive ownerprivatehandles. Existingwatch5unitusedtrustedpreassignedSQLfixture, notproductionimportAPI; resolveSDK13viaqualifiedissuercomposition ratherthanSQLbypass. Thenfull docs/examples/inventories, mandatoryfullaccumulatedsource/wheel/property/live/integrity/security,finalaudit+sync+ownerstop,noSDK9.
+All indispensable logs, original signed bytes, reusable owned regtest fixtures and checkpoints remain in .qualification/sdk8/. Main128 and cold125 owned daemons STOPPED. No SDK9. Continue the next approved SDK8 subphase after synchronization; stop for owner acceptance after SDK8.16.

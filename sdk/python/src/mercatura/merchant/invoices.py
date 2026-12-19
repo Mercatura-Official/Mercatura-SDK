@@ -13,7 +13,7 @@ from mercatura.exchange.settlement import ConfirmationPolicy
 from mercatura.rpc.models import hash_identifier,freeze
 from mercatura.wallet.provider import ProviderStatus,BlockchainProvider
 from mercatura.wallet.recovery_state import require_issuance
-from .addresses import MerchantAddressAllocator,IndependentMerchantIssuer,RPCMerchantIssuer
+from .addresses import MerchantAddressAllocator,IndependentMerchantIssuer,RPCMerchantIssuer,WatchOnlyMerchantIssuer
 from .storage import MerchantStore,_hash
 from .uri import PaymentURI
 
@@ -198,6 +198,9 @@ class InvoiceService(InvoiceLifecycle):
         hash_identifier(status.block_hash)
         if scheme=='MERCAWEAVE' and not network.activation('mercaweave',status.height):raise FinancialSafetyError(8011)
         issuer=self.allocator.issuer;issuer.check_binding()
+        if type(issuer) is WatchOnlyMerchantIssuer:
+            with issuer.database._atomic(write=False) as db:require_issuance(db)
+            issuer=issuer.owner
         if type(issuer) is IndependentMerchantIssuer:
             with issuer.database._atomic(write=False) as db:require_issuance(db)
         elif type(issuer) is RPCMerchantIssuer:

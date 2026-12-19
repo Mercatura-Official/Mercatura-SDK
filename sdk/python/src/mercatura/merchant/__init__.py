@@ -44,3 +44,9 @@ __all__ += ["MerchantConsolidationPreview", "MerchantConsolidation", "Independen
 
 from .processor import ProcessorMode, ProcessorPolicy, MerchantProcessor, MerchantScope
 __all__ += ["ProcessorMode", "ProcessorPolicy", "MerchantProcessor", "MerchantScope"]
+
+from .addresses import WatchOnlyMerchantIssuer
+__all__ += ["WatchOnlyMerchantIssuer"]
+
+from .api import (MerchantPermission,MerchantAccessAdmin,MerchantClient,MerchantInvoiceAPI,MerchantMonitorAPI,MerchantEventsAPI,MerchantFinanceAPI)
+__all__ += ["MerchantPermission","MerchantAccessAdmin","MerchantClient","MerchantInvoiceAPI","MerchantMonitorAPI","MerchantEventsAPI","MerchantFinanceAPI"]

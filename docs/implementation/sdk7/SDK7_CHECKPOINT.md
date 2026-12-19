@@ -1,3 +1,18 @@
+# SDK7.13 qualified checkpoint
+
+23 source/23freshinstalledPASS(98exactentries),correctedchildfixture1PASS.
+ActualCore grouped ambiguous response aftersuccessfulsend,exactly1sendattempt,
+originalreconciliation,confirmation/invalidate/reconsider/reconfirmationPASS12s.
+No native/privateunlockneeded forsubmission; original/PSBT/group structural
+validation extendedinsharedWalletSubmitter. Source/nativebaseline unchanged.
+Pushverifythis13commit =>82%SDK7/70.20%overall(actual1-13+15).
+Next14boundedconsolidationpreview reuseexistingselect/fund/sign/journal;
+then16docs,17integrated,18final. CoreSTOPPEDheight111/exact1949units.
+Currentrestoredcustodyonly,sharedjournalsdk7-submission-live/submission.sqlite.
+No activejobs,4inheritedmaintenancefindingsOPEN,noSDK8.
+
+## Earlier checkpoint
+
 # SDK7.12 acceptance checkpoint
 
 SDK7.15 dependency accepted8520357;12 now qualified pendingthispush.

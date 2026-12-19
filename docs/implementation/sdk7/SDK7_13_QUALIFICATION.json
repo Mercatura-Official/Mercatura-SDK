@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.13",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_tests": 23,
+  "targeted_fixture_retest": 1,
+  "source_scope": "13group/payment/PSBT submission cases plus10 unchanged Standard submission cases; real native signatures with simulated public provider; live evidence separate",
+  "api": "SDK7_13_API_CONTRACT.json",
+  "live": "SDK7_13_LIVE_QUALIFICATION.json",
+  "qualified": [
+    "One shared WalletSubmitter/journal architecture; retained witness shape bound to immutable approved previous-output request or correct Standard/group PSBT parser",
+    "Public-only first broadcast/reconciliation uses no native-library load, private custody, unlock or re-sign; exact retained body/raw/identity/fee limits remain mandatory",
+    "Explicit authorization, one-time durable submission intent/claim, concurrent worker exclusion, journal failure and post-send DB failure preserve original evidence and holds",
+    "Actual child exit75 at send boundary leaves PREPARED journal/original and SUBMITTING; restart reconciles original without retry",
+    "UNKNOWN is not absence; conflict requires positive current public spender evidence; confirmation loss retains reservations and signed original",
+    "Actual Core accepts grouped spend while private wallet locked; synthetic response loss after real acceptance,one send only,original mempool reconciliation then confirmation,owned-block invalidate/reconsider and original reconfirmation;exact1949balance/fee6"
+  ],
+  "native": "No native/dependency/ABI change; functional grouped/mixed verification remains qualified by7.10/11,not duplicated in public submission channel",
+  "baseline": "SDK7gate frozen110/prior snapshots/Core unchanged PASS;17fullhistoricalpending",
+  "development_failure": "First installed run could not import test_wallet_provider in child due isolated cwd. Fixture explicitly supplies tests directory; corrected source childPASS. No production implementation or live evidence invalidated.",
+  "restrictions": [
+    "Four inherited maintenance matters remain; no blind retries or exactly-once external/distributed atomicity claim",
+    "Core internal history resource limits and restricted builds preserved"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk7-13-source.log": "224564b10b48310a72d67b77211518a6b58d3c8d5c4c0be0881c37fb90b7db5d",
+    "/tmp/sdk7-13-process-source.log": "ed83ad26c0f72e0afbcef5cfb3aca8d67c5d78033c0819d0ba0acc6552f3be89",
+    "/tmp/sdk7-13-live.log": "da081dfa7ee3654834d59efec0ce8a7b2c543b12dffeb740134a6dec482267e8",
+    "/tmp/sdk7-13-docs.log": "5fca3a6e36992996208458903cd3f58de33a5cbd95ba11e27dd5b650b2302b45",
+    "/tmp/sdk7-13-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311",
+    "/tmp/sdk7-13-wheel.log": "208ca9a6252735621b2f4c77ede068341d5de12259bb4c8731084cc1fc2f66d1",
+    "/tmp/sdk7-13-wheel-2.log": "73b301b438f99389bceea8a10da97e4905b13c1217c861d7cf04d5802ea6da6a"
+  },
+  "installed_tests": 23,
+  "wheel": "SDK7_13_WHEEL_QUALIFICATION.json",
+  "wheel_entries": 98
+}

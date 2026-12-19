@@ -315,54 +315,58 @@
       "id": "SDK7.12",
       "title": "PSBT and offline signing",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.12.1",
           "requirement": "Extend existing PSBT preparation and exact group metadata",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_12_QUALIFICATION.json"
         },
         {
           "id": "SDK7.12.2",
           "requirement": "Offline signing and watch-only file handoff with custody kept offline",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_12_QUALIFICATION.json"
         },
         {
           "id": "SDK7.12.3",
           "requirement": "Verification/finalization/Core interoperability and durable reservations",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_12_QUALIFICATION.json"
         },
         {
           "id": "SDK7.12.4",
           "requirement": "No physical-airgap certification claim from functional handoff",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_12_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "540a8e07674296a2f9da8845c65e20403d96134c"
     },
     {
       "id": "SDK7.13",
       "title": "Submission and reconciliation",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.13.1",
           "requirement": "Reuse shared journal and one-time explicit submission claims",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_13_QUALIFICATION.json"
         },
         {
           "id": "SDK7.13.2",
           "requirement": "Ambiguous response, confirmation loss, conflict and restart recovery for original transaction",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_13_QUALIFICATION.json"
         },
         {
           "id": "SDK7.13.3",
           "requirement": "Preserve evidence/authorization/reservations; no automatic recreation/re-sign/blind retries",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_13_QUALIFICATION.json"
         }
       ]
     },

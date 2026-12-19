@@ -1,0 +1,18 @@
+{
+  "actual_send_attempts": 1,
+  "checkpoint": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r/sdk7-submission-live/checkpoint.json",
+  "confirmed_balance": 1949,
+  "duplicate_execution_rejected": true,
+  "fee_units": 6,
+  "lost_response_after_actual_core_acceptance": true,
+  "owned_node_state": "STOPPED",
+  "private_wallet_locked_for_submission": true,
+  "reconciled_original_mempool": true,
+  "reconfirmed_original": true,
+  "reorganized_original_state": "SUBMITTED",
+  "runtime_seconds": 12.383,
+  "schema_version": 1,
+  "scope": "Actual owned pinned Core regtest; synthetic lost response after successful submission; invalidate/reconsider only new owned block; no recreation/re-sign/retry",
+  "status": "PASS",
+  "txid": "37b3861e8eacdece90158ef2e5cd6391b5e1484ceed5102af5a6ce013acf7794"
+}

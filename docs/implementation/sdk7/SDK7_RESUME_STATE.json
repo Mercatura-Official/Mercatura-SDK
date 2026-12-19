@@ -1,15 +1,15 @@
 {
-  "status": "SDK7_12_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_synchronized_commit": "8520357e4471c0187c20cb6476d452a55de0ae84",
-  "accepted_sdk7_percent": 69,
-  "overall_sdk_percent": 68.9,
-  "current_subphase": "SDK7.12",
-  "next": "Push/verify12acceptance then accepted76%SDK7/69.60%overall. Continue13 extend shared WalletSubmitter original validation for group/mixed/PSBT without native requirement, qualify durable original-only ambiguity/reorg/restart; then14/16/17/18.",
+  "status": "SDK7_13_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_synchronized_commit": "540a8e07674296a2f9da8845c65e20403d96134c",
+  "accepted_sdk7_percent": 76,
+  "overall_sdk_percent": 69.6,
+  "current_subphase": "SDK7.13",
+  "next": "Push/verify13 then accepted82%SDK7/70.20%overall(actual1-13+15). Immediately14consolidation using existingselector/funder/signer/journal,no alternate executionpath; then16docs,17integrated,18final.",
   "jobs": [],
   "owned_core_nodes": "STOPPED",
-  "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r at110; sdk7-active-custody.json selects sdk7-recovery-live/restored/wallet.sqlite; old source inactive. Recovery pw disposable isolated-sdk7-recovery-password.",
-  "last_accepted_subphase": "SDK7.15 (dependency brought forward)",
-  "qualification": "SDK7_12_QUALIFICATION.json",
+  "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r height111 STOPPED. Activecustody sdk7-recovery-live/restored/wallet.sqlite195? exact1949units. Sharedjournal sdk7-submission-live/submission.sqlite;stageCONFIRMED. Oldsourceinactive.",
+  "last_accepted_subphase": "SDK7.12 plus dependency15",
+  "qualification": "SDK7_13_QUALIFICATION.json",
   "native_install": "build/sdk7-native-install",
   "passed": [
     "31 source/31 fresh installed partial tests;97 exact wheel entries",
@@ -22,5 +22,5 @@
   ],
   "required_later_group_recovery": "Implemented group-specific bounded verification/freshness/namespace dependency currently in final qualification",
   "unfinished_files": [],
-  "remaining_required_interoperability": "13 submission,14 consolidation,16 documentation,17integrated,18final. No other12/15gates remain."
+  "remaining_required_interoperability": "13finalwheel+audit/sync;14/16/17/18"
 }

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "entrypoints": [
+    {
+      "name": "mercatura.wallet.submission.WalletSubmitter",
+      "signature": "(database, provider, journal)",
+      "source": "sdk/python/src/mercatura/wallet/submission.py",
+      "source_sha256": "0618305812212c2d7f19733466f991e4d02eef9cd697289bc1694a5cceef2db6"
+    },
+    {
+      "name": "mercatura.wallet.submission.WalletSubmitter.broadcast",
+      "signature": "(self, operation, *, claim, authorize=False)",
+      "source": "sdk/python/src/mercatura/wallet/submission.py",
+      "source_sha256": "0618305812212c2d7f19733466f991e4d02eef9cd697289bc1694a5cceef2db6"
+    },
+    {
+      "name": "mercatura.wallet.submission.WalletSubmitter.reconcile",
+      "signature": "(self, operation, *, claim)",
+      "source": "sdk/python/src/mercatura/wallet/submission.py",
+      "source_sha256": "0618305812212c2d7f19733466f991e4d02eef9cd697289bc1694a5cceef2db6"
+    },
+    {
+      "name": "mercatura.wallet.submission.SubmissionStatus",
+      "signature": "(operation: str, txid: str, state: str, confirmations: int | None, observed_tip: str) -> None",
+      "source": "sdk/python/src/mercatura/wallet/submission.py",
+      "source_sha256": "0618305812212c2d7f19733466f991e4d02eef9cd697289bc1694a5cceef2db6"
+    }
+  ]
+}

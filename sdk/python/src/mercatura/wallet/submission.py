@@ -7,6 +7,7 @@ from mercatura.errors import ValidationError,WalletError,FinancialSafetyError,Co
 from mercatura.transactions import TransactionClient
 from mercatura.transactions.journal import SubmissionJournal
 from mercatura.transactions.psbt import StandardPSBT
+from mercatura.transactions.group_psbt import GroupPSBT
 from mercatura.transactions.wire import decode_transaction,serialize_transaction
 from mercatura.blockchain.utxo import UTXOState
 from .provider import CoreBlockchainProvider,Availability
@@ -25,6 +26,29 @@ class SubmissionStatus:
     observed_tip: str
 
 
+def _retained_witness_layout(transaction,scripts):
+    """Public structural check; original local signatures and fresh Core policy
+    validation remain separate. No native-library loading or private custody.
+    """
+    if len(scripts)!=len(transaction.inputs):raise WalletError(6008)
+    anchors={};keys=set()
+    for index,(item,script) in enumerate(zip(transaction.inputs,scripts)):
+        if type(script) is not bytes or len(script)!=34 or item.script_sig:raise WalletError(6008)
+        sizes=tuple(map(len,item.witness))
+        if script[:2]==b'\x52\x20':
+            if sizes!=(3309,1952):raise WalletError(6008)
+        elif script[:2]==b'\x53\x20':
+            if sizes==(3309,1952,32):
+                key=item.witness[1]
+                if key in keys:raise WalletError(6008)
+                keys.add(key);anchors[index]=key
+            elif sizes==(32,4):
+                reference=int.from_bytes(item.witness[1],'little')
+                if reference>=index or reference not in anchors:raise WalletError(6008)
+            else:raise WalletError(6008)
+        else:raise WalletError(6008)
+
+
 class WalletSubmitter:
     """Core-backed public-only channel. Does not unlock a wallet or load native keys."""
     def __init__(self,database,provider,journal):
@@ -35,10 +59,15 @@ class WalletSubmitter:
         op=self.store.operation(operation);held=self.store.signed_evidence(operation)
         if op is None or claim is None or op.claim!=claim or held is None:raise WalletError(6011)
         signed=decode_transaction(held[1],maximum_bytes=self.database.storage_policy.maximum_transaction_bytes)
-        if signed.txid.value!=held[0] or any(tuple(map(len,item.witness))!=(3309,1952) for item in signed.inputs):raise WalletError(6008)
+        if signed.txid.value!=held[0]:raise WalletError(6008)
         if op.kind=='PAYMENT':
             approved=WalletSigningStore(self.database).construction(operation,claim=claim);original=approved.raw
             limits=FeeLimits(Amount(approved.request['limits']['fee']),FeeRate(*approved.request['limits']['rate']))
+            selected=approved.request['selected']
+            try:
+                if len(selected)!=len(signed.inputs) or any((row['txid'],row['vout'])!=(item.outpoint.txid,item.outpoint.index) for row,item in zip(selected,signed.inputs)):raise WalletError(6008)
+                scripts=tuple(bytes.fromhex(row['script']) for row in selected)
+            except (KeyError,TypeError,ValueError):raise WalletError(6008) from None
         else:
             with self.database._atomic(write=False) as db:
                 row=db.execute("SELECT CASE WHEN typeof(original)='blob' AND length(original)<=8388608 THEN original END,CASE WHEN typeof(approval)='blob' AND length(approval)<=1048576 THEN approval END,original_hash,approval_hash FROM wallet_psbt_operations WHERE operation_sequence=?",(op.sequence,)).fetchone()
@@ -46,8 +75,13 @@ class WalletSubmitter:
             import json
             approval=_decode(row[1],1048576)
             if approval['identity']!=json.loads(_encode(self.database.identity)):raise WalletError(6010)
-            original=bytes.fromhex(StandardPSBT.parse(row[0]).unsigned.raw);limits=FeeLimits(Amount(approval['maximum_fee']),FeeRate(*approval['maximum_rate']))
+            authorization=approval.get('authorization')
+            if authorization not in (None,'MercaWeave'):raise WalletError(6008)
+            psbt=(GroupPSBT if authorization=='MercaWeave' else StandardPSBT).parse(row[0])
+            original=bytes.fromhex(psbt.unsigned.raw);limits=FeeLimits(Amount(approval['maximum_fee']),FeeRate(*approval['maximum_rate']))
+            scripts=tuple(output.script for output in psbt.previous_outputs())
         if serialize_transaction(signed,witnesses=tuple(() for _ in signed.inputs))!=original:raise FinancialSafetyError(8006)
+        _retained_witness_layout(signed,scripts)
         return op,signed,held[1],held[2],limits
 
     def _journal_id(self,operation):

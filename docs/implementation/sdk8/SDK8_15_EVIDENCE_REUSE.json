@@ -126,5 +126,10 @@
   "temporal_qualification": "Reports are dated execution evidence at original inputs. They are not claims that old snapshots prove current freshness. Current affected gates remain mandatory.",
   "missing_temporary_evidence": "Some pre-SDK8 historical sole /tmp logs were lost in the Windows restart and are not claimed recovered. Accepted tracked reports and source/input hashes are reused as recorded; all new indispensable SDK8 logs/fixtures/wheels/checkpoints are persistent.",
   "sdk9_started": false,
-  "final_current_correction": "SDK8_15_ACCESS_QUALIFICATION.json: baseline796 + current20 minus18 superseded =798distinct source/installed; onlyapi.py/RECORD wheel payload changes,53otherAPI functions AST-identical; actualpublicwatchpreviewPASS"
+  "final_current_correction": "SDK8_15_ACCESS_QUALIFICATION.json: baseline796 + current20 minus18 superseded =798executions/792unique source/installed; onlyapi.py/RECORD wheel payload changes,53otherAPI functions AST-identical; actualpublicwatchpreviewPASS",
+  "test_accounting_clarification": "SDK8_16_TEST_ACCOUNTING.json",
+  "source_executions": 798,
+  "installed_executions": 798,
+  "source_unique_cases": 792,
+  "installed_unique_cases": 792
 }

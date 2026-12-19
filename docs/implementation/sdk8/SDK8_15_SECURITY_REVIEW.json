@@ -65,9 +65,11 @@
     "SDK8-INVENTORY-001",
     "SDK8-CONSOLIDATION-001",
     "SDK8-METADATA-001",
-    "SDK8-ACCESS-001"
+    "SDK8-ACCESS-001",
+    "SDK8-ACCOUNTING-001"
   ],
   "finding_register_key": "items",
   "blocking_corrective_gate": null,
-  "correction_evidence": "SDK8_15_ACCESS_QUALIFICATION.json andSDK8_15_PUBLIC_PREVIEW_LIVE.json"
+  "correction_evidence": "SDK8_15_ACCESS_QUALIFICATION.json andSDK8_15_PUBLIC_PREVIEW_LIVE.json",
+  "accounting_clarification": "SDK8_16_TEST_ACCOUNTING.json;11resolvedtechnical/reportingfindings, no unresolvedHIGH/CRITICAL"
 }

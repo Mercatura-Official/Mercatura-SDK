@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PASS_RESTRICTED_BUILD",
+  "runtime_dependencies": [],
+  "review": {
+    "versions": {
+      "setuptools": "84.2.1",
+      "jsonschema": "4.26.0",
+      "attrs": "25.4.0",
+      "referencing": "0.37.0",
+      "jsonschema-specifications": "2025.9.1",
+      "rpds-py": "0.30.0",
+      "typing-extensions": "4.15.0"
+    },
+    "installed_record_files_verified": 494,
+    "license_files_verified": 21,
+    "provenance": "Existing exact hash-pinned qualification records retained; installed RECORD and license digests reverified; no upgrade or new dependency",
+    "runtime_dependencies": [],
+    "security_disposition": "Restricted local build use: explicit package list, include-package-data=false, only py.typed as data, exact 46-file wheel allowlist requalified. No reliance on exclusion patterns. Requalify every package inventory change; no public release or source-distribution qualification."
+  },
+  "current_wheel_count": 118,
+  "policy": "No new/adopted/upgradeddependency. Existing7hash-pinned versions494RECORDfiles21licensedigests verified; explicitpackage enumeration/offlineisolatedbuild/exactartifactchecks;SDK3-BUILD-001 remains mitigatedopen."
+}

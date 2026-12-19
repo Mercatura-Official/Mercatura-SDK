@@ -17,12 +17,12 @@
         "hash-pinned offline local build",
         "artifact/provenance review"
       ],
-      "current_wheel_inventory": 99,
+      "current_wheel_inventory": 118,
       "closure": "Qualify a verified upstream correction for both build_py.exclude_data_files and discovery._Filter; separately qualify source distributions. No automatic upgrade or public release.",
-      "current_wheel_inventory_evidence": "SDK7_17_WHEEL_QUALIFICATION.json:99exactfiles/3negativeartifactchecks/596compositedistinctcases",
+      "current_wheel_inventory_evidence": "SDK8_15_ACCESS_WHEEL_QUALIFICATION.json current118files/3artifactnegativechecks/20currenttests; full796baseline+current20minus18=798executions/792unique eachmode",
       "sdk5_security_review": "SDK5_SECURITY_REVIEW.json",
       "sdk6_security_review": "SDK6_18_FINAL_AUDIT.json",
-      "historical_inventory_note": "The reused builder dependency description says46-file from an older baseline; the actual current exact reviewed wheel inventory is84. Neither46 nor SDK5 historical54 is the current acceptance limit.",
+      "historical_inventory_note": "Earlier46/54/84/99 inventory descriptions are historical and are not the current acceptance limit. Current exact allowlist118 is validated against all reviewed SDK payload bytes.",
       "sdk7_disposition": "Mitigated/open; exact new99fileallowlist/content/duplicatechecks and offlinepinnedbuild retained,notunrestricteddistribution approval"
     },
     {

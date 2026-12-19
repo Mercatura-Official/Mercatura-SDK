@@ -54,5 +54,14 @@
   "failed_probe": "Initial isolated candidate probe used distinct module-local permission Enum classes; harness unified identical enum identity,2candidate cases PASS. Final source/wheel use actual package types; no acceptance based on that initial probe.",
   "prior_source_api_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
   "current_source_api_sha256": "196026095302288d56d6c7a8d393e9cb880c6a3d217b5a370873262ec91afa16",
-  "sdk9_started": false
+  "sdk9_started": false,
+  "test_accounting_clarification": "SDK8_16_TEST_ACCOUNTING.json",
+  "source_executions": 798,
+  "installed_executions": 798,
+  "source_unique_cases": 792,
+  "installed_unique_cases": 792,
+  "accepted_run_executions_per_mode": 816,
+  "current_qualified_discovery_entries_per_mode": 798,
+  "current_unique_case_ids_per_mode": 792,
+  "count_semantics": "Accepted full run796 plus current supplement20 physically executed816 tests per mode.18superseded API executions are excluded from current798-entry discovery inventory; six inherited duplicate IDs mean792unique cases. Failed/incomplete probes are recorded separately and never counted as passed acceptance runs."
 }

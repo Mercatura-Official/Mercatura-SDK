@@ -4,7 +4,7 @@
   "status": "PASS_PENDING_COMMIT_AND_SYNCHRONIZATION",
   "source_tests": 798,
   "installed_tests": 798,
-  "qualification_composition": "Complete796source/796freshinstalled baseline with0failures/errors/skips; after SDK8-ACCESS-001 correction,20current source/20freshwheel supersede18API cases, reuse778 unaffected =>798distinct current cases each mode",
+  "qualification_composition": "Complete796source/796freshinstalled baseline with0failures/errors/skips; after SDK8-ACCESS-001 correction,20current source/20freshwheel supersede18API cases, reuse778 unaffected =>798executions/792unique current cases each mode",
   "baseline": "SDK8_15_WHEEL_QUALIFICATION.json",
   "baseline_source": "SDK8_15_SOURCE_COVERAGE.json",
   "baseline_installed": "SDK8_15_INSTALLED_COVERAGE.json",
@@ -58,5 +58,14 @@
     "sdk/python/src/mercatura/merchant/api.py": "196026095302288d56d6c7a8d393e9cb880c6a3d217b5a370873262ec91afa16",
     "sdk/python/tests/test_merchant_properties.py": "ad4a6d12e08253d2107f50277ca8f0d5a6f6239754e7e6fcb97a0455235fbd25",
     "sdk/python/tests/test_merchant_watch_preview_access.py": "0e3785af6b7e561f1c1900c9f65449953b3627b9c27194adb83bd841eb7a6b46"
-  }
+  },
+  "test_accounting_clarification": "SDK8_16_TEST_ACCOUNTING.json",
+  "source_executions": 798,
+  "installed_executions": 798,
+  "source_unique_cases": 792,
+  "installed_unique_cases": 792,
+  "accepted_run_executions_per_mode": 816,
+  "current_qualified_discovery_entries_per_mode": 798,
+  "current_unique_case_ids_per_mode": 792,
+  "count_semantics": "Accepted full run796 plus current supplement20 physically executed816 tests per mode.18superseded API executions are excluded from current798-entry discovery inventory; six inherited duplicate IDs mean792unique cases. Failed/incomplete probes are recorded separately and never counted as passed acceptance runs."
 }

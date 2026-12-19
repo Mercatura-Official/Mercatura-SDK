@@ -84,14 +84,23 @@
     {
       "id": "SDK8-ACCESS-001",
       "severity": "MEDIUM",
-      "status": "RESOLVED_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "RESOLVED_QUALIFIED_SYNCHRONIZED",
       "problem": "Watch/noncustodial application facade accepted a read-only independent consolidation planner retaining a private owner handle; it granted no spend, but violated key-free monitoring boundary",
       "correction": "Require genuine WATCH_ONLY/noVault/noowner handle for public-mode independent previews, validate original source UUID/network, recheck on every call; public-source preview remains available",
-      "evidence": "SDK8_15_ACCESS_QUALIFICATION.json: actual reproduction;20current source/installed + unchanged778 =798; actual public5input23857preview no owner/vault/reservations/submissions"
+      "evidence": "SDK8_15_ACCESS_QUALIFICATION.json: actual reproduction;20current source/installed + unchanged778 =798; actual public5input23857preview no owner/vault/reservations/submissions",
+      "commit": "c90636c211afb72c46f2274e1486503c66a4235e"
+    },
+    {
+      "id": "SDK8-ACCOUNTING-001",
+      "severity": "LOW",
+      "status": "RESOLVED_VERIFIED_PENDING_SYNCHRONIZATION",
+      "problem": "Six inherited duplicated discovery IDs were included in full execution counts; early798distinct label was inaccurate",
+      "correction": "Preserve all original executions; separately record798executions and792unique cases per currentmode, with exact IDs/counters and18superseded cases. No tests removed/changed.",
+      "evidence": "SDK8_16_TEST_ACCOUNTING.json; full796zeroerror/sourcewheel andcurrent20zeroerror/sourcewheel evidence unchanged"
     }
   ],
   "open_implementation_gates": [
-    "SDK8.15\u201316 mandatory gates"
+    "SDK8.16 final commit/push/direct synchronization and owner stop"
   ],
   "no_unresolved_high_or_critical": true
 }

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PASS_LOCAL_QUALIFICATION_PENDING_FINAL_SYNCHRONIZATION",
+  "subphases": 16,
+  "requirements": 83,
+  "source_qualified_inventory": 798,
+  "installed_qualified_inventory": 798,
+  "unique_case_ids_per_mode": 792,
+  "accepted_executions_per_mode": 816,
+  "implementation_files": 676,
+  "evidence_records": 88,
+  "important_persistent_digests": 380,
+  "package_files": 118,
+  "guides": 20,
+  "public_exports": 68,
+  "public_methods": 222,
+  "no_unresolved_high_critical": true,
+  "core_unchanged": true,
+  "owner_sdk8_acceptance": "PENDING",
+  "sdk9_started": false,
+  "final_commit_push_authoritative_clean_check": "PENDING"
+}

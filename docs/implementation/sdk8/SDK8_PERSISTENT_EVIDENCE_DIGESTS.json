@@ -1,0 +1,1529 @@
+{
+  "schema_version": 1,
+  "status": "PERSISTENT_DIGEST_INVENTORY",
+  "scope": "Important completed execution logs/checkpoints/wheels and protected fixture public/private database+backup digests; secrets and contents excluded. Core chain directories persist separately and are authenticated by owned marker/originalmaturityblock and currentCoreaudit, not rehashed as a benchmark.",
+  "count": 380,
+  "files": {
+    ".qualification/sdk8/aggregate/corrected-source.txt": {
+      "sha256": "bc6f130d30b0997cd0d3164d8ee917c9e7c1cbebb6e50a7433c57e5124a90c5d",
+      "bytes": 1039
+    },
+    ".qualification/sdk8/aggregate/original-source.txt": {
+      "sha256": "33bfa319c404ebe41042a22a1231c0700323196eb6e96023abbeecdfa350be0d",
+      "bytes": 1282
+    },
+    ".qualification/sdk8/aggregate/sdk5-package-logs-lz6hp_b1/build.log": {
+      "sha256": "289ab09f8acdad6cbea2bde39539cca05f5d4c36582b4ee5eb2cf1c40a6fcfe9",
+      "bytes": 717
+    },
+    ".qualification/sdk8/aggregate/sdk5-package-logs-lz6hp_b1/install.log": {
+      "sha256": "755d38df89073425de67dbc880f97ceed00718e91996908cc4559b37993543b8",
+      "bytes": 242
+    },
+    ".qualification/sdk8/aggregate/sdk5-package-logs-lz6hp_b1/installed-1.log": {
+      "sha256": "787483956fee2845982e0ab52914fa9084eb69f00a72fe3fd739855abc963446",
+      "bytes": 97
+    },
+    ".qualification/sdk8/aggregate/sdk5-package-logs-lz6hp_b1/installed.log": {
+      "sha256": "b2cee6a3a32f5af5acba1f33668dd26df4891bf691324480c31d9fd9b381ef3c",
+      "bytes": 97
+    },
+    ".qualification/sdk8/aggregate/sdk5-package-logs-lz6hp_b1/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/aggregate/wheel.json": {
+      "sha256": "a1726a7198ba603f9fc3717dbe271ff24e3af9b82b8df3604b4ae529ab40a631",
+      "bytes": 17069
+    },
+    ".qualification/sdk8/aggregate/wheel.txt": {
+      "sha256": "b4c685206c9cd846a660b923cb86b546570115c317035847f0032c69e15ec515",
+      "bytes": 246
+    },
+    ".qualification/sdk8/api/example-initial.txt": {
+      "sha256": "d94479bbb1ddf03f889c5de1ede644d0c1ddbb6715654138ef0a39df873a98b4",
+      "bytes": 335
+    },
+    ".qualification/sdk8/api/source-api-current.txt": {
+      "sha256": "d0730645b29f1b931bade4152ad9c6fe03b97aa6fd37cb6a621b3d0388a713ba",
+      "bytes": 99
+    },
+    ".qualification/sdk8/api/source-api-final.txt": {
+      "sha256": "2ef4dd34e1456582cbb5f114a7b81a686ab05c5ca3b4a0c5644b37086d2e87c1",
+      "bytes": 99
+    },
+    ".qualification/sdk8/api/source-initial.txt": {
+      "sha256": "0d804db9a69411fe6995ab54027a796b56bf03f8edbbfadac34469f96e427d44",
+      "bytes": 1289
+    },
+    ".qualification/sdk8/api/source-invoices.txt": {
+      "sha256": "6f4b43da2e3b9cfd20637edefb0ded5d503a61cfcc7560d4bb76b071eb008c2c",
+      "bytes": 99
+    },
+    ".qualification/sdk8/api/source-storage.txt": {
+      "sha256": "a61565241eeed108e69de09fcb6d9dcd1e13c7a8cf322b1e6c44a531d11481c3",
+      "bytes": 99
+    },
+    ".qualification/sdk8/api/tmp/sdk5-package-logs-mue2oyt8/build.log": {
+      "sha256": "870371de06d3675ba047a2182e47eb538c6738ff7e870b124d0fc96d2ab57e3a",
+      "bytes": 678
+    },
+    ".qualification/sdk8/api/tmp/sdk5-package-logs-mue2oyt8/install.log": {
+      "sha256": "df148e7b0a74f36261aeeae1907c4fc169c78f31d5a2004fdd997fdf5f06e7a6",
+      "bytes": 204
+    },
+    ".qualification/sdk8/api/tmp/sdk5-package-logs-mue2oyt8/installed.log": {
+      "sha256": "3eede36c0c97bca9225c4e890b2effd6a354d732374ac51144860e32bf7ef0c2",
+      "bytes": 99
+    },
+    ".qualification/sdk8/api/tmp/sdk5-package-logs-mue2oyt8/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "d91759d85907847fbf16357258511927d116b263cd22da27f1ee13b926def5e3",
+      "bytes": 365201
+    },
+    ".qualification/sdk8/api/tmp/sdk5-package-logs-mue2oyt8/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/api/tmp/sdk5-package-logs-seoyijj2/build.log": {
+      "sha256": "f1512285321da4f383fa43b45153f9a9529859b224d6a2bd8fb0aa481ce54c72",
+      "bytes": 678
+    },
+    ".qualification/sdk8/api/tmp/sdk5-package-logs-seoyijj2/install.log": {
+      "sha256": "26414a1a67e288d83b976ac6fa665fd3d8509d031fa4791924bc9168fbd4d604",
+      "bytes": 204
+    },
+    ".qualification/sdk8/api/tmp/sdk5-package-logs-seoyijj2/installed-1.log": {
+      "sha256": "2f256535d45c11627bbf902b8b4db3a3110b5dcdb336089b6d224cb8af96cf72",
+      "bytes": 99
+    },
+    ".qualification/sdk8/api/tmp/sdk5-package-logs-seoyijj2/installed-2.log": {
+      "sha256": "f160ee004f59d3bd1ebddd663aace82f1cfe45ee8bee646fb0afdbfc560f01fe",
+      "bytes": 99
+    },
+    ".qualification/sdk8/api/tmp/sdk5-package-logs-seoyijj2/installed.log": {
+      "sha256": "47748e8c3ceee78b9c478adbff2ec52c8ef1b84079bc12fd96efdcb2f4cee606",
+      "bytes": 99
+    },
+    ".qualification/sdk8/api/tmp/sdk5-package-logs-seoyijj2/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "8cf7d5100129b4558526c9cad261a571a8301c541eb9b8a8cab05634f994cdcb",
+      "bytes": 365178
+    },
+    ".qualification/sdk8/api/tmp/sdk5-package-logs-seoyijj2/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/api/watch-live-attempt1.txt": {
+      "sha256": "bfee535dd46f9765db55bfee65a2f9e4dda20c75b65fbd931f0a3a75a20bf019",
+      "bytes": 687
+    },
+    ".qualification/sdk8/api/watch-live-attempt2.txt": {
+      "sha256": "d38965dc7901b2aca2439ffaa6824f9b367d447c13c5c75e489023de3645e4fa",
+      "bytes": 152
+    },
+    ".qualification/sdk8/api/watch-restart.txt": {
+      "sha256": "4a051e88b0958a7161e7a687d8178c63ae1a6e81b4c81b77bb0d41e0b7279631",
+      "bytes": 133
+    },
+    ".qualification/sdk8/api/wheel-current.txt": {
+      "sha256": "ac9f514c1926dbfb92b11e8630d992eb72d95c3401c40cc4081edcb3330eafe7",
+      "bytes": 247
+    },
+    ".qualification/sdk8/api/wheel.txt": {
+      "sha256": "239e77e64daac4a122692601b177cef378877e01508af582bb30ca13a20a20de",
+      "bytes": 247
+    },
+    ".qualification/sdk8/baseline/gate.txt": {
+      "sha256": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+      "bytes": 391
+    },
+    ".qualification/sdk8/baseline/qualification.txt": {
+      "sha256": "23e1c72ec161524271c7d564e0adf6d402fb422fdb91acdb665991869980451d",
+      "bytes": 507
+    },
+    ".qualification/sdk8/baseline/resume-integrity.txt": {
+      "sha256": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+      "bytes": 391
+    },
+    ".qualification/sdk8/baseline/sdk7-final-audit.txt": {
+      "sha256": "e4735837a62a7dde7706142d3f1903a0af026582ae5b944752aa8adfbc114006",
+      "bytes": 558
+    },
+    ".qualification/sdk8/baseline/shared-specifications.txt": {
+      "sha256": "5d54799802d8dd6aa5c8dd4c183d410b7c5a618f06836e038c89f3bee45e3d2c",
+      "bytes": 133147
+    },
+    ".qualification/sdk8/consolidation/final-input-integrity.txt": {
+      "sha256": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+      "bytes": 391
+    },
+    ".qualification/sdk8/consolidation/inherited-fixture-contract.txt": {
+      "sha256": "5f1cd3759825ff817c919195427bb22652912d2a81ae269f3659e4d4a3122c54",
+      "bytes": 10330
+    },
+    ".qualification/sdk8/consolidation/inventory-reproduction-qualified.txt": {
+      "sha256": "34040cceb5542ff7b111bcaa7f7393a9f5e56b1c35ffdc2b21d3461f4991024e",
+      "bytes": 212
+    },
+    ".qualification/sdk8/consolidation/inventory-reproduction.txt": {
+      "sha256": "ce216943500316a29ac319dbb9ce98e5ed571280de2900909808f9b33ba93125",
+      "bytes": 259
+    },
+    ".qualification/sdk8/consolidation/live-execution-final.txt": {
+      "sha256": "c9013f50768fdc7a8254bd0f30eba1774f38c7d82292140e298b3aeea9051ced",
+      "bytes": 229
+    },
+    ".qualification/sdk8/consolidation/live-final.txt": {
+      "sha256": "303f8a9b0fd2bc2eb598a0e12d9b7b71abc40e22fb1408dbb563f812cc0ac7f6",
+      "bytes": 1160
+    },
+    ".qualification/sdk8/consolidation/live-initial.txt": {
+      "sha256": "2b0ab6094a6bf8c029e0ec41288b167b037bf28c8ce96d299829eb891095b185",
+      "bytes": 1563
+    },
+    ".qualification/sdk8/consolidation/source-current-execution.txt": {
+      "sha256": "658ad6214b7ec3ed490f95e81f579eeb0287147b73fb79bf039c16a505fdf4be",
+      "bytes": 97
+    },
+    ".qualification/sdk8/consolidation/source-current-full-execution.txt": {
+      "sha256": "5c23ecc4940e02a4be47d143235aa8bb95a6ef456552dc8bb050be84be3aacea",
+      "bytes": 98
+    },
+    ".qualification/sdk8/consolidation/source-final.txt": {
+      "sha256": "c8d68cfe1c7f0d4d87db1b90cb9901a4632bd99fca30215a610ffe9f042c7a9f",
+      "bytes": 99
+    },
+    ".qualification/sdk8/consolidation/source-initial.txt": {
+      "sha256": "7aff8286a8738e77a37f86455cb34ff3ecd76aa162ebbb20e1b38d1e7b21b32b",
+      "bytes": 1995
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-0ftnftyh/build.log": {
+      "sha256": "83c71e1f092492170188db7e370b03eea4515e84a752649b5bd695a88bbbdc86",
+      "bytes": 678
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-0ftnftyh/install.log": {
+      "sha256": "8269f01bec90c3c71308692e8e7fa99760ce40ede8069aef61c1e04c1a52cda6",
+      "bytes": 214
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-0ftnftyh/installed.log": {
+      "sha256": "2aff980532417b7ff605df25ce7accc56eabaa393ace5c095639a8aadad07f00",
+      "bytes": 97
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-0ftnftyh/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "c99419e4f972676de42a305402b90ae6101f0135562fb92efb26cb1c07741a39",
+      "bytes": 357858
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-0ftnftyh/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-11th407m/build.log": {
+      "sha256": "9b255d18dff31261b085dba9bcd89c6a7dc494d91753c841dd9733a540ae8242",
+      "bytes": 678
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-11th407m/install.log": {
+      "sha256": "8fef470d166b6e6614c7b17b9804fa5d904594255e3e281b2b576b975f11a1af",
+      "bytes": 214
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-11th407m/installed-1.log": {
+      "sha256": "355d9819a66c44b0896f75016c37df4290685bff9aba514e49a902a19da2f2eb",
+      "bytes": 97
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-11th407m/installed-2.log": {
+      "sha256": "ef872b3662fe1fe75c41ce46600a8c3a43b06bf61244577c262c03dddb55064c",
+      "bytes": 97
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-11th407m/installed.log": {
+      "sha256": "c46e50a85cad0ced1c889340357d207f90cdd50f0f6f5f84cf7aed92b41f87e1",
+      "bytes": 97
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-11th407m/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "bb9de63053231ae2c632bec5ee3de493c6f4dd0c804447350b3f40c373de4d74",
+      "bytes": 357858
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-11th407m/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-5tlhlljs/build.log": {
+      "sha256": "f7af3896f6490fd2233278cd07a41715b7d26c7d6f8ef75750b0528031e16dc2",
+      "bytes": 678
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-5tlhlljs/install.log": {
+      "sha256": "24c31a21bbd4af8695317856bb4457f092f82bb661db02b614fee344a1a40ce6",
+      "bytes": 214
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-5tlhlljs/installed-1.log": {
+      "sha256": "9b6dd6edda6fef78b8fb23e1c56ffef41c768eaa0e87b18dcc7d359cf16fbc50",
+      "bytes": 97
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-5tlhlljs/installed-2.log": {
+      "sha256": "d73caf1b36f76c187be945c251abcfb86b95c53c8c775b7837f534b4d97d1631",
+      "bytes": 97
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-5tlhlljs/installed-3.log": {
+      "sha256": "fdfb3db7a7ca0f0415f3910c64a9868134f1dfc8b27ef79bcf81278db3de0509",
+      "bytes": 98
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-5tlhlljs/installed.log": {
+      "sha256": "598cb835ccbcd1bce134c69c8063f9200f585d60e0995b152f5058ccc2c45763",
+      "bytes": 98
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-5tlhlljs/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "5c0b277a665c696bcf6a894a88b83108674ee3fa8919940bd56e65dc2513bc3d",
+      "bytes": 357849
+    },
+    ".qualification/sdk8/consolidation/tmp/sdk5-package-logs-5tlhlljs/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/consolidation/wheel-current-execution.txt": {
+      "sha256": "2f2132ee186d432b34dbe02f5377686d8e3ddb9ecc7230ad38530499d85aa3b9",
+      "bytes": 246
+    },
+    ".qualification/sdk8/consolidation/wheel-current-full-execution.txt": {
+      "sha256": "f75bf4d8e8948d3df67b1f2ee51dd922d850ce547e41622d580ed755568fb48e",
+      "bytes": 247
+    },
+    ".qualification/sdk8/consolidation/wheel-final.txt": {
+      "sha256": "46a82cdb6b50483954e4fad0459bec3d158e96a711af5e8b09f803b900f31e59",
+      "bytes": 247
+    },
+    ".qualification/sdk8/documentation/install.txt": {
+      "sha256": "57eb053a44be8608b8006e3a9348bd8429364506c130c791b02b1c25584b33c6",
+      "bytes": 203
+    },
+    ".qualification/sdk8/documentation/installed-examples.txt": {
+      "sha256": "07e343a1cb129bfc993c7cb9cdcce5ad47b342615097c53aff59cdb364bebef2",
+      "bytes": 97
+    },
+    ".qualification/sdk8/documentation/inventory-attempt1.txt": {
+      "sha256": "4fd18f0f566ac34c85da82909c2ea13b22043301e541ca1a605fa90a8ccfc02d",
+      "bytes": 610
+    },
+    ".qualification/sdk8/documentation/inventory-final.txt": {
+      "sha256": "8f5febb4f12ff010bc8b5b3fec5e74b8c7c7c943e4774e9da363c6499586df4e",
+      "bytes": 136
+    },
+    ".qualification/sdk8/documentation/source-examples.txt": {
+      "sha256": "8b17914e76c0183f412d445a5c729cba626c3dc8e6f2b69fde107e00f871b86a",
+      "bytes": 97
+    },
+    ".qualification/sdk8/documentation/validate.txt": {
+      "sha256": "8f5febb4f12ff010bc8b5b3fec5e74b8c7c7c943e4774e9da363c6499586df4e",
+      "bytes": 136
+    },
+    ".qualification/sdk8/fixtures/merchant-cold/cold-journal.sqlite": {
+      "sha256": "4657e2e9dfbb048c674382c0adc1340d27c75e0f96287b595b2cb193cffc5fe4",
+      "bytes": 36864
+    },
+    ".qualification/sdk8/fixtures/merchant-cold/custody.json": {
+      "sha256": "43bc07c37424fb68336e57ab37f85171bb1f2a508e7e266fac2f87ac70325871",
+      "bytes": 1681
+    },
+    ".qualification/sdk8/fixtures/merchant-cold/manifest-backup.sqlite": {
+      "sha256": "4b6ce3aa75f4bfc4a2fe6063dceed9be94bbd1c76d8ef0ac9e746d520105309a",
+      "bytes": 36864
+    },
+    ".qualification/sdk8/fixtures/merchant-cold/owner.json": {
+      "sha256": "0248b0b5775afe6cb7155c523fdddebbbee8a0244cd1a5e9df530b0b705e2416",
+      "bytes": 280
+    },
+    ".qualification/sdk8/fixtures/merchant-cold/process.json": {
+      "sha256": "b8e922f38c0170142c5d6d9999a534b3a7f6eb5e748430cbb29d557ded7a8bf6",
+      "bytes": 116
+    },
+    ".qualification/sdk8/fixtures/merchant-cold/restore-source.sqlite": {
+      "sha256": "6629fddecc4925469705dcdaec7b12e9bb462c57ab337c2816e68edd1ae3a8a4",
+      "bytes": 36864
+    },
+    ".qualification/sdk8/fixtures/merchant-cold/signed-replenishment.json": {
+      "sha256": "9a65bcc3fbb610c4907e11bbb5e417606c45fea5c8a9835b228b080aa207e775",
+      "bytes": 7728
+    },
+    ".qualification/sdk8/fixtures/merchant-main/finance/backup-group-a.sqlite": {
+      "sha256": "7e09c36e5084c026c4ad035df1c28cc6bf03ccbc88e5f29637e3a4bc7d5ebf02",
+      "bytes": 36864
+    },
+    ".qualification/sdk8/fixtures/merchant-main/finance/backup-group-b.sqlite": {
+      "sha256": "6b2bd68ce3f80c531a29a1fb1b37077dc718546f22e45951354a69a5f470f851",
+      "bytes": 40960
+    },
+    ".qualification/sdk8/fixtures/merchant-main/finance/backup-standard.sqlite": {
+      "sha256": "2973727b5dbf37b59b8e03a4f4329d12fce5c32dab46e26f35035998f62fbb44",
+      "bytes": 24576
+    },
+    ".qualification/sdk8/fixtures/merchant-main/finance/checkpoint.json": {
+      "sha256": "03bb31b9662f20f550852c84984c82454617a2738337a60d58d2c231c750ce49",
+      "bytes": 12019
+    },
+    ".qualification/sdk8/fixtures/merchant-main/finance/consolidation-live.json": {
+      "sha256": "ed797271b4eade643176599aad2d845e1c3397cc4a5c95c4558f88fa94b6efd9",
+      "bytes": 14468
+    },
+    ".qualification/sdk8/fixtures/merchant-main/finance/events.sqlite": {
+      "sha256": "f6e4bfe413ca1a57454aa6d6cb87b1608fe0f0adc361f9681a76112915f71e9f",
+      "bytes": 167936
+    },
+    ".qualification/sdk8/fixtures/merchant-main/finance/liquidity-guard.json": {
+      "sha256": "3e95097db27f3e8a3fe035586c73d3d2cd02b9c9d792ff4051e529a9c75f944c",
+      "bytes": 625
+    },
+    ".qualification/sdk8/fixtures/merchant-main/finance/refunds-live.json": {
+      "sha256": "e993eed70a3ae9d1b52f5ab50b004237ce2a03b29b2a099d2b63a217bea5c192",
+      "bytes": 36294
+    },
+    ".qualification/sdk8/fixtures/merchant-main/finance/replenishment-request.json": {
+      "sha256": "7b9623c9415f2a98cf92cc66f640106f056d782a0cd145ceeef909808708f720",
+      "bytes": 1346
+    },
+    ".qualification/sdk8/fixtures/merchant-main/finance/treasury-live.json": {
+      "sha256": "76706e0ab754a4a6c0c85fa3c5fc4c29bf6a3baea6bd436d3489bbb60b7d6521",
+      "bytes": 36036
+    },
+    ".qualification/sdk8/fixtures/merchant-main/handling/checkpoint.json": {
+      "sha256": "c48cbdf0689fdc7f5a77aa58dd2bf2aa44e3a43e713f69068736a60ed3824f85",
+      "bytes": 23437
+    },
+    ".qualification/sdk8/fixtures/merchant-main/integrated-live-audit.json": {
+      "sha256": "cc7c9c4d7f808f88a49189c81c9620c2001f02cf423a5baa9c5f951dbd0d3380",
+      "bytes": 14644
+    },
+    ".qualification/sdk8/fixtures/merchant-main/merchant.sqlite": {
+      "sha256": "3de45f9136d10cd18d1feaba2264500fcfa85c521db40a0049af7df0676132c2",
+      "bytes": 1400832
+    },
+    ".qualification/sdk8/fixtures/merchant-main/native-merchant-notifications.sqlite": {
+      "sha256": "aa37b6f5f8652641544ac0b6c26d53131a1e54332dd65f5603226be977ef1d75",
+      "bytes": 86016
+    },
+    ".qualification/sdk8/fixtures/merchant-main/native-merchant.sqlite": {
+      "sha256": "45b6ba2a07339444fd29e27502d9e8d1675834f397c6df976c4ddc8e7309acb8",
+      "bytes": 630784
+    },
+    ".qualification/sdk8/fixtures/merchant-main/owner.json": {
+      "sha256": "b3e0cb968d5229308c7348ce9c9c0fd8162cbfc53a9d1dedb3fcd9be0df62abf",
+      "bytes": 280
+    },
+    ".qualification/sdk8/fixtures/merchant-main/preparation.json": {
+      "sha256": "021d3bae66f887096ce9a9fb1378ef0b848b24e5180059499c5c7b745859b366",
+      "bytes": 541
+    },
+    ".qualification/sdk8/fixtures/merchant-main/process.json": {
+      "sha256": "23eaa9b9c7cf974edd3a49ae9115795a78efd88475fb30d29ce037e4d10498aa",
+      "bytes": 116
+    },
+    ".qualification/sdk8/fixtures/merchant-main/processor/isolation.json": {
+      "sha256": "2c5ebf75903277989e44ad9a158ab66cced7c2834ff757dde230faabc91d6ea7",
+      "bytes": 459
+    },
+    ".qualification/sdk8/fixtures/merchant-main/processor/native-shop-events.sqlite": {
+      "sha256": "c0348a194f520010a6a9966308ecb5ba9c8ad1b0eb0e236e05383b04bc53dc1f",
+      "bytes": 94208
+    },
+    ".qualification/sdk8/fixtures/merchant-main/processor/rpc-shop-events.sqlite": {
+      "sha256": "87315c29de7d77d26c071848b7f0fb7e5239e7b5085f3bd40f3be1c4ad72660a",
+      "bytes": 86016
+    },
+    ".qualification/sdk8/fixtures/merchant-main/receipts/checkpoint.json": {
+      "sha256": "fbd0e093bc4b1a08119d1879712675c3fd5ad736cb595ada9f7a638e9ef62055",
+      "bytes": 11847
+    },
+    ".qualification/sdk8/fixtures/merchant-main/rpc-events.sqlite": {
+      "sha256": "fddc31df66cdce3714bd15aeab834b887d7711350d7be4cedf70549f8e901584",
+      "bytes": 172032
+    },
+    ".qualification/sdk8/fixtures/merchant-main/rpc-expired-unpaid-backup.sqlite": {
+      "sha256": "287265e883109568736b62e652cc438e6a07be464a50603c72e301fdcdb5d774",
+      "bytes": 40960
+    },
+    ".qualification/sdk8/fixtures/merchant-main/rpc-invoice-backup.sqlite": {
+      "sha256": "455aa3937b4dd010543c801253d4a0000effdbe5b25f0da12930af8132fb2801",
+      "bytes": 24576
+    },
+    ".qualification/sdk8/fixtures/merchant-main/rpc-late-accept-backup.sqlite": {
+      "sha256": "18d50c46044a0a3cf5dc02033ee81f984f629885e979f871ffecb93c875e9562",
+      "bytes": 40960
+    },
+    ".qualification/sdk8/fixtures/merchant-main/rpc-late-review-backup.sqlite": {
+      "sha256": "b95229bb08bfaf4a7aa5a0a746c54c9839a39f3aad8f0b8e87b8b3c219dfd6a8",
+      "bytes": 40960
+    },
+    ".qualification/sdk8/fixtures/merchant-main/rpc-two-invoice-backup.sqlite": {
+      "sha256": "51368047db7453b381aac50e15e8bbb362580377ad7567effecac50d134ca059",
+      "bytes": 32768
+    },
+    ".qualification/sdk8/fixtures/merchant-main/settlement/checkpoint.json": {
+      "sha256": "2e68cb69c0042a1d7b584051c7f64d68ec1da25f89bc47520d532aeb33b80492",
+      "bytes": 11895
+    },
+    ".qualification/sdk8/fixtures/merchant-main/submission.sqlite": {
+      "sha256": "54eddb70abf7933c5e5ab1e005e74955c80e0f5a32837c9a6d6d5baf85acb71d",
+      "bytes": 155648
+    },
+    ".qualification/sdk8/fixtures/merchant-main/watch/certificate.bin": {
+      "sha256": "0667a0928aa18ca8ea668234d5b85c522cd1d4382597673fa2911f2758fd41d9",
+      "bytes": 5265
+    },
+    ".qualification/sdk8/fixtures/merchant-main/watch/checkpoint.json": {
+      "sha256": "a78e7591432859ef92ac2a9a5487139fd437fcd597b83a4ea17ab2dbb21935f0",
+      "bytes": 11990
+    },
+    ".qualification/sdk8/fixtures/merchant-main/watch/owner-public-ledger.json": {
+      "sha256": "b1d887a7144829d6539a38ddefcbb2e6dd968490ba40545bc243b22016c0a927",
+      "bytes": 759
+    },
+    ".qualification/sdk8/fixtures/merchant-main/watch/public-preview-qualified.json": {
+      "sha256": "ba021d97f79a4a06bf40a7278c4b192079a85ffa2ed03a0be2aded8498808b32",
+      "bytes": 746
+    },
+    ".qualification/sdk8/fixtures/merchant-main/watch/public.sqlite": {
+      "sha256": "aba12cd6b846e2cf89152c00c43915a66f281976f43b3055d6b3ddec0cb44f8e",
+      "bytes": 856064
+    },
+    ".qualification/sdk8/fixtures/merchant-main/watch/records.bin": {
+      "sha256": "e18360ec16c09361addb70337434c4125597597d69be9485de575ecbd2f01645",
+      "bytes": 255717
+    },
+    ".qualification/sdk8/fixtures/merchant-main/watch/restart-qualified.json": {
+      "sha256": "ecaedea85b14fded6f3e272c35453b8b434c7f8221dc08911a0604f1ff7bccb5",
+      "bytes": 451
+    },
+    ".qualification/sdk8/handling/failed-inputs/manifest.json": {
+      "sha256": "0037531538d0da8e82d0af92b0f5b7941d95045b5625bdaafd96f1121ed10fe7",
+      "bytes": 530
+    },
+    ".qualification/sdk8/handling/live-initial.txt": {
+      "sha256": "d5be5c1a8da946d90164f2f0c321ac9d1200aeb2a040ff4ba8a3865a23557be2",
+      "bytes": 169
+    },
+    ".qualification/sdk8/handling/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "816d63f1c73109615f34fa2a9014b9d240fbe233c48b505243b081068fbcc615",
+      "bytes": 333328
+    },
+    ".qualification/sdk8/handling/sdk5-package-logs-en98rio_/build.log": {
+      "sha256": "15d19f76e7d3f9bdf76e810628d66450ad843f2a2204d7e11feab1c96d370124",
+      "bytes": 678
+    },
+    ".qualification/sdk8/handling/sdk5-package-logs-en98rio_/install.log": {
+      "sha256": "a78af763a019383c75ff55a41880256410ac758ab7b9425aa50df7481499378d",
+      "bytes": 205
+    },
+    ".qualification/sdk8/handling/sdk5-package-logs-en98rio_/installed-1.log": {
+      "sha256": "449f52a8e7994cf106d55c9c8fb378d078e0b7001d9f51b9661d569257a7be53",
+      "bytes": 99
+    },
+    ".qualification/sdk8/handling/sdk5-package-logs-en98rio_/installed-2.log": {
+      "sha256": "2b07a3b2de94360252748ea02733326c0a97f4e7ed3739fea1b268b4f6c42d07",
+      "bytes": 99
+    },
+    ".qualification/sdk8/handling/sdk5-package-logs-en98rio_/installed-3.log": {
+      "sha256": "e1ba62698f545fdd9774b7f4dd7e860408e6724bc82e45398d800374325745bc",
+      "bytes": 99
+    },
+    ".qualification/sdk8/handling/sdk5-package-logs-en98rio_/installed-4.log": {
+      "sha256": "656bcf1e13ac106ba8e3d1c67d7e8611a515b0f17cd168df81c591fdfaa36698",
+      "bytes": 97
+    },
+    ".qualification/sdk8/handling/sdk5-package-logs-en98rio_/installed.log": {
+      "sha256": "f22c769170a549897943545c200150d79aa542507a413dd4f072d84d718ef449",
+      "bytes": 100
+    },
+    ".qualification/sdk8/handling/sdk5-package-logs-en98rio_/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/handling/source-adjacent.txt": {
+      "sha256": "277f19b942258eb2689d22dd81a029cb37c5a927cd091c0c1bd2c0cfad977993",
+      "bytes": 5373
+    },
+    ".qualification/sdk8/handling/source-corrected.txt": {
+      "sha256": "f22ea54b84dd162f2c58b157377a3fffdc6ce654ce2f0b9f0bf30e542cf1a192",
+      "bytes": 1347
+    },
+    ".qualification/sdk8/handling/source-initial.txt": {
+      "sha256": "d7073c781038f6c7ec0361bb059a1442f6c17d313f9ed785ac44934f8b4c004b",
+      "bytes": 14686
+    },
+    ".qualification/sdk8/handling/wheel.json": {
+      "sha256": "cb46e17a7808b9b9b6416582648f9337d5bc99191bec6328c8a68ee057989fa3",
+      "bytes": 17762
+    },
+    ".qualification/sdk8/handling/wheel.txt": {
+      "sha256": "528823e2057b84a97d914349315ac99aebe94daa016667f362ffee013f1aad0d",
+      "bytes": 247
+    },
+    ".qualification/sdk8/integrated/access-correction/ast-scope.json": {
+      "sha256": "92d305cc154a8c6ca279e45625e8e0edc189c939be0a85d94228576585cce985",
+      "bytes": 475
+    },
+    ".qualification/sdk8/integrated/access-correction/candidate-probe-correct-enum.txt": {
+      "sha256": "c1886ae83c7775ba74cb55e1b2cbe2e71742ecc2a27196c184c686fab0c5f990",
+      "bytes": 396
+    },
+    ".qualification/sdk8/integrated/access-correction/candidate-probe.txt": {
+      "sha256": "aa42748de270c3211e9af65e6bc97b297a668d53ac2ec9eabeaa3088657e9ec5",
+      "bytes": 1661
+    },
+    ".qualification/sdk8/integrated/access-correction/continuation.txt": {
+      "sha256": "6464b6dda88ac92384b7c6ec087577ded7d774098ce550d12706379878b81917",
+      "bytes": 272
+    },
+    ".qualification/sdk8/integrated/access-correction/documentation.txt": {
+      "sha256": "8f5febb4f12ff010bc8b5b3fec5e74b8c7c7c943e4774e9da363c6499586df4e",
+      "bytes": 136
+    },
+    ".qualification/sdk8/integrated/access-correction/public-preview-live.txt": {
+      "sha256": "f7b8ff9c1348e9f64137f50939b5ec3c77f765eac1409fc77495c73d10e14ee5",
+      "bytes": 140
+    },
+    ".qualification/sdk8/integrated/access-correction/reproduction.json": {
+      "sha256": "13b1b621d4fdcc519107499b3b5bec3067354f7b9cf2599b6d0e549aeb70d5f0",
+      "bytes": 212
+    },
+    ".qualification/sdk8/integrated/access-correction/reproduction.txt": {
+      "sha256": "e8e48ff7cb47f9caa77c5ff27b456a3fccaad05242df01df536ca0010a088873",
+      "bytes": 198
+    },
+    ".qualification/sdk8/integrated/access-correction/source18.txt": {
+      "sha256": "bd95f622c9babd8455dbf480e0bc8bb8918c21f6908d2f35ece26c42e7ad8f3a",
+      "bytes": 99
+    },
+    ".qualification/sdk8/integrated/access-correction/source2.txt": {
+      "sha256": "ca752e0eaa859b4c8bbd4003012e06e7c27a1753c054971140e934e10b67871f",
+      "bytes": 97
+    },
+    ".qualification/sdk8/integrated/access-correction/tmp/sdk5-package-logs-32ii30v0/build.log": {
+      "sha256": "50a74ab69d9be133fde1843b7a8362087e17c42658d724a0b1b345728b216477",
+      "bytes": 678
+    },
+    ".qualification/sdk8/integrated/access-correction/tmp/sdk5-package-logs-32ii30v0/install.log": {
+      "sha256": "7189f49675ef4c81d04c53cd4b17d95b6223953a4255be29577133e015cdd188",
+      "bytes": 229
+    },
+    ".qualification/sdk8/integrated/access-correction/tmp/sdk5-package-logs-32ii30v0/installed-1.log": {
+      "sha256": "9ff644cb625c5a060d81dbb6a1063a1f4096fd22f662c6234bde51a49a30c706",
+      "bytes": 97
+    },
+    ".qualification/sdk8/integrated/access-correction/tmp/sdk5-package-logs-32ii30v0/installed.log": {
+      "sha256": "a9d008c9c1d07a9e6b01743f26a0daa2c78580d24bf27c7838eb588a0ced6414",
+      "bytes": 99
+    },
+    ".qualification/sdk8/integrated/access-correction/tmp/sdk5-package-logs-32ii30v0/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "364f5fc165d85ddb2d4fcae433a3af99f4c94e606ce1ed55092ae721ff96ffdb",
+      "bytes": 365318
+    },
+    ".qualification/sdk8/integrated/access-correction/tmp/sdk5-package-logs-32ii30v0/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/integrated/access-correction/wheel20.txt": {
+      "sha256": "5bf80823e3993095cb5e5caa9621854693fb096ce596de7db742483573a1c964",
+      "bytes": 247
+    },
+    ".qualification/sdk8/integrated/documentation-role-audit-final.txt": {
+      "sha256": "8f5febb4f12ff010bc8b5b3fec5e74b8c7c7c943e4774e9da363c6499586df4e",
+      "bytes": 136
+    },
+    ".qualification/sdk8/integrated/documentation-role-audit.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/integrated/documentation.txt": {
+      "sha256": "8f5febb4f12ff010bc8b5b3fec5e74b8c7c7c943e4774e9da363c6499586df4e",
+      "bytes": 136
+    },
+    ".qualification/sdk8/integrated/frozen-historical-core.txt": {
+      "sha256": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+      "bytes": 391
+    },
+    ".qualification/sdk8/integrated/full-qualification.txt": {
+      "sha256": "72ef4df692b4e7aca213eea368efa9df9193022d504a228e3698851c0288ad83",
+      "bytes": 248
+    },
+    ".qualification/sdk8/integrated/live-audit-attempt1.txt": {
+      "sha256": "9813a15e63ca3e0578056c41a903a790929550f7efde845b9a3946c17385ca44",
+      "bytes": 172
+    },
+    ".qualification/sdk8/integrated/notification-audit-attempt1.txt": {
+      "sha256": "7afc9966f6fbdb5b3a315ba96cc36c3aed654ddc111aac01fdf81d3f2c6164c7",
+      "bytes": 150
+    },
+    ".qualification/sdk8/integrated/notifications/checkpoint.json": {
+      "sha256": "143f6943e03e60b1e593b7830424aa9f9892ea44cf4da8d1c9e4c03f3a875110",
+      "bytes": 1832
+    },
+    ".qualification/sdk8/integrated/tmp/sdk5-package-logs-r4lal3gh/build.log": {
+      "sha256": "554093d9c506a8d7ebc565ec4f49bfd34bf806f0bc8f9473bf4505d35b1d30b3",
+      "bytes": 678
+    },
+    ".qualification/sdk8/integrated/tmp/sdk5-package-logs-r4lal3gh/install.log": {
+      "sha256": "0b9c4d637291c49d279ff2b95197997b52fd3224a7752334bcaabd87151e84e2",
+      "bytes": 211
+    },
+    ".qualification/sdk8/integrated/tmp/sdk5-package-logs-r4lal3gh/installed.log": {
+      "sha256": "772c859c8d77a59a94ad641e500f529f83f2046ae9c81c5f472ca450a6c5148b",
+      "bytes": 899
+    },
+    ".qualification/sdk8/integrated/tmp/sdk5-package-logs-r4lal3gh/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "3a209102a3764f0b1cbc87f640580a968ef7c4da76730d4ec5b1e07b21cff7ca",
+      "bytes": 365201
+    },
+    ".qualification/sdk8/integrated/tmp/sdk5-package-logs-r4lal3gh/source.log": {
+      "sha256": "648349ed4754c3d9165404c435245f494273b603f70efaad397d60ce7871921a",
+      "bytes": 899
+    },
+    ".qualification/sdk8/integrated/tmp/sdk5-package-logs-r4lal3gh/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/invoices/source-current.txt": {
+      "sha256": "92e5e734b040dd8fb65b7e537f461cf18b21d5ec357b72e90e2fd4541a31605a",
+      "bytes": 2704
+    },
+    ".qualification/sdk8/invoices/source-final.txt": {
+      "sha256": "659ddb7bf54aad961841c302fe89cd1a08d140c16bd4b5a9756aefe73b25a9b2",
+      "bytes": 1318
+    },
+    ".qualification/sdk8/invoices/source-initial.txt": {
+      "sha256": "e464ce5ba668ac80c5b63b465eeaa453451fea3e4dd008e948c24f0ac1e411bc",
+      "bytes": 1100
+    },
+    ".qualification/sdk8/invoices/wheel.json": {
+      "sha256": "86a4c3600850bacd981011a075b869f44aee734080bff78af97daf73b0881fb3",
+      "bytes": 17058
+    },
+    ".qualification/sdk8/invoices/wheel.txt": {
+      "sha256": "e31007c6dcaf7ce60682c615962b98d6be1ce34c039676111bffa989e3657bb3",
+      "bytes": 247
+    },
+    ".qualification/sdk8/payments/fixture-prepare.txt": {
+      "sha256": "eeb534f772cf97f07e6c3940c580baf6b8cf493000aa0ebfcc993bd30e0b289a",
+      "bytes": 78
+    },
+    ".qualification/sdk8/payments/live-initial.txt": {
+      "sha256": "993d466dc0935b5fc1f45ac0e9696d46a3cd037622866dcb4acf8bb53708a890",
+      "bytes": 148
+    },
+    ".qualification/sdk8/payments/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "20c388ccd137ce1a6f31e01aa7bbf11b3b869c2f1358c25a5e93ecc398b6dd4d",
+      "bytes": 325120
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-bfhhznk4/build.log": {
+      "sha256": "fcde595dce8b7089b5134cd91f9c59d67b15b7243aa15ef7b4dc5c98ffff1927",
+      "bytes": 678
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-bfhhznk4/install.log": {
+      "sha256": "89fdab7a87f2e49f73561463d75dd5c6f21b031da240e786509c25e762a9062b",
+      "bytes": 205
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-bfhhznk4/installed.log": {
+      "sha256": "f7dd5fe2b4c9df1c5a652b4bf98530b48af02476676301cb7c07b0b54d0bcf63",
+      "bytes": 1361
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-bfhhznk4/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-dtnxgqy_/build.log": {
+      "sha256": "9dbc804cca83fdc5f86d42176539ac0169b3d2fb1a2661400ca9229973837e6a",
+      "bytes": 678
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-dtnxgqy_/install.log": {
+      "sha256": "5f75848e78bb7e0d191559c5c6df3eac15cb3ab205a48ff3da96ce7d30ad022d",
+      "bytes": 205
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-dtnxgqy_/installed.log": {
+      "sha256": "fe935ec69e228331aec7165e4951ee2866f8f2af221199ab55122e6f1c65db38",
+      "bytes": 990
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-dtnxgqy_/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-g7l9xl9_/build.log": {
+      "sha256": "3ec41636cce9f8e6b2581fcce4038232035dc1f3f38c02166fd39de86a16b796",
+      "bytes": 678
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-g7l9xl9_/install.log": {
+      "sha256": "3d02115f14e417331ee2638064dd5bd379bf5d747e89474c2ee3130084ea3831",
+      "bytes": 205
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-g7l9xl9_/installed-1.log": {
+      "sha256": "00bb41d5175696d2eb65fb1c68874dabb4665b671dcc000c2f4d209851aba6f5",
+      "bytes": 99
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-g7l9xl9_/installed-2.log": {
+      "sha256": "f5c6130008b22da49763fc5ee7d67c6bf0cc9b6b6d03e0d6e689180a2dc9c153",
+      "bytes": 97
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-g7l9xl9_/installed-3.log": {
+      "sha256": "d1e7df039a0f600c992a0462f1c3ec35503306bb8a76ed3540eef3e1753bc138",
+      "bytes": 97
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-g7l9xl9_/installed.log": {
+      "sha256": "5a56eb44f85e1d92224492bdf270e4c4600150242884826179e1b7a122d58ac1",
+      "bytes": 99
+    },
+    ".qualification/sdk8/payments/sdk5-package-logs-g7l9xl9_/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/payments/source-affected-final.txt": {
+      "sha256": "99e01f42effc99ff3230cf391d1964dcbea0638ffeb4ed3056c4c3be6187bbaf",
+      "bytes": 2630
+    },
+    ".qualification/sdk8/payments/source-boundaries.txt": {
+      "sha256": "5dd0531ec3ddc696a9f0e7ce27b55a117087108ecf56276f38771401d8284b47",
+      "bytes": 2321
+    },
+    ".qualification/sdk8/payments/source-final.txt": {
+      "sha256": "76024027fc2f29ac358ced0526b42246d042d33b52b999a3d381965ed0d8f5bd",
+      "bytes": 2828
+    },
+    ".qualification/sdk8/payments/source-initial.txt": {
+      "sha256": "891c25724f39a9af9adb46b7775d883c33a5cb185b0e00741001c938d36b1982",
+      "bytes": 961
+    },
+    ".qualification/sdk8/payments/source-watch-anchored.txt": {
+      "sha256": "34cac6eeaffdd09f9304b0774ec7b69bb60cf792d98595c0340e62109266680f",
+      "bytes": 219
+    },
+    ".qualification/sdk8/payments/source-watch-corrected.txt": {
+      "sha256": "600e1208ee1f6db97e1ad3c787e882fdaeabef0beac13640113daecb009c9ca0",
+      "bytes": 1270
+    },
+    ".qualification/sdk8/payments/source-watch-final.txt": {
+      "sha256": "71c1db6a2271add493013d43bc3f82d7583102913a921b175c34ad82598d8849",
+      "bytes": 823
+    },
+    ".qualification/sdk8/payments/source-watch.txt": {
+      "sha256": "980e6e4415d2bf129c1f72ae13a44531ccf3304dc3e5d6b0bc09ddb3dbec5a16",
+      "bytes": 1289
+    },
+    ".qualification/sdk8/payments/wheel-corrected.txt": {
+      "sha256": "62ed9c0d2e6f97010b1413f7c037aceb8b717dc775f166b720430d32de744527",
+      "bytes": 940
+    },
+    ".qualification/sdk8/payments/wheel-final.txt": {
+      "sha256": "7d93128fb76df5beee936b183a4ed7c424fb407cb7f340113ef1321561208a59",
+      "bytes": 940
+    },
+    ".qualification/sdk8/payments/wheel-qualified.txt": {
+      "sha256": "395bd5e579a0d7b65045b7b020fab0bd1911996f59598208ba4531ec2a223a6b",
+      "bytes": 247
+    },
+    ".qualification/sdk8/payments/wheel.json": {
+      "sha256": "8a80f8f893647adaf04dde3138ef42d6762f57ad026cf362b897149074d75248",
+      "bytes": 17435
+    },
+    ".qualification/sdk8/payments/wheel.txt": {
+      "sha256": "2558424d81b3009299eacc1cba499f7be321dc06c66ec752dfad2c20d9e0b22f",
+      "bytes": 440
+    },
+    ".qualification/sdk8/processor/live-initial.txt": {
+      "sha256": "46b13586fcb6ac50a195042ca4962c151c4c5547d2b867053a2e234ba3c25235",
+      "bytes": 220
+    },
+    ".qualification/sdk8/processor/metadata-capacity-final.txt": {
+      "sha256": "0c0eceb997857698467da542c0a10e2488aaa7a9db018bf6c113565652736c32",
+      "bytes": 204
+    },
+    ".qualification/sdk8/processor/metadata-limit-reproduction.txt": {
+      "sha256": "8dbc49cece150d4b7e4d43d731c9af7739bfe8ee52d11852fa1b2e394e426dc1",
+      "bytes": 191
+    },
+    ".qualification/sdk8/processor/metadata-reproduction/checkpoint.json": {
+      "sha256": "fc2224ade2560bdb332b02217299a8af3b4fbce7b0bd4842f83c3595a4f771a9",
+      "bytes": 144
+    },
+    ".qualification/sdk8/processor/source-final.txt": {
+      "sha256": "b76380fc45c555c47aef6bfaaa581afffee14387f9297ad2f462468c81a2a2b0",
+      "bytes": 99
+    },
+    ".qualification/sdk8/processor/source-initial.txt": {
+      "sha256": "278165ec64201dac0e7d2846b10486577d0056f25ed990aea38b46fdf5eac622",
+      "bytes": 98
+    },
+    ".qualification/sdk8/processor/tmp/sdk5-package-logs-lfuq5li0/build.log": {
+      "sha256": "b6a0305c16081d01e7d610edd97c2aaca551cdc48c561b31b9e5957d57c2e997",
+      "bytes": 678
+    },
+    ".qualification/sdk8/processor/tmp/sdk5-package-logs-lfuq5li0/install.log": {
+      "sha256": "a86140ad8c6e9c9c10c49824e863fbc0b0cce0be090dc3c2c60593bbed13e8de",
+      "bytes": 210
+    },
+    ".qualification/sdk8/processor/tmp/sdk5-package-logs-lfuq5li0/installed-1.log": {
+      "sha256": "0581fcc1cf7f03ef8cdafa360b37040bdb44c35c4ddb142e3ea30fa3f588731d",
+      "bytes": 97
+    },
+    ".qualification/sdk8/processor/tmp/sdk5-package-logs-lfuq5li0/installed-2.log": {
+      "sha256": "058c586359f33f6bdcbac4ccb86eec296e16685453158c8b739f5d401ee25207",
+      "bytes": 97
+    },
+    ".qualification/sdk8/processor/tmp/sdk5-package-logs-lfuq5li0/installed-3.log": {
+      "sha256": "a546b4c99be644be29e09dc8eb9181bebdec97136e1ad8d0bf63855c7826aa84",
+      "bytes": 98
+    },
+    ".qualification/sdk8/processor/tmp/sdk5-package-logs-lfuq5li0/installed.log": {
+      "sha256": "efca1dcbf6054f3ef0044636904a70ef8c28693bd86b28cbe76e6cc37baba21b",
+      "bytes": 98
+    },
+    ".qualification/sdk8/processor/tmp/sdk5-package-logs-lfuq5li0/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "2a650cf0f032b2ff2dcae07f0eb7ff97dffae18f15b4f72db181188d3e65bf1e",
+      "bytes": 360678
+    },
+    ".qualification/sdk8/processor/tmp/sdk5-package-logs-lfuq5li0/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/processor/wheel-final.txt": {
+      "sha256": "bdb6ddce1a7f941fd0bab3ca2219d27bbeaf3cf46bdcce675df77d205690465e",
+      "bytes": 247
+    },
+    ".qualification/sdk8/refunds/concurrency-diagnostic.json": {
+      "sha256": "acca021e6afcc623c38c671d777a29a5a7a5990d1d6879b6b0c80437cb1ebe46",
+      "bytes": 1304
+    },
+    ".qualification/sdk8/refunds/epoch-live-reproduction.txt": {
+      "sha256": "fb9c61dff0106462287d6ca01805260004ff05ccde8ed5b7b605acf29075b803",
+      "bytes": 387
+    },
+    ".qualification/sdk8/refunds/epoch-source-initial.txt": {
+      "sha256": "d6989cd8f0e965c4ac257ee5c26b0a8d48161c5a2bc5f6767c228d7cc23aef22",
+      "bytes": 1484
+    },
+    ".qualification/sdk8/refunds/epoch-source.txt": {
+      "sha256": "5bac4ed1f4f4c67e57dae7a3a0300890f772564d00088defba0f971751e10c3b",
+      "bytes": 1051
+    },
+    ".qualification/sdk8/refunds/final-input-integrity.txt": {
+      "sha256": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+      "bytes": 391
+    },
+    ".qualification/sdk8/refunds/finance-preparation.txt": {
+      "sha256": "b0ff45b1ce254ef9f1c57b4bf7ddeb9522511ce9ca320209f17cad2f557a142f",
+      "bytes": 183
+    },
+    ".qualification/sdk8/refunds/live-concurrency-traced.txt": {
+      "sha256": "d4c39d249c4c8f4cbf2b9aa7078668018d373c679d35c809d532a149cc92e48b",
+      "bytes": 674
+    },
+    ".qualification/sdk8/refunds/live-final.txt": {
+      "sha256": "e68a9d3a38bfb941ef09f50605b66ab4bf5a7db2f49796e3a5207f391877689b",
+      "bytes": 677
+    },
+    ".qualification/sdk8/refunds/live-initial.txt": {
+      "sha256": "80189386f32401b8a4ec1b92850d86140e08289f8d9941866dc08bd756e0f65a",
+      "bytes": 1445
+    },
+    ".qualification/sdk8/refunds/live-readiness-final.txt": {
+      "sha256": "ec13e05470ddc1d1eceabb95b0c3e7633933e648d951dcb3d0c201708179e22d",
+      "bytes": 233
+    },
+    ".qualification/sdk8/refunds/live-readiness-qualified.txt": {
+      "sha256": "98079bc75616e26521fda2cde7be33362f625f3f61b0b631778283785cc9d459",
+      "bytes": 495
+    },
+    ".qualification/sdk8/refunds/readiness-diagnostic.json": {
+      "sha256": "fdbeaf149738df8a8137ba0e0a98834dfe7b201cdaae17b4b42587c177e8f4d3",
+      "bytes": 1053
+    },
+    ".qualification/sdk8/refunds/source-admission-final.txt": {
+      "sha256": "1080b2dc44879e1ff48787d43c6e6964f856dc1907c73aa157a0f20e5e0ffcff",
+      "bytes": 99
+    },
+    ".qualification/sdk8/refunds/source-final.txt": {
+      "sha256": "7be98fa63b5769092c3ea6689382063f8837c5177aeee2d1c61baa50d3a2b7bd",
+      "bytes": 99
+    },
+    ".qualification/sdk8/refunds/source-focused.txt": {
+      "sha256": "083d5e5e8903ced500f55f7cf17e52b840ab71b51cfb78f21f5e788c78ed9406",
+      "bytes": 99
+    },
+    ".qualification/sdk8/refunds/source-initial.txt": {
+      "sha256": "12e2d6935dfe092aebd46015e7fd22ce715bec2c193a3c93f947a1f54e0472e4",
+      "bytes": 14028
+    },
+    ".qualification/sdk8/refunds/source-second.txt": {
+      "sha256": "27080fa752b779a8f5c2c4481c8b40ae3b7de6f64ba2cdcdb3776147219707e2",
+      "bytes": 675
+    },
+    ".qualification/sdk8/refunds/source-third.txt": {
+      "sha256": "e9bfca389bd7351987a060501677450a60d11dbfa6fa16ccf6b1db9c7fb8367c",
+      "bytes": 99
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-7lok6vyv/build.log": {
+      "sha256": "a3036a91d759f81fd5a900c2264538e6853ebee20c3031261046ccfad940f97a",
+      "bytes": 678
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-7lok6vyv/install.log": {
+      "sha256": "73c824913715bba91e4359bdfc0eb7538c574d354ce28a78eef9723f3d3e42ba",
+      "bytes": 208
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-7lok6vyv/installed.log": {
+      "sha256": "2cb224a4f5cdac4b6e05e26644e23f56e0e3a7a7bf15c090237e12f21350f335",
+      "bytes": 99
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-7lok6vyv/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "ce523a9dde673b75d53143cc32db70df82bd78551d4a3154cfac7d057ff58833",
+      "bytes": 350548
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-7lok6vyv/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-stcrkyjg/build.log": {
+      "sha256": "7d574bba86a8bab3e85de9653383d059ee6e1d5ca388032fa3b56aa8f1a0b771",
+      "bytes": 678
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-stcrkyjg/install.log": {
+      "sha256": "cd3e2628f01fd7b4df65a4ec5df3ca65ed64b15ba30a0299d09be8c992e9d19a",
+      "bytes": 208
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-stcrkyjg/installed-1.log": {
+      "sha256": "f49815c46cc06cf910f9dccd63703faafb793086457408f1e9b394576d7bfacc",
+      "bytes": 97
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-stcrkyjg/installed-2.log": {
+      "sha256": "6cffd5fa3e5b975447c585565066a4ca44ede0cd75cd9b12d184b8a15c150d9e",
+      "bytes": 99
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-stcrkyjg/installed-3.log": {
+      "sha256": "fa4fe452d54570d74fff3c888c20b77e7cf390b1f4d283e8a7461b6b4b19beec",
+      "bytes": 98
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-stcrkyjg/installed.log": {
+      "sha256": "4b4c013b67c8d9b553f76e75f2553a91685569475ded1d50a354ef8fceef8ff3",
+      "bytes": 99
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-stcrkyjg/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "015f8ae5aa08a1b0c5671fd2d3711b6cd0d488c2f801b18ca571b53f5a9233e7",
+      "bytes": 350152
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-stcrkyjg/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-teqa8d9s/build.log": {
+      "sha256": "2b79ce02be878652760512489f902f8127df14bb6899491359802e6d1ff4f0c4",
+      "bytes": 678
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-teqa8d9s/install.log": {
+      "sha256": "67c80181668727fa45d47b4e3682daf17d53aa8e3b3d6cdd1c02d8e4b2997b9c",
+      "bytes": 208
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-teqa8d9s/installed-1.log": {
+      "sha256": "92acb515d8cb19e545048847d6ee8a2a65ab511b0cb78a7270ab5d9cc73e7830",
+      "bytes": 97
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-teqa8d9s/installed-2.log": {
+      "sha256": "da98e4ca1c695af506a023bb6e8e753ad17923191c5b8a741a58d457f1728f79",
+      "bytes": 97
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-teqa8d9s/installed-3.log": {
+      "sha256": "a5e2cea1c1b0bc4775b1dba5169b2500a28b0ba8c334ad5e68c65e31e4733be4",
+      "bytes": 99
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-teqa8d9s/installed-4.log": {
+      "sha256": "e39b9678ff1f0a1d8f61483c91ac7ba3d740b72136448e87bdb2b39e14ab0509",
+      "bytes": 99
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-teqa8d9s/installed.log": {
+      "sha256": "2a10ff9c523f7108a75a49f2f3650b63af7f73ec362bcc9801c4ed1c0f6cf4f9",
+      "bytes": 99
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-teqa8d9s/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "b645d5f607b5fb7b33119dccdcd21b9bf62f3fa67527da677216f45a7808041d",
+      "bytes": 350393
+    },
+    ".qualification/sdk8/refunds/tmp/sdk5-package-logs-teqa8d9s/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/refunds/wheel-admission-final.txt": {
+      "sha256": "a78bde97609f9af5b262d1fbb0dbf1ac4a490dc5553a1c24507abc048e3c598c",
+      "bytes": 247
+    },
+    ".qualification/sdk8/refunds/wheel-final.txt": {
+      "sha256": "5440c699376606247f7238ddc32b4f414eab6e6ef7cd9d37f07ecd52ce4a70ac",
+      "bytes": 247
+    },
+    ".qualification/sdk8/refunds/wheel-focused.txt": {
+      "sha256": "4d5fd2dc8944eb824bd16d44f307aceab0f9ad25fc97bad787fbc53a56cda3b5",
+      "bytes": 247
+    },
+    ".qualification/sdk8/sdk5-package-logs-lhxm2k_1/build.log": {
+      "sha256": "27b7f4e33bfebb46a8ead61a35a8749280a9d77fe6522364cb9f085f6174515d",
+      "bytes": 678
+    },
+    ".qualification/sdk8/sdk5-package-logs-lhxm2k_1/install.log": {
+      "sha256": "6e08a99afa31c3f91e3b5752e7e1787104934a4fb2c33ad4a6aa7bab5a09ce79",
+      "bytes": 196
+    },
+    ".qualification/sdk8/sdk5-package-logs-lhxm2k_1/installed-1.log": {
+      "sha256": "1fb2d0c89e9e465686b5c0ba0bf3d052634be4417da7af92128280322d9c97b4",
+      "bytes": 97
+    },
+    ".qualification/sdk8/sdk5-package-logs-lhxm2k_1/installed-2.log": {
+      "sha256": "16437e3c2650e03d5dbc5dd8509fc79ebb2b89da6beeb8db3e17d7627f5b1dcb",
+      "bytes": 97
+    },
+    ".qualification/sdk8/sdk5-package-logs-lhxm2k_1/installed.log": {
+      "sha256": "8b643cab2e389c7fa59b095757906d3e37ae54bfa3000edc04ba39875990ff46",
+      "bytes": 98
+    },
+    ".qualification/sdk8/sdk5-package-logs-lhxm2k_1/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/sdk5-package-logs-qc9uspxm/build.log": {
+      "sha256": "9d25bc3e6ede0baeab27495f3d59e28e429c07e365489cbb80667b0b364ac135",
+      "bytes": 678
+    },
+    ".qualification/sdk8/sdk5-package-logs-qc9uspxm/install.log": {
+      "sha256": "f63f137a935abb5f822076fbcb7135966729baed6b35317f556b15fd77869e61",
+      "bytes": 196
+    },
+    ".qualification/sdk8/sdk5-package-logs-qc9uspxm/installed.log": {
+      "sha256": "ba296f70033f67e52a4caf595c97f8b46694d076597ede1aa100821253e16319",
+      "bytes": 98
+    },
+    ".qualification/sdk8/sdk5-package-logs-qc9uspxm/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/sdk5-package-logs-s12zt0_7/build.log": {
+      "sha256": "b49133fae2916ab4a132b04f6ebf1314564fa603900102da8d8009fc224115ff",
+      "bytes": 678
+    },
+    ".qualification/sdk8/sdk5-package-logs-s12zt0_7/install.log": {
+      "sha256": "ec391108aef71aca64680bb5dbb588c7cb83bddd018dcdd3b1943933044bd0d9",
+      "bytes": 196
+    },
+    ".qualification/sdk8/sdk5-package-logs-s12zt0_7/installed-1.log": {
+      "sha256": "abaf4400dc0f0442d309719fa361400c2687b26e5b2cfb229c486b8878084b39",
+      "bytes": 98
+    },
+    ".qualification/sdk8/sdk5-package-logs-s12zt0_7/installed.log": {
+      "sha256": "e6dda85e6b558854e9ca6bab0be4b9bece1b4c5095d09f04efdaf9bac9cdc8b3",
+      "bytes": 99
+    },
+    ".qualification/sdk8/sdk5-package-logs-s12zt0_7/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/settlement/live-initial.txt": {
+      "sha256": "ada6e7d5a36fea8cff740b8751101bd3b98b4c69a623635b1b0335e2f0f88311",
+      "bytes": 181
+    },
+    ".qualification/sdk8/settlement/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "6b49909e697f6c16f999aac011ecd1d5fe53a7634d717df81ba2c42a41110e02",
+      "bytes": 329043
+    },
+    ".qualification/sdk8/settlement/sdk5-package-logs-tqyhdl22/build.log": {
+      "sha256": "2e6249da2dd1987b76e3b0a1ba8097aebf056312d5943c78c060b000e13517ad",
+      "bytes": 678
+    },
+    ".qualification/sdk8/settlement/sdk5-package-logs-tqyhdl22/install.log": {
+      "sha256": "09252637c293904d24677c068cc6e77bfb75f85822479cfc4ef234111ec0dc12",
+      "bytes": 207
+    },
+    ".qualification/sdk8/settlement/sdk5-package-logs-tqyhdl22/installed-1.log": {
+      "sha256": "e0a08c20bf87036c0e20b652d316558aacc11ec8da53130f7cbfc1042fba0c3b",
+      "bytes": 99
+    },
+    ".qualification/sdk8/settlement/sdk5-package-logs-tqyhdl22/installed-2.log": {
+      "sha256": "1b0b9702ce52f9ea9d38c57f8140476e1f1e94bf68d0261d22e34e67ca24af0c",
+      "bytes": 97
+    },
+    ".qualification/sdk8/settlement/sdk5-package-logs-tqyhdl22/installed.log": {
+      "sha256": "877f053abb1ed06187b8f10b37423d8a89458c93545f75dd6f38327d98dffcd9",
+      "bytes": 99
+    },
+    ".qualification/sdk8/settlement/sdk5-package-logs-tqyhdl22/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/settlement/source-adjacent.txt": {
+      "sha256": "e0e24bc45cc0b5363125cbadf9b1948f884b94e3188572a7128a800e0d842658",
+      "bytes": 2602
+    },
+    ".qualification/sdk8/settlement/source-initial.txt": {
+      "sha256": "1d29565324c56d754fde9f5458b8d77981e6b96717b11d8f469a6de9d157bf99",
+      "bytes": 1652
+    },
+    ".qualification/sdk8/settlement/wheel.json": {
+      "sha256": "8e1ae50ad464a3716ad9e22f8fd1f412d0d8ca7b65574c31ec092f254528121d",
+      "bytes": 17554
+    },
+    ".qualification/sdk8/settlement/wheel.txt": {
+      "sha256": "75195d97db6a38183da7faef45e361582669182e936549f5f3c4d27e8c13bb11",
+      "bytes": 247
+    },
+    ".qualification/sdk8/storage/allocation-query-plan.json": {
+      "sha256": "23a71194de0499b589b82c01bc8eec8fca2c74a54a6fbd26e7e942aaa972ba7a",
+      "bytes": 674
+    },
+    ".qualification/sdk8/storage/exchange-storage-initial.txt": {
+      "sha256": "6efa33a6d2ad6b6cc4dcf4b2e33063219566ec5fd41b2ca26bae46ad979f0846",
+      "bytes": 574
+    },
+    ".qualification/sdk8/storage/source-complete-current.txt": {
+      "sha256": "137292ca5e718646a9d19b778e77d3ce322ef095c35698c8c156383ed818f8ac",
+      "bytes": 2402
+    },
+    ".qualification/sdk8/storage/source-current.txt": {
+      "sha256": "06529dafd35833a3e350381603e60598b77d151da2e4f7a3aa21b51f604f9d6f",
+      "bytes": 1140
+    },
+    ".qualification/sdk8/storage/source-final-regression.txt": {
+      "sha256": "d78812897e0d517ee3e0822451891970f6e4e8283d7060910dd50789ed8ef607",
+      "bytes": 2402
+    },
+    ".qualification/sdk8/storage/source-final.txt": {
+      "sha256": "5e62eff4d2d272c7ec4212b7353720f127958a162b9e3d26279e63a6c6584912",
+      "bytes": 1028
+    },
+    ".qualification/sdk8/storage/source-initial.txt": {
+      "sha256": "a5eaac142fc646a6b8b54f35ce1de37b5aedeb14d0b507d5eab828035a594992",
+      "bytes": 925
+    },
+    ".qualification/sdk8/storage/source-qualified.txt": {
+      "sha256": "cff9099e34bbf95029bab07d6305cd12d0c10bd4242ae0c5e79f6335d40a832c",
+      "bytes": 1368
+    },
+    ".qualification/sdk8/storage/source-regression.txt": {
+      "sha256": "103968b9548e0da709f3e52bb7df8dc73fadda3ddb16b5f6c3b5149a41030942",
+      "bytes": 2402
+    },
+    ".qualification/sdk8/storage/wheel.json": {
+      "sha256": "2b7cd4363c2b02531738d6c0d3751ec63bbc03bfd95b037af2f67955f7fb812a",
+      "bytes": 16947
+    },
+    ".qualification/sdk8/storage/wheel.txt": {
+      "sha256": "31133689f790a0fbcde0fd28ec0ad43c3f60f3702febeb45bde2a2740895bf00",
+      "bytes": 247
+    },
+    ".qualification/sdk8/treasury/cold-preparation.txt": {
+      "sha256": "15303c4e69c8fc3023f014120287257d02ccea87210232ceb220c9b741885a0d",
+      "bytes": 208
+    },
+    ".qualification/sdk8/treasury/final-input-integrity.json": {
+      "sha256": "c2ca501683fc2766b66cb8b35acda2199b0e97b531448c8db541a2a53b032696",
+      "bytes": 1079
+    },
+    ".qualification/sdk8/treasury/live-initial.txt": {
+      "sha256": "74c4b12765607aace101d43719ddaa06cd905073d450a79e9f8d47aa02491ae8",
+      "bytes": 244
+    },
+    ".qualification/sdk8/treasury/live-liquidity-final.txt": {
+      "sha256": "c11b9f1d0b3265816117e7906f6509e656f57e63f529ed2339cc7f18e67b6755",
+      "bytes": 203
+    },
+    ".qualification/sdk8/treasury/live-liquidity.txt": {
+      "sha256": "32e23e33b0594596a4d3ba1e8e9786d261fc9e89c7a4295e26b7087116b224d3",
+      "bytes": 1411
+    },
+    ".qualification/sdk8/treasury/live-readonly.txt": {
+      "sha256": "45df7c2b84d76a36f156e341b83092e3b1ae37d8b8b820044488baeb60f89b65",
+      "bytes": 145
+    },
+    ".qualification/sdk8/treasury/source-current.txt": {
+      "sha256": "bdb000489840f65c12d0c5a6a02220183dced434d774b8219fcc416473f048d6",
+      "bytes": 99
+    },
+    ".qualification/sdk8/treasury/source-final.txt": {
+      "sha256": "1f00b346ca694723d2e780d66c9e7f59d36d94774a9916f9f6d90b73d90f4723",
+      "bytes": 99
+    },
+    ".qualification/sdk8/treasury/source-initial.txt": {
+      "sha256": "3e56022ba217cce92ae39ae291bcf7e9e942366c4ce780edcd0796e063a2dff9",
+      "bytes": 98
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-b2a2c7k_/build.log": {
+      "sha256": "06c33c6b1d0b9545f86bf0238ac295f4df60fc4d676f8555770a6b48582f42c3",
+      "bytes": 678
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-b2a2c7k_/install.log": {
+      "sha256": "09aa6d7ca518dd7abe0936a0add015e6660f7a5b05e386ffd9f10749217d88e9",
+      "bytes": 209
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-b2a2c7k_/installed-1.log": {
+      "sha256": "5b0d9e97d58aadd48cd76384e743761e0cb195b5334d2d73c4eef68f96a276a6",
+      "bytes": 97
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-b2a2c7k_/installed-2.log": {
+      "sha256": "c13dda56a84f6924960b18a60b1ce9e5c358ff30080628727eba6dc85fde017e",
+      "bytes": 98
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-b2a2c7k_/installed.log": {
+      "sha256": "8debd8a573a04924dc6445fabc0ef8da7a6a84943e82857d0ccadd2c227ba1fa",
+      "bytes": 98
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-b2a2c7k_/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "9f8468a2f39c178b213999b0aa5b4fde8335891c57fbcbd80d6aa7be9f8b2581",
+      "bytes": 354898
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-b2a2c7k_/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-hog0de22/build.log": {
+      "sha256": "c22b7add9df2eb7f412325791e14b4dfd1dac3be2f9e53ddbb9e6dda0ed1220c",
+      "bytes": 678
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-hog0de22/install.log": {
+      "sha256": "7e22bbb524c35c50d459aaaf1d0035b65e99acfec5b262fba73d4b7c459cbfab",
+      "bytes": 209
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-hog0de22/installed-1.log": {
+      "sha256": "7e3c5dba9ff5c9aeb4fd7e96001a39cc012ab3e0fb6ab64a939d08d54c786737",
+      "bytes": 97
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-hog0de22/installed-2.log": {
+      "sha256": "b47db0c000a215dc8d14301805d95f613240c22fa4cc10241a7d753f0c355548",
+      "bytes": 98
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-hog0de22/installed.log": {
+      "sha256": "b461f198cc403101eb00f2467dc01ba2c37b98ec0c50de4e38a87566218f7838",
+      "bytes": 98
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-hog0de22/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "b42ef4094a00d1cca13ac45c41fab669f12fe9df162f7be1830a043efa7b0879",
+      "bytes": 355029
+    },
+    ".qualification/sdk8/treasury/tmp/sdk5-package-logs-hog0de22/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/treasury/wheel-before-readonly.json": {
+      "sha256": "4b79c69bc04fd5caf2eab1dac4489bcecc258f1a8082ed57259fe39b1054a358",
+      "bytes": 18745
+    },
+    ".qualification/sdk8/treasury/wheel-current.txt": {
+      "sha256": "0d00f4866c81f45e40c5945230d8e319dae8c95dda1987b7982f3e70560d2083",
+      "bytes": 247
+    },
+    ".qualification/sdk8/treasury/wheel-final.txt": {
+      "sha256": "35e78430b10b565d1524154a2f8c1a0b944d97a8be872e8916d2bb0617d82e3b",
+      "bytes": 247
+    },
+    ".qualification/sdk8/uri/oracle-build.json": {
+      "sha256": "104cb89551b5efc327491f860121f48babfc6f2abe1f429bc3480a737552516a",
+      "bytes": 804
+    },
+    ".qualification/sdk8/uri/oracle-build.txt": {
+      "sha256": "bcc6d78f00125e786acd7633939f67da308a4f209ccf04dd46022c4967bf1f8d",
+      "bytes": 61
+    },
+    ".qualification/sdk8/uri/source.txt": {
+      "sha256": "50c67f14526c8d30dbe354ec2f4fdea5d56d1634d958cbfae3d21a2f6fdb5331",
+      "bytes": 1078
+    },
+    ".qualification/sdk8/uri/wheel.json": {
+      "sha256": "c12f45fce877b45f2cc7fd1c720b84f230cb71e141dc2ed87e63ee4a7b0c572c",
+      "bytes": 16431
+    },
+    ".qualification/sdk8/uri/wheel.txt": {
+      "sha256": "6c8abbf177b26caf07cea877efaa8e7bfa19dbef95d810ad084e11be227aa33a",
+      "bytes": 247
+    },
+    ".qualification/sdk8/webhooks/async-investigation.txt": {
+      "sha256": "43f3a2c43b1f6089e21c476136f2f913c095bd302ecac8979bbe99908101df93",
+      "bytes": 1802
+    },
+    ".qualification/sdk8/webhooks/async-stdlib-ipc.txt": {
+      "sha256": "29631353b766b156a54c302c3a8019c9f2869d27acf448dac7a3535df3f23214",
+      "bytes": 57
+    },
+    ".qualification/sdk8/webhooks/async-stdlib-sandbox.txt": {
+      "sha256": "fe44a2b392fb7de7573978a4ca4dafb1e247ee8a3edf26e6459dcf3631e0ff61",
+      "bytes": 46
+    },
+    ".qualification/sdk8/webhooks/async-trace.txt": {
+      "sha256": "0aaa89f7c26dd6ed6ba2e16adc610c07e2150bdf80fd7b55267825a25996df68",
+      "bytes": 2473
+    },
+    ".qualification/sdk8/webhooks/base-wheel.json": {
+      "sha256": "88d90065efb938beedcdb5d682b94dd3fc3b86a7c246e8149f6ec6610b672b5a",
+      "bytes": 18525
+    },
+    ".qualification/sdk8/webhooks/callback-order-qualified/checkpoint.json": {
+      "sha256": "575d8ba6730494c43596fdce6f0afa8e280207676d4b6d13808615a0aae549c7",
+      "bytes": 385
+    },
+    ".qualification/sdk8/webhooks/concurrency-wheel.json": {
+      "sha256": "eeb4aab910b414999dcbe899deaf64e2e0e391336846920a2f11b21d9012f5a9",
+      "bytes": 18401
+    },
+    ".qualification/sdk8/webhooks/event-quota-correction.txt": {
+      "sha256": "5290a272b4154bf4088fbd2080300863a16adf5776b91184cdb0e3a083ef1d97",
+      "bytes": 131
+    },
+    ".qualification/sdk8/webhooks/final-input-integrity.txt": {
+      "sha256": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+      "bytes": 391
+    },
+    ".qualification/sdk8/webhooks/live/checkpoint.json": {
+      "sha256": "3d27c355fa44fad0302d5e996ced879aa354d57f9ed11347dd252b3586188369",
+      "bytes": 385
+    },
+    ".qualification/sdk8/webhooks/live-callback-order.txt": {
+      "sha256": "cd83ce3aef33161949eceead0a8edc00ebacdc0d9f84ea84e52ae08363ac5ac0",
+      "bytes": 166
+    },
+    ".qualification/sdk8/webhooks/live-initial.txt": {
+      "sha256": "cd83ce3aef33161949eceead0a8edc00ebacdc0d9f84ea84e52ae08363ac5ac0",
+      "bytes": 166
+    },
+    ".qualification/sdk8/webhooks/live-original-report.json": {
+      "sha256": "6c2f6dc2fa574dd6662ad7761205bd4b436f8a1e9c4289a8c0b46b4f48bb87ca",
+      "bytes": 1821
+    },
+    ".qualification/sdk8/webhooks/qualified-identical-content.whl": {
+      "sha256": "2e2128a0cf964f38ea3370f9b11154fc63e9c69f03665636a8e61918d4fd7523",
+      "bytes": 345352
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/build.log": {
+      "sha256": "0c8d29222977e580ff39757b568fa0f0bab7e959191d4de3b08cafd27e69b97c",
+      "bytes": 678
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/install.log": {
+      "sha256": "35630b50f61efdbbf7a4253e30e9e34f9e1cd6b466994f685e7c9c342ea5cd7c",
+      "bytes": 205
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/installed-1.log": {
+      "sha256": "b438a957711ac6f4f7d5215409989fe2f309064530564c7e43ec58676c42caa0",
+      "bytes": 98
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/installed-2.log": {
+      "sha256": "ea886237693cc38ab6a708688224c50e69bbe949fb93945b7c581707c2946060",
+      "bytes": 98
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/installed-3.log": {
+      "sha256": "5dc5086fdfb50fec8912f7a23f0cbb8661afb0bfba802207607fe576704ad135",
+      "bytes": 97
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/installed-4.log": {
+      "sha256": "e8ab12c1a0af7e7b3ed74377b9681f86b198e98c3303c1925c01a756674cbd7b",
+      "bytes": 99
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/installed-5.log": {
+      "sha256": "867895d2536670f2b5e07edc1ea5417917e1d5d7f2fef5c9fb21e788850b992f",
+      "bytes": 99
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/installed-6.log": {
+      "sha256": "867fa31c29c1205d05f3fc91f57a319d2cbe01bab745c7aefcd6242ad85ad4f4",
+      "bytes": 99
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/installed-7.log": {
+      "sha256": "e2e909afc4122202876d7877bc138b5b6cd05d1d7fe71d38a37379f5692ccad1",
+      "bytes": 99
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/installed-8.log": {
+      "sha256": "1146bf208205aa63048a1ed8a7c011ee9f11c9c95c10c5b9b31251c76adc74b1",
+      "bytes": 99
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/installed-9.log": {
+      "sha256": "357d36b068dfe63b0318c278a0589b2dadf1920d33f33b3cb913ff1f87539b54",
+      "bytes": 97
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/installed.log": {
+      "sha256": "19ed83d5ea0305320738eb66d21858c1ddabba5b7251dcb7642d5fa033c2ca23",
+      "bytes": 97
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-mbekz3za/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-ny7_pvyv/build.log": {
+      "sha256": "e7fb34b74bf754fac5903921625baeec2c1f565f885c0f8767f1acae3be96413",
+      "bytes": 678
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-ny7_pvyv/install.log": {
+      "sha256": "ec4e334df8b9aeb6b867006078778ebe6baaffd14337f64f725bc289d4e479cc",
+      "bytes": 205
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-ny7_pvyv/installed.log": {
+      "sha256": "3ece84b38cf771c2ed99dcae3c12819f2393bf4bcfae079002c0bedc1ba27b43",
+      "bytes": 97
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-ny7_pvyv/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-v7yfm4md/build.log": {
+      "sha256": "13831a21243846da8db6b61d7769cb1ffc9f0e30a7400af44023b0723d03ff49",
+      "bytes": 678
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-v7yfm4md/install.log": {
+      "sha256": "b2a14193e2639545c6304b342e98e5759b3b0e46c21dc801fd423982ec51b35b",
+      "bytes": 205
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-v7yfm4md/installed.log": {
+      "sha256": "bdeda0c7a2310c9d90bbb93eccb7f94a5a8a615fbbe0050671fd677c83eb427d",
+      "bytes": 97
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-v7yfm4md/mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+      "sha256": "2b29e1a0dd85dc66e5410cbcb413f1a820ddc9042013740ef711fee5380cdc27",
+      "bytes": 345352
+    },
+    ".qualification/sdk8/webhooks/sdk5-package-logs-v7yfm4md/venv.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    ".qualification/sdk8/webhooks/source-auth-events-ipc.txt": {
+      "sha256": "10a86d2809b597df5e19a15258c45b4c7516237504501fe5c7b195ad281c50b5",
+      "bytes": 2979
+    },
+    ".qualification/sdk8/webhooks/source-auth-events.txt": {
+      "sha256": "f4667b048e518f20aa48be585853dbd0de605ff348b7ba1177dee7b62ba22775",
+      "bytes": 2175
+    },
+    ".qualification/sdk8/webhooks/source-concurrency.txt": {
+      "sha256": "290368ef5baffb9fafae63ed9177639ce1834b6c6f41ec6452e49a7615d7b162",
+      "bytes": 405
+    },
+    ".qualification/sdk8/webhooks/source-delivery-final.txt": {
+      "sha256": "98be6684e048dc659106da444644ebd2abb5dac83bd57d3da71888ab59601d75",
+      "bytes": 1492
+    },
+    ".qualification/sdk8/webhooks/source-delivery.txt": {
+      "sha256": "c8b2cb574c294680d202a45c7eef2bb39ffe8a92d43c5231e062dd2eedb58601",
+      "bytes": 1355
+    },
+    ".qualification/sdk8/webhooks/source-final.txt": {
+      "sha256": "b42cfda62785c309bcb3120d5c0c2231f6f396d55f3b26a05640bb9a663db626",
+      "bytes": 11841
+    },
+    ".qualification/sdk8/webhooks/source-transport.txt": {
+      "sha256": "52891f1049b447d92e58c6b7924b83f2ad2d47ede408a9d6ad4a3f7a65041a3b",
+      "bytes": 919
+    },
+    ".qualification/sdk8/webhooks/terminated-probe.json": {
+      "sha256": "3b46a3ef558bba958a3a062cd0696edf853dd9bfb3767b8b45f58b4b0878c9fa",
+      "bytes": 421
+    },
+    ".qualification/sdk8/webhooks/tls/certificate.pem": {
+      "sha256": "adbe8615b5d755a4fda7f259ec32ce02771bf062a1bc3a61a8c16fc25ebf887b",
+      "bytes": 1151
+    },
+    ".qualification/sdk8/webhooks/tls/private-key.pem": {
+      "sha256": "f026b15e2ca9ce69da40c42958a5f74597924b1c833ed075043feaf715d2b823",
+      "bytes": 1704
+    },
+    ".qualification/sdk8/webhooks/wheel-concurrency.txt": {
+      "sha256": "f2b5f586550fa6c77950d9de47658deef101a2c71fa1f10b5516712da248e2bb",
+      "bytes": 246
+    },
+    ".qualification/sdk8/webhooks/wheel-retained.txt": {
+      "sha256": "f2b5f586550fa6c77950d9de47658deef101a2c71fa1f10b5516712da248e2bb",
+      "bytes": 246
+    },
+    ".qualification/sdk8/webhooks/wheel.txt": {
+      "sha256": "beb16cc7352921e963d0cc7357a63181f6920baf660d1623b9b487db5bfc35d8",
+      "bytes": 247
+    }
+  },
+  "private_material": "RemainsGitignored. This tracked inventory contains only paths, sizes and digests."
+}

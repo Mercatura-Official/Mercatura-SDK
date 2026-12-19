@@ -1034,5 +1034,14 @@
     "test_wallet_sync_spend.SpendRecoveryTests.test_spend_rollback"
   ],
   "discovered_test_count": 798,
-  "qualification": "796full baseline plus20current focused minus18superseded =798 distinct current cases; only2API methods and1privatehelper changed"
+  "qualification": "796full baseline plus20current focused minus18superseded =798 executions/792 unique current cases; only2API methods and1privatehelper changed",
+  "test_accounting_clarification": "SDK8_16_TEST_ACCOUNTING.json",
+  "source_executions": 798,
+  "installed_executions": 798,
+  "source_unique_cases": 792,
+  "installed_unique_cases": 792,
+  "accepted_run_executions_per_mode": 816,
+  "current_qualified_discovery_entries_per_mode": 798,
+  "current_unique_case_ids_per_mode": 792,
+  "count_semantics": "Accepted full run796 plus current supplement20 physically executed816 tests per mode.18superseded API executions are excluded from current798-entry discovery inventory; six inherited duplicate IDs mean792unique cases. Failed/incomplete probes are recorded separately and never counted as passed acceptance runs."
 }

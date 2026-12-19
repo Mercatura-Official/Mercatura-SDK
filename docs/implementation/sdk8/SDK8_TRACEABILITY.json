@@ -12,25 +12,29 @@
           "id": "SDK8.1.1",
           "requirement": "Verify SDK7 qualification, exact counts, clean authoritative synchronization and owner acceptance",
           "status": "ACCEPTED",
-          "evidence": "SDK8_1_QUALIFICATION.json"
+          "evidence": "SDK8_1_QUALIFICATION.json",
+          "commit": "8fe864fc321ea7b454edcaf5312369041d0b179c"
         },
         {
           "id": "SDK8.1.2",
           "requirement": "Audit frozen merchant/shared specifications and Core and reusable SDK3-7 implementations",
           "status": "ACCEPTED",
-          "evidence": "SDK8_1_QUALIFICATION.json"
+          "evidence": "SDK8_1_QUALIFICATION.json",
+          "commit": "8fe864fc321ea7b454edcaf5312369041d0b179c"
         },
         {
           "id": "SDK8.1.3",
           "requirement": "Establish service boundaries, wallet roles, financial readiness and persistent evidence storage",
           "status": "ACCEPTED",
-          "evidence": "SDK8_1_QUALIFICATION.json"
+          "evidence": "SDK8_1_QUALIFICATION.json",
+          "commit": "8fe864fc321ea7b454edcaf5312369041d0b179c"
         },
         {
           "id": "SDK8.1.4",
           "requirement": "Establish all16 requirements, acceptance gates, actual-weight progress and continuation records",
           "status": "ACCEPTED",
-          "evidence": "SDK8_1_QUALIFICATION.json"
+          "evidence": "SDK8_1_QUALIFICATION.json",
+          "commit": "8fe864fc321ea7b454edcaf5312369041d0b179c"
         }
       ],
       "commit": "8fe864fc321ea7b454edcaf5312369041d0b179c"
@@ -45,31 +49,36 @@
           "id": "SDK8.2.1",
           "requirement": "Core-compatible mercatura URI generation parsing and supported native destinations with explicit network",
           "status": "ACCEPTED",
-          "evidence": "SDK8_2_QUALIFICATION.json"
+          "evidence": "SDK8_2_QUALIFICATION.json",
+          "commit": "1b7e8eef4787884d457f25434ff419db898dae75"
         },
         {
           "id": "SDK8.2.2",
           "requirement": "Exact integer amounts, canonical two-decimal output and UTF-8 label/message encoding",
           "status": "ACCEPTED",
-          "evidence": "SDK8_2_QUALIFICATION.json"
+          "evidence": "SDK8_2_QUALIFICATION.json",
+          "commit": "1b7e8eef4787884d457f25434ff419db898dae75"
         },
         {
           "id": "SDK8.2.3",
           "requirement": "Required and optional parameters, duplicates/req-alias ambiguity and malformed-input rejection",
           "status": "ACCEPTED",
-          "evidence": "SDK8_2_QUALIFICATION.json"
+          "evidence": "SDK8_2_QUALIFICATION.json",
+          "commit": "1b7e8eef4787884d457f25434ff419db898dae75"
         },
         {
           "id": "SDK8.2.4",
           "requirement": "QR255-byte profile distinct from Core GUI/protocol constraints, no truncation or unapproved dependency",
           "status": "ACCEPTED",
-          "evidence": "SDK8_2_QUALIFICATION.json"
+          "evidence": "SDK8_2_QUALIFICATION.json",
+          "commit": "1b7e8eef4787884d457f25434ff419db898dae75"
         },
         {
           "id": "SDK8.2.5",
           "requirement": "Qualified rendering adapter or payload contract with honest rendering/scanning limits",
           "status": "ACCEPTED",
-          "evidence": "SDK8_2_QUALIFICATION.json"
+          "evidence": "SDK8_2_QUALIFICATION.json",
+          "commit": "1b7e8eef4787884d457f25434ff419db898dae75"
         }
       ],
       "commit": "1b7e8eef4787884d457f25434ff419db898dae75"
@@ -84,31 +93,36 @@
           "id": "SDK8.3.1",
           "requirement": "Merchant and wallet identity bindings, invoice/order/receiving/payment/settlement/refund/delivery/reconciliation records in existing storage",
           "status": "ACCEPTED",
-          "evidence": "SDK8_3_QUALIFICATION.json"
+          "evidence": "SDK8_3_QUALIFICATION.json",
+          "commit": "502cdaeaa47e8ede6e5dcf6021557f4e0ab01d19"
         },
         {
           "id": "SDK8.3.2",
           "requirement": "Dedicated durable ownership-authenticated address allocation through qualified wallet interfaces",
           "status": "ACCEPTED",
-          "evidence": "SDK8_3_QUALIFICATION.json"
+          "evidence": "SDK8_3_QUALIFICATION.json",
+          "commit": "502cdaeaa47e8ede6e5dcf6021557f4e0ab01d19"
         },
         {
           "id": "SDK8.3.3",
           "requirement": "Permanent assignments across expiry, retirement, restoration and ambiguous cross-system allocation",
           "status": "ACCEPTED",
-          "evidence": "SDK8_3_QUALIFICATION.json"
+          "evidence": "SDK8_3_QUALIFICATION.json",
+          "commit": "502cdaeaa47e8ede6e5dcf6021557f4e0ab01d19"
         },
         {
           "id": "SDK8.3.4",
           "requirement": "Versioned transactional migrations, concurrent allocation and restart recovery",
           "status": "ACCEPTED",
-          "evidence": "SDK8_3_QUALIFICATION.json"
+          "evidence": "SDK8_3_QUALIFICATION.json",
+          "commit": "502cdaeaa47e8ede6e5dcf6021557f4e0ab01d19"
         },
         {
           "id": "SDK8.3.5",
           "requirement": "Bounded indexed keyset queries and resumable work without lifetime ceilings",
           "status": "ACCEPTED",
-          "evidence": "SDK8_3_QUALIFICATION.json"
+          "evidence": "SDK8_3_QUALIFICATION.json",
+          "commit": "502cdaeaa47e8ede6e5dcf6021557f4e0ab01d19"
         }
       ],
       "commit": "502cdaeaa47e8ede6e5dcf6021557f4e0ab01d19"
@@ -123,31 +137,36 @@
           "id": "SDK8.4.1",
           "requirement": "Typed immutable merchant/invoice/order/wallet/network/address/scheme/amount/time/policy terms",
           "status": "ACCEPTED",
-          "evidence": "SDK8_4_QUALIFICATION.json"
+          "evidence": "SDK8_4_QUALIFICATION.json",
+          "commit": "44a4f4fce76fc7d645a40d21532e42463b5a5509"
         },
         {
           "id": "SDK8.4.2",
           "requirement": "Create retrieve enumerate and lifecycle operations with bounded queries",
           "status": "ACCEPTED",
-          "evidence": "SDK8_4_QUALIFICATION.json"
+          "evidence": "SDK8_4_QUALIFICATION.json",
+          "commit": "44a4f4fce76fc7d645a40d21532e42463b5a5509"
         },
         {
           "id": "SDK8.4.3",
           "requirement": "Idempotent identical requests recover original invoice and conflicting reuse fails",
           "status": "ACCEPTED",
-          "evidence": "SDK8_4_QUALIFICATION.json"
+          "evidence": "SDK8_4_QUALIFICATION.json",
+          "commit": "44a4f4fce76fc7d645a40d21532e42463b5a5509"
         },
         {
           "id": "SDK8.4.4",
           "requirement": "Persist configurable positive expiry and confirmation policy",
           "status": "ACCEPTED",
-          "evidence": "SDK8_4_QUALIFICATION.json"
+          "evidence": "SDK8_4_QUALIFICATION.json",
+          "commit": "44a4f4fce76fc7d645a40d21532e42463b5a5509"
         },
         {
           "id": "SDK8.4.5",
           "requirement": "Separate expiry/lifecycle from permanent ownership and receipt accounting",
           "status": "ACCEPTED",
-          "evidence": "SDK8_4_QUALIFICATION.json"
+          "evidence": "SDK8_4_QUALIFICATION.json",
+          "commit": "44a4f4fce76fc7d645a40d21532e42463b5a5509"
         }
       ],
       "commit": "44a4f4fce76fc7d645a40d21532e42463b5a5509"
@@ -162,37 +181,43 @@
           "id": "SDK8.5.1",
           "requirement": "Reuse authoritative providers/history/deposit monitoring/wallet accounting with watch-only support",
           "status": "ACCEPTED",
-          "evidence": "SDK8_5_QUALIFICATION.json"
+          "evidence": "SDK8_5_QUALIFICATION.json",
+          "commit": "e40654de07e33d98220d21d85ec6ff16152589a9"
         },
         {
           "id": "SDK8.5.2",
           "requirement": "Attribute network+txid+vout output identities to owned invoices, enforce immutable amount/destination and deduplication across sources",
           "status": "ACCEPTED",
-          "evidence": "SDK8_5_QUALIFICATION.json"
+          "evidence": "SDK8_5_QUALIFICATION.json",
+          "commit": "e40654de07e33d98220d21d85ec6ff16152589a9"
         },
         {
           "id": "SDK8.5.3",
           "requirement": "Mempool and confirmed recognition, multiple receipts and exact aggregate totals",
           "status": "ACCEPTED",
-          "evidence": "SDK8_5_QUALIFICATION.json"
+          "evidence": "SDK8_5_QUALIFICATION.json",
+          "commit": "e40654de07e33d98220d21d85ec6ff16152589a9"
         },
         {
           "id": "SDK8.5.4",
           "requirement": "Separate requested observed confirmed settled refunded and accounted amounts",
           "status": "ACCEPTED",
-          "evidence": "SDK8_5_QUALIFICATION.json"
+          "evidence": "SDK8_5_QUALIFICATION.json",
+          "commit": "e40654de07e33d98220d21d85ec6ff16152589a9"
         },
         {
           "id": "SDK8.5.5",
           "requirement": "Durable checkpoints, bounded historical replay and restart recovery",
           "status": "ACCEPTED",
-          "evidence": "SDK8_5_QUALIFICATION.json"
+          "evidence": "SDK8_5_QUALIFICATION.json",
+          "commit": "e40654de07e33d98220d21d85ec6ff16152589a9"
         },
         {
           "id": "SDK8.5.6",
           "requirement": "Fail closed on incomplete ownership/history and conflicting observations",
           "status": "ACCEPTED",
-          "evidence": "SDK8_5_QUALIFICATION.json"
+          "evidence": "SDK8_5_QUALIFICATION.json",
+          "commit": "e40654de07e33d98220d21d85ec6ff16152589a9"
         }
       ],
       "commit": "e40654de07e33d98220d21d85ec6ff16152589a9"
@@ -207,31 +232,36 @@
           "id": "SDK8.6.1",
           "requirement": "Merchant default6 configurable positive confirmations, preserve exchange24 and maturity100/101 distinctions",
           "status": "ACCEPTED",
-          "evidence": "SDK8_6_QUALIFICATION.json"
+          "evidence": "SDK8_6_QUALIFICATION.json",
+          "commit": "83a941a081afe76b072d6f57de2a76da27a0d124"
         },
         {
           "id": "SDK8.6.2",
           "requirement": "Confirmation progression and settlement eligibility with durable idempotent effects",
           "status": "ACCEPTED",
-          "evidence": "SDK8_6_QUALIFICATION.json"
+          "evidence": "SDK8_6_QUALIFICATION.json",
+          "commit": "83a941a081afe76b072d6f57de2a76da27a0d124"
         },
         {
           "id": "SDK8.6.3",
           "requirement": "Confirmation loss/reorg/conflict/reconciliation holds with auditable reversals",
           "status": "ACCEPTED",
-          "evidence": "SDK8_6_QUALIFICATION.json"
+          "evidence": "SDK8_6_QUALIFICATION.json",
+          "commit": "83a941a081afe76b072d6f57de2a76da27a0d124"
         },
         {
           "id": "SDK8.6.4",
           "requirement": "Reevaluate thresholds on tip depth changes even while receipt block remains active",
           "status": "ACCEPTED",
-          "evidence": "SDK8_6_QUALIFICATION.json"
+          "evidence": "SDK8_6_QUALIFICATION.json",
+          "commit": "83a941a081afe76b072d6f57de2a76da27a0d124"
         },
         {
           "id": "SDK8.6.5",
           "requirement": "Separate observation settlement fulfillment and nonguaranteed future finality",
           "status": "ACCEPTED",
-          "evidence": "SDK8_6_QUALIFICATION.json"
+          "evidence": "SDK8_6_QUALIFICATION.json",
+          "commit": "83a941a081afe76b072d6f57de2a76da27a0d124"
         }
       ],
       "commit": "83a941a081afe76b072d6f57de2a76da27a0d124"
@@ -246,31 +276,36 @@
           "id": "SDK8.7.1",
           "requirement": "Exact/underpayment/multiple-partial/overpayment accounting with explicit configurable policies",
           "status": "ACCEPTED",
-          "evidence": "SDK8_7_QUALIFICATION.json"
+          "evidence": "SDK8_7_QUALIFICATION.json",
+          "commit": "978330334ff2cec4571dbe3866e08d466b385f39"
         },
         {
           "id": "SDK8.7.2",
           "requirement": "Expiry and late observation/discovery uncertainty with explicit merchant disposition",
           "status": "ACCEPTED",
-          "evidence": "SDK8_7_QUALIFICATION.json"
+          "evidence": "SDK8_7_QUALIFICATION.json",
+          "commit": "978330334ff2cec4571dbe3866e08d466b385f39"
         },
         {
           "id": "SDK8.7.3",
           "requirement": "Preserve original obligation and all received evidence/amounts",
           "status": "ACCEPTED",
-          "evidence": "SDK8_7_QUALIFICATION.json"
+          "evidence": "SDK8_7_QUALIFICATION.json",
+          "commit": "978330334ff2cec4571dbe3866e08d466b385f39"
         },
         {
           "id": "SDK8.7.4",
           "requirement": "Handle reorganized and duplicate observations without double effects",
           "status": "ACCEPTED",
-          "evidence": "SDK8_7_QUALIFICATION.json"
+          "evidence": "SDK8_7_QUALIFICATION.json",
+          "commit": "978330334ff2cec4571dbe3866e08d466b385f39"
         },
         {
           "id": "SDK8.7.5",
           "requirement": "No discarded funds, ownership erasure, automatic unauthorized refund or reassignment",
           "status": "ACCEPTED",
-          "evidence": "SDK8_7_QUALIFICATION.json"
+          "evidence": "SDK8_7_QUALIFICATION.json",
+          "commit": "978330334ff2cec4571dbe3866e08d466b385f39"
         }
       ],
       "commit": "978330334ff2cec4571dbe3866e08d466b385f39"
@@ -285,37 +320,43 @@
           "id": "SDK8.8.1",
           "requirement": "Reuse durable sequences, stable event identities, independent consumers and bounded acknowledge/replay",
           "status": "ACCEPTED",
-          "evidence": "SDK8_8_QUALIFICATION.json"
+          "evidence": "SDK8_8_QUALIFICATION.json",
+          "commit": "c7418fc0abe5c7475722ca2cb430b2a2d93b5104"
         },
         {
           "id": "SDK8.8.2",
           "requirement": "Invoice/payment/partial/received/excess/expiry/late/settlement/loss/refund/reconciliation event coverage",
           "status": "ACCEPTED",
-          "evidence": "SDK8_8_QUALIFICATION.json"
+          "evidence": "SDK8_8_QUALIFICATION.json",
+          "commit": "c7418fc0abe5c7475722ca2cb430b2a2d93b5104"
         },
         {
           "id": "SDK8.8.3",
           "requirement": "Local callbacks, durable polling and authenticated outbound webhook integration",
           "status": "ACCEPTED",
-          "evidence": "SDK8_8_QUALIFICATION.json"
+          "evidence": "SDK8_8_QUALIFICATION.json",
+          "commit": "c7418fc0abe5c7475722ca2cb430b2a2d93b5104"
         },
         {
           "id": "SDK8.8.4",
           "requirement": "Versioned canonical HMAC-SHA3-384 exact payload/identity/timestamp envelope and replay protection with dedicated secret",
           "status": "ACCEPTED",
-          "evidence": "SDK8_8_QUALIFICATION.json"
+          "evidence": "SDK8_8_QUALIFICATION.json",
+          "commit": "c7418fc0abe5c7475722ca2cb430b2a2d93b5104"
         },
         {
           "id": "SDK8.8.5",
           "requirement": "Trusted administrator HTTPS destination policy, validated TLS, no redirects and bounded responses/timeouts/retries",
           "status": "ACCEPTED",
-          "evidence": "SDK8_8_QUALIFICATION.json"
+          "evidence": "SDK8_8_QUALIFICATION.json",
+          "commit": "c7418fc0abe5c7475722ca2cb430b2a2d93b5104"
         },
         {
           "id": "SDK8.8.6",
           "requirement": "Persist delivery outcomes/restart replay and duplicate handling, separate financial authorization, no secrets or exactly-once claim",
           "status": "ACCEPTED",
-          "evidence": "SDK8_8_QUALIFICATION.json"
+          "evidence": "SDK8_8_QUALIFICATION.json",
+          "commit": "c7418fc0abe5c7475722ca2cb430b2a2d93b5104"
         }
       ],
       "commit": "c7418fc0abe5c7475722ca2cb430b2a2d93b5104"
@@ -329,37 +370,42 @@
         {
           "id": "SDK8.9.1",
           "requirement": "Full and partial previews with exact refundable balances and explicit established destinations",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_9_QUALIFICATION.json",
-          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
+          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.9.2",
           "requirement": "Reuse qualified construction/signing/submission and exact fee limits",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_9_QUALIFICATION.json",
-          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
+          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.9.3",
           "requirement": "Durable identities/original-payment linkage and concurrent refund exclusion",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_9_QUALIFICATION.json",
-          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
+          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.9.4",
           "requirement": "Multiple partial authorization cannot exceed remaining refundable balance",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_9_QUALIFICATION.json",
-          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
+          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.9.5",
           "requirement": "Preserve uncertain signed originals/reservations and reconcile without recreation or input-address destination inference",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_9_QUALIFICATION.json",
-          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
+          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf",
+          "qualification_result": "PASS"
         }
       ],
       "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
@@ -373,37 +419,42 @@
         {
           "id": "SDK8.10.1",
           "requirement": "Merchant balances/settlement previews distinct from available wallet liquidity",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_10_QUALIFICATION.json",
-          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c"
+          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.10.2",
           "requirement": "Explicit treasury destinations, authorized payouts and batching through existing financial infrastructure",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_10_QUALIFICATION.json",
-          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c"
+          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.10.3",
           "requirement": "Hot liquidity policy observations/schedules never constitute spending authorization",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_10_QUALIFICATION.json",
-          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c"
+          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.10.4",
           "requirement": "Offline/cold custody and PSBT handoffs through qualified wallet workflows",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_10_QUALIFICATION.json",
-          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c"
+          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.10.5",
           "requirement": "Fee and balance reconciliation, readiness/spending policies and no automatic custody assumption",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_10_QUALIFICATION.json",
-          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c"
+          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c",
+          "qualification_result": "PASS"
         }
       ],
       "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c"
@@ -417,37 +468,42 @@
         {
           "id": "SDK8.11.1",
           "requirement": "Configurable explicit address/group policies and merchant receipt grouping",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_11_QUALIFICATION.json",
-          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf"
+          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.11.2",
           "requirement": "Reuse group-aware previews, thresholds, eligible inputs and authorized destinations",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_11_QUALIFICATION.json",
-          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf"
+          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.11.3",
           "requirement": "Exact fee/bytes/weight/full-byte accounting size/verification cost remain distinct",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_11_QUALIFICATION.json",
-          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf"
+          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.11.4",
           "requirement": "Explicit consolidation authorization and durable reservations/financial evidence",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_11_QUALIFICATION.json",
-          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf"
+          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.11.5",
           "requirement": "No cross-merchant/custody grouping, eligibility-dependent savings documented",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_11_QUALIFICATION.json",
-          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf"
+          "commit": "9ea75153db4d862abf653e908fa0e3263e383baf",
+          "qualification_result": "PASS"
         }
       ],
       "commit": "9ea75153db4d862abf653e908fa0e3263e383baf"
@@ -461,37 +517,42 @@
         {
           "id": "SDK8.12.1",
           "requirement": "Single merchant, noncustodial processor, explicitly authorized custodial processor and watch gateway primitives",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_12_QUALIFICATION.json",
-          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
+          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.12.2",
           "requirement": "Permanent isolated merchant/wallet/invoice/payment/refund/settlement/subscription/reconciliation identities",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_12_QUALIFICATION.json",
-          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
+          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.12.3",
           "requirement": "Merchant-scoped spending authorization and no accidental cross-merchant attribution/spending",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_12_QUALIFICATION.json",
-          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
+          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.12.4",
           "requirement": "Qualify read/watch/financial isolation across roles",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_12_QUALIFICATION.json",
-          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
+          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153",
+          "qualification_result": "PASS"
         },
         {
           "id": "SDK8.12.5",
           "requirement": "Reusable infrastructure only, no hosted/regulatory/marketplace platform",
-          "status": "PASS",
+          "status": "ACCEPTED",
           "evidence": "SDK8_12_QUALIFICATION.json",
-          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
+          "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153",
+          "qualification_result": "PASS"
         }
       ],
       "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
@@ -514,14 +575,24 @@
           "requirement": "Separate read monitoring, issuance, financial mutation, administration and signing capabilities",
           "status": "ACCEPTED",
           "evidence": "SDK8_13_QUALIFICATION.json",
-          "commit": "0de68ae7131661df755c68abd1302caaf0d996a9"
+          "commit": "0de68ae7131661df755c68abd1302caaf0d996a9",
+          "supplemental_evidence": [
+            "SDK8_15_ACCESS_QUALIFICATION.json",
+            "SDK8_15_PUBLIC_PREVIEW_LIVE.json"
+          ],
+          "correction_commit": "c90636c211afb72c46f2274e1486503c66a4235e"
         },
         {
           "id": "SDK8.13.3",
           "requirement": "Online monitoring needs no private spending keys",
           "status": "ACCEPTED",
           "evidence": "SDK8_13_QUALIFICATION.json",
-          "commit": "0de68ae7131661df755c68abd1302caaf0d996a9"
+          "commit": "0de68ae7131661df755c68abd1302caaf0d996a9",
+          "supplemental_evidence": [
+            "SDK8_15_ACCESS_QUALIFICATION.json",
+            "SDK8_15_PUBLIC_PREVIEW_LIVE.json"
+          ],
+          "correction_commit": "c90636c211afb72c46f2274e1486503c66a4235e"
         },
         {
           "id": "SDK8.13.4",
@@ -586,49 +657,56 @@
       "id": "SDK8.15",
       "title": "Integrated qualification",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.15.1",
           "requirement": "Owned pinned regtest synthetic Standard/MercaWeave merchant receipts, invoices/ownership/idempotency and exact partial/excess/late/expired accounting",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_15_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_15_QUALIFICATION.json",
+          "commit": "c90636c211afb72c46f2274e1486503c66a4235e"
         },
         {
           "id": "SDK8.15.2",
           "requirement": "Configurable thresholds, surviving-receipt-block depth loss/reorg/conflict/duplicates and settlement/reversal evidence",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_15_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_15_QUALIFICATION.json",
+          "commit": "c90636c211afb72c46f2274e1486503c66a4235e"
         },
         {
           "id": "SDK8.15.3",
           "requirement": "Durable event/replay and actual authenticated webhook delivery",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_15_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_15_QUALIFICATION.json",
+          "commit": "c90636c211afb72c46f2274e1486503c66a4235e"
         },
         {
           "id": "SDK8.15.4",
           "requirement": "Actual full/partial refunds/concurrent exclusion, payouts/treasury/consolidation financial evidence",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_15_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_15_QUALIFICATION.json",
+          "commit": "c90636c211afb72c46f2274e1486503c66a4235e"
         },
         {
           "id": "SDK8.15.5",
           "requirement": "Multi-merchant isolation/watch monitoring/process interruption/restart and backup-dependent workflows",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_15_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_15_QUALIFICATION.json",
+          "commit": "c90636c211afb72c46f2274e1486503c66a4235e"
         },
         {
           "id": "SDK8.15.6",
           "requirement": "Full accumulated source/freshwheel, relevant generated properties, dependency/package integrity",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_15_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_15_QUALIFICATION.json",
+          "commit": "c90636c211afb72c46f2274e1486503c66a4235e"
         },
         {
           "id": "SDK8.15.7",
           "requirement": "Historical/frozen/prior implementation/Core integrity with valid input-hash evidence reuse",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_15_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_15_QUALIFICATION.json",
+          "commit": "c90636c211afb72c46f2274e1486503c66a4235e"
         }
       ]
     },
@@ -636,38 +714,43 @@
       "id": "SDK8.16",
       "title": "Final audit and acceptance",
       "weight": 2,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.16.1",
           "requirement": "All16 acceptance records/traceability/evidence/current implementation snapshots/dependency/package/document inventories",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_16_QUALIFICATION.json"
         },
         {
           "id": "SDK8.16.2",
           "requirement": "Core source/binaries unchanged and no unresolved SDK8HIGH/CRITICAL",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_16_QUALIFICATION.json"
         },
         {
           "id": "SDK8.16.3",
           "requirement": "Preserve inherited maintenance/release/platform/production restrictions",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_16_QUALIFICATION.json"
         },
         {
           "id": "SDK8.16.4",
           "requirement": "Final report/receipt/commit/push/clean authoritative synchronization and exact accepted100%/overall76%",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_16_QUALIFICATION.json"
         },
         {
           "id": "SDK8.16.5",
           "requirement": "Stop for owner acceptance, no SDK9",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_16_QUALIFICATION.json"
         }
       ]
     }
   ],
-  "accepted_sdk8_percent": 92,
-  "overall_sdk_percent": 75.68,
+  "accepted_sdk8_percent": 98,
+  "overall_sdk_percent": 75.92,
   "formula": "72 + (0.04 * accepted SDK8 percentage)",
   "no_sdk9": true
 }

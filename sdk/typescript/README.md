@@ -20,13 +20,14 @@ TypeScript7.1.2 and pinned build-only Node declarations. Run the controlled loca
 build with the qualified Node runtime and `npm run build`. ESM and CommonJS are
 consumed independently through the package exports. Declaration information is
 shipped with each format. No third-party runtime package is required at this
-foundation stage. Native crypto and SQLite provider qualification remain open;
-no application should infer their availability from importing this package.
+foundation stage. Native cryptography is loaded only through an explicit trusted-path call to
+`NativeLibrary.load`; SQLite journals open explicitly. These foundations do not
+provide independent wallet or financial service qualification by themselves.
 
 Imports perform no network, financial, wallet or native loading operation.
 Public representation types are not financial authorization, custody evidence or
-readiness proof. Do not publish this private development package. Production,
-additional-platform, native and financial integration qualification remain open.
+readiness proof. Do not publish this private development package. Production and additional-platform qualification remain open. Independent
+wallets and financial service parity require their later acceptance gates.
 
 MercaWeave functionality will be exposed only after its implementation gates pass.
 Its applicable use is eligible shared authorization under approved custody;
@@ -53,3 +54,21 @@ package is required. Database opening is explicit and does not occur on import.
 Existing untrusted databases and direct live database interchange are outside
 this qualification. Preserve signed bytes and unresolved claims; an unavailable
 balance or absent mempool transaction never authorizes a replacement payment.
+
+Native operations use the existing libmercatura ABI65536 through a Node-API8
+addon. Build only the adapter with `npm run build:native`, an explicit GCC/C++20
+compiler executable, approved Node headers and `MCA_NATIVE_PREFIX` pointing to
+the qualified libmercatura installation. Set `CXX=/usr/bin/g++` on the qualified
+Linux baseline. There is no runtime compiler, Python dependency or automatic
+native-library search/download. The package contains the qualified Linux adapter;
+applications explicitly provide its absolute path and the trusted library path.
+See `docs/implementation/sdk9/SDK9_NATIVE_INTEGRATION.md` in the repository for
+provenance, optional digest checks, resource ownership and qualified limits.
+
+Call `.close()` on every native seed, key, wallet key and library. Cryptographic
+work is asynchronous; close prevents new operations while accepted work retains
+its native inputs until completion. Abort rejects the local operation and cancels
+queued work; an already-running native operation drains safely. No notification
+or cryptographic result alone authorizes a transaction. Plaintext secret or
+portable-recovery export requires explicit consent; callers must protect and
+clear exported managed buffers. Wallet encryption keys have no byte-export API.

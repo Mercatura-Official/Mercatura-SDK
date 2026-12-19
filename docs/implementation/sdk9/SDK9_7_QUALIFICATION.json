@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK9.7",
+  "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "source_unique_native_cases": 20,
+  "source_native_executions": 40,
+  "installed_unique_native_cases": 20,
+  "installed_native_executions": 80,
+  "isolated_import_and_declaration_checks": 8,
+  "native_sanitizer": {
+    "clean_scope": "Node22.24.0/Linuxx86-64;20cases;AddressSanitizer+UndefinedBehaviorSanitizer+LeakSanitizer",
+    "suppressed_diagnostics": false,
+    "node24_invocation": "FAILED_UNCHANGED_RUNTIME_BASELINE_24_BYTES_OPENSSL_PER_PROCESS",
+    "node24_component_cases_passed": 20,
+    "node24_extra_failed_framework_file_cases": 1,
+    "node24_total_framework_cases": 21,
+    "unmodified_runtime_controls": 2,
+    "qualification_claim": "No Node24 zero-leak sanitizer success claimed. Identical Node-API8 adapter independently sanitizer-qualified on Node22."
+  },
+  "package": {
+    "files": 103,
+    "archive_sha256": "78b0fde03d3e208db1adce80080f29bc11aa1256a43feb721451bb8661302777",
+    "qualification": "SDK9_7_PACKAGE_QUALIFICATION.json",
+    "unchanged_prior_qualified_files": 91,
+    "reuse": "SDK9.6 exact unchanged source/compiledmodulehashes and live financial evidence remain valid. No old financial/mining/capacity/native-crypto qualification repeated.",
+    "metadata_refresh": "Only trailing blank line in NODE_API_LICENSE.txt removed; all other102files byteidentical, including native adapter. Source adapter whitespace cleanup rebuilt byteidentically; runtime qualification reused.",
+    "original_runtime_qualified_archive_sha256": "45455ab36b337a243c56f5095920cd03afedf1e0bc7bd5677c6c18d08b7d95de"
+  },
+  "native_abi": 65536,
+  "native_capabilities": 1023,
+  "native_export_count": 48,
+  "unchanged_native_artifact_count": 11,
+  "adapter_release_sha256": "02ee6c94a15a111a50e1f5738d7b3ca6dd1029e67c8885dd9871e8195d8cb5e8",
+  "adapter_sanitized_sha256": "265c55f858a9524a224b53c1c844b289ca56fee3ceb41f2ed8b21c993541239d",
+  "adapter_build": {
+    "schema_version": 1,
+    "node": "v24.24.0",
+    "napi": 8,
+    "compiler": "/usr/bin/g++",
+    "arguments": [
+      "-std=c++20",
+      "-fPIC",
+      "-shared",
+      "-fvisibility=hidden",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-O2",
+      "<approvedNodeheaders>",
+      "<approvedNodeheaders>",
+      "<adapter-source>",
+      "-ldl",
+      "-o",
+      "<adapter-output>"
+    ],
+    "addon": "sdk/typescript/dist/native/mercatura.node",
+    "addon_sha256": "02ee6c94a15a111a50e1f5738d7b3ca6dd1029e67c8885dd9871e8195d8cb5e8",
+    "source_sha256": "0a79923b04365dbae0c9db2b0c0f68cad1fb77807518d0ae435d9d7bb49169e4",
+    "header_sha256": "8a3a8561a8ca3288279d343ac4aef0668ccb2e81ac4a246a231fff18f74f5137",
+    "library_sha256": "d1a9045178cb86fc408885e88a63addbbe0740e336d826f18cca7c5564f413e2",
+    "cryptographic_library_rebuilt": false,
+    "sanitizers": false
+  },
+  "adapter_reproducible_same_baseline": true,
+  "interop": {
+    "status": "PASS",
+    "runs": [
+      {
+        "file": ".qualification/sdk9/native/interop-node/node-22.24.0-cjs.json",
+        "sha256": "de869738eecb70cffa9e05e20c2ce70ed5993a21d563872dd842120de1ba3333",
+        "verified_signatures": 3
+      },
+      {
+        "file": ".qualification/sdk9/native/interop-node/node-22.24.0-esm.json",
+        "sha256": "b359df6d47eca4d20d0a6d90f11c1e9d837c6c6815ae8bc456590032c1071ece",
+        "verified_signatures": 3
+      },
+      {
+        "file": ".qualification/sdk9/native/interop-node/node-22.24.0-sanitized.json",
+        "sha256": "7f468d00a227497c8043b8ca84e34ac9a16ce4b2a167bc3fdefa2b6ac83da1ce",
+        "verified_signatures": 3
+      },
+      {
+        "file": ".qualification/sdk9/native/interop-node/node-24.24.0-cjs.json",
+        "sha256": "7c992a937cc898e5ec1d5c4f0ccbadef6e82eb70267a6222a8fabec886beacea",
+        "verified_signatures": 3
+      },
+      {
+        "file": ".qualification/sdk9/native/interop-node/node-24.24.0-esm.json",
+        "sha256": "996bf7a38b915d4be614c14e8b734959318752484e5570ab7ed042878e68cf86",
+        "verified_signatures": 3
+      },
+      {
+        "file": ".qualification/sdk9/native/interop-node/node-24.24.0-sanitized.json",
+        "sha256": "5f5f265a207614fc978e32c916aed8e922ce7517e4e7966605090d00957ccf41",
+        "verified_signatures": 3
+      }
+    ],
+    "python_is_qualification_oracle_only": true
+  },
+  "passed_gates": [
+    "20nativecases onbothsupportedNodeversions",
+    "80isolatedinstalled ESM/CJSnativeexecutions;PATH excludesPython",
+    "8isolatedimport/declarationchecksincludingopaqueprivateconstructors",
+    "18NodesignaturescrossverifiedbyPython/18Pythonfixtureverificationexecutions",
+    "2portableformats;deterministickeys;grouprecordMAC",
+    "Shutdown/close/cancellation/nativeasyncinputlifetime",
+    "Queue/aggregateinput/chunk/random/HKDF/metadataresourcebounds",
+    "Node22ASan/UBSan/LSan20casesnoerrors/nosuppressions",
+    "Byte-identical repeatedadapterbuild",
+    "Existing11nativeartifacts/48CABIexportsunchanged",
+    "110frozen/3840historicalevidenceinputs/Core/snapshotsintegrityPASS"
+  ],
+  "financial_operations_performed": 0,
+  "new_mined_blocks": 0,
+  "python_application_runtime_required": false,
+  "new_external_npm_runtime_dependencies": [],
+  "dependency_licenses": {
+    "Node_API_headers": "MIT;NODE_API_LICENSE.txt",
+    "adapter": "MIT",
+    "unchanged_native_crypto": "Existing SDK7 11-artifact license/provenance inventory",
+    "system_Cpp_runtime": "Existing qualified OS toolchain runtime with runtime-library exceptions; no system runtime redistributed"
+  },
+  "source_sha256": {
+    "sdk/typescript/native/addon.cc": "0a79923b04365dbae0c9db2b0c0f68cad1fb77807518d0ae435d9d7bb49169e4",
+    "sdk/typescript/src/native.ts": "2ae2688112f44274866041944594fe80d0464c4c4aebbcf73ff1fdc5f894c0dd",
+    "sdk/typescript/tests/native.test.mjs": "02a72819ba48f0c12cf9b14633572ed85ec7cdc4986d7d7f45ed5568e5859af9",
+    "sdk/typescript/scripts/build-native.mjs": "642cb90e88c6102ab8ab740b97c3dbf49b539cacde94ada1cb036fde4b2a215d",
+    "scripts/sdk9_native_interop.py": "5b1b7965ea291fdea40849b927e28d8f9b5995e4eb12941a83323c6d18494dd0",
+    "scripts/sdk9_native_package_qualify.mjs": "d69c081b28cf8b09f300a62e172886207cbfad2d355827beaea5c419c2e9c5cc"
+  },
+  "evidence_sha256": {
+    ".qualification/sdk9/native/build-final.txt": "218bcf7dc73459fb15e57da97c50eaabc35989ae6b82ca89909bca2eb4f89b03",
+    ".qualification/sdk9/native/interop-prepare.txt": "91ab410136a6474aeac461c84079f1ffee7c08bbc56fa6875613027ef91e1277",
+    ".qualification/sdk9/native/focused-001.txt": "9625c5e12c2d339363e61153cc8dd7c38abf6f03ab216fa738bcbb061574eaea",
+    ".qualification/sdk9/native/package-qualify-001.txt": "42ad013931f6ff45e65af216e26c9638e19a6917e1c2148577a3b54275bcc52b",
+    ".qualification/sdk9/native/build-sanitized.txt": "218bcf7dc73459fb15e57da97c50eaabc35989ae6b82ca89909bca2eb4f89b03",
+    ".qualification/sdk9/native/build-sanitized-002.txt": "218bcf7dc73459fb15e57da97c50eaabc35989ae6b82ca89909bca2eb4f89b03",
+    ".qualification/sdk9/native/sanitizer-node22-final.txt": "49c5542681f6ecc7998953c59d62224f140543397222db545f7c9b3977dc2ee5",
+    ".qualification/sdk9/native/source-node22-final3.txt": "5329e0a456a94d94b81f5872a778b03bd4564928d1a7da3e5628097e0bd7034b",
+    ".qualification/sdk9/native/source-node24-final.txt": "037d4e5d3784f01f2b01c2bc2b94f07c613b291bd6f4fca03b7f0970519acb21",
+    ".qualification/sdk9/native/source-node24-final3.txt": "18885fa843b0d55f4db761a9cf9751847c0ce26b376a4f7d5eb159c53e36cafb",
+    ".qualification/sdk9/native/build-006.txt": "218bcf7dc73459fb15e57da97c50eaabc35989ae6b82ca89909bca2eb4f89b03",
+    ".qualification/sdk9/native/source-node24-001.txt": "b5abb76b4898127df954bf71de383b674824625cf8fd79d33931718ef6c795d9",
+    ".qualification/sdk9/native/interop-final.txt": "302189d07c1b0b33a832e3b9d0ca685ff802ddfc8e24f931aee75179a53eec44",
+    ".qualification/sdk9/native/repro-build.txt": "218bcf7dc73459fb15e57da97c50eaabc35989ae6b82ca89909bca2eb4f89b03",
+    ".qualification/sdk9/native/node24-sanitizer-baseline-crypto.txt": "b233b90838b9df89ebfd5399577794fc9a24fa16849535d52b317afeb47bfc99",
+    ".qualification/sdk9/native/adapter-runtime-libraries.txt": "02af2001b252d37b0ef549828ee46c3627670ac401d56890cf73926141f8b5d7",
+    ".qualification/sdk9/native/build-007.txt": "218bcf7dc73459fb15e57da97c50eaabc35989ae6b82ca89909bca2eb4f89b03",
+    ".qualification/sdk9/native/ts-build-005.txt": "47c3e65049e73bd8bdab4e6687b13bbb458105c77130ed98016ff05e79d3a380",
+    ".qualification/sdk9/native/ts-build-006.txt": "47c3e65049e73bd8bdab4e6687b13bbb458105c77130ed98016ff05e79d3a380",
+    ".qualification/sdk9/native/node24-sanitizer-baseline-empty.txt": "bdb66f6608400c7f8053147431cf07bb51fa29013bd108a3d972db8ce67484be",
+    ".qualification/sdk9/native/ts-build-final.txt": "47c3e65049e73bd8bdab4e6687b13bbb458105c77130ed98016ff05e79d3a380",
+    ".qualification/sdk9/native/sanitizer-node-22.24.0-002.txt": "f070ebf692293758ffb05382347acb657276b3a6c1220a337ca05fd7ca022066",
+    ".qualification/sdk9/native/sanitizer-node-24.24.0-002.txt": "3ce1f6175171e2a814c8c72df56cb86f654f9aca240692c4479155864fe6108a",
+    ".qualification/sdk9/native/ts-build-004.txt": "47c3e65049e73bd8bdab4e6687b13bbb458105c77130ed98016ff05e79d3a380",
+    ".qualification/sdk9/native/adapter-exports.txt": "017bb32811d974997cc9e9c1ba6f20617bdad8e706078cd7ebe4a6c33da7972e",
+    ".qualification/sdk9/native/sanitizer-node-22.24.0-001.txt": "b4633e56a5c7345ac6b10daff11f43ed6a277d1e3003c6728ddff23185531f44",
+    ".qualification/sdk9/native/source-node22-final2.txt": "25bb7b602b0bd40555351eb05c8b54a5217879b76ec777145c95488aa52a421b",
+    ".qualification/sdk9/native/source-node24-002.txt": "16525531355885477cf8729252d87151a0d480b06dfd0854487bdc7ecb2a1370",
+    ".qualification/sdk9/native/integrity-final.txt": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+    ".qualification/sdk9/native/package-qualify-final.txt": "542909c7fbbe2de152fb1f731a8fba965174a79f2260801045c4e46204e5c1f8",
+    ".qualification/sdk9/native/source-node24-final2.txt": "cda8209dbdc1e8d4e08fe0667b00f55586ee4aabe1c13ab5efcf71c71f05c743",
+    ".qualification/sdk9/native/source-node22-final.txt": "6250d99a5962821a73844382780b09322184c8b8c878402e55839b1db400601e",
+    ".qualification/sdk9/native/build-005.txt": "218bcf7dc73459fb15e57da97c50eaabc35989ae6b82ca89909bca2eb4f89b03"
+  },
+  "findings": [
+    {
+      "id": "SDK9-NATIVE-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "finding": "Forced Worker termination could abort the new adapter when JavaScript was already disallowed",
+      "correction": "No C++ exception crosses async completion; cleanup remains safe with JavaScript disabled",
+      "evidence": "Source, isolatedinstalled andNode22ASan/UBSan/LSanWorkerterminationcases pass"
+    },
+    {
+      "id": "SDK9-NATIVE-002",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "finding": "Forced termination stranded19Node-APIpromise-deferred allocations/152bytes",
+      "correction": "TypeScript owns promises; C++ owns explicitly deletable callback references and drains jobs via async cleanup hook",
+      "evidence": "Node22full20caseLSanrun clean; native globalresources/environmentsreturntobaseline"
+    },
+    {
+      "id": "SDK9-NATIVE-003",
+      "severity": "LOW",
+      "status": "OPEN_RUNTIME_RESTRICTION",
+      "finding": "Unmodified Node24.24.0 OpenSSL compression-context process-exit allocation of24bytes",
+      "disposition": "Documented restrictedNode24zero-leakqualification; identicaldiagnosticwithSDKabsent; no suppression/runtimechange",
+      "evidence": [
+        "node24-sanitizer-baseline-empty.txt",
+        "node24-sanitizer-baseline-crypto.txt",
+        "sanitizer-node-24.24.0-002.txt"
+      ]
+    }
+  ],
+  "failed_attempts": [
+    "Initial build invocation inherited CXX=ccache g++ as a non-executable string; explicit qualified executable used",
+    "Initial strict declaration used ES2024 ArrayBuffer.detached under ES2022 target; native detachment validation retained",
+    "First native run found actual shutdown abort plus HKDF reference provider behavior, missing legacy fixture path and native two-KDF contention. Each investigated and corrected without changing native library limits.",
+    "Initial LSAN found152bytes of strandedpromise-deferredallocations; corrected callback ownership; original logpreserved",
+    "Node24LSANand2untouchedruntimecontrolsremainfailedwithdocumented24bytebaseline"
+  ],
+  "restrictions": [
+    "Linuxx86-64/GCC11.4/glibc2.35 only",
+    "No unrestricted production/cross-platform qualification",
+    "Native primitive interoperability does not establish independentwallet/exchange/merchant parity",
+    "Native Argon2process-wide2KDF/64MiBeach limits remain authoritative; contention can return9008",
+    "Node24zero-leakqualificationrestrictedbySDK9-NATIVE-003",
+    "No direct live database interchange claim"
+  ],
+  "unresolved_high_or_critical": []
+}

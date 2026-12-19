@@ -38,3 +38,5 @@ export type {FinancialOptions,FundingOptions} from './transactions.js';
 export {SubmissionJournal,JournalStoragePolicy} from './submission-journal.js';
 export type {JournalPolicyOptions,JournalEvidence} from './submission-journal.js';
 export {WalletReadiness} from './wallet-readiness.js';
+export {NativeLibrary,MasterSeed,SecretKey,PublicKey,WalletKey} from './native.js';
+export type {NativeLoadOptions,NativeOperationOptions,NativeLockOptions,NativeExportOptions,NativeInfo,NativeWalletProfile,NativeKeyPair,PortableImport} from './native.js';

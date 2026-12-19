@@ -28,3 +28,6 @@ secrets/
 /.regtest/
 
 /.qualification/
+
+# Local Node-API build outputs; qualified package artifacts remain persistent.
+*.node

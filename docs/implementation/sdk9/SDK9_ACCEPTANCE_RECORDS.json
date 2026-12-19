@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "owner_authorization": "CombinedSDK9\u2013SDK10directive; SDK8accepted; automaticSDK10afterSDK9; stopafterSDK10/noSDK11",
-  "sdk9_accepted_percent": 20,
+  "sdk9_accepted_percent": 26,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 77.2,
+  "overall_sdk_percent": 77.56,
   "subphases": [
     {
       "id": "SDK9.1",
@@ -49,15 +49,15 @@
       "id": "SDK9.6",
       "title": "Blockchain and transaction interfaces",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "3e7af66713c73b4334bccf93d929a518ea6eef97",
       "qualification": "SDK9_6_QUALIFICATION.json"
     },
     {
       "id": "SDK9.7",
       "title": "Native Node-API binding",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "commit": null,
       "qualification": "SDK9_7_QUALIFICATION.json"
     },

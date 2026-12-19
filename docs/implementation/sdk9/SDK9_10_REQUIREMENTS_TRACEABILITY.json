@@ -1177,10 +1177,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.NativeLibrary",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_7_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "NativeCABIprimitivesindependentlyqualified; asynchronousTSoperations, explicitclose, capabilitychecks, noindependentwalletfinancialclaim; Node24runtimeLSANrestrictionSDK9-NATIVE-003",
       "authoritative_requirement_ids": [
         "NATIVE-001",
         "NATIVE-002"
@@ -1234,10 +1234,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletKey",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_7_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "NativeCABIprimitivesindependentlyqualified; asynchronousTSoperations, explicitclose, capabilitychecks, noindependentwalletfinancialclaim; Node24runtimeLSANrestrictionSDK9-NATIVE-003",
       "authoritative_requirement_ids": [
         "NATIVE-001",
         "NATIVE-002"
@@ -1291,10 +1291,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MasterSeed",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_7_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "NativeCABIprimitivesindependentlyqualified; asynchronousTSoperations, explicitclose, capabilitychecks, noindependentwalletfinancialclaim; Node24runtimeLSANrestrictionSDK9-NATIVE-003",
       "authoritative_requirement_ids": [
         "NATIVE-001",
         "NATIVE-002"
@@ -1324,10 +1324,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.SecretKey",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_7_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "NativeCABIprimitivesindependentlyqualified; asynchronousTSoperations, explicitclose, capabilitychecks, noindependentwalletfinancialclaim; Node24runtimeLSANrestrictionSDK9-NATIVE-003",
       "authoritative_requirement_ids": [
         "NATIVE-001",
         "NATIVE-002"
@@ -1381,10 +1381,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.PublicKey",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_7_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "NativeCABIprimitivesindependentlyqualified; asynchronousTSoperations, explicitclose, capabilitychecks, noindependentwalletfinancialclaim; Node24runtimeLSANrestrictionSDK9-NATIVE-003",
       "authoritative_requirement_ids": [
         "NATIVE-001",
         "NATIVE-002"

@@ -132,6 +132,7 @@ class ExchangeStore(Protocol):
     def page(self,kind,instance,alias=None,*,after=None,limit=None):...
     def financial_operation(self,instance,operation):...
     def financial_hold_exists(self,instance,alias):...
+    def confirm_withdrawal_observation(self,instance,claim,state):...
     def settlement(self,instance,alias,txid,vout):...
     def begin_source_reconciliation(self,instance,alias):...
     def advance_source_reconciliation(self,instance,alias,maximum_rows,contribution):...
@@ -1643,6 +1644,23 @@ class SQLiteExchangeStore:
             if current=='CONFIRMED':db.execute('UPDATE ex_withdrawals SET reserved_units=0 WHERE instance=? AND operation=?',(instance,claim.operation_id))
             self._sync_batch_members(db,instance,claim.operation_id,current)
             return self._withdrawal_row(db,instance,claim.operation_id)
+
+    def confirm_withdrawal_observation(self,instance,claim,state):
+        """Refresh an unchanged state only after the engine verifies its original.
+
+        Accounting epochs can hold a previously confirmed/submitted transaction
+        without changing its withdrawal state. Keep bytes, claims, reservations
+        and transition history intact while recording that fresh verification.
+        """
+        if state not in ('SUBMITTED','CONFIRMED'):raise ValidationError(4005)
+        with self._atomic() as db:
+            row=self._withdrawal_row(db,instance,claim.operation_id)
+            self._withdrawal_owner(row,claim,(state,))
+            if row['submission'] is None or row['txid'] is None or row['raw'] is None:raise FinancialSafetyError(8008)
+            self._release_financial_epoch(db,instance,claim.operation_id)
+            for (operation,) in db.execute('SELECT operation FROM ex_batch_members WHERE instance=? AND batch=?',(instance,claim.operation_id)).fetchall():
+                self._release_financial_epoch(db,instance,operation)
+            return row
 
     def hold_withdrawal(self,instance,claim):
         with self._atomic() as db:

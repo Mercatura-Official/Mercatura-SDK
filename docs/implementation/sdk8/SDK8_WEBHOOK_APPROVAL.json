@@ -19,6 +19,7 @@
   "configuration": "Retry configuration only within qualified safety/resource limits",
   "required_documentation": "Exact authentication format and cross-language reference vectors for future TypeScript/Go",
   "implementation_status": "IMPLEMENTED",
-  "qualification_status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-  "qualification": "SDK8_8_QUALIFICATION.json"
+  "qualification_status": "QUALIFIED_SYNCHRONIZED",
+  "qualification": "SDK8_8_QUALIFICATION.json",
+  "commit": "c7418fc0abe5c7475722ca2cb430b2a2d93b5104"
 }

@@ -279,76 +279,87 @@
       "id": "SDK8.8",
       "title": "Notifications, events and webhooks",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.8.1",
           "requirement": "Reuse durable sequences, stable event identities, independent consumers and bounded acknowledge/replay",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_8_QUALIFICATION.json"
         },
         {
           "id": "SDK8.8.2",
           "requirement": "Invoice/payment/partial/received/excess/expiry/late/settlement/loss/refund/reconciliation event coverage",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_8_QUALIFICATION.json"
         },
         {
           "id": "SDK8.8.3",
           "requirement": "Local callbacks, durable polling and authenticated outbound webhook integration",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_8_QUALIFICATION.json"
         },
         {
           "id": "SDK8.8.4",
           "requirement": "Versioned canonical HMAC-SHA3-384 exact payload/identity/timestamp envelope and replay protection with dedicated secret",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_8_QUALIFICATION.json"
         },
         {
           "id": "SDK8.8.5",
           "requirement": "Trusted administrator HTTPS destination policy, validated TLS, no redirects and bounded responses/timeouts/retries",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_8_QUALIFICATION.json"
         },
         {
           "id": "SDK8.8.6",
           "requirement": "Persist delivery outcomes/restart replay and duplicate handling, separate financial authorization, no secrets or exactly-once claim",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_8_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "c7418fc0abe5c7475722ca2cb430b2a2d93b5104"
     },
     {
       "id": "SDK8.9",
       "title": "Refund management",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.9.1",
           "requirement": "Full and partial previews with exact refundable balances and explicit established destinations",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_9_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_9_COMMIT"
         },
         {
           "id": "SDK8.9.2",
           "requirement": "Reuse qualified construction/signing/submission and exact fee limits",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_9_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_9_COMMIT"
         },
         {
           "id": "SDK8.9.3",
           "requirement": "Durable identities/original-payment linkage and concurrent refund exclusion",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_9_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_9_COMMIT"
         },
         {
           "id": "SDK8.9.4",
           "requirement": "Multiple partial authorization cannot exceed remaining refundable balance",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_9_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_9_COMMIT"
         },
         {
           "id": "SDK8.9.5",
           "requirement": "Preserve uncertain signed originals/reservations and reconcile without recreation or input-address destination inference",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_9_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_9_COMMIT"
         }
       ]
     },

@@ -1,0 +1,88 @@
+{
+  "concurrent_authorizations_excluded": 1,
+  "core_version": "1.0.4",
+  "events": {
+    "REFUND_AUTHORIZED": 3,
+    "REFUND_CONFIRMED": 3,
+    "REFUND_SUBMITTED": 3
+  },
+  "explicit_destinations": [
+    "STANDARD_PQ",
+    "MERCAWEAVE"
+  ],
+  "final_height": 122,
+  "finality_guaranteed": false,
+  "fixture": ".qualification/sdk8/fixtures/merchant-main/finance",
+  "full_refunds": 1,
+  "mature_chain_regenerated": false,
+  "merchant_settlement_confirmations": 6,
+  "mined_blocks": 3,
+  "new_native_build": false,
+  "node_and_database_restart": true,
+  "node_state_after_context": "STOPPED",
+  "original_invoice_units": [
+    "10000",
+    "12500"
+  ],
+  "original_only_reconciliation": true,
+  "original_signed_bytes_and_input_reservations_preserved": true,
+  "over_refund_rejected": true,
+  "partial_refunds": 2,
+  "refund_confirmed_minimum": 1,
+  "refunded_base_units": "22500",
+  "refunds": 3,
+  "remaining_finance_base_units": "17482",
+  "schema_version": 1,
+  "seconds": 39.948,
+  "source_receipt_ownership_unchanged": true,
+  "status": "PASS",
+  "subphase": "SDK8.9",
+  "synthetic_regtest": true,
+  "totals": [
+    {
+      "current_confirmed_base_units": "10000",
+      "known_confirmed_base_units": "10000",
+      "known_observed_base_units": "10000",
+      "recorded_tip": "29a44de170d383af4653f39a34c96a89bbe32649c6f3120c965ea67f06ae0ce4",
+      "refunded_base_units": "10000",
+      "requested_base_units": "10000",
+      "sdk_accounted_base_units": "10000",
+      "settled_base_units": "10000",
+      "source_current": true,
+      "unknown_receipts": 0
+    },
+    {
+      "current_confirmed_base_units": "12500",
+      "known_confirmed_base_units": "12500",
+      "known_observed_base_units": "12500",
+      "recorded_tip": "29a44de170d383af4653f39a34c96a89bbe32649c6f3120c965ea67f06ae0ce4",
+      "refunded_base_units": "12500",
+      "requested_base_units": "12500",
+      "sdk_accounted_base_units": "12500",
+      "settled_base_units": "12500",
+      "source_current": true,
+      "unknown_receipts": 0
+    }
+  ],
+  "transactions": [
+    {
+      "fee_base_units": "6",
+      "refund_id": "live-partial-one",
+      "signed_sha256": "1957d1df937377bbb3a1d8e0f8af5465eb8444dd175a2b85455fdeb16ea6dbae",
+      "txid": "8c2c378a2290f44c0caa10b2a34f0dcd7f8680ca59fdf9c33d7f2916c02d26cd"
+    },
+    {
+      "fee_base_units": "6",
+      "refund_id": "live-partial-two-a",
+      "signed_sha256": "6bfe79b5d9a538470948f385a8a558df525f173f31771ecdc4590910d53ff804",
+      "txid": "f863817d498f7e64b5a2939988cc140f4f32069f124f74b3313c7bbabc3bad5d"
+    },
+    {
+      "fee_base_units": "6",
+      "refund_id": "live-full",
+      "signed_sha256": "7c3e267b0251923f125aa840596ceccbc4067ca75a769169764b3435da983791",
+      "txid": "0cf7e945792318ff095d229493e875cabcdb81bddabf9c5aa49bc25f53c4287a"
+    }
+  ],
+  "uncertain_send_attempts": 1
+}

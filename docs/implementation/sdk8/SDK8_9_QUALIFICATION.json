@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.9",
+  "status": "PASS_PENDING_COMMIT_AND_SYNCHRONIZATION",
+  "qualification_scope": "FOCUSED affected merchant/refund/withdrawal/settlement/storage gates; full accumulated mandatory SDK8.15",
+  "source_tests": 48,
+  "installed_tests": 48,
+  "counts": "35 unchanged affected cases from47case base +13current refund cases; base12 refund results superseded, never added twice",
+  "source_logs": [
+    ".qualification/sdk8/refunds/source-final.txt",
+    ".qualification/sdk8/refunds/source-admission-final.txt"
+  ],
+  "wheel_base": "SDK8_9_BASE_WHEEL_QUALIFICATION.json",
+  "wheel_current": "SDK8_9_WHEEL_QUALIFICATION.json",
+  "wheel_inventory": 114,
+  "unchanged_wheel_entries": 112,
+  "changed_entries": [
+    "mercatura/merchant/refunds.py",
+    "mercatura_sdk-1.0.0.dev0.dist-info/RECORD"
+  ],
+  "retained_wheel": "/home/gwestcot/projects/Mercatura-SDK/.qualification/sdk8/refunds/tmp/sdk5-package-logs-7lok6vyv/mercatura_sdk-1.0.0.dev0-py3-none-any.whl",
+  "retained_wheel_sha256": "ce523a9dde673b75d53143cc32db70df82bd78551d4a3154cfac7d057ff58833",
+  "live": "SDK8_9_LIVE_QUALIFICATION.json",
+  "actual_same_state_recovery": "SDK8_9_WITHDRAWAL_001_LIVE.json",
+  "results": [
+    "Existing SDK4 withdrawal/accounting/claim/reservation/construction/fee/signing/submission machinery reused; no wallet/backend/algorithm/dependency/Core change",
+    "Exact shared invoice principal budget; independent controllers concurrent test; per-controller nonblocking one-active authorization admission; explicit Std/MW destinations and immutable idempotency",
+    "Full and multiple partial refunds, original invoice/receipt ownership permanent, no inferred input-address destinations, no webhook authority",
+    "Uncertain original signed bytes and input/principal reservations retained; explicit reconciliation-only claim recovery after actual node/store restart, no financial recreation",
+    "Actual3refunds/22500units and9durable refund events; exact40000 funding minus22500principal minus18fees equals17482remaining;3ordinaryblocks onoriginal mature chain",
+    "Actual epoch defect reproduced onconfirmed original using old same-state behavior, then fresh Core verification and narrow epoch refresh restored accounting with0newtransactions/0blocks; claim/original/state/input guards retained"
+  ],
+  "failed_incomplete_attempts": [
+    "Initial12unit setup used wrong native environment key; all12errors, no test pass claim; correctSDK6_NATIVE_LIBRARY rerun12 had1fixture-readiness failure; source persisted readiness advanced then12PASS",
+    "First live attempt stopped before funds because Core asynchronous group catch-up was pending. Diagnostic recorded actual flags. Bounded public readiness waiting now requires all actual gates; scanning during Core recovery is waited for, never bypassed",
+    "First actual partial refund confirmed. Both concurrent requests then held before reservation; no second refund existed. Actual accounting epoch hold diagnosed from persistent tables. Traced continuation waited180s and failed honestly, no repeat of confirmed first transaction",
+    "New epoch unit initial syntax error, then1invalid-token test setup error; corrected before current47base qualification",
+    "Live subsequent read-only startup saw scanning/signer unavailable while native group catch-up ran; waited actual readiness in final harness. Final financial gate passed using original signed first refund and only unfinished operations"
+  ],
+  "finding": "SDK8-WITHDRAWAL-001 MEDIUM resolved qualified pending synchronization",
+  "api": "SDK8_9_API_CONTRACT.json",
+  "guide": "docs/merchant/REFUNDS.md",
+  "persistent_evidence": ".qualification/sdk8/refunds/ and fixtures/merchant-main/finance/",
+  "core_fixture_height": 122,
+  "node_state": "STOPPED",
+  "production_qualification": "NOT_UNRESTRICTED; inherited restrictions preserved",
+  "sdk9_started": false,
+  "input_sha256": {
+    "sdk/python/src/mercatura/merchant/refunds.py": "7c81f80fc4f8d8b07f25e84ae1474e9b137bb2aa6c817d0170290ae2dc07a0ea",
+    "sdk/python/src/mercatura/exchange/store.py": "f8f5b12d50e13058f5ffa8193bbf49ae44dff3fc6555327d401a8af68dc6d352",
+    "sdk/python/src/mercatura/exchange/withdrawals.py": "c310894cf9bc015b2766d935ced0bea5f0f6fab4a63a5b1fba4accdb80e187ab",
+    "sdk/python/src/mercatura/exchange/merchant_schema.py": "09a088205f53023175fa135cb868df73d9686732c5e61fef22c8ee4040346a47",
+    "sdk/python/tests/test_merchant_refunds.py": "1aafbabf5e0ec52cb8a2305575000faed83bb8a18f6b52a88a966672f588d5ee",
+    "sdk/python/tests/test_exchange_withdrawal_observation.py": "afb6b089d5b097956823f82645ff8f07f246eb4f5c57ec19a3f8ccad9075573f",
+    "scripts/sdk8_refunds_live_qualify.py": "d803182e78c4b43b86cd1b77db7b6bb9db04a9d2fcb439c7c07db47c59987645",
+    "scripts/sdk8_finance_context.py": "dc7e0df9557bf5d0223853772f029e0abb93c9fb259b408697daf2292a042659",
+    "scripts/sdk8_finance_fixture_prepare.py": "9451712bc2b16ea12454ed405b72615832f25e7ea38d9812757c396b523a4e5e"
+  }
+}

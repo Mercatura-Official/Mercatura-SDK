@@ -252,7 +252,7 @@ class WithdrawalService:
         if status not in (TransactionState.MEMPOOL_OBSERVED,TransactionState.CONFIRMED) or tx.rpc.call('getbestblockhash')!=tip:
             self.store.hold_withdrawal(self.instance,claim);return self._view(self.store.withdrawal(self.instance,claim.operation_id))
         target='CONFIRMED' if status==TransactionState.CONFIRMED else 'SUBMITTED'
-        if row['state']==target:return self._view(row)
+        if row['state']==target:return self._view(self.store.confirm_withdrawal_observation(self.instance,claim,target))
         if row['state']=='CONFIRMED':self.store.hold_withdrawal(self.instance,claim);return self._view(self.store.withdrawal(self.instance,claim.operation_id))
         return self._view(self.store.transition_withdrawal(self.instance,claim,(row['state'],),target))
 

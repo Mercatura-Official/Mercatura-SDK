@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.9",
+  "public_import": "mercatura.merchant",
+  "interfaces": {
+    "RefundService": "Merchant-scoped invoice-linked financial facade over the exact existing SDK4 WithdrawalService and AccountingService",
+    "RefundPreview": "Explicit destination/amount, current refundable principal, existing selection/fee size estimate; no authorization or input reservation",
+    "RefundBalance": "Exact integer eligible/reserved/ever-submitted/available units; unknown availability or reconciliation hold fails closed",
+    "Refund": "Permanent refund and invoice identity, immutable destination/amount/fees/approval digest, existing engine operation, durable state/txid/submission evidence",
+    "authorize": "Explicit original intent before engine call; transactional shared invoice budget; same identity recovers exact original, conflicting terms fail",
+    "claim,reserve,construct,fund,sign,validate,broadcast": "Existing SDK4 owner claims, input exclusion, exact mapping/fee checks and explicit financial authorization",
+    "recover_submission,reconcile": "Explicit reconciliation-only recovery after claim loss; exact original bytes and identity; no uncertain recreation/cancellation/resubmission",
+    "cancel": "Explicit owned-claim cancellation only when the underlying engine proves no submission",
+    "get_refund,refunds,balance,totals": "Scoped durable observations; indexed refund pages at most128; refunded means ever observed submitted principal, not finality"
+  },
+  "storage": "Existing m_refunds, m_checkpoints, m_outbox and existing SDK4 financial tables; additive scoped invoice index; no schema/table/backend change",
+  "receipt_policy": "Current invoice-specific merchant eligibility, default6; SDK4 exchange default24 unchanged",
+  "refund_confirmation": "Existing withdrawal CONFIRMED means at least1 active-chain confirmation; separate from merchant settlement and never guaranteed finality",
+  "custody": "Explicit existing RPC_BACKED merchant finance binding with spend capability and matching source identity; original monitor/issue bindings remain unchanged",
+  "webhook_authority": "NONE",
+  "maintenance_and_production_restrictions": "Inherited SDK3-7 and SDK8 baseline restrictions remain"
+}

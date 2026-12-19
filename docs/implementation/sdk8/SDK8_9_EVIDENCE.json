@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.9",
+  "files": {
+    ".qualification/sdk8/refunds/concurrency-diagnostic.json": "acca021e6afcc623c38c671d777a29a5a7a5990d1d6879b6b0c80437cb1ebe46",
+    ".qualification/sdk8/refunds/epoch-live-reproduction.txt": "fb9c61dff0106462287d6ca01805260004ff05ccde8ed5b7b605acf29075b803",
+    ".qualification/sdk8/refunds/epoch-source-initial.txt": "d6989cd8f0e965c4ac257ee5c26b0a8d48161c5a2bc5f6767c228d7cc23aef22",
+    ".qualification/sdk8/refunds/epoch-source.txt": "5bac4ed1f4f4c67e57dae7a3a0300890f772564d00088defba0f971751e10c3b",
+    ".qualification/sdk8/refunds/final-input-integrity.txt": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+    ".qualification/sdk8/refunds/finance-preparation.txt": "b0ff45b1ce254ef9f1c57b4bf7ddeb9522511ce9ca320209f17cad2f557a142f",
+    ".qualification/sdk8/refunds/live-concurrency-traced.txt": "d4c39d249c4c8f4cbf2b9aa7078668018d373c679d35c809d532a149cc92e48b",
+    ".qualification/sdk8/refunds/live-final.txt": "e68a9d3a38bfb941ef09f50605b66ab4bf5a7db2f49796e3a5207f391877689b",
+    ".qualification/sdk8/refunds/live-initial.txt": "80189386f32401b8a4ec1b92850d86140e08289f8d9941866dc08bd756e0f65a",
+    ".qualification/sdk8/refunds/live-readiness-final.txt": "ec13e05470ddc1d1eceabb95b0c3e7633933e648d951dcb3d0c201708179e22d",
+    ".qualification/sdk8/refunds/live-readiness-qualified.txt": "98079bc75616e26521fda2cde7be33362f625f3f61b0b631778283785cc9d459",
+    ".qualification/sdk8/refunds/readiness-diagnostic.json": "fdbeaf149738df8a8137ba0e0a98834dfe7b201cdaae17b4b42587c177e8f4d3",
+    ".qualification/sdk8/refunds/source-admission-final.txt": "1080b2dc44879e1ff48787d43c6e6964f856dc1907c73aa157a0f20e5e0ffcff",
+    ".qualification/sdk8/refunds/source-final.txt": "7be98fa63b5769092c3ea6689382063f8837c5177aeee2d1c61baa50d3a2b7bd",
+    ".qualification/sdk8/refunds/source-focused.txt": "083d5e5e8903ced500f55f7cf17e52b840ab71b51cfb78f21f5e788c78ed9406",
+    ".qualification/sdk8/refunds/source-initial.txt": "12e2d6935dfe092aebd46015e7fd22ce715bec2c193a3c93f947a1f54e0472e4",
+    ".qualification/sdk8/refunds/source-second.txt": "27080fa752b779a8f5c2c4481c8b40ae3b7de6f64ba2cdcdb3776147219707e2",
+    ".qualification/sdk8/refunds/source-third.txt": "e9bfca389bd7351987a060501677450a60d11dbfa6fa16ccf6b1db9c7fb8367c",
+    ".qualification/sdk8/refunds/wheel-admission-final.txt": "a78bde97609f9af5b262d1fbb0dbf1ac4a490dc5553a1c24507abc048e3c598c",
+    ".qualification/sdk8/refunds/wheel-final.txt": "5440c699376606247f7238ddc32b4f414eab6e6ef7cd9d37f07ecd52ce4a70ac",
+    ".qualification/sdk8/refunds/wheel-focused.txt": "4d5fd2dc8944eb824bd16d44f307aceab0f9ad25fc97bad787fbc53a56cda3b5"
+  },
+  "artifact_reports": [
+    "SDK8_9_BASE_WHEEL_QUALIFICATION.json",
+    "SDK8_9_WHEEL_QUALIFICATION.json"
+  ],
+  "financial_originals": "Protected ignored fixtures/merchant-main/finance, merchant.sqlite, submission.sqlite; signed bytes and private claims excluded from Git",
+  "persistence": "All indispensable evidence under .qualification; preserve across restarts"
+}

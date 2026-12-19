@@ -14,6 +14,7 @@ MERCHANT_SCHEMA=(
     'CREATE TABLE m_checkpoints (instance TEXT NOT NULL, merchant TEXT NOT NULL, name TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 0, value TEXT NOT NULL, PRIMARY KEY(instance,merchant,name), FOREIGN KEY(instance,merchant) REFERENCES m_merchants(instance,id))',
 )
 MERCHANT_INDEXES=(
+    'CREATE INDEX m_refund_invoice ON m_refunds(instance,merchant,invoice,id)',
     'CREATE INDEX m_receipt_invoice ON m_receipts(instance,merchant,invoice,sequence)',
     'CREATE INDEX m_effect_invoice ON m_effects(instance,merchant,invoice,sequence)',
     'CREATE INDEX m_outbox_scope ON m_outbox(instance,merchant,sequence)',

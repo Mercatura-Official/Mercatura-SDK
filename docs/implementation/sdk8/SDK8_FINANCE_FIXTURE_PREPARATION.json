@@ -1,0 +1,29 @@
+{
+  "accounting_ready": true,
+  "amount_base_units": "40000",
+  "backup_hash_verified": true,
+  "capabilities": [
+    "monitor",
+    "spend"
+  ],
+  "core_version": "1.0.4",
+  "exchange_default_unchanged": 24,
+  "fixture": ".qualification/sdk8/fixtures/merchant-main/finance",
+  "funding_txid": "8d1811780c5245d8efb764adfa93f93bb9e2102669336810eddeda61d4a56cbf",
+  "height": 119,
+  "mature_chain_regenerated": false,
+  "mercaweave_receipts": 2,
+  "merchant": "native-shop",
+  "merchant_confirmations": 6,
+  "new_native_build": false,
+  "node_state_after_context": "STOPPED",
+  "original_bindings_unchanged": true,
+  "refunds_qualified": false,
+  "schema_version": 1,
+  "seconds": 17.49,
+  "signed_funding_sha256": "a87611d520861aebadd2d4bcac34305f204dd098392b2b181818eb3fbe0bb36a",
+  "standard_base_units": "30000",
+  "status": "PREPARED_FIXTURE_NOT_SDK8_9_ACCEPTANCE",
+  "synthetic_regtest": true,
+  "wallet_alias": "native-shop-finance"
+}

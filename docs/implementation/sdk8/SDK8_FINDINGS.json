@@ -30,22 +30,33 @@
     {
       "id": "SDK8-EVENT-001",
       "severity": "MEDIUM",
-      "status": "RESOLVED_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "RESOLVED_QUALIFIED_SYNCHRONIZED",
       "problem": "Retired event subscriptions exhausted arbitrary1000lifetime cap; admission was not serialized",
       "correction": "Count/index active subscriptions, enforce cap on reactivation, serialize BEGINIMMEDIATE; retain closed identities",
-      "evidence": "SDK8_8_EVENT_001_QUALIFICATION.json and101source/101installed currentcases"
+      "evidence": "SDK8_8_EVENT_001_QUALIFICATION.json and101source/101installed currentcases",
+      "commit": "c7418fc0abe5c7475722ca2cb430b2a2d93b5104"
     },
     {
       "id": "SDK8-EVIDENCE-001",
       "severity": "LOW",
-      "status": "RESOLVED_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "RESOLVED_QUALIFIED_SYNCHRONIZED",
       "problem": "Inherited wheel helper removed archive after qualification and cache could replace it",
       "correction": "Persist exact completed wheel with private logs and retain its path/hash; verified same113 logical contents preserve prior99 test evidence",
-      "evidence": "SDK8_8_QUALIFICATION.json and current retained2case wheel"
+      "evidence": "SDK8_8_QUALIFICATION.json and current retained2case wheel",
+      "commit": "c7418fc0abe5c7475722ca2cb430b2a2d93b5104"
+    },
+    {
+      "id": "SDK8-WITHDRAWAL-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "problem": "Existing same-target submitted/confirmed withdrawal reconciliation returned before refreshing a later accounting hold epoch",
+      "correction": "Only after original journal, exact signed identity/recipient mapping and current Core/tip verification succeeds, atomically refresh the owned unchanged operation and batch member epochs; preserve claims, inputs, bytes, state and history",
+      "evidence": "SDK8_9_WITHDRAWAL_001_LIVE.json actual prior behavior reproduced; current48composite source/installed and original-only live3refunds PASS",
+      "commit": "CONTAINING_SDK8_9_COMMIT"
     }
   ],
   "open_implementation_gates": [
-    "SDK8.9\u201316 financial/integrated/docs/security/final acceptance gates remain mandatory"
+    "SDK8.9 pending synchronization; SDK8.10\u201316 mandatory gates remain open"
   ],
   "no_unresolved_high_or_critical": true
 }

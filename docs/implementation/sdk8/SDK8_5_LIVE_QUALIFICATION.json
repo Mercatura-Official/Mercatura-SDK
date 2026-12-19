@@ -1,0 +1,81 @@
+{
+  "confirmed_receipts": 3,
+  "core_version": "1.0.4",
+  "fee_units": "6",
+  "fixture": ".qualification/sdk8/fixtures/merchant-main",
+  "independent_database_reopen": true,
+  "input_sha256": {
+    "exchange/merchant_schema.py": "7e47a387f402aeb08b67e88415473bd7e14c95d1a48900e6d8c9df5691e3bd60",
+    "exchange/store.py": "3488593faf9f9558b3a6a9d97c54cd9444aa91e59b8ff5201b1f9d399e82a076",
+    "merchant/payment_sources.py": "7157f83805162b3ca5632b4c36e2d7a9f1388c656fc60dacad226507c1f495d4",
+    "merchant/payments.py": "8ce3e510ba96daae6b4afb538e613972f87db2a450d903de673241f7e1577c04",
+    "wallet/sync.py": "1791ae33848b3620da9977b01d433eb66d78c9c5e8015b395a61f61f2028a6a7"
+  },
+  "mature_chain_regenerated": false,
+  "mempool_observed": true,
+  "mining_blocks_this_gate": 1,
+  "node_state_after_context": "STOPPED",
+  "original_txid": "bad2ca704323fce760131af85e52d6ec3a6c720c6e85aa69586b980425471d9b",
+  "schema_version": 1,
+  "scope": "SDK8.5 actual incoming receipt integration; settlement/refunds/payouts not yet qualified",
+  "seconds": 71.542,
+  "signed_transaction_sha256": "e02b36d8bbef9b2fa785b928621f69de8d81f8b774439c588af1995d297d0529",
+  "source_adapters": [
+    "native StandardPQ and MercaWeave public wallet audit",
+    "SDK4 DepositMonitor/Core normalized history"
+  ],
+  "status": "PASS",
+  "steps": {
+    "core": 1,
+    "native": 8
+  },
+  "synthetic_regtest": true,
+  "totals": [
+    {
+      "current_confirmed_base_units": "10000",
+      "invoice": "native-standard",
+      "known_confirmed_base_units": "10000",
+      "known_observed_base_units": "10000",
+      "merchant": "native-shop",
+      "recorded_tip": "0b5b9687ced888c74b920aaee39bbfd398dc6396d552ee2b778a02536770a52e",
+      "refunded_base_units": null,
+      "requested_base_units": "10000",
+      "scheme": "STANDARD_PQ",
+      "sdk_accounted_base_units": "10000",
+      "settled_base_units": null,
+      "source_current": true,
+      "unknown_receipts": 0
+    },
+    {
+      "current_confirmed_base_units": "12500",
+      "invoice": "native-mercaweave",
+      "known_confirmed_base_units": "12500",
+      "known_observed_base_units": "12500",
+      "merchant": "native-shop",
+      "recorded_tip": "0b5b9687ced888c74b920aaee39bbfd398dc6396d552ee2b778a02536770a52e",
+      "refunded_base_units": null,
+      "requested_base_units": "12500",
+      "scheme": "MERCAWEAVE",
+      "sdk_accounted_base_units": "12500",
+      "settled_base_units": null,
+      "source_current": true,
+      "unknown_receipts": 0
+    },
+    {
+      "current_confirmed_base_units": "17500",
+      "invoice": "rpc-standard",
+      "known_confirmed_base_units": "17500",
+      "known_observed_base_units": "17500",
+      "merchant": "rpc-shop",
+      "recorded_tip": "0b5b9687ced888c74b920aaee39bbfd398dc6396d552ee2b778a02536770a52e",
+      "refunded_base_units": null,
+      "requested_base_units": "17500",
+      "scheme": "STANDARD_PQ",
+      "sdk_accounted_base_units": "17500",
+      "settled_base_units": null,
+      "source_current": true,
+      "unknown_receipts": 0
+    }
+  ],
+  "wallet_locked_monitoring": true
+}

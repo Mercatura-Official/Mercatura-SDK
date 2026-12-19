@@ -15,10 +15,10 @@ from typing import Protocol
 import uuid
 from mercatura.errors import FinancialSafetyError,ResourceError,CompatibilityError,ValidationError
 from .models import ExchangeIdentity,Operation,OperationClaim,canonical,identifier,network_scope
-from .merchant_schema import MERCHANT_SCHEMA,MERCHANT_INDEXES,MERCHANT_GUARDS
+from .merchant_schema import MERCHANT_SCHEMA,MERCHANT_SCHEMA_V18,MERCHANT_ACCOUNTING_SCHEMA,MERCHANT_INDEXES,MERCHANT_GUARDS
 
 APPLICATION_ID=0x4d455843
-SCHEMA_VERSION=18
+SCHEMA_VERSION=19
 
 
 @dataclass(frozen=True)
@@ -255,7 +255,8 @@ class SQLiteExchangeStore:
         'CREATE TABLE ex_core_audit_work (sequence INTEGER PRIMARY KEY AUTOINCREMENT, instance TEXT NOT NULL, alias TEXT NOT NULL, txid TEXT NOT NULL, UNIQUE(instance,alias,txid), FOREIGN KEY(instance,alias) REFERENCES ex_core_audit_state(instance,alias))',
     )
     _schema_v17=_schema
-    _schema=_schema_v17+MERCHANT_SCHEMA
+    _schema_v18=_schema_v17+MERCHANT_SCHEMA_V18
+    _schema=_schema_v18+MERCHANT_ACCOUNTING_SCHEMA
     _indexes=(
         'CREATE INDEX ex_core_audit_status ON ex_core_audit_items(instance,alias,status,txid)',
         'CREATE INDEX ex_core_audit_order ON ex_core_audit_work(instance,alias,sequence)',
@@ -325,7 +326,7 @@ class SQLiteExchangeStore:
                 application=db.execute('PRAGMA application_id').fetchone()[0]
                 version=db.execute('PRAGMA user_version').fetchone()[0]
                 tables=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"))
-                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
+                if application not in (0,APPLICATION_ID) or version not in (0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,SCHEMA_VERSION) or (application==0 and (version!=0 or tables)):
                     raise CompatibilityError(5009)
                 if version==0:
                     for statement in self._schema:db.execute(statement)
@@ -399,6 +400,10 @@ class SQLiteExchangeStore:
                     if tables!={statement.split()[2]:statement for statement in self._schema_v17}:raise CompatibilityError(5009)
                     for statement in MERCHANT_SCHEMA:db.execute(statement)
                     db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
+                elif version==18:
+                    if tables!={statement.split()[2]:statement for statement in self._schema_v18}:raise CompatibilityError(5009)
+                    for statement in MERCHANT_ACCOUNTING_SCHEMA:db.execute(statement)
+                    db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
                 elif version!=SCHEMA_VERSION:raise CompatibilityError(5009)
                 if 6<=version<=10:db.execute('ALTER TABLE ex_financial_ops ADD COLUMN reconciliation_epoch INTEGER NOT NULL DEFAULT 0')
                 if db.execute('PRAGMA application_id').fetchone()[0]!=APPLICATION_ID:raise CompatibilityError(5009)
@@ -409,7 +414,7 @@ class SQLiteExchangeStore:
                     old=db.execute("SELECT sql FROM sqlite_master WHERE type='index' AND name=?",(name,)).fetchone()
                     if old is None:db.execute(statement)
                     elif old!=(statement,):raise CompatibilityError(5009)
-                previous_schemas={0:(),1:self._schema_v1,2:self._schema_v2,3:self._schema_v3,4:self._schema_v4,5:self._schema_v5,6:self._schema_v6,7:self._schema_v7,8:self._schema_v8,9:self._schema_v9,10:self._schema_v10,11:self._schema_v11,12:self._schema_v12,13:self._schema_v13,14:self._schema_v14,15:self._schema_v15,16:self._schema_v16,17:self._schema_v17,18:self._schema}
+                previous_schemas={0:(),1:self._schema_v1,2:self._schema_v2,3:self._schema_v3,4:self._schema_v4,5:self._schema_v5,6:self._schema_v6,7:self._schema_v7,8:self._schema_v8,9:self._schema_v9,10:self._schema_v10,11:self._schema_v11,12:self._schema_v12,13:self._schema_v13,14:self._schema_v14,15:self._schema_v15,16:self._schema_v16,17:self._schema_v17,18:self._schema_v18,19:self._schema}
                 previous_names={statement.split()[2] for statement in previous_schemas[version]}
                 for statement in self._schema:
                     name=statement.split()[2]

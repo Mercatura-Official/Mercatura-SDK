@@ -1,18 +1,32 @@
 {
-  "status": "SDK8_4_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_accepted_subphase": "SDK8.3",
-  "last_synchronized_commit": "502cdaeaa47e8ede6e5dcf6021557f4e0ab01d19",
-  "accepted_sdk8_percent": 17,
-  "overall_sdk_percent": 72.68,
-  "current_subphase": "SDK8.4",
+  "status": "SDK8_5_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_accepted_subphase": "SDK8.4",
+  "last_synchronized_commit": "5bbf7bc3ffeeca340ae301a09c3309152bfec3b9",
+  "accepted_sdk8_percent": 25,
+  "overall_sdk_percent": 73,
+  "current_subphase": "SDK8.5",
   "unfinished": [
-    "Commit/push/verify SDK8.4 =>25%/73%",
-    "Then SDK8.5 authoritative payment recognition/exact aggregate accounting using SDK4/6 providers/monitoring"
+    "Commit/push/direct verify SDK8.5 =>35%/73.4%",
+    "SDK8.6\u201316 remain open"
   ],
   "uncommitted_scope": [
-    "Invoice DTO/policy/read/lifecycle/create module and typed exports",
-    "Directly affected error registry mapping correction with exact regressions",
-    "SDK8.4 API/docs/evidence/allowlist"
+    " M docs/implementation/sdk8/SDK8_ACCEPTANCE_RECORDS.json",
+    " M docs/implementation/sdk8/SDK8_FINDINGS.json",
+    " M docs/implementation/sdk8/SDK8_TRACEABILITY.json",
+    " M scripts/sdk_python_wheel_validate.py",
+    " M sdk/python/src/mercatura/exchange/merchant_schema.py",
+    " M sdk/python/src/mercatura/exchange/store.py",
+    " M sdk/python/src/mercatura/merchant/__init__.py",
+    "?? docs/implementation/sdk8/SDK8_5_ACCOUNTING_DESIGN.md",
+    "?? docs/implementation/sdk8/SDK8_5_API_CONTRACT.json",
+    "?? docs/implementation/sdk8/SDK8_5_LIVE_QUALIFICATION.json",
+    "?? docs/merchant/PAYMENT_ACCOUNTING.md",
+    "?? scripts/sdk8_core_fixture.py",
+    "?? scripts/sdk8_fixture_prepare.py",
+    "?? scripts/sdk8_receipts_live_qualify.py",
+    "?? sdk/python/src/mercatura/merchant/payment_sources.py",
+    "?? sdk/python/src/mercatura/merchant/payments.py",
+    "?? sdk/python/tests/test_merchant_payments.py"
   ],
   "passed": [
     "SDK7 final audit18subphases62requirements596source596installed/2000generated unchanged PASS",
@@ -24,21 +38,26 @@
     "SDK8.2 authoritative1b7e8ee verified",
     "SDK8.3 current source22/freshinstalled22/104exactwheelPASS; native Std+MW issuance, original-only reconciliation after retirement, snapshot/restart/process-exit73/migration/concurrency/queryplan PASS",
     "SDK8.3 authoritative502cdae verified",
-    "SDK8.4 source24/freshinstalled24/105exactwheel PASS (11invoice+13storage/allocation); process exit73/retry clock/backpressure/expiry/watch scopes/nativeStd+MW"
+    "SDK8.4 source24/freshinstalled24/105exactwheel PASS (11invoice+13storage/allocation); process exit73/retry clock/backpressure/expiry/watch scopes/nativeStd+MW",
+    "SDK8.4 authoritative44a4f4f verified",
+    "Aggregate5bb source8/wheel8/105entries PASS direct remote verified",
+    "SDK8.5 draft7 native/accounting unit cases PASS; not live Core",
+    "SDK8.5 actual3incoming Core/native Std/MW mempool+confirmed+locked+reopen+dedup PASS; persistent original chain102 retained",
+    "SDK8.5 final freshwheel40/107entries PASS; source composite40 and actual3incominglive PASS"
   ],
   "failed": [
     "First8.1push transient TLS handshake failure;unchangedretryPASS"
   ],
   "outstanding": [
-    "SDK8.4 synchronization",
-    "SDK8.5\u201316 implementation and mandatory qualification"
+    "SDK8.5\u201316 mandatory qualification and synchronization"
   ],
   "persistent_evidence": ".qualification/sdk8/",
   "owned_fixtures": [
-    "Persistent test-only .qualification/sdk8/uri/core_uri_oracle; no active Core node or live funds fixture"
+    ".qualification/sdk8/uri/core_uri_oracle",
+    ".qualification/sdk8/fixtures/merchant-main: Core activated0, prepared101, now102; fixed owned RPC port; node STOPPED; original signed faucet/txid persisted in receipts/checkpoint.json; native and Core merchant stores retained"
   ],
   "active_jobs": [],
-  "next_action": "Commit/push/verify SDK8.4, accept25%/73%; continue SDK8.5. Do not use untrusted notification/input as authority; do not aggregate SQL floats or lose spent receipt history.",
+  "next_action": "Commit/push/directverify qualified SDK8.5; then SDK8.6 settlement policy/thresholds/reorganization evidence. Retain persistent activated Core fixture102 and original faucet; never replay financial mutation blindly.",
   "sdk9_started": false,
   "webhook_approval": "SDK8_WEBHOOK_APPROVAL.json OWNER_APPROVED; fresh perretry timestamp/MAC with stable eventID/body,300s,6attempts15/60/300/900/3600,constant-time,durable dedup,qualifiedconfiglimits,crosslanguagevectors; NOTfinancialauthorization"
 }

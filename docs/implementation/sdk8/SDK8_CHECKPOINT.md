@@ -1,26 +1,7 @@
-# SDK8.4 qualified continuation
+# SDK8.5 qualified continuation
 
-SDK7owneraccepted100%/overall72. SDK8.1=8fe864f,8.2=1b7e8ee,8.3=502cdae
-accepted/synchronized17%/72.68%. SDK8.4 current source24/freshwheel24/exact105
-entries PASS (11invoice+13affectedmerchantstorage/issuance). Readycommit/push
-=>25%SDK8/73%overall. New immutable invoice/policy/reader/lifecycle/service
-reuses allocator/store/provider. Dedicated originalrequest/sourcegroup, stable
-reservation creationclock, expiry/cancel/scopedpages, actual exit73 metadata
-rollback/originaladdressreuse, backpressure, Std+MWnative addresses PASS.
-LOW SDK8-ERROR-001 corrected registrylabels8011readiness/8018identityconflict;
-no authorization bypass or fund behavior change; exact negative regressionsPASS.
-No Core/native/backend/dependency/schema changes in4. Important logs
-.qualification/sdk8/invoices,
-source/wheel24 and bodyhashes in trackedrecords. No activejobs/owned Core nodes.
-Webhook contract OWNER_APPROVED; implementation still8.8 mandatory.
-Next8.5 reuse SDK4 DepositMonitor/history or SDK6 WalletSynchronizer/provider;
-permanent attribution genesis+txid+vout, exact totals, ownedaddress mapping,
-bounded checkpoints and reorg-safe history. Preserve receipt history even when
-UTXOs spent; no blind unspent-only accounting. Later6 settle6confirm(default),
-24exchangeunchanged; reevaluate threshold on surviving receipt block depthloss.
-All expired/cancelled addresses remain monitored. Totals must be exact Python
-integers/decimal strings without unbounded SUM/materialization/lifetimecaps.
-Full source/freshwheel/live/property/package/history/Core mandatory8.15; actual
-new Core merchant/refund/payout/consolidation still OPEN. Recreateindispensable
-regtest once under persistent .qualification; originalSDK7tmpfixture lost.
-Continue8.5–16, STOPowner, noSDK9.
+SDK8.1–4 accepted25%/overall73%; last synchronized5bbf7bc (separate aggregate correction). SDK8.5 focused current source composite40/fresh installed40/exact107entries and actual3incomingreceipt live gate PASS. Commit/push/directverify =>35%/73.4%, then continue SDK8.6–16.
+
+Persistent fixture .qualification/sdk8/fixtures/merchant-main atheight102, activated0, fixed endpoint, nodeSTOPPED. preparation.json records original101 maturity chain. receipts/checkpoint.json preserves original signed faucet bytes and txid, stageQUALIFIED. Never recreate/rebroadcast uncertain transactions. Core/native stores and events retained. Public watch-monitor case uses trusted preassigned metadata fixture; provisioning API remains8.13. No Core/native/dependency changes.
+
+All failure attempts retained honestly in SDK8_5_QUALIFICATION.json and persistent logs. Source totals are40 distinct composite cases, not an uninterrupted40-case run; fresh wheel runs all40 current. Full accumulated source/wheel/livefinancial/generated/integrity mandatory8.15 still open. SDK8.6 must reevaluate confirmation loss when receipt block survives a height reduction; defaultmerchant6/exchange24, maturity100/101 and nofinality guarantee preserved. Webhook approval exact contract remains8.8 gate. Stop ownerafter8.16; noSDK9.

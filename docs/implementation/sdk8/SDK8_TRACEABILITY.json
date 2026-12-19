@@ -117,75 +117,82 @@
       "id": "SDK8.4",
       "title": "Invoice generation and lifecycle",
       "weight": 8,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.4.1",
           "requirement": "Typed immutable merchant/invoice/order/wallet/network/address/scheme/amount/time/policy terms",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_4_QUALIFICATION.json"
         },
         {
           "id": "SDK8.4.2",
           "requirement": "Create retrieve enumerate and lifecycle operations with bounded queries",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_4_QUALIFICATION.json"
         },
         {
           "id": "SDK8.4.3",
           "requirement": "Idempotent identical requests recover original invoice and conflicting reuse fails",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_4_QUALIFICATION.json"
         },
         {
           "id": "SDK8.4.4",
           "requirement": "Persist configurable positive expiry and confirmation policy",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_4_QUALIFICATION.json"
         },
         {
           "id": "SDK8.4.5",
           "requirement": "Separate expiry/lifecycle from permanent ownership and receipt accounting",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_4_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "44a4f4fce76fc7d645a40d21532e42463b5a5509"
     },
     {
       "id": "SDK8.5",
       "title": "Payment detection and accounting",
       "weight": 10,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.5.1",
           "requirement": "Reuse authoritative providers/history/deposit monitoring/wallet accounting with watch-only support",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_5_QUALIFICATION.json"
         },
         {
           "id": "SDK8.5.2",
           "requirement": "Attribute network+txid+vout output identities to owned invoices, enforce immutable amount/destination and deduplication across sources",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_5_QUALIFICATION.json"
         },
         {
           "id": "SDK8.5.3",
           "requirement": "Mempool and confirmed recognition, multiple receipts and exact aggregate totals",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_5_QUALIFICATION.json"
         },
         {
           "id": "SDK8.5.4",
           "requirement": "Separate requested observed confirmed settled refunded and accounted amounts",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_5_QUALIFICATION.json"
         },
         {
           "id": "SDK8.5.5",
           "requirement": "Durable checkpoints, bounded historical replay and restart recovery",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_5_QUALIFICATION.json"
         },
         {
           "id": "SDK8.5.6",
           "requirement": "Fail closed on incomplete ownership/history and conflicting observations",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_5_QUALIFICATION.json"
         }
       ]
     },

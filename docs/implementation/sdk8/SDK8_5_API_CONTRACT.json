@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.5",
+  "public_import": "mercatura.merchant",
+  "interfaces": {
+    "ReceiptObservation": "Immutable typed outpoint, Amount, script, coinbase, status, block evidence, confirmations and verified tip",
+    "NativeReceiptSource": "Qualified WalletSynchronizer and permanent wallet audit; indexed address replay; no private signing handle",
+    "CoreReceiptSource": "Existing SDK4 DepositMonitor and normalized history; independent durable event consumer; same exchange store/instance",
+    "PaymentReader.payments": "Merchant/invoice-scoped immutable receipt identities; indexed after-sequence pages",
+    "PaymentReader.totals": "Durable exact aggregate snapshot; no current source freshness assertion",
+    "MerchantPaymentMonitor.step": "Bounded source advance, audit/events and per-invoice replay; transactional projection/checkpoint/SDK4 acknowledgement",
+    "MerchantPaymentMonitor.totals": "Current confirmed subtotal only at complete matching source/outbox anchor; unavailable represented by null"
+  },
+  "financial_units": "Exact integer base units; protocol Amount retains existing range; aggregate JSON values are canonical decimal strings",
+  "receipt_identity": ["genesis_hash", "txid", "vout"],
+  "capability": "Monitoring and local receipt accounting only; no spending, signing, refund, payout or webhook authority",
+  "settlement_and_refund": "Separate controllers/gates; unavailable until implemented and qualified",
+  "watch_scope": "Read-only public wallet data supports preassigned invoices; monitor-only bindings do not issue addresses. Watch provisioning APIs remain SDK8.13 gate.",
+  "persistence": "Existing SQLiteExchangeStore schema18 to19 transactional migration; m_totals and m_receipt_projections; existing source audit/events reused",
+  "currentness": "Fail closed on incomplete ownership/history/recovery, changed source anchor/revision, missing audit prefix or unknown receipt evidence",
+  "delivery_semantics": "Idempotent output-level effects; no cross-system exactly-once claim",
+  "future_languages": "Use arbitrary-precision aggregate integers or decimal strings; preserve explicit unavailable state, source identities and durable cursor semantics in TypeScript/Go"
+}

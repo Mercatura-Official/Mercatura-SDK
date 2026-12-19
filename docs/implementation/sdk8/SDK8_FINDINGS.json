@@ -12,10 +12,11 @@
     {
       "id": "SDK8-AGGREGATE-001",
       "severity": "MEDIUM",
-      "status": "RESOLVED_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "RESOLVED_QUALIFIED_SYNCHRONIZED",
       "requirement": "Exact wallet/merchant aggregate assets are distinct from per-transaction MAX_MONEY",
       "correction": "Narrow WalletSynchronizer.balances aggregate guard removal; all existing per-transaction/readiness/counter bounds preserved",
-      "evidence": "SDK8_AGGREGATE_001_QUALIFICATION.json"
+      "evidence": "SDK8_AGGREGATE_001_QUALIFICATION.json",
+      "commit": "5bbf7bc3ffeeca340ae301a09c3309152bfec3b9"
     }
   ],
   "open_implementation_gates": [

@@ -36,3 +36,18 @@ MERCHANT_GUARDS += [
     "CREATE TRIGGER m_outbox_terms BEFORE UPDATE OF instance,merchant,event,kind,body ON m_outbox BEGIN SELECT RAISE(ABORT,'immutable event'); END",
 ]
 MERCHANT_GUARDS=tuple(MERCHANT_GUARDS)
+
+MERCHANT_SCHEMA_V18=MERCHANT_SCHEMA
+MERCHANT_ACCOUNTING_SCHEMA=(
+    "CREATE TABLE m_totals (instance TEXT NOT NULL, merchant TEXT NOT NULL, invoice TEXT NOT NULL, observed TEXT NOT NULL DEFAULT '0', confirmed TEXT NOT NULL DEFAULT '0', accounted TEXT NOT NULL DEFAULT '0', unknown INTEGER NOT NULL DEFAULT 0 CHECK(typeof(unknown)='integer' AND unknown>=0), PRIMARY KEY(instance,merchant,invoice), FOREIGN KEY(instance,merchant,invoice) REFERENCES m_invoices(instance,merchant,id))",
+    "CREATE TABLE m_receipt_projections (receipt INTEGER PRIMARY KEY REFERENCES m_receipts(sequence), source TEXT NOT NULL, proven INTEGER NOT NULL CHECK(proven IN (0,1)), confirmed TEXT NOT NULL, unknown INTEGER NOT NULL CHECK(unknown IN (0,1)), tip TEXT)",
+)
+MERCHANT_SCHEMA=MERCHANT_SCHEMA_V18+MERCHANT_ACCOUNTING_SCHEMA
+MERCHANT_GUARDS=MERCHANT_GUARDS+(
+    "CREATE TRIGGER m_outbox_sequence_immutable BEFORE UPDATE OF sequence ON m_outbox BEGIN SELECT RAISE(ABORT,'permanent merchant event sequence'); END",
+    "CREATE TRIGGER m_projection_retain BEFORE DELETE ON m_receipt_projections BEGIN SELECT RAISE(ABORT,'permanent receipt projection'); END",
+)
+
+MERCHANT_INDEXES=MERCHANT_INDEXES+(
+    'CREATE INDEX m_projection_unknown ON m_receipt_projections(source,unknown,receipt)',
+)

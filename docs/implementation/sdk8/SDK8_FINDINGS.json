@@ -21,14 +21,31 @@
     {
       "id": "SDK8-ACTIVITY-001",
       "severity": "MEDIUM",
-      "status": "RESOLVED_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "RESOLVED_QUALIFIED_SYNCHRONIZED",
       "problem": "New SDK8.7 activity extension received serialized metadata on first receipt and decoded metadata on replay",
       "correction": "Normalize to decoded original metadata at the activity boundary; transaction rollback/readiness holds preserved",
-      "evidence": "SDK8_7_QUALIFICATION.json source55/wheel55/live4new receipts PASS; original failed log retained"
+      "evidence": "SDK8_7_QUALIFICATION.json source55/wheel55/live4new receipts PASS; original failed log retained",
+      "commit": "978330334ff2cec4571dbe3866e08d466b385f39"
+    },
+    {
+      "id": "SDK8-EVENT-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "problem": "Retired event subscriptions exhausted arbitrary1000lifetime cap; admission was not serialized",
+      "correction": "Count/index active subscriptions, enforce cap on reactivation, serialize BEGINIMMEDIATE; retain closed identities",
+      "evidence": "SDK8_8_EVENT_001_QUALIFICATION.json and101source/101installed currentcases"
+    },
+    {
+      "id": "SDK8-EVIDENCE-001",
+      "severity": "LOW",
+      "status": "RESOLVED_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "problem": "Inherited wheel helper removed archive after qualification and cache could replace it",
+      "correction": "Persist exact completed wheel with private logs and retain its path/hash; verified same113 logical contents preserve prior99 test evidence",
+      "evidence": "SDK8_8_QUALIFICATION.json and current retained2case wheel"
     }
   ],
   "open_implementation_gates": [
-    "SDK8.8 webhook contract now owner-approved; actual implementation, bounded delivery/durable replay and cross-language reference vectors still required"
+    "SDK8.9\u201316 financial/integrated/docs/security/final acceptance gates remain mandatory"
   ],
   "no_unresolved_high_or_critical": true
 }

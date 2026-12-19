@@ -1,34 +1,45 @@
 {
-  "status": "SDK8_7_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_accepted_subphase": "SDK8.6",
-  "last_synchronized_commit": "83a941a081afe76b072d6f57de2a76da27a0d124",
-  "accepted_sdk8_percent": 43,
-  "overall_sdk_percent": 73.72,
-  "current_subphase": "SDK8.7",
+  "status": "SDK8_8_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_accepted_subphase": "SDK8.7",
+  "last_synchronized_commit": "978330334ff2cec4571dbe3866e08d466b385f39",
+  "accepted_sdk8_percent": 51,
+  "overall_sdk_percent": 74.04,
+  "current_subphase": "SDK8.8",
   "unfinished": [
-    "Commit/push/directverify SDK8.7 =>51%/74.04%",
-    "SDK8.8\u201316 remain open"
+    "Commit/push/directverify SDK8.8 =>58%/74.32%",
+    "SDK8.9\u201316 remain mandatory"
   ],
   "uncommitted_scope": [
     " M docs/implementation/sdk8/SDK8_ACCEPTANCE_RECORDS.json",
     " M docs/implementation/sdk8/SDK8_FINDINGS.json",
     " M docs/implementation/sdk8/SDK8_RESUME_STATE.json",
     " M docs/implementation/sdk8/SDK8_TRACEABILITY.json",
-    " M docs/merchant/PAYMENT_ACCOUNTING.md",
+    " M docs/implementation/sdk8/SDK8_WEBHOOK_APPROVAL.json",
+    " M scripts/sdk5_package_qualify.py",
     " M scripts/sdk_python_wheel_validate.py",
+    " M sdk/python/src/mercatura/events/store.py",
     " M sdk/python/src/mercatura/exchange/merchant_schema.py",
     " M sdk/python/src/mercatura/exchange/store.py",
     " M sdk/python/src/mercatura/merchant/__init__.py",
-    " M sdk/python/src/mercatura/merchant/invoices.py",
-    " M sdk/python/src/mercatura/merchant/payments.py",
-    "?? docs/implementation/sdk8/SDK8_7_API_CONTRACT.json",
-    "?? docs/implementation/sdk8/SDK8_7_LIVE_QUALIFICATION.json",
-    "?? docs/implementation/sdk8/SDK8_7_QUALIFICATION.json",
-    "?? docs/implementation/sdk8/SDK8_7_WHEEL_QUALIFICATION.json",
-    "?? docs/merchant/PAYMENT_HANDLING.md",
-    "?? scripts/sdk8_handling_live_qualify.py",
-    "?? sdk/python/src/mercatura/merchant/handling.py",
-    "?? sdk/python/tests/test_merchant_handling.py"
+    "?? docs/implementation/sdk8/SDK8_8_API_CONTRACT.json",
+    "?? docs/implementation/sdk8/SDK8_8_CONCURRENCY_WHEEL_QUALIFICATION.json",
+    "?? docs/implementation/sdk8/SDK8_8_EVENT_001_QUALIFICATION.json",
+    "?? docs/implementation/sdk8/SDK8_8_LIVE_QUALIFICATION.json",
+    "?? docs/implementation/sdk8/SDK8_8_QUALIFICATION.json",
+    "?? docs/implementation/sdk8/SDK8_8_WHEEL_QUALIFICATION.json",
+    "?? docs/implementation/sdk8/SDK8_WEBHOOK_REFERENCE_VECTORS.json",
+    "?? docs/merchant/EVENTS_WEBHOOKS.md",
+    "?? docs/merchant/WEBHOOK_WIRE_FORMAT.md",
+    "?? scripts/sdk8_webhooks_live_qualify.py",
+    "?? sdk/python/src/mercatura/merchant/events.py",
+    "?? sdk/python/src/mercatura/merchant/webhook_auth.py",
+    "?? sdk/python/src/mercatura/merchant/webhook_transport.py",
+    "?? sdk/python/src/mercatura/merchant/webhooks.py",
+    "?? sdk/python/tests/test_merchant_events.py",
+    "?? sdk/python/tests/test_merchant_notification_concurrency.py",
+    "?? sdk/python/tests/test_merchant_webhook_auth.py",
+    "?? sdk/python/tests/test_merchant_webhook_transport.py",
+    "?? sdk/python/tests/test_merchant_webhooks.py"
   ],
   "passed": [
     "SDK7 final audit18subphases62requirements596source596installed/2000generated unchanged PASS",
@@ -47,21 +58,24 @@
     "SDK8.5 actual3incoming Core/native Std/MW mempool+confirmed+locked+reopen+dedup PASS; persistent original chain102 retained",
     "SDK8.5 final freshwheel40/107entries PASS; source composite40 and actual3incominglive PASS",
     "SDK8.6 source34/wheel34/108entries/live4receipts default6/configured2/depthloss/reversal/restoration7positive3negative PASS",
-    "SDK8.7 current55source/55installed/109wheel/live4new receipts (8total), exactpartial/excess/late/expiry/policies/replay/noautorefund PASS"
+    "SDK8.7 current55source/55installed/109wheel/live4new receipts (8total), exactpartial/excess/late/expiry/policies/replay/noautorefund PASS",
+    "SDK8.8 partial:auth9+merchantEvents8+oldEvents10=27 pass with IPC; actualownedTLStransport6 pass; delivery10 pass; liveHTTPS recorded (counts fromreport). Freshcurrent99source/wheelpending.",
+    "SDK8.8 current101source/101installed99+2identical113contents,4OpenSSLvectors,actual20events/21HTTPS/20callbacks,restarts/dedup/0financialeffects/0mining PASS"
   ],
   "failed": [
     "First8.1push transient TLS handshake failure;unchangedretryPASS"
   ],
   "outstanding": [
-    "SDK8.7\u201316 mandatory gates"
+    "SDK8.8\u201316 mandatory gates"
   ],
   "persistent_evidence": ".qualification/sdk8/",
   "owned_fixtures": [
     ".qualification/sdk8/uri/core_uri_oracle",
-    ".qualification/sdk8/fixtures/merchant-main activated0 fixedendpoint,height113,nodeSTOPPED;101 maturity reused; original signed receipts/configured2/two partial transactions permanent;8receipts; native3invoices/Core5invoices; all source/settlement/handling journals/checkpoints retained"
+    ".qualification/sdk8/fixtures/merchant-main activated0 fixedendpoint,height113,nodeSTOPPED;101 maturity reused; original signed receipts/configured2/two partial transactions permanent;8receipts; native3invoices/Core5invoices; all source/settlement/handling journals/checkpoints retained",
+    ".qualification/sdk8/webhooks/tls protected certificate/key; .qualification/sdk8/webhooks/live sender/receiver checkpoint and receiverdb, actualHTTPS completed/no financialeffects/no mining; Core113 STOPPED"
   ],
   "active_jobs": [],
-  "next_action": "Commit/push/directverify SDK8.7 =>51%/74.04%; then SDK8.8 reuse SQLiteEventStore durable sequencing/consumer replay with merchant outbox bridge, approved length-framed HMAC-SHA3-384 contract, bounded HTTPS/delivery, dedicated secret references and cross-language vectors. No routine approval remains. Existing fixture wallet bindings deliberately monitor/issue only; do not silently upgrade immutable authority for later refunds/payouts/consolidation. Explicitly provision spend-capable bindings/workflows under qualified capability setup if required.",
+  "next_action": "Commit/push/directverify SDK8.8 =>58%/74.32%. Continue9refunds using existing SDK4 WithdrawalService/AccountingService/WalletRegistry or SDK6/7 signing/submission. Existing fixture bindings monitor/issue immutable: never silently promote. Explicit spend-capable treasury binding/new owned wallet may be indispensable. Reuse Core113 maturity/alloriginal receipts, no nativebuild or maturechain regeneration. Inspect existingfinancialharnesses before extension. LocalIPC/loopback test escalation required, never weaken gates. Wheel helper now retains exactarchive underpersistentTMPDIR logs.",
   "sdk9_started": false,
   "webhook_approval": "SDK8_WEBHOOK_APPROVAL.json OWNER_APPROVED; fresh perretry timestamp/MAC with stable eventID/body,300s,6attempts15/60/300/900/3600,constant-time,durable dedup,qualifiedconfiglimits,crosslanguagevectors; NOTfinancialauthorization"
 }

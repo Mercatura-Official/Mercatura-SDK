@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.8",
+  "public_import": "mercatura.merchant",
+  "interfaces": {
+    "MerchantEventStream": "Existing SDK4 SQLiteEventStore bridge; bounded publish/read/ack/callbacks; original merchant IDs/body preserved; independent consumers and durable replay",
+    "MERCHANT_EVENT_TYPES": "14 notification types including invoice cancellation and all mandatory merchant/refund event categories; workflow producers qualify separately",
+    "WebhookSecret, NotificationSecrets": "Dedicated bounded in-memory notification material by reference; never wallet custody/RPC credentials or persistent secret values",
+    "webhook_frame, webhook_mac, webhook_headers, verify_webhook": "Approved v1 length-framed HMAC-SHA3-384; exact bytes, canonical headers,300second tolerance, constant-time code comparison",
+    "WebhookRetryPolicy": "Default6attempts15/60/300/900/3600; qualified bounded configuration; timeout10default/max30; body256KiB and total plaintext HTTP response64KiB maxima",
+    "WebhookEndpoint, PinnedWebhookHTTPS": "Immutable trusted HTTPS URL/IP pins; no runtimeDNS/proxies/redirects; explicit private-IP permission; verified TLS/hostname; absolute I/O deadline",
+    "WebhookDispatcher.register": "Explicit administrative authorization for new immutable subscription; no endpoint or policy replacement under existing identity",
+    "WebhookDispatcher.step": "Bounded1default/16max events, durable pre-network attempt lease, fresh retry authentication with stable event/body, restart reconciliation, no automatic exhausted reset",
+    "WebhookDispatcher.acknowledge_failure": "Explicit administrative acknowledgement of retained failed delivery; no successful-delivery claim or attempt reset",
+    "WebhookInbox": "Authenticate before parsing, validate sender/merchant/genesis/event identity, exact-body durable PENDING/ACKED dedup, bounded indexed pending pages and explicit acknowledgement"
+  },
+  "persistence": "Existing SQLiteExchangeStore schema21 to22 adds one notification inbox table; existing m_delivery/m_checkpoints/outbox and SDK4 event consumer machinery reused",
+  "active_limits": "SDK4 event1000active subscriptions, permanent closed history without lifetime ceiling; receiver pending capacity reuses StoragePolicy.maximum_pending_events",
+  "delivery_semantics": "At-least-once with idempotent application handling; no distributed exactly-once claim",
+  "financial_authority": "None: notification paths never create invoices, receipt credits, refund records or financial effects",
+  "reference_vectors": "SDK8_WEBHOOK_REFERENCE_VECTORS.json; exact frame/MAC public vectors cross-checked OpenSSL, with TypeScript BigInt and Go uint64 guidance",
+  "platform_scope": "Owned Linux/IPv4 loopback TLS plus synthetic pinned-regtest events; Internet/IPv6/certificate rotation/application servers/production throughput remain deployment qualifications"
+}

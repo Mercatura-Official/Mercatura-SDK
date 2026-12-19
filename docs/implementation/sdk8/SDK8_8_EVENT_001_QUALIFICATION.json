@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "finding": "SDK8-EVENT-001",
+  "status": "CORRECTION_REPRODUCED",
+  "original_commit": "978330334ff2cec4571dbe3866e08d466b385f39",
+  "original_source_sha256": "9a45a8294957107e8314aa523968653d247f0c2179a1e106d3abe3a32349f325",
+  "corrected_source_sha256": "0965636dc01a3aabdf5ccf48f16c4027fa5d8fff64047fdbeaaf07e84f0961af",
+  "results": {
+    "original": {
+      "result": "REJECTED",
+      "sdk_code": 9011
+    },
+    "corrected": {
+      "result": "ACCEPTED",
+      "active": 1,
+      "retained_records": 1001
+    }
+  },
+  "scope": "1000 retired subscriptions plus one active request, not a throughput benchmark; active1000 resource limit remains; active index and BEGIN IMMEDIATE serialize claims"
+}

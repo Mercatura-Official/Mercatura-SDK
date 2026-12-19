@@ -8,6 +8,7 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import runpy
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -92,10 +93,12 @@ def main():
             names=archive.namelist()
             content_hashes={name:hashlib.sha256(archive.read(name)).hexdigest() for name in names}
         dependencies=runpy.run_path(str(ROOT/'scripts/sdk_dependency_qualify.py'))['qualify']()
+        retained=log/wheel.name
+        shutil.copyfile(wheel,retained);retained.chmod(0o600)
         report=dict(schema_version=1,status='PASS',wheel_sha256=hashlib.sha256(wheel.read_bytes()).hexdigest(),
             inventory=names,inventory_count=len(names),content_sha256=content_hashes,artifact_negative_checks=negative,installed_tests=count,installed_mode='fresh venv, no build/test dependencies, -I outside source tree',
             qualification_scope='FOCUSED' if args.tests_pattern else 'COMPLETE',installed_test_patterns=patterns,
-            runtime_dependencies=[],dependencies=dependencies,logs=str(log),source_distribution='NOT_QUALIFIED',publication='NOT_AUTHORIZED')
+            runtime_dependencies=[],dependencies=dependencies,logs=str(log),retained_wheel=str(retained),source_distribution='NOT_QUALIFIED',publication='NOT_AUTHORIZED')
         if source_count is not None:report.update(source_tests=source_count,source_mode='checkout parent plus same qualified installed wheel for isolated children',source_coverage=str(args.source_coverage_output),parallel_source_wheel=args.parallel_source_wheel)
         args.output.write_text(json.dumps(report,indent=2)+'\n')
         print('PASS:',len(names),'exact wheel files;',count,'isolated installed tests; zero runtime dependencies')

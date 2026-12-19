@@ -240,75 +240,82 @@
       "id": "SDK8.7",
       "title": "Partial, excess, expired and late payments",
       "weight": 8,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.7.1",
           "requirement": "Exact/underpayment/multiple-partial/overpayment accounting with explicit configurable policies",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_7_QUALIFICATION.json"
         },
         {
           "id": "SDK8.7.2",
           "requirement": "Expiry and late observation/discovery uncertainty with explicit merchant disposition",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_7_QUALIFICATION.json"
         },
         {
           "id": "SDK8.7.3",
           "requirement": "Preserve original obligation and all received evidence/amounts",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_7_QUALIFICATION.json"
         },
         {
           "id": "SDK8.7.4",
           "requirement": "Handle reorganized and duplicate observations without double effects",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_7_QUALIFICATION.json"
         },
         {
           "id": "SDK8.7.5",
           "requirement": "No discarded funds, ownership erasure, automatic unauthorized refund or reassignment",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_7_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "978330334ff2cec4571dbe3866e08d466b385f39"
     },
     {
       "id": "SDK8.8",
       "title": "Notifications, events and webhooks",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.8.1",
           "requirement": "Reuse durable sequences, stable event identities, independent consumers and bounded acknowledge/replay",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_8_QUALIFICATION.json"
         },
         {
           "id": "SDK8.8.2",
           "requirement": "Invoice/payment/partial/received/excess/expiry/late/settlement/loss/refund/reconciliation event coverage",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_8_QUALIFICATION.json"
         },
         {
           "id": "SDK8.8.3",
           "requirement": "Local callbacks, durable polling and authenticated outbound webhook integration",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_8_QUALIFICATION.json"
         },
         {
           "id": "SDK8.8.4",
           "requirement": "Versioned canonical HMAC-SHA3-384 exact payload/identity/timestamp envelope and replay protection with dedicated secret",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_8_QUALIFICATION.json"
         },
         {
           "id": "SDK8.8.5",
           "requirement": "Trusted administrator HTTPS destination policy, validated TLS, no redirects and bounded responses/timeouts/retries",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_8_QUALIFICATION.json"
         },
         {
           "id": "SDK8.8.6",
           "requirement": "Persist delivery outcomes/restart replay and duplicate handling, separate financial authorization, no secrets or exactly-once claim",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_8_QUALIFICATION.json"
         }
       ]
     },

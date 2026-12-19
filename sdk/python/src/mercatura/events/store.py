@@ -62,6 +62,7 @@ class SQLiteEventStore:
             self._db.execute('CREATE TABLE IF NOT EXISTS event_log (sequence BLOB PRIMARY KEY, value TEXT NOT NULL, timestamp INTEGER NOT NULL)')
             self._db.execute('CREATE TABLE IF NOT EXISTS subscriptions (id TEXT PRIMARY KEY, acknowledged BLOB NOT NULL, delivered BLOB NOT NULL, attempts INTEGER NOT NULL, active INTEGER NOT NULL)')
             self._db.execute('CREATE TABLE IF NOT EXISTS event_delivery (subscription TEXT NOT NULL, sequence BLOB NOT NULL, attempts INTEGER NOT NULL, outcome TEXT NOT NULL, PRIMARY KEY(subscription,sequence))')
+            self._db.execute('CREATE INDEX IF NOT EXISTS subscriptions_active ON subscriptions(active,id)')
             row=self._db.execute('SELECT identity FROM event_state WHERE id=1').fetchone()
             if row is None:
                 self._db.execute('INSERT INTO event_state VALUES (1,?,0,?)',(encode(identity),encode(dict(format_version=1,checkpoint=None,history={},transactions={},sequence=0))))
@@ -114,7 +115,9 @@ class SQLiteEventStore:
         identifier(subscription_id)
         with self._lock,self._db:
             self._storage._check()
-            if self._db.execute('SELECT count(*) FROM subscriptions').fetchone()[0]>=1000 and not self._db.execute('SELECT 1 FROM subscriptions WHERE id=?',(subscription_id,)).fetchone():raise ResourceError(9011)
+            self._db.execute('BEGIN IMMEDIATE')
+            existing=self._db.execute('SELECT active FROM subscriptions WHERE id=?',(subscription_id,)).fetchone()
+            if existing!=(1,) and self._db.execute('SELECT count(*) FROM subscriptions WHERE active=1').fetchone()[0]>=1000:raise ResourceError(9011)
             self._db.execute('INSERT INTO subscriptions VALUES (?,?,?,0,1) ON CONFLICT(id) DO UPDATE SET active=1',(subscription_id,key(0),key(0)))
 
     def read(self,subscription_id,limit=100):

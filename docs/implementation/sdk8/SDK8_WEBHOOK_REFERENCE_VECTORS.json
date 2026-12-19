@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "PASS_REFERENCE_VECTORS_ONLY_NOT_SDK8_8_ACCEPTANCE",
+  "format": "ASCII Mercatura/MerchantWebhook/v1 +NUL +u64BE(timestamp) +u16BE(UTF8eventIDlength) +UTF8eventID +u32BE(bodylength) +exactbody",
+  "secrets": "PUBLIC SYNTHETIC VECTOR KEYS; never use for deployment or custody",
+  "profile": "Framing primitive vectors include arbitrary UTF8 IDs/binary bodies and >2^53 timestamps; actual SDK HTTP event identifiers use the established ASCII identifier profile and JSON events",
+  "cases": [
+    {
+      "name": "vector-1",
+      "secret_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "timestamp_uint64_decimal": "1700000000",
+      "event_id_utf8": "evt-1",
+      "event_id_hex": "6576742d31",
+      "body_hex": "",
+      "frame_hex": "4d65726361747572612f4d65726368616e74576562686f6f6b2f763100000000006553f10000056576742d3100000000",
+      "hmac_sha3_384_hex": "6aa6efd46a0f290b0ace8da276c320407d95896b399969af7f95d1a2263bc94f7068c05a9e9d2df7a883eef01014af62"
+    },
+    {
+      "name": "vector-2",
+      "secret_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "timestamp_uint64_decimal": "1700000001",
+      "event_id_utf8": "sdk8-event-0001",
+      "event_id_hex": "73646b382d6576656e742d30303031",
+      "body_hex": "7b22616d6f756e745f626173655f756e697473223a22313030222c226c6162656c223a22636166c3a9227d",
+      "frame_hex": "4d65726361747572612f4d65726368616e74576562686f6f6b2f763100000000006553f101000f73646b382d6576656e742d303030310000002b7b22616d6f756e745f626173655f756e697473223a22313030222c226c6162656c223a22636166c3a9227d",
+      "hmac_sha3_384_hex": "1db36ce70e1b6643a89516f5b9c68e3fe774717a9b6c227e3f57d61ed00bf2eac0d08d8252b547707960d02935be1e46"
+    },
+    {
+      "name": "vector-3",
+      "secret_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "timestamp_uint64_decimal": "9223372036854775813",
+      "event_id_utf8": "event-货币",
+      "event_id_hex": "6576656e742de8b4a7e5b881",
+      "body_hex": "00ff65786163740d0a626f6479",
+      "frame_hex": "4d65726361747572612f4d65726368616e74576562686f6f6b2f7631008000000000000005000c6576656e742de8b4a7e5b8810000000d00ff65786163740d0a626f6479",
+      "hmac_sha3_384_hex": "764cb8fcc9711a55bb6eadec26904f9d11c303bafa6c0ddd32cec844cf675df541f823954a8693b63d8478d0b08fdf1a"
+    },
+    {
+      "name": "vector-4",
+      "secret_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7",
+      "timestamp_uint64_decimal": "3001",
+      "event_id_utf8": "evt-long-key",
+      "event_id_hex": "6576742d6c6f6e672d6b6579",
+      "body_hex": "7b226576656e745f6964223a226576742d6c6f6e672d6b6579222c227061796c6f6164223a7b7d7d",
+      "frame_hex": "4d65726361747572612f4d65726368616e74576562686f6f6b2f7631000000000000000bb9000c6576742d6c6f6e672d6b6579000000287b226576656e745f6964223a226576742d6c6f6e672d6b6579222c227061796c6f6164223a7b7d7d",
+      "hmac_sha3_384_hex": "27e6291d41c1e5afe17dc9b37c35bcb3edbadb4885ae5178214a3aa4a0ad32c9a4e0172a3c1ceced498b33b77d992043"
+    }
+  ],
+  "openssl_version": "OpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)",
+  "source_sha256": "aabd71643ac7b5a6f7b5a312e98c5875a31f73c8ce5f847ad226564e1d1d436a"
+}

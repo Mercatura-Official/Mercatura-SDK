@@ -84,3 +84,17 @@ MERCHANT_GUARDS=MERCHANT_GUARDS+(
     "CREATE TRIGGER m_activity_retain BEFORE DELETE ON m_receipt_activity BEGIN SELECT RAISE(ABORT,'permanent receipt activity'); END",
     "CREATE TRIGGER m_invoice_activity_retain BEFORE DELETE ON m_invoice_activity BEGIN SELECT RAISE(ABORT,'permanent invoice activity'); END",
 )
+
+MERCHANT_SCHEMA_V21=MERCHANT_SCHEMA
+MERCHANT_NOTIFICATION_SCHEMA=(
+    "CREATE TABLE m_notification_inbox (sequence INTEGER PRIMARY KEY AUTOINCREMENT, instance TEXT NOT NULL, merchant TEXT NOT NULL, sender TEXT NOT NULL, event TEXT NOT NULL, body BLOB NOT NULL CHECK(typeof(body)='blob' AND length(body)<=262144), first_seen INTEGER NOT NULL CHECK(first_seen>=0), latest_timestamp TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('PENDING','ACKED')), UNIQUE(instance,merchant,sender,event), FOREIGN KEY(instance,merchant) REFERENCES m_merchants(instance,id))",
+)
+MERCHANT_SCHEMA=MERCHANT_SCHEMA_V21+MERCHANT_NOTIFICATION_SCHEMA
+MERCHANT_INDEXES=MERCHANT_INDEXES+(
+    'CREATE INDEX m_notification_pending ON m_notification_inbox(instance,merchant,sender,state,sequence)',
+)
+MERCHANT_GUARDS=MERCHANT_GUARDS+(
+    "CREATE TRIGGER m_notification_identity BEFORE UPDATE OF sequence,instance,merchant,sender,event,body,first_seen ON m_notification_inbox BEGIN SELECT RAISE(ABORT,'permanent notification identity'); END",
+    "CREATE TRIGGER m_notification_retain BEFORE DELETE ON m_notification_inbox BEGIN SELECT RAISE(ABORT,'permanent notification evidence'); END",
+    "CREATE TRIGGER m_notification_ack BEFORE UPDATE OF state ON m_notification_inbox WHEN OLD.state='ACKED' AND NEW.state!='ACKED' BEGIN SELECT RAISE(ABORT,'permanent notification acknowledgement'); END",
+)

@@ -1,6 +1,6 @@
 {
   "status": "ACCEPTED",
-  "owner_acceptance": "PENDING",
+  "owner_acceptance": "FORMALLY_ACCEPTED_BY_PROJECT_OWNER",
   "qualification_commit": "55a787cf2ece081a54d5437ac43991318d49d071",
   "completion_commit_lookup": "Latest commit modifying this receipt after status ACCEPTED; final response reports exact synchronized HEAD",
   "authoritative_repository": "https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK",
@@ -10,8 +10,8 @@
   "accepted_sdk6_percent": 100,
   "revised_overall_sdk_percent": 62.0,
   "production_release": "NOT_AUTHORIZED",
-  "sdk7": "NOT_STARTED",
-  "next": "STOP_FOR_SDK6_OWNER_ACCEPTANCE. No SDK7 or unrelated implementation.",
+  "sdk7": "OWNER_AUTHORIZED",
+  "next": "SDK7 master work order controls; preserve SDK6 evidence and release restrictions",
   "subphases": 18,
   "grouped_requirements": 61,
   "source_tests": 465,
@@ -33,5 +33,6 @@
   "mandatory_python_runtime_dependencies": [],
   "verified_qualification_head_origin_authoritative_equal": true,
   "verified_clean_tree_before_receipt": true,
-  "final_receipt_synchronization": "Commit/push this receipt; final response must verify clean HEAD=origin/main=authoritative main"
+  "final_receipt_synchronization": "Commit/push this receipt; final response must verify clean HEAD=origin/main=authoritative main",
+  "owner_acceptance_basis": "Owner-approved SDK7 master implementation order; SDK6 completion8edb2c1 formally accepted"
 }

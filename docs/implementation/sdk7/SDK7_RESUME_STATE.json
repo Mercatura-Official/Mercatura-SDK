@@ -1,0 +1,11 @@
+{
+  "status": "SDK7_1_BASELINE_AUDIT_IN_PROGRESS",
+  "last_synchronized_commit": "8edb2c15f7cb2166a1304e35bcc2526790ee8450",
+  "accepted_sdk7_percent": 0,
+  "overall_sdk_percent": 62.0,
+  "current_subphase": "SDK7.1",
+  "next": "Finish architecture/Core/spec review, validate prior snapshot and source provenance; commit/push qualified7.1 then continue7.2.",
+  "jobs": [],
+  "owned_core_nodes": "STOPPED",
+  "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-k6zy1slf; reuse only after ownership/profile verification; do not automatically use existing signed mixed candidate"
+}

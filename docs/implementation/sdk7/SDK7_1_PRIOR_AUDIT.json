@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "subphases": 18,
+  "grouped_requirements": 61,
+  "source_tests": 465,
+  "installed_tests": 465,
+  "skipped": 0,
+  "runtime_modules": 77,
+  "source_environment_disposition": "See SDK6_17_SOURCE_INITIAL_ATTEMPT.json and SDK6_17_QUALIFICATION.json: one isolated-import environment contract retested PASS; no code/test weakening",
+  "regression_reuse": "Exact unchanged runtime/test/native inputs and artifact hashes verified; full SDK6.17 runs remain applicable",
+  "generated_distinct_property_cases": 1000,
+  "python_line_coverage_percent": 88.03,
+  "wheel_entries": 84,
+  "native_entries": 11,
+  "native_exports": 47,
+  "native_abi": 65536,
+  "native_capabilities": 511,
+  "native_debug_tests": 17,
+  "native_release_tests": 17,
+  "native_asan_ubsan_lsan_tests": 13,
+  "python_sanitized_recovery_tests": 6,
+  "historical_checks": 3840,
+  "historical_suites": 16,
+  "frozen_hashes": 110,
+  "prior_snapshot_files": [
+    139,
+    215,
+    410
+  ],
+  "core_modified": false,
+  "vendor_wallet_dependency_files": 105,
+  "dependency_namespace_audit": {
+    "status": "PASS",
+    "files": 105,
+    "source_edits": 0,
+    "namespaces": "private Argon2 and sodium",
+    "archive_checked": "/home/gwestcot/projects/Mercatura-SDK/build/sdk6-recovery-install/lib/libmercatura.a"
+  },
+  "mandatory_python_runtime_dependencies": [],
+  "documentation": {
+    "status": "PASS",
+    "api_entries": 86,
+    "integration_guides": 9,
+    "links": 59
+  },
+  "security": "No unresolved SDK6 HIGH/CRITICAL; resolved development recovery defect and dependency gates preserved; inherited restricted-build MEDIUM remains mitigated/open",
+  "production": "Restricted Linux x86-64 qualification; no independent certification, public stable release or source-distribution approval",
+  "owner_acceptance": "PENDING; stop after synchronized SDK6.18, SDK7 not begun",
+  "implementation_inventory_files": 628,
+  "evidence_inventory_files": 88
+}

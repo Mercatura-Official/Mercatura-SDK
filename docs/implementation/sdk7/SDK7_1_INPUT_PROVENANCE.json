@@ -1,0 +1,35 @@
+{
+  "specifications": {
+    "SDK_IMPLEMENTATION_ROADMAP.md": "ae892b682b88cb1bddd5f2760c4311301a5955007c2068a3596c39c903b03c86",
+    "SDK_REQUIREMENTS_TRACEABILITY.json": "6b161167e43cd7f76abb0c0821cf84bf26c5e7044e4363545aa01313fc84b7c1",
+    "SDK_DEFERRED_REQUIREMENTS.json": "e9369c0b249ac9357f928efb29858de91f513ddcce52b664e795c9398a9aaacb",
+    "SDK_MERCAWEAVE_SPECIFICATION.md": "8dd0dae9a51df9e77502e81f6733e59e4d71934c10ed33b81d07a5f6e3fcd6f4",
+    "MERCAWEAVE_CONSTANTS.json": "c4b311e3a3f35150c0e76388d0d2a8dc8b50105c279d02eb584993b240efd1da",
+    "SDK_NATIVE_CRYPTO_SPECIFICATION.md": "145a200c98eb0de822432866fa49e265afe746bbc012b76f776db551ba4f94c4",
+    "NATIVE_ABI_CONTRACT.json": "6288255892b640858b77489f0d50a0ad414e58fa284f5d41d1c9438e6455cc43",
+    "SDK_PROTOCOL_SPECIFICATION.md": "af751d61b5f34fb02672bdf787dc26741f0b55e5bf4b50d01d7c25ec9cc71db2",
+    "SDK_BLOCKCHAIN_SPECIFICATION.md": "5c8bc100ac2329ebbd8fa54eda94c0f8c2393a478be1aebd9f014ea3da4947a2",
+    "SDK_MONETARY_SPECIFICATION.md": "be4c75d22e8064e72911df999955c5e2d8faf8aa7483744ab5887cd5612609a8",
+    "SDK_WALLET_RECOVERY_SPECIFICATION.md": "70edfb120c4e20604184d9a537990c718b05d327da60a1f4526473426c9a1726",
+    "WALLET_RECOVERY_CONSTANTS.json": "9ade1ffee2b800aa53921c6e1348f5fb658cfbad444c7d11e55f1f3ef942112f",
+    "SDK_RPC_SCHEMA_SPECIFICATION.md": "650ffb984964061426d56c3efe462d3423a761c0c2d7b7959ac0457c62b0d86c",
+    "SDK_RPC_TRANSPORT_SPECIFICATION.md": "509381db31fcb3cf51ae0f83281b9604653d5243b30dccfeaff5b1ac097ca17f",
+    "SDK_SECURITY_TESTING_SPECIFICATION.md": "9172a217e6cb8a209cba6b1ae54181fbb19048ff60fb18c16ba37ac477988e4a",
+    "SDK_LICENSING_DEPENDENCY_SPECIFICATION.md": "222eb7d0d68576ea9269d9af20c987c64c984e32e72f7ac37c0d743dc19ae15b",
+    "CORE_SDK_RELEASE_POLICY.md": "cb548ce232efd3c93b0296cee267a0347a2fe4fae5213d207379c51470dde4dd"
+  },
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "core_sources": {
+    "src/script/pqgroup.h": "e8abe5dce265d9de376401f696001048e888cea6a04a3ae61da204ac9959e0ca",
+    "src/script/pqgroup.cpp": "c0a922a60a2f43d09c00cde28e45ecd0960a3256fd767440021405d96df81b3f",
+    "src/script/pqgroup_psbt.h": "57e7cf06ae6970ec58096ea2bca289eb7b764318583507609af09edfd40321cb",
+    "src/script/pqgroup_psbt.cpp": "838b1f21685811c617d8c2b0b061b50c417993e267c8194946435d0f51064237",
+    "src/wallet/pqgroup_records.h": "ea36f3c0d6b297a08a0fc4c391d41f7ea60cb3c558c2f43564f8b7fc5dd45725",
+    "src/wallet/pqgroup.cpp": "adfccc2c4f1833adbdff030d41b34597e6191a3a1c45eed359ac0ff72f49dfb0",
+    "src/wallet/pqportable.h": "37e133b067a1a27f24f21b4af22c4724a6c427af11796faa8d5ea04855ab6e41",
+    "src/wallet/pqportable.cpp": "a3a6cb0e320739f314aa1c69c3233f0c91e7ac741932acbdc913b8db5e2c1cc7",
+    "src/consensus/mercaweave.h": "6d088e68cfd33acdda02e7b92d57d95f0adf920e935a1fe929360707425a8485"
+  },
+  "native_reuse": "Existing47 C exports include opaque MercaWeave derivation/nonce/commitment, ML-DSA context signing and hashes. Extend only missing transaction/record-authentication operations.",
+  "crypto_protocol": "Pinned Core/frozen specs authoritative; no new algorithms or domains"
+}

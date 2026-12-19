@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "authorization": "Project-owner SDK7 master work order; SDK6 formally accepted",
+  "subphases": [
+    {
+      "id": "SDK7.1",
+      "title": "Baseline and architecture",
+      "weight": 3,
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "requirements": [
+        {
+          "id": "SDK7.1.1",
+          "requirement": "Record SDK6 owner acceptance and verify clean authoritative synchronization",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_1_QUALIFICATION.json"
+        },
+        {
+          "id": "SDK7.1.2",
+          "requirement": "Read approved specifications and inspect pinned Core MercaWeave sources and reusable SDK components",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_1_QUALIFICATION.json"
+        },
+        {
+          "id": "SDK7.1.3",
+          "requirement": "Verify frozen110/prior SDK3-6 implementation snapshots and qualification evidence",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_1_QUALIFICATION.json"
+        },
+        {
+          "id": "SDK7.1.4",
+          "requirement": "Define extension boundaries, dependency scope, acceptance gates and persistent checkpoints",
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_1_QUALIFICATION.json"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.2",
+      "title": "Native MercaWeave cryptographic parity",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.2.1",
+          "requirement": "Reuse qualified opaque derivation/key/sign/hash functions; implement only missing native operations",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.2.2",
+          "requirement": "Qualify exact group keys, identities, nonces, commitments and address derivation against pinned Core",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.2.3",
+          "requirement": "Qualify authorization, verification, network/context binding, malformed inputs, secure cleanup and ABI compatibility",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.3",
+      "title": "Group creation and lifecycle",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.3.1",
+          "requirement": "Create import restore inspect enumerate and label immutable groups",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.3.2",
+          "requirement": "Support private watch-only offline and applicable Core-backed roles without granting unintended authority",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.3.3",
+          "requirement": "Retire groups from new issuance while permanently preserving custody and recovery identities",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.4",
+      "title": "Independent address generation",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.4.1",
+          "requirement": "Explicit group selection and exact Core-compatible v3 Bech32m address parity",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.4.2",
+          "requirement": "Durable custody and sequential permanent issuance before address distribution",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.4.3",
+          "requirement": "Concurrent issuance, interruption, exhaustion, network separation and recovery holds",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.5",
+      "title": "Wallet storage and group persistence",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.5.1",
+          "requirement": "Extend existing SQLite with encrypted custody, group identities, membership and issuance metadata",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.5.2",
+          "requirement": "Preserve UTXOs reservations authorizations and recovery evidence; no plaintext private keys",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.5.3",
+          "requirement": "Atomic versioned migrations, indexed keyset access, restart/VACUUM and bounded operations without arbitrary lifetime ceilings",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.6",
+      "title": "Group discovery and balances",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.6.1",
+          "requirement": "Extend existing providers and discovery for group/address ownership and exact aggregate balances",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.6.2",
+          "requirement": "Confirmed unconfirmed reserved immature and spendable states; preserve100/101 maturity distinction",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.6.3",
+          "requirement": "Bounded resumable replay, reorganization and incomplete-history/recovery holds",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.7",
+      "title": "Group-aware coin selection",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.7.1",
+          "requirement": "Typed automatic/prefer eligible MW/lowest fee/Standard-only/explicit groups/manual/consolidation policies",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.7.2",
+          "requirement": "Respect explicit caller instructions, actual group eligibility and spending authority",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.7.3",
+          "requirement": "Preserve confirmations maturity reservations resources costs and change safeguards",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.8",
+      "title": "Independent transaction construction",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.8.1",
+          "requirement": "Core-compatible ordered inputs/outputs, separate repeated destinations and exact recipient/change accounting",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.8.2",
+          "requirement": "Eligible grouped inputs and supported multiple groups using existing models",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.8.3",
+          "requirement": "Validate activation serialization amounts authorization bytes weight verification cost and policy budgets",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.9",
+      "title": "Fee and transaction-size optimization",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.9.1",
+          "requirement": "Precise Standard PQ and eligible grouped strategy comparisons",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.9.2",
+          "requirement": "Expose distinct bytes/full-byte fee size/weight/verification cost/group overhead/fee and exact savings",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.9.3",
+          "requirement": "Qualify estimates against actual final transactions/Core; never claim universal historic savings",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.10",
+      "title": "Grouped transaction signing",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.10.1",
+          "requirement": "Independent native grouped authorization with exact signature and reference encoding",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.10.2",
+          "requirement": "Bind explicit authorization and opaque custody to exact transaction and trusted previous outputs",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.10.3",
+          "requirement": "Verify locally and reject unsupported/ineligible combinations",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.10.4",
+          "requirement": "Actual independent MercaWeave spends accepted and confirmed by isolated pinned Core",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.11",
+      "title": "Mixed Standard PQ/MercaWeave transactions",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.11.1",
+          "requirement": "Supported Standard and MercaWeave destinations, grouped inputs and multiple groups",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.11.2",
+          "requirement": "Qualify mixed input signing/verification without weakening existing Standard PQ",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.11.3",
+          "requirement": "Document unsupported combinations; do not invent protocol behavior",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.12",
+      "title": "PSBT and offline signing",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.12.1",
+          "requirement": "Extend existing PSBT preparation and exact group metadata",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.12.2",
+          "requirement": "Offline signing and watch-only file handoff with custody kept offline",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.12.3",
+          "requirement": "Verification/finalization/Core interoperability and durable reservations",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.12.4",
+          "requirement": "No physical-airgap certification claim from functional handoff",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.13",
+      "title": "Submission and reconciliation",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.13.1",
+          "requirement": "Reuse shared journal and one-time explicit submission claims",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.13.2",
+          "requirement": "Ambiguous response, confirmation loss, conflict and restart recovery for original transaction",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.13.3",
+          "requirement": "Preserve evidence/authorization/reservations; no automatic recreation/re-sign/blind retries",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.14",
+      "title": "Group consolidation and management",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.14.1",
+          "requirement": "Reuse qualified consolidation with group-aware previews eligibility fees and exact accounting",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.14.2",
+          "requirement": "Explicitly authorized group-management transfers for applicable wallet roles",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.14.3",
+          "requirement": "Preserve exchange customer identities/internal transfers; no duplicate or automatic unsafe infrastructure",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.15",
+      "title": "Backup restoration and recovery",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.15.1",
+          "requirement": "Extend authenticated full backups for groups custody membership issuance imported material reservations/evidence",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.15.2",
+          "requirement": "Qualify exact Core portable group formats with deliberate secret-export controls",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.15.3",
+          "requirement": "Offline/watch restoration and bounded historical/interrupted recovery",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.15.4",
+          "requirement": "Require external issuance freshness and financial completeness; never infer recovery from authentication/cursor alone",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.16",
+      "title": "Developer documentation and examples",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.16.1",
+          "requirement": "Quickstart/groups/addresses/selection/payments/fees/mixed/offline/backup/config/errors/API",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.16.2",
+          "requirement": "Role-specific exchange/processor/merchant/pool/institutional-custody MercaWeave guides",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.16.3",
+          "requirement": "Each applicable guide explains Standard vs MW eligibility/size/fees/congestion/custody compromise/recovery/policies",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.16.4",
+          "requirement": "Safe executable examples, typed APIs and machine-readable contracts accurately match implementation",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.17",
+      "title": "Integrated qualification",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.17.1",
+          "requirement": "Core/native parity, group creation issuance ownership/balances and exact selection/fees",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.17.2",
+          "requirement": "Actual single/multiple-group and supported mixed spends; offline PSBT/Core handoff",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.17.3",
+          "requirement": "Confirmation/reorg/ambiguity/concurrency/migration/interruption/restart qualification",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.17.4",
+          "requirement": "Authenticated full restore and bounded historical replay",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.17.5",
+          "requirement": "Source/fresh wheel/full accumulated regression/generated property cases/changed native sanitizers",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.17.6",
+          "requirement": "Dependency/native ABI/package inventories, historical and unchanged Core integrity",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "id": "SDK7.18",
+      "title": "Final audit and acceptance",
+      "weight": 2,
+      "status": "NOT_STARTED",
+      "requirements": [
+        {
+          "id": "SDK7.18.1",
+          "requirement": "All18 acceptance records/traceability/deferred/current inventory/dependency/ABI/package/doc/historical audit",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.18.2",
+          "requirement": "No unresolved SDK7 HIGH/CRITICAL; record all deployment and inherited maintenance restrictions",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "SDK7.18.3",
+          "requirement": "Final coherent commit/push/clean authoritative sync/report/receipt; STOP owner before SDK8",
+          "status": "NOT_STARTED"
+        }
+      ]
+    }
+  ],
+  "accepted_sdk7_percent": 0,
+  "overall_sdk_percent": 62.0,
+  "formula": "62 + (0.10 * accepted SDK7 percentage)",
+  "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
+}

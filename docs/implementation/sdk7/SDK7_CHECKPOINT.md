@@ -1,3 +1,22 @@
+# SDK7 recovery correction qualified checkpoint
+
+SDK7-RECOVERY-001 newexplicitoriginalretirementrestore qualifiedinfullsource/wheel.
+Finalcurrent596distinctsource/installedcasesPASSCOMPOSITE:full595each594PASS/
+1inheritedfixtureERROR;replaced12key/migrationcaseswith13currentPASSsource+wheel.
+All92productionmodulebytesidenticalfullsource/fullwheel/current/supplement.
+89.45%measuredlinecoverage,0skips;originalerrors/sandboxstallsretainedhonestly.
+FixtureactualDDLfailureand8concurrentreservations/defaulttimeoutpreserved,
+startupcontentionseparatecontrolledcase. No productionDB/resource default changes.
+CurrentrecoveryAPI102,exactwheel99,full3840/110/prior/Core/SANPASS.
+Commit/pushqualifiedindependentcorrectionrestores15gate=>91%;then17accept98%,
+18finalaudit/completion100%SDK7/72%overallSTOPowner.NoSDK8.
+Currentlastsyncf125de1,accepted85%pendingcorrectionSync.Noactivejobs.
+CoreSTOPPED112,currentcustodyONLYsdk7-journal-recovery-live/restored/wallet.sqlite
+plusjournal.sqlite,pwdisposableisolated-sdk7-integrated-recovery-password;oldcopiesinactive.
+Fourinheritedmaintenanceitemsretained;boundedSDKnotunrestrictedCorecapacity.
+
+## Earlier checkpoint
+
 # SDK7.17 running qualification checkpoint
 
 Lastsyncfaebb60;1-16accepted91%SDK7/71.10%overall.16/20integratedgates

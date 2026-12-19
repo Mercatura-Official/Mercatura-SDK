@@ -17,7 +17,7 @@ TARGETS={
  'mercatura.wallet.group_signing':{'GroupWalletSigner':['approve','sign','evidence']},
  'mercatura.transactions.group_psbt':{'GroupPSBTInspection':[],'GroupPSBT':['parse','encode','merge','previous_outputs','prepared','inspect','finalize']},
  'mercatura.wallet.group_psbt':{'GroupWalletPSBT':['approve','export','sign','accept','result','cancel_unsigned']},
- 'mercatura.wallet.group_recovery':{'GroupRecoveryPolicy':[],'GroupWalletRecovery':['issuance_digest','restore_distribution','attest_group','attest_namespaces','attest_issuance','attest_financial_reconciliation','step','authorize_offline_custody']},
+ 'mercatura.wallet.group_recovery':{'GroupRecoveryPolicy':[],'GroupWalletRecovery':['issuance_digest','restore_distribution','restore_retirement','attest_group','attest_namespaces','attest_issuance','attest_financial_reconciliation','step','authorize_offline_custody']},
  'mercatura.wallet.group_consolidation':{'GroupConsolidationPolicy':[],'GroupConsolidationPreview':[],'GroupConsolidationPlanner':['preview']},
  'mercatura.wallet.submission':{'WalletSubmitter':['broadcast','reconcile']},
 }

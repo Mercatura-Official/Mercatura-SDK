@@ -97,12 +97,29 @@ class IndependentKeyTests(unittest.TestCase):
             with sk,pk:commitment=pk.standard_commitment().hex()
         identity=WalletIdentity(str(uuid.uuid4()),WalletKind.PRIVATE,self.network,commitment)
         with WalletDatabase(path,identity=identity):pass
+        # Connection startup has its own bounded contention contract. Keep this
+        # test focused on eight simultaneous reservations, with the original
+        # default busy timeout and no retries or reduced worker count.
+        connections=[WalletDatabase(path) for _ in range(8)]
         def worker(i):
             seed=self.native.master_seed(material)
-            with WalletSession(identity,master=seed) as session,WalletDatabase(path) as db:
+            with WalletSession(identity,master=seed) as session,connections[i] as db:
                 return KeyManager(session,db).derive('worker'+str(i)).index
-        with ThreadPoolExecutor(max_workers=8) as pool:indexes=list(pool.map(worker,range(8)))
+        try:
+            with ThreadPoolExecutor(max_workers=8) as pool:indexes=list(pool.map(worker,range(8)))
+        finally:
+            for connection in connections:connection.close()
         self.assertEqual(sorted(indexes),list(range(8)))
+
+    def test_connection_startup_contention_is_controlled_and_preserves_identity(self):
+        from concurrent.futures import ThreadPoolExecutor
+        def blocked_open():
+            with self.assertRaises(ResourceError) as caught:WalletDatabase(self.path,busy_timeout_ms=0)
+            return caught.exception.sdk_code
+        with self.db._atomic():
+            with ThreadPoolExecutor(max_workers=1) as pool:self.assertEqual(pool.submit(blocked_open).result(timeout=10),9008)
+        with WalletDatabase(self.path) as reopened:self.assertEqual(reopened.identity,self.session.identity)
+        self.assertIsNone(self.db.key_record('unissued'))
 
     def test_migration_failure_rolls_back(self):
         from unittest.mock import patch
@@ -112,7 +129,13 @@ class IndependentKeyTests(unittest.TestCase):
         for statement in SCHEMA_V1:raw.execute(statement)
         raw.execute('INSERT INTO wallet_identity VALUES(1,?,?)',(self.session.identity.wallet_id,_encode(self.session.identity)))
         raw.execute('PRAGMA application_id='+str(APPLICATION_ID));raw.execute('PRAGMA user_version=1');raw.commit();raw.close();self.path.chmod(0o600)
-        with patch('mercatura.wallet.independent_store.SCHEMA',SCHEMA_V1+('CREATE TABLE interrupted_marker (id INTEGER)','INVALID SQL')):
+        def interrupted_migration(db,*args):
+            # SDK7 uses version-specific DDL then the address/group migration.
+            # Inject a real SQL failure inside that transaction, not a malformed
+            # trusted schema constant which is no longer executed as migration.
+            db.execute('CREATE TABLE interrupted_marker (id INTEGER)')
+            db.execute('INVALID SQL')
+        with patch('mercatura.wallet.independent_store.migrate_addresses',side_effect=interrupted_migration):
             with self.assertRaises(ResourceError):WalletDatabase(self.path)
         raw=sqlite3.connect(self.path)
         self.assertEqual(raw.execute('PRAGMA user_version').fetchone()[0],1)

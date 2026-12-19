@@ -82,6 +82,23 @@ class GroupRecoveryTests(unittest.TestCase):
             with self.assertRaises(MercaturaError):
                 for _ in range(20):recovery.step()
 
+    def test_stale_retirement_restores_original_operation_without_issuing_or_losing_custody(self):
+        wallet,groups,recovery=self.restore();f=self.fixture
+        with wallet:
+            restored=groups.page()[0];f.groups.retire('original-retirement',f.group,authorize=True)
+            fresh=group_issuance_digest(f.groups,f.group)
+            with self.assertRaises(MercaturaError):recovery.attest_group(restored,expected_digest=fresh,evidence_sha256='b'*64,authorize=True)
+            with self.assertRaises(MercaturaError):recovery.restore_retirement('original-retirement',restored,evidence_sha256='b'*64)
+            recovery.restore_retirement('original-retirement',restored,evidence_sha256='b'*64,authorize=True)
+            recovery.restore_retirement('original-retirement',restored,evidence_sha256='b'*64,authorize=True)
+            self.attest(recovery,groups,digests=(fresh,self.digests[1]))
+            with self.assertRaises(MercaturaError):recovery.restore_retirement('late-retirement',groups.page()[1],evidence_sha256='b'*64,authorize=True)
+            self.ready_offline(recovery)
+            self.assertTrue(groups.inspect(restored).record.retired)
+            self.assertEqual(group_issuance_digest(groups,restored),fresh)
+            with self.assertRaises(MercaturaError):GroupAddressManager(groups).allocate('unsafe-reissue',restored,authorize=True)
+            with wallet.database._atomic(write=False) as db:self.assertEqual(db.execute("SELECT count(*) FROM wallet_group_actions WHERE operation='original-retirement'").fetchone()[0],1)
+
     def test_watch_only_recovery_then_offline_handoff_never_acquires_private_authority(self):
         f=self.fixture;records=f.groups.public_records(authorize=True);certificate,_=f.groups.monitoring_certificate(records,authorize=True)
         with f.native.public_key(certificate.public_key) as public:trusted=public.standard_commitment()

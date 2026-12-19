@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "finding": "SDK7-RECOVERY-001",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "severity": "MEDIUM",
+  "impact": "Recovery availability/completeness; original behavior remained financiallyfailclosed",
+  "correction": "Explicit monotonicrestore_retirement with original knownoperation/evidence beforemetadataattestation; idempotentexactprioroperation, no new address/custody loss/holdrelease, conflict and pinned-state mutations reject",
+  "source_and_installed_distinct_cases": 596,
+  "qualification": "SDK7_17_WHEEL_QUALIFICATION.json composite full+13case current supplement; all92runtime hashesmatched",
+  "retirement_case": "Fullsource+fullwheel named stale-retirement regressionPASS; standalonefocused1PASS6.405s",
+  "related_fixture_adjustments": "Actualversioned migrationDDLfault injection;8concurrentreservationworkers/preopenedconnections/defaulttimeouts preserved,explicitstartupresourcefailclosedcase added; no production default changes",
+  "schema_or_native_changes": false,
+  "documentation": "Current102APIinventory and grouprecovery guides reflect exactmethod",
+  "baseline": "Frozen110/prior snapshots/pinnedCore unchanged; full3840/SAN evidence unaffected",
+  "logs_sha256": {
+    "/tmp/sdk7-17-retirement-focused.log": "0e1e7ea8618085d894b9d44d932d83e3c75ce09b537a0acf2475a8ea0afac04f",
+    "/tmp/sdk7-17-key-isolated-source.log": "e2e7e811431f3159648c35e4f9609b211c4754a9d8c01ff32f205bffb2858107",
+    "/tmp/sdk7-17-key-isolated-wheel.log": "c9ef521896c2a9772d8601957fbbc8033765132a46915f45c6dade6e852a0588",
+    "/tmp/sdk7-17-final-docs.log": "4ad073b1732a8ae94ec597100a199e1e7936ce7515facaa3a0fa9c937624b977",
+    "/tmp/sdk7-17-final-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311"
+  }
+}

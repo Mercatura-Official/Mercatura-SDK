@@ -1,0 +1,478 @@
+{
+  "status": "FAIL",
+  "tests_run": 595,
+  "failures": 0,
+  "errors": 1,
+  "skipped": 0,
+  "elapsed_seconds": 1540.7757359989919,
+  "coverage": {
+    "executable_lines": 13626,
+    "executed_lines": 12188,
+    "percent": 89.45,
+    "modules": {
+      "__init__.py": {
+        "sha256": "c67d36fcba64c5b37e3e5409c9456d568ce76be88df6c3d45daab9bda4089bf4",
+        "executable_lines": 3,
+        "executed_lines": 0
+      },
+      "_version.py": {
+        "sha256": "b8f7e6d64a7f1f39c7afe814f080a05339da8e58992a244fbe72f0051b4f56ee",
+        "executable_lines": 2,
+        "executed_lines": 0
+      },
+      "addresses/__init__.py": {
+        "sha256": "8512fc91471a44ea2ddda61fe68e1e6002ffb2f460958c4a7188d76a60ff7ba8",
+        "executable_lines": 99,
+        "executed_lines": 92
+      },
+      "amounts/__init__.py": {
+        "sha256": "1e437c5710282998671c980f0c16fbe09596140861ccfd08b1197f7aa40f33d5",
+        "executable_lines": 191,
+        "executed_lines": 185
+      },
+      "blockchain/__init__.py": {
+        "sha256": "210e1f9be756c056132876171af82440b8801ed34afef898abb4d0b72c957f7a",
+        "executable_lines": 170,
+        "executed_lines": 133
+      },
+      "blockchain/utxo.py": {
+        "sha256": "2a337cc31719153fd2e9ddc22623346396469b66a87b11ad9fcc19900ead60cb",
+        "executable_lines": 183,
+        "executed_lines": 154
+      },
+      "crypto/__init__.py": {
+        "sha256": "8aff721e5ee0c0c74003b5b13c15c3c0a48125fb680804806673d817f164941e",
+        "executable_lines": 3,
+        "executed_lines": 3
+      },
+      "crypto/native.py": {
+        "sha256": "6fd62a32ddf43b66594dfb1d148833cf611ab13e53fd8675f6b0cf0a5c2af99d",
+        "executable_lines": 426,
+        "executed_lines": 414
+      },
+      "errors/__init__.py": {
+        "sha256": "f04be0cd5296cd0dab4f5bc0b5f5963ad25d7e3762733fc6686a1fa8f75a9d16",
+        "executable_lines": 74,
+        "executed_lines": 71
+      },
+      "errors/_registry.py": {
+        "sha256": "0130f6c5773c8b273cf2791ce1c105b8225396a6997ddb8b9b0f4884430f0636",
+        "executable_lines": 124,
+        "executed_lines": 124
+      },
+      "events/__init__.py": {
+        "sha256": "f2b4431acf3440a2d1e42b86345cf9778c3142516c567c34897b2a0f1649003b",
+        "executable_lines": 151,
+        "executed_lines": 134
+      },
+      "events/store.py": {
+        "sha256": "9a45a8294957107e8314aa523968653d247f0c2179a1e106d3abe3a32349f325",
+        "executable_lines": 144,
+        "executed_lines": 138
+      },
+      "exchange/__init__.py": {
+        "sha256": "fd2177c6ba9c1247452ab5953642fa64443d843ab50a140a0512f6671aad3470",
+        "executable_lines": 68,
+        "executed_lines": 47
+      },
+      "exchange/accounting.py": {
+        "sha256": "1d379dfc05f9987ab09acb85ebd2610df660efa2b2d6be1b5ab0786429c350e3",
+        "executable_lines": 144,
+        "executed_lines": 103
+      },
+      "exchange/addresses.py": {
+        "sha256": "f89257d33bf5d185f4d30dbd182ad51af49751d8f16dab569f7e11982dde2dee",
+        "executable_lines": 126,
+        "executed_lines": 37
+      },
+      "exchange/batches.py": {
+        "sha256": "c784778418fb3e8b77359d6bcaf1c64961e3ae464da2a6fd7b728f53e3fa7cfc",
+        "executable_lines": 133,
+        "executed_lines": 52
+      },
+      "exchange/consolidation.py": {
+        "sha256": "6abaad322a5d767210d99442360b3c63776702419fe76b6a5a1da42a131fb61f",
+        "executable_lines": 261,
+        "executed_lines": 245
+      },
+      "exchange/deposits.py": {
+        "sha256": "8de0c889ae52dfd07361eb4bb578f89c6bb3af0406b2b86e94b7d7afa253ba32",
+        "executable_lines": 117,
+        "executed_lines": 44
+      },
+      "exchange/fees.py": {
+        "sha256": "dcba1d9533e33d79fa5bee807c92bee5c1e471d787c72fea7b2d04a762ec8119",
+        "executable_lines": 114,
+        "executed_lines": 106
+      },
+      "exchange/history.py": {
+        "sha256": "085589c8be39244bbf48583086f69190c52ad5777cba5c03f2b58a8a5b80f43a",
+        "executable_lines": 98,
+        "executed_lines": 77
+      },
+      "exchange/mercaweave.py": {
+        "sha256": "9670d5b74906a89089a6f898659e60c905f00474915168dc34d6e322fbf178c1",
+        "executable_lines": 79,
+        "executed_lines": 71
+      },
+      "exchange/models.py": {
+        "sha256": "a0b1c0cad9852f8b10b5cf587adbcfa00721b7f4e330de6be8d998e9588473ba",
+        "executable_lines": 84,
+        "executed_lines": 84
+      },
+      "exchange/monitoring.py": {
+        "sha256": "c70be4d22fb0bd944da017db639e0bf22e56af273d08fd41aa2c168ad87d6a3a",
+        "executable_lines": 135,
+        "executed_lines": 126
+      },
+      "exchange/reconciliation.py": {
+        "sha256": "e80ca1547c719bb92b7524ec386626790d1e7e7a825fdcaa40f8a95d410f4db3",
+        "executable_lines": 79,
+        "executed_lines": 75
+      },
+      "exchange/recovery.py": {
+        "sha256": "844692d064e014ca67ed330b80ff585bdb550c8ab9574848f61d1c64bf0cfd20",
+        "executable_lines": 45,
+        "executed_lines": 37
+      },
+      "exchange/selection.py": {
+        "sha256": "d4c4d0e3adbd167f83fef5f6521f95d6cdbf69e69ae7335ff2686bd0bfb857d2",
+        "executable_lines": 65,
+        "executed_lines": 60
+      },
+      "exchange/settlement.py": {
+        "sha256": "635e9fc817476fcb64dccc75bfe2c7577251c47abb0f5d97463ab3519022a983",
+        "executable_lines": 79,
+        "executed_lines": 75
+      },
+      "exchange/store.py": {
+        "sha256": "0ec0ba3dafca96aae8567fbfdfceb21c09a132babae236d6b18bb8f97828c804",
+        "executable_lines": 1785,
+        "executed_lines": 1703
+      },
+      "exchange/treasury.py": {
+        "sha256": "ab156ddf62a3c6a9382fa77860109545c42c3fe79c236e2adbb3c34e844c352e",
+        "executable_lines": 354,
+        "executed_lines": 225
+      },
+      "exchange/wallets.py": {
+        "sha256": "77f0fef11c23be06f23134713a8ba7fd19990b968f949e12d235f710d943fa11",
+        "executable_lines": 193,
+        "executed_lines": 99
+      },
+      "exchange/withdrawals.py": {
+        "sha256": "e515eac08fc2df33c30d97cd811c46bfdcb8cc4a4e9a4958419dbf8bf0880aac",
+        "executable_lines": 241,
+        "executed_lines": 130
+      },
+      "network/__init__.py": {
+        "sha256": "d6292483ac0f943d9200aafe91344c94cc6cdb2dcfb2d2c378ddd5771367358a",
+        "executable_lines": 124,
+        "executed_lines": 117
+      },
+      "network/_reference.py": {
+        "sha256": "d9fe530efba5585a3dd47a7b8640b3efd2682779a2f2fc99523ae7a30094805d",
+        "executable_lines": 178,
+        "executed_lines": 178
+      },
+      "rpc/__init__.py": {
+        "sha256": "56d61e666a059d0be56d9dd64b442431564a455d329f0ecf3588a4e93ab423b3",
+        "executable_lines": 14,
+        "executed_lines": 14
+      },
+      "rpc/_catalogue.py": {
+        "sha256": "931d34cd182a1640a89db2450e6e006888e979a8bd244670487f97d64ce7506f",
+        "executable_lines": 160,
+        "executed_lines": 160
+      },
+      "rpc/client.py": {
+        "sha256": "ae36aa1f26e028ba935112721ced0e1a9a05d6c44fad95ffa9d6ed0c8d653209",
+        "executable_lines": 181,
+        "executed_lines": 172
+      },
+      "rpc/codec.py": {
+        "sha256": "fb9edb8309fd57ea80530009cafb90f8cf7bea93c8fa6ed139806fd7c4777e79",
+        "executable_lines": 170,
+        "executed_lines": 169
+      },
+      "rpc/config.py": {
+        "sha256": "1e69d263a353e11bf0fc14725b3c3feb673c88ae782d3531b950f7f55d708e17",
+        "executable_lines": 135,
+        "executed_lines": 132
+      },
+      "rpc/methods.py": {
+        "sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
+        "executable_lines": 118,
+        "executed_lines": 109
+      },
+      "rpc/models.py": {
+        "sha256": "fe1279c29603208aa5ebd7816fdb65b5b041bb5141b272be3991602a268dcc52",
+        "executable_lines": 129,
+        "executed_lines": 126
+      },
+      "rpc/transport.py": {
+        "sha256": "af43dd2d279d6bd1fe312cf463f14a78d1c750e303e49191e6be82a13d020a8f",
+        "executable_lines": 154,
+        "executed_lines": 149
+      },
+      "transactions/__init__.py": {
+        "sha256": "dcd26257b38b0c400cbdeec2a46569a7aef3381cd1ecbe395e379c0896251c40",
+        "executable_lines": 339,
+        "executed_lines": 100
+      },
+      "transactions/authorization.py": {
+        "sha256": "096ccb40f037997dc7684ec3279503adf0655dd74596d6c482530e3e0b95c62e",
+        "executable_lines": 29,
+        "executed_lines": 29
+      },
+      "transactions/group_authorization.py": {
+        "sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b",
+        "executable_lines": 89,
+        "executed_lines": 88
+      },
+      "transactions/group_psbt.py": {
+        "sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222",
+        "executable_lines": 146,
+        "executed_lines": 135
+      },
+      "transactions/independent.py": {
+        "sha256": "163d37b9bcc521af6739ef84f2301eabe1ceba5f8d0867f74cc6f1d1995fb724",
+        "executable_lines": 55,
+        "executed_lines": 55
+      },
+      "transactions/journal.py": {
+        "sha256": "68549575207951bd8c11e8ec3dcd20e64d095a8b7c569d09279a2d08f60b0551",
+        "executable_lines": 202,
+        "executed_lines": 187
+      },
+      "transactions/mercaweave.py": {
+        "sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727",
+        "executable_lines": 70,
+        "executed_lines": 70
+      },
+      "transactions/models.py": {
+        "sha256": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
+        "executable_lines": 137,
+        "executed_lines": 133
+      },
+      "transactions/ordered.py": {
+        "sha256": "2bedd350ee928dc1e9d3dff05f2de5af8c5e7e3a605d8e270e6e20a1a86117f1",
+        "executable_lines": 34,
+        "executed_lines": 20
+      },
+      "transactions/psbt.py": {
+        "sha256": "e52eca8a033b365dbef75da863d7375ed97a2234782f6075c6224ea41b8e1ca0",
+        "executable_lines": 169,
+        "executed_lines": 162
+      },
+      "transactions/readiness.py": {
+        "sha256": "ae6bd887da61f40eb59e3f42918edffffdf9a27eb5684ce1598d7709297d4f63",
+        "executable_lines": 48,
+        "executed_lines": 37
+      },
+      "transactions/wire.py": {
+        "sha256": "df48e5f0fb6647b3c38f4be517371105c77659635520ed44225b395f966582e5",
+        "executable_lines": 93,
+        "executed_lines": 91
+      },
+      "wallet/__init__.py": {
+        "sha256": "e6e5886c04c08254c8e3c7224b38b185073b50e61774d8d7c95f5dd1c25ae249",
+        "executable_lines": 162,
+        "executed_lines": 121
+      },
+      "wallet/addresses.py": {
+        "sha256": "21e679440c8d93549f31ece5741e1d213b17f63739efebe1278b4b82203cb581",
+        "executable_lines": 77,
+        "executed_lines": 76
+      },
+      "wallet/backup.py": {
+        "sha256": "40e44d76a948323a545182dd05b6e978f33286f04761b1780fd7f85c8b5f36de",
+        "executable_lines": 236,
+        "executed_lines": 230
+      },
+      "wallet/balance_ledger.py": {
+        "sha256": "bf676af20f8aaa701a599fca6532cdd4ca17ca6621817d1f146e7db5a5c8bcc5",
+        "executable_lines": 40,
+        "executed_lines": 40
+      },
+      "wallet/checkpoint_integrity.py": {
+        "sha256": "7759fa13c18c1b41f76901d5dc512565ee715804dee0ca6c6b15ad803cc59204",
+        "executable_lines": 17,
+        "executed_lines": 17
+      },
+      "wallet/encryption.py": {
+        "sha256": "68c9c15f0ed68e32fa351b03fbc471bcd59f98a9c07918f072eaabdfc243c925",
+        "executable_lines": 141,
+        "executed_lines": 138
+      },
+      "wallet/fees.py": {
+        "sha256": "8b4b356f692556cf56ba7377cf4865a55dc24bdf4863191a8f3683ccb8b95903",
+        "executable_lines": 99,
+        "executed_lines": 93
+      },
+      "wallet/group_addresses.py": {
+        "sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c",
+        "executable_lines": 76,
+        "executed_lines": 74
+      },
+      "wallet/group_balances.py": {
+        "sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b",
+        "executable_lines": 123,
+        "executed_lines": 122
+      },
+      "wallet/group_consolidation.py": {
+        "sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2",
+        "executable_lines": 60,
+        "executed_lines": 60
+      },
+      "wallet/group_fees.py": {
+        "sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
+        "executable_lines": 116,
+        "executed_lines": 115
+      },
+      "wallet/group_psbt.py": {
+        "sha256": "b8d09bbacbc3916f61084f6cf753c474917035c1ec55b6d768fd7d915c678abc",
+        "executable_lines": 84,
+        "executed_lines": 76
+      },
+      "wallet/group_records.py": {
+        "sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436",
+        "executable_lines": 104,
+        "executed_lines": 104
+      },
+      "wallet/group_recovery.py": {
+        "sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534",
+        "executable_lines": 204,
+        "executed_lines": 201
+      },
+      "wallet/group_schema.py": {
+        "sha256": "f291e516279392b13ce49aa2252ad3a6d9e75ad63c75e50e565b577d95dee8d0",
+        "executable_lines": 22,
+        "executed_lines": 21
+      },
+      "wallet/group_selection.py": {
+        "sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa",
+        "executable_lines": 209,
+        "executed_lines": 207
+      },
+      "wallet/group_signing.py": {
+        "sha256": "8b0f0ee4daaf89bcb03fd3aa9d7db5249f25da72e35bfe2cbc5b4a2eca137d51",
+        "executable_lines": 113,
+        "executed_lines": 108
+      },
+      "wallet/group_storage.py": {
+        "sha256": "25e0aefa5464a4455ce8a7796e3fd42f15db7570fbd3aa7661f6033a2e3c5074",
+        "executable_lines": 184,
+        "executed_lines": 178
+      },
+      "wallet/groups.py": {
+        "sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a",
+        "executable_lines": 233,
+        "executed_lines": 228
+      },
+      "wallet/independent.py": {
+        "sha256": "d30967a8d2085d15cb17c6546c39f68ceabb68c5579bdf542d4acba027ff4155",
+        "executable_lines": 138,
+        "executed_lines": 134
+      },
+      "wallet/independent_store.py": {
+        "sha256": "9b93319625447473dcd5e63ca93fd53c8c5bc495916dad1adf32c318d33eeb6b",
+        "executable_lines": 358,
+        "executed_lines": 354
+      },
+      "wallet/keys.py": {
+        "sha256": "e0253bd88f9b1bf4bc2a04c858959254481f2e635371a1dfe6d3423db2ed7c8a",
+        "executable_lines": 81,
+        "executed_lines": 79
+      },
+      "wallet/provider.py": {
+        "sha256": "d30e838929188a6d873770f15c7590126f66cfcd9b14a1086533267c008d661c",
+        "executable_lines": 237,
+        "executed_lines": 229
+      },
+      "wallet/psbt.py": {
+        "sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b",
+        "executable_lines": 180,
+        "executed_lines": 176
+      },
+      "wallet/psbt_schema.py": {
+        "sha256": "26759c337ecf1ad3565b489d4a437daa865f37301ebcaeaaa546da9943b9356b",
+        "executable_lines": 2,
+        "executed_lines": 2
+      },
+      "wallet/recovery.py": {
+        "sha256": "9c95603ee388ec67819626661f2dfabf63d3e1ef5c68eafa9c6c5357736428f0",
+        "executable_lines": 274,
+        "executed_lines": 247
+      },
+      "wallet/recovery_state.py": {
+        "sha256": "678908373ffcecdd2abcf20ad4ba31a25fd53383fdd1d9264093bb21a6b101ac",
+        "executable_lines": 37,
+        "executed_lines": 36
+      },
+      "wallet/selection.py": {
+        "sha256": "8d3a74208af47dbb29e8011615a21ec591357d7095f718538e9ec2584b0849b2",
+        "executable_lines": 167,
+        "executed_lines": 162
+      },
+      "wallet/signing.py": {
+        "sha256": "3bb22b147cea5516c1e884efcb4b04fd9c686dd0916fabf0cf756b0c29350537",
+        "executable_lines": 167,
+        "executed_lines": 162
+      },
+      "wallet/signing_schema.py": {
+        "sha256": "2ec6c143d2cde64c642cf88d2367cdde7b22a131c6a3f4d6f9f027d3c20d5c84",
+        "executable_lines": 2,
+        "executed_lines": 2
+      },
+      "wallet/signing_store.py": {
+        "sha256": "a19fe4e53a295d26795689647d8ae56e028ef869d847212c528be109fbda4792",
+        "executable_lines": 78,
+        "executed_lines": 76
+      },
+      "wallet/storage.py": {
+        "sha256": "f146db199a86d8856d8162e2edc758906684de1b7951ed068a16b8bf8ad39895",
+        "executable_lines": 310,
+        "executed_lines": 307
+      },
+      "wallet/storage_policy.py": {
+        "sha256": "1a19ccb989ec3e077ec554bf19280712147df87d5556169286ff3120aef789da",
+        "executable_lines": 21,
+        "executed_lines": 21
+      },
+      "wallet/storage_schema.py": {
+        "sha256": "a2bf717a907e33cdd94557549dfeee3c8b70a3e7a8d06b89679a8e61d9ced7f8",
+        "executable_lines": 31,
+        "executed_lines": 31
+      },
+      "wallet/submission.py": {
+        "sha256": "0618305812212c2d7f19733466f991e4d02eef9cd697289bc1694a5cceef2db6",
+        "executable_lines": 164,
+        "executed_lines": 159
+      },
+      "wallet/submission_schema.py": {
+        "sha256": "875c249346494e16cb7cdc5844ba5521cf00c3f06923c681ca551212051f096b",
+        "executable_lines": 2,
+        "executed_lines": 2
+      },
+      "wallet/sync.py": {
+        "sha256": "7aa9747e828498bc2b201bf08ec30fcd07c8bc06a4e2c152513030e74d69b1e0",
+        "executable_lines": 432,
+        "executed_lines": 423
+      },
+      "wallet/sync_recovery.py": {
+        "sha256": "5c2a086a8712d730716747e3f2f0d90b3f4684752c0cda4953a766aa35c31139",
+        "executable_lines": 98,
+        "executed_lines": 97
+      },
+      "wallet/sync_schema.py": {
+        "sha256": "3753579d0bb6070e2689be40d2ff53bfea0c07e5b8b48e6914ea01563adcb54f",
+        "executable_lines": 3,
+        "executed_lines": 3
+      }
+    },
+    "scope": "In-process SDK Python line coverage during complete unit run; excludes child processes/live Core/native internals; no branch or correctness proof"
+  },
+  "package_root": "/tmp/sdk5-package-e9bw55j0/venv/lib/python3.10/site-packages/mercatura",
+  "python": "3.10.12"
+}

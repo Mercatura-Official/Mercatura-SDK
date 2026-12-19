@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "PASS_COMPOSITE_COMPLETE_UNCHANGED_RUNTIME",
+  "source_run": 595,
+  "wheel_run": 595,
+  "each_passed": 594,
+  "each_errors": 1,
+  "each_failures": 0,
+  "skipped": 0,
+  "failing_test": "test_independent_keys.IndependentKeyTests.test_migration_failure_rolls_back",
+  "cause": "Fixture mutates SCHEMA with INVALID SQL; explicit SDK7 versioned migration no longer executes that array, reaches canonical schema-name comparison and IndexError. Trusted production schema constants remain valid.",
+  "correction": "Fault injection now executes real marker DDL then invalid SQL inside actual migrate_addresses transaction; original user_version1 and absence of marker still asserted after rollback.",
+  "runtime_modules_unchanged": 92,
+  "runtime_module_hashes_match_full_source_and_installed": true,
+  "coverage_percent": 89.45,
+  "initial_coverage_reports_preserved": [
+    "SDK7_17_SOURCE_COVERAGE.json",
+    "SDK7_17_WHEEL_COVERAGE.json"
+  ],
+  "supplement": "12 affected key/migration cases source and fresh wheel running; no need repeat unchanged594 full-suite cases",
+  "test_input_changes": [
+    "sdk/python/tests/test_independent_keys.py"
+  ],
+  "full_logs": "/tmp/sdk5-package-logs-3xg6qm8a",
+  "supplement_first_attempt": "Both restricted-sandbox12case supplements passed the corrected migration case but hit ResourceError9008 in the unchanged8-workerconcurrencycase, which passed in each full local run. No unsafe success/data loss. Requalify12 sequentially in same local environment without loweringworkers/raisingtimeouts.",
+  "initial_supplement_logs": [
+    "/tmp/sdk7-17-migration-supplement-source.log",
+    "/tmp/sdk5-package-logs-uzcik14u/installed.log"
+  ],
+  "supplement_fixture_scope": "Finalfixture separates sequential connection initialization from SAME8concurrentreservationworkers/defaultbusytimeout/no retries, adds explicitheldlock/zero-budgetResourceError9008startup preservation. Thisqualifies bothstartupfailclosed and all8reservationuniqueness; no production code or resource default changed.",
+  "source_supplement": "13PASS4.289s",
+  "current_unique_cases": 596,
+  "preserved_contention_attempts": [
+    "/tmp/sdk7-17-migration-supplement-source.log",
+    "/tmp/sdk5-package-logs-uzcik14u/installed.log",
+    "/tmp/sdk7-17-migration-local-supplement-source.log",
+    "/tmp/sdk5-package-logs-poxfd6xp/installed.log"
+  ],
+  "production_disposition": "Concurrent connection startup may hit configuredresourcebudget and controlled9008; noall-at-once startupSLA/unrestrictedconcurrencyclaim. Fullrunsoriginal8successSource/wheel; finalisolated8reservationstestpasseswithouttimeoutincrease/workerreduction.",
+  "source_supplement_tests": 13,
+  "installed_supplement_tests": 13,
+  "final_distinct_source_cases": 596,
+  "final_distinct_installed_cases": 596,
+  "unchanged_reused_cases": 583,
+  "final_source_log": "/tmp/sdk7-17-key-isolated-source.log",
+  "final_wheel_log": "/tmp/sdk7-17-key-isolated-wheel.log",
+  "all92runtime_hashes_match_current_and_fresh_wheel": true,
+  "source_status": "PASS_COMPOSITE",
+  "wheel_status": "PASS_COMPOSITE"
+}

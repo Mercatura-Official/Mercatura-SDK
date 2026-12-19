@@ -109,6 +109,26 @@ class GroupWalletRecovery(WalletRecovery):
                 else:db.execute('INSERT INTO wallet_group_issuance(operation,group_sequence,address_sequence) VALUES(?,?,?)',(operation,group.sequence,member[0]))
             self.store._audit(db,'GROUP_DISTRIBUTION_RESTORED',dict(records=len(checked),evidence_sha256=evidence_sha256))
 
+    def restore_retirement(self,operation: str,group: WalletGroup,*,evidence_sha256: str,authorize: bool=False) -> None:
+        """Restore an independently known original retirement before attestation.
+
+        Only monotonic retirement is possible. This neither issues an address nor
+        releases custody/recovery holds; an exact prior operation is idempotent.
+        """
+        if authorize is not True:raise FinancialSafetyError(8007)
+        operation_id(operation);_evidence(evidence_sha256);current=self.groups._current(group)
+        with self.database._atomic() as db:
+            state,_,name,_,_=self._names(db);current=self.groups.store._row(db,current.record_id)
+            prior=db.execute('SELECT group_sequence,kind,label FROM wallet_group_actions WHERE operation=?',(operation,)).fetchone()
+            if prior is not None:
+                if prior!=(current.sequence,'RETIRE',None):raise WalletError(6011)
+                if not current.retired:raise WalletError(6008)
+                return
+            if state['phase'] in ('COMPLETE','OFFLINE_CUSTODY_READY') or _checkpoint(db,name) is not None:raise WalletError(6011)
+            db.execute("INSERT INTO wallet_group_actions(operation,group_sequence,kind,label) VALUES(?,?,'RETIRE',NULL)",(operation,current.sequence))
+            db.execute('UPDATE wallet_groups SET retired=1,version=version+1 WHERE sequence=?',(current.sequence,))
+            self.store._audit(db,'GROUP_RETIREMENT_RESTORED',dict(operation=operation,group=current.record_id,evidence_sha256=evidence_sha256))
+
     def attest_group(self,group: WalletGroup,*,expected_digest: str,evidence_sha256: str,authorize: bool=False) -> None:
         if authorize is not True:raise FinancialSafetyError(8007)
         _evidence(expected_digest);_evidence(evidence_sha256);current=self.groups._current(group)

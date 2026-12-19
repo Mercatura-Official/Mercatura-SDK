@@ -402,7 +402,7 @@
       "id": "SDK7.15",
       "title": "Backup restoration and recovery",
       "weight": 6,
-      "status": "ACCEPTED",
+      "status": "CORRECTION_QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.15.1",
@@ -425,11 +425,13 @@
         {
           "id": "SDK7.15.4",
           "requirement": "Require external issuance freshness and financial completeness; never infer recovery from authentication/cursor alone",
-          "status": "ACCEPTED",
-          "evidence": "SDK7_15_QUALIFICATION.json"
+          "status": "CORRECTION_QUALIFIED",
+          "evidence": "SDK7_RECOVERY_001_QUALIFICATION.json",
+          "finding": "SDK7-RECOVERY-001"
         }
       ],
-      "commit": "8520357e4471c0187c20cb6476d452a55de0ae84"
+      "commit": "8520357e4471c0187c20cb6476d452a55de0ae84",
+      "correction": "SDK7-RECOVERY-001"
     },
     {
       "id": "SDK7.16",

@@ -1,5 +1,18 @@
 {
   "schema_version": 1,
   "inherited_register": "../sdk6/SDK6_MAINTENANCE_REGISTER.json",
-  "items": []
+  "items": [
+    {
+      "id": "SDK7-RECOVERY-001",
+      "severity": "MEDIUM",
+      "category": "Recovery availability/completeness; financial behavior remains fail-closed",
+      "status": "RESOLVED_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "requirement": "SDK7.15 restoration of independently current group lifecycle metadata without new issuance or loss of custody",
+      "evidence": "GroupWalletRecovery._digest binds retired status; a stale backup predating retirement fails that digest. GroupStore.metadata requires issuance readiness to retire, while recovery is held; no explicit pre-attestation retirement restore path exists.",
+      "impact": "Cannot complete an otherwise correct old-backup/portable recovery when independent latest ledger requires retired status; no unauthorized issuance/spending is enabled.",
+      "correction": "GroupWalletRecovery.restore_retirement restores original known retirement before attestation; monotonic/idempotent; no weakened holds/custody/financial policy",
+      "qualification": "SDK7_RECOVERY_001_QUALIFICATION.json",
+      "execution": "Wait for already-running full qualification to capture exact original source hashes before editing runtime; no need repeat live Core transactions/history/capacity."
+    }
+  ]
 }

@@ -48,15 +48,15 @@
     {
       "id": "SDK8-WITHDRAWAL-001",
       "severity": "MEDIUM",
-      "status": "RESOLVED_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "RESOLVED_QUALIFIED_SYNCHRONIZED",
       "problem": "Existing same-target submitted/confirmed withdrawal reconciliation returned before refreshing a later accounting hold epoch",
       "correction": "Only after original journal, exact signed identity/recipient mapping and current Core/tip verification succeeds, atomically refresh the owned unchanged operation and batch member epochs; preserve claims, inputs, bytes, state and history",
       "evidence": "SDK8_9_WITHDRAWAL_001_LIVE.json actual prior behavior reproduced; current48composite source/installed and original-only live3refunds PASS",
-      "commit": "CONTAINING_SDK8_9_COMMIT"
+      "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
     }
   ],
   "open_implementation_gates": [
-    "SDK8.9 pending synchronization; SDK8.10\u201316 mandatory gates remain open"
+    "SDK8.10 synchronization; SDK8.11\u201316 mandatory gates remain open"
   ],
   "no_unresolved_high_or_critical": true
 }

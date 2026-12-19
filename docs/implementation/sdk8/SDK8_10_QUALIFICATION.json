@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.10",
+  "status": "PASS_PENDING_COMMIT_AND_SYNCHRONIZATION",
+  "source_tests": 33,
+  "installed_tests": 33,
+  "source_scope": "15merchant scope/policy/preview cases +8SDK4treasury +10SDK4batch cases",
+  "source_log": ".qualification/sdk8/treasury/source-current.txt",
+  "wheel": "SDK8_10_WHEEL_QUALIFICATION.json",
+  "wheel_inventory": 115,
+  "retained_wheel_sha256": "b42ef4094a00d1cca13ac45c41fab669f12fe9df162f7be1830a043efa7b0879",
+  "positive_financial_gate": "SDK8_10_LIVE_QUALIFICATION.json",
+  "current_additional_guards": "SDK8_10_LIQUIDITY_QUALIFICATION.json",
+  "current_readonly_previews": "SDK8_10_READONLY_QUALIFICATION.json",
+  "cold_preparation": "SDK8_COLD_FIXTURE_PREPARATION.json",
+  "reuse": "Completed positive transactions and original merchant scope/identity/custody/destinations reused. Subsequent per-stage liquidity checks qualified by actual current reservation/negative guard gate; additional scoped settlement preview qualified read-only against original source. Existing financial engines are byte-identical to accepted SDK8.9; no financial submission repeated to test added read-only guard behavior.",
+  "unchanged_financial_engine_sha256": {
+    "exchange/treasury.py": "ab156ddf62a3c6a9382fa77860109545c42c3fe79c236e2adbb3c34e844c352e",
+    "exchange/batches.py": "c784778418fb3e8b77359d6bcaf1c64961e3ae464da2a6fd7b728f53e3fa7cfc",
+    "exchange/withdrawals.py": "c310894cf9bc015b2766d935ced0bea5f0f6fab4a63a5b1fba4accdb80e187ab",
+    "exchange/store.py": "f8f5b12d50e13058f5ffa8193bbf49ae44dff3fc6555327d401a8af68dc6d352",
+    "exchange/selection.py": "d4c4d0e3adbd167f83fef5f6521f95d6cdbf69e69ae7335ff2686bd0bfb857d2",
+    "exchange/accounting.py": "1d379dfc05f9987ab09acb85ebd2610df660efa2b2d6be1b5ab0786429c350e3",
+    "exchange/settlement.py": "635e9fc817476fcb64dccc75bfe2c7577251c47abb0f5d97463ab3519022a983",
+    "transactions/__init__.py": "dcd26257b38b0c400cbdeec2a46569a7aef3381cd1ecbe395e379c0896251c40",
+    "wallet/__init__.py": "e6e5886c04c08254c8e3c7224b38b185073b50e61774d8d7c95f5dd1c25ae249"
+  },
+  "results": [
+    "Merchant identities/wallet/network/source and explicitly approved spending capabilities verified; original monitor/issue bindings not promoted",
+    "Immutable local operation identities/terms, configured exact destinations and liquidity policy, scoped batch membership; queue/preview cannot sign or submit",
+    "Actual merchant hot-to-cold2000, separately offline-signed MW PSBT replenishment250,2member Std/MW payout600, exact fees18, hot15120/cold1744",
+    "Offline fixture reused122publicblocks/maturity101 rather than mining maturity; actual native Core backup/restore/full rescan preserved Std/MW ownership; restored cold wallet recognized2000 receipt, no cold private keys in online wallet/API",
+    "Current guards: actual14900+100fee input reservation blocks2competing payout/cold requests at minimum100;3known original unsigned intents explicitly cancelled;0newsignatures/submissions/blocks;15120balance preserved",
+    "Current scoped invoice settlement10000/6confirmations distinct from15120wallet liquidity; othermerchant rejected;0financialactions/mining",
+    "2original5000MWreceipts remain unspent forSDK8.11; main+offline125STOPPED; no nativebuild/dependency/Core/source/frozen changes"
+  ],
+  "failed_incomplete_attempts": [
+    "Initial12scope testsPASS; then currentper-step guards32PASS; final public settlement preview33source/33installedPASS. Superseded wheel32report retained privately; final115entry currentarchive retained",
+    "Liquidity qualification correctly rejected payout but its own exception handler used error.code instead of SDK error.sdk_code. Original reserve/2CLAIMED states and3privateclaims preserved; inspected actual states, corrected harness only and resumed originals to2verified rejections and3explicit known-unsigned cancellations. No financial resubmission/chain mutation"
+  ],
+  "api": "SDK8_10_API_CONTRACT.json",
+  "guide": "docs/merchant/TREASURY_PAYOUTS.md",
+  "input_integrity_reuse": "SDK8.9 frozen110/prior snapshots/historical3840evidence gate retained; approved specification and pinned Core source hashes reverified; tracked Core state unchanged, current pinned HEAD exact; owned fixture binary hashes verified on each start. Untracked owner build/support files in Core are present and left untouched.",
+  "production": "Inherited restrictions; no unrestricted production/finality/physical isolation/distributed exactly-once/autonomous financialauthorization claims",
+  "sdk9_started": false,
+  "input_sha256": {
+    "sdk/python/src/mercatura/merchant/treasury.py": "e16df581281174651e149d074cb6b6be9ca249d5db03e5ad9f2daf7dd563eecd",
+    "sdk/python/src/mercatura/merchant/__init__.py": "c6d17e9fdfddc150e21ee84e1bc4445aae8b8c1ff533c5b6d4165d7353a23401",
+    "sdk/python/tests/test_merchant_treasury.py": "cc205545b4e049ff882d4ae87e4080213148fa68db54bc8aa2ba8dc5c211c81a",
+    "scripts/sdk8_core_fixture.py": "9af534efd833832eb4f0675702038014dee7fe663d3e014e0363625faf9af6b6",
+    "scripts/sdk8_cold_fixture_prepare.py": "6c91ae231298f4cd8487b7e1f2bfb4f0a1c900010dc6984b3cdb6f0ac44007eb",
+    "scripts/sdk8_treasury_live_qualify.py": "ed4045e7a120c8b65d3a016439a15f0276ef46702e16d485bb711ce74ecee4d6",
+    "scripts/sdk8_treasury_liquidity_qualify.py": "6ec567a199e9d8c26261443f452aea6b92f76d2acaa97c7d8250f02653aeff75",
+    "scripts/sdk8_treasury_readonly_qualify.py": "91c462013982b6e2df573771f6a58544e80599dd3f63f82a6d6d108848364113"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.10",
+  "public_import": "mercatura.merchant",
+  "interfaces": {
+    "MerchantFinancialOperation": "Merchant/local/existing-engine identities, immutable kind/terms and durable execution state/txid/fee",
+    "PayoutPreview": "Allowed explicit destination, exact principal, fee ceiling, available eligible unreserved wallet liquidity and minimum retained; never authorization",
+    "MerchantPayouts": "Exact SDK4 BatchWithdrawalService composition, permanent merchant wallet binding, explicitly established destination/liquidity configurations",
+    "balance,settlement_preview": "Separate wallet liquidity from scoped original invoice eligibility and refund balances; unknown stays unknown",
+    "authorize_payout,authorize_batch": "Explicit spending/approval policies, immutable original identities, scoped member validation and exact fees; no silent recipient replacement",
+    "enqueue,preview_schedule": "Explicit existing scheduling primitives with no signing/submission authority and no foreign operation membership",
+    "claim,reserve,construct,fund,sign,validate,broadcast,reconcile,cancel": "Existing SDK4 original transaction lifecycle; explicit financial authorization, exact recipient and fee checks, current per-step minimum liquidity excluding competing reservations",
+    "merchant_custody_identity": "Public deterministic SDK4-compatible identifier for offline provisioning; no financial authority",
+    "MerchantColdTreasury": "Exact SDK4 TreasuryService composition; namespaced pinned native custody, online-to-cold transfers and authenticated public offline PSBT handoffs",
+    "register_custody,authorize_transfer,request_replenishment": "Existing native backup/recovery/verifier and allowed-destination policies, explicit authorization and permanent original terms",
+    "claim_replenishment,import_replenishment,broadcast_replenishment": "Original Core-signed PSBT extraction, fixed inputs, actual ownership/fee/recipient evidence and separate explicit submission authorization",
+    "recover_submission,recover_replenishment": "Explicit original-only reconciliation after claim loss; uncertain bytes/reservations retained; never recreate or blindly resubmit"
+  },
+  "storage": "Existing m_checkpoints and SDK4 financial/input/treasury/batch tables; no schema or database backend change",
+  "limits": "One active authorization per facade; existing qualified bounded UTXO inventory, batch members/bytes/weight/cost, RPC and storage policies; permanent intent history has no lifetime ceiling",
+  "settlement": "Default merchant6 configurable perinvoice; exchange24 unchanged; wallet/consensus maturity and ordinary transaction confirmation remain separate; no guaranteed finality",
+  "cold_isolation": "No cold private key/backup/RPC endpoint in online financial facade; deployment isolation is operator verified and never proven by SDK assertion",
+  "notification_authority": "NONE",
+  "maintenance_and_production_restrictions": "Inherited SDK3-7 and SDK8 baseline restrictions preserved; no unrestricted production or automatic arbitrary-crash recovery claim"
+}

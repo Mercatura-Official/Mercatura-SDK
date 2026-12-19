@@ -1,0 +1,18 @@
+{
+  "cancelled_known_unsubmitted_intents": 3,
+  "completed_positive_financial_execution": "SDK8_10_LIVE_QUALIFICATION.json unchanged SDK4 engines, amounts, destinations, custody and financial evidence reused; this gate qualifies added per-stage liquidity checks",
+  "current_payout_and_cold_guards": true,
+  "new_blocks": 0,
+  "new_financial_submissions": 0,
+  "new_signed_transactions": 0,
+  "node_state_after_context": "STOPPED",
+  "original_balance_preserved_base_units": "15120",
+  "original_claimed_states_preserved": true,
+  "persistent_checkpoint": ".qualification/sdk8/fixtures/merchant-main/finance/liquidity-guard.json",
+  "qualified_actual_input_reservation": true,
+  "rejected_competing_operations": 2,
+  "schema_version": 1,
+  "status": "PASS",
+  "subphase": "SDK8.10",
+  "synthetic_regtest": true
+}

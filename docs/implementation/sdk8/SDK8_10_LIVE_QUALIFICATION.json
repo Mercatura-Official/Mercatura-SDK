@@ -1,0 +1,57 @@
+{
+  "cold_backup_restore_manifest_verified": true,
+  "cold_receipt_recovered_from_backup_base_units": "2000",
+  "cold_remaining_base_units": "1744",
+  "cold_to_hot_base_units": "250",
+  "core_version": "1.0.4",
+  "default_exchange_confirmations": 24,
+  "explicit_financial_authorization": true,
+  "final_height": 125,
+  "finality_guaranteed": false,
+  "hot_remaining_base_units": "15120",
+  "hot_to_cold_base_units": "2000",
+  "mature_chain_regenerated": false,
+  "new_native_build": false,
+  "nodes_state_after_context": "STOPPED",
+  "offline_connections": 0,
+  "offline_fixture": ".qualification/sdk8/fixtures/merchant-cold",
+  "offline_network_active": false,
+  "online_cold_private_keys": false,
+  "online_fixture": ".qualification/sdk8/fixtures/merchant-main",
+  "ordinary_blocks": 3,
+  "original_group_receipts_preserved": 2,
+  "payout_base_units": "600",
+  "payout_destinations": [
+    "STANDARD_PQ",
+    "MERCAWEAVE"
+  ],
+  "payout_members": 2,
+  "physical_isolation_proven_by_sdk": false,
+  "psbt_handoff": true,
+  "scheduling_authorized_spend": false,
+  "schema_version": 1,
+  "seconds": 50.715,
+  "status": "PASS",
+  "subphase": "SDK8.10",
+  "synthetic_regtest": true,
+  "transactions": [
+    {
+      "fee_base_units": "6",
+      "local_id": "live-cold-out",
+      "signed_sha256": "b983c3ed250171c947ff2be3b6130adecd3786c52cff955594a48cf17d5b964d",
+      "txid": "524d5748a24cdbe497154bece6343fd7360a4e388dac9af82b2ed620fb67a06e"
+    },
+    {
+      "fee_base_units": "6",
+      "local_id": "live-cold-in",
+      "signed_sha256": "43cae10d792d1582eaa5104f4a42ae2b0f037d890ba4210edfa48649d7daec55",
+      "txid": "e9bb3385653a9791344292936f64ca1fdb70199f2b54e54aca9ded2f792b40e4"
+    },
+    {
+      "fee_base_units": "6",
+      "local_id": "live-payout-batch",
+      "signed_sha256": "c399e0824fe52ab816da8226b05d7c97ac9568a181635cd3c8e11d5d7cd7a69b",
+      "txid": "632741dce4a8cd101ef4c5283a08e9ffc069fb268817ba367f8ce1da58ce41d1"
+    }
+  ]
+}

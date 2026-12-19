@@ -1,0 +1,13 @@
+{
+  "current_scoped_settlement_preview": true,
+  "foreign_merchant_rejected": true,
+  "merchant_confirmations": 6,
+  "merchant_eligible_base_units": "10000",
+  "new_blocks": 0,
+  "new_financial_submissions": 0,
+  "node_state_after_context": "STOPPED",
+  "schema_version": 1,
+  "settlement_and_wallet_liquidity_are_distinct": true,
+  "status": "PASS",
+  "wallet_available_base_units": "15120"
+}

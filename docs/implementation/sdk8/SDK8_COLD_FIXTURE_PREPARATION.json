@@ -1,0 +1,20 @@
+{
+  "actual_core_backup_restore_and_full_rescan": true,
+  "connections": 0,
+  "fixture": ".qualification/sdk8/fixtures/merchant-cold",
+  "height": 122,
+  "imported_public_blocks": 122,
+  "manifest_digest": "a02656fc5f442f0f7c03ad014a7c0c3362590d8f0039e181e085b042aa064cff",
+  "maturity_chain_regenerated": false,
+  "network_active": false,
+  "new_financial_transactions": 0,
+  "nodes_state_after_context": "STOPPED",
+  "online_wallet_has_cold_keys": false,
+  "physical_isolation_proven_by_sdk": false,
+  "restored_standard_and_mercaweave_ownership": true,
+  "schema_version": 1,
+  "seconds": 31.307,
+  "shared_original_maturity_block": "c0c12da72ae21958b1aabf0f815a75b6f58b0a44c2fc9ba08ee810f3547d7e65",
+  "status": "PREPARED_FIXTURE_NOT_SDK8_10_ACCEPTANCE",
+  "synthetic_keys": true
+}

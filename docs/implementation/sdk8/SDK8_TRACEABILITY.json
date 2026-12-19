@@ -324,75 +324,86 @@
       "id": "SDK8.9",
       "title": "Refund management",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.9.1",
           "requirement": "Full and partial previews with exact refundable balances and explicit established destinations",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_9_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_9_COMMIT"
+          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
         },
         {
           "id": "SDK8.9.2",
           "requirement": "Reuse qualified construction/signing/submission and exact fee limits",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_9_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_9_COMMIT"
+          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
         },
         {
           "id": "SDK8.9.3",
           "requirement": "Durable identities/original-payment linkage and concurrent refund exclusion",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_9_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_9_COMMIT"
+          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
         },
         {
           "id": "SDK8.9.4",
           "requirement": "Multiple partial authorization cannot exceed remaining refundable balance",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_9_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_9_COMMIT"
+          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
         },
         {
           "id": "SDK8.9.5",
           "requirement": "Preserve uncertain signed originals/reservations and reconcile without recreation or input-address destination inference",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_9_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_9_COMMIT"
+          "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
         }
-      ]
+      ],
+      "commit": "2f852070439258ecc44d8435e1010788f7cca2cf"
     },
     {
       "id": "SDK8.10",
       "title": "Merchant treasury and payouts",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.10.1",
           "requirement": "Merchant balances/settlement previews distinct from available wallet liquidity",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_10_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_10_COMMIT"
         },
         {
           "id": "SDK8.10.2",
           "requirement": "Explicit treasury destinations, authorized payouts and batching through existing financial infrastructure",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_10_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_10_COMMIT"
         },
         {
           "id": "SDK8.10.3",
           "requirement": "Hot liquidity policy observations/schedules never constitute spending authorization",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_10_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_10_COMMIT"
         },
         {
           "id": "SDK8.10.4",
           "requirement": "Offline/cold custody and PSBT handoffs through qualified wallet workflows",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_10_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_10_COMMIT"
         },
         {
           "id": "SDK8.10.5",
           "requirement": "Fee and balance reconciliation, readiness/spending policies and no automatic custody assumption",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_10_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_10_COMMIT"
         }
       ]
     },

@@ -52,7 +52,7 @@ def private_directory(path):
 
 @contextmanager
 def core_fixture(name='merchant-main'):
-    if name not in ('merchant-main',): raise RuntimeError('unknown SDK8 fixture')
+    if name not in ('merchant-main','merchant-cold'): raise RuntimeError('unknown SDK8 fixture')
     BASE.mkdir(mode=0o700, exist_ok=True); private_directory(BASE)
     root = BASE / name
     if not root.exists():

@@ -35,3 +35,6 @@ __all__ += ["WebhookEndpoint", "WebhookHTTPResult", "PinnedWebhookHTTPS", "Notif
 
 from .refunds import Refund, RefundBalance, RefundPreview, RefundService
 __all__ += ["Refund", "RefundBalance", "RefundPreview", "RefundService"]
+
+from .treasury import MerchantFinancialOperation, PayoutPreview, MerchantPayouts, MerchantColdTreasury, merchant_custody_identity
+__all__ += ["MerchantFinancialOperation", "PayoutPreview", "MerchantPayouts", "MerchantColdTreasury", "merchant_custody_identity"]

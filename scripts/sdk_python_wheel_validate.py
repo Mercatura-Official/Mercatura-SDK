@@ -16,6 +16,7 @@ def validate(path):
         expected.update(("mercatura/wallet/group_schema.py", "mercatura/wallet/group_storage.py", "mercatura/wallet/groups.py", "mercatura/wallet/group_records.py", "mercatura/wallet/group_addresses.py", "mercatura/wallet/group_balances.py", "mercatura/wallet/group_selection.py", "mercatura/transactions/mercaweave.py", "mercatura/wallet/group_fees.py", "mercatura/transactions/group_authorization.py", "mercatura/wallet/group_signing.py", "mercatura/transactions/group_psbt.py", "mercatura/wallet/group_psbt.py", "mercatura/wallet/group_recovery.py"))
         expected.add("mercatura/wallet/group_consolidation.py")
         expected.add("mercatura/merchant/refunds.py")
+        expected.add("mercatura/merchant/treasury.py")
         expected.update(("mercatura/merchant/__init__.py", "mercatura/merchant/uri.py", "mercatura/exchange/merchant_schema.py", "mercatura/merchant/storage.py", "mercatura/merchant/addresses.py", "mercatura/merchant/invoices.py", "mercatura/merchant/payments.py", "mercatura/merchant/settlement.py", "mercatura/merchant/handling.py", "mercatura/merchant/events.py", "mercatura/merchant/webhook_auth.py", "mercatura/merchant/webhook_transport.py", "mercatura/merchant/webhooks.py", "mercatura/merchant/payment_sources.py"))
         expected.update(prefix + name for name in
                         ("METADATA", "WHEEL", "top_level.txt", "RECORD", "licenses/LICENSE", "licenses/sdk/python/BECH32_LICENSE.txt"))

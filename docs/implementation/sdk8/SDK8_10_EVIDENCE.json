@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.10",
+  "files": {
+    ".qualification/sdk8/treasury/cold-preparation.txt": "15303c4e69c8fc3023f014120287257d02ccea87210232ceb220c9b741885a0d",
+    ".qualification/sdk8/treasury/live-initial.txt": "74c4b12765607aace101d43719ddaa06cd905073d450a79e9f8d47aa02491ae8",
+    ".qualification/sdk8/treasury/live-liquidity-final.txt": "c11b9f1d0b3265816117e7906f6509e656f57e63f529ed2339cc7f18e67b6755",
+    ".qualification/sdk8/treasury/live-liquidity.txt": "32e23e33b0594596a4d3ba1e8e9786d261fc9e89c7a4295e26b7087116b224d3",
+    ".qualification/sdk8/treasury/live-readonly.txt": "45df7c2b84d76a36f156e341b83092e3b1ae37d8b8b820044488baeb60f89b65",
+    ".qualification/sdk8/treasury/source-current.txt": "bdb000489840f65c12d0c5a6a02220183dced434d774b8219fcc416473f048d6",
+    ".qualification/sdk8/treasury/source-final.txt": "1f00b346ca694723d2e780d66c9e7f59d36d94774a9916f9f6d90b73d90f4723",
+    ".qualification/sdk8/treasury/source-initial.txt": "3e56022ba217cce92ae39ae291bcf7e9e942366c4ce780edcd0796e063a2dff9",
+    ".qualification/sdk8/treasury/wheel-before-readonly.json": "4b79c69bc04fd5caf2eab1dac4489bcecc258f1a8082ed57259fe39b1054a358",
+    ".qualification/sdk8/treasury/wheel-current.txt": "0d00f4866c81f45e40c5945230d8e319dae8c95dda1987b7982f3e70560d2083",
+    ".qualification/sdk8/treasury/wheel-final.txt": "35e78430b10b565d1524154a2f8c1a0b944d97a8be872e8916d2bb0617d82e3b",
+    ".qualification/sdk8/treasury/final-input-integrity.json": "c2ca501683fc2766b66cb8b35acda2199b0e97b531448c8db541a2a53b032696"
+  },
+  "financial_originals": "Protected ignored online finance/treasury-live.json,liquidity-guard.json,merchant.sqlite,submission.sqlite; offlinecustody.json/cold-journal.sqlite/nativebackups/signed-replenishment.json",
+  "wheel": "SDK8_10_WHEEL_QUALIFICATION.json",
+  "persistence": "All indispensable evidence under .qualification; preserve across restarts"
+}

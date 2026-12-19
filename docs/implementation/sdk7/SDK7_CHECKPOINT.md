@@ -1,3 +1,26 @@
+# Current SDK7 group monitoring acceptance checkpoint
+
+SDK7.1-5 accepted/synchronized24%,overall64.40%, latest40afb7c.
+SDK7.6 qualified22 source/22 fresh installed PASS;90 exact wheel entries,
+3 artifact-negative guards/dependency controlsPASS; pending this commit/push.
+After authoritative sync accepted30%,overall65.00%. New GroupMonitor reuses existing
+scanner/ledger; durable bounded per-group/address/all-MercaWeave balance reports,
+protected cursors, revision invalidation, exact reservations/maturity and global
+financial/recovery holds. Synthetic mixed v2/v3 discovery/mempool/reorg/restart and
+concurrent updates PASS; no live node or spending claim. Query plan indexed, no
+new schema/database/lifetime ceilings. Continuous updates may require explicit
+snapshot restarts. Native unchanged7.2; frozen110/prior139/215/410/628/Core PASS.
+All jobs complete; no node/mining/capacity benchmark. SDK6 signed candidate untouched.
+Four inherited maintenance findings retained; full group recovery still held5004
+until mandatory7.15. Historical3840 full run remains mandatory7.17/18.
+NEXT verify6 authoritative sync; immediately7.7 extend shared selection/reservations
+with typed group-aware policies and actual key/nonce/previous-output eligibility.
+Keep integer economics/resource measures distinct, manual input order authoritative,
+no arbitrary groups sharing authorization, no automatic financial mutation.
+Then continue remaining approved7.8-18, STOPowner; noSDK8.
+
+## Previous checkpoints
+
 # Current SDK7 address acceptance checkpoint
 
 Accepted7.1/2/3/5=19%,overall63.90%; latest synchronizedf0e59cd.

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.6",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_tests": 22,
+  "installed_tests": 22,
+  "scope": "9 new MercaWeave cases plus13 unchanged shared scanner regressions; zero skips",
+  "wheel": "SDK7_6_WHEEL_QUALIFICATION.json",
+  "wheel_entries": 90,
+  "api": "SDK7_6_API_CONTRACT.json",
+  "qualified": [
+    "Shared v3 and Standard discovery: confirmed/unconfirmed repeated payments, replay and exact independent group/address/aggregate totals",
+    "Bounded indexed keyset output/member steps, protected durable continuation, restart and ledger revision invalidation requiring explicit restart",
+    "Global ambiguous-operation and recovery holds reused; missing/corrupt cursor controlled6008 and durable reconciliation hold",
+    "Coinbase101 wallet eligibility retained,100 candidate consensus distinction unchanged",
+    "Reorganization and restart retain ownership; concurrent discovery mutation rejects uncommitted frames",
+    "Indexed output-address query plan has no temporary sort; no full historical SUM/table materialization or lifetime row ceiling"
+  ],
+  "chain_evidence": "Synthetic public provider tests; no live node/Core activation or spending claim. Live integrated MercaWeave qualification remains SDK7.10/17.",
+  "native_reuse": "SDK7.2 production files unchanged;48exports/11artifacts, no new native implementation/dependency",
+  "baseline": "Frozen110/prior139/215/410/628 snapshots/Core source+binaries PASS",
+  "historical_semantic_reuse": "Relevant frozen inputs and validators unchanged; final3840 major gate remains7.17/18",
+  "initial_attempts": "6 fixture readiness failures corrected by restoring fixture readiness after output ingestion;3 fixture API field failures corrected. No failed attempt counted as passed.",
+  "logs_sha256": {
+    "/tmp/sdk7-6-balances-source.log": "58090e8a303f7828e7ff16cabba1417810841c6cdd53e8fc194e7325521606d6",
+    "/tmp/sdk7-6-balances-source-2.log": "d14ab612e0caff8cc6a329a683b84cd63b058f346f7c524bf731a1ff3f399779",
+    "/tmp/sdk7-6-discovery-source.log": "9777e30751922b307be0dc82b72d88e970192683961ed87fe50b81c14cb2ec83",
+    "/tmp/sdk7-6-discovery-source-2.log": "f13e57042e4b8bec593135c5f9bac4d948927116210e6dbc4d8bbcfdf0690755",
+    "/tmp/sdk7-6-final-source.log": "e864637a9bf19c57bb6bbdfd82d8cfcee43ba8b49ae36330a7ba80fc80d87a8d",
+    "/tmp/sdk7-6-wheel.log": "6cbce33f6fc5d2dd7fc9f1ef3b2c05cab69ee838a6ff069472f28bf217e1bd7a",
+    "/tmp/sdk7-6-docs.log": "5cdcc9934c347ab42270291ab4277a3b022917588b7b23fce43b94b4e2e75b34",
+    "/tmp/sdk7-6-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311"
+  },
+  "remaining": "Group selection/signing/live interoperability/full recovery mandatory later; per-group snapshot may require restart under continuous writes; no production throughput or unrestricted scalability claim.",
+  "next": "After verified authoritative sync accepted30% SDK7/65.00% overall; immediately SDK7.7 group-aware selection, noSDK8"
+}

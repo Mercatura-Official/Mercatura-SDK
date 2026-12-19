@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "scope": "Bounded shared group discovery and exact resumable balance reports",
+  "entrypoints": [
+    {
+      "name": "mercatura.wallet.group_balances.GroupBalancePolicy",
+      "signature": "(records_per_step: int = 128) -> None",
+      "source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b"
+    },
+    {
+      "name": "mercatura.wallet.group_balances.GroupBalanceSnapshot",
+      "signature": "(scope: str, confirmed: int, unconfirmed: int, immature: int, unknown: int, conflicted: int, reserved: int, available: int | None, height: int, block_hash: str | None, ledger_revision: int, complete_at_anchor: bool, state: str, processed: int) -> None",
+      "source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b"
+    },
+    {
+      "name": "mercatura.wallet.group_balances.GroupMonitor",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, provider: mercatura.wallet.provider.BlockchainProvider, *, policy: mercatura.wallet.group_balances.GroupBalancePolicy | None = None, sync_policy: mercatura.wallet.sync.SyncPolicy | None = None)",
+      "source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b"
+    },
+    {
+      "name": "mercatura.wallet.group_balances.GroupMonitor.step",
+      "signature": "(self) -> mercatura.wallet.sync.SyncProgress",
+      "source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b"
+    },
+    {
+      "name": "mercatura.wallet.group_balances.GroupMonitor.wallet_balances",
+      "signature": "(self) -> mercatura.wallet.sync.BalanceSnapshot",
+      "source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b"
+    },
+    {
+      "name": "mercatura.wallet.group_balances.GroupMonitor.balances",
+      "signature": "(self, group: mercatura.wallet.groups.WalletGroup | None = None, *, address: mercatura.wallet.group_addresses.GroupAddress | None = None, restart: bool = False) -> mercatura.wallet.group_balances.GroupBalanceSnapshot",
+      "source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b"
+    }
+  ]
+}

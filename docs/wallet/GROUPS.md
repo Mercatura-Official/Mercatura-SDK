@@ -51,6 +51,39 @@ A watch-only GroupManager needs a trusted NativeLibrary for verification. Enroll
 
 GroupPolicy defaults to at most64 distinct groups and4096 records per import operation; operators can explicitly configure supported limits up to the Core4096-record envelope. These budgets do not limit lifetime SQLite records. Native64-position allocation, consensus1024 members/group, portable4096 records and transaction bytes/weight/cost are different measures.
 
+## Discover funds and read bounded group balances
+
+Use `GroupMonitor(groups, provider)` with the existing public-only blockchain provider.
+`step()` uses the shared bounded chain/mempool scanner, including reorganization
+holds, repeated payments and durable restart. No seed or group secret goes to the
+provider. Its configured Core node remains trusted for chain data; this SDK does
+not independently validate consensus or bound Core's internal RPC work.
+
+`balances(group)` advances a durable exact report for that group;
+`balances(group, address=issued)` scopes it to one member, and `balances()` reports
+all MercaWeave funds, excluding unrelated Standard PQ addresses.
+`wallet_balances()` includes both systems. `GroupBalancePolicy(records_per_step=128)`
+bounds output processing and member transitions per call and must fit the wallet's
+mutation budget. Continue while state is `SCANNING`; a ledger change returns
+`STALE_RESTART_REQUIRED`, requiring explicit `restart=True` and another bounded
+pass. A continuously changing wallet can require repeated snapshots; completion
+and latency are not guaranteed under arbitrary update rates.
+
+Reports distinguish confirmed, unconfirmed, immature, unknown, conflicted and
+reserved funds. `available` is absent until the report is complete, unchanged and
+global chain, accounting and recovery holds are cleared. Normal coinbase selection
+still requires101 confirmations;100 candidate-block consensus maturity is separate.
+An old complete report cannot bypass an ambiguous submission or recovery hold.
+Historical ownership and financial evidence remain retained. A report is neither
+signing authorization nor an external customer-ledger credit instruction.
+
+This per-group view lets wallet developers compare eligible holdings before later
+selection and consolidation. Balance membership alone does not prove that inputs
+can share authorization; exact key/nonce/previous-output eligibility is still
+required. Preserve independent custody/recovery boundaries rather than combining
+groups solely for theoretical fee savings. See the economics discussion below and
+the [comprehensive MercaWeave guide](../native/MERCAWEAVE.md).
+
 ## Existing Core custody
 
 For RPC_BACKED roles, pass the qualified SDK3 WalletClient as `core_wallet`. `receive_core(operation, account=0, purpose="receive", label="", authorize=True)` delegates the existing journaled `getnewmercaweaveaddress` path, preserving recovery readiness and ambiguity protection. The local database pins the explicit endpoint/network/wallet binding before delegated execution. No independent seed is sent to Core.

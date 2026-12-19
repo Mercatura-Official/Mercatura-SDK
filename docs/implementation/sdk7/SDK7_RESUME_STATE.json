@@ -1,20 +1,20 @@
 {
-  "status": "SDK7_4_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_synchronized_commit": "f0e59cd622e7761376fe82e9d1feaa6df4f5f353",
-  "accepted_sdk7_percent": 19,
-  "overall_sdk_percent": 63.9,
-  "current_subphase": "SDK7.4",
-  "next": "After authoritative sync phases7.1-7.5 accepted24% SDK7/64.40% overall. ImmediatelySDK7.6 group discovery/exact bounded balances; noSDK8.",
+  "status": "SDK7_6_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_synchronized_commit": "40afb7c033f14f184f13529bf17c3a814f8a40fb",
+  "accepted_sdk7_percent": 24,
+  "overall_sdk_percent": 64.4,
+  "current_subphase": "SDK7.6",
+  "next": "Commit/push/verify SDK7.6, then SDK7.7 group-aware selection using existing shared reservation protections. Acceptance after synchronization30%/65.00%.",
   "jobs": [],
   "owned_core_nodes": "STOPPED",
   "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-k6zy1slf; reuse only after ownership/profile verification; do not automatically use existing signed mixed candidate",
-  "last_accepted_subphase": "SDK7.3",
-  "qualification": "SDK7_4_QUALIFICATION.json",
+  "last_accepted_subphase": "SDK7.4",
+  "qualification": "SDK7_6_QUALIFICATION.json",
   "native_install": "build/sdk7-native-install",
   "passed": [
-    "NativeSDK7.2 unchanged:18Debug/18Release/14SAN/4PythonSAN",
-    "Source storage14 plus Standard/address/financial54 distinct=68; real SQLITE_FULL/deadline/process restart/migration integrity",
-    "Pre-recovery-guard exact86-entry wheel68PASS retained; changed recovery module requires affected current qualification"
+    "22 focused source and22 fresh installed tests,90 exact wheel entries",
+    "Frozen110/prior139/215/410/628/Core unchanged",
+    "NativeSDK7.2 production unchanged; prior18Debug/18Release/14SAN/4PythonSAN valid"
   ],
   "required_later_group_recovery": "WalletRecovery.step/authorize_offline_custody explicitly5004 for group-containing recoveries until SDK7.15 implements/qualifies group attestations; group records retained/held",
   "unfinished_files": []

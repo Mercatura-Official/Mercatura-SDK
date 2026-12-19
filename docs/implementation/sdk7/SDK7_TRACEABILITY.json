@@ -93,27 +93,28 @@
       "id": "SDK7.4",
       "title": "Independent address generation",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.4.1",
           "requirement": "Explicit group selection and exact Core-compatible v3 Bech32m address parity",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_4_QUALIFICATION.json"
         },
         {
           "id": "SDK7.4.2",
           "requirement": "Durable custody and sequential permanent issuance before address distribution",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_4_QUALIFICATION.json"
         },
         {
           "id": "SDK7.4.3",
           "requirement": "Concurrent issuance, interruption, exhaustion, network separation and recovery holds",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_4_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "40afb7c033f14f184f13529bf17c3a814f8a40fb"
     },
     {
       "id": "SDK7.5",
@@ -146,22 +147,25 @@
       "id": "SDK7.6",
       "title": "Group discovery and balances",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.6.1",
           "requirement": "Extend existing providers and discovery for group/address ownership and exact aggregate balances",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_6_QUALIFICATION.json"
         },
         {
           "id": "SDK7.6.2",
           "requirement": "Confirmed unconfirmed reserved immature and spendable states; preserve100/101 maturity distinction",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_6_QUALIFICATION.json"
         },
         {
           "id": "SDK7.6.3",
           "requirement": "Bounded resumable replay, reorganization and incomplete-history/recovery holds",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_6_QUALIFICATION.json"
         }
       ]
     },
@@ -477,8 +481,8 @@
       ]
     }
   ],
-  "accepted_sdk7_percent": 19,
-  "overall_sdk_percent": 63.9,
+  "accepted_sdk7_percent": 24,
+  "overall_sdk_percent": 64.4,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
   "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
 }

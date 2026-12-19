@@ -155,6 +155,42 @@ strategies for actual holdings rather than assuming that a MercaWeave recipient
 compresses Standard PQ input authorization. Preserve group recovery and custody
 boundaries described in the [MercaWeave guide](../native/MERCAWEAVE.md).
 
+## Fund, compare fees and verify exact accounting
+
+`GroupFeePlanner(groups).issue_change(operation, change_group, authorize=True)`
+requires an explicit purpose1 group and durably allocates its owned change address.
+`preview(selection, recipients, spent_outputs=..., change=issued, limits=...)`
+uses the shared dust/change/fee safety engine. It reads authoritative wallet address
+and distribution records, verifies the native commitment and rejects substituted
+change. A copied or manually edited address object cannot establish ownership.
+The pure `fund_grouped(...)` primitive also accepts supported Standard PQ change
+under the caller's separately established ownership contract.
+
+`compare_group_costs(preview.prepared, selection.rate)` reports separate complete
+transaction bytes, full-byte fee-accounting size, conventional weight, verification
+cost, authorization bytes, group count, signature count and required network fee.
+Savings percentages are exact rational `Fraction` values; all monetary amounts stay
+integer base units. Its Standard PQ quote is a same-container counterfactual, not
+a valid alternate spend of the same MercaWeave UTXOs. A one-input group can cost
+33 more authorization bytes; eligible additional members can reduce size and fees.
+Savings depend on actual input grouping, output framing, policy and fee rounding.
+
+An optional `observed_raw` verifies the observed container's exact body, key/nonce/
+reference layout and measured dimensions. Its evidence explicitly says
+`MEASURED_CONTAINER_NOT_AUTHORIZATION`: synthetic or malformed signatures are not
+made valid by a correct size. `verify_grouped_fees(preview, raw)` separately verifies
+the exact encoded network fee, authorized recipients and limits, including the
+final signed-size framing. Cryptographic verification and live Core policy checks
+remain independent gates before authorized broadcast.
+
+`required_fee` is the quote at the approved rate; `encoded_fee` is the transaction's
+actual input/output difference. They may differ only through explicitly authorized
+remainder handling. Below-dust surplus is rejected by default; setting
+`allow_fee_remainder=True` permits the bounded excess fee. Neither function silently
+deducts a fee from a recipient or overrides the approved absolute/rate/resource caps.
+Group addresses do not compress the current spending authorization when all inputs
+are Standard PQ. See the [MercaWeave economics and recovery guide](../native/MERCAWEAVE.md).
+
 ## Existing Core custody
 
 For RPC_BACKED roles, pass the qualified SDK3 WalletClient as `core_wallet`. `receive_core(operation, account=0, purpose="receive", label="", authorize=True)` delegates the existing journaled `getnewmercaweaveaddress` path, preserving recovery readiness and ambiguity protection. The local database pins the explicit endpoint/network/wallet binding before delegated execution. No independent seed is sent to Core.

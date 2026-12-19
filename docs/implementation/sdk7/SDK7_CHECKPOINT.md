@@ -1,3 +1,34 @@
+# Current SDK7 fee qualification acceptance checkpoint
+
+SDK7.1-8 accepted/synchronized42%,overall66.20%,latest400f3bf.
+SDK7.9 qualified18 distinct source/18 fresh installed PASS,93 exact wheel entries,
+shared Standard funding/signing regressions preserved. Pending this commit/push;
+after authoritative synchronization49%SDK7/66.90%overall.
+GroupFundingPreview/fund_grouped/GroupFeePlanner reuse existing funding/change/dust/
+fee-limit engine. Authoritative owned change/distribution/nonce checked; forged
+records rejected. Exact encoded fees/remainder permission distinct from quoted
+required fees. GroupCostComparison exposes all distinct resource measures and
+integer fee/byte differences/exact rational percentages, negative one-input benefit
+and zero-fee percentage. Counterfactual Standard model is NOT a valid alternate
+spend of the same UTXOs; measured container layout is NOT signature authorization.
+Native7.2 production unchanged; frozen110/prior139/215/410/628/CorePASS. Four inherited
+findings maintained. All jobs done; no live Core node/mining/large capacity job.
+SDK6 mixed signed candidate untouched.
+NEXT verify9 authoritative sync; immediately7.10 implement exact grouped digest/
+witness signing and local verification using existing native hashes/opaque handles.
+Extend public Core oracle to compare exact body/manifest/final hashes, then reuse
+owned activated isolated fixture for actual valid grouped spending/confirmation.
+Read signing.py first and reuse its approval/claim/evidence lifecycle through small
+hooks, never build a second financial engine. Preserve wallet custody/genesis,
+trusted prior outputs, exact recipients/change/fees and one-time claims/evidence.
+SDK7.11 still must safely dispatch Standard-only GroupSelectionPlan and qualify
+mixed Standard authorization: existing standard_auth_digest rejects all non-v2
+previous outputs, so extend only in accordance with exact pinned Core semantics.
+Group recovery remains held5004 until mandatory7.15 implementation/qualification.
+Continue remaining approved7.10-18 STOPowner; noSDK8.
+
+## Previous checkpoints
+
 # Current SDK7 ordered construction acceptance checkpoint
 
 SDK7.1-7 accepted/synchronized36%,overall65.60%,latestb7967dd.

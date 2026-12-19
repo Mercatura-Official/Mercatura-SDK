@@ -44,8 +44,8 @@ def _limits(limits,fee,size):
     except ValueError:raise FinancialSafetyError(8002) from None
 
 
-def fund_standard(network,selection,recipients,*,change_address,limits,dust_rate=DEFAULT_DUST_RATE,change_position=None,locktime=0,allow_fee_remainder=False,resources=None,sequences=None):
-    if type(network) is not NetworkParameters or type(selection) is not SelectionPlan or selection.genesis_hash!=network.genesis_hash or type(limits) is not FeeLimits or type(change_address) is not Address or change_address.network!=network or type(allow_fee_remainder) is not bool:raise ValidationError(4001)
+def _fund_transaction(network,selection,recipients,*,constructor,selection_type,preview_type,change_address,limits,dust_rate=DEFAULT_DUST_RATE,change_position=None,locktime=0,allow_fee_remainder=False,resources=None,sequences=None):
+    if type(network) is not NetworkParameters or type(selection) is not selection_type or selection.genesis_hash!=network.genesis_hash or type(limits) is not FeeLimits or type(change_address) is not Address or change_address.network!=network or type(allow_fee_remainder) is not bool:raise ValidationError(4001)
     resources=TransactionResources() if resources is None else resources
     if type(resources) is not TransactionResources or type(recipients) is not tuple or not recipients:raise ValidationError(4001)
     if len(recipients)>resources.maximum_outputs:
@@ -58,7 +58,7 @@ def fund_standard(network,selection,recipients,*,change_address,limits,dust_rate
     if any(item.amount<dust_threshold(item.address,dust_rate=dust_rate) for item in recipients):raise FinancialSafetyError(8006)
     if sequences is not None and (type(sequences) is not tuple or len(sequences)!=len(selection.outputs)):raise ValidationError(4001)
     inputs=tuple(TransactionInput(row.observation.outpoint,sequence=4294967295 if sequences is None else sequences[index]) for index,row in enumerate(selection.outputs))
-    plain=construct_standard(network,inputs,recipients,locktime=locktime,resources=resources)
+    plain=constructor(network,inputs,recipients,locktime=locktime,resources=resources)
     try:plain_fee=selection.rate.fee(plain.estimated_signed_metrics.effective)
     except ValueError:raise FinancialSafetyError(8002) from None
     surplus=selection.total.units-selection.target.units
@@ -66,20 +66,24 @@ def fund_standard(network,selection,recipients,*,change_address,limits,dust_rate
     if surplus==plain_fee.units:
         if plain_fee>selection.maximum_fee:raise FinancialSafetyError(8002)
         _limits(limits,plain_fee,plain.estimated_signed_metrics.effective)
-        return FundingPreview(selection,plain,recipients,None,plain_fee,plain_fee,limits,resources,allow_fee_remainder)
+        return preview_type(selection,plain,recipients,None,plain_fee,plain_fee,limits,resources,allow_fee_remainder)
     # A placeholder computes exact output/count framing before choosing change.
-    with_change=construct_standard(network,inputs,recipients,change=TransactionOutput(change_address,Amount(1)),change_position=change_position,locktime=locktime,resources=resources)
+    with_change=constructor(network,inputs,recipients,change=TransactionOutput(change_address,Amount(1)),change_position=change_position,locktime=locktime,resources=resources)
     try:change_fee=selection.rate.fee(with_change.estimated_signed_metrics.effective)
     except ValueError:raise FinancialSafetyError(8002) from None
     remaining=surplus-change_fee.units
     if remaining>=dust_threshold(change_address,dust_rate=dust_rate).units:
-        change=TransactionOutput(change_address,Amount(remaining));prepared=construct_standard(network,inputs,recipients,change=change,change_position=change_position,locktime=locktime,resources=resources);fee=change_fee;required=change_fee
+        change=TransactionOutput(change_address,Amount(remaining));prepared=constructor(network,inputs,recipients,change=change,change_position=change_position,locktime=locktime,resources=resources);fee=change_fee;required=change_fee
     else:
         if surplus>plain_fee.units and not allow_fee_remainder:raise FinancialSafetyError(8002)
         change=None;prepared=plain;fee=Amount(surplus);required=plain_fee
     if fee>selection.maximum_fee:raise FinancialSafetyError(8002)
     _limits(limits,fee,prepared.estimated_signed_metrics.effective)
-    return FundingPreview(selection,prepared,recipients,change,fee,required,limits,resources,allow_fee_remainder)
+    return preview_type(selection,prepared,recipients,change,fee,required,limits,resources,allow_fee_remainder)
+
+
+def fund_standard(network,selection,recipients,*,change_address,limits,dust_rate=DEFAULT_DUST_RATE,change_position=None,locktime=0,allow_fee_remainder=False,resources=None,sequences=None):
+    return _fund_transaction(network,selection,recipients,constructor=construct_standard,selection_type=SelectionPlan,preview_type=FundingPreview,change_address=change_address,limits=limits,dust_rate=dust_rate,change_position=change_position,locktime=locktime,allow_fee_remainder=allow_fee_remainder,resources=resources,sequences=sequences)
 
 
 def verify_signed_fees(preview,raw):

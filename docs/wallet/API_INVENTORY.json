@@ -1298,7 +1298,7 @@
       ],
       "returns": "WalletFeePlanner",
       "source": "sdk/python/src/mercatura/wallet/fees.py",
-      "source_sha256": "108e2d5849c0e3c5c962b1cee3297ffe5cc3611f85e0fe2d3ce5dbd3a747b306"
+      "source_sha256": "8b4b356f692556cf56ba7377cf4865a55dc24bdf4863191a8f3683ccb8b95903"
     },
     {
       "qualified_name": "mercatura.wallet.fees.WalletFeePlanner.issue_change",
@@ -1328,7 +1328,7 @@
       ],
       "returns": "WalletAddress",
       "source": "sdk/python/src/mercatura/wallet/fees.py",
-      "source_sha256": "108e2d5849c0e3c5c962b1cee3297ffe5cc3611f85e0fe2d3ce5dbd3a747b306"
+      "source_sha256": "8b4b356f692556cf56ba7377cf4865a55dc24bdf4863191a8f3683ccb8b95903"
     },
     {
       "qualified_name": "mercatura.wallet.fees.WalletFeePlanner.preview",
@@ -1372,7 +1372,7 @@
       ],
       "returns": "FundingPreview",
       "source": "sdk/python/src/mercatura/wallet/fees.py",
-      "source_sha256": "108e2d5849c0e3c5c962b1cee3297ffe5cc3611f85e0fe2d3ce5dbd3a747b306"
+      "source_sha256": "8b4b356f692556cf56ba7377cf4865a55dc24bdf4863191a8f3683ccb8b95903"
     },
     {
       "qualified_name": "mercatura.wallet.signing.StandardWalletSigner",

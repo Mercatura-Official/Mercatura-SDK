@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.9",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_tests": 18,
+  "installed_tests": 18,
+  "scope": "6 new group fee/owned-change cases plus12 existing Standard fee/signing cases; zero skips",
+  "wheel": "SDK7_9_WHEEL_QUALIFICATION.json",
+  "wheel_entries": 93,
+  "api": "SDK7_9_API_CONTRACT.json",
+  "qualified": [
+    "Shared financial funding/change/dust/fee-limit engine reused for grouped previews",
+    "Permanent explicit purpose1 change issuance verified against authoritative address/distribution records and native commitment; substituted records/nonces/operations rejected",
+    "Exact recipient amounts/order/change/fees and authorized remainder handling preserved",
+    "Quotes distinguish full transaction bytes/full-byte fee size/weight/verification cost/authorization bytes/groups/signatures",
+    "Exact signed integer fee/byte differences and rational percentages; zero-fee percentage handled, single-input33-byte disadvantage represented",
+    "Same-container counterfactual Standard model clearly separated from observed container measurements and actual encoded fee",
+    "Final fee/layout equality rejects changed outputs, refs, fee metadata, previous amounts or approved resources"
+  ],
+  "implementation": "Factored existing Standard funding engine behind private constructor/preview hooks; original public Standard API and financial tests preserved",
+  "evidence_limit": "Synthetic witnesses demonstrate exact layout/financial measurements, not signatures or Core acceptance. Model required fees are not actual paid fees. Actual live grouped spending remains7.10/17.",
+  "source_attempt": "Initial test fixture imported a TestCase class, causing7 extra inherited cases to run and one missing-oracle-environment failure. Fixed module-only fixture import; final6 new cases and wheel18 allPASS; no inherited duplicate or failed case counted.",
+  "remaining_in_phase": [
+    "Full cryptographic grouped signing7.10",
+    "Full mixed authorization and safe Standard-only GroupSelectionPlan dispatch7.11; current grouped funder intentionally requires actual v3 input",
+    "Group PSBT/recovery7.12/15"
+  ],
+  "native_reuse": "Native7.2 production unchanged48exports/11artifacts; no new dependency",
+  "baseline": "Frozen110/prior139/215/410/628 snapshots/pinned Core unchanged PASS",
+  "logs_sha256": {
+    "/tmp/sdk7-9-standard-source.log": "a74125630f947de7eed106ea0fed0c80fa85b929017f08a6c40b0db12fdbde9c",
+    "/tmp/sdk7-9-fees-source.log": "698121322b2ff67860232d6c7f83e7edde17e40a194cca146066dcb0f0a4ed7b",
+    "/tmp/sdk7-9-final-group-source.log": "5c615112b8c9ef470092b407c8ccfa06029f96ba0774f75d378d214c7e77cd1a",
+    "/tmp/sdk7-9-wheel.log": "f83ccafa52a3b8510d113ad6153735931f9e734b540e19b7c9e7595f747026f8",
+    "/tmp/sdk7-9-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311",
+    "/tmp/sdk7-9-final-docs.log": "91e9544b712529bae04b723f6bc4ae03a84b10f7613ff9637c7849fea988173e"
+  },
+  "next": "After verified authoritative sync49% SDK7/66.90% overall; immediately7.10 grouped transaction signing and actual isolated Core acceptance. NoSDK8"
+}

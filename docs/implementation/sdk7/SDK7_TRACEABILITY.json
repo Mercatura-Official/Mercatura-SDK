@@ -201,48 +201,52 @@
       "id": "SDK7.8",
       "title": "Independent transaction construction",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.8.1",
           "requirement": "Core-compatible ordered inputs/outputs, separate repeated destinations and exact recipient/change accounting",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_8_QUALIFICATION.json"
         },
         {
           "id": "SDK7.8.2",
           "requirement": "Eligible grouped inputs and supported multiple groups using existing models",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_8_QUALIFICATION.json"
         },
         {
           "id": "SDK7.8.3",
           "requirement": "Validate activation serialization amounts authorization bytes weight verification cost and policy budgets",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_8_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "400f3bf07d70d713204757070a4fbe9e4e5c8311"
     },
     {
       "id": "SDK7.9",
       "title": "Fee and transaction-size optimization",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.9.1",
           "requirement": "Precise Standard PQ and eligible grouped strategy comparisons",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_9_QUALIFICATION.json"
         },
         {
           "id": "SDK7.9.2",
           "requirement": "Expose distinct bytes/full-byte fee size/weight/verification cost/group overhead/fee and exact savings",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_9_QUALIFICATION.json"
         },
         {
           "id": "SDK7.9.3",
           "requirement": "Qualify estimates against actual final transactions/Core; never claim universal historic savings",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_9_QUALIFICATION.json"
         }
       ]
     },
@@ -489,8 +493,8 @@
       ]
     }
   ],
-  "accepted_sdk7_percent": 36,
-  "overall_sdk_percent": 65.6,
+  "accepted_sdk7_percent": 42,
+  "overall_sdk_percent": 66.2,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
   "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
 }

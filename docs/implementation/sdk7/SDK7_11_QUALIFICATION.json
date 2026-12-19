@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.11",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_tests": 32,
+  "installed_tests": 32,
+  "wheel": "SDK7_11_WHEEL_QUALIFICATION.json",
+  "wheel_entries": 95,
+  "api": "SDK7_11_API_CONTRACT.json",
+  "live": "SDK7_11_LIVE_QUALIFICATION.json",
+  "scope": "5 new mixed/dispatch cases plus27 affected group/Standard authorization/signing/fee cases; zero skips",
+  "qualified": [
+    "Standard PQ digest correctly binds complete v2/v3 previous-output context while requiring the target input be v2; exact pinned Core ComputeMercaturaPQAuthDigestV1 parity",
+    "Strict mixed local verification checks each actual Standard commitment/signature and every separate grouped signature; no bypass callback",
+    "Private unified signer handles Standard/group/mixed inputs and distinct groups with existing immutable operation/claim/reservation/evidence lifecycle",
+    "Standard-only GroupSelectionPlan retains original operation and safely dispatches to preserved Standard funding/signing; no recreation/conversion to a new intent",
+    "Failure after a group signature before Standard signature leaves one-time hold and no partial financial evidence",
+    "Actual Core-confirmed two-group, mixed Standard-first anchor1 and Standard-only transactions; repeated outputs and mixed destinations preserved",
+    "Three live spends fee11 units each, exact final1961-unit balance, original source fixture unchanged; no new private material exported to Core"
+  ],
+  "core_verifier": "Actual unmodified Core Standard PQ witness structure/commitment, precomputed hash/digest and ML-DSA verification supplied as mandatory non-v3 verifier; no lambdaTrue authorization",
+  "core_test_build": "Initial missing SHA256Uint256/TaggedHash references resolved by adding existing Core hash.cpp to optional oracle; no new runtime dependency or Core change",
+  "additional_core_source_sha256": {
+    "src/script/interpreter.cpp": "a608240fbac5ea08f7f781b192b6df6d6943569bcd6fb50efc796a8a43b3a781",
+    "src/crypto/mercatura_pqkey.cpp": "d7454642a6159760905c4149b4fa211b4660837fea9a379d3bbc6e9a45b41bef",
+    "src/hash.cpp": "96a57445526b9d3ee840a17bff153115fdccb54eabb066c8ec9af90402a54e55"
+  },
+  "native_reuse": "Production7.2 unchanged48exports/11installed artifacts; C ABI and runtime dependencies unchanged",
+  "baseline": "Frozen110/prior139/215/410/628/Core source+binaries PASS; full3840 remains mandatory17/18 gate",
+  "remaining": "PSBT/offline12,submission13,consolidation14,full group recovery15,docs16/integrated17/final18; four inherited maintenance matters remain",
+  "logs_sha256": {
+    "/tmp/sdk7-11-core-build.log": "528742613777d531a0d29b2b1b467e23d3a878b82bf10c2764a4b529014fa2d9",
+    "/tmp/sdk7-11-core-build-2.log": "9afc902013735d418783888d34762fbdcc8daecc15963be1b0e708579f160b65",
+    "/tmp/sdk7-11-mixed-source.log": "919988bab5b680925a31042f01f1bdb55ff6cc437bb6c9038f2d2dd2c5ed7d46",
+    "/tmp/sdk7-11-final-source.log": "6ff8c46b182d3a1f691d9f16173257661ca5013819dd6edce99ac94f77c1d3dc",
+    "/tmp/sdk7-11-live.log": "60dc1dfa93772d01497bfbab3d5946f94c20a42b6a65e92ab75a93609688e14c",
+    "/tmp/sdk7-11-wheel.log": "bbc0c833f0835d32f5fe8deb9086dcdb8ebbcf73295a08645a91f1e1b04d92be",
+    "/tmp/sdk7-11-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311",
+    "/tmp/sdk7-11-final-docs.log": "532099a42719a4fa148e39eff762f1b5032ca166d0e41c4513aa3ab0f9bce40c"
+  },
+  "next": "After authoritative sync63%SDK7/68.30%overall; immediately12 PSBT/offline extension, respecting required15 recovery/readiness dependency; noSDK8"
+}

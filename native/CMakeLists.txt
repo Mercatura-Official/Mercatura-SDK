@@ -197,7 +197,8 @@ if(BUILD_TESTING AND MCA_CORE_REFERENCE AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
     ${core}/crypto/hmac_sha3_384.cpp ${core}/crypto/hkdf_sha3_384.cpp
     ${core}/crypto/mercatura_pqderive.cpp ${core}/crypto/mercatura_pqhash.cpp
     ${core}/crypto/mercatura_mldsa.c ${core}/crypto/mldsa_native/mldsa/mldsa_native.c
-    ${core}/script/pqgroup.cpp ${core}/script/script.cpp ${core}/primitives/transaction.cpp
+    ${core}/script/pqgroup.cpp ${core}/script/script.cpp ${core}/script/interpreter.cpp
+    ${core}/crypto/mercatura_pqkey.cpp ${core}/hash.cpp ${core}/primitives/transaction.cpp
     ${core}/wallet/pqportable.cpp ${core}/support/lockedpool.cpp ${core}/support/cleanse.cpp)
   target_include_directories(mca_core_parity PRIVATE ${core} ${core}/crypto/mldsa_native/mldsa)
   target_compile_definitions(mca_core_parity PRIVATE DISABLE_OPTIMIZED_SHA256 MLD_CONFIG_PARAMETER_SET=65 MLD_CONFIG_CORE_API_ONLY)

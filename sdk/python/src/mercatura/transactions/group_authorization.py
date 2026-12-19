@@ -12,6 +12,7 @@ from mercatura.transactions.independent import TransactionResources
 from mercatura.transactions.mercaweave import UnsignedGroupTransaction,AuthorizationGroup,construct_grouped,group_manifest
 from mercatura.transactions.wire import decode_transaction,serialize_transaction
 from mercatura.errors import ValidationError,FinancialSafetyError,CompatibilityError
+from .authorization import standard_auth_digest,STANDARD_CONTEXT
 
 GROUP_CONTEXT=b'Mercatura/PQGroupAuth/v1'
 
@@ -53,12 +54,14 @@ def grouped_digests(native: NativeLibrary,prepared: UnsignedGroupTransaction) ->
     return GroupDigests(components,tx_hash,manifest,tuple(authorization))
 
 
-def attach_group_signatures(prepared: UnsignedGroupTransaction,signatures: tuple[bytes,...],*,resources: TransactionResources|None=None) -> bytes:
+def attach_group_signatures(prepared: UnsignedGroupTransaction,signatures: tuple[bytes,...],*,standard_witnesses: tuple[tuple[bytes,...]|None,...]|None=None,resources: TransactionResources|None=None) -> bytes:
     """Assemble immutable witness bytes only after every supplied signature exists."""
     if type(prepared) is not UnsignedGroupTransaction or type(signatures) is not tuple or len(signatures)!=len(prepared.groups) or any(type(signature) is not bytes or len(signature)!=3309 for signature in signatures):raise ValidationError(4005)
     resources=TransactionResources() if resources is None else resources
     if type(resources) is not TransactionResources:raise ValidationError(4001)
-    witnesses=[None]*len(prepared.transaction.inputs)
+    count=len(prepared.transaction.inputs)
+    if standard_witnesses is not None and (type(standard_witnesses) is not tuple or len(standard_witnesses)!=count or any(witness is not None and (type(witness) is not tuple or any(type(part) is not bytes for part in witness) or tuple(map(len,witness))!=(3309,1952)) for witness in standard_witnesses)):raise ValidationError(4005)
+    witnesses=[None]*count if standard_witnesses is None else list(standard_witnesses)
     for group,signature in zip(prepared.groups,signatures):
         for member in group.members:
             if member.input_index>=len(witnesses) or witnesses[member.input_index] is not None:raise ValidationError(4005)
@@ -82,9 +85,12 @@ def verify_grouped(native: NativeLibrary,prepared: UnsignedGroupTransaction,raw:
     for group in prepared.groups:
         for member in group.members:
             expected[member.input_index]=(group,member)
-    if any(entry is None for entry in expected):raise CompatibilityError(5004)
-    for index,(group,member) in enumerate(expected):
+    for index,entry in enumerate(expected):
         witness=signed.inputs[index].witness
+        if entry is None:
+            if tuple(map(len,witness))!=(3309,1952):raise ValidationError(4005)
+            continue
+        group,member=entry
         if index==group.anchor:
             if len(witness)!=3 or len(witness[0])!=3309 or witness[1:]!=(group.public_key,member.nonce):raise ValidationError(4005)
         elif witness!=(member.nonce,group.anchor.to_bytes(4,'little')):raise ValidationError(4005)
@@ -93,4 +99,12 @@ def verify_grouped(native: NativeLibrary,prepared: UnsignedGroupTransaction,raw:
     for group,digest in zip(prepared.groups,digests.authorization):
         with native.public_key(group.public_key) as public:
             if not public.verify(digest,signed.inputs[group.anchor].witness[0],context=GROUP_CONTEXT):return False
+    for index,entry in enumerate(expected):
+        if entry is not None:continue
+        witness=signed.inputs[index].witness
+        if prepared.spent_outputs[index].script[:2]!=b'\x52\x20':raise FinancialSafetyError(8004)
+        with native.public_key(witness[1]) as public:
+            if public.standard_commitment()!=prepared.spent_outputs[index].script[2:]:return False
+            digest=standard_auth_digest(native,prepared.network,prepared.transaction,prepared.spent_outputs,index)
+            if not public.verify(digest,witness[0],context=STANDARD_CONTEXT):return False
     return True

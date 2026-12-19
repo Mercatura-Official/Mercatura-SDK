@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "scope": "Mixed verification and unified Standard-only selection/signing with unchanged C ABI",
+  "entrypoints": [
+    {
+      "name": "mercatura.transactions.authorization.standard_auth_digest",
+      "signature": "(native, network, transaction, spent_outputs, input_index)",
+      "source": "sdk/python/src/mercatura/transactions/authorization.py",
+      "source_sha256": "096ccb40f037997dc7684ec3279503adf0655dd74596d6c482530e3e0b95c62e"
+    },
+    {
+      "name": "mercatura.transactions.group_authorization.attach_group_signatures",
+      "signature": "(prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction, signatures: tuple[bytes, ...], *, standard_witnesses: tuple[tuple[bytes, ...] | None, ...] | None = None, resources: mercatura.transactions.independent.TransactionResources | None = None) -> bytes",
+      "source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b"
+    },
+    {
+      "name": "mercatura.transactions.group_authorization.verify_grouped",
+      "signature": "(native: mercatura.crypto.native.NativeLibrary, prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction, raw: bytes, *, resources: mercatura.transactions.independent.TransactionResources | None = None) -> bool",
+      "source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b"
+    },
+    {
+      "name": "mercatura.wallet.group_fees.GroupFundingPreview",
+      "signature": "(selection: mercatura.wallet.group_selection.GroupSelectionPlan, prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction | mercatura.transactions.independent.UnsignedStandardTransaction, recipients: tuple[mercatura.transactions.models.TransactionOutput, ...], change: mercatura.transactions.models.TransactionOutput | None, encoded_fee: mercatura.amounts.Amount, required_fee: mercatura.amounts.Amount, limits: mercatura.amounts.FeeLimits, resources: mercatura.transactions.independent.TransactionResources, allow_fee_remainder: bool) -> None",
+      "source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751"
+    },
+    {
+      "name": "mercatura.wallet.group_fees.compare_group_costs",
+      "signature": "(prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction | mercatura.transactions.independent.UnsignedStandardTransaction, rate: mercatura.amounts.FeeRate, *, observed_raw: bytes | None = None, resources: mercatura.transactions.independent.TransactionResources | None = None) -> mercatura.wallet.group_fees.GroupCostComparison",
+      "source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751"
+    },
+    {
+      "name": "mercatura.wallet.group_fees.fund_grouped",
+      "signature": "(native: mercatura.crypto.native.NativeLibrary, network: mercatura.network.NetworkParameters, selection: mercatura.wallet.group_selection.GroupSelectionPlan, recipients: tuple[mercatura.transactions.models.TransactionOutput, ...], *, spent_outputs: tuple[mercatura.transactions.models.SpentOutput, ...], change_address: mercatura.addresses.Address, limits: mercatura.amounts.FeeLimits, dust_rate: mercatura.amounts.FeeRate = FeeRate(numerator=1, denominator=1000), change_position: int | None = None, locktime: int = 0, allow_fee_remainder: bool = False, resources: mercatura.transactions.independent.TransactionResources | None = None, sequences: tuple[int, ...] | None = None) -> mercatura.wallet.group_fees.GroupFundingPreview",
+      "source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751"
+    },
+    {
+      "name": "mercatura.wallet.group_signing.GroupWalletSigner",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, provider, *, selection_policy: mercatura.wallet.group_selection.GroupSelectionPolicy | None = None, resources: mercatura.transactions.independent.TransactionResources | None = None, dust_rate: mercatura.amounts.FeeRate = FeeRate(numerator=1, denominator=1000))",
+      "source": "sdk/python/src/mercatura/wallet/group_signing.py",
+      "source_sha256": "ed21febd907bdabfc94f96f60494de9ed8d2503e9b49be037821b1ae23bb6ec9"
+    }
+  ]
+}

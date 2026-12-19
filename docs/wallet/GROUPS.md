@@ -1,6 +1,6 @@
 # MercaWeave groups for independent wallet developers
 
-This guide describes the SDK7 group lifecycle, monitoring, selection, funding and grouped signing layers over the qualified SDK6 wallet engine. Complete mixed/offline workflows and full group recovery still have later SDK7 acceptance gates. Version1.0.0-dev is restricted development software, not a public stable release or independent security certification. Keep private files in owned0700 directories and load only explicitly trusted native artifacts.
+This guide describes the SDK7 group lifecycle, monitoring, selection, funding and grouped signing layers over the qualified SDK6 wallet engine. Offline workflows and full group recovery still have later SDK7 acceptance gates. Version1.0.0-dev is restricted development software, not a public stable release or independent security certification. Keep private files in owned0700 directories and load only explicitly trusted native artifacts.
 
 ## Create and inspect a private or offline group
 
@@ -126,8 +126,8 @@ release uncertain reservations or recreate signed operations after a timeout.
 For wallet/exchange integrators this makes eligible grouped spending an explicit
 economic choice while preserving separate custody and recovery responsibilities.
 Read [comprehensive MercaWeave guidance](../native/MERCAWEAVE.md) before selecting
-group boundaries or consolidating funds. Grouped signing and actual Core spend
-qualification remain later SDK7 gates at this development checkpoint.
+group boundaries or consolidating funds. Grouped signing and supported mixed/Standard-only paths now have actual isolated Core
+confirmation evidence; offline/recovery and integrated release gates remain separate.
 
 ## Construct an ordered public transaction
 
@@ -149,8 +149,8 @@ override is an isolated test profile, never a change to public-network constants
 The result reports estimated final signed resources; its unsigned bytes and group
 manifest carry no authorization. A successful public layout check cannot establish
 private custody, valid signatures, current spendability, Core policy acceptance or
-confirmation. Mixed public containers are structurally supported; complete mixed
-signing still requires its later SDK7 qualification gate. Compare eligible group
+confirmation. Mixed Standard PQ/MercaWeave inputs and multiple distinct groups are supported and
+qualified against actual Core, including their separate signature verification. Compare eligible group
 strategies for actual holdings rather than assuming that a MercaWeave recipient
 compresses Standard PQ input authorization. Preserve group recovery and custody
 boundaries described in the [MercaWeave guide](../native/MERCAWEAVE.md).
@@ -203,7 +203,8 @@ before signed bytes become durable transaction evidence.
 
 At this checkpoint the controller supports MercaWeave spending inputs and Standard
 PQ or MercaWeave recipients, including repeated outputs and owned change. Mixed
-spending-input authorization remains the separate SDK7.11 gate. The exact
+spending inputs and multiple groups are qualified through SDK7.11; a Standard-only
+GroupSelectionPlan safely uses the preserved Standard PQ engine. The exact
 transaction/body/manifest/final digests and signatures match unmodified Core;
 isolated activated regtest accepted and confirmed an actual two-input, one-group
 transaction with two separate750-unit outputs and a6-unit fee. This is a specific
@@ -240,3 +241,30 @@ The reference authorization witness is5301 bytes for an anchor and39 per additio
 Shared authorization increases the possible impact of compromised group authorization material across associated funds. Choose groups according to custody separation and operational risk, not compression alone. Protect master/child material, public monitoring metadata, immutable issuance histories, backups and submission journals. A seed-only record does not restore every imported key, issuance decision or financial operation. Never silently recreate a signed/uncertain payment or release reservations because a worker expired.
 
 Use meaningful typed policies for resource budgets and explicit role choices. Preserve exact integer amounts,24-confirmation ordinary exchange policy separately from100/101 coinbase maturity, and fail-closed incomplete history. Read [comprehensive MercaWeave guidance](../native/MERCAWEAVE.md), the [frozen specification](../../specifications/SDK_MERCAWEAVE_SPECIFICATION.md), [backup/recovery guidance](BACKUP_RECOVERY.md) and the [current SDK7 architecture](../implementation/sdk7/SDK7_ARCHITECTURE.md).
+
+## Supported interoperability
+
+SDK7.11 qualified actual Core-confirmed separate-group, mixed-input and Standard-only
+payments on the existing isolated fixture. The measured two-input transactions cost
+11 base units each:10825 bytes for two independent groups,10792 for one Standard PQ
+and one MercaWeave input, and10716 for two Standard PQ inputs. These particular
+workloads demonstrate that unrelated groups and a single grouped input do not
+necessarily save fees. Compression requires actual eligible shared authorization.
+All recipient amounts, repeated outputs, change, fees and the unified wallet balance
+were preserved; no new private custody material was passed to Core.
+
+The grouped verifier checks every Standard PQ signature with its exact input-index
+and complete previous-output context. It accepts no caller-provided bypass callback.
+The Core parity oracle uses Core's actual Standard witness/digest functions and
+ML-DSA verification as the non-v3 verifier, rather than treating an existing grouped
+signature as authority over Standard inputs. Partial signing failures publish no
+partial financial transaction and retain the original one-time claim.
+
+A Standard-only selection through GroupCoinSelector/GroupWalletSigner retains the
+same durable operation/approval identity and dispatches to the existing Standard
+engine. It never substitutes another operation or silently changes input policy.
+Public resource quotes report zero authorization groups for this path. Ordinary
+wallet developers may continue using the existing Standard-specific interfaces.
+Read [MercaWeave guidance](../native/MERCAWEAVE.md) when choosing group boundaries,
+Standard-only policy or mixed inputs; offline/PSBT and complete recovery remain their
+separate mandatory SDK7 gates.

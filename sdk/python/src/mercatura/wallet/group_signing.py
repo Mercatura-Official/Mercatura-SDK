@@ -8,6 +8,7 @@ from mercatura.transactions.models import SpentOutput
 from mercatura.transactions.independent import TransactionResources
 from mercatura.transactions.wire import decode_transaction
 from mercatura.transactions.group_authorization import GROUP_CONTEXT,grouped_digests,attach_group_signatures,verify_grouped
+from mercatura.transactions.authorization import standard_auth_digest,STANDARD_CONTEXT
 from mercatura.errors import ValidationError,WalletError,FinancialSafetyError,CompatibilityError
 from .groups import GroupManager
 from .group_addresses import GroupAddressManager
@@ -83,7 +84,6 @@ class GroupWalletSigner(StandardWalletSigner):
 
     def _validate_preview(self,preview,*,verify_ownership=True):
         if type(preview) is not GroupFundingPreview or preview.selection.wallet_id!=self.wallet.identity.wallet_id or preview.prepared.network!=self.wallet.identity.network:raise ValidationError(4001)
-        if len(preview.selection.group_inputs)!=len(preview.selection.outputs):raise CompatibilityError(5004)
         selection=self._selection_from_saved(preview.selection.approval(),preview.selection.outputs)
         decoded=decode_transaction(bytes.fromhex(preview.prepared.transaction.raw),maximum_bytes=preview.resources.maximum_bytes)
         if decoded!=preview.prepared.transaction:raise FinancialSafetyError(8006)
@@ -93,14 +93,16 @@ class GroupWalletSigner(StandardWalletSigner):
             change_address=ScriptPubKey(self._spent(selection)[0].script).address(self.wallet.identity.network)
         else:change_address=preview.change.address
         rebuilt=self._fund_preview(selection,preview.recipients,change_address=change_address,limits=preview.limits,dust_rate=self.dust_rate,change_position=preview.prepared.change_index,locktime=decoded.locktime,allow_fee_remainder=preview.allow_fee_remainder,resources=preview.resources,sequences=tuple(item.sequence for item in decoded.inputs))
-        if rebuilt.prepared.transaction!=decoded or rebuilt.prepared.groups!=preview.prepared.groups or rebuilt.prepared.recipient_indexes!=preview.prepared.recipient_indexes or rebuilt.encoded_fee!=preview.encoded_fee or rebuilt.required_fee!=preview.required_fee or rebuilt.prepared.change_index!=preview.prepared.change_index or rebuilt.prepared.estimated_signed_metrics!=preview.prepared.estimated_signed_metrics or rebuilt.prepared.verification_cost!=preview.prepared.verification_cost:raise FinancialSafetyError(8006)
-        if tuple((output.outpoint,output.amount,output.script) for output in rebuilt.prepared.spent_outputs)!=tuple((output.outpoint,output.amount,output.script) for output in preview.prepared.spent_outputs):raise FinancialSafetyError(8006)
+        if rebuilt.prepared.transaction!=decoded or getattr(rebuilt.prepared,'groups',())!=getattr(preview.prepared,'groups',()) or rebuilt.prepared.recipient_indexes!=preview.prepared.recipient_indexes or rebuilt.encoded_fee!=preview.encoded_fee or rebuilt.required_fee!=preview.required_fee or rebuilt.prepared.change_index!=preview.prepared.change_index or rebuilt.prepared.estimated_signed_metrics!=preview.prepared.estimated_signed_metrics or rebuilt.prepared.verification_cost!=preview.prepared.verification_cost:raise FinancialSafetyError(8006)
+        if preview.selection.group_inputs and tuple((output.outpoint,output.amount,output.script) for output in rebuilt.prepared.spent_outputs)!=tuple((output.outpoint,output.amount,output.script) for output in preview.prepared.spent_outputs):raise FinancialSafetyError(8006)
         return rebuilt,change_record
 
     def _signing_context(self):
         self.groups.native.validate_protocol_context(9,GROUP_CONTEXT)
+        self.groups.native.validate_protocol_context(4,STANDARD_CONTEXT)
 
     def _sign_witnesses(self,preview,spent,current):
+        if not preview.selection.group_inputs:return super()._sign_witnesses(preview,spent,current)
         if tuple((output.outpoint,output.amount,output.script) for output in spent)!=tuple((output.outpoint,output.amount,output.script) for output in preview.prepared.spent_outputs):raise FinancialSafetyError(8004)
         prepared=replace(preview.prepared,spent_outputs=spent)
         digests=grouped_digests(self.groups.native,prepared);signatures=[]
@@ -110,6 +112,14 @@ class GroupWalletSigner(StandardWalletSigner):
                 signature=secret.sign(digest,context=GROUP_CONTEXT)
                 if not public.verify(digest,signature,context=GROUP_CONTEXT):raise FinancialSafetyError(8013)
                 signatures.append(signature)
-        raw=attach_group_signatures(prepared,tuple(signatures),resources=preview.resources)
+        standard=[]
+        for index,row in enumerate(current):
+            if spent[index].script[:2]==b'\x53\x20':standard.append(None);continue
+            with self._owned_key(row.observation.address_sequence,spent[index].script) as (secret,public):
+                digest=standard_auth_digest(self.groups.native,prepared.network,prepared.transaction,spent,index)
+                signature=secret.sign(digest,context=STANDARD_CONTEXT)
+                if not public.verify(digest,signature,context=STANDARD_CONTEXT):raise FinancialSafetyError(8013)
+                standard.append((signature,public.export()))
+        raw=attach_group_signatures(prepared,tuple(signatures),standard_witnesses=tuple(standard),resources=preview.resources)
         if not verify_grouped(self.groups.native,prepared,raw,resources=preview.resources):raise FinancialSafetyError(8013)
         return tuple(item.witness for item in decode_transaction(raw).inputs)

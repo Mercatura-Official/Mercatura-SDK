@@ -1,3 +1,39 @@
+# Current SDK7 mixed interoperability acceptance checkpoint
+
+SDK7.1-10 accepted/synchronized56%,overall67.60%,latestc04ac9c.
+SDK7.11 qualified32 source/32 fresh installed PASS,95 exact wheel entries.
+Pending this commit/push; after authoritative sync63%SDK7/68.30%overall.
+Exact Standard PQ digest now accepts complete v2/v3 context, requires targetv2;
+Core actual ComputeMercaturaPQAuthDigestV1/CheckMercaturaPQWitnessStructureV1 and
+ML-DSA verification provide genuine mixed parity, no bypass callback. Pure grouped
+verifier checks all Standard and grouped signatures. Unified signer/fee path safely
+dispatches Standard-only GroupSelectionPlan to existing Standard engine, preserving
+original operation/claim and exact authority. Mixed partial-sign failure held;
+no partial financial evidence. Existing group/Standard regressions allPASS.
+ACTUAL Core PASS confirmed3 cases: two-groups(10825bytes,cost10), mixed Std-first
+anchor1(10792,cost9), Standard-only(10716,cost8), each2inputs/11-unit fee. Final wallet
+1961units, finalheight109;3newblocks, no newfaucet/seedexport/maturity/capacity fixture.
+Original SDK6 source DB unchanged, own nodeSTOPPED. Native production unchanged7.2
+48exports/11artifacts; only test oracle references interpreter/pqkey/hash Core TUs.
+Initial missing oracle hash link references corrected in optional SDK target only.
+Frozen110/prior139/215/410/628/CorePASS; four inherited matters/restricted builds open.
+All jobs finished. Existing SDK6 signed mixed candidate untouched.
+NEXT verify11 authoritative sync;12 extend bounded PSBTv0 parser and WalletPSBT
+lifecycle with Core MercaWeave proprietary fields, native group metadata/offline
+signing/finalization. Read Core pqgroup_psbt.cpp (identifier MercaWeave, subtypes
+nonce/ref/pubkey/signature) before coding; do not infer lengths/names. Reuse current
+StandardPSBT and WalletPSBT via narrow hooks, not a second parser/financial engine.
+Watch-only financial approval still requires recovery readiness;15 must replace
+current group-recovery5004 guard before dependent watch/offline workflows can be
+accepted. Dependency reordering is approved; report actual accepted weights.
+Continue13submission/14consolidation/15full recovery/16docs/17integrated/18final.
+Reuse owned activated fixture109, sdk7-group-live/wallet.sqlite. Both10 and11 native
+operations retainSIGNED evidence with Core-confirmed originals; stage files
+sdk7-group-live/checkpoint.json and sdk7-mixed-live/checkpoint.json areCONFIRMED.
+Do not recreate/re-sign/rebroadcast originals. NoSDK8; STOPowner after18.
+
+## Previous checkpoints
+
 # Current SDK7 grouped signing acceptance checkpoint
 
 SDK7.1-9 accepted/synchronized49%,overall66.90%,latest77d3267.

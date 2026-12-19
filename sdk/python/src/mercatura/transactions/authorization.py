@@ -19,7 +19,8 @@ def standard_auth_digest(native,network,transaction,spent_outputs,input_index):
     if type(spent_outputs) is not tuple or len(spent_outputs)!=len(transaction.inputs) or not 1<=len(spent_outputs)<=1000 or any(type(output) is not SpentOutput for output in spent_outputs):raise FinancialSafetyError(8004)
     if type(input_index) is not int or not 0<=input_index<len(transaction.inputs):raise ValidationError(4005)
     if not 1<=len(transaction.outputs)<=1000 or type(transaction.version) is not int or transaction.version!=2 or type(transaction.locktime) is not int or not 0<=transaction.locktime<=4294967295:raise ValidationError(4005)
-    if any(type(output.amount) is not Amount or type(output.script) is not bytes or len(output.script)!=34 or output.script[:2]!=b'\x52\x20' or output.outpoint!=item.outpoint or item.coinbase or item.script_sig for item,output in zip(transaction.inputs,spent_outputs)):raise FinancialSafetyError(8004)
+    if any(type(output.amount) is not Amount or type(output.script) is not bytes or len(output.script)!=34 or output.script[:2] not in (b'\x52\x20',b'\x53\x20') or output.outpoint!=item.outpoint or item.coinbase or item.script_sig for item,output in zip(transaction.inputs,spent_outputs)):raise FinancialSafetyError(8004)
+    if spent_outputs[input_index].script[:2]!=b'\x52\x20':raise FinancialSafetyError(8004)
     if any(type(output.script) is not bytes or len(output.script)!=34 or output.script[:2] not in (b'\x52\x20',b'\x53\x20') or type(output.amount) is not Amount for output in transaction.outputs):raise ValidationError(4005)
     native.validate_protocol_context(4,STANDARD_CONTEXT)
     parts=(

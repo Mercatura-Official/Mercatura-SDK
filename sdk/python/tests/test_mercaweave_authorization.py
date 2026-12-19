@@ -53,8 +53,7 @@ class GroupAuthorizationTests(unittest.TestCase):
         with self.assertRaises(MercaturaError):grouped_digests(self.fixture.native,replace(prepared,groups=tuple(reversed(prepared.groups))+prepared.groups))
         mixed=self.fixture.build((0,None));digests=grouped_digests(self.fixture.native,mixed)
         self.assertEqual(len(digests.authorization),1)
-        with self.assertRaises(MercaturaError) as caught:verify_grouped(self.fixture.native,mixed,self.fixture.dummy_wire(mixed))
-        self.assertEqual(caught.exception.sdk_code,5004)
+        self.assertFalse(verify_grouped(self.fixture.native,mixed,self.fixture.dummy_wire(mixed)))
 
 
 if __name__=='__main__':unittest.main()

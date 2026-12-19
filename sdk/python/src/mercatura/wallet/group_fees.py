@@ -8,7 +8,7 @@ from mercatura.crypto import NativeLibrary
 from mercatura.network import NetworkParameters
 from mercatura.transactions.models import TransactionOutput,SpentOutput
 from mercatura.transactions.mercaweave import GroupMember,UnsignedGroupTransaction,construct_grouped
-from mercatura.transactions.independent import TransactionResources
+from mercatura.transactions.independent import TransactionResources,UnsignedStandardTransaction,construct_standard
 from mercatura.transactions.wire import decode_transaction
 from mercatura.errors import ValidationError,FinancialSafetyError,WalletError,CompatibilityError
 from .group_selection import GroupSelectionPlan
@@ -20,7 +20,7 @@ from .fees import FundingPreview,DEFAULT_DUST_RATE,_fund_transaction,_limits
 @dataclass(frozen=True)
 class GroupFundingPreview(FundingPreview):
     selection: GroupSelectionPlan
-    prepared: UnsignedGroupTransaction
+    prepared: UnsignedGroupTransaction|UnsignedStandardTransaction
 
 
 @dataclass(frozen=True)
@@ -50,11 +50,11 @@ class GroupCostComparison:
 
 
 def _measured(prepared,raw,resources):
-    if type(prepared) is not UnsignedGroupTransaction or type(resources) is not TransactionResources:raise ValidationError(4001)
+    if type(prepared) not in (UnsignedGroupTransaction,UnsignedStandardTransaction) or type(resources) is not TransactionResources:raise ValidationError(4001)
     signed=decode_transaction(raw,maximum_bytes=resources.maximum_bytes,maximum_inputs=resources.maximum_inputs,maximum_outputs=resources.maximum_outputs)
     original=prepared.transaction
     if signed.txid!=original.txid or signed.version!=original.version or signed.locktime!=original.locktime or signed.outputs!=original.outputs or [(item.outpoint,item.sequence,item.script_sig) for item in signed.inputs]!=[(item.outpoint,item.sequence,item.script_sig) for item in original.inputs]:raise FinancialSafetyError(8006)
-    memberships={member.input_index:(group,member) for group in prepared.groups for member in group.members}
+    memberships={member.input_index:(group,member) for group in getattr(prepared,'groups',()) for member in group.members}
     for index,item in enumerate(signed.inputs):
         if index in memberships:
             group,member=memberships[index]
@@ -68,19 +68,19 @@ def _measured(prepared,raw,resources):
     return signed,metrics
 
 
-def compare_group_costs(prepared: UnsignedGroupTransaction,rate: FeeRate,*,observed_raw: bytes|None=None,resources: TransactionResources|None=None) -> GroupCostComparison:
+def compare_group_costs(prepared: UnsignedGroupTransaction|UnsignedStandardTransaction,rate: FeeRate,*,observed_raw: bytes|None=None,resources: TransactionResources|None=None) -> GroupCostComparison:
     """Same-container counterfactual Standard quote versus actual group layout.
 
     Measured container shape is not signature verification, mempool acceptance or
     proof of fees paid. required_fee is the exact quoted rate, not encoded fee.
     """
-    if type(prepared) is not UnsignedGroupTransaction or type(rate) is not FeeRate:raise ValidationError(4001)
+    if type(prepared) not in (UnsignedGroupTransaction,UnsignedStandardTransaction) or type(rate) is not FeeRate:raise ValidationError(4001)
     resources=TransactionResources() if resources is None else resources
     if type(resources) is not TransactionResources:raise ValidationError(4001)
     if observed_raw is None:
         metrics=prepared.estimated_signed_metrics;resources.validate(metrics,prepared.verification_cost);evidence='ESTIMATE'
     else:_,metrics=_measured(prepared,observed_raw,resources);evidence='MEASURED_CONTAINER_NOT_AUTHORIZATION'
-    count=len(prepared.transaction.inputs);members=sum(len(group.members) for group in prepared.groups);groups=len(prepared.groups)
+    layout=getattr(prepared,'groups',());count=len(prepared.transaction.inputs);members=sum(len(group.members) for group in layout);groups=len(layout)
     standard_auth=authorization_witness_size(count,0,0);standard_cost=authorization_cost(count,0,0)
     standard_metrics=FeeSize(prepared.transaction.metrics.stripped+2+standard_auth,prepared.transaction.metrics.stripped,standard_cost)
     grouped_auth=authorization_witness_size(count-members,groups,members)
@@ -92,8 +92,10 @@ def fund_grouped(native: NativeLibrary,network: NetworkParameters,selection: Gro
     resources=selection.resources if resources is None else resources
     if resources!=selection.resources:raise FinancialSafetyError(8006)
     entries={entry.output_sequence:entry for entry in selection.group_inputs}
+    if any(type(output.script) is not bytes or len(output.script)!=34 or output.script[:2]!=(b'\x53\x20' if row.sequence in entries else b'\x52\x20') for row,output in zip(selection.outputs,spent_outputs)):raise FinancialSafetyError(8004)
     members=tuple(GroupMember(index,entries[row.sequence].public_key,entries[row.sequence].nonce) for index,row in enumerate(selection.outputs) if row.sequence in entries)
     def construct(profile,inputs,outputs,**options):
+        if not members:return construct_standard(profile,inputs,outputs,**options)
         return construct_grouped(native,profile,inputs,outputs,spent_outputs=spent_outputs,members=members,candidate_height=selection.height+1,**options)
     return _fund_transaction(network,selection,recipients,constructor=construct,selection_type=GroupSelectionPlan,preview_type=GroupFundingPreview,change_address=change_address,limits=limits,dust_rate=dust_rate,change_position=change_position,locktime=locktime,allow_fee_remainder=allow_fee_remainder,resources=resources,sequences=sequences)
 

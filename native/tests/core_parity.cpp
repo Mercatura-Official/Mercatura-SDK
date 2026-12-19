@@ -8,6 +8,7 @@
 #include <crypto/hmac_sha3_384.h>
 #include <crypto/sha256.h>
 #include <script/pqgroup.h>
+#include <script/interpreter.h>
 #include <wallet/pqportable.h>
 #include <support/cleanse.h>
 #include <cassert>
@@ -48,7 +49,25 @@ int main(int argc,char** argv){
             components_sha.Finalize(components_hash.data());
             for(const auto& group:mapping.groups){auto digest=mercaweave::Digest(genesis,hashes,group);final_sha.Write(digest.data(),digest.size());}
             final_sha.Finalize(final_hash.data());
-            auto verification=mercaweave::Verify(tx,spent,genesis,{});
+            PrecomputedTransactionData cache;cache.Init(tx,std::vector<CTxOut>(spent),true);
+            uint256 standard_genesis;std::copy(genesis.begin(),genesis.end(),standard_genesis.begin());
+            std::array<uint8_t,32> standard_hash{};CSHA256 standard_sha;
+            for(uint32_t i=0;i<tx.vin.size();++i){
+                int version=0;std::vector<uint8_t> program;
+                if(spent[i].scriptPubKey.IsWitnessProgram(version,program) && version==2){
+                    MercaturaPQHash384 digest{};if(!ComputeMercaturaPQAuthDigestV1(digest,tx,i,standard_genesis,cache))return 1;
+                    standard_sha.Write(digest.data(),digest.size());
+                }
+            }
+            standard_sha.Finalize(standard_hash.data());
+            auto non_v3=[&](const CMutableTransaction& checked,const std::vector<CTxOut>& context,const mercaweave::B32&,uint32_t index){
+                int version=0;std::vector<uint8_t> program;ScriptError error{};
+                if(index>=context.size() || !context[index].scriptPubKey.IsWitnessProgram(version,program) || version!=2 || !CheckMercaturaPQWitnessStructureV1(checked.vin[index].scriptWitness,program,false,&error))return false;
+                MercaturaPQHash384 digest{};if(!ComputeMercaturaPQAuthDigestV1(digest,checked,index,standard_genesis,cache))return false;
+                const auto& witness=checked.vin[index].scriptWitness.stack;constexpr std::string_view tag{"Mercatura/PQAuth/v1"};
+                return mercatura_mldsa65_verify(witness[0].data(),witness[0].size(),digest.data(),digest.size(),reinterpret_cast<const uint8_t*>(tag.data()),tag.size(),witness[1].data(),witness[1].size())!=0;
+            };
+            auto verification=mercaweave::Verify(tx,spent,genesis,non_v3);
             auto stripped=mercaweave::Wire(tx,false);std::array<uint8_t,32> wire_hash{},manifest_hash{};
             CSHA256().Write(stripped.data(),stripped.size()).Finalize(wire_hash.data());
             CSHA256().Write(manifest.data(),manifest.size()).Finalize(manifest_hash.data());
@@ -56,7 +75,8 @@ int main(int argc,char** argv){
             for(auto byte:wire_hash)std::printf("%02x",static_cast<unsigned>(byte));std::printf("\",\"manifest_sha256\":\"");
             for(auto byte:manifest_hash)std::printf("%02x",static_cast<unsigned>(byte));std::printf("\",\"components_sha256\":\"");
             for(auto byte:components_hash)std::printf("%02x",static_cast<unsigned>(byte));std::printf("\",\"final_sha256\":\"");
-            for(auto byte:final_hash)std::printf("%02x",static_cast<unsigned>(byte));std::printf("\",\"signatures_valid\":%s}\n",verification.valid?"true":"false");return 0;
+            for(auto byte:final_hash)std::printf("%02x",static_cast<unsigned>(byte));std::printf("\",\"standard_sha256\":\"");
+            for(auto byte:standard_hash)std::printf("%02x",static_cast<unsigned>(byte));std::printf("\",\"signatures_valid\":%s}\n",verification.valid?"true":"false");return 0;
         }catch(const std::exception&){return 1;}
     }
     if(argc==3 && std::string_view(argv[1])=="--sdk7-address"){

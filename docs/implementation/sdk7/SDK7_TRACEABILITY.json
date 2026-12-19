@@ -255,54 +255,58 @@
       "id": "SDK7.10",
       "title": "Grouped transaction signing",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.10.1",
           "requirement": "Independent native grouped authorization with exact signature and reference encoding",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_10_QUALIFICATION.json"
         },
         {
           "id": "SDK7.10.2",
           "requirement": "Bind explicit authorization and opaque custody to exact transaction and trusted previous outputs",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_10_QUALIFICATION.json"
         },
         {
           "id": "SDK7.10.3",
           "requirement": "Verify locally and reject unsupported/ineligible combinations",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_10_QUALIFICATION.json"
         },
         {
           "id": "SDK7.10.4",
           "requirement": "Actual independent MercaWeave spends accepted and confirmed by isolated pinned Core",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_10_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "c04ac9cbbdce9553a34aaf3f8285c859eb62f29e"
     },
     {
       "id": "SDK7.11",
       "title": "Mixed Standard PQ/MercaWeave transactions",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.11.1",
           "requirement": "Supported Standard and MercaWeave destinations, grouped inputs and multiple groups",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_11_QUALIFICATION.json"
         },
         {
           "id": "SDK7.11.2",
           "requirement": "Qualify mixed input signing/verification without weakening existing Standard PQ",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_11_QUALIFICATION.json"
         },
         {
           "id": "SDK7.11.3",
           "requirement": "Document unsupported combinations; do not invent protocol behavior",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_11_QUALIFICATION.json"
         }
       ]
     },
@@ -498,8 +502,8 @@
       ]
     }
   ],
-  "accepted_sdk7_percent": 49,
-  "overall_sdk_percent": 66.9,
+  "accepted_sdk7_percent": 56,
+  "overall_sdk_percent": 67.6,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
   "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
 }

@@ -1,23 +1,23 @@
 {
-  "status": "SDK7_10_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_synchronized_commit": "77d32675a1daa258e907b11a342056c330815905",
-  "accepted_sdk7_percent": 49,
-  "overall_sdk_percent": 66.9,
-  "current_subphase": "SDK7.10",
-  "next": "Commit/push/verify SDK7.10 acceptance56%/67.60%; then7.11 safe Standard-only group-plan dispatch and actual mixed/2-group interoperability. Reuse confirmed original SDK7 fixture106, never recreate prior payments.",
+  "status": "SDK7_11_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_synchronized_commit": "c04ac9cbbdce9553a34aaf3f8285c859eb62f29e",
+  "accepted_sdk7_percent": 56,
+  "overall_sdk_percent": 67.6,
+  "current_subphase": "SDK7.11",
+  "next": "Commit/push/verify SDK7.11 acceptance63%/68.30%; then12 PSBT/offline, with15 group-recovery dependency before watch-only financial readiness. Reuse fixture109; never recreate prior confirmed operations.",
   "jobs": [],
   "owned_core_nodes": "STOPPED",
-  "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r at106; sdk7-group-live/wallet.sqlite current independent custody, checkpointCONFIRMED; corefaucet exists (synthetic legacy master), nodeSTOPPED. Original default SDK6 fixture remains unchanged/stopped.",
-  "last_accepted_subphase": "SDK7.9",
-  "qualification": "SDK7_10_QUALIFICATION.json",
+  "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r at109; sdk7-group-live/wallet.sqlite current custody; group-live and mixed-live stage filesCONFIRMED, nodeSTOPPED. Original default SDK6 fixture unchanged/stopped.",
+  "last_accepted_subphase": "SDK7.10",
+  "qualification": "SDK7_11_QUALIFICATION.json",
   "native_install": "build/sdk7-native-install",
   "passed": [
-    "16 distinct source/16 fresh installed;95 exact wheel entries",
-    "4 exact Core digest/signature layouts and actual confirmed one-group spend with repeated outputs",
-    "Exact fees/claims/concurrency/custody revocation/unknown context/local verification PASS",
+    "32 source/32 installed;95 exact wheel entries",
+    "Exact Core Standard/mixed cryptographic verification with no bypass callback",
+    "3 Core-confirmed two-group/mixed/Standard-only cases, exact final1961-unit balance at109",
     "Frozen110/prior139/215/410/628/Core unchanged; native7.2 production unchanged"
   ],
   "required_later_group_recovery": "WalletRecovery.step/authorize_offline_custody explicitly5004 for group-containing recoveries until SDK7.15 implements/qualifies group attestations; group records retained/held",
   "unfinished_files": [],
-  "remaining_required_interoperability": "SDK7.11 safe Standard-only GroupSelectionPlan dispatch and mixed Standard authorization; grouped funder currently requires actual v3 inputs. SDK7.15 full group recovery still fail-closed5004."
+  "remaining_required_interoperability": "PSBT12, submission13, consolidation14, full group recovery15, docs16/integrated17/final18. Current group recovery still fail-closed5004 until15."
 }

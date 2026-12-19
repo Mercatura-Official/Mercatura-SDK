@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "bytes": 10825,
+      "confirmations": 1,
+      "fee_units": 11,
+      "grouped_inputs": 2,
+      "groups": 2,
+      "inputs": 2,
+      "name": "two-groups",
+      "operation": "sdk7-11-two-groups",
+      "recipient_units": [
+        600,
+        600
+      ],
+      "remaining_confirmed": 1983,
+      "signatures": 2,
+      "txid": "991e65ce8c92ac796acd6b36ac8a605f179a13e5bfb3ca47fe10cffe193758f1",
+      "verification_cost": 10,
+      "weight": 11488
+    },
+    {
+      "bytes": 10792,
+      "confirmations": 1,
+      "fee_units": 11,
+      "grouped_inputs": 1,
+      "groups": 1,
+      "inputs": 2,
+      "name": "mixed",
+      "operation": "sdk7-11-mixed",
+      "recipient_units": [
+        500,
+        500
+      ],
+      "remaining_confirmed": 1972,
+      "signatures": 2,
+      "txid": "6404f82a0f6881dfc0ec3a14587026ae15c127897137466a8ed604cb6a38bf37",
+      "verification_cost": 9,
+      "weight": 11455
+    },
+    {
+      "bytes": 10716,
+      "confirmations": 1,
+      "fee_units": 11,
+      "grouped_inputs": 0,
+      "groups": 0,
+      "inputs": 2,
+      "name": "standard-only",
+      "operation": "sdk7-11-standard-only",
+      "recipient_units": [
+        800
+      ],
+      "remaining_confirmed": 1961,
+      "signatures": 2,
+      "txid": "383920e15a3ccc27859c7519f53d20e9ef59f1241877fe3965bcdf31d92f22c1",
+      "verification_cost": 8,
+      "weight": 11250
+    }
+  ],
+  "checkpoint": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r/sdk7-mixed-live/checkpoint.json",
+  "confirmed_balance": 1961,
+  "final_height": 109,
+  "mined_blocks": 3,
+  "owned_node_state": "STOPPED",
+  "private_material_sent_to_core": false,
+  "runtime_seconds": 48.951,
+  "schema_version": 1,
+  "source_fixture_unchanged": true,
+  "status": "PASS"
+}

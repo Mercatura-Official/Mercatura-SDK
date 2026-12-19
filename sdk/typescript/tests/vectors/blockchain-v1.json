@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "specification_version": "1.0",
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "categories": {
+    "hashes": [
+      {"value":"0000000000000000000000000000000000000000000000000000000000000000","expected":true},
+      {"value":"e10822155d7901d42232ed8a75eff88ab6016a8aac7805d6fa9012ccb952f3e3","expected":true},
+      {"value":"E10822155D7901D42232ED8A75EFF88AB6016A8AAC7805D6FA9012CCB952F3E3","expected":false},
+      {"value":"","expected":false},
+      {"value":"1234","expected":false},
+      {"value":null,"expected":false}
+    ],
+    "uint32": [
+      {"value":0,"expected":true},
+      {"value":1,"expected":true},
+      {"value":4294967295,"expected":true},
+      {"value":4294967296,"expected":false},
+      {"value":-1,"expected":false},
+      {"value":true,"expected":false},
+      {"value":"1","expected":false}
+    ],
+    "amounts": [
+      {"value":"0","expected":true},
+      {"value":"1","expected":true},
+      {"value":"100","expected":true},
+      {"value":"999999999999999999","expected":true},
+      {"value":"1000000000000000000","expected":false},
+      {"value":"01","expected":false},
+      {"value":"-1","expected":false},
+      {"value":"1.00","expected":false},
+      {"value":100,"expected":false},
+      {"value":null,"expected":false}
+    ],
+    "fees": [
+      {"inputs":["1000"],"outputs":["900"],"expected":"100"},
+      {"inputs":["1000"],"outputs":["1000"],"expected":"0"},
+      {"inputs":["1000","2000"],"outputs":["2500","400"],"expected":"100"},
+      {"inputs":["1"],"outputs":["2"],"expected":null},
+      {"inputs":[null],"outputs":["1"],"expected":null},
+      {"inputs":["100"],"outputs":["-1"],"expected":null},
+      {"inputs":["999999999999999999","1"],"outputs":["1"],"expected":null},
+      {"inputs":["100"],"outputs":["999999999999999999","1"],"expected":null},
+      {"inputs":["999999999999999999"],"outputs":["0"],"expected":"999999999999999999"},
+      {"inputs":[],"outputs":["1"],"expected":null}
+    ],
+    "duplicate_inputs": [
+      {"outpoints":[["a",0]],"expected":false},
+      {"outpoints":[["a",0],["a",1]],"expected":false},
+      {"outpoints":[["a",0],["b",0]],"expected":false},
+      {"outpoints":[["a",0],["a",0]],"expected":true},
+      {"outpoints":[["a",0],["b",1],["a",0]],"expected":true}
+    ],
+    "output_indexes": [
+      {"indexes":[],"expected":true},
+      {"indexes":[0],"expected":true},
+      {"indexes":[0,1,2],"expected":true},
+      {"indexes":[1],"expected":false},
+      {"indexes":[0,2],"expected":false},
+      {"indexes":[0,0],"expected":false},
+      {"indexes":[1,0],"expected":false},
+      {"indexes":[false],"expected":false}
+    ],
+    "measurements": [
+      {"total":100,"stripped":100,"cost":0,"expected":[400,100,100]},
+      {"total":5432,"stripped":164,"cost":4,"expected":[21728,5432,5432]},
+      {"total":100,"stripped":60,"cost":80,"expected":[400,100,400]},
+      {"total":100,"stripped":60,"cost":21,"expected":[400,100,105]},
+      {"total":1,"stripped":1,"cost":1,"expected":[4,1,5]},
+      {"total":100,"stripped":101,"cost":0,"expected":null},
+      {"total":-1,"stripped":0,"cost":0,"expected":null},
+      {"total":100,"stripped":60,"cost":-1,"expected":null}
+    ],
+    "verification_cost": [
+      {"standard_inputs":1,"grouped_inputs":0,"groups":0,"expected":4},
+      {"standard_inputs":2,"grouped_inputs":0,"groups":0,"expected":8},
+      {"standard_inputs":0,"grouped_inputs":1,"groups":1,"expected":5},
+      {"standard_inputs":0,"grouped_inputs":10,"groups":1,"expected":14},
+      {"standard_inputs":2,"grouped_inputs":10,"groups":2,"expected":26},
+      {"standard_inputs":0,"grouped_inputs":4096,"groups":4,"expected":4112},
+      {"standard_inputs":0,"grouped_inputs":4097,"groups":5,"expected":null},
+      {"standard_inputs":0,"grouped_inputs":1,"groups":2,"expected":null},
+      {"standard_inputs":0,"grouped_inputs":1,"groups":0,"expected":null},
+      {"standard_inputs":0,"grouped_inputs":257,"groups":257,"expected":null},
+      {"standard_inputs":0,"grouped_inputs":1025,"groups":1,"expected":null}
+    ],
+    "authorization_recognition": [
+      {"version":2,"program_bytes":32,"expected":"STANDARD_PQ"},
+      {"version":3,"program_bytes":32,"expected":"MERCAWEAVE"},
+      {"version":2,"program_bytes":31,"expected":"UNKNOWN"},
+      {"version":3,"program_bytes":33,"expected":"UNKNOWN"},
+      {"version":0,"program_bytes":20,"expected":"UNKNOWN"},
+      {"version":1,"program_bytes":32,"expected":"UNKNOWN"},
+      {"version":4,"program_bytes":32,"expected":"UNKNOWN"},
+      {"version":16,"program_bytes":32,"expected":"UNKNOWN"}
+    ],
+    "coinbase_maturity": [
+      {"created":100,"candidate":199,"expected":false},
+      {"created":100,"candidate":200,"expected":true},
+      {"created":100,"candidate":201,"expected":true},
+      {"created":0,"candidate":99,"expected":false},
+      {"created":0,"candidate":100,"expected":true},
+      {"created":100,"candidate":99,"expected":false}
+    ],
+    "confirmations": [
+      {"height":100,"tip":100,"active":true,"expected":1},
+      {"height":100,"tip":101,"active":true,"expected":2},
+      {"height":100,"tip":199,"active":true,"expected":100},
+      {"height":100,"tip":99,"active":true,"expected":null},
+      {"height":100,"tip":200,"active":false,"expected":null},
+      {"height":100,"tip":200,"active":null,"expected":null},
+      {"height":-1,"tip":200,"active":true,"expected":null}
+    ],
+    "confirmation_requirements": [
+      {"confirmations":0,"required":6,"active":true,"expected":false},
+      {"confirmations":5,"required":6,"active":true,"expected":false},
+      {"confirmations":6,"required":6,"active":true,"expected":true},
+      {"confirmations":100,"required":6,"active":true,"expected":true},
+      {"confirmations":100,"required":6,"active":false,"expected":false},
+      {"confirmations":-1,"required":1,"active":true,"expected":false},
+      {"confirmations":null,"required":1,"active":true,"expected":false}
+    ],
+    "utxo_observations": [
+      {"found":true,"spent_evidence":false,"expected":"UNSPENT"},
+      {"found":false,"spent_evidence":false,"expected":"UNKNOWN"},
+      {"found":false,"spent_evidence":true,"expected":"SPENT"},
+      {"found":null,"spent_evidence":false,"expected":"UNKNOWN"},
+      {"found":true,"spent_evidence":true,"expected":"INCONSISTENT"}
+    ],
+    "historical_availability": [
+      {"found":true,"history_available":true,"expected":"FOUND"},
+      {"found":true,"history_available":false,"expected":"FOUND"},
+      {"found":false,"history_available":false,"expected":"UNAVAILABLE"},
+      {"found":false,"history_available":true,"expected":"NOT_FOUND"},
+      {"found":false,"history_available":null,"expected":"UNKNOWN"}
+    ],
+    "reorganization": [
+      {"was_confirmed":true,"active_now":false,"expected":true},
+      {"was_confirmed":true,"active_now":true,"expected":false},
+      {"was_confirmed":true,"active_now":null,"expected":false},
+      {"was_confirmed":false,"active_now":false,"expected":false},
+      {"was_confirmed":false,"active_now":true,"expected":false}
+    ],
+    "broadcast_readiness": [
+      {"checks":[true,true,true,true,true,true],"expected":true},
+      {"checks":[false,true,true,true,true,true],"expected":false},
+      {"checks":[true,false,true,true,true,true],"expected":false},
+      {"checks":[true,true,false,true,true,true],"expected":false},
+      {"checks":[true,true,true,false,true,true],"expected":false},
+      {"checks":[true,true,true,true,false,true],"expected":false},
+      {"checks":[true,true,true,true,true,false],"expected":false},
+      {"checks":[true,true,true,true,true,null],"expected":false},
+      {"checks":[true,true,true,true,true],"expected":false},
+      {"checks":[1,true,true,true,true,true],"expected":false}
+    ],
+    "broadcast_outcomes": [
+      {"response":"success","expected":"BROADCAST_SUBMITTED"},
+      {"response":"timeout","expected":"AMBIGUOUS"},
+      {"response":"connection_lost","expected":"AMBIGUOUS"},
+      {"response":"malformed","expected":"AMBIGUOUS"},
+      {"response":"definitive_preexecution_rejection","expected":"REJECTED"},
+      {"response":"unknown","expected":"AMBIGUOUS"}
+    ],
+    "resource_limits": [
+      {"size":0,"limit":100,"expected":true},
+      {"size":99,"limit":100,"expected":true},
+      {"size":100,"limit":100,"expected":true},
+      {"size":101,"limit":100,"expected":false},
+      {"size":-1,"limit":100,"expected":false},
+      {"size":100,"limit":0,"expected":false},
+      {"size":true,"limit":100,"expected":false}
+    ],
+    "pagination": [
+      {"remaining":0,"page_size":100,"expected":0},
+      {"remaining":1,"page_size":100,"expected":1},
+      {"remaining":99,"page_size":100,"expected":99},
+      {"remaining":100,"page_size":100,"expected":100},
+      {"remaining":101,"page_size":100,"expected":100},
+      {"remaining":1000,"page_size":0,"expected":null},
+      {"remaining":1000,"page_size":1001,"expected":null},
+      {"remaining":-1,"page_size":100,"expected":null}
+    ],
+    "readiness": [
+      {"connected":true,"chain":true,"wallet":true,"accounting":true,"expected":true},
+      {"connected":false,"chain":true,"wallet":true,"accounting":true,"expected":false},
+      {"connected":true,"chain":false,"wallet":true,"accounting":true,"expected":false},
+      {"connected":true,"chain":true,"wallet":false,"accounting":true,"expected":false},
+      {"connected":true,"chain":true,"wallet":true,"accounting":false,"expected":false},
+      {"connected":true,"chain":true,"wallet":true,"accounting":null,"expected":false}
+    ]
+  }
+}

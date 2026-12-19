@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_JOURNAL_SCOPE",
+  "provider": "Node built-in node:sqlite",
+  "node_versions": [
+    "22.24.0",
+    "24.24.0"
+  ],
+  "sqlite_version": "3.54.1",
+  "external_npm_provider_dependencies": [],
+  "runtime_source_pin": "SDK9_TOOLCHAIN_PROVENANCE.json verified officialNodearchives",
+  "licensing": "SQLite public domain. Original notices remain in the upstream Node runtime distributions; the SDK archive does not redistribute Node.",
+  "references": [
+    "https://www.sqlite.org/copyright.html",
+    "https://www.sqlite.org/cves.html",
+    "https://www.sqlite.org/changes.html",
+    "https://nodejs.org/download/release/v22.23.3/docs/api/sqlite.html"
+  ],
+  "configuration": [
+    "trusted_schema=OFF",
+    "foreign_keys=ON",
+    "journal_mode=DELETE",
+    "synchronous=FULL",
+    "extensionloadingdisabled",
+    "BigIntintegers/REALfinancialvaluesrejected",
+    "boundparameters",
+    "boundedpreparedquerycacheandindexedqueries",
+    "privateownedlocalfiles"
+  ],
+  "source_cases": 12,
+  "source_executions": 24,
+  "installed_cases_per_context": 12,
+  "qualification": [
+    "Concurrentone-timeclaims",
+    "Realprocessexit/reopenoriginalevidencerecovery",
+    "Immutableoperations/digests/capacity",
+    "Atomicversion1\u20133migrationandfaultrollback",
+    "Explicitcapacityquota/nodefaultlifetimerecordceiling",
+    "300recordtargetedcapacityandindexedqueryplan",
+    "Privatefilesystemboundaryandclosedhandles"
+  ],
+  "restrictions": [
+    "Node22 provider API remains experimental",
+    "Linux x86-64 only",
+    "Owned trusted local database files only",
+    "No direct live database interchange claim",
+    "Full wallet, exchange and merchant financial schemas remain SDK9.8 and later gates"
+  ],
+  "unresolved_high_or_critical": []
+}

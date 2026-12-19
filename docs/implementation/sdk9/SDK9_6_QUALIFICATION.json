@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK9.6",
+  "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "source_unique_component_cases": 47,
+  "source_component_executions": 94,
+  "source_case_composition": {
+    "transactions": 21,
+    "blockchain": 11,
+    "frozen_blockchain_vectors": 3,
+    "journal": 12
+  },
+  "source_scope": "Current SDK9.6 components on both Node22/24; adjacent RPC, primitives and errors independently reexecuted in installed contexts.",
+  "source_runtimes": [
+    "22.24.0",
+    "24.24.0"
+  ],
+  "installed_unique_framework_cases": 95,
+  "installed_executions": 380,
+  "installed_baseline_executions": 364,
+  "installed_supplement_executions": 16,
+  "isolated_import_and_declaration_cases": 8,
+  "shared_wire_generated_cases_per_run": 512,
+  "shared_frozen_blockchain_vector_cases_per_supplement_run": 40,
+  "shared_primitive_generated_cases_per_installed_baseline_run": 1000,
+  "live_readonly_framework_executions": 28,
+  "live_financial_workflows": {
+    "bootstrap_fee_units": "6",
+    "confirmation_is_guaranteed_finality": false,
+    "core_source_or_binary_modified": false,
+    "exact_finance_wallet_observed_balance_units": "39976",
+    "final_height": 130,
+    "finance_fee_units": "24",
+    "financial_workflows": [
+      {
+        "checks": [
+          "fresh Core financial readiness",
+          "authoritative original input and exact amount",
+          "Core construction and local wire correlation",
+          "exact funded inputs recipients change and fee",
+          "real Core Standard PQ raw signing",
+          "real pinned Core transaction policy acceptance",
+          "durable original signed bytes before actual broadcast",
+          "current Core confirmation and active block context",
+          "original signed bytes and submission reconciliation"
+        ],
+        "confirmation_is_guaranteed_finality": false,
+        "context": "bootstrap",
+        "fee_units": "6",
+        "journal_retains_original_signed_bytes": true,
+        "recipient_indexes": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "schema_version": 1,
+        "signed_raw_sha256": "8448d06b3df70982796a1ed425b39866b5ebdcf985ee3a7bec08f7e16b6c47e2",
+        "source": "Installed independent Node application; Core-backed transaction interfaces; no Python application runtime",
+        "status": "PASS",
+        "transaction_id": "a13b78f044fad68389c25e9c09b43f32917ba4d96fc633e5014050cae37360b3",
+        "witness_transaction_id": "35a2b8ffee507af3596c99f422468310b942cac762049466f6d4eea097ea60bc"
+      },
+      {
+        "checks": [
+          "fresh Core financial readiness",
+          "authoritative original input and exact amount",
+          "ordered repeated destinations preserved without merging",
+          "exact funded inputs recipients change and fee",
+          "real Core Standard PQ raw signing",
+          "PSBT metadata handoff explicitly without signing",
+          "exact previously preserved raw authorization recovered without replay",
+          "real pinned Core transaction policy acceptance",
+          "durable original signed bytes before actual broadcast",
+          "current Core confirmation and active block context",
+          "original signed bytes and submission reconciliation"
+        ],
+        "confirmation_is_guaranteed_finality": false,
+        "context": "node22-esm",
+        "fee_units": "6",
+        "journal_retains_original_signed_bytes": true,
+        "recipient_indexes": [
+          "0",
+          "2"
+        ],
+        "schema_version": 1,
+        "signed_raw_sha256": "43a030ca2c1a3fcd340e276f167293a12c49c6fc199147e043d99e46c17efb09",
+        "source": "Installed independent Node application; Core-backed transaction interfaces; no Python application runtime",
+        "status": "PASS",
+        "transaction_id": "1d73cdf3d8fc74835c4f40f4fc96801785e1c82dc6918e41c9868d5ac0590c5d",
+        "witness_transaction_id": "72239c2733c4ddcdfd6b0355bb7f1d86d9e082c21f212341c5e37877dc1ac0f7"
+      },
+      {
+        "checks": [
+          "fresh Core financial readiness",
+          "authoritative original input and exact amount",
+          "ordered repeated destinations preserved without merging",
+          "exact funded inputs recipients change and fee",
+          "real Core Standard PQ raw signing",
+          "PSBT metadata handoff explicitly without signing",
+          "authorized Core PSBT signing and exact fee; completion preserved until finalization",
+          "real Core raw-signature policy verification",
+          "real Core PSBT finalization and repeated-output mapping",
+          "real pinned Core transaction policy acceptance",
+          "durable original signed bytes before actual broadcast",
+          "current Core confirmation and active block context",
+          "original signed bytes and submission reconciliation"
+        ],
+        "confirmation_is_guaranteed_finality": false,
+        "context": "node22-cjs",
+        "fee_units": "6",
+        "journal_retains_original_signed_bytes": true,
+        "recipient_indexes": [
+          "0",
+          "2"
+        ],
+        "schema_version": 1,
+        "signed_raw_sha256": "17339ea3c5043a86d41a58e2dd84db552aaa837856d73b87f37e98f46353e56e",
+        "source": "Installed independent Node application; Core-backed transaction interfaces; no Python application runtime",
+        "status": "PASS",
+        "transaction_id": "753bb52cec9e7d09db59a44e0233661b03dd689c96311aa697df39700405a232",
+        "witness_transaction_id": "6111bc62db143c18b03c1b64a68638c8bb23d7e667bf762d87aad943ba760c0f"
+      },
+      {
+        "checks": [
+          "fresh Core financial readiness",
+          "authoritative original input and exact amount",
+          "ordered repeated destinations preserved without merging",
+          "exact funded inputs recipients change and fee",
+          "real Core Standard PQ raw signing",
+          "PSBT metadata handoff explicitly without signing",
+          "authorized Core PSBT signing and exact fee; completion preserved until finalization",
+          "real Core raw-signature policy verification",
+          "real Core PSBT finalization and repeated-output mapping",
+          "real pinned Core transaction policy acceptance",
+          "durable original signed bytes before actual broadcast",
+          "current Core confirmation and active block context",
+          "original signed bytes and submission reconciliation"
+        ],
+        "confirmation_is_guaranteed_finality": false,
+        "context": "node24-esm",
+        "fee_units": "6",
+        "journal_retains_original_signed_bytes": true,
+        "recipient_indexes": [
+          "0",
+          "2"
+        ],
+        "schema_version": 1,
+        "signed_raw_sha256": "f764c995e4243660f4396289a344c1956939fe548562b202d11d5e053d2699a2",
+        "source": "Installed independent Node application; Core-backed transaction interfaces; no Python application runtime",
+        "status": "PASS",
+        "transaction_id": "0c038741c4f8d40e7aae343b984d4a19fbb51a5bf371f9d12c9faf379b07aa86",
+        "witness_transaction_id": "fce58bc3fb150eee14a88b970920a050fa6bffc1f1eeb1e59445a8856500ad6a"
+      },
+      {
+        "checks": [
+          "fresh Core financial readiness",
+          "authoritative original input and exact amount",
+          "ordered repeated destinations preserved without merging",
+          "exact funded inputs recipients change and fee",
+          "real Core Standard PQ raw signing",
+          "PSBT metadata handoff explicitly without signing",
+          "authorized Core PSBT signing and exact fee; completion preserved until finalization",
+          "real Core raw-signature policy verification",
+          "real Core PSBT finalization and repeated-output mapping",
+          "real pinned Core transaction policy acceptance",
+          "durable original signed bytes before actual broadcast",
+          "current Core confirmation and active block context",
+          "original signed bytes and submission reconciliation"
+        ],
+        "confirmation_is_guaranteed_finality": false,
+        "context": "node24-cjs",
+        "fee_units": "6",
+        "journal_retains_original_signed_bytes": true,
+        "recipient_indexes": [
+          "0",
+          "2"
+        ],
+        "schema_version": 1,
+        "signed_raw_sha256": "cc6de3b6cf4df549dbea788f18f077a97fed7b4c1cb6b1ed7915943c1ba572cb",
+        "source": "Installed independent Node application; Core-backed transaction interfaces; no Python application runtime",
+        "status": "PASS",
+        "transaction_id": "1edd80492146cc9228db98aad16bdedbb6146a8daf4b4aaa4bc62aca30d04741",
+        "witness_transaction_id": "463a023a76ca9443418f7e9871250a9e1306eb49edeb12fcc60bb17f906b52af"
+      }
+    ],
+    "formats": [
+      "esm",
+      "cjs"
+    ],
+    "initial_height": 128,
+    "mature_chain_regenerated": false,
+    "new_blocks": 2,
+    "node_application_requires_python": false,
+    "node_versions": [
+      "22.24.0",
+      "24.24.0"
+    ],
+    "observed_balance_is_available_balance": false,
+    "original_missing_psbt_response_recovered": false,
+    "original_signed_bytes_retained": true,
+    "original_signing_operation_replayed": false,
+    "package_archive_sha256": "bb47bee1ffefad0a900080561dc01fd5b51dbc5c9905473cbc22ae9df20f288d",
+    "python_role": "Maintainer-only owned Core lifecycle, synthetic wallet/address setup and bounded mining",
+    "raw_and_psbt_authorization_verified_by_pinned_core": true,
+    "retained_offline_input": "1d73cdf3d8fc74835c4f40f4fc96801785e1c82dc6918e41c9868d5ac0590c5d:1",
+    "schema_version": 1,
+    "scope": "Independent installed Node Core-backed financial interfaces; isolated synthetic regtest only",
+    "source_coinbase_height": 7,
+    "source_outpoint": "cbe44f55197c558c6a9ea5517a3ad96a2fbdb0e378ec890fa8bd5696fbf3d746:0",
+    "status": "PASS",
+    "supplemental_offline_psbt": {
+      "context": "node22-esm-supplemental-offline",
+      "explicit_signing_authorization": true,
+      "finalization_complete": true,
+      "financial_submission": false,
+      "original_missing_psbt_response_recovered": false,
+      "policy_acceptance_verified": true,
+      "process_complete": false,
+      "schema_version": 1,
+      "signed_raw_sha256": "5700e87296d469e2728fc09de2ac47820e05ff0d0c2e72680370a8701b59592b",
+      "source_outpoint_retained_for_offline_authorization": "1d73cdf3d8fc74835c4f40f4fc96801785e1c82dc6918e41c9868d5ac0590c5d:1",
+      "status": "PASS"
+    },
+    "wallet": "sdk9-core-finance"
+  },
+  "live_blockchain_utxo": {
+    "final_height": 130,
+    "financial_submissions": 0,
+    "initial_height": 130,
+    "new_blocks": 0,
+    "retained_offline_input_unchanged": true,
+    "runs": [
+      {
+        "format": "esm",
+        "log": ".qualification/sdk9/live-chain/node22-esm.txt",
+        "node": "22.24.0",
+        "tests": 7
+      },
+      {
+        "format": "cjs",
+        "log": ".qualification/sdk9/live-chain/node22-cjs.txt",
+        "node": "22.24.0",
+        "tests": 7
+      },
+      {
+        "format": "esm",
+        "log": ".qualification/sdk9/live-chain/node24-esm.txt",
+        "node": "24.24.0",
+        "tests": 7
+      },
+      {
+        "format": "cjs",
+        "log": ".qualification/sdk9/live-chain/node24-cjs.txt",
+        "node": "24.24.0",
+        "tests": 7
+      }
+    ],
+    "schema_version": 1,
+    "scope": "Owned pinned regtest; installed Node applications; bounded chain/UTXO observations, stateless PSBT construction/analysis and explicitly authorized UTXO scans",
+    "status": "PASS",
+    "test_executions": 28
+  },
+  "package_files": 97,
+  "package_archive_sha256": "bb47bee1ffefad0a900080561dc01fd5b51dbc5c9905473cbc22ae9df20f288d",
+  "package_qualification": "SDK9_6_PACKAGE_QUALIFICATION.json",
+  "sqlite_qualification": "SDK9_6_SQLITE_PROVIDER_QUALIFICATION.json",
+  "financial_floating_point": false,
+  "financial_safety": [
+    "Exact input, output and fee accounting; ordered repeated-recipient mapping",
+    "Explicit authorization and fresh Core wallet, recovery and accounting evidence",
+    "One-time durable claims before mutation; original signed bytes retained before broadcast",
+    "No automatic financial retry or uncertain transaction recreation",
+    "Post-mutation response and storage failures preserve financial uncertainty",
+    "Mempool absence never proves nonexecution",
+    "Private journal file validation, FULL SQLite synchronization and immutable evidence",
+    "Owned isolated regtest only; no production wallet access"
+  ],
+  "compatibility_note": "SDK9_6_CORE_COMPATIBILITY.md",
+  "failed_attempts": [
+    {
+      "log": ".qualification/sdk9/journal-node22-timeout.txt",
+      "result": "8passed/1cancelled;20secondfileharnessbudgetexpired",
+      "disposition": "Incompleteattemptretained; measured60secondharnesscompletedall12; SDK operationlimitsunchanged"
+    },
+    {
+      "log": ".qualification/sdk9/transactions-node24-first.txt",
+      "result": "Testfileparseerror",
+      "disposition": "Extra parenthesis corrected; current 21 transaction cases qualify on both runtimes through the original 20-case runs plus focused completion-contract supplement."
+    },
+    {
+      "log": ".qualification/sdk9/transaction-blockchain-psbt-node24.txt",
+      "result": "30passed/1failed;mockblockheaderrouterusedpositionalfieldfornamedrequest",
+      "disposition": "Actualproducerdiagnosed; named-parameterfixturecorrected; bothruntimes31/31then4focusedsupplementsPASS"
+    },
+    {
+      "log": ".qualification/sdk9/transactions-journal-close-before-correction.txt",
+      "result": "ReproducedSDK9-JOURNAL-001",
+      "disposition": "Resolved; ambiguousfinancialclassification andretainedPREPAREDoriginalevidencequalified"
+    },
+    {
+      "log": ".qualification/sdk9/live-transactions/003-node22-esm-run.txt",
+      "result": "HarnessassumedPSBTcomplete=truewithfinalize=false; returnedPSBTnotretainedbeforeassertion",
+      "disposition": "Missingoriginalartifactexplicitlynotclaimedrecovered. ActualCorebehaviorinspected; originalrawauthorizationretained/reusedwithoutreplay; separatelyexecutedNode22ESMofflinePSBTproofclosesmandatorybehaviorgate."
+    }
+  ],
+  "security_findings": [
+    {
+      "id": "SDK9-JOURNAL-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "finding": "Journalclosedafterpossiblesubmissionformerlyreportedgenericstorageerrorwithoutfinancialreconciliationflag",
+      "correction": "Preserveoriginaldurableclaim andsignedbytes; report8017/AMBIGUOUS/reconciliationrequired, preservingCorecodewhereavailable",
+      "qualification": "Source/installedjournalclosurecaseplusactualdurablesubmissionCoreintegration"
+    }
+  ],
+  "unresolved_high_or_critical": [],
+  "baseline_integrity_log": ".qualification/sdk9/sdk9-6-integrity-gate.txt",
+  "historical_checks_reused": 3840,
+  "frozen_hashes_verified": 110,
+  "prior_snapshots_verified": "SDK3/4/5/6/7:139/215/410/628/698+83; acceptedSDK8integrityreused",
+  "pinned_core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "core_source_and_binaries_modified": false,
+  "native_crypto_artifacts_modified": false,
+  "full_independent_wallet_qualification": false,
+  "sdk10_started": false,
+  "sdk11_started": false,
+  "source_sha256": {
+    "sdk/typescript/src/contracts.ts": "a77d5b5acd5db814b5b8e2002a1718126ff130825520c292980c387f3ff9da6f",
+    "sdk/typescript/src/rpc-transport.ts": "8f908563c2e24bdfa3cd4b7336785aa97d6a56e6d0dc6e3f8e954727063cccfa",
+    "sdk/typescript/src/transactions.ts": "47545d9c05d8f52dfcb1f53c2ebbc52af594778b2a096d24650abab90ba3e6f8",
+    "sdk/typescript/src/rpc-catalogue.ts": "371634fd93527d9d2bdba499ebb0950a2d9a5e8b3f306636fafda17308a9e434",
+    "sdk/typescript/src/addresses.ts": "99d2560d253dcde55b9382cd4282cb3aec4e234720d1d98970b2d25d825c7271",
+    "sdk/typescript/src/submission-journal.ts": "9eb79d192b03e91555adc7ea7a6b00c5b37cda356d2dafd37f407bd3b78fcefc",
+    "sdk/typescript/src/error-registry.ts": "dc4de0efc30cc49ca015d19cfa65eaec91037fbd2c0c5a14081822831a5dffa5",
+    "sdk/typescript/src/blockchain.ts": "2934564881724a0cd456811d55c6fb8abad71317cc5229bac82a03f61a5cc245",
+    "sdk/typescript/src/amounts.ts": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+    "sdk/typescript/src/rpc-models.ts": "07c8078629b9b0ac88bac5c7589de9a9ea02a0232200f1a30462d4a2aaee831a",
+    "sdk/typescript/src/reference.ts": "9d0a79042ac24ccf7d8ea3474dc5f1c426e40a3e009c6dc1682d7ced76aeef51",
+    "sdk/typescript/src/storage-internal.ts": "65f30c10ea21da66f7a0c591ef9ca2f59c7db721888e56e7d912b17404cddd17",
+    "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002",
+    "sdk/typescript/src/canonical-json.ts": "db7b0896a073e9e28fe10fa2f18b169eed93cdc47a7ca81d7439781f20ecb9da",
+    "sdk/typescript/src/rpc-codec.ts": "dc2a53e3ec1ea0cb4973d6bb6799b99ada063dd6c28b65dc010bfbdc92409af0",
+    "sdk/typescript/src/index.ts": "7c2534641250910e94d9cd009827f3e6a0891d2bd152c643a55c3e003e96549b",
+    "sdk/typescript/src/rpc-config.ts": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8",
+    "sdk/typescript/src/utxo.ts": "1c597461eb2f6bb132beb92581594ad21074255180e2acee3a4b9aec303ed75d",
+    "sdk/typescript/src/transactions-wire.ts": "cbfb292dd11236c3183162990bd0e2f95509b28023f31263b7d9b4cf429c7a87",
+    "sdk/typescript/src/wallet-readiness.ts": "2f4cc00c0553ec570f92865abdcd89801958cb7a01a2d0d272c5ca7e3148528b",
+    "sdk/typescript/src/network.ts": "20517e6ac738ece5ac92b84841c0627ad412a5fb2cdcc6143571d666dcaa244b",
+    "sdk/typescript/src/rpc-client.ts": "3381808446587e3c4d41fffc4ef05d621dfa4f358a94d8081e65955e7ab4ab0c",
+    "sdk/typescript/src/errors.ts": "acc619a8b364dbc2cc44cdc182995564dffcddf5da2f13512ecefa7c863b73be",
+    "sdk/typescript/tests/transactions.test.mjs": "a8f6867d15fc79ead535e70ae82b3c2d89393120e78677a91d29f2f824b3534e",
+    "sdk/typescript/tests/blockchain.test.mjs": "c5b58c415d1d70c58eeb19d14c6ba2ad9f002ad0c570fbd4b17353e6a795e8de",
+    "sdk/typescript/tests/blockchain-vectors.test.mjs": "0dd90c86e821256937014cf2415fa334abb7ebc1dfac31c0aa22da0ffc751eb8",
+    "sdk/typescript/tests/journal.test.mjs": "9e3947c766ebcd8481634603f4eaeed0df335a7d04c058fee78b514ac7cb2d23",
+    "sdk/typescript/tests/transactions-live.mjs": "de11e831feeb5da8462e27b7daadf5c38bda314f9e66a916d462f57586a4c8f5",
+    "sdk/typescript/tests/blockchain-live.mjs": "0c6bfc6a7d2d3d46425cb8863aab0bcce2c32a0ba850b416a15b6401de75110c"
+  },
+  "persistent_evidence_digests": {
+    ".qualification/sdk9/live-transactions/RESULT.json": "8668e8048805c04fc7be5480aaf1b47cd424c825747b068a8bfa0490b7d99d4a",
+    ".qualification/sdk9/live-chain/RESULT.json": "0a9a2d8c0d3b461a94fe5a929d533fd2655da84287de45827781b913e3a97d9a",
+    ".qualification/sdk9/package-6/SUPPLEMENT_RESULT.json": "f98064293145d80353a2ab4390449c8057546c16ef8a4cd5d5500fe580ba3876",
+    ".qualification/sdk9/live-transactions/ATTEMPTS.json": "f1a140ba197fb53c0b2d6c347421f3007db0dd8ecc35f2b2732d9ff50b7b790c",
+    ".qualification/sdk9/live-transactions/PSBT_COMPLETION_CONTRACT_DIAGNOSIS.json": "b7b6b16830c887306b0d53c9382bb6c38f571ad2ac2c65e2d324d08c80a71a87"
+  }
+}

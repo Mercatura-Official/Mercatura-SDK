@@ -543,10 +543,10 @@
       "source_sha256": "210e1f9be756c056132876171af82440b8801ed34afef898abb4d0b72c957f7a",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.HistoricalAvailability",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -570,10 +570,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ChainObservation",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -590,10 +590,10 @@
       "source_sha256": "210e1f9be756c056132876171af82440b8801ed34afef898abb4d0b72c957f7a",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ConfirmationObservation",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -617,10 +617,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.DecodedBlock",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -644,10 +644,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.EmissionInfo",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -803,10 +803,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.BlockchainClient",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -823,10 +823,10 @@
       "source_sha256": "2a337cc31719153fd2e9ddc22623346396469b66a87b11ad9fcc19900ead60cb",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.OutPoint",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -843,10 +843,10 @@
       "source_sha256": "2a337cc31719153fd2e9ddc22623346396469b66a87b11ad9fcc19900ead60cb",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.UTXOState",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -863,10 +863,10 @@
       "source_sha256": "2a337cc31719153fd2e9ddc22623346396469b66a87b11ad9fcc19900ead60cb",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.observationState",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -885,10 +885,10 @@
       "source_sha256": "2a337cc31719153fd2e9ddc22623346396469b66a87b11ad9fcc19900ead60cb",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.coinbaseMature",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -914,10 +914,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.UTXOObservation",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -941,10 +941,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletUTXO",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -961,10 +961,10 @@
       "source_sha256": "2a337cc31719153fd2e9ddc22623346396469b66a87b11ad9fcc19900ead60cb",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletUTXOCandidates",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -1048,10 +1048,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.UTXOClient",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002"
@@ -10141,10 +10141,10 @@
       "source_sha256": "dcd26257b38b0c400cbdeec2a46569a7aef3381cd1ecbe395e379c0896251c40",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.FundedTransaction",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10166,10 +10166,10 @@
       "source_sha256": "dcd26257b38b0c400cbdeec2a46569a7aef3381cd1ecbe395e379c0896251c40",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.SigningResult",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10191,10 +10191,10 @@
       "source_sha256": "dcd26257b38b0c400cbdeec2a46569a7aef3381cd1ecbe395e379c0896251c40",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.PSBTResult",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10337,10 +10337,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.TransactionClient",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10675,10 +10675,10 @@
       "source_sha256": "68549575207951bd8c11e8ec3dcd20e64d095a8b7c569d09279a2d08f60b0551",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.JournalStoragePolicy",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10755,10 +10755,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.SubmissionJournal",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10909,10 +10909,10 @@
       "source_sha256": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.uint",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10936,10 +10936,10 @@
       "source_sha256": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.compact",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10963,10 +10963,10 @@
       "source_sha256": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.vector",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10990,10 +10990,10 @@
       "source_sha256": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.transactionDigest",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11017,10 +11017,10 @@
       "source_sha256": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.TransactionID",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11042,10 +11042,10 @@
       "source_sha256": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WitnessTransactionID",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11067,10 +11067,10 @@
       "source_sha256": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.TransactionState",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11099,10 +11099,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.TransactionInput",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11124,10 +11124,10 @@
       "source_sha256": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.TransactionOutput",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11149,10 +11149,10 @@
       "source_sha256": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.DecodedOutput",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11174,10 +11174,10 @@
       "source_sha256": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.SpentOutput",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11199,10 +11199,10 @@
       "source_sha256": "a78e4b63e3acf3becdd6c261536f66a7909354548d66934ee4636a74dc122f75",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.TransactionStatus",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11231,10 +11231,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.Transaction",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11256,10 +11256,10 @@
       "source_sha256": "2bedd350ee928dc1e9d3dff05f2de5af8c5e7e3a605d8e270e6e20a1a86117f1",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.orderedUnsigned",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11283,10 +11283,10 @@
       "source_sha256": "2bedd350ee928dc1e9d3dff05f2de5af8c5e7e3a605d8e270e6e20a1a86117f1",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.verifyOrderedOutputs",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11406,10 +11406,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletReadiness",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11431,10 +11431,10 @@
       "source_sha256": "ae6bd887da61f40eb59e3f42918edffffdf9a27eb5684ce1598d7709297d4f63",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.requireWalletReady (internal)",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11489,10 +11489,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WireReader",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11514,10 +11514,10 @@
       "source_sha256": "df48e5f0fb6647b3c38f4be517371105c77659635520ed44225b395f966582e5",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.decodeTransaction",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -11541,10 +11541,10 @@
       "source_sha256": "df48e5f0fb6647b3c38f4be517371105c77659635520ed44225b395f966582e5",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.serializeTransaction",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_6_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",

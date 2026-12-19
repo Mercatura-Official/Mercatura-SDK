@@ -6,7 +6,7 @@ import {readFile,writeFile,mkdir,copyFile,rm} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 import * as runtime from '../sdk/typescript/dist/esm/index.js';
-const phase=process.argv[2]??'2';assert.ok(['2','3','4','5'].includes(phase));const modules=phase==='2'?['index','contracts']:['index','contracts','reference','network','amounts','addresses',...(Number(phase)>=4?['errors','error-registry']:[]),...(phase==='5'?['rpc-catalogue','rpc-client','rpc-codec','rpc-config','rpc-methods','rpc-models','rpc-transport']:[])];
+const phase=process.argv[2]??'2';assert.ok(['2','3','4','5','6'].includes(phase));const modules=phase==='2'?['index','contracts']:['index','contracts','reference','network','amounts','addresses',...(Number(phase)>=4?['errors','error-registry']:[]),...(Number(phase)>=5?['rpc-catalogue','rpc-client','rpc-codec','rpc-config','rpc-methods','rpc-models','rpc-transport']:[]),...(phase==='6'?['blockchain','canonical-json','storage-internal','submission-journal','transactions-wire','transactions','utxo','wallet-readiness']:[])];
 const root=process.cwd(),pkg=path.join(root,'sdk/typescript'),out=path.join(root,phase==='2'?'.qualification/sdk9/package':`.qualification/sdk9/package-${phase}`);await mkdir(out,{recursive:true,mode:0o700});
 function run(exe,args,cwd,name,env=process.env){const r=spawnSync(exe,args,{cwd,env,encoding:'utf8',timeout:120000,maxBuffer:8*1024*1024});return writeFile(path.join(out,name),(r.stdout??'')+(r.stderr??'')).then(()=>{assert.equal(r.error,undefined,`${name}: childprocess failed`);assert.equal(r.signal,null,`${name}: childprocess signalled`);assert.equal(r.status,0,`${name}: ${r.stderr??r.error}`);return r.stdout;});}
 const npm=path.join(path.dirname(process.execPath),'npm');const packed=JSON.parse(await run(process.execPath,[npm,'pack','--ignore-scripts','--json','--pack-destination',out],pkg,'pack.json'))[0];
@@ -39,18 +39,38 @@ for(const major of [22,24]){
     if(format==='cjs')errors=errors.replace(/import\{([^}]+)\}from'@mercatura\/sdk';/,(_match,names)=>`import{createRequire}from'node:module';const {${names.replace(/\s+as\s+/g,':')}}=createRequire(import.meta.url)('@mercatura/sdk');`);
     const errorTarget=path.join(folder,`errors-${format}.test.mjs`);await writeFile(errorTarget,errors);targets.push(errorTarget);
    }
-   if(phase==='5'){
+   if(Number(phase)>=5){
     await copyFile(path.join(pkg,'tests/vectors/rpc-transport-v1.json'),path.join(folder,'vectors/rpc-transport-v1.json'));
     let rpc=await readFile(path.join(pkg,'tests/rpc.test.mjs'),'utf8');rpc=rpc.replaceAll("'../dist/esm/index.js'","'@mercatura/sdk'");
     if(format==='cjs')rpc=rpc.replace(/import\{([^}]+)\}from'@mercatura\/sdk';/,(_match,names)=>`import{createRequire}from'node:module';const {${names.replace(/\s+as\s+/g,':')}}=createRequire(import.meta.url)('@mercatura/sdk');`);
     const rpcTarget=path.join(folder,`rpc-${format}.test.mjs`);await writeFile(rpcTarget,rpc);targets.push(rpcTarget);
    }
-   const tests=phase==='5'?48:phase==='4'?17:10;
-   const output=await run(node,['--test','--test-timeout=15000',...targets],folder,`functional-${major}-${format}.txt`,{...process.env,SDK_QUALIFICATION_ROOT:path.join(root,'.qualification/sdk9')});assert.match(output,new RegExp(`(?:tests ${tests}|# tests ${tests})`));assert.match(output,/(?:fail 0|# fail 0)/);assert.match(output,/(?:skipped 0|# skipped 0)/);installedFunctional.push({node:version,format,tests,generated_cases:1000});
+   if(phase==='6'){
+    await copyFile(path.join(pkg,'tests/vectors/wire.json'),path.join(folder,'vectors/wire.json'));
+    await copyFile(path.join(pkg,'tests/vectors/blockchain-v1.json'),path.join(folder,'vectors/blockchain-v1.json'));
+    for(const name of ['transactions','blockchain','journal','blockchain-vectors']){
+     let body=await readFile(path.join(pkg,`tests/${name}.test.mjs`),'utf8');
+     if(format==='cjs')body="import{createRequire as __sdkCreateRequire}from'node:module';const __sdkRequire=__sdkCreateRequire(import.meta.url);\n"+body;
+     body=body.replace(/import\s*\{([^}]+)\}\s*from\s*'\.\.\/dist\/esm\/([^']+)\.js';/g,(_match,names,module)=>{
+      const privateModule=module==='canonical-json';
+      if(format==='esm')return `import{${names}}from ${JSON.stringify(privateModule?path.join(folder,'node_modules/@mercatura/sdk/dist/esm',module+'.js'):'@mercatura/sdk')};`;
+      return `const {${names.replace(/\s+as\s+/g,':')}}=__sdkRequire(${JSON.stringify(privateModule?path.join(folder,'node_modules/@mercatura/sdk/dist/cjs',module+'.js'):'@mercatura/sdk')});`;
+     });
+     body=body.replaceAll("new URL('../dist/esm/submission-journal.js',import.meta.url).href",JSON.stringify('file://'+path.join(folder,`node_modules/@mercatura/sdk/dist/${format}/submission-journal.js`)));
+     const target=path.join(folder,`${name}-${format}.test.mjs`);await writeFile(target,body);targets.push(target);
+    }
+   }
+   const tests=phase==='6'?95:phase==='5'?48:phase==='4'?17:10;
+   const output=await run(node,['--test',`--test-timeout=${phase==='6'?60000:15000}`,...targets],folder,`functional-${major}-${format}.txt`,{...process.env,SDK_QUALIFICATION_ROOT:path.join(root,'.qualification/sdk9')});assert.match(output,new RegExp(`(?:tests ${tests}|# tests ${tests})`));assert.match(output,/(?:fail 0|# fail 0)/);assert.match(output,/(?:skipped 0|# skipped 0)/);installedFunctional.push({node:version,format,tests,generated_cases:phase==='6'?1512:1000});
   }
  }
 }
 const hashes=Object.fromEntries(await Promise.all(files.map(async f=>[f,createHash('sha256').update(await readFile(path.join(pkg,f))).digest('hex')])));
 const record={schema_version:1,status:'PASS',subphase:`SDK9.${phase}`,source_entrypoints:inventory,type_only_exports:typeOnlyNames,declaration_files:declarations,controlled_runtime_exports:inventory.filter(x=>x.runtime).map(x=>x.name),package_files:files,package_inventory_count:files.length,content_sha256:hashes,archive: path.relative(root,archive),archive_sha256:archiveSha,isolated_cases:cases,isolated_case_count:cases.length,installed_functional_runs:installedFunctional,runtime_dependencies:[],build_compiler:'TypeScript7.1.2 strict',runtime_scope:['Node22.24.0/Linuxx86-64','Node24.24.0/Linuxx86-64'],implemented_scope:'Version/pinconstants andtyped representationcontracts; laterfunctionalmodules remainopen. No completeSDK9parityclaim.',public_publication:'NOT_AUTHORIZED',native_or_python_required_for_import:false};
 record.implemented_scope=phase==='2'?record.implemented_scope:phase==='3'?'Exact monetary, network and address primitives; no wallet, RPC or financial service parity claim.':phase==='4'?'Exact monetary, network and address primitives plus all 124 stable SDK errors and execution uncertainty metadata; RPC, wallet and financial services remain open.':'Qualified RPC transport, exact codec, 160-entry public catalogue and typed response interfaces, plus accepted primitives/errors. Independent wallets, native cryptography, storage and financial services remain open.';
-await writeFile(path.join(root,`docs/implementation/sdk9/SDK9_${phase==='2'?'2':`${phase}_PACKAGE`}_QUALIFICATION.json`),JSON.stringify(record,null,2)+'\n');console.log(`PASS: ${files.length}exactpackagefiles;${cases.length}isolatedimport/declarationcases;controlledexports;0runtime dependencies; noPython/nativeimport`);
+if(phase==='6'){
+ record.implemented_scope='Qualified blockchain and UTXO observations, bounded transaction wire containers, Core-backed funding/signing/PSBT/submission/reconciliation and permanent SQLite journals, plus accepted primitives/errors/RPC. Independent wallets, native ABI binding, exchange and merchant services remain later gates.';
+ record.runtime_dependencies=[{component:'Node.js',versions:['22.24.0','24.24.0'],role:'RUNTIME'},{component:'SQLite',version:'3.54.1',provider:'Node built-in node:sqlite',role:'Persistent journals'}];
+ record.external_npm_runtime_dependencies=[];
+}
+await writeFile(path.join(root,`docs/implementation/sdk9/SDK9_${phase==='2'?'2':`${phase}_PACKAGE`}_QUALIFICATION.json`),JSON.stringify(record,null,2)+'\n');console.log(`PASS: ${files.length}exactpackagefiles;${cases.length}isolatedimport/declarationcases;controlledexports;0external npm runtime packages; noPython/nativecryptoimport`);

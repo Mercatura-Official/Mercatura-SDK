@@ -26,6 +26,9 @@ async function pause(delay:number,deadline:number,signal?:AbortSignal):Promise<v
 const controlledMethods=new Set(['createrawtransaction','fundrawtransaction','createpsbt','converttopsbt','walletcreatefundedpsbt','walletprocesspsbt','finalizepsbt','signrawtransactionwithwallet','testmempoolaccept','sendrawtransaction','createwallet','loadwallet','unloadwallet','getnewaddress','getnewmercaweaveaddress','walletlock','walletpassphrase','backupwallet','restorewallet','rescanblockchain','abortrescan']);
 // Internal package-only capability. It is deliberately absent from package exports.
 export const CONTROLLED_RPC=Symbol('Mercatura.internal.journal-backed-RPC');
+const bindings=new WeakMap<RPCInterface,{readonly root:RPCClient;readonly endpoint:Endpoint}>();
+/** Internal package routing; never exposes parent handles through public wallet views. */
+export function rpcBinding(view:RPCInterface):{readonly root:RPCClient;readonly endpoint:Endpoint}{const binding=bindings.get(view);if(!binding)throw new CompatibilityError(5009,undefined,{executionState:ExecutionState.NOT_SUBMITTED});return binding;}
 export class RPCClient implements RPCInterface{
  readonly endpoint:Endpoint;readonly codec:JSONRPCCodec;readonly timeoutMs:number;readonly maximumRetries:number;#credentials:CredentialProvider;#transport:Transport;#queue=new OperationQueue(1,256,5000);#state=ConnectionState.DISCONNECTED;#closed=false;#chain:Record<string,JSONValue>|null=null;
  constructor(endpoint:Endpoint,credentials:CredentialProvider,options:ClientOptions={}){
@@ -33,7 +36,7 @@ export class RPCClient implements RPCInterface{
   this.endpoint=endpoint;this.#credentials=credentials;this.timeoutMs=options.timeoutMs??60000;timeout(this.timeoutMs);this.maximumRetries=options.maximumRetries??2;if(!Number.isInteger(this.maximumRetries)||this.maximumRetries<0||this.maximumRetries>2)throw new RangeError('Retries must be 0..2');const responseLimit=options.maxResponseBytes??67108864;
   this.codec=new JSONRPCCodec({responseLimit,allowLargeResponse:responseLimit>67108864});this.#transport=options.transport??new HTTPTransport(endpoint,{...options.transportOptions,responseLimit,allowLargeResponse:responseLimit>67108864});
   try{this.#transport.setConnectionVerifier((c,d,s)=>this.#verify(c,d,s));}catch{throw new CompatibilityError(5009,undefined,{executionState:ExecutionState.NOT_SUBMITTED});}
-  Object.freeze(this);
+  bindings.set(this,Object.freeze({root:this,endpoint}));Object.freeze(this);
  }
  get state():ConnectionState{return this.#closed?ConnectionState.CLOSED:this.#state;}
  get synchronized():boolean{return this.state===ConnectionState.READY&&this.#chain!==null&&this.#chain['initialblockdownload']===false&&typeof this.#chain['blocks']==='bigint'&&this.#chain['blocks']>=0n&&this.#chain['blocks']===this.#chain['headers'];}
@@ -52,7 +55,7 @@ export class RPCClient implements RPCInterface{
  #check():void{if(this.#closed)throw notSubmitted(1006);}
  forWallet(name:string):RPCInterface{
   this.#check();const endpoint=this.endpoint.forWallet(name),parent=this;let closed=false;const check=()=>{if(closed)throw notSubmitted(1006);parent.#check();};
-  return Object.freeze({endpoint,get state(){return closed?ConnectionState.CLOSED:parent.state;},get synchronized(){return!closed&&parent.synchronized;},get financiallyReady(){return false as const;},async call(method:string,params:RPCParameters=[],options:CallOptions={}){check();return await parent.#invoke(endpoint,method,params,options,false);},async batch(requests:readonly RPCRequest[],options:Omit<CallOptions,'authorizeMutation'>={}){check();return await parent.#batch(endpoint,requests,options);},close(){closed=true;}});
+  const view=Object.freeze({endpoint,get state(){return closed?ConnectionState.CLOSED:parent.state;},get synchronized(){return!closed&&parent.synchronized;},get financiallyReady(){return false as const;},async call(method:string,params:RPCParameters=[],options:CallOptions={}){check();return await parent.#invoke(endpoint,method,params,options,false);},async batch(requests:readonly RPCRequest[],options:Omit<CallOptions,'authorizeMutation'>={}){check();return await parent.#batch(endpoint,requests,options);},close(){closed=true;}});bindings.set(view,Object.freeze({root:this,endpoint}));return view;
  }
  async call(method:string,params:RPCParameters=[],options:CallOptions={}):Promise<JSONValue>{return await this.#invoke(this.endpoint,method,params,options,false);}
  /** Package-internal journal-backed transaction workflows only; never exported as raw authority. */

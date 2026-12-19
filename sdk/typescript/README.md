@@ -8,6 +8,10 @@ outcome metadata, version/pin constants and typed representation contracts. The
 RPC layer includes explicit endpoints and credentials, lossless JSON, HTTP/TLS,
 per-connection identity verification, deadlines/cancellation, bounded queues,
 wallet routing, the 160-entry public catalogue and typed response interfaces.
+Blockchain and UTXO clients preserve checked chain context and source uncertainty.
+Core-backed transaction interfaces provide exact ordered construction, funding,
+signing, PSBT handoffs, fee checks and durable submission/reconciliation. SQLite
+submission journals retain permanent original evidence through interruption.
 It does not yet claim independent wallet, exchange or merchant parity. Availability is defined by actual public
 exports and recorded acceptance evidence, never by planned interfaces.
 
@@ -35,7 +39,17 @@ Use `bigint` for exact RPC integers and `ExactDecimal` for decimal JSON tokens.
 `Amount` and `SignedAmount` serialize as exact MCA numbers through `JSONRPCCodec`;
 ordinary JSON stringification has a separate base-unit representation. A raw
 RPC request cannot authorize financial operations. Journal-backed transaction
-interfaces remain under implementation. Explicit administrative mutation and
+interfaces require explicit authorization, fresh readiness and exact fee limits.
+Explicit administrative mutation and
 read-only batches pass the same transport and identity checks. Cancellation
 after possible submission preserves an ambiguous outcome. Close clients to
 release sockets; closing a wallet view leaves its parent client available.
+
+Open a `SubmissionJournal` explicitly in a dedicated private local directory and
+close it after associated financial operations finish. The provider uses the
+SQLite3.54.1 bundled with qualified Node22.24.0/24.24.0; Node22 reports the SQLite
+API as experimental. Queries bind integer values as `bigint`; no npm database
+package is required. Database opening is explicit and does not occur on import.
+Existing untrusted databases and direct live database interchange are outside
+this qualification. Preserve signed bytes and unresolved claims; an unavailable
+balance or absent mempool transaction never authorizes a replacement payment.

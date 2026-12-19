@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.2",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_tests": 11,
+  "installed_tests": 11,
+  "skipped": 0,
+  "generated_distinct_cases": 1000,
+  "core_execution": "Pinned GUIUtil parseBitcoinURI overloads and BitcoinUnits decimals/parse/removeSpaces compiled unchanged in test-only Qt5Core adapter;8generated Standard/MWamount requests plus duplicate-last-wins and unknown-required Core behavior executed",
+  "core_scope": "Actual isolated adapter execution, not full QtGUI, QR image or scanner certification",
+  "source_modules": 2,
+  "new_runtime_dependencies": [],
+  "core_modified": false,
+  "native_modified": false,
+  "package_inventory_count": 101,
+  "artifact_negative_checks": {
+    "modified_sdk_bytes": "REJECTED",
+    "unexpected_entry": "REJECTED",
+    "duplicate_entry": "REJECTED"
+  },
+  "api_contract": "SDK8_2_API_CONTRACT.json",
+  "documentation": "docs/merchant/PAYMENT_URIS.md",
+  "uri_policy": "Core-compatible mercatura: requests, explicit native destination/network, strict exact amount/UTF8/reqaliases/duplicates and resource budgets",
+  "qr_policy": "255UTF8byteprofile/L/byte8;qualifiedexactrendereradapter;no image/scanner guarantee",
+  "new_unique_suite_cases": 11,
+  "prior_standard_group_address_and_monetary_functions": "Reused qualified implementations without modifications;oldruntime92modulesunchanged",
+  "persistent_log_sha256": {
+    ".qualification/sdk8/uri/source.txt": "50c67f14526c8d30dbe354ec2f4fdea5d56d1634d958cbfae3d21a2f6fdb5331",
+    ".qualification/sdk8/uri/core_uri_oracle.cpp": "9a035cbdba2c33a2f0270dde10745952fd075307ecd1982d7978051fa2e16e17",
+    ".qualification/sdk8/uri/wheel.txt": "6c8abbf177b26caf07cea877efaa8e7bfa19dbef95d810ad084e11be227aa33a",
+    ".qualification/sdk8/uri/oracle-build.txt": "bcc6d78f00125e786acd7633939f67da308a4f209ccf04dd46022c4967bf1f8d",
+    ".qualification/sdk8/uri/wheel.json": "c12f45fce877b45f2cc7fd1c720b84f230cb71e141dc2ed87e63ee4a7b0c572c",
+    ".qualification/sdk8/uri/oracle-build.json": "104cb89551b5efc327491f860121f48babfc6f2abe1f429bc3480a737552516a",
+    ".qualification/sdk8/uri/core_uri_oracle": "7060d0770b107f36708c8c83b981abc2f524e2a7d946275cfb64483c84dbc406"
+  },
+  "wheel_report": "SDK8_2_WHEEL_QUALIFICATION.json",
+  "sdk9_started": false
+}

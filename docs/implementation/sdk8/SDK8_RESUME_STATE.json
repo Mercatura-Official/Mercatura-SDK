@@ -1,31 +1,42 @@
 {
-  "status": "SDK8_1_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_accepted_subphase": null,
-  "last_synchronized_commit": "92eb94937ad04fd4045ca35f1c45c5d075b4510e",
-  "accepted_sdk8_percent": 0,
-  "overall_sdk_percent": 72,
-  "current_subphase": "SDK8.1",
+  "status": "SDK8_2_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_accepted_subphase": "SDK8.1",
+  "last_synchronized_commit": "8fe864fc321ea7b454edcaf5312369041d0b179c",
+  "accepted_sdk8_percent": 4,
+  "overall_sdk_percent": 72.16,
+  "current_subphase": "SDK8.2",
   "unfinished": [
-    "Commit/push/verify8.1 then implement8.2"
+    "Review/commit/push/verify8.2",
+    "SDK8.3 existing-store merchant metadata/migration and wallet allocation"
   ],
   "uncommitted_scope": [
-    "docs/implementation/sdk8/",
-    "scripts/sdk8_gate.py"
+    "merchantURI/newpkg/test",
+    "pyprojectexplicitpackage/wheelexactallowlist",
+    "test-onlyCoreQtURIadapter",
+    "docs/merchant/paymentURIs and phase2evidence",
+    "SDK8.8 webhookproposal pendingownerresponse"
   ],
   "passed": [
     "SDK7 final audit18subphases62requirements596source596installed/2000generated unchanged PASS",
     "SDK7 owner receipt synchronized92eb949",
     "SDK8 frozen/Core/historical/prior snapshot gate PASS",
-    "SDK8.1 baseline16phases83requirements exactpriorcounts merchant6/exchange24PASS"
+    "SDK8.1 baseline16phases83requirements exactpriorcounts merchant6/exchange24PASS",
+    "SDK8.1 authoritative8fe864f verified",
+    "SDK8.2 source11/freshinstalled11/Coreparser10/1000generated/101exactwheelPASS"
   ],
-  "failed": [],
+  "failed": [
+    "First8.1push transient TLS handshake failure;unchangedretryPASS"
+  ],
   "outstanding": [
-    "SDK8.1 synchronization",
-    "SDK8.2\u201316 implementation and qualification"
+    "SDK8.2sync",
+    "SDK8.3\u201316implementation/qualification",
+    "SDK8.8 exactwebhookproposalapproval"
   ],
   "persistent_evidence": ".qualification/sdk8/",
-  "owned_fixtures": [],
+  "owned_fixtures": [
+    ".qualification/sdk8/uri/core_uri_oracle test-onlyQt5Coreparser, no node/custody"
+  ],
   "active_jobs": [],
-  "next_action": "Commit/push/verify8.1, then paymentURI/QRimplementation without new dependencies.",
+  "next_action": "Commit/push/verify8.2=>10%/72.40%; then SDK8.3 extend existing SQLiteExchangeStore with merchant metadata and durable allocation. No separate merchantwallet engine.",
   "sdk9_started": false
 }

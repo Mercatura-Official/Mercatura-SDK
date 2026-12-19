@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "entrypoints": {
+    "PaymentURI": {
+      "signature": "(destination: mercatura.addresses.Address, amount: mercatura.amounts.Amount | None = None, label: str = '', message: str = '', required: tuple[str, ...] = ()) -> None",
+      "module": "mercatura.merchant.uri"
+    },
+    "parse_payment_uri": {
+      "signature": "(value: str, network: mercatura.network.NetworkParameters) -> mercatura.merchant.uri.PaymentURI",
+      "module": "mercatura.merchant.uri"
+    },
+    "PaymentURI.qr_payload": {
+      "signature": "(self) -> mercatura.merchant.uri.QRPayload",
+      "module": "mercatura.merchant.uri"
+    },
+    "QRPayload": {
+      "signature": "(data: bytes) -> None",
+      "module": "mercatura.merchant.uri"
+    },
+    "QRPayload.render": {
+      "signature": "(self, renderer: mercatura.merchant.uri.QRRenderer) -> object",
+      "module": "mercatura.merchant.uri"
+    },
+    "QRRenderer.render": {
+      "signature": "(self, payload: bytes, *, error_correction: str, mode: str) -> object",
+      "module": "mercatura.merchant.uri"
+    }
+  },
+  "source_sha256": {
+    "sdk/python/src/mercatura/merchant/__init__.py": "6d167d5d367b180cac38949fa0083efb0e5f2deb92f5929929a7ef6641e91ae3",
+    "sdk/python/src/mercatura/merchant/uri.py": "68437b3bca140367e57b6e1a75e6d1b6ff004da269d4293de08ade812f191605"
+  },
+  "qr_scope": "Exact payload/adapter contract; renderer and scanning separately integrator-qualified"
+}

@@ -1,12 +1,12 @@
-# SDK8.1 qualified checkpoint
+# SDK8.2 qualified continuation
 
-SDK7 owner-accepted100%/72%, authoritative completion5219476/receipt92eb949.
-SDK8.1 architecture16phases83requirements/provenance baselinePASS; pendingpush
-means acceptedSDK8=0%,overall72%. Exactprior596source/596wheel/2000generated,
-3840historical/frozen110/prior139/215/410/628/SDK7impl698+evidence83PASS.
-No runtime/Core/dependency change or new native/live/mining test.
-All logs persistent .qualification/sdk8/baseline. Noactivejobs/ownedfixtures.
-Nextcommit/push/verify8.1=>4%SDK8/72.16%overall; continue8.2 URI/nativeaddresses/
-strictamount/reqaliases/UTF8/canonical QR255byte profile+renderadapter.
-SDK8.8 exactcanonicalwebhook/tolerance/retry approvalgate retained.
-Stopownerafter8.16,noSDK9. See JSONresume and master order.
+SDK7owneraccepted100%/overall72;receipt92eb949. SDK8.1 accepted8fe864f=>4%/72.16%.
+SDK8.2 source11/freshwheel11/1000generated/PinnedCoreQtparser10/exact101wheelPASS.
+No native/Core/dependency change; explicit merchant package added.
+Commit/push/verify8.2=>10%/72.40%, then8.3 existing SQLiteExchangeStore migration/
+merchant and wallet bindings/invoice allocation intents and permanentownership.
+No activejobs/nodes. Persistent .qualification/sdk8/uri contains oracle, source,
+wheel logs/reports; preserve acrossrestart. Source test envSDK8_URI_ORACLE=
+absolute .qualification/sdk8/uri/core_uri_oracle, TMPDIR=.qualification/sdk8.
+Webhookproposal awaitingownerresponse under frozenmerchant28–29; no8.8approvalyet.
+Stopownerafter8.16,noSDK9.

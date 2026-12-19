@@ -6,64 +6,70 @@
       "id": "SDK8.1",
       "title": "Baseline and architecture",
       "weight": 4,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.1.1",
           "requirement": "Verify SDK7 qualification, exact counts, clean authoritative synchronization and owner acceptance",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_1_QUALIFICATION.json"
         },
         {
           "id": "SDK8.1.2",
           "requirement": "Audit frozen merchant/shared specifications and Core and reusable SDK3-7 implementations",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_1_QUALIFICATION.json"
         },
         {
           "id": "SDK8.1.3",
           "requirement": "Establish service boundaries, wallet roles, financial readiness and persistent evidence storage",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_1_QUALIFICATION.json"
         },
         {
           "id": "SDK8.1.4",
           "requirement": "Establish all16 requirements, acceptance gates, actual-weight progress and continuation records",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_1_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "8fe864fc321ea7b454edcaf5312369041d0b179c"
     },
     {
       "id": "SDK8.2",
       "title": "Payment URIs and QR integration",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.2.1",
           "requirement": "Core-compatible mercatura URI generation parsing and supported native destinations with explicit network",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_2_QUALIFICATION.json"
         },
         {
           "id": "SDK8.2.2",
           "requirement": "Exact integer amounts, canonical two-decimal output and UTF-8 label/message encoding",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_2_QUALIFICATION.json"
         },
         {
           "id": "SDK8.2.3",
           "requirement": "Required and optional parameters, duplicates/req-alias ambiguity and malformed-input rejection",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_2_QUALIFICATION.json"
         },
         {
           "id": "SDK8.2.4",
           "requirement": "QR255-byte profile distinct from Core GUI/protocol constraints, no truncation or unapproved dependency",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_2_QUALIFICATION.json"
         },
         {
           "id": "SDK8.2.5",
           "requirement": "Qualified rendering adapter or payload contract with honest rendering/scanning limits",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_2_QUALIFICATION.json"
         }
       ]
     },
@@ -550,8 +556,8 @@
       ]
     }
   ],
-  "accepted_sdk8_percent": 0,
-  "overall_sdk_percent": 72,
+  "accepted_sdk8_percent": 4,
+  "overall_sdk_percent": 72.16,
   "formula": "72 + (0.04 * accepted SDK8 percentage)",
   "no_sdk9": true
 }

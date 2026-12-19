@@ -109,3 +109,27 @@ public replay. A valid password never proves backup freshness. Supported offline
 format interoperability does not establish direct concurrent/live database interchange.
 Keep original signed bytes, reservations, submission journals and recovery checkpoints
 in durable private project storage; an uncertain operation is never recreated automatically.
+
+MercaWeave wallet controllers reuse the same encrypted custody, SQLite ledger,
+immutable approval, reservation, signing-evidence and submission paths.
+`GroupManager` prepares permanent groups; `GroupAddressManager` distributes
+idempotent receiving identities. `GroupMonitor` reports group-scoped amounts in
+bounded resumable steps, with `available: null` while accounting is held.
+`GroupWalletSigner` handles grouped and mixed Standard PQ transactions, and
+`GroupWalletPSBT` supports separately authorized offline handoffs. Consolidation
+previews grant no spending authority. Default selection is a bounded heuristic;
+it does not claim a global fee optimum or savings for every input layout.
+
+`GroupWalletRecovery` requires independently current namespace inventories and
+issuance digests. Restore exact original distribution and retirement operations
+before attestation. Portable group records do not carry SDK order/customer
+mappings or retirement history. Monitoring certificates require an independently
+pinned Standard PQ signer commitment. Monitoring APIs never return a private
+wallet handle. Group retirement blocks new distribution while preserving all
+owned addresses and original idempotent issuance evidence.
+
+Portable group export orders its bounded record sample by permanent group
+reservation and member position, including when separate handles complete groups
+out of order. The accepted Python export retains an inherited concurrent export
+restriction for this edge; serialize group creation/completion when exporting
+through that implementation. Its full authenticated backups retain ownership.

@@ -2,7 +2,7 @@
 /** Node connectivity never substitutes for fresh wallet recovery/accounting evidence. */
 import {jsonObject,type JSONValue} from './rpc-codec.js';
 import {hashIdentifier} from './rpc-models.js';
-import type {RPCInterface} from './rpc-client.js';
+import type {RPCInterface,CallOptions} from './rpc-client.js';
 import {FinancialSafetyError,ExecutionState} from './errors.js';
 export class WalletReadiness{
  private constructor(readonly ready:boolean,readonly reasons:readonly string[],readonly observedTip:string|null){Object.freeze(this.reasons);Object.freeze(this);}
@@ -16,4 +16,4 @@ export class WalletReadiness{
   if(options.mercaweave&&(!jsonObject(capabilities)||capabilities['mercaweave_active']!==true||capabilities['mercaweave_available']!==true||capabilities['mercaweave_requires_unlock']!==false))reasons.push('mercaweave_unavailable');return new WalletReadiness(reasons.length===0,reasons,tip);
  }
 }
-export async function requireWalletReady(rpc:RPCInterface,options:{readonly mercaweave?:boolean}={}):Promise<WalletReadiness>{if(rpc.endpoint.wallet===undefined)throw new FinancialSafetyError(8011,undefined,{executionState:ExecutionState.NOT_SUBMITTED});const chain=await rpc.call('getblockchaininfo'),wallet=await rpc.call('getwalletinfo'),result=WalletReadiness.evaluate(chain,wallet,options);if(!result.ready||await rpc.call('getbestblockhash')!==result.observedTip)throw new FinancialSafetyError(8011,undefined,{executionState:ExecutionState.NOT_SUBMITTED});return result;}
+export async function requireWalletReady(rpc:RPCInterface,options:CallOptions&{readonly mercaweave?:boolean}={}):Promise<WalletReadiness>{if(rpc.endpoint.wallet===undefined)throw new FinancialSafetyError(8011,undefined,{executionState:ExecutionState.NOT_SUBMITTED});const chain=await rpc.call('getblockchaininfo',[],options),wallet=await rpc.call('getwalletinfo',[],options),result=WalletReadiness.evaluate(chain,wallet,options);if(!result.ready||await rpc.call('getbestblockhash',[],options)!==result.observedTip)throw new FinancialSafetyError(8011,undefined,{executionState:ExecutionState.NOT_SUBMITTED});return result;}

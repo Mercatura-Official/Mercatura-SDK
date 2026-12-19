@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "owner_authorization": "CombinedSDK9\u2013SDK10directive; SDK8accepted; automaticSDK10afterSDK9; stopafterSDK10/noSDK11",
-  "sdk9_accepted_percent": 41,
+  "sdk9_accepted_percent": 50,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 78.46,
+  "overall_sdk_percent": 79,
   "subphases": [
     {
       "id": "SDK9.1",
@@ -73,15 +73,15 @@
       "id": "SDK9.9",
       "title": "Independent Standard PQ wallets",
       "weight": 9,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "83c1286b019269ad1ecea8b5a6cbed237ab36713",
       "qualification": "SDK9_9_QUALIFICATION.json"
     },
     {
       "id": "SDK9.10",
       "title": "MercaWeave wallets and transactions",
       "weight": 9,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "commit": null,
       "qualification": "SDK9_10_QUALIFICATION.json"
     },

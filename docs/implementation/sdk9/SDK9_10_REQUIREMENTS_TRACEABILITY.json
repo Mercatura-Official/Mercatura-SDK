@@ -10389,10 +10389,10 @@
       "source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupDigests",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10405,7 +10405,7 @@
         "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -10414,10 +10414,10 @@
       "source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.groupedDigests",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10430,7 +10430,7 @@
         "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "native: NativeLibrary, prepared: UnsignedGroupTransaction",
       "returns": "GroupDigests"
@@ -10441,10 +10441,10 @@
       "source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.attachGroupSignatures",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10457,7 +10457,7 @@
         "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "prepared: UnsignedGroupTransaction, signatures: tuple[bytes, ...], *, standard_witnesses: tuple[tuple[bytes, ...] | None, ...] | None=None, resources: TransactionResources | None=None",
       "returns": "bytes"
@@ -10468,10 +10468,10 @@
       "source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.verifyGrouped",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10484,7 +10484,7 @@
         "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "native: NativeLibrary, prepared: UnsignedGroupTransaction, raw: bytes, *, resources: TransactionResources | None=None",
       "returns": "bool"
@@ -10495,10 +10495,10 @@
       "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupPSBTInspection",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10511,7 +10511,7 @@
         "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -10539,10 +10539,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupPSBT",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10555,7 +10555,7 @@
         "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -10564,10 +10564,10 @@
       "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.prepareGroupPSBT",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10580,7 +10580,7 @@
         "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "unsigned_raw: bytes, previous_transactions: tuple[bytes, ...], *, members: tuple[GroupMember, ...], standard_public_keys: tuple[bytes | None, ...] | None=None",
       "returns": "GroupPSBT"
@@ -10780,10 +10780,10 @@
       "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupMember",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10796,7 +10796,7 @@
         "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -10805,10 +10805,10 @@
       "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.AuthorizationGroup",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10821,7 +10821,7 @@
         "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -10830,10 +10830,10 @@
       "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.UnsignedGroupTransaction",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10846,7 +10846,7 @@
         "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -10855,10 +10855,10 @@
       "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.groupManifest",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10871,7 +10871,7 @@
         "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "groups: tuple[AuthorizationGroup, ...]",
       "returns": "bytes"
@@ -10882,10 +10882,10 @@
       "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.constructGrouped",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "CHAIN-001",
         "CHAIN-002",
@@ -10898,7 +10898,7 @@
         "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "native: NativeLibrary, network: NetworkParameters, inputs: tuple[TransactionInput, ...], recipients: tuple[TransactionOutput, ...], *, spent_outputs: tuple[SpentOutput, ...], members: tuple[GroupMember, ...], candidate_height: int, change: TransactionOutput | None=None, change_position: int | None=None, locktime: int=0, resources: TransactionResources | None=None",
       "returns": "UnsignedGroupTransaction"
@@ -11568,10 +11568,10 @@
       "source_sha256": "e6e5886c04c08254c8e3c7224b38b185073b50e61774d8d7c95f5dd1c25ae249",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletBalances",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "Legacy Core-managed WalletClient adapter remains an explicit SDK9.13/SDK9.15 full-parity gate; separate from independent Standard PQ SDK9.9",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -11585,7 +11585,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -11594,10 +11594,10 @@
       "source_sha256": "e6e5886c04c08254c8e3c7224b38b185073b50e61774d8d7c95f5dd1c25ae249",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletHistoryEntry",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "Legacy Core-managed WalletClient adapter remains an explicit SDK9.13/SDK9.15 full-parity gate; separate from independent Standard PQ SDK9.9",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -11611,7 +11611,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -11741,10 +11741,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletClient",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "Legacy Core-managed WalletClient adapter remains an explicit SDK9.13/SDK9.15 full-parity gate; separate from independent Standard PQ SDK9.9",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -11758,7 +11758,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -12495,10 +12495,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupAddress",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12512,7 +12512,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -12546,10 +12546,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupAddressManager",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12563,7 +12563,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -12572,10 +12572,10 @@
       "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupBalancePolicy",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12589,7 +12589,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -12598,10 +12598,10 @@
       "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupBalanceSnapshot",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12615,7 +12615,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -12649,10 +12649,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupMonitor",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12666,7 +12666,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -12675,10 +12675,10 @@
       "source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupConsolidationPolicy",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12692,7 +12692,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -12701,10 +12701,10 @@
       "source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupConsolidationPreview",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12718,7 +12718,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -12740,10 +12740,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupConsolidationPlanner",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12757,7 +12757,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -12766,10 +12766,10 @@
       "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupFundingPreview",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12783,7 +12783,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -12792,10 +12792,10 @@
       "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.FeeStrategyQuote",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12809,7 +12809,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -12843,10 +12843,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupCostComparison",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12860,7 +12860,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -12869,10 +12869,10 @@
       "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.compareGroupCosts",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12886,7 +12886,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "prepared: UnsignedGroupTransaction | UnsignedStandardTransaction, rate: FeeRate, *, observed_raw: bytes | None=None, resources: TransactionResources | None=None",
       "returns": "GroupCostComparison"
@@ -12897,10 +12897,10 @@
       "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.fundGrouped",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12914,7 +12914,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "native: NativeLibrary, network: NetworkParameters, selection: GroupSelectionPlan, recipients: tuple[TransactionOutput, ...], *, spent_outputs: tuple[SpentOutput, ...], change_address: Address, limits: FeeLimits, dust_rate: FeeRate=DEFAULT_DUST_RATE, change_position: int | None=None, locktime: int=0, allow_fee_remainder: bool=False, resources: TransactionResources | None=None, sequences: tuple[int, ...] | None=None",
       "returns": "GroupFundingPreview"
@@ -12925,10 +12925,10 @@
       "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.verifyGroupedFees",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12942,7 +12942,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "preview: GroupFundingPreview, raw: bytes",
       "returns": "Amount"
@@ -12972,10 +12972,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupFeePlanner",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -12989,7 +12989,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13005,10 +13005,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupWalletPSBT",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13022,7 +13022,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13038,10 +13038,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupEntry",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13055,7 +13055,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13101,10 +13101,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupRecords",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13118,7 +13118,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13146,10 +13146,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MonitoringCertificate",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13163,7 +13163,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13172,10 +13172,10 @@
       "source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupRecoveryPolicy",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13189,7 +13189,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13198,10 +13198,10 @@
       "source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.groupIssuanceDigest",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13215,7 +13215,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "groups: GroupManager, group: WalletGroup",
       "returns": "str"
@@ -13275,10 +13275,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupWalletRecovery",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13292,7 +13292,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13301,10 +13301,10 @@
       "source_sha256": "f291e516279392b13ce49aa2252ad3a6d9e75ad63c75e50e565b577d95dee8d0",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "WalletDatabase transactional wallet16 migration and existing schema constraints",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Internal schema operation through qualified WalletDatabase; no separate migration bypass",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13318,7 +13318,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "db, previous_schema",
       "returns": null
@@ -13329,10 +13329,10 @@
       "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupSelectionPolicy",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13346,7 +13346,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13355,10 +13355,10 @@
       "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupInput",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13372,7 +13372,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13381,10 +13381,10 @@
       "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.selectionMetrics",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13398,7 +13398,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "base_size, count, group_inputs",
       "returns": null
@@ -13422,10 +13422,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupSelectionPlan",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13439,7 +13439,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13467,10 +13467,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupCoinSelector",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13484,7 +13484,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13493,10 +13493,10 @@
       "source_sha256": "8b0f0ee4daaf89bcb03fd3aa9d7db5249f25da72e35bfe2cbc5b4a2eca137d51",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "wallet-group-signing.ownedGroupKey (package-private qualified controller helper)",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Private custody capability; deliberately absent from public root exports",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13510,7 +13510,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10",
       "signature": "groups: GroupManager, group_id: str",
       "returns": null
@@ -13528,10 +13528,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupWalletSigner",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13545,7 +13545,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13554,10 +13554,10 @@
       "source_sha256": "25e0aefa5464a4455ce8a7796e3fd42f15db7570fbd3aa7661f6033a2e3c5074",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.StoredGroup",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13571,7 +13571,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13647,10 +13647,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "wallet-group-store.GroupStore (package-private; GroupManager public controller)",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Persistence grants no independent financial authorization",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13664,7 +13664,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13673,10 +13673,10 @@
       "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupPolicy",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13690,7 +13690,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13706,10 +13706,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletGroup",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13723,7 +13723,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -13811,10 +13811,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.GroupManager",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_10_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "restriction": "Qualified Linux Node22.24.0/24.24.0; no unrestricted production or concurrent/live database interchange claim",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",
@@ -13828,7 +13828,7 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
-      "typescript_scope": "SDK9",
+      "typescript_scope": "SDK9.10",
       "go_scope": "SDK10"
     },
     {
@@ -15949,7 +15949,7 @@
     11,
     2
   ],
-  "sdk9_accepted_percent": 41,
+  "sdk9_accepted_percent": 50,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 78.46
+  "overall_sdk_percent": 79
 }

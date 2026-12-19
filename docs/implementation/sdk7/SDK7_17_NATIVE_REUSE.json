@@ -7,6 +7,14 @@
   "capabilities": 1023,
   "unchanged_production_native": true,
   "sanitizer_reuse": "7.2 unchanged production source/artifacts/native tests:Debug18/Release18/SAN14/PythonSAN4",
-  "optional_oracle": "Core parity test oracle changed7.8/11; additional sanitized target qualification underway",
-  "audit_correction": "ELF @@MERCATURA_1.0 decorations parsed separately from function names; all48 remain versioned"
+  "optional_oracle": "PASS: changed Core test oracle ASan/UBSan/LSan smoke1 and16 group/mixed/property tests, including1000generated public containers and12Core layouts; no sanitizer finding",
+  "audit_correction": "ELF @@MERCATURA_1.0 decorations parsed separately from function names; all48 remain versioned",
+  "sanitizer_environment": "Initial sandbox smoke/8caseerrors failed because LeakSanitizer cannot ptrace; exact local rerunsPASS, no disabled sanitizer or skipped case",
+  "logs_sha256": {
+    "/tmp/sdk7-17-core-oracle-sanitizer.log": "98cbe7af004fca3f459640a8756d1cc3637f9ad8d4162eb3dbf075ca6b1c1854",
+    "/tmp/sdk7-17-core-oracle-sanitizer-local.log": "a3b773d3efea5382b5b0510375c94531d9223cd9ddb94a5957026e74b0baa60f",
+    "/tmp/sdk7-17-sanitized-oracle-cases.log": "8ac9bfb388b82f2e21d9e0989a7fbc01898f9cd44ff9bec660f29ed70efd5eff",
+    "/tmp/sdk7-17-sanitized-oracle-local-cases.log": "aa7868d58cc9737c0a3f8a2efc9d884e79fab9f7b9d4cc18db773ec2619afa08",
+    "/tmp/sdk7-17-oracle-sanitize-build.log": "60b72babd122599b603a1636864781c291fb08e437114ee76e6013bef73317b0"
+  }
 }

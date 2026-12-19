@@ -1,15 +1,15 @@
 {
-  "status": "SDK7_RECOVERY_001_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_synchronized_commit": "f125de11b9e038b6a36a7130cd9163ec906a64f3",
-  "accepted_sdk7_percent": 85,
-  "overall_sdk_percent": 70.5,
+  "status": "SDK7_17_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_synchronized_commit": "3f3e8f614994467a26cc5a414a9d2f1644302788",
+  "accepted_sdk7_percent": 91,
+  "overall_sdk_percent": 71.1,
   "current_subphase": "SDK7.17",
-  "next": "Commit/push/verify independentrecovery correction plus exactcurrent/sourcewheel evidence. Restores15gate=>91%/71.10%. Then17all20gatesvalidatedacceptance=>98%/71.80%,then18audit/completion100%/72%STOPowner,noSDK8.",
+  "next": "Synchronize SDK7.17 then final SDK7.18 audit/report/receipt; STOP owner, no SDK8.",
   "jobs": [],
-  "owned_core_nodes": "STOPPED",
-  "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r height112 STOPPED; activecustody ONLY sdk7-journal-recovery-live/restored/wallet.sqlite, password disposable isolated-sdk7-integrated-recovery-password, restoredjournal samefolder/journal.sqlite. Bothprevioussourcecopiesinactive. Exact1937units/7originals/2intentsreconciled.",
-  "last_accepted_subphase": "SDK7.16",
-  "qualification": "SDK7_RECOVERY_001_QUALIFICATION.json",
+  "owned_core_nodes": "NO_OWNED_NODES_RUNNING_AFTER_RESTART",
+  "reusable_fixture": "Original /tmp fixture lost across restart; no known backup. Accepted Git-preserved live reports reused only against verified unchanged inputs. No original transactions recreated.",
+  "last_accepted_subphase": "SDK7.16 with corrected15gate",
+  "qualification": "SDK7_17_QUALIFICATION.json",
   "native_install": "build/sdk7-native-install",
   "passed": [
     "31 source/31 fresh installed partial tests;97 exact wheel entries",
@@ -23,10 +23,9 @@
   "required_later_group_recovery": "Implemented group-specific bounded verification/freshness/namespace dependency currently in final qualification",
   "unfinished_files": [],
   "remaining_required_interoperability": "16of20knownverified; complete source/wheel/properties/sanitizedOracle gates; no unresolved runtime defect identified",
-  "current_open_findings": [
-    "SDK7-RECOVERY-001 qualified awaitingcorrectivecommit/sync"
-  ],
+  "current_open_findings": [],
   "runtime_freeze": "92 productionmodulesunchangedbetweencurrent/fullsource/fullwheel; onlynegative migrationtestfixture changedafterfullrun. Corrective retirementmethod wasalreadycoveredbyfullsource/wheel.",
   "full_attempt": "SDK7_17_FULL_RUN_DISPOSITION.json",
-  "final_qualified_cases": 596
+  "final_qualified_cases": 596,
+  "persistent_qualification_directory": ".qualification/"
 }

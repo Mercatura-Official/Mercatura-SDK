@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "PASS_WITH_EXPLICIT_EVIDENCE_REUSE",
+  "local_head_at_restart": "3f3e8f614994467a26cc5a414a9d2f1644302788",
+  "authoritative_fetch": "PASS existing authentication; no token generated",
+  "preserved_worktree": "All previously uncommitted changes preserved and reviewed; production modules unchanged",
+  "missing_temporary_resources": "All referenced /tmp SDK7 logs, owned activated fixture, restored wallet/journal and optional Core oracle binaries absent; no known backup; no claim of recovery of deleted resources",
+  "owner_direction": "Reuse independently verifiable Git-preserved completed reports; recreate only indispensable fixtures; persistent Git-ignored project .qualification directory",
+  "reuse_basis": "All92runtime module hashes match both original complete source and installed reports; all frozen native/vendor/tests inputs match except separately committed key/migration fixture. Original full FAIL reports retained. Historical validator hashes unchanged; native11artifact hashes/48exports checked in final audit; accepted live reports retained in authoritative Git history; no expensive live/mining/history/native repeats needed.",
+  "migration_investigation": "Reproduced original test from parent of corrective commit: malformed trusted SCHEMA constant INVALID SQL reaches _schema_name at independent_store.py:91 and raises IndexError after migration instead of exercising SQL rollback. Corrected actual migrate_addresses SQL fault injection verifies user_version1, marker rollback, successful subsequent open. No production migration correction required.",
+  "source_restart_cases": 10,
+  "installed_restart_cases": 7,
+  "case_accounting": "Source10:7 recovery + SQL rollback + startup failclosed +8-worker reservation. First source run9PASS/1resource error during overlapping wheel workload; unchanged eight-worker/default-budget test alone on host1PASS1.879s. Installed7PASS. Counts are reruns of existing cases, not additional unique cases.",
+  "initial_environment_attempt": "Missing SDK7_NATIVE_LIBRARY caused7setup errors in source/wheel; corrected environment only; all attempts retained.",
+  "fixture_recreation": "Only disposable unit fixtures recreated automatically. Original signed transactions/journal identities not recreated; no broadcasts/signatures/mining against original live fixture.",
+  "persistent_logs": {
+    ".qualification/restart-20261218/baseline.txt": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311",
+    ".qualification/restart-20261218/docs.txt": "4ad073b1732a8ae94ec597100a199e1e7936ce7515facaa3a0fa9c937624b977",
+    ".qualification/restart-20261218/focused-source.txt": "8d1dd027eed3a069fa4b83b04dcb7e7ef627d569251e9537162c6d4833c51f69",
+    ".qualification/restart-20261218/focused-wheel.json": "2ef2935531129ed3dcb64c4119f89d91e3229c1c301823d0ae554f8a4e0195d1",
+    ".qualification/restart-20261218/focused-wheel.txt": "5b803d088e3ae1e8ddd4fc123f53e79142c027d2e9290086384d4cb91e8a4897",
+    ".qualification/restart-20261218/initial-source-missing-env.txt": "b096d08cdb68fd6e38ec34962953e6d928080969b151a61f298e87e64444b685",
+    ".qualification/restart-20261218/initial-wheel-missing-env.txt": "a33f089c9540e431b080fcd2e5f3a3249015779e39ca412e436c5a2a65d2c2f2",
+    ".qualification/restart-20261218/migration-investigation.txt": "25591c192ed4b799a6bc6fc8d1008655fbf814ce3aa90286e9487c2f41a0a401",
+    ".qualification/restart-20261218/reservations-local.txt": "207c1fa10b23d04040059060b85e8867971f25f512c2e86419d7dfa223929816"
+  },
+  "sdk8_started": false
+}

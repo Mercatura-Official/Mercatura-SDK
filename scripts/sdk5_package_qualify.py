@@ -30,8 +30,12 @@ def main():
     with tempfile.TemporaryDirectory(prefix='sdk5-package-') as directory:
         path=Path(directory);log=Path(tempfile.mkdtemp(prefix='sdk5-package-logs-'))
         def run(command,name,*,timeout=600,**kwargs):
-            result=subprocess.run(command,capture_output=True,text=True,timeout=timeout,**kwargs)
-            (log/name).write_text(result.stdout+result.stderr)
+            output=log/(name+'.stdout');errors=log/(name+'.stderr')
+            try:
+                with output.open('w') as stdout,errors.open('w') as stderr:
+                    result=subprocess.run(command,stdout=stdout,stderr=stderr,text=True,timeout=timeout,**kwargs)
+            finally:(log/name).write_text(output.read_text()+errors.read_text())
+            result=subprocess.CompletedProcess(command,result.returncode,output.read_text(),errors.read_text())
             if result.returncode:raise RuntimeError('package qualification failed; see '+str(log/name))
             return result
         run([sys.executable,'-m','pip','wheel','--no-index','--no-deps','--no-build-isolation','--wheel-dir',str(path/'wheel'),str(ROOT)],'build.log')

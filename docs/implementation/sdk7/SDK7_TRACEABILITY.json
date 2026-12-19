@@ -402,7 +402,7 @@
       "id": "SDK7.15",
       "title": "Backup restoration and recovery",
       "weight": 6,
-      "status": "CORRECTION_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.15.1",
@@ -425,13 +425,14 @@
         {
           "id": "SDK7.15.4",
           "requirement": "Require external issuance freshness and financial completeness; never infer recovery from authentication/cursor alone",
-          "status": "CORRECTION_QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_RECOVERY_001_QUALIFICATION.json",
           "finding": "SDK7-RECOVERY-001"
         }
       ],
       "commit": "8520357e4471c0187c20cb6476d452a55de0ae84",
-      "correction": "SDK7-RECOVERY-001"
+      "correction": "SDK7-RECOVERY-001",
+      "correction_commit": "3f3e8f614994467a26cc5a414a9d2f1644302788"
     },
     {
       "id": "SDK7.16",
@@ -470,37 +471,43 @@
       "id": "SDK7.17",
       "title": "Integrated qualification",
       "weight": 7,
-      "status": "IN_PROGRESS",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.17.1",
           "requirement": "Core/native parity, group creation issuance ownership/balances and exact selection/fees",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_17_QUALIFICATION.json"
         },
         {
           "id": "SDK7.17.2",
           "requirement": "Actual single/multiple-group and supported mixed spends; offline PSBT/Core handoff",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_17_QUALIFICATION.json"
         },
         {
           "id": "SDK7.17.3",
           "requirement": "Confirmation/reorg/ambiguity/concurrency/migration/interruption/restart qualification",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_17_QUALIFICATION.json"
         },
         {
           "id": "SDK7.17.4",
           "requirement": "Authenticated full restore and bounded historical replay",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_17_QUALIFICATION.json"
         },
         {
           "id": "SDK7.17.5",
           "requirement": "Source/fresh wheel/full accumulated regression/generated property cases/changed native sanitizers",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_17_QUALIFICATION.json"
         },
         {
           "id": "SDK7.17.6",
           "requirement": "Dependency/native ABI/package inventories, historical and unchanged Core integrity",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_17_QUALIFICATION.json"
         }
       ]
     },
@@ -528,8 +535,8 @@
       ]
     }
   ],
-  "accepted_sdk7_percent": 63,
-  "overall_sdk_percent": 68.3,
+  "accepted_sdk7_percent": 91,
+  "overall_sdk_percent": 71.1,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
   "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
 }

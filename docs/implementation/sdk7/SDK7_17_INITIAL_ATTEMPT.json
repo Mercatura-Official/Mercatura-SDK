@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "INCOMPLETE_NOT_PASSED",
+  "scope": "First full paired source/wheel attempt",
+  "cause": "Restricted sandbox blocked local HTTP server and asyncio cross-thread socket notifications; both suites stalled at async shutdown. Only owned suite PIDs262637/262638 interrupted withSIGINT, diagnostics retained. No production events code changed.",
+  "prerequisite_correction": "Outside sandbox9localRPC/async prerequisite testsPASS3.238s. Full paired source/wheel restarted with approved local permissions and durable stdout/stderr progress files; timeouts/gates unchanged.",
+  "runtime_change_before_restart": "SDK7-RECOVERY-001 explicit pre-attestation original retirement restoration added,focused1PASS6.405s; whole final suites include new regression",
+  "logs_sha256": {
+    "/tmp/sdk7-17-complete-qualification.log": "ee96377a56646f40cd877a8e9fcec5ae44ee2f50e5b10aee79c52b0f6263bd84",
+    "/tmp/sdk5-package-logs-eq6zyu8h/source.log": "247827cf63f4467b0ba4303549bb1541f119bc2016b92fbe51753039800f9489",
+    "/tmp/sdk5-package-logs-eq6zyu8h/installed.log": "5b9efd5b40377d20bec606775d2107ed3e810ff074e9c34213307d7aeba46577",
+    "/tmp/sdk7-17-local-prerequisites.log": "0ed6e619bea5d9fb07f4050f1c6d45fbb6b54a261bc5a5ab41a9e6e20934cb5d",
+    "/tmp/sdk7-17-async-untraced.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

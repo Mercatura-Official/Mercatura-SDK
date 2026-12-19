@@ -1,3 +1,31 @@
+# Restart recovery checkpoint
+
+Original /tmp logs/activated custody fixture are absent after restart. Do not claim
+restoration of those files or recreate original financial operations. Owner authorized
+reuse of independently verifiable durable reports. See SDK7_RESTART_QUALIFICATION.json.
+All new artifacts/logs/checkpoints use persistent Git-ignored .qualification/.
+Source recovery7 + migration2 PASS; isolated unchanged8-worker reservation PASS.
+Fresh wheel recovery7 PASS. SDK7.17 ready for synchronization; final18 follows.
+
+# SDK7.17 integrated acceptance checkpoint
+
+Correction3f3e8f6 synchronized,15gate restored91%SDK7/71.10%overall.
+All20SDK7.17gatesPASS.596currentdistinctsource/installedcasesqualified
+bycomplete595case runs+13currentkey/migration/resource supplement;
+583unchangedcasesreused,92runtimebytehashesidentical,0skips. Olderrors
+andinitialsandboxstall retained.89.45%measuredsupportinglinecoverage.
+2000distinctordered/groupgeneratedcases;actual7Coreconfirmedspends,
+112blockjournalrestoration/129addresses/7originals/2intents/1937unitsPASS.
+11nativeartifacts48exports unchanged;changedCoreoracleSAN1+16PASS,
+105vendoredwalletfiles7devpins494RECORD21licenses/0runtime;wheel99PASS.
+3840historical/110hashes/prior139/215/410/628/Core unchangedPASS.
+102API14roleguides+86legacy11guidesPASS.Fourinheritedmaintenanceitems retained.
+Pushverify17=>98%/71.80%;immediately18finalaudit/inventories/receipts/report
+andcleanSelfhostedSync=>100%SDK7/72%overall,STOPowner.NoSDK8.
+Noactivejobs.CoreSTOPPED112;currentrestoredcustodyonlyasJSONresume.
+
+## Prior checkpoint
+
 # SDK7 recovery correction qualified checkpoint
 
 SDK7-RECOVERY-001 newexplicitoriginalretirementrestore qualifiedinfullsource/wheel.

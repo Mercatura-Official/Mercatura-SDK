@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "PASS_REVIEWED_DEVELOPMENT_SCOPE",
+  "reviewer": "Codex implementation/functional review, not independent cryptographic audit",
+  "scope": [
+    "group custody/issuance/proof trust",
+    "bounded storage/recovery/namespace and distribution completeness",
+    "eligibility/inputownership and exact Core digests/witnesses",
+    "immutable approval/reservation/one-time signing and submission evidence",
+    "PSBT/offline custody separation and strict supplied-field verification",
+    "fail-closed public accounting/reorg/ambiguity/exhaustion and no blind retries",
+    "production export/ABI/native memory/randomness/dependency and package controls"
+  ],
+  "critical_findings": 0,
+  "high_findings": 0,
+  "new_unresolved_medium_findings": 0,
+  "inherited_register": "../sdk6/SDK6_MAINTENANCE_REGISTER.json",
+  "native_production_unchanged_since": "271e05e9c923fdd808e625f48c44cc1a053a862f",
+  "changed_native_test_oracle": "SDK7_17_NATIVE_REUSE.json sanitized smoke1+16casesPASS",
+  "dependencies": "105exactvendoredwalletfiles/privateArgon2+sodium/0sourceedits,7pinnedbuilddeps494RECORD/21licenses,zeroPythonruntime; approvedMLDSA/Coredependencies retained",
+  "financial": "Explicitauthorization and immutable claims; no automatic recreation/re-sign/retry; publicsubmissionworkslocked/nativelibrarynotloaded;exactintegerfee/payout/recipientindex checks",
+  "recovery": "Authentication is not freshness. Current independently trusted issuance/complete namespaces and financial evidence remain mandatory; offline-ready is not chain-complete; full112block+journal originals verified",
+  "restrictions": [
+    "SDK3-BUILD-001 MEDIUM remains mitigated/open under restrictedbuilds",
+    "100/101maturityreview/CoreParseOutputsrestriction/SDK4-HISTORY-001 deferredCoreinternalwork remain tracked",
+    "Linuxx86-64/controlledfixturequalification,no unrestricted production/publicrelease/sdist/additionalplatform/independentaudit/airgap certification"
+  ],
+  "availability_finding": "SDK7-RECOVERY-001 RESOLVED_ACCEPTED 3f3e8f614994467a26cc5a414a9d2f1644302788",
+  "qualification": "596currentdistinctcases in source/wheel by justifiedcomposite +actualCore7spends/fulljournalrecovery/nativeSANevidence; oldfailedattemptsretained"
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_SDK7_17_PENDING_SYNCHRONIZATION",
+  "sdk": "1.0.0-dev",
+  "python": "3.10+",
+  "core": {
+    "version": "1.0.4",
+    "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+    "modified": false,
+    "qualification": "Owned isolated regtest only; activatedprofile -mercaweaveheight=0 explicit;defaultregtestactivationdisabled;no mainnet financialoperations"
+  },
+  "native": {
+    "abi": 65536,
+    "capabilities": 1023,
+    "reviewed_exports": 48,
+    "installed_artifacts": 11,
+    "qualified_platform": "Linux x86-64 GCC11.4/glibc2.35",
+    "other_platforms": "Planned,notqualified",
+    "private_handles": true,
+    "rpc_library_independence": true
+  },
+  "roles": {
+    "private": "Native independent custody,group lifecycle/issuance/selection/signing/recovery",
+    "watch_only": "Public authenticated monitoring/ownedmetadata/accounting and offlinehandoff;neverprivate authority",
+    "offline": "Node-free native signing/PSBT/local custody readiness;no claimof completechainaccounting",
+    "core_backed": "QualifiedSDK3/4Corecustody/issuancedelegation and exchangeworkflows;independent group APIs do not replace Corewalletengine"
+  },
+  "transactions": {
+    "standard_only": true,
+    "single_group": true,
+    "multiple_groups": true,
+    "mixed_standard_group": true,
+    "standard_and_group_destinations": true,
+    "repeated_outputs_separate": true,
+    "public_raw_and_psbt": true,
+    "core_cryptographic_authority": "UnmodifiedCoreacceptance plus qualifiednative independentlyverifiedsignatures",
+    "limits": "Bytes/weight/full-bytefeesize/cost/inputgroupcount remain distinct"
+  },
+  "recovery": {
+    "database_schema": 16,
+    "authenticated_full_and_watch_only_backups": true,
+    "core_portable_records": "ExactCorecompatible seed/key/group grammar;groupfiles4096records;fullbackupforcompleteSDKhistory",
+    "current_external_issuance_financial_evidence_required": true,
+    "offline_ready_is_chain_complete": false,
+    "journal_with_intents_required": true,
+    "original_only_reconciliation": true,
+    "stale_retirement_correction": "SDK7-RECOVERY-001 RESOLVED_ACCEPTED 3f3e8f614994467a26cc5a414a9d2f1644302788"
+  },
+  "dependencies": {
+    "mandatory_python_runtime": [],
+    "wallet_vendor_files": 105,
+    "private_namespaces": [
+      "Argon2",
+      "sodium"
+    ],
+    "new_dependencies": false
+  },
+  "maintenance": "SDK7_MAINTENANCE_REGISTER.json",
+  "production": "Restricteddevelopmentqualification;notunrestrictedproduction/publicrelease/sdist/additionalplatform/independentaudit/airgap certification",
+  "sdk8_started": false,
+  "qualification": {
+    "source_cases": 596,
+    "installed_cases": 596,
+    "scope": "compositefull+affected13case supplement,exactunchanged92runtime hashes",
+    "core_confirmed_spends": 7,
+    "shared_journal_restoration": true
+  }
+}

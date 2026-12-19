@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "finding": "SDK7-RECOVERY-001",
-  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "status": "ACCEPTED_SYNCHRONIZED",
   "severity": "MEDIUM",
   "impact": "Recovery availability/completeness; original behavior remained financiallyfailclosed",
   "correction": "Explicit monotonicrestore_retirement with original knownoperation/evidence beforemetadataattestation; idempotentexactprioroperation, no new address/custody loss/holdrelease, conflict and pinned-state mutations reject",
@@ -18,5 +18,6 @@
     "/tmp/sdk7-17-key-isolated-wheel.log": "c9ef521896c2a9772d8601957fbbc8033765132a46915f45c6dade6e852a0588",
     "/tmp/sdk7-17-final-docs.log": "4ad073b1732a8ae94ec597100a199e1e7936ce7515facaa3a0fa9c937624b977",
     "/tmp/sdk7-17-final-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311"
-  }
+  },
+  "corrective_commit": "3f3e8f614994467a26cc5a414a9d2f1644302788"
 }

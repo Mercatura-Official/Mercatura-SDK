@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified": 16,
+  "verified": 20,
   "mandatory": 20,
   "items": [
     {
@@ -20,8 +20,10 @@
       "evidence": [
         "SDK7_3_QUALIFICATION.json",
         "SDK7_4_QUALIFICATION.json",
-        "SDK7_15_QUALIFICATION.json"
-      ]
+        "SDK7_15_QUALIFICATION.json",
+        "SDK7_RECOVERY_001_QUALIFICATION.json"
+      ],
+      "finding": "SDK7-RECOVERY-001 RESOLVED_ACCEPTED"
     },
     {
       "id": "SDK7.17.G03",
@@ -133,26 +135,39 @@
     {
       "id": "SDK7.17.G15",
       "requirement": "Complete source regression",
-      "status": "RUNNING",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        "SDK7_17_WHEEL_QUALIFICATION.json",
+        "SDK7_17_FULL_RUN_DISPOSITION.json"
+      ]
     },
     {
       "id": "SDK7.17.G16",
       "requirement": "Fresh installed-wheel regression",
-      "status": "RUNNING",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        "SDK7_17_WHEEL_QUALIFICATION.json",
+        "SDK7_17_FULL_RUN_DISPOSITION.json"
+      ]
     },
     {
       "id": "SDK7.17.G17",
       "requirement": "Generated source/wheel properties",
-      "status": "RUNNING",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        "SDK7_17_WHEEL_QUALIFICATION.json",
+        "SDK7_17_TEST_INPUTS.json"
+      ],
+      "distinct_generated_cases": 2000,
+      "scope": "1000ordered+1000newgroupcontainers; samecase repeatedsource/wheel/SAN countedonce"
     },
     {
       "id": "SDK7.17.G18",
       "requirement": "Changed native sanitizer qualification",
-      "status": "RUNNING",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        "SDK7_17_NATIVE_REUSE.json"
+      ]
     },
     {
       "id": "SDK7.17.G19",
@@ -170,5 +185,6 @@
         "SDK7_17_HISTORICAL.json"
       ]
     }
-  ]
+  ],
+  "status": "PASS"
 }

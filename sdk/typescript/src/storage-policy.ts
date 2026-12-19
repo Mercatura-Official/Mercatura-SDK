@@ -19,4 +19,4 @@ export class WalletStoragePolicy{
 
 export interface StorageStatus{readonly schema_version:bigint;readonly status:'OK'|'WARNING'|'CRITICAL';readonly used_percent:bigint;readonly database_bytes:bigint;readonly maximum_database_bytes:bigint|null;readonly filesystem_free_bytes:bigint;readonly retention:string;}
 export interface WalletStorageStatus extends StorageStatus{readonly cache_kib:number;readonly page_size:number;readonly maximum_page_size:number;}
-export interface ExchangeStorageStatus extends StorageStatus{readonly record_counts:Readonly<Record<string,bigint>>;readonly page_size:number;readonly maximum_page_size:number;readonly maximum_materialized:number;readonly cache_kib:number;}
+export interface ExchangeStorageStatus extends StorageStatus{readonly unacknowledged_events:bigint;readonly transactions:bigint;readonly failed_transactions:bigint;readonly last_transaction_microseconds:bigint;readonly maximum_transaction_microseconds:bigint;readonly record_counts:Readonly<Record<string,bigint>>;readonly page_size:number;readonly maximum_page_size:number;readonly maximum_materialized:number;readonly cache_kib:number;}

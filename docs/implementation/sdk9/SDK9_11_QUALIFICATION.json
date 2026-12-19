@@ -1,0 +1,1067 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK9.11",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-19T23:23:10.525460+00:00",
+  "prior_synchronized_commit": "7e052a91d1c016d2bcf916b2e69e5c7554941f49",
+  "accepted_sdk9_percent_before_synchronization": 59,
+  "accepted_overall_percent_before_synchronization": 79.54,
+  "qualified_pending_weight": 10,
+  "accepted_sdk9_percent_after_verified_synchronization": 69,
+  "accepted_overall_percent_after_verified_synchronization": 80.14,
+  "scope": "Complete Core-backed exchange services over existing qualified RPC/wallet/transaction/native measurement/SQLite financial infrastructure; permanent allocation/backup, normalized history, exact settlement/accounting, withdrawals/batching, MercaWeave consolidation, offline treasury, recovery and operational controls",
+  "source_current_unique_cases": 114,
+  "source_current_executions_with_valid_reuse": 228,
+  "installed_current_executions": 456,
+  "strict_import_declaration_checks": 8,
+  "adjacent_core_transaction_wallet_executions": 32,
+  "adjacent_storage_executions": 66,
+  "all_preserved_physical_unit_attempt_totals": {
+    "tests": 979,
+    "pass": 944,
+    "fail": 35,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "all_preserved_unit_logs": [
+    {
+      "path": ".qualification/sdk9/exchange/accounting-source24-attempt1.tap",
+      "sha256": "72c675300e8fc67630730c18e2a60f7c57a56481676bd10e33354177fd6cac8a",
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/addresses-source24-attempt1.tap",
+      "sha256": "97f133e20e8e762894b1f26573891f12c1b8e55002291155e2ba0acb2793cbaa",
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/allocations-source24-attempt1.tap",
+      "sha256": "6dde69e31adeca14e84f2120ad5cab2c592f5eff3f88b99f1f2c36424ccd5024",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/batch-ordered-source24-attempt2.tap",
+      "sha256": "e9969643fbd204114b452c1c756dcc7e9a1bf3664a9adefbd27c96c3eb7e902e",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/batches-source24-attempt1.tap",
+      "sha256": "1caf1dbc914c33ff469b101cf7f13d721472cee56043a9d5756cfb963f6b1e83",
+      "counts": {
+        "tests": 5,
+        "pass": 4,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/consolidation-source24-attempt1.tap",
+      "sha256": "50230deade5f0bb1e933754cb364b090fb991ae55acb4c52d7a4eae3ef93e46b",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/deposits-settlement-source24-attempt1.tap",
+      "sha256": "69661224c0eea425e30ceecf6b6a7c4caffa1b731c74af10f8b84dca76384ce6",
+      "counts": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/events-history-source24-attempt1.tap",
+      "sha256": "610241322821a55769a0e633f46a35565da18f0fe46881ceb4f130e99d17c170",
+      "counts": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/events-retention-source24-attempt1.tap",
+      "sha256": "df15f0bca74065cac48762a2ab7a4f1eaa0b8d99febe9143dd5886b79231d3a6",
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/events-source24-attempt1.tap",
+      "sha256": "3b10b33524968441d684a5e0a8cbd83ab636664ab9ea3c4a7921ce08e57ff61e",
+      "counts": {
+        "tests": 9,
+        "pass": 0,
+        "fail": 9,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/events-source24-attempt2.tap",
+      "sha256": "889b71c17337ac99344beceedb3e11089765f87fce907694861ca60d5dc54454",
+      "counts": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/fees-source24-attempt1.tap",
+      "sha256": "1a28ff479ad74eeaf15dbcb652b7144c73debebd7d724bbc3bda119dde6e2976",
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/internal-receipt-source24-attempt1.tap",
+      "sha256": "cf19d511091fb3f58194a4f5df7a27163d2139a005b59dbca931a88b80662443",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/monitor-source24-attempt1.tap",
+      "sha256": "8b0dd2dcc1e69bb121e5786e60ce34b39dd5b37514112d351d6feef20329f7a4",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/monitoring-recovery-source24-attempt1.tap",
+      "sha256": "e2a7f13131eaebaf6b2dc4646f3986fbb04c947c030acb59d442f82d4b4c20ce",
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/replenishment-receipt-hold-after-fix.tap",
+      "sha256": "7611b58263ae1f68c1a1d042157c8e1ce83576f4e588bac5ee85aede00edbab5",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/replenishment-receipt-hold-before-fix.tap",
+      "sha256": "cfc338053044434ff96a33018034ddc62b789d32fdc899e473316d193ea7dac8",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/replenishment-source24-attempt1.tap",
+      "sha256": "5c7997737d9bfb710fce18cbeb995dc1eb3af291d4f25b97cd88feb0b7943ce2",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/storage-adjacent-source24-attempt1.tap",
+      "sha256": "98a1b8f1f1f3ef7717ad3ba7d06797cba9a113247f77ad251de8d5dbf777f78d",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/storage-telemetry-adjacent-source24-attempt1.tap",
+      "sha256": "9e7c854e218454ea83de7ce2cbe0ce2f52b04bb7ce305b8c76589b6f120176fd",
+      "counts": {
+        "tests": 60,
+        "pass": 60,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/storage-telemetry-supplement-source24-attempt1.tap",
+      "sha256": "c8514e151ec2d363d16d09c558012cb150afa20b7ff33a49b4b0916af0ae3f86",
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/transaction-call-controls-source24-attempt1.tap",
+      "sha256": "553bea8ef705d3e05315561aa5dc9c3963c1f94eb491e052b7aa125eb1e5836d",
+      "counts": {
+        "tests": 32,
+        "pass": 32,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/treasury-source24-attempt1.tap",
+      "sha256": "1f22a85d4c292fdaeaa201c5515deea921782d031227ab36107b66d056402ec6",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/treasury-source24-attempt2.tap",
+      "sha256": "303a3022d7fd937426f074c5343bf9631a0e64cc0c1491ceb8ceb84c363e714e",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/wallets-source24-attempt1.tap",
+      "sha256": "022c73b718a54b01684acffbae643345f9fa1f6ee937ef59d5c95cbccb77f9d8",
+      "counts": {
+        "tests": 19,
+        "pass": 11,
+        "fail": 8,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/wallets-source24-attempt2.tap",
+      "sha256": "27af7b4b6033e3d30cbb5ae719cf7bd5bf2671918bb89f533424fa4fbd0511ec",
+      "counts": {
+        "tests": 10,
+        "pass": 2,
+        "fail": 8,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/wallets-source24-attempt3.tap",
+      "sha256": "1038a5c238e9ad2eef5362dca70f297cd2ac3b4f96dbfefe0934a09366e5ac03",
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/withdrawal-confirmation-source24-attempt1.tap",
+      "sha256": "bda21fa72d87cb6aeb61b3071a6dc9bf9ae82cec88d03343a51cf9a047adcc96",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/withdrawal-store-source24-attempt1.tap",
+      "sha256": "64792b356078a5e93b0c21d1e916dc53c6f7109b2a913df93c68c9b252ecc79f",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/withdrawal-store-source24-attempt2.tap",
+      "sha256": "00fcb5dc6ec645e50cb740fe9cb0746af156884f7be6a7e0f082cbb3465b8caf",
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/withdrawals-source24-attempt1.tap",
+      "sha256": "fb296d6ae63b552dbb67cb9a3c16199b6d6e2671dc36540828661558c13ee4f9",
+      "counts": {
+        "tests": 6,
+        "pass": 2,
+        "fail": 4,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/withdrawals-source24-attempt2.tap",
+      "sha256": "6a3432e153722d17d2cf9e329088596c9c8bfa84741b1098f6f12bf920a4f6fc",
+      "counts": {
+        "tests": 6,
+        "pass": 5,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved development/focused/adjacent attempt; not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/package-11/source-22-attempt1.tap",
+      "sha256": "886a188892a94ac1c8246b5cf0b57ff5b4ee8e41dae01c7945070b3f05adabe4",
+      "counts": {
+        "tests": 114,
+        "pass": 114,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Current final matrix"
+    },
+    {
+      "path": ".qualification/sdk9/package-11-corrected/installed-22-cjs-attempt1.tap",
+      "sha256": "df972a96d7e34f1144efbe6e322ca1131dc6408080d8aa3d8c35e29afbc8a73f",
+      "counts": {
+        "tests": 114,
+        "pass": 114,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Current final matrix"
+    },
+    {
+      "path": ".qualification/sdk9/package-11-corrected/installed-22-esm-attempt1.tap",
+      "sha256": "6664f05a2be4195c330bc505ba394234bb74df5a6fc030c9582821eea23fcbc3",
+      "counts": {
+        "tests": 114,
+        "pass": 114,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Current final matrix"
+    },
+    {
+      "path": ".qualification/sdk9/package-11-corrected/installed-24-cjs-attempt1.tap",
+      "sha256": "42c3def372c120bc6a965bf4683c39cfbafd2bbcbd3c85d5aa79526f21801ee5",
+      "counts": {
+        "tests": 114,
+        "pass": 114,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Current final matrix"
+    },
+    {
+      "path": ".qualification/sdk9/package-11-corrected/installed-24-esm-attempt1.tap",
+      "sha256": "6d5ba32b8e78a06bfc664df0f25920c67d3bce169a0a151860d83a47c2f2fdf8",
+      "counts": {
+        "tests": 114,
+        "pass": 114,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Current final matrix"
+    },
+    {
+      "path": ".qualification/sdk9/package-11-corrected/source-24-attempt1.tap",
+      "sha256": "db2ed411ebfd658bc544be9bdc51ea79cf9b343ceed0c554e0a0e78a6d91d7a1",
+      "counts": {
+        "tests": 114,
+        "pass": 114,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Current final matrix"
+    }
+  ],
+  "physical_occurrence_accounting": "Final matrix684occurrences=114unique cases across2source and4installed contexts, including114identical-runtime source22 evidence reused from initial package attempt. Development/focused/adjacent executions and repeated cases are separately enumerated physical attempts, never additional unique coverage.",
+  "failed_build_attempts": [
+    {
+      "path": ".qualification/sdk9/exchange/address-allocator-build-first.txt",
+      "sha256": "6e24595e48abf8bec565fe58c4dd66531bb3243876d7ec8a62f46b46c8b0df2c",
+      "typescript_diagnostics": 1,
+      "disposition": "Corrected; current strict ESM/CJS builds and isolated package declarations pass"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/batch-service-build-first.txt",
+      "sha256": "fe0841450df5fb1f8e8c945bd154ec28cb9683891fceb1a46fdbacaef9e13bd0",
+      "typescript_diagnostics": 1,
+      "disposition": "Corrected; current strict ESM/CJS builds and isolated package declarations pass"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/consolidation-build-first.txt",
+      "sha256": "a63b338ac57455217dca9c84e79731d7d271f001614ac5d42d9e28b28ed6e4d5",
+      "typescript_diagnostics": 1,
+      "disposition": "Corrected; current strict ESM/CJS builds and isolated package declarations pass"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/deposit-monitor-build-attempt2.txt",
+      "sha256": "e7b9fa0934194b2ab455be4ec947574687dd00c6b0213e1b032dac803e9cd1eb",
+      "typescript_diagnostics": 4,
+      "disposition": "Corrected; current strict ESM/CJS builds and isolated package declarations pass"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/deposit-monitor-build-first.txt",
+      "sha256": "48fc745be851f4310dd2ffb312ceafe596750e281a1ac625f0f6506f6a93fc3d",
+      "typescript_diagnostics": 4,
+      "disposition": "Corrected; current strict ESM/CJS builds and isolated package declarations pass"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/event-store-build-first.txt",
+      "sha256": "eb60023c281b3e8f7249d225686ec3569a06499834b54c973eeb576a37b9ef75",
+      "typescript_diagnostics": 1,
+      "disposition": "Corrected; current strict ESM/CJS builds and isolated package declarations pass"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/events-build-first.txt",
+      "sha256": "c27ac30d8aea4a20fd0bab42b9e27f254ac29d824620ec32149bcde93cc66330",
+      "typescript_diagnostics": 2,
+      "disposition": "Corrected; current strict ESM/CJS builds and isolated package declarations pass"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/fees-build-first.txt",
+      "sha256": "50ec998948e5f071fabf8e844a6c17e23f7cae70bb984605a9fc260f21c189fa",
+      "typescript_diagnostics": 4,
+      "disposition": "Corrected; current strict ESM/CJS builds and isolated package declarations pass"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/operational-monitor-build-first.txt",
+      "sha256": "f9a07f1619201e8109b96f02ab9b1c76a9f9c5aa6e832591aaf95c2a8c5641b1",
+      "typescript_diagnostics": 1,
+      "disposition": "Corrected; current strict ESM/CJS builds and isolated package declarations pass"
+    },
+    {
+      "path": ".qualification/sdk9/exchange/treasury-store-build-first.txt",
+      "sha256": "0c8b268fa00170c261b253b61f441e79b029674dd509fe4add2457cba5338983",
+      "typescript_diagnostics": 1,
+      "disposition": "Corrected; current strict ESM/CJS builds and isolated package declarations pass"
+    }
+  ],
+  "strict_consumer_failure": {
+    "path": ".qualification/sdk9/package-11/declarations-22-esm.txt",
+    "typescript_diagnostics": 4,
+    "disposition": "Two structural type declaration intersections corrected; exact runtime bytes unchanged; all final consumer declarations pass"
+  },
+  "generated_financial_property_cases": 256,
+  "generated_financial_observations_per_runtime": 768,
+  "generated_financial_results": [
+    {
+      "status": "PASS",
+      "node": "v22.24.0",
+      "format": "esm",
+      "unique_cases": 256,
+      "observations": 768,
+      "vector_sha256": "95816709f54fb746c1f7d30d40fd2eb7d2dad67af47b78130232c8ea3057377f",
+      "python_runtime_required": false,
+      "financial_execution": false
+    },
+    {
+      "status": "PASS",
+      "node": "v24.24.0",
+      "format": "cjs",
+      "unique_cases": 256,
+      "observations": 768,
+      "vector_sha256": "95816709f54fb746c1f7d30d40fd2eb7d2dad67af47b78130232c8ea3057377f",
+      "python_runtime_required": false,
+      "financial_execution": false
+    }
+  ],
+  "independent_process_race_results": [
+    {
+      "status": "PASS",
+      "node": "v22.24.0",
+      "format": "esm",
+      "claim_competitions": 16,
+      "physical_claim_attempts": 32,
+      "accepted_claims": 16,
+      "rejected_competing_claims": 16,
+      "physical_reservation_attempts": 2,
+      "accepted_reservations": 1,
+      "rejected_competing_reservations": 1,
+      "reopened_original_evidence": true,
+      "financial_execution": false,
+      "children": [
+        {
+          "ready": true,
+          "stdout": "",
+          "stderr": "(node:127565) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+          "result": {
+            "won": 16,
+            "lost": 0
+          },
+          "code": 0,
+          "signal": null
+        },
+        {
+          "ready": true,
+          "stdout": "",
+          "stderr": "(node:127566) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+          "result": {
+            "won": 0,
+            "lost": 16
+          },
+          "code": 0,
+          "signal": null
+        },
+        {
+          "ready": true,
+          "stdout": "",
+          "stderr": "(node:127588) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+          "result": {
+            "reserved": true
+          },
+          "code": 0,
+          "signal": null
+        },
+        {
+          "ready": true,
+          "stdout": "",
+          "stderr": "(node:127589) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+          "result": {
+            "reserved": false
+          },
+          "code": 0,
+          "signal": null
+        }
+      ],
+      "input_sha256": "c6f979abcb288c4bef562f408ed0c6fe50a84bc92f5ebac137f695d84f3b2570"
+    },
+    {
+      "status": "PASS",
+      "node": "v24.24.0",
+      "format": "cjs",
+      "claim_competitions": 16,
+      "physical_claim_attempts": 32,
+      "accepted_claims": 16,
+      "rejected_competing_claims": 16,
+      "physical_reservation_attempts": 2,
+      "accepted_reservations": 1,
+      "rejected_competing_reservations": 1,
+      "reopened_original_evidence": true,
+      "financial_execution": false,
+      "children": [
+        {
+          "ready": true,
+          "stdout": "",
+          "stderr": "",
+          "result": {
+            "won": 0,
+            "lost": 16
+          },
+          "code": 0,
+          "signal": null
+        },
+        {
+          "ready": true,
+          "stdout": "",
+          "stderr": "",
+          "result": {
+            "won": 16,
+            "lost": 0
+          },
+          "code": 0,
+          "signal": null
+        },
+        {
+          "ready": true,
+          "stdout": "",
+          "stderr": "",
+          "result": {
+            "reserved": true
+          },
+          "code": 0,
+          "signal": null
+        },
+        {
+          "ready": true,
+          "stdout": "",
+          "stderr": "",
+          "result": {
+            "reserved": false
+          },
+          "code": 0,
+          "signal": null
+        }
+      ],
+      "input_sha256": "c6f979abcb288c4bef562f408ed0c6fe50a84bc92f5ebac137f695d84f3b2570"
+    }
+  ],
+  "live_integration": {
+    "actual_attempts": 19,
+    "cold_final_height": 164,
+    "cold_fixture_nonce": "8c2b6073-d496-4d74-b2dc-cb40bce80643",
+    "cold_network_active": false,
+    "cold_to_hot_original_psbt": true,
+    "completed_modes": [
+      "prepare",
+      "cold-prepare",
+      "bootstrap",
+      "observe",
+      "settle",
+      "confirmation-loss",
+      "withdraw",
+      "confirm-withdrawal",
+      "batch",
+      "confirm-batch",
+      "consolidate",
+      "confirm-consolidation",
+      "treasury-out",
+      "confirm-treasury-out",
+      "request-replenishment",
+      "cold-sign",
+      "import-replenishment",
+      "final"
+    ],
+    "confirmation_loss_with_receipt_block_active": true,
+    "default_exchange_confirmations": 24,
+    "deposit_outputs": 4,
+    "deposit_report": {
+      "actual_wallet_units": "989",
+      "alias": "deposits",
+      "complete_trading_ledger": false,
+      "confirmed_units": "989",
+      "consolidation_network_fee_units": "11",
+      "credit_requests": "1",
+      "customer_charge_units": "0",
+      "customer_network_charge_instructions_units": "0",
+      "difference_units": "0",
+      "expected_wallet_units": "989",
+      "external_charge_execution_proven": false,
+      "genesis": "8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685",
+      "immature_units": "0",
+      "internal_incoming_units": "0",
+      "internal_outgoing_and_fee_units": "9011",
+      "known_incoming_units": "10000",
+      "known_outgoing_and_fee_units": "9011",
+      "large_aggregate_encoding": "Exact decimal strings outside signed64; never floating point",
+      "missing_count": "0",
+      "missing_transactions": [],
+      "native_core_txcount": "2",
+      "network_fee_units": "0",
+      "opening_balance_policy": "zero; unexplained pre-existing funds require explicit operator reconciliation",
+      "reasons": [],
+      "schema_version": "2",
+      "status": "READY",
+      "tip": "c87c6483bd8a75da9a4094bac913f99b286261c2873b0538bdf49dd7b4d47e81",
+      "transaction_list_limit": "128",
+      "treasury_network_fee_units": "0",
+      "trusted_units": "989",
+      "unconfirmed_units": "0",
+      "unexpected_count": "0",
+      "unexpected_transactions": []
+    },
+    "duplicate_safe_credit": true,
+    "failed_attempts": 1,
+    "final_height": "164",
+    "fixture_nonce": "66dbf56c-98ce-47e4-8ff6-65e6ce1a36b5",
+    "group_consolidation_independent_target": true,
+    "hot_report": {
+      "actual_wallet_units": "26382",
+      "alias": "hot",
+      "complete_trading_ledger": false,
+      "confirmed_units": "26382",
+      "consolidation_network_fee_units": "0",
+      "credit_requests": "0",
+      "customer_charge_units": "0",
+      "customer_network_charge_instructions_units": "0",
+      "difference_units": "0",
+      "expected_wallet_units": "26382",
+      "external_charge_execution_proven": false,
+      "genesis": "8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685",
+      "immature_units": "0",
+      "internal_incoming_units": "9500",
+      "internal_outgoing_and_fee_units": "2006",
+      "known_incoming_units": "29500",
+      "known_outgoing_and_fee_units": "3118",
+      "large_aggregate_encoding": "Exact decimal strings outside signed64; never floating point",
+      "missing_count": "0",
+      "missing_transactions": [],
+      "native_core_txcount": "6",
+      "network_fee_units": "12",
+      "opening_balance_policy": "zero; unexplained pre-existing funds require explicit operator reconciliation",
+      "reasons": [],
+      "schema_version": "2",
+      "status": "READY",
+      "tip": "c87c6483bd8a75da9a4094bac913f99b286261c2873b0538bdf49dd7b4d47e81",
+      "transaction_list_limit": "128",
+      "treasury_network_fee_units": "12",
+      "trusted_units": "26382",
+      "unconfirmed_units": "0",
+      "unexpected_count": "0",
+      "unexpected_transactions": []
+    },
+    "language": "TypeScript",
+    "main_final_tip": "c87c6483bd8a75da9a4094bac913f99b286261c2873b0538bdf49dd7b4d47e81",
+    "mature_chain_regenerated": false,
+    "merchant_default_unchanged": 6,
+    "node_state_after_context": "STOPPED",
+    "offline_backup_restore_full_rescan": true,
+    "online_private_cold_wallet_handle": false,
+    "ordered_repeated_destinations": true,
+    "production_qualified": false,
+    "python_runtime_required_by_application": false,
+    "retained_offline_inputs_unchanged": [
+      "1d73cdf3d8fc74835c4f40f4fc96801785e1c82dc6918e41c9868d5ac0590c5d:1",
+      "1b3fa69ef36d72eed0e43a98e9e4568bb26998c54a9501b82de076778e54ad9b:1",
+      "aabb36b0582c04d13111b39b95f93306b48a6d5fc8fd047446bad45af7d587d3:1"
+    ],
+    "source_archive_sha256": "662cc46ad7f0138deeacf65ea064980316a16ae8912ba7d36280bc42ae1e77b2",
+    "standard_pq_and_mercaweave": true,
+    "status": "PASS",
+    "uncertain_withdrawal_actual_sends": 1
+  },
+  "live_attempts": {
+    "total": 19,
+    "passed": 18,
+    "failed_preserved": 1,
+    "additional_readonly_restored_audit": 1
+  },
+  "live_failed_attempt_disposition": "Bootstrap used ordinary Core construction with repeated destinations; established5009/NOT_SUBMITTED guard rejected before any funding/signing/submission. Harness switched to qualified ordered construction; original prepared addresses/custody reused. No SDK/Core change.",
+  "funded_original_restored_cold_audit": {
+    "application_sha256": "98a13234d7414cc635403e05fd11966fce2a5f56184765df6e5c776d00e780fd",
+    "archive_sha256": "662cc46ad7f0138deeacf65ea064980316a16ae8912ba7d36280bc42ae1e77b2",
+    "evidence": {
+      "confirmed_base_units": "1494",
+      "new_backups": 0,
+      "new_restore_operations": 0,
+      "new_signatures": 0,
+      "new_submissions": 0,
+      "original_and_restored_root_ownership": true,
+      "original_backup_sha256": "80f97a896123e01492205cfed6fb9a71a2acaacfa5b54226bac5e4d84a909cda",
+      "original_restored_copy_reused": true,
+      "status": "PASS"
+    },
+    "financial_workflow_repeated": false,
+    "fresh_mature_chain": false,
+    "log_sha256": "b4f847e0010af1a159b4dfb06bae05e4f99e4c87c9f7edc8637371598f343489",
+    "node_after_context": "STOPPED",
+    "status": "PASS",
+    "unchanged_height": 164,
+    "unchanged_tip": "c87c6483bd8a75da9a4094bac913f99b286261c2873b0538bdf49dd7b4d47e81"
+  },
+  "package_qualification": "SDK9_11_PACKAGE_QUALIFICATION.json",
+  "package_archive_sha256": "662cc46ad7f0138deeacf65ea064980316a16ae8912ba7d36280bc42ae1e77b2",
+  "typescript_source_sha256": {
+    "sdk/typescript/src/address-client.ts": "f985f12e7d4f8f5f1b86b907348fec85412536b92748cfb7b83b242af5ef8e1c",
+    "sdk/typescript/src/addresses.ts": "99d2560d253dcde55b9382cd4282cb3aec4e234720d1d98970b2d25d825c7271",
+    "sdk/typescript/src/amounts.ts": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+    "sdk/typescript/src/blockchain.ts": "2934564881724a0cd456811d55c6fb8abad71317cc5229bac82a03f61a5cc245",
+    "sdk/typescript/src/canonical-json.ts": "db7b0896a073e9e28fe10fa2f18b169eed93cdc47a7ca81d7439781f20ecb9da",
+    "sdk/typescript/src/contracts.ts": "a77d5b5acd5db814b5b8e2002a1718126ff130825520c292980c387f3ff9da6f",
+    "sdk/typescript/src/error-registry.ts": "dc4de0efc30cc49ca015d19cfa65eaec91037fbd2c0c5a14081822831a5dffa5",
+    "sdk/typescript/src/errors.ts": "acc619a8b364dbc2cc44cdc182995564dffcddf5da2f13512ecefa7c863b73be",
+    "sdk/typescript/src/event-store.ts": "b80f217e2ce31a52ae48368d8c17c3d8215893e491d240d18012b8733b5a5aa5",
+    "sdk/typescript/src/events.ts": "05f370b16cbad26eebe832004de14051a1a7d7ccdde700392ac5cfbc24b8d9c0",
+    "sdk/typescript/src/exchange-accounting.ts": "d9dd1ae2b5f2b4920dfb433a991cf8b6113cf7eb8616e8511b12bd7ee0bec56b",
+    "sdk/typescript/src/exchange-addresses.ts": "a087dc17cec3874626f3115489ea235015e2430066b5bcf13b3d6d802715dec3",
+    "sdk/typescript/src/exchange-batches.ts": "c48e641e4a849f5cfc70897020a68d99acd6065da7c2e6ec59efb512b553e8cf",
+    "sdk/typescript/src/exchange-consolidation.ts": "6485fa11dc5ab567108d086a7700820bfcf206512d37cb4a6e0705865709e4de",
+    "sdk/typescript/src/exchange-deposits.ts": "b6cf64b331f35151c3daa4010cdac9d9224f39985f4c497db2379c016e2db99c",
+    "sdk/typescript/src/exchange-events.ts": "ee691e50e1772e0925de48da5c0b8ef827746e8f59290e18efa7f3ce7aab2175",
+    "sdk/typescript/src/exchange-fee-policy.ts": "c315df8c25cc32910f92f215443808a9ffe718210be0ccfc0a5f32fd68f7cc3f",
+    "sdk/typescript/src/exchange-history-state.ts": "596063ff178e73ef0d5ee247ba9abc36af5a0e18fc6a7edafcb89355e86bf4b6",
+    "sdk/typescript/src/exchange-history.ts": "7e61a429e800fc943116465fddb865156d4a793dd4f9d4f53d1d396a50537803",
+    "sdk/typescript/src/exchange-mercaweave.ts": "645085854e464f39d83b5327b9c7eb949a0d75139ba7ab533b523085d5fd2b16",
+    "sdk/typescript/src/exchange-models.ts": "85ffb26ee26ff84b6dae43bed0c14cee07d6555a30a36deb008deca73b55255e",
+    "sdk/typescript/src/exchange-monitoring.ts": "77a51406e7a48f36fba8afab27ec959a062650217d7c6d249ca45193c99a58d0",
+    "sdk/typescript/src/exchange-offline-signer.ts": "de6c77fabb404a5791e232caf56eb3958b998b7b3451d189e3cd92cba7939259",
+    "sdk/typescript/src/exchange-reconciliation.ts": "53349b943928482026be849e2b20b7894302d3882fdb06243f2e9765e0b0d1f4",
+    "sdk/typescript/src/exchange-recovery.ts": "da435a55dde838f43ef2042c5875bfb17a0b928e0eda8ee783b1e757e87e8938",
+    "sdk/typescript/src/exchange-selection.ts": "a46c98158473919dfc1a9519ff6a0c4f10632a319f0672698828bf43fc0fce4b",
+    "sdk/typescript/src/exchange-settlement.ts": "1a51716b357af1536b5bbbe178970d9185afa113060c7c23b36c4bc71499e8ae",
+    "sdk/typescript/src/exchange-store-addresses.ts": "1e910299edd6d21c44ab0ed9f793de1239aa2ce198fdd57e575f7921f036dcfd",
+    "sdk/typescript/src/exchange-store-batches.ts": "380ab31656aa564bf4c82ffe256aa4419dd76898f0045ebc6192248d36855676",
+    "sdk/typescript/src/exchange-store-control.ts": "9e415777a2586d6c151a52799985df1887c6ed814b489237d6ec335a696fd8be",
+    "sdk/typescript/src/exchange-store-deposits.ts": "4ce8018ba7ca7d41550696fef4f2873910cf072bc821462070f397d6cd4dec72",
+    "sdk/typescript/src/exchange-store-financial.ts": "03589f2ebb9801a6e4ea9720c3eb9e1f71090482f3cda8bea6649eaee81af82d",
+    "sdk/typescript/src/exchange-store-history.ts": "e361c2b83a241313518bc918427214c017f384031aa188656166cfe0960bad51",
+    "sdk/typescript/src/exchange-store-internal.ts": "b6c517cd998d6ff3f68e94809416de3eb36e67f91ade2714b4e30deb9912f043",
+    "sdk/typescript/src/exchange-store-reconciliation.ts": "28c3fadc6a4cdc474b0aa9807c3a08a1597f55fd08febb620483b43f4b35ffb2",
+    "sdk/typescript/src/exchange-store-settlement.ts": "5ccd168939c7fdb903e077390c23ca195ec24cccfd5ab8c94d61997c1af38415",
+    "sdk/typescript/src/exchange-store-treasury.ts": "62c21defc38c9868398be3d2b9b99e227cb83e7de01c459ebc59354d82c160c6",
+    "sdk/typescript/src/exchange-store-utils.ts": "a9b1bd97fc086803fd58451c5904b8d6f2a5a29561db6adf7163aeab0b53156f",
+    "sdk/typescript/src/exchange-store-withdrawals.ts": "add24644caf707a0ab508846a5e4c2f07aa79d65136132a3c5e709b175393b89",
+    "sdk/typescript/src/exchange-store.ts": "b6c4684678563c5abc7793a332cb8fcdcfc6646042746a3ccab5c2d87a33a545",
+    "sdk/typescript/src/exchange-treasury-types.ts": "b59ab3d1b719dc65d4416b255e27ecedb3e892f00a7e517f25b692b9c2d53e54",
+    "sdk/typescript/src/exchange-treasury.ts": "a63e8ae127ca00f5daab3be671ffe5beef802c4eeef40659736bc97ae56c5394",
+    "sdk/typescript/src/exchange-wallets.ts": "0c2d29633c4cb3d945ddad243c3252855445920780841e9bc2553d2517676eb0",
+    "sdk/typescript/src/exchange-withdrawals.ts": "b3fa2bfeae246d2f2d7f91ecf92fd2ffeba060cd988ead84b2aec411cb642464",
+    "sdk/typescript/src/exchange.ts": "f735301f8f4e90c52ea355687917eac1b7ede04f66b757086bb80f1f4abffab3",
+    "sdk/typescript/src/fees.ts": "daa5fa623cf810f3b5041639cf4fc58ba6a0d6e881742d0e6436edc2953e05eb",
+    "sdk/typescript/src/index.ts": "13af20f7665704d665b58dff02f335ac4e07991dd2cea5973a03ccf7bc147a9c",
+    "sdk/typescript/src/native.ts": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a",
+    "sdk/typescript/src/network.ts": "3d09d42d09e66d6bcaa0945e02ede29a165900bf1ecdcbfd101f9452108dc618",
+    "sdk/typescript/src/reference.ts": "9d0a79042ac24ccf7d8ea3474dc5f1c426e40a3e009c6dc1682d7ced76aeef51",
+    "sdk/typescript/src/rpc-catalogue.ts": "371634fd93527d9d2bdba499ebb0950a2d9a5e8b3f306636fafda17308a9e434",
+    "sdk/typescript/src/rpc-client.ts": "3381808446587e3c4d41fffc4ef05d621dfa4f358a94d8081e65955e7ab4ab0c",
+    "sdk/typescript/src/rpc-codec.ts": "dc2a53e3ec1ea0cb4973d6bb6799b99ada063dd6c28b65dc010bfbdc92409af0",
+    "sdk/typescript/src/rpc-config.ts": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8",
+    "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002",
+    "sdk/typescript/src/rpc-models.ts": "07c8078629b9b0ac88bac5c7589de9a9ea02a0232200f1a30462d4a2aaee831a",
+    "sdk/typescript/src/rpc-transport.ts": "8f908563c2e24bdfa3cd4b7336785aa97d6a56e6d0dc6e3f8e954727063cccfa",
+    "sdk/typescript/src/storage-internal.ts": "abbe2e5e712f89c722ab738686788be5cf9cd554852bb46cbe7ff98ad9efadbe",
+    "sdk/typescript/src/storage-migration.ts": "7db4cc960f1e806769173bb63dfccd7cf212115ec04b43135a3546e88adf0d51",
+    "sdk/typescript/src/storage-policy.ts": "b97e5dcbb1c38f656b9390d8243c38d2865f43a2c140c762be182d27b1b845e6",
+    "sdk/typescript/src/storage-schemas.ts": "621e1b4c0dc4847274df8083bb685f2c82ceba146edb8df495427ee865f7a116",
+    "sdk/typescript/src/storage-snapshot.ts": "76717f5270ddf50efad1b7afa7c99cf23d595add1954627e75d9d8658e14d8dd",
+    "sdk/typescript/src/storage-versioned.ts": "4a94f6dd3508cd4a19b993541a5cf8eb7ba566645a21c542d75ccd0f6a5b724f",
+    "sdk/typescript/src/submission-journal.ts": "3ac58300f86a32c817691bf0544af0b45e7dafc5e1ef9a640aa883837920e084",
+    "sdk/typescript/src/transactions-group-psbt.ts": "74f910e9bbc87e5f6d575f601fda802bedfe31c744c43c81ebebeeff71b7dd80",
+    "sdk/typescript/src/transactions-independent.ts": "bbebdb5e34a41720b408ad79d50525f0815ed42a03c548f7c3e1a77a29797ce7",
+    "sdk/typescript/src/transactions-mercaweave.ts": "456c44808639f197e65f74e3184bbadc19dc0455c7d799a2cdae1bc2cd884fea",
+    "sdk/typescript/src/transactions-psbt.ts": "e2dfaa5bd6d94dfe025c58d18323cad85987d571e8b730abae0f382287c3ded6",
+    "sdk/typescript/src/transactions-wire.ts": "cbfb292dd11236c3183162990bd0e2f95509b28023f31263b7d9b4cf429c7a87",
+    "sdk/typescript/src/transactions.ts": "0522bff01f5b605dc1f413f26b3b550c3f28f45dde84e7be012d58fa37c74021",
+    "sdk/typescript/src/utxo.ts": "620e49c56a9a43e795db18b6b13640b2eac8f7e7c9e9a0945172029593f225be",
+    "sdk/typescript/src/wallet-addresses.ts": "548f452a7509896483173c7f2f38ad6bceffc9999103ea230caf51596e919d88",
+    "sdk/typescript/src/wallet-backup.ts": "8d68032ac423016faa1ba15de51599656c4567a3081fdf65837ac4fda84d9110",
+    "sdk/typescript/src/wallet-checkpoints.ts": "818c1f6a2da7109a204ff816a3a2b44f1917b7bb9805283ec83b0b4f82c10653",
+    "sdk/typescript/src/wallet-core.ts": "d9407f75b56fa28de90b8b6d585e4db2a9590ec40e0513d1ee517090472e287c",
+    "sdk/typescript/src/wallet-custody.ts": "353a96586f731b1b0378c5b1eb669fb466ee17cc9105e1d385b74f4a05938b2c",
+    "sdk/typescript/src/wallet-database.ts": "c89dce61c215bb521c7482b0b7d1bac5dfd95a06dfe5794fac4200c190507b9a",
+    "sdk/typescript/src/wallet-fees.ts": "9db6969bf2f13c947c9c84f14333c951b5a1db217652731c1c1dbe4067706e68",
+    "sdk/typescript/src/wallet-group-addresses.ts": "926ce4874dc80c4ec50f21f39e9fe2c623969a8204a5d299aaf9da9bbb6ac99d",
+    "sdk/typescript/src/wallet-group-balances.ts": "508d2f09d68b886edec5602e4db3a7132d1a36994c4477543eae6ca2c303d7a5",
+    "sdk/typescript/src/wallet-group-consolidation.ts": "28a05934a64c954125e13e0fcde4c918252adfbd48a7dcfe24df8718c004ef66",
+    "sdk/typescript/src/wallet-group-fees.ts": "1bb8f5fde4b2f82cf17a81b86d7df2e099ea41021a1647902e45a80da4fec4c7",
+    "sdk/typescript/src/wallet-group-psbt.ts": "6b2a1f849151ef4bb0e9d46089bc6e9b574cbe337bc52aceba9fd93c9710b182",
+    "sdk/typescript/src/wallet-group-records.ts": "1221c8e6c2e178919a4b42de1feaba19bdce138ae20cf080a678422489086f5c",
+    "sdk/typescript/src/wallet-group-recovery.ts": "047dd22b88a76fdd24367397e8aac37794e28de9aeb7de5eddb0e679c260e078",
+    "sdk/typescript/src/wallet-group-selection.ts": "1544811655984d2e94394e263c1a9c4b27af3e797feb33f24003e8637f3c2d1e",
+    "sdk/typescript/src/wallet-group-signing.ts": "0f2b53622a40b019b9b5822b2ddc6d0c1b2db142c7cb62aa667472af73990345",
+    "sdk/typescript/src/wallet-group-store.ts": "453686e74c57946e5a1f03148486c596fc29786823bdfe3a7a04b46024492bd1",
+    "sdk/typescript/src/wallet-groups.ts": "21134270a207beef841750ea00cbe816f9afead66e94859217a65cb4e733a528",
+    "sdk/typescript/src/wallet-identity.ts": "ffcb732fc7f76c0c9050345adb36fea223b87cb57bfc137414d4980624458581",
+    "sdk/typescript/src/wallet-keys.ts": "8c6d80ca46e2122c23f8ed89935e447119c0115b29746626ee166335e4d16106",
+    "sdk/typescript/src/wallet-ledger.ts": "36c31bdec8b94d32f7ed6873c22c26c7d00b7e7fdf9f77b6bf69e975101b28d2",
+    "sdk/typescript/src/wallet-portable.ts": "07b90a8f5b46b59b1eca3e6699846e308ad39178cb12b3bf3be4c2285679ff2a",
+    "sdk/typescript/src/wallet-provider.ts": "8a5ef7e0a8ca5be8f700ff7d3c2614e976bbd76ec3e08be595f0f1da0279201c",
+    "sdk/typescript/src/wallet-psbt.ts": "1972f93685c064cfa0f66f9848d9ac64cdd6db3d36728ab97ef4c0f99c529d5d",
+    "sdk/typescript/src/wallet-readiness.ts": "134d4639c272cf51eeda00371fd3ab5a48e59a982e26c8583fce8b5405bf86b5",
+    "sdk/typescript/src/wallet-recovery-state.ts": "9547244aa9ea844edeb8a11cbd6950ef22a5db0c11612b9bcc0c714c22febf6f",
+    "sdk/typescript/src/wallet-recovery.ts": "4d48ea2b4fdf24f65bae74091c419e9bbd11911d50dcf4cac388529a694f3cc7",
+    "sdk/typescript/src/wallet-selection.ts": "e7a62b2ef3bb1626bec54495d45afebfdafd9c71674ff7499b7f71a607af37f8",
+    "sdk/typescript/src/wallet-signing-store.ts": "25ef4e39c2b10fd0cf3c0257d9493225e8f87cfa48218b7b2f39cacc8eed66cb",
+    "sdk/typescript/src/wallet-signing.ts": "0743040cd51a2bf64662fbe72717d30df5c7d2257483ec5223821b400fd1ab80",
+    "sdk/typescript/src/wallet-state.ts": "4e7174c9c01226173e253e0c67da32dbc91c45691bc1b92c8710e300c037cc7d",
+    "sdk/typescript/src/wallet-submission.ts": "8f93a621fc638bbc6fe87edb62bdeac18dde5c8bb802292abb89b429b6c32463",
+    "sdk/typescript/src/wallet-sync.ts": "a2c9bfa0b501de38483a339c77277a66db8ee7731ff126acda28e45ceedf59cc"
+  },
+  "evidence_sha256": {
+    ".qualification/sdk9/package-11-corrected/RESULT.json": "c02ca2594cb11534b5a41123d39042213781c693aa53973a8daec65d58d9fb81",
+    ".qualification/sdk9/package-11/source-22-attempt1.tap": "886a188892a94ac1c8246b5cf0b57ff5b4ee8e41dae01c7945070b3f05adabe4",
+    ".qualification/sdk9/package-11/declarations-22-esm.txt": "ebb4e2daf68451b8f4111c41835898a5a9d92cd4ee13258956ed5f14551279f1",
+    ".qualification/sdk9/exchange-live/RESULT.json": "db76b8d2d1388b788587614e1686cffdf32937c7ea70e3ba31e9057a7c1373c6",
+    ".qualification/sdk9/exchange-live/PIPELINE.json": "6a0d33e7aedc217fb55c81574b32f5afac8cb6b81a8c9daa7444c1b6b42566b6",
+    ".qualification/sdk9/exchange-live/RESTORED_FUNDED_AUDIT.json": "10621e0e4fa1cbdbaba6fd62054f9d71659b6eeba40612c74f184334024684b5",
+    ".qualification/sdk9/exchange-live/cold/RESTORED-FUNDED-BALANCES.json": "d217120337df5863289d75c3732b49bfda0dda621ca78b353cc1b44fca05f5c9",
+    ".qualification/sdk9/exchange-properties/INPUTS.json": "0ae9e2705139f617c8da132d635cb7d26df31fc3499ffb768694afc45dab1d58",
+    ".qualification/sdk9/exchange-properties/VECTORS.json": "95816709f54fb746c1f7d30d40fd2eb7d2dad67af47b78130232c8ea3057377f",
+    ".qualification/sdk9/exchange-properties/RESULT-22-esm.json": "3a1600ae912a5f5b2474404d5db50f45eacdc167bc762ee144fd89db7841ff4d",
+    ".qualification/sdk9/exchange-properties/RESULT-24-cjs.json": "a97760e37347afbe1796ae26afbc91d92e60e7382db53d99ba8ba92db9094c8d",
+    ".qualification/sdk9/exchange/EXCHANGE_STORE_API_AUDIT.json": "1b62794f6bc5a3fe2663a8e3cac2f7eb0229b36958718430129e42ff75eb9377",
+    ".qualification/sdk9/exchange/TRACEABILITY_AUDIT.json": "d35b0be7b70b75320648a2afd303443d87bcb099b70c9dcbd3ddfc6f76f69cdd",
+    ".qualification/sdk9/exchange/API_INVENTORY.json": "0f0fb35f6882c8b806d2e0c5db112f3ba263a1bcc8ab4096f941981cbc5f54d8",
+    ".qualification/sdk9/exchange/replenishment-receipt-hold-before-fix.tap": "cfc338053044434ff96a33018034ddc62b789d32fdc899e473316d193ea7dac8",
+    ".qualification/sdk9/exchange/replenishment-receipt-hold-after-fix.tap": "7611b58263ae1f68c1a1d042157c8e1ce83576f4e588bac5ee85aede00edbab5",
+    ".qualification/sdk9/exchange/integrity-first.txt": "c4812b9c6193f0cf13af86d419799193a47718ba20f230aa2f76f7dd885778e1",
+    ".qualification/sdk9/exchange/integrity-final.txt": "c4812b9c6193f0cf13af86d419799193a47718ba20f230aa2f76f7dd885778e1",
+    ".qualification/sdk9/exchange/concurrency22-first.txt": "8f464f9c1a530bff57fb730ba3f1c642a307720615c2c8afce2b226ad7a4f12e",
+    ".qualification/sdk9/exchange/concurrency22-second.txt": "438ee73bd76eeb3d71e1535c916e16bf5261f37e4f5a07227c97db2fb5a3645a",
+    ".qualification/sdk9/exchange/concurrency24-first.txt": "8cecd2d94b5b8edf0238351cdc98faf77bab39a527fef26656fb4eacbc782dd5",
+    ".qualification/sdk9/exchange/example22-first.txt": "c378f64942bbad6d997201fae7e1c3ed5a607ed532c9d045ca4000f738028199"
+  },
+  "native_backend_and_cpp_adapter_unchanged": true,
+  "native_artifacts_reused": 11,
+  "native_exports_reused": 48,
+  "core_source_and_binaries_unchanged": true,
+  "frozen_specification_hashes_verified": 110,
+  "historical_checks_reused": 3840,
+  "accepted_python_unique_source_wheel_checks_reused": 792,
+  "accepted_python_source_unchanged": true,
+  "historical_evidence_reuse": "Exact accepted source/input/artifact comparisons plus current baseline integrity; no repeated Python suites, million-record benchmarks, native builds or mature-chain generation",
+  "python_exchange_declarations_mapped": 76,
+  "established_exchange_store_protocol_methods_mapped": 102,
+  "security": {
+    "unresolved_sdk9_high": 0,
+    "unresolved_sdk9_critical": 0,
+    "resolved_findings": [
+      {
+        "id": "SDK9-EXCHANGE-001",
+        "severity": "MEDIUM",
+        "status": "RESOLVED",
+        "actual": "Inbound treasury reconciliation could raise a receipt-proof error without durably holding its submitted row",
+        "correction": "Reuse established receiptOrHold path; original one-send bytes/identity retained",
+        "evidence": "Focused original1FAIL/corrected1PASS; regression included in all six final source/installed contexts"
+      },
+      {
+        "id": "SDK9-EXCHANGE-002",
+        "severity": "LOW",
+        "status": "RESOLVED",
+        "actual": "Four installed strict declaration diagnostics under consumer optional-property settings",
+        "correction": "Equivalent structural type intersections; no runtime changes; all consumer declarations pass"
+      }
+    ],
+    "retained_restrictions": [
+      "SDK9-NATIVE-003 LOW Node24 OpenSSL exit-allocation diagnostic; unchanged adapter/backend Node22 clean sanitizer evidence reused",
+      "SDK9-GROUP-001-PYTHON MEDIUM accepted Python concurrent portable-group export restriction; frozen source unchanged"
+    ]
+  },
+  "maintenance": [
+    "SDK3-BUILD-001",
+    "100-confirmation candidate eligibility versus101-confirmation normal wallet selection",
+    "Ordered repeated destinations without merging",
+    "SDK4-HISTORY-001"
+  ],
+  "restrictions": [
+    "Recorded Linux x86_64 toolchains only",
+    "No unrestricted production or cross-platform release claim",
+    "No direct concurrent/live database interchange claim",
+    "No automatic financial retries or replacement of uncertain original transactions",
+    "Ordinary confirmations are not guaranteed finality",
+    "Cold restored copy is verification-only and never independently spends",
+    "SDK9.12-16 and all SDK10 remain open; SDK11 not begun"
+  ],
+  "private_owner_decision_records_excluded": true,
+  "auxiliary_source_sha256": {
+    "docs/guides/typescript/exchange.md": "06168099cbb0c667346c9dfb8e61941282944077b48113b660146cf49c8c4106",
+    "examples/typescript/exchange-policy.mjs": "bd78346ed2802812b8c3bc5ec944f6db0b849134ff9dadf968fe7f06eb94d598",
+    "scripts/sdk9_exchange_acceptance.py": "9edd96e18bc08eef1fc520e6db348d836089c490f6f83367fe3019fc4b1ad221",
+    "scripts/sdk9_exchange_api_inventory.mjs": "582ff1647cf746b8800f4bfcbf7da6f11810465e7e932a0ae0985e6a89d55643",
+    "scripts/sdk9_exchange_concurrency.mjs": "c6f979abcb288c4bef562f408ed0c6fe50a84bc92f5ebac137f695d84f3b2570",
+    "scripts/sdk9_exchange_live.py": "a547b15951d008d39a7bf4373467e83d39aac4d136af6bf07ace714ca07539be",
+    "scripts/sdk9_exchange_package_qualify.mjs": "950822bd74775d386a47a64a5ec8e719dd11efd188ac353ff18dca4d5f7a09dd",
+    "scripts/sdk9_exchange_properties.mjs": "ee75e55e3ebc8efd043c5f9233256e3dcfc70269690f34bdefdf66689fdcf217",
+    "scripts/sdk9_exchange_properties.py": "b5080f98e3a81e204ecf0b1dbadfaa0e583bffac8f3c3c77f1831b682185e7ff",
+    "scripts/sdk9_exchange_restore_audit.py": "c2205b9aa9980c5d34c70e20916046e1ed299d73f13f7b1dbb85b491135902ac",
+    "sdk/typescript/README.md": "0de13da81d478f7368a5b8344b708ae56cec1f11640ab852bd8a7ed9d9b44bc1",
+    "sdk/typescript/tests/exchange-accounting.test.mjs": "c93055c84f683875258b0903bf16a672d5335b56daa055f81b81d70381ad4de3",
+    "sdk/typescript/tests/exchange-addresses.test.mjs": "0374bfefe276b11f61a50cbbe8f79e88fa160288f7db814d82ce8e5871c61cfd",
+    "sdk/typescript/tests/exchange-allocations.test.mjs": "ba551e616ff4c8deb744782221218342bdcef3e36da4a7ba99d39378f7d90f3b",
+    "sdk/typescript/tests/exchange-batches.test.mjs": "6918a3dde7bc13791cc82f07ada033d2948d7fa577cf05c0c84e0340a579987c",
+    "sdk/typescript/tests/exchange-consolidation.test.mjs": "abe90462b0d11b8e5a802ae554ad985bf0bcb411255fdb1035639b96c73c790c",
+    "sdk/typescript/tests/exchange-deposits-settlement.test.mjs": "ae12db6b9bfc1e6a86bdccf77f22f2cbe800639f3709b73284a8502bf68d2533",
+    "sdk/typescript/tests/exchange-fee-policy.test.mjs": "6813bc53eeaa5f0b3e9e29864a81958598c39135f859dd801474f4c065a3070c",
+    "sdk/typescript/tests/exchange-finance-fixture.mjs": "975ed7d41ce3db33eb8ce79b8ffc6c97a68ca7152fc82d95fc1659c9a1536d98",
+    "sdk/typescript/tests/exchange-fixture.mjs": "4c29c1fd9618f95e1bb80b65de08dd93dfb89c8ac767721777e22fd1c7dd2b49",
+    "sdk/typescript/tests/exchange-history.test.mjs": "c4fc10f96bbf60c139db2851cae760aacba29e8974159918d4c0eb81b78281ac",
+    "sdk/typescript/tests/exchange-internal-receipt.test.mjs": "931c7e58d2b0a19b7fb0e808df9b9275fe9eb77105ffc35c04d33c6788a8a4f6",
+    "sdk/typescript/tests/exchange-live.mjs": "c3dca2beddb1a3a0c9052b84e5f31ffb468cd5af40c82bee7a85f62500c14275",
+    "sdk/typescript/tests/exchange-monitor-fixture.mjs": "3544137df3dd7c4d00859238b9326110d056d96207b7f3c1f58ecc05f24b72dd",
+    "sdk/typescript/tests/exchange-monitor.test.mjs": "d9104d53d3e285b488661859a38c94444bc793658cc24317462960a1bd785806",
+    "sdk/typescript/tests/exchange-monitoring-recovery.test.mjs": "81c86ebc9a19de3086d872e1727dc49787c6f14972ce60fd97311ef9aae015e3",
+    "sdk/typescript/tests/exchange-offline-fixture.mjs": "31aa91e4eecc03c34800978475187bf9394174310039b349b2b29aa5e0f4ca0f",
+    "sdk/typescript/tests/exchange-replenishment.test.mjs": "a599e783afccedf9f8e4327e72273b836b44fe42163ce348e4e84db4d224d9bf",
+    "sdk/typescript/tests/exchange-treasury.test.mjs": "5caaace4ccdd8a1bc53dddb8c08ad4ab5f5ec2d5c421ba61deb8b0a9a6973a10",
+    "sdk/typescript/tests/exchange-wallets.test.mjs": "b110536ee5218ec86ad8e9ab9e2dc2707044138aded6666c1a1622ac9929d6c4",
+    "sdk/typescript/tests/exchange-withdrawal-store.test.mjs": "097aab5872b48aada01cdef08d6a9298d4ec4ceaa76c2a743d926d0ea3fec436",
+    "sdk/typescript/tests/exchange-withdrawals.test.mjs": "8d6e73416ffe2684019a1cec67de7fb28c0dbc7b86a74cc879f32f4f71e85d43"
+  }
+}

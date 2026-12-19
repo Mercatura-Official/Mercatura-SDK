@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "owner_authorization": "CombinedSDK9\u2013SDK10directive; SDK8accepted; automaticSDK10afterSDK9; stopafterSDK10/noSDK11",
-  "sdk9_accepted_percent": 50,
+  "sdk9_accepted_percent": 59,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 79,
+  "overall_sdk_percent": 79.54,
   "subphases": [
     {
       "id": "SDK9.1",
@@ -81,15 +81,15 @@
       "id": "SDK9.10",
       "title": "MercaWeave wallets and transactions",
       "weight": 9,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "7e052a91d1c016d2bcf916b2e69e5c7554941f49",
       "qualification": "SDK9_10_QUALIFICATION.json"
     },
     {
       "id": "SDK9.11",
       "title": "Exchange integration",
       "weight": 10,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "commit": null,
       "qualification": "SDK9_11_QUALIFICATION.json"
     },

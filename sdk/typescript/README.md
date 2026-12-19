@@ -15,8 +15,9 @@ submission journals retain permanent original evidence through interruption.
 Independent Standard PQ controllers now cover encrypted custody, permanent receiving
 and change addresses, bounded discovery, exact selection and fees, explicit signing,
 retained-byte submission, offline PSBT, authenticated backups and attested recovery.
-Their qualification is recorded separately from complete language parity. Exchange,
-merchant, MercaWeave wallet and event parity remain subsequent SDK9 gates. Availability
+Their qualification is recorded separately from complete language parity. MercaWeave wallet qualification has its own accepted SDK9.10 evidence.
+Exchange services and shared durable events are undergoing SDK9.11 qualification;
+merchant and complete event/webhook parity remain subsequent SDK9 gates. Availability
 is defined by actual public exports and recorded acceptance evidence.
 
 Qualified build/runtime baselines are Node22.24.0 and24.24.0 on Linuxx86-64,
@@ -30,11 +31,9 @@ use the qualified controllers and preserve their durable evidence.
 
 Imports perform no network, financial, wallet or native loading operation.
 Public representation types are not financial authorization, custody evidence or
-readiness proof. Do not publish this private development package. Production and additional-platform qualification remain open. Independent
-MercaWeave wallet and financial service parity require their later acceptance gates.
+readiness proof. Do not publish this private development package. Production and additional-platform qualification remain open. Complete financial service parity requires all remaining acceptance gates.
 
-Complete MercaWeave wallet workflows require their separate implementation gates.
-Its applicable use is eligible shared authorization under approved custody;
+MercaWeave use is eligible shared authorization under approved custody;
 transaction-size, fee, storage and congestion benefits depend on actual inputs.
 Preserve group distribution, retirement, backup and recovery evidence, configure
 policies explicitly, and retain Standard PQ as the separate-authorization
@@ -133,3 +132,21 @@ reservation and member position, including when separate handles complete groups
 out of order. The accepted Python export retains an inherited concurrent export
 restriction for this edge; serialize group creation/completion when exporting
 through that implementation. Its full authenticated backups retain ownership.
+
+Core-backed exchange controllers reuse permanent SQLite identities, reservations,
+submission evidence and qualified wallet operations. `AddressAllocator` verifies
+backup before releasing an assignment. `DepositMonitor`, `SettlementEngine` and
+`AccountingService` maintain bounded normalized history, exact source totals,
+Core identity audits, duplicate-safe credits and reorganization holds. Exchange
+settlement defaults to24 confirmations; merchant policy remains6. Both are
+configurable and neither guarantees finality.
+
+`WithdrawalService` and `BatchWithdrawalService` require explicit immutable
+approvals and retain original ordered recipients, signed bytes and claims.
+`ConsolidationService` checks eligible groups and independent target receipts.
+`TreasuryService` accepts public offline custody manifests and original signed
+PSBT envelopes without owning a cold private-wallet handle. Liquidity and
+scheduling never authorize spending. `RecoveryService`, `ExecutionControl` and
+`OperationalMonitor` preserve holds and provide bounded secret-safe observations.
+See the repository guide `docs/guides/typescript/exchange.md` for lifecycle,
+MercaWeave, custody, backup, recovery and maintained restrictions.

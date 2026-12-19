@@ -1,36 +1,35 @@
 {
-  "status": "SDK8_10_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_accepted_subphase": "SDK8.9",
-  "last_synchronized_commit": "2f852070439258ecc44d8435e1010788f7cca2cf",
-  "accepted_sdk8_percent": 64,
-  "overall_sdk_percent": 74.56,
-  "current_subphase": "SDK8.10",
+  "status": "SDK8_11_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_accepted_subphase": "SDK8.10",
+  "last_synchronized_commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c",
+  "accepted_sdk8_percent": 71,
+  "overall_sdk_percent": 74.84,
+  "current_subphase": "SDK8.11",
   "unfinished": [
-    "Commit/push/directverify SDK8.10",
-    "SDK8.11\u201316 mandatory gates remain open"
+    "Commit/push/directverify SDK8.11",
+    "SDK8.12\u201316 mandatory gates remain open"
   ],
   "uncommitted_scope": [
     " M docs/implementation/sdk8/SDK8_ACCEPTANCE_RECORDS.json",
     " M docs/implementation/sdk8/SDK8_FINDINGS.json",
     " M docs/implementation/sdk8/SDK8_RESUME_STATE.json",
     " M docs/implementation/sdk8/SDK8_TRACEABILITY.json",
-    " M scripts/sdk8_core_fixture.py",
     " M scripts/sdk_python_wheel_validate.py",
+    " M sdk/python/src/mercatura/exchange/consolidation.py",
     " M sdk/python/src/mercatura/merchant/__init__.py",
-    "?? docs/implementation/sdk8/SDK8_10_API_CONTRACT.json",
-    "?? docs/implementation/sdk8/SDK8_10_LIQUIDITY_QUALIFICATION.json",
-    "?? docs/implementation/sdk8/SDK8_10_LIVE_QUALIFICATION.json",
-    "?? docs/implementation/sdk8/SDK8_10_QUALIFICATION.json",
-    "?? docs/implementation/sdk8/SDK8_10_READONLY_QUALIFICATION.json",
-    "?? docs/implementation/sdk8/SDK8_10_WHEEL_QUALIFICATION.json",
-    "?? docs/implementation/sdk8/SDK8_COLD_FIXTURE_PREPARATION.json",
-    "?? docs/merchant/TREASURY_PAYOUTS.md",
-    "?? scripts/sdk8_cold_fixture_prepare.py",
-    "?? scripts/sdk8_treasury_liquidity_qualify.py",
-    "?? scripts/sdk8_treasury_live_qualify.py",
-    "?? scripts/sdk8_treasury_readonly_qualify.py",
-    "?? sdk/python/src/mercatura/merchant/treasury.py",
-    "?? sdk/python/tests/test_merchant_treasury.py"
+    " M sdk/python/src/mercatura/merchant/treasury.py",
+    " M sdk/python/tests/test_exchange_consolidation.py",
+    " M sdk/python/tests/test_exchange_consolidation_execution.py",
+    " M sdk/python/tests/test_exchange_consolidation_schedule.py",
+    "?? docs/implementation/sdk8/SDK8_11_API_CONTRACT.json",
+    "?? docs/implementation/sdk8/SDK8_11_BASE_WHEEL_QUALIFICATION.json",
+    "?? docs/implementation/sdk8/SDK8_11_LIVE_QUALIFICATION.json",
+    "?? docs/implementation/sdk8/SDK8_11_QUALIFICATION.json",
+    "?? docs/implementation/sdk8/SDK8_11_WHEEL_QUALIFICATION.json",
+    "?? docs/merchant/MERCAWEAVE_CONSOLIDATION.md",
+    "?? scripts/sdk8_consolidation_live_qualify.py",
+    "?? sdk/python/src/mercatura/merchant/consolidation.py",
+    "?? sdk/python/tests/test_merchant_consolidation.py"
   ],
   "passed": [
     "SDK7 final audit18subphases62requirements596source596installed/2000generated unchanged PASS",
@@ -59,26 +58,30 @@
     "SDK8.9 authoritative main2f852070439258ecc44d8435e1010788f7cca2cf direct ls-remote verified64%/overall74.56%",
     "SDK8.10 current33source/33installed,115entries retained exactwheel/dependencyintegrityPASS",
     "SDK8.10 actual treasuryout2000/offlineMWPSBTin250/StdMWbatch600; exacthot15120/cold1744; nativebackup-restoredreceipt2000,3ordinaryblocks,2originalMWreceipts preservedPASS",
-    "SDK8.10 currentactualcompetingliquidityguards2rejections/3originalunsignedcancellations/0newsubmissions/mining and currentdistinctscopedsettlement/liquiditypreviewPASS"
+    "SDK8.10 currentactualcompetingliquidityguards2rejections/3originalunsignedcancellations/0newsubmissions/mining and currentdistinctscopedsettlement/liquiditypreviewPASS",
+    "SDK8.10 authoritative main44c1eec92b148f82b0c891e7c10b8d12e889e06c directly verified71%/overall74.84%",
+    "SDK8.11 current51source/51installed composite33unchanged+18current,116entries retained;8planner+6execution+4schedule current PASS",
+    "SDK8.11 actual2MWoriginalreceipts/1auth/6fee,5520bytes/6054weight/6cost/fullbyte5520,15114finance feeonly; independentSDK7native33500/4inputs readonlyPASS",
+    "SDK8.11 incompleteinventory/stale3tuple defects reproduced/narrowcorrected; actualCore and current18affected/sourcewheelPASS; frozen110/prior snapshots/historical3840evidence/CorepinPASS"
   ],
   "failed": [
     "First8.1push transient TLS handshake failure;unchangedretryPASS"
   ],
   "outstanding": [
-    "SDK8.10 synchronization",
-    "SDK8.11\u201316 mandatory gates remain open"
+    "SDK8.11 synchronization",
+    "SDK8.12\u201316 mandatory gates remain open"
   ],
   "persistent_evidence": ".qualification/sdk8/",
   "owned_fixtures": [
-    ".qualification/sdk8/fixtures/merchant-main125 STOPPED, maturity101 reused; old8receipts/SDK9refunds22500+18fees, SDK10treasuryout2000/in250/payout600+18fees;finance15120 Std4870+Std250+MW5000+MW5000;3local unsigned liquidity intentsCANCELLED/inputsreleased; originalbytes/claims/privatebackups retained",
-    ".qualification/sdk8/fixtures/merchant-cold125 STOPPED,networkdisabledwhenused,originalnativebackup/restore2addresses,pinnedmanifest/publicPSBT/original+restoredwallets1744 (sameownership,notaddedtwice); noonlinecoldkeys",
-    ".qualification/sdk8/webhooks TLS/sender/receiver fixtures retained"
+    ".qualification/sdk8/fixtures/merchant-main126STOPPED;finance15114;2original5000MWreceipts consolidated in1actualgroup tx/fee6/samewalletprincipal retained; native33500receipts unchanged +neworiginalStdtreasury-preview address; allsignedbytes/privateclaims/checkpoints durable",
+    ".qualification/sdk8/fixtures/merchant-cold125STOPPED;1744sameownership original/restored wallets; pinned publicmanifest/privatebackup/PSBT/journal retained; no newcoldactions",
+    ".qualification/sdk8/webhooks protected TLS/sender/receiver fixtures retained"
   ],
   "active_jobs": [],
-  "next_action": "Commit/push/directverify SDK8.10 then record71%/74.84% and startSDK8.11. Reuse SDK4ConsolidationPlanner/Service and SDK7 groups, original2MW5000 receipts in financewallet15120. Inspect target-accounting/source-alias constraints and allocate only indispensable explicit merchant destination with qualifiedbackup; do not rerun completed financial scripts/backuprestore/native/maturity. Complete11\u201316 and stopowner; noSDK9.",
+  "next_action": "Commit/push/directverify SDK8.11 then record77%/75.08% and resumeSDK8.12 processor/multi-merchant separation,13typedaccess,14docs/examples,15fullaccumulated source/wheel/property/live/integrity/security,16finalaudit+sync+ownerstop. Reuse currentCore126/native artifacts/actual merchant financial evidence; do not rerun completedfinancial scripts or generate maturity. CoreRPC wallet uniqueness already UNIQUE(endpoint,wallet), verified before inventing anyalias-isolation correction. New merchantcontroller roles source-deposit targethot, SDK7readonly native scope; noSDK9.",
   "sdk9_started": false,
   "webhook_approval": "SDK8_WEBHOOK_APPROVAL.json OWNER_APPROVED; fresh perretry timestamp/MAC with stable eventID/body,300s,6attempts15/60/300/900/3600,constant-time,durable dedup,qualifiedconfiglimits,crosslanguagevectors; NOTfinancialauthorization",
   "qualified_pending_synchronization": [
-    "SDK8.10 weight7; target71%/overall74.84% after synchronization"
+    "SDK8.11 weight6 target77%/overall75.08% aftercommit/push/directverify"
   ]
 }

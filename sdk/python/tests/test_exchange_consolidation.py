@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: MIT
-from dataclasses import FrozenInstanceError
+from dataclasses import FrozenInstanceError,replace
 from types import SimpleNamespace
 from unittest.mock import Mock,patch
 import unittest
 from mercatura.addresses import Address
 from mercatura.amounts import Amount,FeeLimits,FeeRate,authorization_witness_size
 from mercatura.errors import FinancialSafetyError,ValidationError
-from mercatura.exchange import ConsolidationPolicy,ConsolidationPlanner,GroupInventory
+from mercatura.exchange import ConsolidationPolicy,ConsolidationPlanner,ConsolidationService,GroupInventory
 from mercatura.network import network_parameters
 
 
@@ -77,6 +77,23 @@ class ConsolidationTests(unittest.TestCase):
         with patch('mercatura.exchange.consolidation.MercaWeaveOptimizer') as optimizer:
             optimizer.return_value.inventory.side_effect=FinancialSafetyError(8011)
             with self.assertRaises(FinancialSafetyError):planner.preview(rate=FeeRate(1,1000),fee_limits=FeeLimits(Amount(100),FeeRate(1,1)))
+
+    def test_incomplete_candidate_inventory_never_claims_complete_consolidation(self):
+        planner,_=self.setup_planner()
+        for scheme in ('STANDARD_PQ','MERCAWEAVE'):
+            partial=replace(self.group(scheme,2),candidate_view_complete=False)
+            with self.assertRaises(FinancialSafetyError):self.preview(planner,(partial,))
+
+    def test_execution_revalidates_exact_inputs_from_current_four_field_snapshot(self):
+        service=object.__new__(ConsolidationService);service.registry=object()
+        service.accounting=SimpleNamespace(alias='deposit');values=[dict(v) for v in self.group('MERCAWEAVE',2).inputs]
+        with patch('mercatura.exchange.consolidation.MercaWeaveOptimizer') as optimizer:
+            optimizer.return_value._snapshot.return_value=('a'*64,None,values,True)
+            self.assertEqual(service._fresh_inputs(values),values)
+            changed=[dict(values[0],units=999),values[1]]
+            with self.assertRaises(FinancialSafetyError):service._fresh_inputs(changed)
+            optimizer.return_value._snapshot.return_value=('a'*64,None,values,False)
+            with self.assertRaises(FinancialSafetyError):service._fresh_inputs(values)
 
     def test_tip_change_duplicates_and_uneconomical_single_member_group(self):
         planner,registry=self.setup_planner();registry.exchange.rpc.call.side_effect=['a'*64,'b'*64]

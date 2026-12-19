@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.11",
+  "status": "PASS_PENDING_COMMIT_AND_SYNCHRONIZATION",
+  "source_tests": 51,
+  "installed_tests": 51,
+  "counts": "33unchanged from40case base (12merchant scope/native+6SDK7consolidation+15merchantTreasury) plus18current SDK4planner/execution/scheduling; prior7planner results superseded, never double counted",
+  "source_logs": [
+    ".qualification/sdk8/consolidation/source-final.txt",
+    ".qualification/sdk8/consolidation/source-current-full-execution.txt"
+  ],
+  "wheel_base": "SDK8_11_BASE_WHEEL_QUALIFICATION.json",
+  "wheel_current": "SDK8_11_WHEEL_QUALIFICATION.json",
+  "wheel_inventory": 116,
+  "unchanged_wheel_entries": 114,
+  "changed_entries": [
+    "mercatura/exchange/consolidation.py",
+    "mercatura_sdk-1.0.0.dev0.dist-info/RECORD"
+  ],
+  "retained_wheel_sha256": "bb9de63053231ae2c632bec5ee3de493c6f4dd0c804447350b3f40c373de4d74",
+  "live": "SDK8_11_LIVE_QUALIFICATION.json",
+  "results": [
+    "Existing SDK4 ConsolidationService and SDK7 GroupConsolidationPlanner reused; no newwallet/backend/signing/crypto/dependency engine",
+    "Merchant/network/source/target/deposit/hot roles and approved spend bindings verified; same merchant only; invoice receiving scripts excluded as internal targets",
+    "Immutable exact original selected inputs/target/tip/fee ceiling and configurations; qualified bounded inventory and fresh execution checks; explicit financial authorization and original-only uncertain evidence retained",
+    "Actual2original5000MWreceipts/1sharedauthorization:5520serialized,weight6054,verificationcost6,full-bytefees5520,actualfee6; hypothetical samecountStd10716bytes/11feeunits,5196bytes/5units conditional savings",
+    "Same-wallet consolidation retained principal;15120-6=15114; customercredits0;1actualtransaction/1ordinaryblock; no newmaturity/nativebuild/financialfixture",
+    "Actual SDK7 native33500ownedunits/4inputs readonlypreview; zero financialoperations/reservations/signatures/submissions; original monitor/issue binding unchanged",
+    "SDK8-INVENTORY-001 reproduced planner falsecomplete claim; strict candidate_view_complete/fresh complete rejection fixes only affectedpath",
+    "SDK8-CONSOLIDATION-001 actualCoreexecution exposed stale3value unpack ofcurrent4value inventory; fixed productionadapter and then diagnosed7inheritedmock errors fromactualtrace; updated mocks toobserved4fieldcontract without changing assertions;18currentcasesPASS"
+  ],
+  "failed_incomplete_attempts": [
+    "Initial39casesPASS with ResourceWarnings from manually embedded unittest fixture cleanup; changed wrapper to doCleanups,40basePASS no warnings",
+    "First incomplete-inventory reproduction used nonexistentdataclass fieldcomplete; corrected toactualcandidate_view_complete, reproducedfalsecompleteclaim beforeproductionfix; bothlogsretained",
+    "Initiallive readonlynative33500preview passed; durableCorepreview writefailed on nestedmappingproxy, before financialauthorization. Reused nativecheckpoint and used existing boundedplainJSON converter; no repeated issuance/signing",
+    "NextliveCoreauthorizationfailed stale3value productionunpack beforeSDK4financialintent/reservation/signing/submission. Merchant originalintent kept. Current4valuecomplete guard+exactinput regressionfixed; originalsameintent resumed to actualfinancialPASS",
+    "Affected inherited10case gate then reported3pass7errors because mocks suppliedold3tuple. ActualCore4contract already observed. Updated only tupledata to4/completeTrue, preserving every financial/fault/scheduling assertion; current18source/18freshinstalledPASS"
+  ],
+  "finding_ids": [
+    "SDK8-INVENTORY-001",
+    "SDK8-CONSOLIDATION-001"
+  ],
+  "api": "SDK8_11_API_CONTRACT.json",
+  "guide": "docs/merchant/MERCAWEAVE_CONSOLIDATION.md",
+  "integrity": ".qualification/sdk8/consolidation/final-input-integrity.txt frozen110/prior snapshots/historical3840evidence/Core source+binary PASS",
+  "production_qualification": "Restricted owned isolated regtest/Linux evidence; inherited platform/release/maintenance restrictions; no guaranteed finality or unconditional savings",
+  "sdk9_started": false,
+  "input_sha256": {
+    "sdk/python/src/mercatura/merchant/consolidation.py": "a1ce738d524d082149c47bc8dfb664d2a48b252feebe55a77e5225d3a4c46326",
+    "sdk/python/src/mercatura/merchant/treasury.py": "7390be65707672f992104dcd0fc3b7f5580d8240fc7e1fa5e58d3b56e86a6cdc",
+    "sdk/python/src/mercatura/exchange/consolidation.py": "41583161adae4a38d3f6c9c959e02deaafdd8383beefc165858c4e2a0edf634a",
+    "sdk/python/tests/test_merchant_consolidation.py": "ff8bddfdfef339e8bb5fe0537fa778bab8e360732fb42ecb597fe245931418e7",
+    "sdk/python/tests/test_exchange_consolidation.py": "46f84956088109716c3ae6e24491b09452ebcc9f10f330f32aff2f27c15c1387",
+    "sdk/python/tests/test_exchange_consolidation_execution.py": "434a6d95a48a8c72357990096d8cb58adb342fb95bd01d7c458feaa3e90d2377",
+    "sdk/python/tests/test_exchange_consolidation_schedule.py": "73e3611c7e827003a3bc7f06e1a0fba21a214e89d5671e4b2d1875c0cd778c81",
+    "scripts/sdk8_consolidation_live_qualify.py": "adab955e3fbd48256eeb7079845feff0d7f615db7c15ffdcc9d00773542c3e08"
+  }
+}

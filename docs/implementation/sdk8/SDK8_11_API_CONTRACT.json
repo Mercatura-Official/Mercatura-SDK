@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.11",
+  "public_import": "mercatura.merchant",
+  "interfaces": {
+    "MerchantConsolidationPreview": "Merchant/source/target scope, unchanged SDK4 plan, qualified resource and hypothetical same-count Standard PQ comparison; never financial authorization or reservation",
+    "MerchantConsolidation": "Exact existing SDK4 ConsolidationService composition, source deposit role and explicit merchant spend binding, same-merchant hot target monitoring/backup, immutable configuration and original financial operation identities",
+    "preview": "Existing group-aware eligible selection and thresholds; exact integer fee/resource estimates; incomplete inventory rejected",
+    "authorize": "Explicit owner/approval policy, retained exact selected inputs/destination/tip/fee ceiling, existing Core financial checks; same wallet principal retained apart from actual fee",
+    "get,claim,reserve,construct,fund,sign,validate,broadcast,reconcile,cancel,recover_submission": "Inherited scoped original-only existing-engine lifecycle; explicit financial authorization and uncertain evidence preserved",
+    "IndependentMerchantConsolidation": "Exact existing SDK7 GroupConsolidationPlanner composition with merchant/wallet/network and explicitly configured destination scope; monitor capability grants no signing authority",
+    "IndependentMerchantConsolidation.preview": "Existing native Standard PQ/MercaWeave eligible shared authorization, group policy, manual input order and exact GroupCostComparison; no financial mutation/signing/submission API"
+  },
+  "internal_destination": "Permanently assigned invoice receiving scripts are rejected as internal targets",
+  "recipient_contract": "Existing SDK4: recipient=input_total-authorized_maximum_fee; unused budget returns as source change; estimated receive is not a separate exact-output promise",
+  "resource_accounting": "Serialized bytes, weight, full-byte fee-accounting size and verification cost remain distinct; savings depend on actual eligibility and structure, no global optimum claim",
+  "storage": "Existing merchant checkpoints plus existing SDK4/SDK7 ledgers, reservations, native wallet records and submission evidence; no schema/backend change",
+  "corrections": [
+    "SDK8-INVENTORY-001: existing SDK4 planner rejects candidate_view_complete!=true before claiming complete inventory",
+    "SDK8-CONSOLIDATION-001: fresh execution uses observed four-value inventory contract and rejects incomplete snapshots; inherited test mocks updated to that actual contract with assertions preserved"
+  ],
+  "financial_and_notification_separation": "Explicit spending/signing policies retained; preview, scheduling, callbacks and webhooks confer no financial authorization",
+  "qualification_restrictions": "Inherited production/platform/release/maintenance restrictions preserved; no guaranteed finality"
+}

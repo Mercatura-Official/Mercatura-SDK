@@ -39,13 +39,13 @@ class ConsolidationExecutionTests(unittest.TestCase):
 
     def authorize(self,service,preview,values):
         with patch('mercatura.exchange.consolidation.MercaWeaveOptimizer') as optimizer:
-            optimizer.return_value._snapshot.return_value=('a'*64,None,values)
+            optimizer.return_value._snapshot.return_value=('a'*64,None,values,True)
             return service.authorize('transfer',preview=preview,fee_limits=FeeLimits(Amount(100),FeeRate(1,1)),authorize=True)
 
     def submitted(self,store,service,preview,values):
         self.authorize(service,preview,values);claim=service.claim('transfer')
         with patch('mercatura.exchange.consolidation.MercaWeaveOptimizer') as optimizer:
-            optimizer.return_value._snapshot.return_value=('a'*64,None,values);service.reserve(claim)
+            optimizer.return_value._snapshot.return_value=('a'*64,None,values,True);service.reserve(claim)
         mapping=[dict(operation_id='transfer',vout=0,units=200,script=preview.destination.script_pub_key.hex())]
         for before,after in (('RESERVED','CONSTRUCTED'),('CONSTRUCTED','FUNDED'),('FUNDED','SIGNED'),('SIGNED','VALIDATED')):
             store.transition_withdrawal('exchange',claim,(before,),after,raw='synthetic',txid='d'*64,wtxid='e'*64,fee=6,mapping=mapping,change_position=1)
@@ -76,7 +76,7 @@ class ConsolidationExecutionTests(unittest.TestCase):
                 self.assertEqual(store.withdrawal('exchange','transfer')['state'],'AUTHORIZED')
                 claim=service.claim('transfer')
                 with patch('mercatura.exchange.consolidation.MercaWeaveOptimizer') as optimizer:
-                    optimizer.return_value._snapshot.return_value=('a'*64,None,values[:1])
+                    optimizer.return_value._snapshot.return_value=('a'*64,None,values[:1],True)
                     with self.assertRaises(FinancialSafetyError):service.reserve(claim)
                 self.assertEqual(store.withdrawal('exchange','transfer')['state'],'CLAIMED')
             with SQLiteExchangeStore(path) as store:self.assertEqual(store.withdrawal('exchange','transfer')['approved']['consolidation_inputs'],values)

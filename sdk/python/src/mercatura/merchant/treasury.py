@@ -46,6 +46,7 @@ class PayoutPreview:
 class _MerchantFinance:
     """Composition boundary, not an additional financial or wallet engine."""
     purpose=''
+    _registry_role='hot'
     def __init__(self,merchants,merchant,engine):
         if type(merchants) is not MerchantStore:raise ValidationError(4005)
         identifier(merchant)
@@ -58,7 +59,7 @@ class _MerchantFinance:
         with self.store._read() as db:
             self.merchants._merchant(db,self.merchant,active=active)
             binding=self.merchants._binding(db,self.merchant,self.wallet_id)
-        registered=self.engine.registry.select('hot',self.wallet_id)
+        registered=self.engine.registry.select(self._registry_role,self.wallet_id)
         source=canonical(dict(endpoint=self.engine.registry.exchange._endpoint,wallet=registered['wallet'],anchor=registered['anchor']))
         if binding['mode']!='RPC_BACKED' or 'spend' not in binding['capabilities'] or binding['source_identity']!=source:raise FinancialSafetyError(8011)
 

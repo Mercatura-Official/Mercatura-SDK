@@ -96,6 +96,7 @@ class ConsolidationPlanner:
         inventory=MercaWeaveOptimizer(self.registry,self.source).inventory()
         candidates=[];group_for={};seen=set();beneficial=set()
         for group in inventory:
+            if group.candidate_view_complete is not True:raise FinancialSafetyError(8011)
             if group.scheme not in ('STANDARD_PQ','MERCAWEAVE'):raise CompatibilityError(5001)
             if group.scheme=='MERCAWEAVE' and (type(group.group_id) is not str or not group.group_id):raise FinancialSafetyError(8011)
             for item in group.inputs:
@@ -167,7 +168,8 @@ class ConsolidationService(WithdrawalService):
         return super()._wallet(row,spending=spending)
 
     def _fresh_inputs(self,values):
-        _,_,candidates=MercaWeaveOptimizer(self.registry,self.accounting.alias)._snapshot()
+        _,_,candidates,complete=MercaWeaveOptimizer(self.registry,self.accounting.alias)._snapshot()
+        if complete is not True:raise FinancialSafetyError(8011)
         by_point={(v['txid'],v['vout']):v for v in candidates}
         result=[dict(v) for v in values]
         if len({(v['txid'],v['vout']) for v in result})!=len(result):raise FinancialSafetyError(8005)

@@ -34,7 +34,7 @@ class ConsolidationScheduleTests(unittest.TestCase):
     def scheduled_service(self,store):
         service,preview,values,_=execution.ConsolidationExecutionTests().prepare(store)
         with patch('mercatura.exchange.consolidation.MercaWeaveOptimizer') as optimizer:
-            optimizer.return_value._snapshot.return_value=('a'*64,None,values)
+            optimizer.return_value._snapshot.return_value=('a'*64,None,values,True)
             service.authorize('transfer',preview=preview,fee_limits=FeeLimits(Amount(100),FeeRate(1,1)),not_before=100,authorize=True)
         return service
 

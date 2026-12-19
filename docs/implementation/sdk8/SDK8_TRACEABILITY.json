@@ -368,75 +368,86 @@
       "id": "SDK8.10",
       "title": "Merchant treasury and payouts",
       "weight": 7,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.10.1",
           "requirement": "Merchant balances/settlement previews distinct from available wallet liquidity",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_10_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_10_COMMIT"
+          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c"
         },
         {
           "id": "SDK8.10.2",
           "requirement": "Explicit treasury destinations, authorized payouts and batching through existing financial infrastructure",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_10_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_10_COMMIT"
+          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c"
         },
         {
           "id": "SDK8.10.3",
           "requirement": "Hot liquidity policy observations/schedules never constitute spending authorization",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_10_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_10_COMMIT"
+          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c"
         },
         {
           "id": "SDK8.10.4",
           "requirement": "Offline/cold custody and PSBT handoffs through qualified wallet workflows",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_10_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_10_COMMIT"
+          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c"
         },
         {
           "id": "SDK8.10.5",
           "requirement": "Fee and balance reconciliation, readiness/spending policies and no automatic custody assumption",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "PASS",
           "evidence": "SDK8_10_QUALIFICATION.json",
-          "commit": "CONTAINING_SDK8_10_COMMIT"
+          "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c"
         }
-      ]
+      ],
+      "commit": "44c1eec92b148f82b0c891e7c10b8d12e889e06c"
     },
     {
       "id": "SDK8.11",
       "title": "MercaWeave consolidation",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.11.1",
           "requirement": "Configurable explicit address/group policies and merchant receipt grouping",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_11_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_11_COMMIT"
         },
         {
           "id": "SDK8.11.2",
           "requirement": "Reuse group-aware previews, thresholds, eligible inputs and authorized destinations",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_11_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_11_COMMIT"
         },
         {
           "id": "SDK8.11.3",
           "requirement": "Exact fee/bytes/weight/full-byte accounting size/verification cost remain distinct",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_11_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_11_COMMIT"
         },
         {
           "id": "SDK8.11.4",
           "requirement": "Explicit consolidation authorization and durable reservations/financial evidence",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_11_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_11_COMMIT"
         },
         {
           "id": "SDK8.11.5",
           "requirement": "No cross-merchant/custody grouping, eligibility-dependent savings documented",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_11_QUALIFICATION.json",
+          "commit": "CONTAINING_SDK8_11_COMMIT"
         }
       ]
     },

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.11",
+  "files": {
+    ".qualification/sdk8/consolidation/final-input-integrity.txt": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+    ".qualification/sdk8/consolidation/inherited-fixture-contract.txt": "5f1cd3759825ff817c919195427bb22652912d2a81ae269f3659e4d4a3122c54",
+    ".qualification/sdk8/consolidation/inventory-reproduction-qualified.txt": "34040cceb5542ff7b111bcaa7f7393a9f5e56b1c35ffdc2b21d3461f4991024e",
+    ".qualification/sdk8/consolidation/inventory-reproduction.txt": "ce216943500316a29ac319dbb9ce98e5ed571280de2900909808f9b33ba93125",
+    ".qualification/sdk8/consolidation/live-execution-final.txt": "c9013f50768fdc7a8254bd0f30eba1774f38c7d82292140e298b3aeea9051ced",
+    ".qualification/sdk8/consolidation/live-final.txt": "303f8a9b0fd2bc2eb598a0e12d9b7b71abc40e22fb1408dbb563f812cc0ac7f6",
+    ".qualification/sdk8/consolidation/live-initial.txt": "2b0ab6094a6bf8c029e0ec41288b167b037bf28c8ce96d299829eb891095b185",
+    ".qualification/sdk8/consolidation/source-current-execution.txt": "658ad6214b7ec3ed490f95e81f579eeb0287147b73fb79bf039c16a505fdf4be",
+    ".qualification/sdk8/consolidation/source-current-full-execution.txt": "5c23ecc4940e02a4be47d143235aa8bb95a6ef456552dc8bb050be84be3aacea",
+    ".qualification/sdk8/consolidation/source-final.txt": "c8d68cfe1c7f0d4d87db1b90cb9901a4632bd99fca30215a610ffe9f042c7a9f",
+    ".qualification/sdk8/consolidation/source-initial.txt": "7aff8286a8738e77a37f86455cb34ff3ecd76aa162ebbb20e1b38d1e7b21b32b",
+    ".qualification/sdk8/consolidation/wheel-current-execution.txt": "2f2132ee186d432b34dbe02f5377686d8e3ddb9ecc7230ad38530499d85aa3b9",
+    ".qualification/sdk8/consolidation/wheel-current-full-execution.txt": "f75bf4d8e8948d3df67b1f2ee51dd922d850ce547e41622d580ed755568fb48e",
+    ".qualification/sdk8/consolidation/wheel-final.txt": "46a82cdb6b50483954e4fad0459bec3d158e96a711af5e8b09f803b900f31e59"
+  },
+  "wheel_reports": [
+    "SDK8_11_BASE_WHEEL_QUALIFICATION.json",
+    "SDK8_11_WHEEL_QUALIFICATION.json"
+  ],
+  "financial_originals": "Protected ignored finance/consolidation-live.json,merchant.sqlite,submission.sqlite,native-merchant.sqlite; all originalprivateclaims/signedbytes excludedfromGit",
+  "persistence": "Preserve .qualification across restarts"
+}

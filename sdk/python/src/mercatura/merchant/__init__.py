@@ -38,3 +38,6 @@ __all__ += ["Refund", "RefundBalance", "RefundPreview", "RefundService"]
 
 from .treasury import MerchantFinancialOperation, PayoutPreview, MerchantPayouts, MerchantColdTreasury, merchant_custody_identity
 __all__ += ["MerchantFinancialOperation", "PayoutPreview", "MerchantPayouts", "MerchantColdTreasury", "merchant_custody_identity"]
+
+from .consolidation import MerchantConsolidationPreview, MerchantConsolidation, IndependentMerchantConsolidation
+__all__ += ["MerchantConsolidationPreview", "MerchantConsolidation", "IndependentMerchantConsolidation"]

@@ -1,6 +1,6 @@
 # MercaWeave groups for independent wallet developers
 
-This guide describes the SDK7.3 lifecycle layer over the qualified SDK6 wallet engine. Complete independent grouped payments, group-aware selection and full group recovery still have later SDK7 acceptance gates. Version1.0.0-dev is restricted development software, not a public stable release or independent security certification. Keep private files in owned0700 directories and load only explicitly trusted native artifacts.
+This guide describes the SDK7 lifecycle/address layer over the qualified SDK6 wallet engine. Complete independent grouped payments, group-aware selection and full group recovery still have later SDK7 acceptance gates. Version1.0.0-dev is restricted development software, not a public stable release or independent security certification. Keep private files in owned0700 directories and load only explicitly trusted native artifacts.
 
 ## Create and inspect a private or offline group
 
@@ -16,9 +16,24 @@ def prepare_group(wallet: EncryptedWallet) -> WalletGroup:
                          label="receiving", authorize=True)
 ```
 
-Purpose0 is receiving,1 change and2 mining. Group indexes are uint32; exhaustion fails instead of wrapping. Creation derives the exact Core-compatible key/nonces using opaque native handles and persists all64 deterministic positions before readiness. There is no public-child derivation. Preallocation does not assign an address to an exchange customer or make it safe to bypass an allocation controller. Public address issuance is a separate SDK7.4 gate.
+Purpose0 is receiving,1 change and2 mining. Group indexes are uint32; exhaustion fails instead of wrapping. Creation derives the exact Core-compatible key/nonces using opaque native handles and persists all64 deterministic positions before readiness. There is no public-child derivation. Preallocation does not assign an address to an exchange customer or make it safe to bypass an allocation controller.
 
 Reuse the same operation identifier after an interrupted local creation to retrieve its original group. Different immutable account/purpose details are rejected. A locked or cross-wallet controller cannot create groups. Offline-signer wallets can prepare custody without a node; that says nothing about current spendability.
+
+## Allocate a permanent address from an explicit group
+
+```python
+from mercatura.wallet.group_addresses import GroupAddressManager
+
+def receiving_address(groups: GroupManager, group: WalletGroup) -> str:
+    issued = GroupAddressManager(groups).allocate("receiving-address-0", group,
+                                                authorize=True)
+    return issued.address
+```
+
+The allocation records an immutable operation-to-address association before returning. Retry the same operation/group to retrieve that address after interruption; a different group is rejected. Concurrent operations cannot receive the same position. Exhausted/retired groups do not silently create or choose another group. Private allocation verifies native group key, nonce and commitment; inconsistent ownership creates a reconciliation hold instead of returning an unsafe address.
+
+`GroupAddressManager.page(group, after=-1, limit=None)` lists known positions in bounded order. A returned GroupAddress includes wallet/genesis/group binding, position, public nonce, permanent WalletAddress record and optional `distribution_operation`. An undistributed preallocated record is not a customer allocation. Exchanges must additionally persist permanent customer ownership through their accounting/address-allocation contracts before returning it to a customer. Watch-only imports remain held until the mandatory recovery gates establish readiness; they never derive private child material. Functional offline address generation is not proof of network activation or spendability.
 
 `GroupManager.page(after=0, limit=None, account=None, purpose=None, active_only=False)` uses bounded indexed pages; provide account and purpose together for a scoped query. `inspect(group)` returns current metadata for the same immutable wallet-bound group. `label(operation, group, label, authorize=True)` and `retire(operation, group, authorize=True)` are durable, idempotent local actions. Retirement stops new distribution; it never destroys custody, historical addresses, reservations or recovery evidence. Existing funds remain owned and require the normal future signing/financial gates.
 

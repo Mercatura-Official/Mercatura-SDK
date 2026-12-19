@@ -18,7 +18,18 @@
 #include <bech32.h>
 #include <util/strencodings.h>
 #include <string>
+#include <iostream>
 int main(int argc,char** argv){
+    if(argc==3 && std::string_view(argv[1])=="--sdk7-address"){
+        std::array<uint8_t,2016> input{};
+        std::cin.read(reinterpret_cast<char*>(input.data()),input.size());
+        if(!std::cin || std::cin.peek()!=std::char_traits<char>::eof())return 1;
+        mercaweave::B32 genesis{},nonce{};std::copy_n(input.begin(),32,genesis.begin());
+        std::copy_n(input.begin()+1984,32,nonce.begin());
+        auto commitment=mercaweave::Commitment(genesis,{input.data()+32,1952},nonce);
+        std::vector<uint8_t> data{3};if(!ConvertBits<8,5,true>([&](uint8_t x){data.push_back(x);},commitment.begin(),commitment.end()))return 1;
+        auto address=bech32::Encode(bech32::Encoding::BECH32M,argv[2],data);std::puts(address.c_str());return 0;
+    }
     if(argc==4 && std::string_view(argv[1])=="--sdk7-record-container"){
         if(std::strlen(argv[2])!=64)return 1;
         wallet::PQGroupRecords records;

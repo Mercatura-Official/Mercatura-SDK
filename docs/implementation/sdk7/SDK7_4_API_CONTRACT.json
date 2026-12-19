@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "scope": "Explicit bound-group address issuance and Core receive delegation",
+  "entrypoints": [
+    {
+      "name": "mercatura.wallet.group_addresses.GroupAddressManager",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager)",
+      "source": "sdk/python/src/mercatura/wallet/group_addresses.py",
+      "source_sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c"
+    },
+    {
+      "name": "mercatura.wallet.group_addresses.GroupAddressManager.allocate",
+      "signature": "(self, operation: str, group: mercatura.wallet.groups.WalletGroup, *, authorize: bool = False) -> mercatura.wallet.group_addresses.GroupAddress",
+      "source": "sdk/python/src/mercatura/wallet/group_addresses.py",
+      "source_sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c"
+    },
+    {
+      "name": "mercatura.wallet.group_addresses.GroupAddressManager.page",
+      "signature": "(self, group: mercatura.wallet.groups.WalletGroup, *, after: int = -1, limit: int | None = None) -> tuple[mercatura.wallet.group_addresses.GroupAddress, ...]",
+      "source": "sdk/python/src/mercatura/wallet/group_addresses.py",
+      "source_sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c"
+    },
+    {
+      "name": "mercatura.wallet.group_addresses.GroupAddressManager.receive_core",
+      "signature": "(self, operation: str, *, account: int = 0, purpose: str = 'receive', label: str = '', authorize: bool = False) -> mercatura.addresses.Address",
+      "source": "sdk/python/src/mercatura/wallet/group_addresses.py",
+      "source_sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c"
+    },
+    {
+      "name": "mercatura.wallet.group_addresses.GroupAddress",
+      "signature": "(wallet_id: str, genesis_hash: str, group_id: str, position: int, nonce: bytes, record: mercatura.wallet.addresses.WalletAddress, distribution_operation: str | None) -> None",
+      "source": "sdk/python/src/mercatura/wallet/group_addresses.py",
+      "source_sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c"
+    }
+  ]
+}

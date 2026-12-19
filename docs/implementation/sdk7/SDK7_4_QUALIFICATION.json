@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.4",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_tests": 15,
+  "installed_tests": 15,
+  "scope": "7 new address cases plus8 unchanged Standard address cases; focused, zero skips",
+  "wheel": "SDK7_4_WHEEL_QUALIFICATION.json",
+  "wheel_entries": 89,
+  "api": "SDK7_4_API_CONTRACT.json",
+  "guide": "../../../docs/wallet/GROUPS.md",
+  "qualified": [
+    "Explicit wallet/genesis-bound group selection and authorization",
+    "Durable unique operation/address association before return; interrupted actual child exit59 resumes original",
+    "64 concurrent allocations remain unique; exhaustion never wraps or silently changes group",
+    "Retirement retains original idempotent distribution and refuses new addresses",
+    "Private native key/nonce/commitment verification before address return",
+    "Invalid/corrupt ownership creates reconciliation hold; allocated identity retained, never silently reused",
+    "Bounded preallocated/distributed address listing distinguishes customer allocation",
+    "Existing Core receive remains qualified delegation; Standard PQ APIs preserved"
+  ],
+  "core_parity": {
+    "implementation": "Pinned unmodified Core Commitment and Bech32m, test-only public stdin oracle",
+    "networks": [
+      "mainnet",
+      "testnet",
+      "signet",
+      "regtest"
+    ],
+    "positions": [
+      0,
+      63
+    ],
+    "purpose": 2,
+    "comparisons": 8,
+    "live_node": false,
+    "activation_claim": false
+  },
+  "native_reuse": "SDK7.2 production bytes unchanged48exports/11artifacts; Core test oracle extended only; compiled clean; original15/8 parity retained",
+  "baseline": "Frozen110/prior139/215/410/628 snapshots/pinned Core source+binaries PASS",
+  "source_history": "Initial6 new casesPASS; final current7+8 Standard15PASS; duplicate runs not extra distinct tests",
+  "remaining": "Full group recovery remains held until7.15; group balances/selection/construction/signing/PSBT/live integration mandatory later. No customer ledger assignment inferred from preallocation.",
+  "new_dependencies": [],
+  "core_nodes_started": 0,
+  "blocks_mined": 0,
+  "logs_sha256": {
+    "/tmp/sdk7-4-address-source.log": "f92d0c3ca5be28ebe82d5f6932ac8b64ba6c170fb7a7fd2df4ae3661fd5d6773",
+    "/tmp/sdk7-4-final-source.log": "61680648f7f9656412271559ace4177a1663809a814200619036296034361038",
+    "/tmp/sdk7-4-wheel.log": "2d9cf24c431bf418269afd742520ca2fa40cde0b8a63bc431a455af1115432c3",
+    "/tmp/sdk7-4-docs.log": "e1b1a504257068959f714e95185c247323e6f5ffa0acb814fc322dad521d9358",
+    "/tmp/sdk7-4-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311",
+    "/tmp/sdk7-4-core-parity.log": "e563de0901433684e72d92a689721bab3871703ca9f7b681e567a2c3197bb1c2",
+    "/tmp/sdk7-4-core-oracle-build.log": "5215469f511e0a18e4cce0a43e4657e4925ffd12c43138997eaadf4bc4fa16dc"
+  },
+  "next": "After authoritative sync phases7.1-7.5 accepted24% SDK7/64.40% overall. ImmediatelySDK7.6 group discovery/exact bounded balances; noSDK8."
+}

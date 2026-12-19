@@ -66,48 +66,52 @@
       "id": "SDK7.3",
       "title": "Group creation and lifecycle",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.3.1",
           "requirement": "Create import restore inspect enumerate and label immutable groups",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_3_QUALIFICATION.json"
         },
         {
           "id": "SDK7.3.2",
           "requirement": "Support private watch-only offline and applicable Core-backed roles without granting unintended authority",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_3_QUALIFICATION.json"
         },
         {
           "id": "SDK7.3.3",
           "requirement": "Retire groups from new issuance while permanently preserving custody and recovery identities",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_3_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "f0e59cd622e7761376fe82e9d1feaa6df4f5f353"
     },
     {
       "id": "SDK7.4",
       "title": "Independent address generation",
       "weight": 5,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.4.1",
           "requirement": "Explicit group selection and exact Core-compatible v3 Bech32m address parity",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_4_QUALIFICATION.json"
         },
         {
           "id": "SDK7.4.2",
           "requirement": "Durable custody and sequential permanent issuance before address distribution",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_4_QUALIFICATION.json"
         },
         {
           "id": "SDK7.4.3",
           "requirement": "Concurrent issuance, interruption, exhaustion, network separation and recovery holds",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_4_QUALIFICATION.json"
         }
       ]
     },
@@ -473,8 +477,8 @@
       ]
     }
   ],
-  "accepted_sdk7_percent": 14,
-  "overall_sdk_percent": 63.4,
+  "accepted_sdk7_percent": 19,
+  "overall_sdk_percent": 63.9,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
   "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
 }

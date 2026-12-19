@@ -1,3 +1,33 @@
+# Current SDK7 address acceptance checkpoint
+
+Accepted7.1/2/3/5=19%,overall63.90%; latest synchronizedf0e59cd.
+SDK7.4 current15 source/15 fresh installed PASS,89 exact wheel entries; pending this
+commit/push. After verified sync all7.1-5 accepted24%,overall64.40%.
+GroupAddressManager requires explicit bound group/authorization, commits permanent
+operation/address mapping before return and verifies native key/nonce/commitment.
+Actual child termination59 after committed allocation resumes same original address;
+64 concurrent allocations/exhaustion/retirement/non-reassignment PASS. Malformed
+ownership remains held with evidence retained. Core commitment/Bech32m exact parity
+8 cases across4 network profiles, positions0/63; no activation/spendability claim.
+Native production unchanged7.2,48exports/11artifacts; test-only Core oracle extended
+with public stdin mode, compiled clean. Standard address8 regressionsPASS.
+Current API/doc contracts updated, GROUPS guide differentiates preallocation from
+customer assignment. Frozen110/prior139/215/410/628/Core unchangedPASS.
+All jobs finished, no node/mining/capacity benchmark. SDK6 mixed candidate untouched.
+NEXT verify4 authoritative sync, thenSDK7.6: existing shared sync recognizes v3 since
+storage5, reuse it; add exact per-group/address/aggregate balance views using bounded
+indexed resumable output/bucket pages and consistent ledger/chain revisions. Do not
+add unbounded SUM/history materialization or a separate wallet engine/database.
+Preserve maturity101 vs consensus100, global incomplete-history/recovery holds,
+reservation accounting and source trust/privacy. Isolated activated regtest fixtures
+can reuse existing stopped synthetic chain after ownership/profile verification;
+no need for repeated100-block mining. Full actual grouped signing is7.10/17 gate.
+Mandatory7.15 still must replace temporary group recovery5004 hold with qualified
+crypto/issuance/financial/history recovery; localREADY groups are not full recovery.
+Continue through7.18 STOPowner; noSDK8.
+
+## Previous checkpoints
+
 # Current SDK7 lifecycle checkpoint
 
 Accepted/synchronized phases7.1+7.2+7.5=14%,overall63.40%, latest89d3823.

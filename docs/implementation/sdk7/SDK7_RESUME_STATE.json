@@ -1,15 +1,29 @@
 {
-  "status": "SDK7_16_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_synchronized_commit": "8387fe2bd059416f9c4aff21a7e56de614928356",
-  "accepted_sdk7_percent": 87,
-  "overall_sdk_percent": 70.7,
-  "current_subphase": "SDK7.16",
-  "next": "Push/verify16 =>91%SDK7/71.10%overall. Immediately17 integrated: preserve/reuse actualCore10/11/12/13/14/15, full source+freshwheel, generatedproperties, changedNativeSANevidence/ABI/dependencyinventory, full3840/frozen110/Core; then18final. Configure source interpreter with samequalifiedwheel for existing isolated-child import test, no testweakening.",
-  "jobs": [],
+  "status": "SDK7_17_INTEGRATED_QUALIFICATION_RUNNING",
+  "last_synchronized_commit": "faebb60446725269619887431f03dbc8189864e8",
+  "accepted_sdk7_percent": 91,
+  "overall_sdk_percent": 71.1,
+  "current_subphase": "SDK7.17",
+  "next": "Recover paired full source+wheel56119 first; no repeat large benchmarks/live originals. Source+wheel package logs/tmp/sdk5-package-logs-eq6zyu8h, reportswrittenoncompletion. CollectlocalCoreoracleSAN retry, freezeAPI/runtime unchanged. Full3840andjournal-backed112-blockrecoveryPASS. Complete20gates, auditcommitpush17 then18final.",
+  "jobs": [
+    {
+      "session": 56119,
+      "command": "paired source/wheel coverage",
+      "log": "/tmp/sdk7-17-complete-qualification.log",
+      "expected_minutes": "10-20,mandatoryfullgate,onebuildpairedsourcewheel/no capacitybench"
+    },
+    {
+      "scope": "Core oracle sanitizer local rerun",
+      "logs": [
+        "/tmp/sdk7-17-core-oracle-sanitizer-local.log",
+        "/tmp/sdk7-17-sanitized-oracle-local-cases.log"
+      ]
+    }
+  ],
   "owned_core_nodes": "STOPPED",
-  "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r height112 STOPPED; current restoredcustody sdk7-active-custody.json1937units,sharedjournal sdk7-submission-live/submission.sqlite. OriginalSDK6andoldSDK7sourceinactive.",
-  "last_accepted_subphase": "SDK7.15 (actual1-15)",
-  "qualification": "SDK7_16_QUALIFICATION.json",
+  "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r height112 STOPPED; activecustody ONLY sdk7-journal-recovery-live/restored/wallet.sqlite, password disposable isolated-sdk7-integrated-recovery-password, restoredjournal samefolder/journal.sqlite. Bothprevioussourcecopiesinactive. Exact1937units/7originals/2intentsreconciled.",
+  "last_accepted_subphase": "SDK7.16",
+  "qualification": "SDK7_17_CHECKLIST.json",
   "native_install": "build/sdk7-native-install",
   "passed": [
     "31 source/31 fresh installed partial tests;97 exact wheel entries",
@@ -21,6 +35,11 @@
     "56 current source/56 fresh installed wheelPASS;98 exact entries, no runtime dependencies"
   ],
   "required_later_group_recovery": "Implemented group-specific bounded verification/freshness/namespace dependency currently in final qualification",
-  "unfinished_files": [],
-  "remaining_required_interoperability": "13finalwheel+audit/sync;14/16/17/18"
+  "unfinished_files": [
+    "qualification runner paired mode/timeout",
+    "test_mercaweave_properties.py1000casesPASS",
+    "Core journal recovery harness parameterization/wrapper/reports",
+    "17 historical/native/dependency/checklist/evidence"
+  ],
+  "remaining_required_interoperability": "16of20knownverified; complete source/wheel/properties/sanitizedOracle gates; no unresolved runtime defect identified"
 }

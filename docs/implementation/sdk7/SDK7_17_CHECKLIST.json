@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "verified": 16,
+  "mandatory": 20,
+  "items": [
+    {
+      "id": "SDK7.17.G01",
+      "requirement": "Native/Core cryptographic interoperability",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_2_QUALIFICATION.json",
+        "SDK7_10_QUALIFICATION.json",
+        "SDK7_11_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G02",
+      "requirement": "Group lifecycle issuance recovery",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_3_QUALIFICATION.json",
+        "SDK7_4_QUALIFICATION.json",
+        "SDK7_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G03",
+      "requirement": "Exact ownership and balances",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_6_QUALIFICATION.json",
+        "SDK7_14_LIVE_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G04",
+      "requirement": "Group selection and fees",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_7_QUALIFICATION.json",
+        "SDK7_9_QUALIFICATION.json",
+        "SDK7_14_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G05",
+      "requirement": "Actual single-group spend",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_10_LIVE_QUALIFICATION.json",
+        "SDK7_12_CORE_PSBT_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G06",
+      "requirement": "Actual separate-group spend",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_11_LIVE_QUALIFICATION.json",
+        "SDK7_14_LIVE_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G07",
+      "requirement": "Actual mixed and Standard-only compatibility",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_11_LIVE_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G08",
+      "requirement": "Offline/watch/PSBT interoperability",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_12_QUALIFICATION.json",
+        "SDK7_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G09",
+      "requirement": "Confirmation/reorganization handling",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_13_LIVE_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G10",
+      "requirement": "Original-only ambiguous submission",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_13_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G11",
+      "requirement": "Concurrent operation exclusion",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_4_QUALIFICATION.json",
+        "SDK7_10_QUALIFICATION.json",
+        "SDK7_13_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G12",
+      "requirement": "Migration/interrupted-write recovery",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_5_QUALIFICATION.json",
+        "SDK7_3_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G13",
+      "requirement": "Authenticated full restoration with journal",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_17_JOURNAL_RECOVERY_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G14",
+      "requirement": "Bounded historical replay",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_6_QUALIFICATION.json",
+        "SDK7_15_LIVE_RECOVERY_QUALIFICATION.json",
+        "SDK7_17_JOURNAL_RECOVERY_QUALIFICATION.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G15",
+      "requirement": "Complete source regression",
+      "status": "RUNNING",
+      "evidence": []
+    },
+    {
+      "id": "SDK7.17.G16",
+      "requirement": "Fresh installed-wheel regression",
+      "status": "RUNNING",
+      "evidence": []
+    },
+    {
+      "id": "SDK7.17.G17",
+      "requirement": "Generated source/wheel properties",
+      "status": "RUNNING",
+      "evidence": []
+    },
+    {
+      "id": "SDK7.17.G18",
+      "requirement": "Changed native sanitizer qualification",
+      "status": "RUNNING",
+      "evidence": []
+    },
+    {
+      "id": "SDK7.17.G19",
+      "requirement": "Dependency/ABI/artifact inventory",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_17_NATIVE_REUSE.json"
+      ]
+    },
+    {
+      "id": "SDK7.17.G20",
+      "requirement": "Historical3840/frozen110/prior/Core integrity",
+      "status": "PASS",
+      "evidence": [
+        "SDK7_17_HISTORICAL.json"
+      ]
+    }
+  ]
+}

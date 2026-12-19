@@ -1,3 +1,22 @@
+# SDK7.17 running qualification checkpoint
+
+Lastsyncfaebb60;1-16accepted91%SDK7/71.10%overall.16/20integratedgates
+verified. Full3840/110/Core/priorPASS. New1000groupcasesfocusedPASS.
+Actualfulljournalrestore112blocks/129addresses/7originals/2intents/1937unitsPASS
+94s,nosign/broadcast/mining. CoreSTOPPED;currentcustody ONLY
+sdk7-journal-recovery-live/restored/wallet.sqlite,sharedjournal journal.sqlite,
+disposablepassword isolated-sdk7-integrated-recovery-password. Older copiesinactive.
+Fullsource+wheelpairedjob56119 running; logs/tmp/sdk5-package-logs-eq6zyu8h,
+output/tmp/sdk7-17-complete-qualification.log,timeout5400s perrun. Sourceparent
+importscheckout,isolatedchildren seesameinstalledwheel; noSKIPallowed.
+LocalCoreoracleASan/UBSan/LSan rerunning aftersandboxptracerestriction; preserve
+initialfailedsandboxattempts. Native11artifacts48versionedexports/hashessame,
+production7.2SANevidencereused;105vendoredfiles7devpins494RECORD21licensesPASS.
+Recoverresults,finish20gates,audit+commit+push17,then18finalSTOPowner/noSDK8.
+No unchangedcapacitybenchmark or maturechainrepeat.
+
+## Previous checkpoint
+
 # SDK7.16 documentation checkpoint
 
 14newrole-specificguides,101currentSDK7APIentries,11maintainedwalletguides

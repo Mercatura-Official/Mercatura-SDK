@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "installed_artifacts": 11,
+  "exports": 48,
+  "symbol_version": "MERCATURA_1.0",
+  "abi": 65536,
+  "capabilities": 1023,
+  "unchanged_production_native": true,
+  "sanitizer_reuse": "7.2 unchanged production source/artifacts/native tests:Debug18/Release18/SAN14/PythonSAN4",
+  "optional_oracle": "Core parity test oracle changed7.8/11; additional sanitized target qualification underway",
+  "audit_correction": "ELF @@MERCATURA_1.0 decorations parsed separately from function names; all48 remain versioned"
+}

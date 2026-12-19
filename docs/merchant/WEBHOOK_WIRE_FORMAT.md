@@ -35,3 +35,11 @@ For future TypeScript integration, parse the vector timestamp with `BigInt`, dec
 For future Go integration, parse the decimal timestamp as `uint64`, convert the event ID with `[]byte(eventID)`, and use `binary.BigEndian.PutUint64`, `PutUint16` and `PutUint32`. Use `len` of the byte arrays. Feed the same frame to the approved standard HMAC/SHA3-384 implementation and verify all vector fields. These reference instructions and vectors do not introduce a new language SDK or dependency.
 
 Receiver application effects need their own durable idempotency and authorization. The inbox preserves `PENDING` versus `ACKED`; repeated pending notifications can be replayed after interruption. Authenticate and persist first, apply an idempotent notification effect, then acknowledge it. Never derive a refund destination, payment recipient, signing decision or spending approval from an authenticated webhook event.
+
+MercaWeave notification recipients follow the same frame and exact-byte checks as
+Standard PQ recipients. Eligible shared authorization may reduce transaction fees,
+storage and network congestion, but a notification authorizes no grouped spend.
+Keep custody keys separate from notification secrets, retain group issuance and
+recovery evidence, and configure confirmation, group and consolidation policies
+in the owner financial workflow. Standard PQ remains an alternative when shared
+authorization or group recovery is unsuitable.

@@ -1,18 +1,14 @@
 {
-  "status": "SDK8_13_IN_PROGRESS",
-  "last_accepted_subphase": "SDK8.12",
-  "last_synchronized_commit": "fdde92a106d166f51f7a8535122bf4224b4a7153",
-  "accepted_sdk8_percent": 83,
-  "overall_sdk_percent": 75.32,
-  "current_subphase": "SDK8.13",
+  "status": "SDK8_14_IN_PROGRESS",
+  "last_accepted_subphase": "SDK8.13",
+  "last_synchronized_commit": "0de68ae7131661df755c68abd1302caaf0d996a9",
+  "accepted_sdk8_percent": 88,
+  "overall_sdk_percent": 75.52,
+  "current_subphase": "SDK8.14",
   "unfinished": [
-    "SDK8.13\u201316 mandatory gates incl fullwatchgateway remain open"
+    "SDK8.14\u201316 mandatory gates"
   ],
-  "uncommitted_scope": [
-    " M docs/implementation/sdk8/SDK8_ACCEPTANCE_RECORDS.json",
-    " M docs/implementation/sdk8/SDK8_FINDINGS.json",
-    " M docs/implementation/sdk8/SDK8_TRACEABILITY.json"
-  ],
+  "uncommitted_scope": [],
   "passed": [
     "SDK7 final audit18subphases62requirements596source596installed/2000generated unchanged PASS",
     "SDK7 owner receipt synchronized92eb949",
@@ -49,22 +45,23 @@
     "SDK8.12 current37source/37installed/117exactretainedwheelPASS",
     "SDK8.12 actualpreservedCore/native10scope/alias/source rejects,independentmerchantconsumers,0newfinancialwallets/blocks PASS",
     "SDK8-METADATA-001 reproduceddefaultcaps thenreusedfixture1000+only1wallet/consumer\u21921001each boundedexport; explicitbudgets/activecold preserved PASS",
-    "SDK8.12 authoritative mainfdde92a106d166f51f7a8535122bf4224b4a7153 directly verified83%/75.32%"
+    "SDK8.12 authoritative mainfdde92a106d166f51f7a8535122bf4224b4a7153 directly verified83%/75.32%",
+    "SDK8.13 mandatory qualification PASS; authoritative main 0de68ae7131661df755c68abd1302caaf0d996a9; SDK888% overall75.52%"
   ],
   "failed": [
     "First8.1push transient TLS handshake failure;unchangedretryPASS"
   ],
   "outstanding": [
-    "SDK8.13\u201316 mandatory gates"
+    "SDK8.14\u201316 mandatory gates"
   ],
   "persistent_evidence": ".qualification/sdk8/",
   "owned_fixtures": [
-    ".qualification/sdk8/fixtures/merchant-main126STOPPED;finance15114;2original5000MWreceipts consolidated in1actualgroup tx/fee6/samewalletprincipal retained; native33500receipts unchanged +neworiginalStdtreasury-preview address; allsignedbytes/privateclaims/checkpoints durable",
+    ".qualification/sdk8/fixtures/merchant-main128STOPPED; original native33500 plus publicwatch357 (shared owner/watch projections never double-count); finance15114; all original signed bytes/claims/backups and public monitoring proofs retained",
     ".qualification/sdk8/fixtures/merchant-cold125STOPPED;1744sameownership original/restored wallets; pinned publicmanifest/privatebackup/PSBT/journal retained; no newcoldactions",
     ".qualification/sdk8/webhooks protected TLS/sender/receiver fixtures retained"
   ],
   "active_jobs": [],
-  "next_action": "SDK8.13 implement typed application grants (actor+grantID immutable permission tuple, explicitadmingrant/revoke one-way; fresh per-call checks; no authserver/token/newcrypto), bound reader/monitor/invoice/events/financial wrappers aroundexistingservices. Fullwatchgateway productionflow currentlymissing: addowner-only WatchOnlyMerchantIssuer composing existingqualified owner Private/RPC issuer and actualSDK6WATCH publicAddressManager Std orSDK7certified publicGroupAddressManager MW. Verifyowner+watch bindingssameMerchant; allocatorallowedtype+InvoiceService readiness delegateowner/publicissuer. Gatewaygetsno ownerhandle; ownerprocesscreatesinvoices, gatewayonlypublicDB/readers/monitor. MWwatchmetadata useexistingGroupManager.public_records+monitoring_certificate/trust_monitoring_signer/import_records, GroupWalletRecovery.restore_distribution+attestsource-ownedcurrentissuancedigests/namespaces/freshness thenboundedCorewatchsync. Dedicatednewwatchreceivinggroup avoidsnonce-order mismatch; originalownerSource.wallet.maxcapsmonitorissue unchanged. Actualwatchfunding1syntheticfaucetcoinbase6 (1\u20135spent),2outputsStd123/MW234 toqualifiedowner-issuedfreshaddresses,confirmed2ordinaryblocks128 (main126 now), exact357/duplicate/restart/source noVault/spenddenial. No new maturechain/native build. Then14doc/example/API inventories,15fullsource+freshwheel/property/live/integrity/security,16audit/sync/ownerstop,noSDK9.",
+  "next_action": "SDK8.14 finish human+AI merchant guides, safe executable examples and exact API/package/document inventories; then15fullsource/freshwheel/property/live integrity;16audit/sync/ownerstop. Preservemain128/cold125 and all original evidence; no SDK9.",
   "sdk9_started": false,
   "webhook_approval": "SDK8_WEBHOOK_APPROVAL.json OWNER_APPROVED; fresh perretry timestamp/MAC with stable eventID/body,300s,6attempts15/60/300/900/3600,constant-time,durable dedup,qualifiedconfiglimits,crosslanguagevectors; NOTfinancialauthorization",
   "qualified_pending_synchronization": []

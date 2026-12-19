@@ -28,7 +28,7 @@ Use `assign_wallet(merchant, wallet, roles, authorize=True)` to select a subset 
 the wallet binding's permanent maximum capabilities. Roles cannot acquire custody,
 cross a merchant boundary, upgrade a monitoring binding, or promote a noncustodial
 or watch profile into spending. Role assignments are explicit and immutable.
-Keep monitoring, issuance and financial workers separate; later application access
+Keep monitoring, issuance and financial workers separate; application access
 grants narrow these maximum roles further. Per-operation financial approvals,
 signing authority, readiness, fees and original submission evidence remain in the
 existing qualified wallet/financial controllers.
@@ -50,8 +50,7 @@ or submission interface. Monitoring existing invoices and their authoritative
 receiving assignments is distinct from authorizing new address issuance; do not
 manufacture invoice rows or infer address ownership from address recognition.
 Receiving/issuance integration belongs to an independently authorized owner worker
-or an applicable qualified public issuance workflow. Full end-to-end key-free
-gateway qualification is a separate mandatory SDK8 integrated gate.
+or an applicable qualified public issuance workflow. Actual Standard PQ/MercaWeave key-free gateway execution and daemon/public-ledger restart are qualified in SDK8.13; the final integrated audit reuses that recorded evidence.
 
 The existing Core registry also enforces unique endpoint/wallet ownership. Giving
 the same physical Core wallet another alias or anchor cannot create an independent

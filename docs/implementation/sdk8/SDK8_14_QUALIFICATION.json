@@ -1,0 +1,51 @@
+{
+  "api_entries": 68,
+  "documentation_files": 22,
+  "examples": 1,
+  "guides": 20,
+  "local_links": 37,
+  "public_methods": 222,
+  "status": "PASS_PENDING_COMMIT_AND_SYNCHRONIZATION",
+  "schema_version": 1,
+  "subphase": "SDK8.14",
+  "source_example_tests": 3,
+  "installed_example_tests": 3,
+  "source_log": ".qualification/sdk8/documentation/source-examples.txt",
+  "installed_log": ".qualification/sdk8/documentation/installed-examples.txt",
+  "installed_mode": "Fresh persistent venv, -I, exact retained qualified118entry SDK8.13wheel; all runtime content hashes unchanged verified; no nativebuild",
+  "reused_wheel": "SDK8_13_WHEEL_QUALIFICATION.json",
+  "wheel_sha256": "d91759d85907847fbf16357258511927d116b263cd22da27f1ee13b926def5e3",
+  "api_inventory": "docs/merchant/API_INVENTORY.json",
+  "documentation_inventory": "docs/merchant/DOCUMENT_INVENTORY.json",
+  "example": "examples/python_merchant_checkout.py",
+  "topics": [
+    "quickstart",
+    "ecommerce",
+    "POS/QR",
+    "processor",
+    "invoices",
+    "payments",
+    "noncustodial/watch",
+    "multi-merchant",
+    "events/webhooks",
+    "refunds",
+    "treasury/payouts",
+    "MercaWeave consolidation",
+    "backup/restart/recovery",
+    "configuration/API",
+    "troubleshooting"
+  ],
+  "role_guidance": "All20guides include MercaWeave, Standard PQ alternative, congestion, recovery and configurable policies; documented eligible shared authorization/custody/fee/storage in role context",
+  "failed_incomplete_attempts": [
+    {
+      "log": ".qualification/sdk8/documentation/inventory-attempt1.txt",
+      "disposition": "First inventory creation checked its own not-yet-created output link. Generator permits only that exact bootstrap link during write; final full existence/hash validation PASS."
+    }
+  ],
+  "sdk9_started": false,
+  "input_sha256": {
+    "scripts/sdk8_docs_validate.py": "21283e88a4f715b5732c08c907700449a4ad4159a47808a185be8138c87724ba",
+    "examples/python_merchant_checkout.py": "7bc115862c37d8a03bba46dcf0f56c69c8b256ab75848d5bd726e94fa2b04ccf",
+    "sdk/python/tests/test_merchant_examples.py": "e55b24947400227aa888816e249f68a3a9d85130e8a9e4b2d2ee0dfbef4ccc52"
+  }
+}

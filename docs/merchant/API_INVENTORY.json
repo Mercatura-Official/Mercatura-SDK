@@ -1,0 +1,853 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "pinned_core": "1.0.4",
+  "public_import": "mercatura.merchant",
+  "entrypoints": [
+    {
+      "name": "CoreReceiptSource",
+      "module": "mercatura.merchant.payment_sources",
+      "signature": "(monitor: mercatura.exchange.deposits.DepositMonitor, merchant_store, merchant: str)",
+      "source": "sdk/python/src/mercatura/merchant/payment_sources.py",
+      "source_sha256": "7157f83805162b3ca5632b4c36e2d7a9f1388c656fc60dacad226507c1f495d4",
+      "methods": {
+        "acknowledge": "(self, db, event)",
+        "advance": "(self)",
+        "event_observation": "(self, event, snapshot)",
+        "event_proof": "(self, event)",
+        "events": "(self, after, proof, limit)",
+        "invoice_page": "(self, evidence, after, limit, snapshot, expected_script)",
+        "outpoint": "(self, point, snapshot)",
+        "snapshot": "(self)"
+      }
+    },
+    {
+      "name": "InboxNotification",
+      "module": "mercatura.merchant.webhooks",
+      "signature": "(sequence: int, event_id: str, body: bytes, duplicate: bool = False, acknowledged: bool = False) -> None",
+      "source": "sdk/python/src/mercatura/merchant/webhooks.py",
+      "source_sha256": "0f5de6d1d0e9a3d6ef56ed522099b89688a12e7328025004d586196fea3168c3",
+      "methods": {}
+    },
+    {
+      "name": "IndependentMerchantConsolidation",
+      "module": "mercatura.merchant.consolidation",
+      "signature": "(merchants: mercatura.merchant.storage.MerchantStore, merchant: str, planner: mercatura.wallet.group_consolidation.GroupConsolidationPlanner, *, allowed_destinations: tuple[mercatura.addresses.Address, ...], configuration_id: str = 'default', authorize=False)",
+      "source": "sdk/python/src/mercatura/merchant/consolidation.py",
+      "source_sha256": "a1ce738d524d082149c47bc8dfb664d2a48b252feebe55a77e5225d3a4c46326",
+      "methods": {
+        "preview": "(self, destination: mercatura.addresses.Address, *, rate: mercatura.amounts.FeeRate, limits: mercatura.amounts.FeeLimits, explicit_inputs: tuple[mercatura.blockchain.utxo.OutPoint, ...] | None = None) -> mercatura.wallet.group_consolidation.GroupConsolidationPreview"
+      }
+    },
+    {
+      "name": "IndependentMerchantIssuer",
+      "module": "mercatura.merchant.addresses",
+      "signature": "(manager: mercatura.wallet.addresses.AddressManager | mercatura.wallet.group_addresses.GroupAddressManager, *, group=None)",
+      "source": "sdk/python/src/mercatura/merchant/addresses.py",
+      "source_sha256": "9c238b1c717b78d525ca9f72c3f6549749187109937307185c6281ef99cc4303",
+      "methods": {
+        "check_binding": "(self)",
+        "issue": "(self, operation: str, scheme: str, *, authorize: bool = False)",
+        "recover": "(self, operation: str, scheme: str, *, authorize: bool = False)"
+      }
+    },
+    {
+      "name": "Invoice",
+      "module": "mercatura.merchant.invoices",
+      "signature": "(invoice_id: str, merchant_id: str, wallet_id: str, order_reference: str, address: mercatura.addresses.Address, amount: mercatura.amounts.Amount, created_at: int, expires_at: int, required_confirmations: int, state: mercatura.merchant.invoices.InvoiceState, revision: int) -> None",
+      "source": "sdk/python/src/mercatura/merchant/invoices.py",
+      "source_sha256": "0a170270d8c190849b10790904932537ef80cd07b3c082fbeef76421b762c3f3",
+      "methods": {
+        "expired_at": "(self, timestamp: int) -> bool",
+        "payment_request": "(self, *, label: str = '', message: str = '') -> mercatura.merchant.uri.PaymentURI"
+      }
+    },
+    {
+      "name": "InvoiceFunding",
+      "module": "mercatura.merchant.handling",
+      "signature": "(requested: mercatura.amounts.Amount, ever_observed_units: int, known_active_units: int, current_active_units: int | None, current_late_units: int | None, ever_late_units: int, current_settled_units: int | None, funding: str, timing: str, expired: bool, review_reasons: tuple[str, ...], source_current: bool) -> None",
+      "source": "sdk/python/src/mercatura/merchant/handling.py",
+      "source_sha256": "974eb9881e9e807f47ff09e898c9b383ce0a6878f56f200d280ea742b6b11ba6",
+      "methods": {
+        "to_dict": "(self)"
+      }
+    },
+    {
+      "name": "InvoiceHandlingPolicy",
+      "module": "mercatura.merchant.invoices",
+      "signature": "(late_payments: str = 'REVIEW', excess_payments: str = 'REVIEW', version: int = 1) -> None",
+      "source": "sdk/python/src/mercatura/merchant/invoices.py",
+      "source_sha256": "0a170270d8c190849b10790904932537ef80cd07b3c082fbeef76421b762c3f3",
+      "methods": {
+        "to_dict": "(self)"
+      }
+    },
+    {
+      "name": "InvoiceLifecycle",
+      "module": "mercatura.merchant.invoices",
+      "signature": "(store: mercatura.merchant.storage.MerchantStore, merchant: str)",
+      "source": "sdk/python/src/mercatura/merchant/invoices.py",
+      "source_sha256": "0a170270d8c190849b10790904932537ef80cd07b3c082fbeef76421b762c3f3",
+      "methods": {
+        "cancel": "(self, invoice: str, *, authorize: bool = False) -> mercatura.merchant.invoices.Invoice",
+        "expire": "(self, invoice: str, *, now: int | None = None, authorize: bool = False) -> mercatura.merchant.invoices.Invoice",
+        "get": "(self, invoice: str) -> mercatura.merchant.invoices.Invoice | None",
+        "page": "(self, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.invoices.Invoice, ...]"
+      }
+    },
+    {
+      "name": "InvoicePaymentHandling",
+      "module": "mercatura.merchant.handling",
+      "signature": "(settlement: mercatura.merchant.settlement.MerchantSettlementEngine)",
+      "source": "sdk/python/src/mercatura/merchant/handling.py",
+      "source_sha256": "974eb9881e9e807f47ff09e898c9b383ce0a6878f56f200d280ea742b6b11ba6",
+      "methods": {
+        "policy": "(self, invoice: str) -> mercatura.merchant.invoices.InvoiceHandlingPolicy",
+        "snapshot": "(self, invoice: str, *, now: int | None = None) -> mercatura.merchant.handling.InvoiceFunding",
+        "step": "(self, *, maximum_rows=128)"
+      }
+    },
+    {
+      "name": "InvoicePolicy",
+      "module": "mercatura.merchant.invoices",
+      "signature": "(lifetime_seconds: int = 1800, required_confirmations: int = 6) -> None",
+      "source": "sdk/python/src/mercatura/merchant/invoices.py",
+      "source_sha256": "0a170270d8c190849b10790904932537ef80cd07b3c082fbeef76421b762c3f3",
+      "methods": {}
+    },
+    {
+      "name": "InvoiceReader",
+      "module": "mercatura.merchant.invoices",
+      "signature": "(store: mercatura.merchant.storage.MerchantStore, merchant: str)",
+      "source": "sdk/python/src/mercatura/merchant/invoices.py",
+      "source_sha256": "0a170270d8c190849b10790904932537ef80cd07b3c082fbeef76421b762c3f3",
+      "methods": {
+        "get": "(self, invoice: str) -> mercatura.merchant.invoices.Invoice | None",
+        "page": "(self, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.invoices.Invoice, ...]"
+      }
+    },
+    {
+      "name": "InvoiceService",
+      "module": "mercatura.merchant.invoices",
+      "signature": "(allocator: mercatura.merchant.addresses.MerchantAddressAllocator, provider: mercatura.wallet.provider.BlockchainProvider, *, policy: mercatura.merchant.invoices.InvoicePolicy | None = None)",
+      "source": "sdk/python/src/mercatura/merchant/invoices.py",
+      "source_sha256": "0a170270d8c190849b10790904932537ef80cd07b3c082fbeef76421b762c3f3",
+      "methods": {
+        "cancel": "(self, invoice: str, *, authorize: bool = False) -> mercatura.merchant.invoices.Invoice",
+        "create": "(self, invoice: str, order_reference: str, amount: mercatura.amounts.Amount, *, scheme: str = 'STANDARD_PQ', created_at: int | None = None, lifetime_seconds: int | None = None, required_confirmations: int | None = None, handling_policy: 'InvoiceHandlingPolicy|None' = None, authorize: bool = False) -> mercatura.merchant.invoices.Invoice",
+        "expire": "(self, invoice: str, *, now: int | None = None, authorize: bool = False) -> mercatura.merchant.invoices.Invoice",
+        "get": "(self, invoice: str) -> mercatura.merchant.invoices.Invoice | None",
+        "page": "(self, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.invoices.Invoice, ...]"
+      }
+    },
+    {
+      "name": "InvoiceState",
+      "module": "mercatura.merchant.invoices",
+      "signature": "(value, names=None, *, module=None, qualname=None, type=None, start=1)",
+      "source": "sdk/python/src/mercatura/merchant/invoices.py",
+      "source_sha256": "0a170270d8c190849b10790904932537ef80cd07b3c082fbeef76421b762c3f3",
+      "values": [
+        "CREATED",
+        "AWAITING_PAYMENT",
+        "PAYMENT_DETECTED",
+        "PARTIALLY_PAID",
+        "CONFIRMING",
+        "PAID",
+        "COMPLETED",
+        "EXPIRED",
+        "CANCELLED",
+        "REORGANIZED",
+        "RECONCILIATION_REQUIRED"
+      ],
+      "methods": {}
+    },
+    {
+      "name": "MerchantAccessAdmin",
+      "module": "mercatura.merchant.api",
+      "signature": "(processor: mercatura.merchant.processor.MerchantProcessor)",
+      "source": "sdk/python/src/mercatura/merchant/api.py",
+      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "methods": {
+        "grant": "(self, merchant: str, actor: str, grant: str, permissions: tuple[mercatura.merchant.api.MerchantPermission, ...], *, authorize=False)",
+        "revoke": "(self, merchant: str, actor: str, grant: str, *, authorize=False)"
+      }
+    },
+    {
+      "name": "MerchantAddressAllocator",
+      "module": "mercatura.merchant.addresses",
+      "signature": "(store: mercatura.merchant.storage.MerchantStore, merchant: str, issuer: mercatura.merchant.addresses.IndependentMerchantIssuer | mercatura.merchant.addresses.RPCMerchantIssuer | mercatura.merchant.addresses.WatchOnlyMerchantIssuer)",
+      "source": "sdk/python/src/mercatura/merchant/addresses.py",
+      "source_sha256": "9c238b1c717b78d525ca9f72c3f6549749187109937307185c6281ef99cc4303",
+      "methods": {
+        "allocate": "(self, invoice: str, order_reference: str, *, scheme: str = 'STANDARD_PQ', details: dict | None = None, authorize: bool = False)",
+        "reconcile": "(self, invoice: str, *, authorize: bool = False)"
+      }
+    },
+    {
+      "name": "MerchantAllocation",
+      "module": "mercatura.merchant.storage",
+      "signature": "(merchant_id: str, invoice_id: str, order_reference: str, wallet_id: str, operation_id: str, state: str, reserved_at: int, address: mercatura.addresses.Address | None, request: object) -> None",
+      "source": "sdk/python/src/mercatura/merchant/storage.py",
+      "source_sha256": "cd209967e3a405b9156456e1c03ab97ead8a8b203e66f9e22387d4c0fea776c3",
+      "methods": {}
+    },
+    {
+      "name": "MerchantClient",
+      "module": "mercatura.merchant.api",
+      "signature": "(scope: mercatura.merchant.processor.MerchantScope, actor: str, grant: str) -> None",
+      "source": "sdk/python/src/mercatura/merchant/api.py",
+      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "methods": {
+        "events": "(self, event_store)",
+        "finance": "(self, service)",
+        "invoice": "(self, invoice: str) -> mercatura.merchant.invoices.Invoice | None",
+        "invoices": "(self, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.invoices.Invoice, ...]",
+        "issuer": "(self, service: mercatura.merchant.invoices.InvoiceService)",
+        "lifecycle": "(self, invoice: str, *, cancel: bool = False, now: int | None = None, authorize=False)",
+        "monitor": "(self, source)",
+        "payment_totals": "(self, invoice: str)",
+        "require": "(self, permission: mercatura.merchant.api.MerchantPermission, *, active=False)"
+      }
+    },
+    {
+      "name": "MerchantColdTreasury",
+      "module": "mercatura.merchant.treasury",
+      "signature": "(merchants: mercatura.merchant.storage.MerchantStore, merchant: str, engine: mercatura.exchange.treasury.TreasuryService)",
+      "source": "sdk/python/src/mercatura/merchant/treasury.py",
+      "source_sha256": "7390be65707672f992104dcd0fc3b7f5580d8240fc7e1fa5e58d3b56e86a6cdc",
+      "methods": {
+        "authorize_transfer": "(self, local_id: str, *, custody_id: str, destination: mercatura.addresses.Address, amount: mercatura.amounts.Amount, fee_limits: mercatura.amounts.FeeLimits, approval_evidence=None, authorize=False)",
+        "broadcast": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "broadcast_replenishment": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "cancel": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "claim": "(self, local_id: str) -> mercatura.exchange.models.OperationClaim",
+        "claim_replenishment": "(self, local_id: str)",
+        "construct": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim)",
+        "custody_identity": "(self, local_id: str) -> str",
+        "fund": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, rate: mercatura.amounts.FeeRate, authorize=False)",
+        "get": "(self, local_id: str) -> mercatura.merchant.treasury.MerchantFinancialOperation",
+        "import_replenishment": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, artifact, *, authorize=False)",
+        "operation_identity": "(self, local_id: str) -> str",
+        "reconcile": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim)",
+        "recover_replenishment": "(self, local_id: str, *, authorize=False)",
+        "recover_submission": "(self, local_id: str, *, authorize=False)",
+        "register_custody": "(self, local_id: str, manifest: mercatura.exchange.treasury.OfflineCustodyManifest, *, authorize=False)",
+        "request_replenishment": "(self, local_id: str, *, custody_id: str, amount: mercatura.amounts.Amount, fee_limits: mercatura.amounts.FeeLimits, approval_evidence=None, authorize=False)",
+        "reserve": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim)",
+        "settlement_preview": "(self, settlement: mercatura.merchant.settlement.MerchantSettlementEngine, invoice_id: str) -> mercatura.merchant.settlement.MerchantSettlement",
+        "sign": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "validate": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim)"
+      }
+    },
+    {
+      "name": "MerchantConsolidation",
+      "module": "mercatura.merchant.consolidation",
+      "signature": "(merchants: mercatura.merchant.storage.MerchantStore, merchant: str, engine: mercatura.exchange.consolidation.ConsolidationService, *, configuration_id: str = 'default', authorize=False)",
+      "source": "sdk/python/src/mercatura/merchant/consolidation.py",
+      "source_sha256": "a1ce738d524d082149c47bc8dfb664d2a48b252feebe55a77e5225d3a4c46326",
+      "methods": {
+        "authorize": "(self, local_id: str, *, preview: mercatura.merchant.consolidation.MerchantConsolidationPreview, fee_limits: mercatura.amounts.FeeLimits, approval_evidence=None, authorize=False)",
+        "broadcast": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "cancel": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "claim": "(self, local_id: str) -> mercatura.exchange.models.OperationClaim",
+        "construct": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim)",
+        "fund": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, rate: mercatura.amounts.FeeRate, authorize=False)",
+        "get": "(self, local_id: str) -> mercatura.merchant.treasury.MerchantFinancialOperation",
+        "operation_identity": "(self, local_id: str) -> str",
+        "preview": "(self, *, rate: mercatura.amounts.FeeRate, fee_limits: mercatura.amounts.FeeLimits) -> mercatura.merchant.consolidation.MerchantConsolidationPreview | None",
+        "reconcile": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim)",
+        "recover_submission": "(self, local_id: str, *, authorize=False)",
+        "reserve": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim)",
+        "settlement_preview": "(self, settlement: mercatura.merchant.settlement.MerchantSettlementEngine, invoice_id: str) -> mercatura.merchant.settlement.MerchantSettlement",
+        "sign": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "validate": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim)"
+      }
+    },
+    {
+      "name": "MerchantConsolidationPreview",
+      "module": "mercatura.merchant.consolidation",
+      "signature": "(merchant_id: str, wallet_id: str, target_wallet_id: str, plan: mercatura.exchange.consolidation.ConsolidationPreview, comparison: object) -> None",
+      "source": "sdk/python/src/mercatura/merchant/consolidation.py",
+      "source_sha256": "a1ce738d524d082149c47bc8dfb664d2a48b252feebe55a77e5225d3a4c46326",
+      "methods": {}
+    },
+    {
+      "name": "MerchantEvent",
+      "module": "mercatura.merchant.events",
+      "signature": "(sequence: str, event_id: str, event_type: str, body: bytes, replay: bool = False) -> None",
+      "source": "sdk/python/src/mercatura/merchant/events.py",
+      "source_sha256": "db075085cc819667f58118ff2744262a058f3e599b07ada05bc6172f7522ac30",
+      "methods": {}
+    },
+    {
+      "name": "MerchantEventStream",
+      "module": "mercatura.merchant.events",
+      "signature": "(store: mercatura.merchant.storage.MerchantStore, merchant: str, event_store: mercatura.events.store.SQLiteEventStore)",
+      "source": "sdk/python/src/mercatura/merchant/events.py",
+      "source_sha256": "db075085cc819667f58118ff2744262a058f3e599b07ada05bc6172f7522ac30",
+      "methods": {
+        "acknowledge": "(self, consumer: str, sequence: str)",
+        "close_subscription": "(self, consumer: str)",
+        "dispatch_callbacks": "(self, consumer: str, callback, *, maximum_events=32)",
+        "get": "(self, invoice: str) -> mercatura.merchant.invoices.Invoice | None",
+        "identity": "(store: mercatura.merchant.storage.MerchantStore, merchant: str)",
+        "page": "(self, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.invoices.Invoice, ...]",
+        "publish": "(self, *, maximum_rows=128)",
+        "read": "(self, consumer: str, *, limit=32) -> tuple[mercatura.merchant.events.MerchantEvent, ...]",
+        "subscribe": "(self, consumer: str)"
+      }
+    },
+    {
+      "name": "MerchantEventsAPI",
+      "module": "mercatura.merchant.api",
+      "signature": "(client: mercatura.merchant.api.MerchantClient, stream: mercatura.merchant.events.MerchantEventStream) -> None",
+      "source": "sdk/python/src/mercatura/merchant/api.py",
+      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "methods": {
+        "acknowledge": "(self, consumer: str, sequence: str)",
+        "close_subscription": "(self, consumer: str)",
+        "publish": "(self, *, maximum_rows: int = 128)",
+        "read": "(self, consumer: str, *, limit: int = 32)",
+        "subscribe": "(self, consumer: str)"
+      }
+    },
+    {
+      "name": "MerchantFinanceAPI",
+      "module": "mercatura.merchant.api",
+      "signature": "(client: mercatura.merchant.api.MerchantClient, service: mercatura.merchant.refunds.RefundService | mercatura.merchant.treasury.MerchantPayouts | mercatura.merchant.treasury.MerchantColdTreasury | mercatura.merchant.consolidation.MerchantConsolidation | mercatura.merchant.consolidation.IndependentMerchantConsolidation)",
+      "source": "sdk/python/src/mercatura/merchant/api.py",
+      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "methods": {
+        "authorize_batch": "(self, local_id: str, payout_ids: tuple[str, ...], **kwargs)",
+        "authorize_consolidation": "(self, local_id: str, **kwargs)",
+        "authorize_payout": "(self, local_id: str, **kwargs)",
+        "authorize_refund": "(self, refund: str, invoice: str, **kwargs)",
+        "authorize_transfer": "(self, local_id: str, **kwargs)",
+        "balance": "(self, *args, **kwargs)",
+        "broadcast": "(self, local_id: str, claim, *, authorize=False)",
+        "broadcast_replenishment": "(self, local_id: str, claim, *, authorize=False)",
+        "cancel": "(self, local_id: str, claim, *, authorize=False)",
+        "claim": "(self, local_id: str)",
+        "claim_replenishment": "(self, local_id: str)",
+        "construct": "(self, local_id: str, claim)",
+        "enqueue": "(self, local_id: str, *, urgent=False, authorize=False)",
+        "fund": "(self, local_id: str, claim, **kwargs)",
+        "get": "(self, local_id: str)",
+        "import_replenishment": "(self, local_id: str, claim, artifact, *, authorize=False)",
+        "preview": "(self, *args, **kwargs)",
+        "preview_schedule": "(self, **kwargs)",
+        "reconcile": "(self, local_id: str, claim)",
+        "recover_replenishment": "(self, local_id: str, *, authorize=False)",
+        "recover_submission": "(self, local_id: str, *, authorize=False)",
+        "request_replenishment": "(self, local_id: str, **kwargs)",
+        "reserve": "(self, local_id: str, claim)",
+        "sign": "(self, local_id: str, claim, *, authorize=False)",
+        "validate": "(self, local_id: str, claim)"
+      }
+    },
+    {
+      "name": "MerchantFinancialOperation",
+      "module": "mercatura.merchant.treasury",
+      "signature": "(merchant_id: str, local_id: str, operation_id: str, kind: str, state: str, terms: object, txid: str | None = None, fee: mercatura.amounts.Amount | None = None) -> None",
+      "source": "sdk/python/src/mercatura/merchant/treasury.py",
+      "source_sha256": "7390be65707672f992104dcd0fc3b7f5580d8240fc7e1fa5e58d3b56e86a6cdc",
+      "methods": {}
+    },
+    {
+      "name": "MerchantInvoiceAPI",
+      "module": "mercatura.merchant.api",
+      "signature": "(client: mercatura.merchant.api.MerchantClient, service: mercatura.merchant.invoices.InvoiceService) -> None",
+      "source": "sdk/python/src/mercatura/merchant/api.py",
+      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "methods": {
+        "create": "(self, invoice: str, order_reference: str, amount: mercatura.amounts.Amount, **kwargs) -> mercatura.merchant.invoices.Invoice"
+      }
+    },
+    {
+      "name": "MerchantMonitorAPI",
+      "module": "mercatura.merchant.api",
+      "signature": "(client: mercatura.merchant.api.MerchantClient, engine: mercatura.merchant.settlement.MerchantSettlementEngine) -> None",
+      "source": "sdk/python/src/mercatura/merchant/api.py",
+      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "methods": {
+        "settlement": "(self, invoice: str)",
+        "step": "(self, *, maximum_rows: int = 128)"
+      }
+    },
+    {
+      "name": "MerchantPaymentMonitor",
+      "module": "mercatura.merchant.payments",
+      "signature": "(store: mercatura.merchant.storage.MerchantStore, merchant: str, source: mercatura.merchant.payment_sources.NativeReceiptSource | mercatura.merchant.payment_sources.CoreReceiptSource)",
+      "source": "sdk/python/src/mercatura/merchant/payments.py",
+      "source_sha256": "b9b80b8938318628d633e40e06a6446638f9e9214abaa2ab886f8f6e51cd783d",
+      "methods": {
+        "get": "(self, invoice: str) -> mercatura.merchant.invoices.Invoice | None",
+        "page": "(self, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.invoices.Invoice, ...]",
+        "payments": "(self, invoice: str, *, after: int = 0, limit: int = 128) -> tuple",
+        "step": "(self, *, maximum_rows: int = 128)",
+        "totals": "(self, invoice: str) -> mercatura.merchant.payments.PaymentTotals"
+      }
+    },
+    {
+      "name": "MerchantPayouts",
+      "module": "mercatura.merchant.treasury",
+      "signature": "(merchants: mercatura.merchant.storage.MerchantStore, merchant: str, engine: mercatura.exchange.batches.BatchWithdrawalService, *, allowed_destinations: tuple[mercatura.addresses.Address, ...], liquidity_policy: mercatura.exchange.treasury.LiquidityPolicy, configuration_id: str = 'default', authorize=False)",
+      "source": "sdk/python/src/mercatura/merchant/treasury.py",
+      "source_sha256": "7390be65707672f992104dcd0fc3b7f5580d8240fc7e1fa5e58d3b56e86a6cdc",
+      "methods": {
+        "authorize_batch": "(self, local_id: str, payout_ids: tuple[str, ...], *, fee_limits: mercatura.amounts.FeeLimits, approval_evidence=None, authorize=False)",
+        "authorize_payout": "(self, local_id: str, *, destination: mercatura.addresses.Address, amount: mercatura.amounts.Amount, fee_limits: mercatura.amounts.FeeLimits, approval_evidence=None, authorize=False)",
+        "balance": "(self)",
+        "broadcast": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "cancel": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "claim": "(self, local_id: str) -> mercatura.exchange.models.OperationClaim",
+        "construct": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim)",
+        "enqueue": "(self, local_id: str, *, urgent=False, authorize=False)",
+        "fund": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, rate: mercatura.amounts.FeeRate, authorize=False)",
+        "get": "(self, local_id: str) -> mercatura.merchant.treasury.MerchantFinancialOperation",
+        "operation_identity": "(self, local_id: str) -> str",
+        "preview": "(self, *, destination: mercatura.addresses.Address, amount: mercatura.amounts.Amount, fee_limits: mercatura.amounts.FeeLimits) -> mercatura.merchant.treasury.PayoutPreview",
+        "preview_schedule": "(self, *, now: int | None = None, maximum_size: int | None = None)",
+        "reconcile": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim)",
+        "recover_submission": "(self, local_id: str, *, authorize=False)",
+        "reserve": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim)",
+        "settlement_preview": "(self, settlement: mercatura.merchant.settlement.MerchantSettlementEngine, invoice_id: str) -> mercatura.merchant.settlement.MerchantSettlement",
+        "sign": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "validate": "(self, local_id: str, claim: mercatura.exchange.models.OperationClaim)"
+      }
+    },
+    {
+      "name": "MerchantPermission",
+      "module": "mercatura.merchant.api",
+      "signature": "(value, names=None, *, module=None, qualname=None, type=None, start=1)",
+      "source": "sdk/python/src/mercatura/merchant/api.py",
+      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "values": [
+        "READ",
+        "ISSUE",
+        "MUTATE_INVOICE",
+        "MONITOR",
+        "EVENTS",
+        "NOTIFY",
+        "AUTHORIZE_REFUND",
+        "AUTHORIZE_TREASURY",
+        "AUTHORIZE_CONSOLIDATION",
+        "PREPARE",
+        "FUND",
+        "SIGN",
+        "SUBMIT",
+        "RECONCILE"
+      ],
+      "methods": {}
+    },
+    {
+      "name": "MerchantProcessor",
+      "module": "mercatura.merchant.processor",
+      "signature": "(merchants: mercatura.merchant.storage.MerchantStore, deployment_id: str)",
+      "source": "sdk/python/src/mercatura/merchant/processor.py",
+      "source_sha256": "3fea228830ce250362f2c38f11e7d6774e7c19bed2ac8346cce3e3643742f146",
+      "methods": {
+        "assign_wallet": "(self, merchant: str, wallet: str, roles: tuple[str, ...], *, authorize=False)",
+        "configure": "(self, merchant: str, policy: mercatura.merchant.processor.ProcessorPolicy, *, authorize=False)",
+        "scope": "(self, merchant: str)"
+      }
+    },
+    {
+      "name": "MerchantScope",
+      "module": "mercatura.merchant.processor",
+      "signature": "(merchants: mercatura.merchant.storage.MerchantStore, deployment: str, merchant: str)",
+      "source": "sdk/python/src/mercatura/merchant/processor.py",
+      "source_sha256": "3fea228830ce250362f2c38f11e7d6774e7c19bed2ac8346cce3e3643742f146",
+      "methods": {
+        "events": "(self, event_store)",
+        "invoices": "(self)",
+        "monitor": "(self, source: mercatura.merchant.payment_sources.NativeReceiptSource | mercatura.merchant.payment_sources.CoreReceiptSource) -> mercatura.merchant.payments.MerchantPaymentMonitor",
+        "payments": "(self)",
+        "require_wallet_role": "(self, wallet: str, role: str, *, active=False)",
+        "settlement": "(self, source: mercatura.merchant.payment_sources.NativeReceiptSource | mercatura.merchant.payment_sources.CoreReceiptSource)",
+        "wallet_roles": "(self, wallet: str) -> tuple[str, ...]"
+      }
+    },
+    {
+      "name": "MerchantSettlement",
+      "module": "mercatura.merchant.settlement",
+      "signature": "(known_eligible_units: int, current_eligible_units: int | None, required_confirmations: int, current: bool, recorded_tip: str | None) -> None",
+      "source": "sdk/python/src/mercatura/merchant/settlement.py",
+      "source_sha256": "9ce9410e6563cb26eabfc5b82d506f2f1ec49774f2d603cf614dcbc3e528dc88",
+      "methods": {
+        "to_dict": "(self)"
+      }
+    },
+    {
+      "name": "MerchantSettlementEngine",
+      "module": "mercatura.merchant.settlement",
+      "signature": "(monitor: mercatura.merchant.payments.MerchantPaymentMonitor)",
+      "source": "sdk/python/src/mercatura/merchant/settlement.py",
+      "source_sha256": "9ce9410e6563cb26eabfc5b82d506f2f1ec49774f2d603cf614dcbc3e528dc88",
+      "methods": {
+        "settlement": "(self, invoice: str) -> mercatura.merchant.settlement.MerchantSettlement",
+        "step": "(self, *, maximum_rows=128)",
+        "totals": "(self, invoice: str)"
+      }
+    },
+    {
+      "name": "MerchantStore",
+      "module": "mercatura.merchant.storage",
+      "signature": "(store: mercatura.exchange.store.SQLiteExchangeStore, identity: mercatura.exchange.models.ExchangeIdentity)",
+      "source": "sdk/python/src/mercatura/merchant/storage.py",
+      "source_sha256": "cd209967e3a405b9156456e1c03ab97ead8a8b203e66f9e22387d4c0fea776c3",
+      "methods": {
+        "allocation": "(self, merchant: str, invoice: str) -> mercatura.merchant.storage.MerchantAllocation | None",
+        "allocations": "(self, merchant: str, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.storage.MerchantAllocation, ...]",
+        "bind_wallet": "(self, merchant: str, binding: mercatura.merchant.storage.MerchantWalletBinding, *, authorize: bool = False)",
+        "complete_allocation": "(self, merchant: str, invoice: str, token: str, address: mercatura.addresses.Address, *, evidence: dict)",
+        "register": "(self, merchant: str, *, details: dict | None = None, authorize: bool = False)",
+        "reserve_allocation": "(self, merchant: str, invoice: str, order_reference: str, wallet: str, *, scheme: str = 'STANDARD_PQ', details: dict | None = None, authorize: bool = False)",
+        "retire": "(self, merchant: str, *, authorize: bool = False)",
+        "wallet": "(self, merchant: str, wallet: str)"
+      }
+    },
+    {
+      "name": "MerchantWalletBinding",
+      "module": "mercatura.merchant.storage",
+      "signature": "(wallet_id: str, network: mercatura.network.NetworkParameters, mode: str, source_identity: str, capabilities: tuple[str, ...] = ('monitor',)) -> None",
+      "source": "sdk/python/src/mercatura/merchant/storage.py",
+      "source_sha256": "cd209967e3a405b9156456e1c03ab97ead8a8b203e66f9e22387d4c0fea776c3",
+      "methods": {
+        "to_dict": "(self)"
+      }
+    },
+    {
+      "name": "NativeReceiptSource",
+      "module": "mercatura.merchant.payment_sources",
+      "signature": "(synchronizer: mercatura.wallet.sync.WalletSynchronizer)",
+      "source": "sdk/python/src/mercatura/merchant/payment_sources.py",
+      "source_sha256": "7157f83805162b3ca5632b4c36e2d7a9f1388c656fc60dacad226507c1f495d4",
+      "methods": {
+        "acknowledge": "(self, db, event)",
+        "advance": "(self)",
+        "event_observation": "(self, event, snapshot)",
+        "event_proof": "(self, event)",
+        "events": "(self, after: int, proof: str | None, limit: int)",
+        "invoice_page": "(self, evidence, after, limit, snapshot, expected_script)",
+        "outpoint": "(self, point: mercatura.blockchain.utxo.OutPoint, snapshot: mercatura.merchant.payment_sources.ReceiptSourceSnapshot)",
+        "snapshot": "(self) -> mercatura.merchant.payment_sources.ReceiptSourceSnapshot"
+      }
+    },
+    {
+      "name": "NotificationSecrets",
+      "module": "mercatura.merchant.webhooks",
+      "signature": "(values: dict[str, mercatura.merchant.webhook_auth.WebhookSecret])",
+      "source": "sdk/python/src/mercatura/merchant/webhooks.py",
+      "source_sha256": "0f5de6d1d0e9a3d6ef56ed522099b89688a12e7328025004d586196fea3168c3",
+      "methods": {
+        "get": "(self, reference: str) -> mercatura.merchant.webhook_auth.WebhookSecret"
+      }
+    },
+    {
+      "name": "PaymentReader",
+      "module": "mercatura.merchant.payments",
+      "signature": "(store: mercatura.merchant.storage.MerchantStore, merchant: str)",
+      "source": "sdk/python/src/mercatura/merchant/payments.py",
+      "source_sha256": "b9b80b8938318628d633e40e06a6446638f9e9214abaa2ab886f8f6e51cd783d",
+      "methods": {
+        "get": "(self, invoice: str) -> mercatura.merchant.invoices.Invoice | None",
+        "page": "(self, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.invoices.Invoice, ...]",
+        "payments": "(self, invoice: str, *, after: int = 0, limit: int = 128) -> tuple",
+        "totals": "(self, invoice: str) -> mercatura.merchant.payments.PaymentTotals"
+      }
+    },
+    {
+      "name": "PaymentTotals",
+      "module": "mercatura.merchant.payments",
+      "signature": "(requested: mercatura.amounts.Amount, known_observed: int, sdk_accounted: int, known_confirmed: int, current_confirmed: int | None, settled: int | None, refunded: int | None, unknown_receipts: int, source_current: bool, recorded_tip: str | None) -> None",
+      "source": "sdk/python/src/mercatura/merchant/payments.py",
+      "source_sha256": "b9b80b8938318628d633e40e06a6446638f9e9214abaa2ab886f8f6e51cd783d",
+      "methods": {
+        "to_dict": "(self)"
+      }
+    },
+    {
+      "name": "PaymentURI",
+      "module": "mercatura.merchant.uri",
+      "signature": "(destination: mercatura.addresses.Address, amount: mercatura.amounts.Amount | None = None, label: str = '', message: str = '', required: tuple[str, ...] = ()) -> None",
+      "source": "sdk/python/src/mercatura/merchant/uri.py",
+      "source_sha256": "68437b3bca140367e57b6e1a75e6d1b6ff004da269d4293de08ade812f191605",
+      "methods": {
+        "qr_payload": "(self) -> mercatura.merchant.uri.QRPayload"
+      }
+    },
+    {
+      "name": "PayoutPreview",
+      "module": "mercatura.merchant.treasury",
+      "signature": "(destination: mercatura.addresses.Address, amount: mercatura.amounts.Amount, maximum_fee: mercatura.amounts.Amount, available: mercatura.amounts.Amount, minimum_retained: mercatura.amounts.Amount) -> None",
+      "source": "sdk/python/src/mercatura/merchant/treasury.py",
+      "source_sha256": "7390be65707672f992104dcd0fc3b7f5580d8240fc7e1fa5e58d3b56e86a6cdc",
+      "methods": {}
+    },
+    {
+      "name": "PinnedWebhookHTTPS",
+      "module": "mercatura.merchant.webhook_transport",
+      "signature": "(endpoint: mercatura.merchant.webhook_transport.WebhookEndpoint, *, tls_context=None)",
+      "source": "sdk/python/src/mercatura/merchant/webhook_transport.py",
+      "source_sha256": "a03cb4dd7675d554b5ea21a3d438a51d1839e0e4c49fb5bf5e1a02a7ae755fb6",
+      "methods": {
+        "post": "(self, headers: dict, body: bytes, policy: mercatura.merchant.webhook_auth.WebhookRetryPolicy) -> mercatura.merchant.webhook_transport.WebhookHTTPResult"
+      }
+    },
+    {
+      "name": "ProcessorMode",
+      "module": "mercatura.merchant.processor",
+      "signature": "(value, names=None, *, module=None, qualname=None, type=None, start=1)",
+      "source": "sdk/python/src/mercatura/merchant/processor.py",
+      "source_sha256": "3fea228830ce250362f2c38f11e7d6774e7c19bed2ac8346cce3e3643742f146",
+      "values": [
+        "SINGLE_MERCHANT",
+        "NONCUSTODIAL_PROCESSOR",
+        "AUTHORIZED_CUSTODIAL_PROCESSOR",
+        "WATCH_ONLY_GATEWAY"
+      ],
+      "methods": {}
+    },
+    {
+      "name": "ProcessorPolicy",
+      "module": "mercatura.merchant.processor",
+      "signature": "(mode: mercatura.merchant.processor.ProcessorMode, spending_policy_id: str | None = None, custody_authorization_id: str | None = None) -> None",
+      "source": "sdk/python/src/mercatura/merchant/processor.py",
+      "source_sha256": "3fea228830ce250362f2c38f11e7d6774e7c19bed2ac8346cce3e3643742f146",
+      "methods": {
+        "to_dict": "(self)"
+      }
+    },
+    {
+      "name": "QRPayload",
+      "module": "mercatura.merchant.uri",
+      "signature": "(data: bytes) -> None",
+      "source": "sdk/python/src/mercatura/merchant/uri.py",
+      "source_sha256": "68437b3bca140367e57b6e1a75e6d1b6ff004da269d4293de08ade812f191605",
+      "methods": {
+        "render": "(self, renderer: mercatura.merchant.uri.QRRenderer) -> object"
+      }
+    },
+    {
+      "name": "QRRenderer",
+      "module": "mercatura.merchant.uri",
+      "signature": "(*args, **kwargs)",
+      "source": "sdk/python/src/mercatura/merchant/uri.py",
+      "source_sha256": "68437b3bca140367e57b6e1a75e6d1b6ff004da269d4293de08ade812f191605",
+      "methods": {
+        "render": "(self, payload: bytes, *, error_correction: str, mode: str) -> object"
+      }
+    },
+    {
+      "name": "RPCMerchantIssuer",
+      "module": "mercatura.merchant.addresses",
+      "signature": "(allocator: mercatura.exchange.addresses.AddressAllocator, alias: str, backup_path: pathlib.Path)",
+      "source": "sdk/python/src/mercatura/merchant/addresses.py",
+      "source_sha256": "9c238b1c717b78d525ca9f72c3f6549749187109937307185c6281ef99cc4303",
+      "methods": {
+        "check_binding": "(self)",
+        "issue": "(self, operation: str, scheme: str, *, authorize: bool = False)",
+        "recover": "(self, operation: str, scheme: str, *, authorize: bool = False)"
+      }
+    },
+    {
+      "name": "ReceiptObservation",
+      "module": "mercatura.merchant.payment_sources",
+      "signature": "(outpoint: mercatura.blockchain.utxo.OutPoint, amount: mercatura.amounts.Amount, script: bytes, coinbase: bool, status: str, height: int | None, block_hash: str | None, confirmations: int | None, active_chain: bool | None, tip: str, issuance_operation: str | None = None) -> None",
+      "source": "sdk/python/src/mercatura/merchant/payment_sources.py",
+      "source_sha256": "7157f83805162b3ca5632b4c36e2d7a9f1388c656fc60dacad226507c1f495d4",
+      "methods": {
+        "observation": "(self)"
+      }
+    },
+    {
+      "name": "Refund",
+      "module": "mercatura.merchant.refunds",
+      "signature": "(refund_id: str, invoice_id: str, operation_id: str, state: str, terms: object, txid: str | None, submitted: bool) -> None",
+      "source": "sdk/python/src/mercatura/merchant/refunds.py",
+      "source_sha256": "7c81f80fc4f8d8b07f25e84ae1474e9b137bb2aa6c817d0170290ae2dc07a0ea",
+      "methods": {}
+    },
+    {
+      "name": "RefundBalance",
+      "module": "mercatura.merchant.refunds",
+      "signature": "(eligible_units: int | None, reserved_units: int, submitted_units: int, available_units: int | None, reconciliation_required: bool) -> None",
+      "source": "sdk/python/src/mercatura/merchant/refunds.py",
+      "source_sha256": "7c81f80fc4f8d8b07f25e84ae1474e9b137bb2aa6c817d0170290ae2dc07a0ea",
+      "methods": {}
+    },
+    {
+      "name": "RefundPreview",
+      "module": "mercatura.merchant.refunds",
+      "signature": "(invoice_id: str, destination: mercatura.addresses.Address, amount: mercatura.amounts.Amount, balance: mercatura.merchant.refunds.RefundBalance, fee: mercatura.amounts.FeeQuote, observed_tip: str, financial_authorization: bool = False, reservation_created: bool = False) -> None",
+      "source": "sdk/python/src/mercatura/merchant/refunds.py",
+      "source_sha256": "7c81f80fc4f8d8b07f25e84ae1474e9b137bb2aa6c817d0170290ae2dc07a0ea",
+      "methods": {}
+    },
+    {
+      "name": "RefundService",
+      "module": "mercatura.merchant.refunds",
+      "signature": "(settlement: mercatura.merchant.settlement.MerchantSettlementEngine, engine: mercatura.exchange.withdrawals.WithdrawalService, finance_wallet: str)",
+      "source": "sdk/python/src/mercatura/merchant/refunds.py",
+      "source_sha256": "7c81f80fc4f8d8b07f25e84ae1474e9b137bb2aa6c817d0170290ae2dc07a0ea",
+      "methods": {
+        "authorize": "(self, refund: str, invoice: str, *, destination: mercatura.addresses.Address, amount: mercatura.amounts.Amount, fee_limits: mercatura.amounts.FeeLimits, approval_evidence=None, authorize: bool = False) -> mercatura.merchant.refunds.Refund",
+        "balance": "(self, invoice: str) -> mercatura.merchant.refunds.RefundBalance",
+        "broadcast": "(self, refund: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "cancel": "(self, refund: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "claim": "(self, refund: str) -> mercatura.exchange.models.OperationClaim",
+        "construct": "(self, refund: str, claim: mercatura.exchange.models.OperationClaim)",
+        "fund": "(self, refund: str, claim: mercatura.exchange.models.OperationClaim, *, rate: mercatura.amounts.FeeRate, authorize=False)",
+        "get": "(self, invoice: str) -> mercatura.merchant.invoices.Invoice | None",
+        "get_refund": "(self, refund: str) -> mercatura.merchant.refunds.Refund",
+        "page": "(self, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.invoices.Invoice, ...]",
+        "preview": "(self, invoice: str, *, destination: mercatura.addresses.Address, amount: mercatura.amounts.Amount, fee_limits: mercatura.amounts.FeeLimits, rate: mercatura.amounts.FeeRate) -> mercatura.merchant.refunds.RefundPreview",
+        "reconcile": "(self, refund: str, claim: mercatura.exchange.models.OperationClaim)",
+        "recover_submission": "(self, refund: str, *, authorize=False) -> mercatura.exchange.models.OperationClaim",
+        "refunds": "(self, invoice: str, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.refunds.Refund, ...]",
+        "reserve": "(self, refund: str, claim: mercatura.exchange.models.OperationClaim)",
+        "sign": "(self, refund: str, claim: mercatura.exchange.models.OperationClaim, *, authorize=False)",
+        "totals": "(self, invoice: str)",
+        "validate": "(self, refund: str, claim: mercatura.exchange.models.OperationClaim)"
+      }
+    },
+    {
+      "name": "VerifiedWebhook",
+      "module": "mercatura.merchant.webhook_auth",
+      "signature": "(event_id: str, timestamp: int, body: bytes) -> None",
+      "source": "sdk/python/src/mercatura/merchant/webhook_auth.py",
+      "source_sha256": "aabd71643ac7b5a6f7b5a312e98c5875a31f73c8ce5f847ad226564e1d1d436a",
+      "methods": {}
+    },
+    {
+      "name": "WatchOnlyMerchantIssuer",
+      "module": "mercatura.merchant.addresses",
+      "signature": "(owner: mercatura.merchant.addresses.IndependentMerchantIssuer | mercatura.merchant.addresses.RPCMerchantIssuer, public_manager: mercatura.wallet.addresses.AddressManager | mercatura.wallet.group_addresses.GroupAddressManager, *, group=None)",
+      "source": "sdk/python/src/mercatura/merchant/addresses.py",
+      "source_sha256": "9c238b1c717b78d525ca9f72c3f6549749187109937307185c6281ef99cc4303",
+      "methods": {
+        "check_binding": "(self)",
+        "issue": "(self, operation: str, scheme: str, *, authorize: bool = False)",
+        "recover": "(self, operation: str, scheme: str, *, authorize: bool = False)"
+      }
+    },
+    {
+      "name": "WebhookDeliveryOutcome",
+      "module": "mercatura.merchant.webhooks",
+      "signature": "(event_id: str, state: str, attempts: int, next_at: int | None, http_status: int | None = None) -> None",
+      "source": "sdk/python/src/mercatura/merchant/webhooks.py",
+      "source_sha256": "0f5de6d1d0e9a3d6ef56ed522099b89688a12e7328025004d586196fea3168c3",
+      "methods": {}
+    },
+    {
+      "name": "WebhookDispatcher",
+      "module": "mercatura.merchant.webhooks",
+      "signature": "(stream: mercatura.merchant.events.MerchantEventStream, subscription: str, secrets: mercatura.merchant.webhooks.NotificationSecrets, *, transport=None, clock=None)",
+      "source": "sdk/python/src/mercatura/merchant/webhooks.py",
+      "source_sha256": "0f5de6d1d0e9a3d6ef56ed522099b89688a12e7328025004d586196fea3168c3",
+      "methods": {
+        "acknowledge_failure": "(self, *, authorize=False)",
+        "register": "(stream: mercatura.merchant.events.MerchantEventStream, subscription: str, endpoint: mercatura.merchant.webhook_transport.WebhookEndpoint, secret_ref: str, *, policy: mercatura.merchant.webhook_auth.WebhookRetryPolicy | None = None, authorize=False)",
+        "step": "(self, *, maximum_events=1) -> tuple[mercatura.merchant.webhooks.WebhookDeliveryOutcome, ...]"
+      }
+    },
+    {
+      "name": "WebhookEndpoint",
+      "module": "mercatura.merchant.webhook_transport",
+      "signature": "(url: str, pinned_ips: tuple[str, ...] = (), permitted_private_ips: tuple[str, ...] = ()) -> None",
+      "source": "sdk/python/src/mercatura/merchant/webhook_transport.py",
+      "source_sha256": "a03cb4dd7675d554b5ea21a3d438a51d1839e0e4c49fb5bf5e1a02a7ae755fb6",
+      "methods": {
+        "to_dict": "(self)"
+      }
+    },
+    {
+      "name": "WebhookHTTPResult",
+      "module": "mercatura.merchant.webhook_transport",
+      "signature": "(status: int, response_bytes: int, tls_version: str) -> None",
+      "source": "sdk/python/src/mercatura/merchant/webhook_transport.py",
+      "source_sha256": "a03cb4dd7675d554b5ea21a3d438a51d1839e0e4c49fb5bf5e1a02a7ae755fb6",
+      "methods": {}
+    },
+    {
+      "name": "WebhookInbox",
+      "module": "mercatura.merchant.webhooks",
+      "signature": "(merchants, merchant: str, sender: str, secret_ref: str, secrets: mercatura.merchant.webhooks.NotificationSecrets, *, authorize=False)",
+      "source": "sdk/python/src/mercatura/merchant/webhooks.py",
+      "source_sha256": "0f5de6d1d0e9a3d6ef56ed522099b89688a12e7328025004d586196fea3168c3",
+      "methods": {
+        "accept": "(self, headers, body: bytes, *, now: int | None = None) -> mercatura.merchant.webhooks.InboxNotification",
+        "acknowledge": "(self, sequence: int)",
+        "get": "(self, invoice: str) -> mercatura.merchant.invoices.Invoice | None",
+        "page": "(self, *, after: str = '', limit: int = 128) -> tuple[mercatura.merchant.invoices.Invoice, ...]",
+        "pending": "(self, *, after=0, limit=32) -> tuple[mercatura.merchant.webhooks.InboxNotification, ...]"
+      }
+    },
+    {
+      "name": "WebhookRetryPolicy",
+      "module": "mercatura.merchant.webhook_auth",
+      "signature": "(maximum_attempts: int = 6, delays_seconds: tuple[int, ...] = (15, 60, 300, 900, 3600), timeout_seconds: int = 10, maximum_body_bytes: int = 262144, maximum_response_bytes: int = 65536) -> None",
+      "source": "sdk/python/src/mercatura/merchant/webhook_auth.py",
+      "source_sha256": "aabd71643ac7b5a6f7b5a312e98c5875a31f73c8ce5f847ad226564e1d1d436a",
+      "methods": {
+        "to_dict": "(self)"
+      }
+    },
+    {
+      "name": "WebhookSecret",
+      "module": "mercatura.merchant.webhook_auth",
+      "signature": "(key: bytes) -> None",
+      "source": "sdk/python/src/mercatura/merchant/webhook_auth.py",
+      "source_sha256": "aabd71643ac7b5a6f7b5a312e98c5875a31f73c8ce5f847ad226564e1d1d436a",
+      "methods": {}
+    },
+    {
+      "name": "merchant_custody_identity",
+      "module": "mercatura.merchant.treasury",
+      "signature": "(instance_id: str, merchant_id: str, local_id: str) -> str",
+      "source": "sdk/python/src/mercatura/merchant/treasury.py",
+      "source_sha256": "7390be65707672f992104dcd0fc3b7f5580d8240fc7e1fa5e58d3b56e86a6cdc"
+    },
+    {
+      "name": "parse_payment_uri",
+      "module": "mercatura.merchant.uri",
+      "signature": "(value: str, network: mercatura.network.NetworkParameters) -> mercatura.merchant.uri.PaymentURI",
+      "source": "sdk/python/src/mercatura/merchant/uri.py",
+      "source_sha256": "68437b3bca140367e57b6e1a75e6d1b6ff004da269d4293de08ade812f191605"
+    },
+    {
+      "name": "verify_webhook",
+      "module": "mercatura.merchant.webhook_auth",
+      "signature": "(secret: mercatura.merchant.webhook_auth.WebhookSecret, headers, body: bytes, *, now: int) -> mercatura.merchant.webhook_auth.VerifiedWebhook",
+      "source": "sdk/python/src/mercatura/merchant/webhook_auth.py",
+      "source_sha256": "aabd71643ac7b5a6f7b5a312e98c5875a31f73c8ce5f847ad226564e1d1d436a"
+    },
+    {
+      "name": "webhook_frame",
+      "module": "mercatura.merchant.webhook_auth",
+      "signature": "(timestamp: int, event_id: str, body: bytes) -> bytes",
+      "source": "sdk/python/src/mercatura/merchant/webhook_auth.py",
+      "source_sha256": "aabd71643ac7b5a6f7b5a312e98c5875a31f73c8ce5f847ad226564e1d1d436a"
+    },
+    {
+      "name": "webhook_headers",
+      "module": "mercatura.merchant.webhook_auth",
+      "signature": "(secret: mercatura.merchant.webhook_auth.WebhookSecret, timestamp: int, event_id: str, body: bytes) -> dict[str, str]",
+      "source": "sdk/python/src/mercatura/merchant/webhook_auth.py",
+      "source_sha256": "aabd71643ac7b5a6f7b5a312e98c5875a31f73c8ce5f847ad226564e1d1d436a"
+    },
+    {
+      "name": "webhook_mac",
+      "module": "mercatura.merchant.webhook_auth",
+      "signature": "(secret: mercatura.merchant.webhook_auth.WebhookSecret, timestamp: int, event_id: str, body: bytes) -> str",
+      "source": "sdk/python/src/mercatura/merchant/webhook_auth.py",
+      "source_sha256": "aabd71643ac7b5a6f7b5a312e98c5875a31f73c8ce5f847ad226564e1d1d436a"
+    }
+  ],
+  "transport": "Python typed models; exact integer money/portable decimal strings; inherited delegated parameters retain underlying contracts",
+  "reviewed_semantics": "docs/implementation/sdk8/SDK8_2 through SDK8_13_API_CONTRACT.json as present; see CONFIGURATION_REFERENCE.md",
+  "authentication": "external application; actor/grant identifiers are not credentials",
+  "authorization": "explicit per-operation financial approval, no webhook financial authority",
+  "unrestricted_production_qualified": false
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "count": 22,
+  "guides": 20,
+  "examples": 1,
+  "files": {
+    "docs/merchant/CONFIGURATION_REFERENCE.md": "35159c4277118ff58a4a652eb0ba459047ee2cae84fa05ed670a8d929fabc82e",
+    "docs/merchant/ECOMMERCE_CHECKOUT.md": "7d826a7516ebd77cadb2afabe507270dd80a1651d9ff5d9e19f11c18d37afc77",
+    "docs/merchant/EVENTS_WEBHOOKS.md": "22a87a728c9f1c1253608d77d4d3d838f670f00ee1c046ec5bbbc87befb59b9b",
+    "docs/merchant/INTEGRATION_APIS.md": "8e39ed8e9d94edefbf5cbee95a0e6e47f4e9e3b57557b35798b80856f84261b9",
+    "docs/merchant/INVOICES.md": "9cfec287855f1d9fbae379b7c1dbc7434f8bf4e47d59748ad111eb4a6cabfe64",
+    "docs/merchant/MERCAWEAVE_CONSOLIDATION.md": "be64bf2d120d608a2c72b8ea0853eb9c592723892530b8886d5454ff4c57beaa",
+    "docs/merchant/MULTI_MERCHANT_PROCESSING.md": "97340f78777318a248a871a9dd317d10d7aa957cf3176b96b4e1db701d44cfeb",
+    "docs/merchant/PAYMENT_ACCOUNTING.md": "0851af8408dcc537486a85e9134e8a608f6db95abf22125a4d9e056fdccd27b1",
+    "docs/merchant/PAYMENT_HANDLING.md": "b65f08fcb192f93efadd78e25694197772d93a02c322b1e7fdac169e91d6d211",
+    "docs/merchant/PAYMENT_URIS.md": "afbf1b03b0216572e1b34b287140444f87aa8079764f68ad0fb5b2d78d9a302b",
+    "docs/merchant/POINT_OF_SALE.md": "90d1992b9f92c8de4c63fb476a2d1b092028b935d262507a32868bea6502e697",
+    "docs/merchant/QUICKSTART.md": "b3a24efbbabc3392632c5e4a8d70126d84332ceb939799982dfa312103b2befd",
+    "docs/merchant/README.md": "2127e31a1183ee134e832b9ed051010366f4e30ebc3a16fe5e30bf28d0f465b7",
+    "docs/merchant/REFUNDS.md": "d9c7feb917e945f41e6eb4db616644917b3c899b585f8ce82cae5c48cbf04f36",
+    "docs/merchant/SETTLEMENT.md": "ffae895030f2ad93fc8781ef6fd8ad2beab50c464f8af07a3400e9a579ab9f4d",
+    "docs/merchant/STORAGE_ADDRESSES.md": "be544d1c2ca1850cdcbf0ac3b1d26e672895fc5ea5eddf173d7f7e3f73bf33d6",
+    "docs/merchant/TREASURY_PAYOUTS.md": "d85b0d3b6468701d56cf13ac5021ab831b895e6dc744b9f330c3be1d58202075",
+    "docs/merchant/TROUBLESHOOTING.md": "7fafacd2a01f772ab868077c544593e800aeddfd618d5e24f6d237c602f38d33",
+    "docs/merchant/WATCH_ONLY_RECOVERY.md": "4d449f54648e93a1de6b47516642f352a17b12a2d3d48f8a8ade26cb5a485bd8",
+    "docs/merchant/WEBHOOK_WIRE_FORMAT.md": "1b32db69cf8bb8cd3569acfae237989b9439cd09588bf9c319ed804c7201d0d5",
+    "examples/python_merchant_checkout.py": "7bc115862c37d8a03bba46dcf0f56c69c8b256ab75848d5bd726e94fa2b04ccf",
+    "docs/merchant/API_INVENTORY.json": "f69393dca1271f283e96e5fe8c87cbc9749ba9383fbfa20ae29bcfbcb8bb8bd1"
+  }
+}

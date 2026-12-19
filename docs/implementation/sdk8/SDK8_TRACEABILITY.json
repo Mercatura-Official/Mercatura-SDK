@@ -500,37 +500,42 @@
       "id": "SDK8.13",
       "title": "Integration APIs and access controls",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.13.1",
           "requirement": "Typed configuration/invoice/payment/event/balance/settlement/refund/treasury/reconciliation interfaces",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_13_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_13_QUALIFICATION.json",
+          "commit": "0de68ae7131661df755c68abd1302caaf0d996a9"
         },
         {
           "id": "SDK8.13.2",
           "requirement": "Separate read monitoring, issuance, financial mutation, administration and signing capabilities",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_13_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_13_QUALIFICATION.json",
+          "commit": "0de68ae7131661df755c68abd1302caaf0d996a9"
         },
         {
           "id": "SDK8.13.3",
           "requirement": "Online monitoring needs no private spending keys",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_13_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_13_QUALIFICATION.json",
+          "commit": "0de68ae7131661df755c68abd1302caaf0d996a9"
         },
         {
           "id": "SDK8.13.4",
           "requirement": "Reuse established errors, authorization and provider contracts",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_13_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_13_QUALIFICATION.json",
+          "commit": "0de68ae7131661df755c68abd1302caaf0d996a9"
         },
         {
           "id": "SDK8.13.5",
           "requirement": "Portable public semantics suitable for later TypeScript/Go, no unnecessary HTTP server/framework",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_13_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_13_QUALIFICATION.json",
+          "commit": "0de68ae7131661df755c68abd1302caaf0d996a9"
         }
       ]
     },
@@ -538,32 +543,37 @@
       "id": "SDK8.14",
       "title": "Documentation and examples",
       "weight": 4,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.14.1",
           "requirement": "Quickstart/checkout/POS/QR/processor/invoice/monitoring/watch/noncustodial/multi-merchant guides",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_14_QUALIFICATION.json"
         },
         {
           "id": "SDK8.14.2",
           "requirement": "Events/webhooks/refund/treasury/consolidation/backup/restart/config/API/troubleshooting guides",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_14_QUALIFICATION.json"
         },
         {
           "id": "SDK8.14.3",
           "requirement": "Applicable role-specific MercaWeave eligibility/fees/storage/congestion/custody/recovery/Standard alternatives/configurable policy guidance",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_14_QUALIFICATION.json"
         },
         {
           "id": "SDK8.14.4",
           "requirement": "Typed APIs and machine inventories for human and AI-assisted integration",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_14_QUALIFICATION.json"
         },
         {
           "id": "SDK8.14.5",
           "requirement": "Safe executable examples match actual qualified interfaces",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_14_QUALIFICATION.json"
         }
       ]
     },
@@ -644,8 +654,8 @@
       ]
     }
   ],
-  "accepted_sdk8_percent": 17,
-  "overall_sdk_percent": 72.68,
+  "accepted_sdk8_percent": 88,
+  "overall_sdk_percent": 75.52,
   "formula": "72 + (0.04 * accepted SDK8 percentage)",
   "no_sdk9": true
 }

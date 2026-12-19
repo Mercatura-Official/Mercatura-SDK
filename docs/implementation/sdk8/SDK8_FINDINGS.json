@@ -83,7 +83,7 @@
     }
   ],
   "open_implementation_gates": [
-    "SDK8.13\u201316 mandatory gates incl actual fullwatchgateway remain open"
+    "SDK8.14\u201316 mandatory gates"
   ],
   "no_unresolved_high_or_critical": true
 }

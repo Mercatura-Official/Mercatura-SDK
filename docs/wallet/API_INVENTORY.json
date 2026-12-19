@@ -167,7 +167,7 @@
       ],
       "returns": "WalletDatabase",
       "source": "sdk/python/src/mercatura/wallet/independent_store.py",
-      "source_sha256": "a8e31970cea5aede63e8e1431092b7738da6a4c66aa0a23481ca185ccc83a9fd"
+      "source_sha256": "821e1a1ef438d424c3ca7e66159a2fe8cde3901be2ece01c779f6ec5e2186eeb"
     },
     {
       "qualified_name": "mercatura.wallet.independent_store.WalletDatabase.open_session",
@@ -211,7 +211,7 @@
       ],
       "returns": "WalletSession",
       "source": "sdk/python/src/mercatura/wallet/independent_store.py",
-      "source_sha256": "a8e31970cea5aede63e8e1431092b7738da6a4c66aa0a23481ca185ccc83a9fd"
+      "source_sha256": "821e1a1ef438d424c3ca7e66159a2fe8cde3901be2ece01c779f6ec5e2186eeb"
     },
     {
       "qualified_name": "mercatura.wallet.independent_store.WalletDatabase.storage_status",
@@ -219,7 +219,7 @@
       "parameters": [],
       "returns": "dict[str, object]",
       "source": "sdk/python/src/mercatura/wallet/independent_store.py",
-      "source_sha256": "a8e31970cea5aede63e8e1431092b7738da6a4c66aa0a23481ca185ccc83a9fd"
+      "source_sha256": "821e1a1ef438d424c3ca7e66159a2fe8cde3901be2ece01c779f6ec5e2186eeb"
     },
     {
       "qualified_name": "mercatura.wallet.independent_store.WalletDatabase.key_page",
@@ -242,7 +242,7 @@
       ],
       "returns": "tuple[tuple, ...]",
       "source": "sdk/python/src/mercatura/wallet/independent_store.py",
-      "source_sha256": "a8e31970cea5aede63e8e1431092b7738da6a4c66aa0a23481ca185ccc83a9fd"
+      "source_sha256": "821e1a1ef438d424c3ca7e66159a2fe8cde3901be2ece01c779f6ec5e2186eeb"
     },
     {
       "qualified_name": "mercatura.wallet.independent_store.WalletDatabase.close",
@@ -250,11 +250,11 @@
       "parameters": [],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/independent_store.py",
-      "source_sha256": "a8e31970cea5aede63e8e1431092b7738da6a4c66aa0a23481ca185ccc83a9fd"
+      "source_sha256": "821e1a1ef438d424c3ca7e66159a2fe8cde3901be2ece01c779f6ec5e2186eeb"
     },
     {
       "qualified_name": "mercatura.wallet.storage_policy.WalletStoragePolicy",
-      "signature": "(cache_kib: int = 8192, page_size: int = 128, maximum_page_size: int = 4096, mutation_batch: int = 128, maximum_transaction_bytes: int = 400000, maximum_database_bytes: int | None = None, minimum_free_bytes: int = 67108864, warning_used_percent: int = 80, critical_used_percent: int = 95) -> None",
+      "signature": "(cache_kib: int = 8192, page_size: int = 128, maximum_page_size: int = 4096, mutation_batch: int = 128, maximum_transaction_bytes: int = 400000, maximum_database_bytes: int | None = None, minimum_free_bytes: int = 67108864, warning_used_percent: int = 80, critical_used_percent: int = 95, migration_timeout_seconds: int = 120) -> None",
       "parameters": [
         {
           "name": "cache_kib",
@@ -318,11 +318,18 @@
           "kind": "POSITIONAL_OR_KEYWORD",
           "required": false,
           "default": "95"
+        },
+        {
+          "name": "migration_timeout_seconds",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "120"
         }
       ],
       "returns": "WalletStoragePolicy",
       "source": "sdk/python/src/mercatura/wallet/storage_policy.py",
-      "source_sha256": "0da0e81e870382bad39ff45346a210ad91ad8a32055ce39e6246b74ab268275e"
+      "source_sha256": "1a19ccb989ec3e077ec554bf19280712147df87d5556169286ff3120aef789da"
     },
     {
       "qualified_name": "mercatura.wallet.encryption.EncryptedWallet",
@@ -592,7 +599,7 @@
       ],
       "returns": "AddressManager",
       "source": "sdk/python/src/mercatura/wallet/addresses.py",
-      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+      "source_sha256": "21e679440c8d93549f31ece5741e1d213b17f63739efebe1278b4b82203cb581"
     },
     {
       "qualified_name": "mercatura.wallet.addresses.AddressManager.allocate",
@@ -622,7 +629,7 @@
       ],
       "returns": "WalletAddress",
       "source": "sdk/python/src/mercatura/wallet/addresses.py",
-      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+      "source_sha256": "21e679440c8d93549f31ece5741e1d213b17f63739efebe1278b4b82203cb581"
     },
     {
       "qualified_name": "mercatura.wallet.addresses.AddressManager.allocate_imported",
@@ -645,7 +652,7 @@
       ],
       "returns": "WalletAddress",
       "source": "sdk/python/src/mercatura/wallet/addresses.py",
-      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+      "source_sha256": "21e679440c8d93549f31ece5741e1d213b17f63739efebe1278b4b82203cb581"
     },
     {
       "qualified_name": "mercatura.wallet.addresses.AddressManager.watch",
@@ -675,7 +682,7 @@
       ],
       "returns": "WalletAddress",
       "source": "sdk/python/src/mercatura/wallet/addresses.py",
-      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+      "source_sha256": "21e679440c8d93549f31ece5741e1d213b17f63739efebe1278b4b82203cb581"
     },
     {
       "qualified_name": "mercatura.wallet.addresses.AddressManager.destination",
@@ -691,7 +698,7 @@
       ],
       "returns": "Address",
       "source": "sdk/python/src/mercatura/wallet/addresses.py",
-      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+      "source_sha256": "21e679440c8d93549f31ece5741e1d213b17f63739efebe1278b4b82203cb581"
     },
     {
       "qualified_name": "mercatura.wallet.addresses.AddressManager.page",
@@ -714,7 +721,7 @@
       ],
       "returns": "tuple[WalletAddress, ...]",
       "source": "sdk/python/src/mercatura/wallet/addresses.py",
-      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+      "source_sha256": "21e679440c8d93549f31ece5741e1d213b17f63739efebe1278b4b82203cb581"
     },
     {
       "qualified_name": "mercatura.wallet.addresses.AddressManager.lookup",
@@ -730,7 +737,7 @@
       ],
       "returns": "WalletAddress | None",
       "source": "sdk/python/src/mercatura/wallet/addresses.py",
-      "source_sha256": "1edd150e9a59b715485c6bd85fb1da1c927198929bacd6ebeeb3b260d94360c1"
+      "source_sha256": "21e679440c8d93549f31ece5741e1d213b17f63739efebe1278b4b82203cb581"
     },
     {
       "qualified_name": "mercatura.wallet.provider.ProviderPolicy",
@@ -1028,7 +1035,7 @@
       ],
       "returns": "SyncPolicy",
       "source": "sdk/python/src/mercatura/wallet/sync.py",
-      "source_sha256": "1c5b3bbab822d07942459a2412bb555123b27ced11e35edc50dea2e22587f824"
+      "source_sha256": "7aa9747e828498bc2b201bf08ec30fcd07c8bc06a4e2c152513030e74d69b1e0"
     },
     {
       "qualified_name": "mercatura.wallet.sync.WalletSynchronizer",
@@ -1058,7 +1065,7 @@
       ],
       "returns": "WalletSynchronizer",
       "source": "sdk/python/src/mercatura/wallet/sync.py",
-      "source_sha256": "1c5b3bbab822d07942459a2412bb555123b27ced11e35edc50dea2e22587f824"
+      "source_sha256": "7aa9747e828498bc2b201bf08ec30fcd07c8bc06a4e2c152513030e74d69b1e0"
     },
     {
       "qualified_name": "mercatura.wallet.sync.WalletSynchronizer.step",
@@ -1066,7 +1073,7 @@
       "parameters": [],
       "returns": "SyncProgress",
       "source": "sdk/python/src/mercatura/wallet/sync.py",
-      "source_sha256": "1c5b3bbab822d07942459a2412bb555123b27ced11e35edc50dea2e22587f824"
+      "source_sha256": "7aa9747e828498bc2b201bf08ec30fcd07c8bc06a4e2c152513030e74d69b1e0"
     },
     {
       "qualified_name": "mercatura.wallet.sync.WalletSynchronizer.balances",
@@ -1074,7 +1081,7 @@
       "parameters": [],
       "returns": "BalanceSnapshot",
       "source": "sdk/python/src/mercatura/wallet/sync.py",
-      "source_sha256": "1c5b3bbab822d07942459a2412bb555123b27ced11e35edc50dea2e22587f824"
+      "source_sha256": "7aa9747e828498bc2b201bf08ec30fcd07c8bc06a4e2c152513030e74d69b1e0"
     },
     {
       "qualified_name": "mercatura.wallet.selection.SelectionPolicy",
@@ -1111,7 +1118,7 @@
       ],
       "returns": "SelectionPolicy",
       "source": "sdk/python/src/mercatura/wallet/selection.py",
-      "source_sha256": "fa4b6bd99a6c3a0066c323df89ee40e4a2d61d6b0947ee28ca3222cab50a89ed"
+      "source_sha256": "46fb31d8f0c3ce388cf7d4a8ae8a8b9321ad715ffa4c04074b60f5f471746b03"
     },
     {
       "qualified_name": "mercatura.wallet.selection.WalletCoinSelector",
@@ -1141,7 +1148,7 @@
       ],
       "returns": "WalletCoinSelector",
       "source": "sdk/python/src/mercatura/wallet/selection.py",
-      "source_sha256": "fa4b6bd99a6c3a0066c323df89ee40e4a2d61d6b0947ee28ca3222cab50a89ed"
+      "source_sha256": "46fb31d8f0c3ce388cf7d4a8ae8a8b9321ad715ffa4c04074b60f5f471746b03"
     },
     {
       "qualified_name": "mercatura.wallet.selection.WalletCoinSelector.plan",
@@ -1185,7 +1192,7 @@
       ],
       "returns": "SelectionPlan",
       "source": "sdk/python/src/mercatura/wallet/selection.py",
-      "source_sha256": "fa4b6bd99a6c3a0066c323df89ee40e4a2d61d6b0947ee28ca3222cab50a89ed"
+      "source_sha256": "46fb31d8f0c3ce388cf7d4a8ae8a8b9321ad715ffa4c04074b60f5f471746b03"
     },
     {
       "qualified_name": "mercatura.wallet.selection.WalletCoinSelector.reserve",
@@ -1229,7 +1236,7 @@
       ],
       "returns": "InputReservation",
       "source": "sdk/python/src/mercatura/wallet/selection.py",
-      "source_sha256": "fa4b6bd99a6c3a0066c323df89ee40e4a2d61d6b0947ee28ca3222cab50a89ed"
+      "source_sha256": "46fb31d8f0c3ce388cf7d4a8ae8a8b9321ad715ffa4c04074b60f5f471746b03"
     },
     {
       "qualified_name": "mercatura.wallet.selection.WalletCoinSelector.reservation",
@@ -1252,7 +1259,7 @@
       ],
       "returns": "InputReservation",
       "source": "sdk/python/src/mercatura/wallet/selection.py",
-      "source_sha256": "fa4b6bd99a6c3a0066c323df89ee40e4a2d61d6b0947ee28ca3222cab50a89ed"
+      "source_sha256": "46fb31d8f0c3ce388cf7d4a8ae8a8b9321ad715ffa4c04074b60f5f471746b03"
     },
     {
       "qualified_name": "mercatura.wallet.selection.WalletCoinSelector.cancel_unsigned",
@@ -1275,7 +1282,7 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/selection.py",
-      "source_sha256": "fa4b6bd99a6c3a0066c323df89ee40e4a2d61d6b0947ee28ca3222cab50a89ed"
+      "source_sha256": "46fb31d8f0c3ce388cf7d4a8ae8a8b9321ad715ffa4c04074b60f5f471746b03"
     },
     {
       "qualified_name": "mercatura.wallet.fees.WalletFeePlanner",
@@ -2019,7 +2026,7 @@
       ],
       "returns": "WalletRecovery",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "5a3dfaecc1f29af4607f6516e98ce6bd51d0b366d26b9d0f5ca3d977616df013"
+      "source_sha256": "ca51aedbbc6a7df9f316c2095c38f24c4dbd14893574306ca8b62f65235f28d4"
     },
     {
       "qualified_name": "mercatura.wallet.recovery.WalletRecovery.attest_issuance",
@@ -2049,7 +2056,7 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "5a3dfaecc1f29af4607f6516e98ce6bd51d0b366d26b9d0f5ca3d977616df013"
+      "source_sha256": "ca51aedbbc6a7df9f316c2095c38f24c4dbd14893574306ca8b62f65235f28d4"
     },
     {
       "qualified_name": "mercatura.wallet.recovery.WalletRecovery.attest_financial_reconciliation",
@@ -2079,7 +2086,7 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "5a3dfaecc1f29af4607f6516e98ce6bd51d0b366d26b9d0f5ca3d977616df013"
+      "source_sha256": "ca51aedbbc6a7df9f316c2095c38f24c4dbd14893574306ca8b62f65235f28d4"
     },
     {
       "qualified_name": "mercatura.wallet.recovery.WalletRecovery.authorize_offline_custody",
@@ -2102,7 +2109,7 @@
       ],
       "returns": "RecoveryProgress",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "5a3dfaecc1f29af4607f6516e98ce6bd51d0b366d26b9d0f5ca3d977616df013"
+      "source_sha256": "ca51aedbbc6a7df9f316c2095c38f24c4dbd14893574306ca8b62f65235f28d4"
     },
     {
       "qualified_name": "mercatura.wallet.recovery.WalletRecovery.step",
@@ -2110,7 +2117,7 @@
       "parameters": [],
       "returns": "RecoveryProgress",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "5a3dfaecc1f29af4607f6516e98ce6bd51d0b366d26b9d0f5ca3d977616df013"
+      "source_sha256": "ca51aedbbc6a7df9f316c2095c38f24c4dbd14893574306ca8b62f65235f28d4"
     },
     {
       "qualified_name": "mercatura.transactions.independent.construct_standard",

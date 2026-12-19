@@ -1,3 +1,60 @@
+# Current SDK7 qualified storage boundary
+
+7.1/7.2 accepted/synchronized, latest271e05e9c923fdd808e625f48c44cc1a053a862f.
+7.5 qualified pending this commit/push. After authoritative sync accepted actual
+weights7.1+7.2+7.5=14%,overall63.40%.7.3/4 NOT accepted.
+69 distinct source/69 installed qualified: initial68 plus affected current28,
+only recovery.py/RECORD changed; duplicate executions counted once.86 exact wheel
+entries/zero runtime deps; Native7.2 unchanged18/18/SAN14/PythonSAN4,11 files/48 exports.
+Schema15 preserves encrypted master, financial evidence, stable IDs and reservations;
+actual process death/FULL/storage/contention/deadline/sequence corruption testsPASS.
+Immutable groups/members/counters/actions and64-position private preparation;
+concurrent16 distribution uniqueness; indexed pages/VACUUM/restart PASS.
+No routine full FK scan, lifetime row guard, new database or capacity benchmark.
+Frozen110/prior139/215/410/628 snapshots/pinned Core allPASS. No node/mining/job.
+MANDATORY7.15: group-containing WalletRecovery.step/authorize_offline_custody currently
+5004 fail closed; replace with qualified group crypto/issuance/financial/replay,
+not a false completion claim. Group encrypted snapshot retention alreadyPASS.
+Next verify5 authoritative sync, implement7.3 public controllers using GroupStore/
+NativeMaster (no new wallet engine), then7.4 issuance. Watch authentication must
+use independently trusted signer and exact Core monitoring certificate semantics.
+Core roles reuse qualified SDK3 WalletClient/getnewmercaweaveaddress/getaddressinfo.
+Read pinned Core monitoring code before implementing. Preserve SDK6 mixed signed
+candidate and old native install; all nodes stopped. Continue7.18 STOPowner, noSDK8.
+
+## Earlier qualification chronology
+
+# Current SDK7 storage continuation
+
+Last accepted/synchronized7.2:271e05e9c923fdd808e625f48c44cc1a053a862f.
+Accepted SDK7=9%,overall62.90%. Dependency7.5 implementation under qualification.
+Schema15 extends EXISTING WalletDatabase; group tables/immutable identities,
+vault references, permanent64-position private membership and atomic distribution.
+Migrations use constructor-only FKOFF+legacy rename BEFORE BEGIN, raw-schema check,
+streamed SQLite copy, preserved sqlite_sequence, final FK check and enforcedFKON
+before connection exposure. Routine15 reopen skips full FK history scan.
+Typed migration_timeout_seconds120(default) bounds migration VM work; rollback and
+process-kill/real SQLITE_FULL/contention/deadline/sequence-corruption tests PASS.
+Source storage14+adjacent54=68 distinct PASS; additional group backup/recovery guard
+and affected backup13 requalified14PASS, hence69 distinct total, not repeated counts.
+Initial exact86 wheel68PASS saved PRE_RECOVERY_GUARD; recovery.py then gained an
+explicit missing-feature hold. Current wheel affected28 test job running, log
+/tmp/sdk7-5-final-wheel.log. Baseline job /tmp/sdk7-5-baseline.log running.
+Collect actual jobs from terminal metadata; do not repeat completed tests.
+SDK6 native/prior/Core fixture unchanged; new native7.2 remains18/18/SAN14/PythonSAN4.
+SDK7.15 MANDATORY: replace the temporary group-containing WalletRecovery.step and
+authorize_offline_custody capability5004 hold with fully qualified group crypto/
+issuance freshness/accounting/replay. Backups already retain group tables; do NOT
+claim group recovery complete now. No acceptedGroupRecovery feature is being removed.
+NEXT: collect final wheel/baseline results, audit exact intended diff/86 wheel bytes,
+record7.5 evidence/traceability, commit/push and verify sync. Accepted weights then
+7.1+7.2+7.5=14% SDK7/63.40% overall (7.3/4 NOT accepted yet).
+Then7.3 lifecycle/controllers and7.4 issuance, reusing native handles and group store.
+No Core nodes running/mining/capacity benchmark; preserve SDK6 mixed signed candidate
+and old native install. Continue through7.18 STOPowner; do not beginSDK8.
+
+## Previous native/baseline checkpoints
+
 # Current SDK7 continuation checkpoint
 
 SDK7.1 accepted/synchronized a892430a2d9ac87454f08ac3a809623f38f321b3.

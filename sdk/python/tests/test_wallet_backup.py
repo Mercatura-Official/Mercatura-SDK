@@ -170,9 +170,8 @@ with patch('mercatura.wallet.recovery_state.initialize_recovery',side_effect=lam
             expected=fixture.engine.store.signed_evidence('pay')
             for mode in ('interrupt','error'):
                 target=self.path/(mode+'.sqlite')
-                with sqlite3.connect(target) as destination,fixture.fixture.db._atomic(write=False) as source:source.backup(destination)
-                target.chmod(0o600)
-                with sqlite3.connect(target) as db:db.execute('DROP INDEX pending_recovery_checkpoint');db.execute('PRAGMA user_version=13')
+                from wallet_migration_fixture import legacy_snapshot
+                legacy_snapshot(fixture.fixture.db,target,13)
                 code='''
 import os,sys,sqlite3
 from pathlib import Path

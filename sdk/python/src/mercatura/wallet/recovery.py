@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import hashlib,os,tempfile,uuid
 from mercatura.crypto import NativeLibrary
 from mercatura.addresses import Address
-from mercatura.errors import ValidationError,WalletError,FinancialSafetyError
+from mercatura.errors import ValidationError,WalletError,FinancialSafetyError,CompatibilityError
 from mercatura.transactions.wire import decode_transaction
 from .independent import WalletIdentity,WalletKind,_root
 from .independent_store import WalletDatabase,_path,_file
@@ -168,6 +168,7 @@ class WalletRecovery:
         _evidence(evidence_sha256)
         if self.database.identity.kind not in (WalletKind.OFFLINE_SIGNER,WalletKind.WATCH_ONLY):raise WalletError(6014)
         with self.database._atomic() as db:
+            if db.execute('SELECT 1 FROM wallet_groups LIMIT 1').fetchone():raise CompatibilityError(5004)
             state=recovery_state(db);work=_checkpoint(db,VERIFY)
             if state is None or state['phase']!='SCANNING' or work is None or work['stage'] not in ('begin_replay','scan') or state['issuance_evidence'] is None or state['financial_evidence'] is None:raise WalletError(6007)
             if db.execute("SELECT 1 WHERE EXISTS(SELECT 1 FROM wallet_operations WHERE state IN ('SIGNED','EXTERNAL_SIGNING','SUBMITTING','AMBIGUOUS','RECONCILIATION','CONFLICTED')) OR EXISTS(SELECT 1 FROM wallet_signing_claims WHERE phase='STARTED')").fetchone():raise WalletError(6007)
@@ -200,6 +201,9 @@ class WalletRecovery:
         with self.database._atomic(write=False) as db:
             state=recovery_state(db)
             if state is None:raise WalletError(6008)
+            # Group custody/issuance attestation is an SDK7.15 acceptance gate.
+            # The Standard-only recovery engine must never imply it completed.
+            if db.execute('SELECT 1 FROM wallet_groups LIMIT 1').fetchone():raise CompatibilityError(5004)
             if state['phase']=='COMPLETE':return RecoveryProgress('COMPLETE',0,True)
             if state['issuance_evidence'] is None or state['financial_evidence'] is None:return RecoveryProgress('RECONCILIATION_REQUIRED',0,False)
             pending=db.execute('SELECT name FROM wallet_checkpoints WHERE name>=? AND name<? AND complete=0 ORDER BY name LIMIT 1',(RANGES,RANGES+'~')).fetchone()

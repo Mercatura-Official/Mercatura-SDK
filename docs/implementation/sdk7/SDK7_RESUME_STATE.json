@@ -1,14 +1,20 @@
 {
-  "status": "SDK7_2_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_synchronized_commit": "a892430a2d9ac87454f08ac3a809623f38f321b3",
-  "accepted_sdk7_percent": 3,
-  "overall_sdk_percent": 62.3,
-  "current_subphase": "SDK7.2",
-  "next": "After verified authoritative push accept9% SDK7/62.90% overall; extend existing wallet schema7.5 as dependency of7.3/4; keep all storage/recovery/financial gates explicit.",
+  "status": "SDK7_5_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_synchronized_commit": "271e05e9c923fdd808e625f48c44cc1a053a862f",
+  "accepted_sdk7_percent": 9,
+  "overall_sdk_percent": 62.9,
+  "current_subphase": "SDK7.5",
+  "next": "After verified authoritative sync accepted7.1+7.2+7.5=14%,overall63.40%; immediately7.3 then7.4. NoSDK8.",
   "jobs": [],
   "owned_core_nodes": "STOPPED",
   "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-k6zy1slf; reuse only after ownership/profile verification; do not automatically use existing signed mixed candidate",
-  "last_accepted_subphase": "SDK7.1",
-  "qualification": "SDK7_2_QUALIFICATION.json",
-  "native_install": "build/sdk7-native-install"
+  "last_accepted_subphase": "SDK7.2",
+  "qualification": "SDK7_5_QUALIFICATION.json",
+  "native_install": "build/sdk7-native-install",
+  "passed": [
+    "NativeSDK7.2 unchanged:18Debug/18Release/14SAN/4PythonSAN",
+    "Source storage14 plus Standard/address/financial54 distinct=68; real SQLITE_FULL/deadline/process restart/migration integrity",
+    "Pre-recovery-guard exact86-entry wheel68PASS retained; changed recovery module requires affected current qualification"
+  ],
+  "required_later_group_recovery": "WalletRecovery.step/authorize_offline_custody explicitly5004 for group-containing recoveries until SDK7.15 implements/qualifies group attestations; group records retained/held"
 }

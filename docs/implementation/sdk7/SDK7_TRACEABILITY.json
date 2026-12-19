@@ -39,27 +39,28 @@
       "id": "SDK7.2",
       "title": "Native MercaWeave cryptographic parity",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.2.1",
           "requirement": "Reuse qualified opaque derivation/key/sign/hash functions; implement only missing native operations",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_2_QUALIFICATION.json"
         },
         {
           "id": "SDK7.2.2",
           "requirement": "Qualify exact group keys, identities, nonces, commitments and address derivation against pinned Core",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_2_QUALIFICATION.json"
         },
         {
           "id": "SDK7.2.3",
           "requirement": "Qualify authorization, verification, network/context binding, malformed inputs, secure cleanup and ABI compatibility",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_2_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "271e05e9c923fdd808e625f48c44cc1a053a862f"
     },
     {
       "id": "SDK7.3",
@@ -111,22 +112,25 @@
       "id": "SDK7.5",
       "title": "Wallet storage and group persistence",
       "weight": 5,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.5.1",
           "requirement": "Extend existing SQLite with encrypted custody, group identities, membership and issuance metadata",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_5_QUALIFICATION.json"
         },
         {
           "id": "SDK7.5.2",
           "requirement": "Preserve UTXOs reservations authorizations and recovery evidence; no plaintext private keys",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_5_QUALIFICATION.json"
         },
         {
           "id": "SDK7.5.3",
           "requirement": "Atomic versioned migrations, indexed keyset access, restart/VACUUM and bounded operations without arbitrary lifetime ceilings",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_5_QUALIFICATION.json"
         }
       ]
     },
@@ -465,8 +469,8 @@
       ]
     }
   ],
-  "accepted_sdk7_percent": 3,
-  "overall_sdk_percent": 62.3,
+  "accepted_sdk7_percent": 9,
+  "overall_sdk_percent": 62.9,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
   "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
 }

@@ -116,6 +116,10 @@ class WalletCoinSelector:
                     if explicit_inputs is None:cursor=(old.amount.units if self.policy.strategy=='largest_first' else old.height,row.sequence)
                     eligible=old.state=='CONFIRMED' and old.height is not None and old.height<=height and (not old.coinbase or height-old.height+1>=101) and db.execute('SELECT 1 FROM wallet_reservations WHERE output_sequence=? AND active=1',(row.sequence,)).fetchone() is None
                     eligible=eligible and db.execute('SELECT 1 FROM wallet_psbt_reservations WHERE txid=? AND vout=? AND active=1',(old.outpoint.txid,old.outpoint.index)).fetchone() is None
+                    # This legacy/default policy authorizes Standard PQ only.
+                    # Group-aware selection supplies its own qualified policy.
+                    script=db.execute("SELECT CASE WHEN typeof(script)='blob' AND length(script)=34 THEN script END FROM wallet_addresses WHERE sequence=?",(old.address_sequence,)).fetchone()
+                    eligible=eligible and script is not None and script[0] is not None and script[0][:2]==b'\x52\x20'
                     if not eligible:
                         if explicit_inputs is not None:raise WalletError(6007)
                         continue

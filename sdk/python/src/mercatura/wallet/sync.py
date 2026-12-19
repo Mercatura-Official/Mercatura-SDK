@@ -254,7 +254,7 @@ class WalletSynchronizer:
             elif current['phase']=='outputs':
                 if current['item']<len(transaction.outputs):
                     output=transaction.outputs[current['item']]
-                    events.append(('receive',transaction.txid.value,output,transaction.inputs[0].coinbase,height,block.header.block_hash) if len(output.script)==34 and output.script[:2]==b'\x52\x20' else ('noop',))
+                    events.append(('receive',transaction.txid.value,output,transaction.inputs[0].coinbase,height,block.header.block_hash) if len(output.script)==34 and output.script[:2] in (b'\x52\x20',b'\x53\x20') else ('noop',))
                     current['item']+=1;budget-=1
                 else:current.update(phase='transaction',item=0)
             elif current['phase']=='transaction':
@@ -339,7 +339,7 @@ class WalletSynchronizer:
                 else:end.update(phase='outputs',item=0)
             elif end['phase']=='outputs':
                 if end['item']<len(transaction.outputs):
-                    output=transaction.outputs[end['item']];events.append(('receive',output) if len(output.script)==34 and output.script[:2]==b'\x52\x20' else ('noop',));end['item']+=1;budget-=1
+                    output=transaction.outputs[end['item']];events.append(('receive',output) if len(output.script)==34 and output.script[:2] in (b'\x52\x20',b'\x53\x20') else ('noop',));end['item']+=1;budget-=1
                 else:end.update(phase='done',item=0)
             else:raise WalletError(6008)
         if self.provider.status().block_hash!=status.block_hash:raise FinancialSafetyError(8016)

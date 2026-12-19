@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Independent Standard PQ issuance and permanent watch-only address records."""
+"""Standard PQ controllers and shared permanent native-address records."""
 from dataclasses import dataclass
 import uuid
 from mercatura.addresses import Address,AddressKind
@@ -25,9 +25,9 @@ class WalletAddress:
             record=uuid.UUID(self.record_id)
             valid=str(record)==self.record_id and record.version==4
         except (ValueError,TypeError,AttributeError):valid=False
-        if not valid or type(self.sequence) is not int or self.sequence<1 or self.origin not in ('DERIVED','IMPORTED','WATCH_ONLY'):raise WalletError(6008)
-        if type(self.script) is not bytes or len(self.script)!=34 or self.script[:2]!=b'\x52\x20':raise WalletError(6008)
-        if self.origin=='WATCH_ONLY':
+        if not valid or type(self.sequence) is not int or self.sequence<1 or self.origin not in ('DERIVED','IMPORTED','WATCH_ONLY','MERCAWEAVE'):raise WalletError(6008)
+        if type(self.script) is not bytes or len(self.script)!=34 or self.script[:2]!=(b'\x53\x20' if self.origin=='MERCAWEAVE' else b'\x52\x20'):raise WalletError(6008)
+        if self.origin in ('WATCH_ONLY','MERCAWEAVE'):
             if self.key_sequence is not None:raise WalletError(6008)
         elif type(self.key_sequence) is not int or self.key_sequence<1:raise WalletError(6008)
 

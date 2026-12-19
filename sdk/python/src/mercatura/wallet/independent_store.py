@@ -8,6 +8,7 @@ from pathlib import Path
 import sqlite3
 import stat
 import shutil
+import time
 from threading import RLock
 from mercatura.errors import ValidationError,WalletError,ResourceError,CompatibilityError
 from mercatura.network import Network,NetworkParameters
@@ -17,11 +18,12 @@ from .sync_schema import SYNC_SCHEMA,SYNC_SCHEMA_V7
 from .signing_schema import SIGNING_SCHEMA
 from .psbt_schema import PSBT_SCHEMA,PSBT_SCHEMA_V12
 from .submission_schema import SUBMISSION_SCHEMA
+from .group_schema import ADDRESS_TABLE,GROUP_SCHEMA,migrate_addresses
 from .checkpoint_integrity import record as record_cursor_integrity
 from .independent import WalletIdentity,WalletKind,WalletSession
 
 APPLICATION_ID=0x4d435750
-SCHEMA_VERSION=14
+SCHEMA_VERSION=15
 SCHEMA=(
     'CREATE TABLE wallet_identity (singleton INTEGER PRIMARY KEY CHECK(singleton=1),id TEXT NOT NULL UNIQUE CHECK(length(id)=36),payload TEXT NOT NULL CHECK(length(payload)<=4096))',
     "CREATE TRIGGER immutable_identity_update BEFORE UPDATE ON wallet_identity BEGIN SELECT RAISE(ABORT,'immutable wallet identity'); END",
@@ -77,6 +79,8 @@ SCHEMA_V12=SCHEMA
 SCHEMA=SCHEMA+SUBMISSION_SCHEMA
 SCHEMA_V13=SCHEMA
 SCHEMA=SCHEMA+("CREATE INDEX pending_recovery_checkpoint ON wallet_checkpoints(name) WHERE complete=0",)
+SCHEMA_V14=SCHEMA
+SCHEMA=tuple(ADDRESS_TABLE if statement.startswith('CREATE TABLE wallet_addresses ') else statement for statement in SCHEMA_V14)+GROUP_SCHEMA
 
 
 
@@ -157,6 +161,12 @@ class WalletDatabase:
                 maximum=self.storage_policy.maximum_database_bytes//page_size
                 if page_count>maximum:raise ResourceError(9008)
                 db.execute('PRAGMA max_page_count='+str(maximum))
+            old_version=db.execute('PRAGMA user_version').fetchone()[0]
+            if old_version not in (0,SCHEMA_VERSION):
+                # Constructor-only migration connection, never exposed to callers.
+                db.execute('PRAGMA foreign_keys=OFF');db.execute('PRAGMA legacy_alter_table=ON')
+                deadline=time.monotonic()+self.storage_policy.migration_timeout_seconds
+                db.set_progress_handler(lambda:int(time.monotonic()>deadline),1000)
             db.execute('BEGIN IMMEDIATE')
             try:
                 version=db.execute('PRAGMA user_version').fetchone()[0]
@@ -171,12 +181,14 @@ class WalletDatabase:
                     db.execute("INSERT INTO wallet_checkpoints VALUES('__sdk6_bootstrap',?,1,0)",(bootstrap,))
                     db.execute('INSERT INTO wallet_identity VALUES(1,?,?)',(identity.wallet_id,_encode(identity)))
                     db.execute('PRAGMA application_id='+str(APPLICATION_ID));db.execute('PRAGMA user_version='+str(SCHEMA_VERSION))
-                elif version in (1,2,3,4,5,6,7,8,9,10,11,12,13) and application==APPLICATION_ID:
-                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3,4:SCHEMA_V4,5:SCHEMA_V5,6:SCHEMA_V6,7:SCHEMA_V7,8:SCHEMA_V8,9:SCHEMA_V9,10:SCHEMA_V10,11:SCHEMA_V11,12:SCHEMA_V12,13:SCHEMA_V13}[version]
+                elif version in (1,2,3,4,5,6,7,8,9,10,11,12,13,14) and application==APPLICATION_ID:
+                    expected={1:SCHEMA_V1,2:SCHEMA_V2,3:SCHEMA_V3,4:SCHEMA_V4,5:SCHEMA_V5,6:SCHEMA_V6,7:SCHEMA_V7,8:SCHEMA_V8,9:SCHEMA_V9,10:SCHEMA_V10,11:SCHEMA_V11,12:SCHEMA_V12,13:SCHEMA_V13,14:SCHEMA_V14}[version]
                     old=dict(db.execute("SELECT name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 256"))
                     if old!={_schema_name(statement):statement for statement in expected}:raise CompatibilityError(5009)
                     self._space()
-                    for statement in SCHEMA[len(expected):]:db.execute(statement)
+                    for statement in SCHEMA_V14[len(expected):]:db.execute(statement)
+                    migrate_addresses(db,SCHEMA_V14)
+                    for statement in GROUP_SCHEMA:db.execute(statement)
                     if version<6:
                         if version<5:db.execute("INSERT INTO wallet_sync VALUES(1,'UNSYNCED',-1,NULL,0)")
                         db.execute("UPDATE wallet_sync SET state='UNSYNCED',revision=revision+1 WHERE singleton=1")
@@ -197,10 +209,15 @@ class WalletDatabase:
                 if identity is not None or version<7:
                     for name in ('__sdk6_bootstrap','__sdk6_chain','__sdk6_reorg','__sdk6_mempool_transaction'):
                         if db.execute('SELECT 1 FROM wallet_checkpoints WHERE name=?',(name,)).fetchone():record_cursor_integrity(db,name)
+                if version!=SCHEMA_VERSION and db.execute('PRAGMA foreign_key_check').fetchone() is not None:raise WalletError(6008)
                 db.execute('COMMIT')
             except BaseException:
+                db.set_progress_handler(None,0)
                 if db.in_transaction:db.execute('ROLLBACK')
                 raise
+            db.set_progress_handler(None,0)
+            db.execute('PRAGMA legacy_alter_table=OFF');db.execute('PRAGMA foreign_keys=ON')
+            if db.execute('PRAGMA foreign_keys').fetchone()!=(1,):raise WalletError(6008)
             self.__closed=False
         except (OSError,sqlite3.DatabaseError):
             if self.__db is not None:self.__db.close()

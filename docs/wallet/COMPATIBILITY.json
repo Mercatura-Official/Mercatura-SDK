@@ -9,15 +9,15 @@
     "abi": 65536,
     "version": "1.0.0-dev",
     "optional_for_rpc": true,
-    "current_capabilities": 511,
-    "current_exports": 47,
+    "current_capabilities": 1023,
+    "current_exports": 48,
     "qualified_platform": "Linux x86-64 GCC11.4 glibc2.35",
     "unqualified_platforms": [
       "Windows native wallet",
       "macOS native wallet",
       "ARM64 native wallet"
     ],
-    "artifacts": "../implementation/sdk6/SDK6_RECOVERY_NATIVE_ARTIFACTS.json"
+    "artifacts": "../implementation/sdk7/SDK7_NATIVE_ARTIFACTS.json"
   },
   "core": {
     "version": "1.0.4",
@@ -37,13 +37,14 @@
     "portable_seed_bytes": 144,
     "portable_key_bytes": 160,
     "full_backup": "MCA6BKP1_authenticated_bounded_SQLite_and_journal",
-    "wallet_schema": 14,
+    "wallet_schema": 15,
     "regtest_mercaweave": {
       "default_activation": null,
       "default_core_policy": "mercaweave-inactive; broadcast rejected before execution",
       "qualified_alternative": "Separate supported regtest profilemercaweave_height=0; exact retained StandardPQ-signed mixed-recipient transaction accepted by Core testmempoolaccept, not broadcast",
       "core_modifications": false
-    }
+    },
+    "sdk7_status": "Native primitives and storage foundation only; group wallet workflows/recovery are not yet complete"
   },
   "money": {
     "ticker": "MCA",

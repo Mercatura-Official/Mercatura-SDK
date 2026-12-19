@@ -77,7 +77,9 @@ class GroupManager:
     def capabilities(self) -> dict[str,bool]:
         private=self.wallet is not None
         core=self.database.identity.kind==WalletKind.RPC_BACKED
-        return dict(independent_creation=private,private_custody=private,monitoring_import=self.database.identity.kind==WalletKind.WATCH_ONLY and self.native is not None,public_inspection=not core,retirement=not core,core_receive=core,group_recovery_complete=False)
+        from .recovery_state import recovery_state
+        with self.database._atomic(write=False) as db:state=recovery_state(db)
+        return dict(independent_creation=private,private_custody=private,monitoring_import=self.database.identity.kind==WalletKind.WATCH_ONLY and self.native is not None,public_inspection=not core,retirement=not core,core_receive=core,group_recovery_complete=not core and (state is None or state['phase']=='COMPLETE'))
 
     def create(self,operation: str,*,account: int=0,purpose: int=0,label: str='',authorize: bool=False) -> WalletGroup:
         if authorize is not True:raise FinancialSafetyError(8007)

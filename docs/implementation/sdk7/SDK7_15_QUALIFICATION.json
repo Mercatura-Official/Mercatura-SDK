@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.15",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_tests": 56,
+  "source_runtime_seconds": 262.393,
+  "scope": "6 group recovery +14 lifecycle +6 portable records +10 group PSBT +7 inherited recovery +13 authenticated backup cases; zero skipped",
+  "live": "SDK7_15_LIVE_RECOVERY_QUALIFICATION.json",
+  "api": "SDK7_15_API_CONTRACT.json",
+  "qualified": [
+    "Existing authenticated encrypted full/watch-only snapshots preserve complete group tables, proofs, imported material, reservations and original transaction evidence; no new backup format/backend/schema",
+    "Opaque native private custody validation or independently trusted monitoring certificate, exact nonce/commitment/membership and protected bounded continuation",
+    "External current issuance digests and complete account/purpose namespace inventory required independently of authenticated backup and old cursor; exact original distribution identities restored, not replaced",
+    "One-group default cryptographic budget, indexed namespace/group keyset validation, durable interrupted recovery, immutable counter rollback rejection and fail-closed inconsistent highwaters",
+    "Actual child exit74 after first group verification; reopened durable cursor completes local offline preparation without a node or claim of chain completeness",
+    "Core-compatible seed plus exact group-record restoration, source/Core serializer and cryptographic record evidence reused from unchanged7.2/3; public group record export limit4096 not lifetime storage ceiling",
+    "Watch-only public recovery and offline/private signed artifact handoff; watch backup retains no private authority; independent current ledger required",
+    "Actual Core full history replay110blocks,129addresses,5original signed transactions positively reconciled,exact1955confirmed/available; zero new signatures/broadcasts/mining"
+  ],
+  "native": "Production7.2 unchanged48exports/11installed artifacts; qualified cleanup/sanitizer/dep evidence reused; no new dependency",
+  "baseline": "Frozen110/prior139/215/410/628 and pinned Core source/binaries PASS",
+  "restrictions": [
+    "Trustworthiness/completeness of independently supplied external issuance and financial audit is an integrator responsibility, not created by passing a hash",
+    "Core portable metadata omits SDK distribution/customer mapping and later financial history; missing original evidence remains held",
+    "Offline custody ready is not completed blockchain accounting; old source must stay inactive after restoration",
+    "Four inherited maintenance matters remain open; restricted builds/no unrestricted production or airgap certification"
+  ],
+  "development_failures": [
+    "First extended run: fixture incorrectly used unavailable WalletDatabase.path; corrected explicit owned path, final56 sourcePASS",
+    "Initial rollback fixture expected to corrupt counter but existing trigger correctly rejected; changed to assert trigger then verify inconsistent forward highwater remains held",
+    "Initial live attempt denied loopback socket in sandbox before any node/state mutation; safe INITIALIZED continuation under authorized isolated-node escalation passed"
+  ],
+  "logs_sha256": {
+    "/tmp/sdk7-15-final-source.log": "85dfeee1dfc1f5a86aa53af5c0d03374ca0991a0ba972f14c61a14937bfc813d",
+    "/tmp/sdk7-15-live-recovery.log": "fe7b988a90dcc33cc47fad80829cf67f45042cbbbd012e273e5d87bc27e1c924",
+    "/tmp/sdk7-15-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311",
+    "/tmp/sdk7-15-docs.log": "167e1a984158e9922c62573127981ac52eab1fac0d2663a62df69490aeb5dd44",
+    "/tmp/sdk7-15-recovery-source-3.log": "e474a0ad00c1b0b832d071157a2f53020b9a46a0271e5803874a47302a1aedf6",
+    "/tmp/sdk7-15-wheel.log": "42c45b8147e26808d231756999bf9acdd5e452147b65909ada8eaef601329337"
+  },
+  "installed_tests": 56,
+  "wheel": "SDK7_15_WHEEL_QUALIFICATION.json",
+  "wheel_entries": 98,
+  "docs": "86 reviewed legacy APIs/10 guides/70 links and snippet syntax PASS"
+}

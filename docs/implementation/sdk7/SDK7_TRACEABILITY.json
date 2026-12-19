@@ -389,27 +389,31 @@
       "id": "SDK7.15",
       "title": "Backup restoration and recovery",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.15.1",
           "requirement": "Extend authenticated full backups for groups custody membership issuance imported material reservations/evidence",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_15_QUALIFICATION.json"
         },
         {
           "id": "SDK7.15.2",
           "requirement": "Qualify exact Core portable group formats with deliberate secret-export controls",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_15_QUALIFICATION.json"
         },
         {
           "id": "SDK7.15.3",
           "requirement": "Offline/watch restoration and bounded historical/interrupted recovery",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_15_QUALIFICATION.json"
         },
         {
           "id": "SDK7.15.4",
           "requirement": "Require external issuance freshness and financial completeness; never infer recovery from authentication/cursor alone",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_15_QUALIFICATION.json"
         }
       ]
     },

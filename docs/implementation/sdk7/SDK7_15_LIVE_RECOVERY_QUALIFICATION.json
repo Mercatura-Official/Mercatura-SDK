@@ -1,0 +1,21 @@
+{
+  "backup_sha256": "40e22f99f959924c6b95389fb166cedc8b53b4c8e09c883e544cab6efaa3d94a",
+  "checkpoint": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r/sdk7-recovery-live/checkpoint.json",
+  "confirmed_balance": 1955,
+  "external_issuance_financial_evidence": "1116d98f07ca824447cdcc9c9c7521c6790da4c116f7dd335fdfb6d55136ad40",
+  "financial_operations_reconciled_originals_only": true,
+  "full_historical_blocks": 110,
+  "groups": 2,
+  "new_blocks": 0,
+  "new_broadcasts": 0,
+  "new_signatures": 0,
+  "owned_node_state": "STOPPED",
+  "preserved_addresses": 129,
+  "preserved_signed_transactions": 5,
+  "runtime_seconds": 171.025,
+  "schema_version": 1,
+  "scope": "Functional authenticated full restoration and actual Core history/reconciliation, trusted external ledger; no production/airgap certification",
+  "status": "PASS",
+  "steps": 391,
+  "wallet_id": "9a29684e-13a4-41b0-8a5f-78d1dc9e3f5f"
+}

@@ -120,6 +120,7 @@ class RecoveryProgress:
 
 
 class WalletRecovery:
+    _supports_groups=False
     def __init__(self,database,provider=None,*,wallet=None,journal=None,sync_policy=None):
         if type(database) is not WalletDatabase or provider is not None and provider.network!=database.identity.network or wallet is not None and (type(wallet) is not EncryptedWallet or wallet.database is not database):raise ValidationError(4001)
         from mercatura.transactions.journal import SubmissionJournal
@@ -169,7 +170,7 @@ class WalletRecovery:
         if self.database.identity.kind not in (WalletKind.OFFLINE_SIGNER,WalletKind.WATCH_ONLY):raise WalletError(6014)
         with self.database._atomic() as db:
             state=recovery_state(db);work=_checkpoint(db,VERIFY)
-            if (state is not None and state['category']=='MERCAWEAVE_RECORDS') or db.execute('SELECT 1 FROM wallet_groups LIMIT 1').fetchone():raise CompatibilityError(5004)
+            if not self._supports_groups and ((state is not None and state['category']=='MERCAWEAVE_RECORDS') or db.execute('SELECT 1 FROM wallet_groups LIMIT 1').fetchone()):raise CompatibilityError(5004)
             if state is None or state['phase']!='SCANNING' or work is None or work['stage'] not in ('begin_replay','scan') or state['issuance_evidence'] is None or state['financial_evidence'] is None:raise WalletError(6007)
             if db.execute("SELECT 1 WHERE EXISTS(SELECT 1 FROM wallet_operations WHERE state IN ('SIGNED','EXTERNAL_SIGNING','SUBMITTING','AMBIGUOUS','RECONCILIATION','CONFLICTED')) OR EXISTS(SELECT 1 FROM wallet_signing_claims WHERE phase='STARTED')").fetchone():raise WalletError(6007)
             state['phase']='OFFLINE_CUSTODY_READY';state['provenance']['offline_custody_evidence']=evidence_sha256;_save(db,RECOVERY,state,False)
@@ -203,7 +204,7 @@ class WalletRecovery:
             if state is None:raise WalletError(6008)
             # Group custody/issuance attestation is an SDK7.15 acceptance gate.
             # The Standard-only recovery engine must never imply it completed.
-            if state['category']=='MERCAWEAVE_RECORDS' or db.execute('SELECT 1 FROM wallet_groups LIMIT 1').fetchone():raise CompatibilityError(5004)
+            if not self._supports_groups and (state['category']=='MERCAWEAVE_RECORDS' or db.execute('SELECT 1 FROM wallet_groups LIMIT 1').fetchone()):raise CompatibilityError(5004)
             if state['phase']=='COMPLETE':return RecoveryProgress('COMPLETE',0,True)
             if state['issuance_evidence'] is None or state['financial_evidence'] is None:return RecoveryProgress('RECONCILIATION_REQUIRED',0,False)
             pending=db.execute('SELECT name FROM wallet_checkpoints WHERE name>=? AND name<? AND complete=0 ORDER BY name LIMIT 1',(RANGES,RANGES+'~')).fetchone()

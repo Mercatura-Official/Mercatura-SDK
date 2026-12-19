@@ -201,6 +201,7 @@ class GroupStore:
         if label is not None:_label(label)
         kind='RETIRE' if retire else 'LABEL'
         with self.database._atomic() as db:
+            if retire:require_issuance(db)
             group=self._row(db,record_id)
             if group is None:raise WalletError(6006)
             prior=db.execute('SELECT group_sequence,kind,label FROM wallet_group_actions WHERE operation=?',(operation,)).fetchone()

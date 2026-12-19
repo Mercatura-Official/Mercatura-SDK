@@ -2026,7 +2026,7 @@
       ],
       "returns": "WalletRecovery",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "ef9c23c4e955511944801ac1504183d119ce6fc75c5794f05a93a37f81315092"
+      "source_sha256": "9c95603ee388ec67819626661f2dfabf63d3e1ef5c68eafa9c6c5357736428f0"
     },
     {
       "qualified_name": "mercatura.wallet.recovery.WalletRecovery.attest_issuance",
@@ -2056,7 +2056,7 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "ef9c23c4e955511944801ac1504183d119ce6fc75c5794f05a93a37f81315092"
+      "source_sha256": "9c95603ee388ec67819626661f2dfabf63d3e1ef5c68eafa9c6c5357736428f0"
     },
     {
       "qualified_name": "mercatura.wallet.recovery.WalletRecovery.attest_financial_reconciliation",
@@ -2086,7 +2086,7 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "ef9c23c4e955511944801ac1504183d119ce6fc75c5794f05a93a37f81315092"
+      "source_sha256": "9c95603ee388ec67819626661f2dfabf63d3e1ef5c68eafa9c6c5357736428f0"
     },
     {
       "qualified_name": "mercatura.wallet.recovery.WalletRecovery.authorize_offline_custody",
@@ -2109,7 +2109,7 @@
       ],
       "returns": "RecoveryProgress",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "ef9c23c4e955511944801ac1504183d119ce6fc75c5794f05a93a37f81315092"
+      "source_sha256": "9c95603ee388ec67819626661f2dfabf63d3e1ef5c68eafa9c6c5357736428f0"
     },
     {
       "qualified_name": "mercatura.wallet.recovery.WalletRecovery.step",
@@ -2117,7 +2117,7 @@
       "parameters": [],
       "returns": "RecoveryProgress",
       "source": "sdk/python/src/mercatura/wallet/recovery.py",
-      "source_sha256": "ef9c23c4e955511944801ac1504183d119ce6fc75c5794f05a93a37f81315092"
+      "source_sha256": "9c95603ee388ec67819626661f2dfabf63d3e1ef5c68eafa9c6c5357736428f0"
     },
     {
       "qualified_name": "mercatura.transactions.independent.construct_standard",

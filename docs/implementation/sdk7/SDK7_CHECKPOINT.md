@@ -1,3 +1,32 @@
+# SDK7.15 qualified checkpoint
+
+56 source/56freshinstalled wheelPASS,98exactentries; full110block live recoveryPASS.
+Docs+frozen110/prior snapshots/Core unchangedPASS. Audit+commit+push required
+then acceptedweights69%SDK7/68.90%overall(15 brought forward as12 dependency).
+Next immediatelyaccept12 with existingCorePSBT/passwatchhandoff evidence;
+then13/14/16/17/18. Native7.2 unchanged;four inheritedfindings retained.
+CoreSTOPPED,currentcustody ONLY sdk7-active-custody.json restoredwallet.
+Oldsourceinactive. No background jobs. CorePSBT12 script/report parkedfor12commit.
+
+## Prior continuation
+
+# Current SDK7 recovery dependency checkpoint
+
+Last synchronized29a3660 PARTIAL12; last accepted11,63%SDK7/68.30%overall.
+CorePSBT confirmedPASS; full group recovery actual110blocks/129addresses/5originals
+reconciled/exact1955unitsPASS171s. Current custodyONLY sdk7-active-custody.json
+restored destination; old sourceinactive. Owned Core nodeSTOPPED.
+Final source18238 and wheel47347 running; logs/sdk7-15-*.log in/tmp.
+Verify15source/wheel/docs/gate; audit+commit+push15 then12 usingreusedevidence.
+Then13 submission/sharedjournal,14consolidation,16docs,17integrated,18final.
+New recovery has bounded opaque crypto/groupnamespace/externallytrusted fresh
+issuance and financial evidence, no new schema/backend/dependency/nativecode.
+No history inference from authenticatedoldbackup; source privatecopyinactive.
+Never recreate original five confirmed transactions or SDK6 parked mixedcandidate.
+NoSDK8. See JSONresume for currentfiles/jobs/evidence.
+
+## Earlier checkpoint
+
 # Current SDK7 partial offline continuation checkpoint
 
 SDK7.1-11 accepted/synchronized63%,overall68.30%,latest3129a22.

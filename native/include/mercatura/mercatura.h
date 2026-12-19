@@ -42,6 +42,7 @@ extern "C" {
 #define MCA_CAP_WALLET_ENCRYPTION UINT64_C(64)
 #define MCA_CAP_PORTABLE_RECOVERY UINT64_C(128)
 #define MCA_CAP_BACKUP_CHUNKS UINT64_C(256)
+#define MCA_CAP_MERCAWEAVE_RECORD_MAC UINT64_C(512)
 #define MCA_WALLET_CONTEXT_BYTES UINT32_C(112)
 #define MCA_WALLET_WRAPPED_KEY_BYTES UINT32_C(124)
 #define MCA_WALLET_ENCRYPTED_SEED_BYTES UINT32_C(88)
@@ -127,6 +128,13 @@ MCA_API uint32_t mca_mercaweave_keypair_derive(const mca_master_seed_t* master, 
 MCA_API uint32_t mca_mercaweave_address_nonce(const mca_master_seed_t* master, const uint8_t* genesis, size_t genesis_length, uint32_t account, uint32_t purpose, uint32_t group, uint32_t address_index, uint8_t* output, size_t capacity) MCA_NOEXCEPT;
 MCA_API uint32_t mca_standard_key_commitment(const mca_public_key_t* key, uint8_t* output, size_t capacity) MCA_NOEXCEPT;
 MCA_API uint32_t mca_mercaweave_key_commitment(const mca_public_key_t* key, const uint8_t* genesis, size_t genesis_length, const uint8_t* nonce, size_t nonce_length, uint8_t* output, size_t capacity) MCA_NOEXCEPT;
+/* Optional512: HMAC-SHA3-384 using opaque master and Core's exact record domain.
+ * metadata is version1/derivation1/raw genesis32/canonical CompactSize count/
+ * count*1997 public record bytes; count0..4096. Genesis must match explicitly.
+ * This computes a MAC, NOT deterministic ownership, freshness, monitoring or
+ * complete recovery. Caller must separately validate all records/issuance.
+ * Fixed output48; no output on failure; common ownership/thread rules apply. */
+MCA_API uint32_t mca_mercaweave_records_mac(const mca_master_seed_t* master, const uint8_t* genesis, size_t genesis_length, const uint8_t* metadata, size_t metadata_length, uint8_t* output, size_t capacity) MCA_NOEXCEPT;
 MCA_API uint32_t mca_get_domain(uint32_t domain, uint8_t* output, size_t capacity, size_t* written) MCA_NOEXCEPT;
 MCA_API uint32_t mca_validate_protocol_context(uint32_t domain, const uint8_t* context, size_t length) MCA_NOEXCEPT;
 MCA_API uint32_t mca_pqh384(const uint8_t* tag, size_t tag_length, const uint8_t* input, size_t length, uint8_t* output, size_t capacity) MCA_NOEXCEPT;

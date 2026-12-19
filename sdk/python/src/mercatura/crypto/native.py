@@ -52,6 +52,9 @@ _CHUNK_SIGNATURES = {
     'wallet_key_seal_chunk': [_P, _P, _N, _P, _N, _P, _N],
     'wallet_key_open_chunk': [_P, _P, _N, _P, _N, _P, _N],
 }
+_GROUP_SIGNATURES = {
+    'mercaweave_records_mac': [_P, _P, _N, _P, _N, _P, _N],
+}
 
 def _check(code):
     if code == 0:
@@ -142,7 +145,7 @@ class NativeLibrary:
                     f.argtypes = args
                     f.restype = None if name.endswith('_destroy') else _U
                     functions[name] = f
-            for capability, signatures in ((128, _RECOVERY_SIGNATURES), (256, _CHUNK_SIGNATURES)):
+            for capability, signatures in ((128, _RECOVERY_SIGNATURES), (256, _CHUNK_SIGNATURES), (512, _GROUP_SIGNATURES)):
                 if self.capabilities & capability:
                     if capability == 256 and not self.capabilities & 64: _check(5007)
                     for name, args in signatures.items():
@@ -408,6 +411,13 @@ class WalletKey(_Handle):
 class MasterSeed(_Handle):
     __slots__ = ()
     _kind = 'master_seed'
+
+    def group_records_mac(self, genesis: bytes, metadata: bytes) -> bytes:
+        """Core record MAC only; does not establish ownership or freshness."""
+        self._owner._require(512)
+        g, gl = _input(genesis); data, length = _input(metadata)
+        with self._use() as pointer:
+            return _output(48, self._owner._functions['mercaweave_records_mac'], pointer, g, gl, data, length)
 
     def export_portable(self, genesis, *, format, metadata=(), consent=False):
         self._owner._require(128)

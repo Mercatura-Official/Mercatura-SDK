@@ -35,4 +35,5 @@ static_assert(std::is_same_v<decltype(&mca_mercaweave_key_commitment),uint32_t (
 static_assert(std::is_same_v<decltype(&mca_get_domain),uint32_t (*)(uint32_t,uint8_t*,size_t,size_t*) noexcept>);
 static_assert(std::is_same_v<decltype(&mca_validate_protocol_context),uint32_t (*)(uint32_t,const uint8_t*,size_t) noexcept>);
 static_assert(std::is_same_v<decltype(&mca_pqh384),uint32_t (*)(const uint8_t*,size_t,const uint8_t*,size_t,uint8_t*,size_t) noexcept>);
+static_assert(std::is_same_v<decltype(&mca_mercaweave_records_mac),uint32_t (*)(const mca_master_seed_t*,const uint8_t*,size_t,const uint8_t*,size_t,uint8_t*,size_t) noexcept>);
 int main(){return 0;}

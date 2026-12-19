@@ -5,6 +5,7 @@
 #include <crypto/mercatura_pqderive.h>
 #include <crypto/mercatura_pqhash.h>
 #include <crypto/hkdf_sha3_384.h>
+#include <crypto/hmac_sha3_384.h>
 #include <crypto/sha256.h>
 #include <script/pqgroup.h>
 #include <wallet/pqportable.h>
@@ -104,6 +105,26 @@ int main(int argc,char** argv){
     for(size_t i=0;i<sdk_seed.size();++i){sdk_seed[i]^=1;assert(mca_portable_import(1,genesis.data(),32,sdk_seed.data(),sdk_seed.size(),0,&recovered,recovered_meta.data(),12)!=0 && !recovered);sdk_seed[i]^=1;}
     for(size_t i=0;i<sdk_key.size();++i){sdk_key[i]^=1;assert(mca_portable_import(2,genesis.data(),32,sdk_key.data(),sdk_key.size(),0,&recovered,recovered_meta.data(),12)!=0 && !recovered);sdk_key[i]^=1;}
     memory_cleanse(sdk_seed.data(),sdk_seed.size());memory_cleanse(sdk_key.data(),sdk_key.size());
+    // Core's actual wallet record Serialize method and unmodified HMAC primitive.
+    // MAC parity is not a claim of deterministic ownership of these public fixtures.
+    size_t record_cases=0;
+    for(uint8_t network_byte:{uint8_t{0},uint8_t{255}})for(size_t count:{0u,1u,253u,4096u}) {
+        wallet::PQGroupRecords records;records.genesis.fill(network_byte);
+        for(size_t i=0;i<count;++i){
+            wallet::PQGroupRecord record;record.group=static_cast<uint32_t>(i/64);
+            record.address=static_cast<uint32_t>(i%64);record.nonce[0]=static_cast<uint8_t>(i);
+            record.nonce[1]=static_cast<uint8_t>(i>>8);records.issued.push_back(record);
+        }
+        auto metadata_bytes=mercaweave::SerializeBytes(records);metadata_bytes.resize(metadata_bytes.size()-48);
+        constexpr std::string_view domain{"Mercatura/PQGroupCWalletRecords/v1"};
+        std::array<uint8_t,48> actual_mac{},expected_mac{};
+        CHMAC_SHA3_384(master.data(),master.size())
+            .Write({reinterpret_cast<const uint8_t*>(domain.data()),domain.size()})
+            .Write(metadata_bytes).Finalize(expected_mac);
+        assert(mca_mercaweave_records_mac(m,records.genesis.data(),32,metadata_bytes.data(),metadata_bytes.size(),actual_mac.data(),48)==0);
+        assert(actual_mac==expected_mac);++record_cases;
+    }
     mca_master_seed_destroy(m);memory_cleanse(master.data(),master.size());
     std::printf("PASS: %zu unmodified Core Standard/MercaWeave key/derivation/cross-signature cases, nonce/commitment/hash/PQH384/HKDF parity\n",cases);
+    std::printf("PASS: %zu Core group record serialization/HMAC parity cases\n",record_cases);
 }

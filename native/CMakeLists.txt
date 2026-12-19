@@ -23,6 +23,7 @@ add_library(mercatura_objects OBJECT
   src/memory.cpp
   src/memory_api.cpp
   src/portable.cpp
+  src/group_records.cpp
   third_party/core/crypto/sha256.cpp
   third_party/core/crypto/sha3.cpp
   third_party/core/crypto/hmac_sha3_384.cpp
@@ -132,6 +133,9 @@ if(BUILD_TESTING)
   add_executable(mca_opaque_seed tests/sdk6/opaque_seed.cpp)
   target_link_libraries(mca_opaque_seed PRIVATE mercatura)
   add_test(NAME native_opaque_seed_keypair COMMAND mca_opaque_seed)
+  add_executable(mca_group_record_mac tests/sdk7/group_records.cpp)
+  target_link_libraries(mca_group_record_mac PRIVATE mercatura_static)
+  add_test(NAME native_group_record_mac COMMAND mca_group_record_mac)
   add_executable(mca_boundary_test tests/boundary.cpp)
   target_compile_features(mca_boundary_test PRIVATE cxx_std_20)
   target_include_directories(mca_boundary_test PRIVATE src)
@@ -179,7 +183,7 @@ if(BUILD_TESTING)
     add_test(NAME native_domains COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/domains.py" $<TARGET_FILE:mercatura>)
     add_test(NAME native_hash_kdf COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/hashes.py" $<TARGET_FILE:mercatura>)
     add_test(NAME native_public_symbol_inventory COMMAND ${Python3_EXECUTABLE}
-      "${CMAKE_CURRENT_SOURCE_DIR}/tests/symbols.py" $<TARGET_FILE:mercatura> "${CMAKE_CURRENT_SOURCE_DIR}/../docs/implementation/sdk6/SDK6_CURRENT_ABI.json")
+      "${CMAKE_CURRENT_SOURCE_DIR}/tests/symbols.py" $<TARGET_FILE:mercatura> "${CMAKE_CURRENT_SOURCE_DIR}/../docs/implementation/sdk7/SDK7_CURRENT_ABI.json")
   endif()
 endif()
 

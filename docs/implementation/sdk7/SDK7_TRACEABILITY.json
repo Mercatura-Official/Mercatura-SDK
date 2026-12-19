@@ -6,54 +6,58 @@
       "id": "SDK7.1",
       "title": "Baseline and architecture",
       "weight": 3,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.1.1",
           "requirement": "Record SDK6 owner acceptance and verify clean authoritative synchronization",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_1_QUALIFICATION.json"
         },
         {
           "id": "SDK7.1.2",
           "requirement": "Read approved specifications and inspect pinned Core MercaWeave sources and reusable SDK components",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_1_QUALIFICATION.json"
         },
         {
           "id": "SDK7.1.3",
           "requirement": "Verify frozen110/prior SDK3-6 implementation snapshots and qualification evidence",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_1_QUALIFICATION.json"
         },
         {
           "id": "SDK7.1.4",
           "requirement": "Define extension boundaries, dependency scope, acceptance gates and persistent checkpoints",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_1_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "a892430a2d9ac87454f08ac3a809623f38f321b3"
     },
     {
       "id": "SDK7.2",
       "title": "Native MercaWeave cryptographic parity",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.2.1",
           "requirement": "Reuse qualified opaque derivation/key/sign/hash functions; implement only missing native operations",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_2_QUALIFICATION.json"
         },
         {
           "id": "SDK7.2.2",
           "requirement": "Qualify exact group keys, identities, nonces, commitments and address derivation against pinned Core",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_2_QUALIFICATION.json"
         },
         {
           "id": "SDK7.2.3",
           "requirement": "Qualify authorization, verification, network/context binding, malformed inputs, secure cleanup and ABI compatibility",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_2_QUALIFICATION.json"
         }
       ]
     },
@@ -461,8 +465,8 @@
       ]
     }
   ],
-  "accepted_sdk7_percent": 0,
-  "overall_sdk_percent": 62.0,
+  "accepted_sdk7_percent": 3,
+  "overall_sdk_percent": 62.3,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
   "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
 }

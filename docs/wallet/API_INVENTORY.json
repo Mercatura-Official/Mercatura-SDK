@@ -1529,7 +1529,7 @@
       ],
       "returns": "TransactionResources",
       "source": "sdk/python/src/mercatura/transactions/independent.py",
-      "source_sha256": "80884ddbda22dea718d96cd81efe287822447b5fd4e00a4e77f0ad46a4a9d28b"
+      "source_sha256": "163d37b9bcc521af6739ef84f2301eabe1ceba5f8d0867f74cc6f1d1995fb724"
     },
     {
       "qualified_name": "mercatura.transactions.psbt.StandardPSBT",
@@ -2175,7 +2175,7 @@
       ],
       "returns": "UnsignedStandardTransaction",
       "source": "sdk/python/src/mercatura/transactions/independent.py",
-      "source_sha256": "80884ddbda22dea718d96cd81efe287822447b5fd4e00a4e77f0ad46a4a9d28b"
+      "source_sha256": "163d37b9bcc521af6739ef84f2301eabe1ceba5f8d0867f74cc6f1d1995fb724"
     },
     {
       "qualified_name": "mercatura.wallet.psbt.prepare_psbt",

@@ -36,7 +36,7 @@ class UnsignedStandardTransaction:
     verification_cost: int
 
 
-def construct_standard(network,inputs,recipients,*,change=None,change_position=None,locktime=0,resources=None):
+def _ordered_container(network,inputs,recipients,*,change=None,change_position=None,locktime=0,resources=None):
     resources=TransactionResources() if resources is None else resources
     if type(resources) is not TransactionResources or type(inputs) is not tuple or not 1<=len(inputs)<=resources.maximum_inputs or any(type(item) is not TransactionInput for item in inputs):raise ValidationError(4005)
     if type(recipients) is not tuple or not recipients or any(type(item) is not TransactionOutput for item in recipients):raise ValidationError(4005)
@@ -51,9 +51,16 @@ def construct_standard(network,inputs,recipients,*,change=None,change_position=N
     raw=bytes.fromhex(ordered_unsigned(network,inputs,tuple(outputs),locktime=locktime))
     transaction=decode_transaction(raw,maximum_bytes=resources.maximum_bytes,maximum_inputs=resources.maximum_inputs,maximum_outputs=resources.maximum_outputs)
     if transaction.version!=2 or any(item.coinbase or item.script_sig or item.witness for item in transaction.inputs):raise ValidationError(4005)
-    count=len(inputs);cost=authorization_cost(count,0,0)
-    signed=FeeSize(len(raw)+2+authorization_witness_size(count,0,0),len(raw),cost)
-    resources.validate(transaction.metrics,cost);resources.validate(signed,cost)
+    resources.validate(transaction.metrics,0)
     indexes=tuple(index for index in range(len(outputs)) if index!=change_index)
     if tuple((transaction.outputs[index].amount,transaction.outputs[index].script) for index in indexes)!=tuple((item.amount,item.address.script_pub_key) for item in recipients):raise FinancialSafetyError(8006)
+    return transaction,indexes,change_index
+
+
+def construct_standard(network,inputs,recipients,*,change=None,change_position=None,locktime=0,resources=None):
+    resources=TransactionResources() if resources is None else resources
+    transaction,indexes,change_index=_ordered_container(network,inputs,recipients,change=change,change_position=change_position,locktime=locktime,resources=resources)
+    count=len(inputs);cost=authorization_cost(count,0,0)
+    signed=FeeSize(transaction.metrics.serialized+2+authorization_witness_size(count,0,0),transaction.metrics.serialized,cost)
+    resources.validate(signed,cost)
     return UnsignedStandardTransaction(network,transaction,indexes,change_index,signed,cost)

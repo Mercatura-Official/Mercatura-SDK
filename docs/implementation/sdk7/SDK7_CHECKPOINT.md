@@ -1,3 +1,29 @@
+# Current SDK7 ordered construction acceptance checkpoint
+
+SDK7.1-7 accepted/synchronized36%,overall65.60%,latestb7967dd.
+SDK7.8 qualified28 distinct source/28 fresh installed PASS,92 exact wheel entries;
+1000 inherited property cases ran because shared ordered container was factored.
+Pending this commit/push; after authoritative sync42%SDK7/66.20%overall.
+New public transaction GroupMember/AuthorizationGroup/UnsignedGroupTransaction uses
+existing ordered_unsigned/wire/TransactionResources, preserves all outputs/change,
+validates native per-input commitments and canonical per-key grouping/manifest,
+explicit activation/candidate height, previous-output identity and financial totals.
+Five pinned Core layout/serialization/ownership/size cases PASS; synthetic witness
+bytes are NOT signatures and prove neither transaction authorization nor live
+mempool/confirmation. Prior Core15+8 parityPASS. Production native unchanged7.2.
+Test-only Core oracle now also compiles unmodified script.cpp/transaction.cpp;
+initial missing linker dependencies corrected in SDK CMake only. No Core change.
+Frozen110/prior139/215/410/628/CorePASS; four inherited findings retained. All jobs
+complete, no daemon/mining/capacity benchmark; SDK6 signed candidate untouched.
+NEXT verify8 authoritative sync;7.9 reuse existing funding/change/fee guards through
+small shared helper, add group-aware preview and exact resource/savings comparisons.
+Keep estimates/counterfactual Standard models distinct from final measured signed
+fees and actual savings. Full group signing7.10, mixed authorization7.11, PSBT7.12,
+submission7.13, consolidation7.14, complete recovery7.15 mandatory. Continue7.18
+STOPowner, noSDK8.
+
+## Previous checkpoints
+
 # Current SDK7 group selection acceptance checkpoint
 
 7.1-6 accepted/synchronized30%,overall65.00%,latest7e702dc.

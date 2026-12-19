@@ -174,48 +174,52 @@
       "id": "SDK7.7",
       "title": "Group-aware coin selection",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.7.1",
           "requirement": "Typed automatic/prefer eligible MW/lowest fee/Standard-only/explicit groups/manual/consolidation policies",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_7_QUALIFICATION.json"
         },
         {
           "id": "SDK7.7.2",
           "requirement": "Respect explicit caller instructions, actual group eligibility and spending authority",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_7_QUALIFICATION.json"
         },
         {
           "id": "SDK7.7.3",
           "requirement": "Preserve confirmations maturity reservations resources costs and change safeguards",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_7_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "b7967dd4da98414962c64dae64bff96b60033bda"
     },
     {
       "id": "SDK7.8",
       "title": "Independent transaction construction",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.8.1",
           "requirement": "Core-compatible ordered inputs/outputs, separate repeated destinations and exact recipient/change accounting",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_8_QUALIFICATION.json"
         },
         {
           "id": "SDK7.8.2",
           "requirement": "Eligible grouped inputs and supported multiple groups using existing models",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_8_QUALIFICATION.json"
         },
         {
           "id": "SDK7.8.3",
           "requirement": "Validate activation serialization amounts authorization bytes weight verification cost and policy budgets",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_8_QUALIFICATION.json"
         }
       ]
     },
@@ -485,8 +489,8 @@
       ]
     }
   ],
-  "accepted_sdk7_percent": 30,
-  "overall_sdk_percent": 65.0,
+  "accepted_sdk7_percent": 36,
+  "overall_sdk_percent": 65.6,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
   "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
 }

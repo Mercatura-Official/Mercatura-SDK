@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "scope": "Ordered public group containers; no signing authority",
+  "entrypoints": [
+    {
+      "name": "mercatura.transactions.mercaweave.GroupMember",
+      "signature": "(input_index: int, public_key: bytes, nonce: bytes) -> None",
+      "source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727"
+    },
+    {
+      "name": "mercatura.transactions.mercaweave.AuthorizationGroup",
+      "signature": "(anchor: int, public_key: bytes, members: tuple[mercatura.transactions.mercaweave.GroupMember, ...]) -> None",
+      "source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727"
+    },
+    {
+      "name": "mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+      "signature": "(network: mercatura.network.NetworkParameters, transaction: mercatura.transactions.models.Transaction, recipient_indexes: tuple[int, ...], change_index: int | None, estimated_signed_metrics: mercatura.amounts.FeeSize, verification_cost: int, groups: tuple[mercatura.transactions.mercaweave.AuthorizationGroup, ...], spent_outputs: tuple[mercatura.transactions.models.SpentOutput, ...], candidate_height: int) -> None",
+      "source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727"
+    },
+    {
+      "name": "mercatura.transactions.mercaweave.group_manifest",
+      "signature": "(groups: tuple[mercatura.transactions.mercaweave.AuthorizationGroup, ...]) -> bytes",
+      "source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727"
+    },
+    {
+      "name": "mercatura.transactions.mercaweave.construct_grouped",
+      "signature": "(native: mercatura.crypto.native.NativeLibrary, network: mercatura.network.NetworkParameters, inputs: tuple[mercatura.transactions.models.TransactionInput, ...], recipients: tuple[mercatura.transactions.models.TransactionOutput, ...], *, spent_outputs: tuple[mercatura.transactions.models.SpentOutput, ...], members: tuple[mercatura.transactions.mercaweave.GroupMember, ...], candidate_height: int, change: mercatura.transactions.models.TransactionOutput | None = None, change_position: int | None = None, locktime: int = 0, resources: mercatura.transactions.independent.TransactionResources | None = None) -> mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+      "source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727"
+    }
+  ]
+}

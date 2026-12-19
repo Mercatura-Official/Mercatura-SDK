@@ -129,6 +129,32 @@ Read [comprehensive MercaWeave guidance](../native/MERCAWEAVE.md) before selecti
 group boundaries or consolidating funds. Grouped signing and actual Core spend
 qualification remain later SDK7 gates at this development checkpoint.
 
+## Construct an ordered public transaction
+
+`mercatura.transactions.mercaweave.construct_grouped(native, network, inputs,
+recipients, spent_outputs=..., members=..., candidate_height=...)` uses the same
+ordered container and resource policy as Standard PQ. `GroupMember` binds an exact
+input index to a public authorization key and nonce. Previous outputs must be in
+input order with exact outpoints, amounts and supported native scripts; obtain
+trusted evidence rather than accepting an untrusted caller's spending claims.
+
+The constructor verifies commitments, assigns each actual public key its earliest
+input as anchor and produces a canonical manifest. Distinct keys remain distinct
+groups. It preserves every repeated destination/amount, input sequence and recipient
+index, including explicitly positioned change. It checks total values and separate
+byte, weight, verification-cost and input/output budgets. The configured network
+must have MercaWeave active at the explicit candidate height. A regtest activation
+override is an isolated test profile, never a change to public-network constants.
+
+The result reports estimated final signed resources; its unsigned bytes and group
+manifest carry no authorization. A successful public layout check cannot establish
+private custody, valid signatures, current spendability, Core policy acceptance or
+confirmation. Mixed public containers are structurally supported; complete mixed
+signing still requires its later SDK7 qualification gate. Compare eligible group
+strategies for actual holdings rather than assuming that a MercaWeave recipient
+compresses Standard PQ input authorization. Preserve group recovery and custody
+boundaries described in the [MercaWeave guide](../native/MERCAWEAVE.md).
+
 ## Existing Core custody
 
 For RPC_BACKED roles, pass the qualified SDK3 WalletClient as `core_wallet`. `receive_core(operation, account=0, purpose="receive", label="", authorize=True)` delegates the existing journaled `getnewmercaweaveaddress` path, preserving recovery readiness and ambiguity protection. The local database pins the explicit endpoint/network/wallet binding before delegated execution. No independent seed is sent to Core.

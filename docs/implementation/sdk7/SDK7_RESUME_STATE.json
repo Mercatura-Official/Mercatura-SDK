@@ -1,20 +1,20 @@
 {
-  "status": "SDK7_7_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_synchronized_commit": "7e702dc0145d73d3fe14478c2acf39f29c487b7f",
-  "accepted_sdk7_percent": 30,
-  "overall_sdk_percent": 65.0,
-  "current_subphase": "SDK7.7",
-  "next": "Commit/push/verify SDK7.7 acceptance36%/65.60%, then SDK7.8 ordered group construction reusing existing serialization/limits and preserving all outputs.",
+  "status": "SDK7_8_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_synchronized_commit": "b7967dd4da98414962c64dae64bff96b60033bda",
+  "accepted_sdk7_percent": 36,
+  "overall_sdk_percent": 65.6,
+  "current_subphase": "SDK7.8",
+  "next": "Commit/push/verify SDK7.8 acceptance42%/66.20%; then7.9 shared safe funding/change and exact group resource/fee comparisons. Live signing and full recovery remain mandatory later.",
   "jobs": [],
   "owned_core_nodes": "STOPPED",
   "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-k6zy1slf; reuse only after ownership/profile verification; do not automatically use existing signed mixed candidate",
-  "last_accepted_subphase": "SDK7.6",
-  "qualification": "SDK7_7_QUALIFICATION.json",
+  "last_accepted_subphase": "SDK7.7",
+  "qualification": "SDK7_8_QUALIFICATION.json",
   "native_install": "build/sdk7-native-install",
   "passed": [
-    "24 distinct focused source and24 fresh installed tests;91 exact wheel entries",
-    "Final manual/selected-group and hard strategy-budget boundary checks PASS",
-    "Frozen110/prior139/215/410/628/Core unchanged; native7.2 evidence valid"
+    "28 source/28 installed;92 exact wheel entries;1000 inherited property cases",
+    "5 actual Core public layout cases and prior15+8 crypto/records parity",
+    "Frozen110/prior139/215/410/628/Core unchanged; native7.2 production unchanged"
   ],
   "required_later_group_recovery": "WalletRecovery.step/authorize_offline_custody explicitly5004 for group-containing recoveries until SDK7.15 implements/qualifies group attestations; group records retained/held",
   "unfinished_files": []

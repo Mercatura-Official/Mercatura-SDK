@@ -20,6 +20,36 @@
 #include <string>
 #include <iostream>
 int main(int argc,char** argv){
+    if(argc==2 && std::string_view(argv[1])=="--sdk7-transaction"){
+        // Public synthetic containers only. This reconstructs/compares layout;
+        // it deliberately makes no signature-authorization or mempool claim.
+        auto integer=[](size_t count,uint64_t& value){
+            std::array<uint8_t,8> bytes{};std::cin.read(reinterpret_cast<char*>(bytes.data()),count);
+            if(!std::cin)return false;value=0;for(size_t i=0;i<count;++i)value|=static_cast<uint64_t>(bytes[i])<<(8*i);return true;
+        };
+        uint64_t length=0,count=0;if(!integer(4,length) || length<10 || length>400000)return 1;
+        std::vector<uint8_t> raw(length);std::cin.read(reinterpret_cast<char*>(raw.data()),raw.size());
+        mercaweave::B32 genesis{};std::cin.read(reinterpret_cast<char*>(genesis.data()),genesis.size());
+        if(!std::cin || !integer(4,count) || count==0 || count>1000)return 1;
+        std::vector<CTxOut> spent;spent.reserve(count);
+        for(uint64_t i=0;i<count;++i){
+            uint64_t amount=0;if(!integer(8,amount) || amount>INT64_MAX)return 1;
+            std::array<uint8_t,34> script{};std::cin.read(reinterpret_cast<char*>(script.data()),script.size());if(!std::cin)return 1;
+            spent.emplace_back(static_cast<int64_t>(amount),CScript(script.begin(),script.end()));
+        }
+        if(std::cin.peek()!=std::char_traits<char>::eof())return 1;
+        try{
+            auto tx=mercaweave::DecodeTransaction(raw);auto mapping=mercaweave::Reconstruct(tx,spent);
+            mercaweave::Statistics stats;mercaweave::CheckOwnership(mapping,spent,genesis,stats);
+            auto sizes=mercaweave::Measure(tx);auto manifest=mercaweave::Manifest(mapping);
+            auto stripped=mercaweave::Wire(tx,false);std::array<uint8_t,32> wire_hash{},manifest_hash{};
+            CSHA256().Write(stripped.data(),stripped.size()).Finalize(wire_hash.data());
+            CSHA256().Write(manifest.data(),manifest.size()).Finalize(manifest_hash.data());
+            std::printf("{\"total\":%zu,\"stripped\":%zu,\"weight\":%zu,\"fee_bytes\":%zu,\"group_cost\":%zu,\"groups\":%zu,\"grouped_inputs\":%zu,\"stripped_sha256\":\"",sizes.total,sizes.stripped,sizes.weight,sizes.fee_bytes,4*mapping.groups.size()+mapping.inputs,mapping.groups.size(),mapping.inputs);
+            for(auto byte:wire_hash)std::printf("%02x",static_cast<unsigned>(byte));std::printf("\",\"manifest_sha256\":\"");
+            for(auto byte:manifest_hash)std::printf("%02x",static_cast<unsigned>(byte));std::puts("\"}");return 0;
+        }catch(const std::exception&){return 1;}
+    }
     if(argc==3 && std::string_view(argv[1])=="--sdk7-address"){
         std::array<uint8_t,2016> input{};
         std::cin.read(reinterpret_cast<char*>(input.data()),input.size());

@@ -1,3 +1,16 @@
+# SDK7.12 acceptance checkpoint
+
+SDK7.15 dependency accepted8520357;12 now qualified pendingthispush.
+Afterverifyaccepted76%SDK7/69.60%overall(actualweights1-12plus15).
+31source/31wheelpartial + current56source/56wheel with fullwatchofflinehandoff;
+CorePSBT confirmedexactbytes/fee6 preserved, nofinancialreplay.
+Next13 sharedpublic-onlyWalletSubmitter group/mixed/PSBT original validation
+and original-onlysubmission/reconciliation. Then14/16/17/18.
+CoreSTOPPED height110;currentcustodyONLY sdk7-active-custody.json.
+Oldsourceinactive;no backgroundjobs. FourinheritedmaintenancefindingsOPEN.
+
+## Prior checkpoint
+
 # SDK7.15 qualified checkpoint
 
 56 source/56freshinstalled wheelPASS,98exactentries; full110block live recoveryPASS.

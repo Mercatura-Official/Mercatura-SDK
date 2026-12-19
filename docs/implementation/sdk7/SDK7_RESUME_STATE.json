@@ -1,15 +1,15 @@
 {
-  "status": "SDK7_15_QUALIFIED_PENDING_SYNCHRONIZATION",
-  "last_synchronized_commit": "29a3660330fd2beffabbc90ba354e6890dfba401",
-  "accepted_sdk7_percent": 63,
-  "overall_sdk_percent": 68.3,
-  "current_subphase": "SDK7.15 prerequisite for12",
-  "next": "Push/verify this15 commit, then accepted69%/68.90%overall. Immediately finalize12 using CorePSBT report and56 current source/wheel incl10PSBT+6recovery withwatch/offline handoff; no new live spend needed. Then13/14/16/17/18.",
+  "status": "SDK7_12_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_synchronized_commit": "8520357e4471c0187c20cb6476d452a55de0ae84",
+  "accepted_sdk7_percent": 69,
+  "overall_sdk_percent": 68.9,
+  "current_subphase": "SDK7.12",
+  "next": "Push/verify12acceptance then accepted76%SDK7/69.60%overall. Continue13 extend shared WalletSubmitter original validation for group/mixed/PSBT without native requirement, qualify durable original-only ambiguity/reorg/restart; then14/16/17/18.",
   "jobs": [],
   "owned_core_nodes": "STOPPED",
   "reusable_fixture": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r at110; sdk7-active-custody.json selects sdk7-recovery-live/restored/wallet.sqlite; old source inactive. Recovery pw disposable isolated-sdk7-recovery-password.",
-  "last_accepted_subphase": "SDK7.11",
-  "qualification": "SDK7_15_QUALIFICATION.json",
+  "last_accepted_subphase": "SDK7.15 (dependency brought forward)",
+  "qualification": "SDK7_12_QUALIFICATION.json",
   "native_install": "build/sdk7-native-install",
   "passed": [
     "31 source/31 fresh installed partial tests;97 exact wheel entries",
@@ -21,14 +21,6 @@
     "56 current source/56 fresh installed wheelPASS;98 exact entries, no runtime dependencies"
   ],
   "required_later_group_recovery": "Implemented group-specific bounded verification/freshness/namespace dependency currently in final qualification",
-  "unfinished_files": [
-    "wallet/group_recovery.py",
-    "wallet/recovery.py group hook",
-    "wallet/groups.py readiness reporting",
-    "wallet/group_storage.py recovery retirement guard",
-    "test_mercaweave_recovery.py",
-    "2live scripts/reports",
-    "wheel inventory/doc changes"
-  ],
-  "remaining_required_interoperability": "Final15 acceptance then12 full acceptance;13/14/16/17/18 still open"
+  "unfinished_files": [],
+  "remaining_required_interoperability": "13 submission,14 consolidation,16 documentation,17integrated,18final. No other12/15gates remain."
 }

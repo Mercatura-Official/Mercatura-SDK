@@ -1,0 +1,24 @@
+{
+  "checkpoint": "/tmp/mercatura-sdk6-wallet-live-mw-2xklhd9r/sdk7-psbt-live/checkpoint.json",
+  "confirmations": 1,
+  "confirmed_balance": 1955,
+  "core_mempool_acceptance": true,
+  "core_sdk_finalized_bytes_equal": true,
+  "core_to_sdk_unsigned_conversion": true,
+  "core_wallet_enrichment_sign_false": true,
+  "custody": "Existing independent private wallet; no private material sent to Core. Offline role/no provider separately unit-qualified; not airgap certification.",
+  "fee_units": 6,
+  "mined_blocks": 1,
+  "owned_node_state": "STOPPED",
+  "repeated_recipient_units": [
+    500,
+    500
+  ],
+  "runtime_seconds": 19.918,
+  "schema_version": 1,
+  "sdk_native_signature": true,
+  "source_fixture_unchanged": true,
+  "status": "PASS",
+  "txid": "d02510db9b86740478f54154f707516ae80942ee9da5fc06ba13dbe138e18c32",
+  "unsigned_core_finalization_complete": false
+}

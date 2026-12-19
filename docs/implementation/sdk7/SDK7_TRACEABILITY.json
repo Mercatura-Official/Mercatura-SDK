@@ -315,27 +315,31 @@
       "id": "SDK7.12",
       "title": "PSBT and offline signing",
       "weight": 7,
-      "status": "IN_PROGRESS",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.12.1",
           "requirement": "Extend existing PSBT preparation and exact group metadata",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_12_QUALIFICATION.json"
         },
         {
           "id": "SDK7.12.2",
           "requirement": "Offline signing and watch-only file handoff with custody kept offline",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_12_QUALIFICATION.json"
         },
         {
           "id": "SDK7.12.3",
           "requirement": "Verification/finalization/Core interoperability and durable reservations",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_12_QUALIFICATION.json"
         },
         {
           "id": "SDK7.12.4",
           "requirement": "No physical-airgap certification claim from functional handoff",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_12_QUALIFICATION.json"
         }
       ]
     },
@@ -389,33 +393,34 @@
       "id": "SDK7.15",
       "title": "Backup restoration and recovery",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.15.1",
           "requirement": "Extend authenticated full backups for groups custody membership issuance imported material reservations/evidence",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_15_QUALIFICATION.json"
         },
         {
           "id": "SDK7.15.2",
           "requirement": "Qualify exact Core portable group formats with deliberate secret-export controls",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_15_QUALIFICATION.json"
         },
         {
           "id": "SDK7.15.3",
           "requirement": "Offline/watch restoration and bounded historical/interrupted recovery",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_15_QUALIFICATION.json"
         },
         {
           "id": "SDK7.15.4",
           "requirement": "Require external issuance freshness and financial completeness; never infer recovery from authentication/cursor alone",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_15_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "8520357e4471c0187c20cb6476d452a55de0ae84"
     },
     {
       "id": "SDK7.16",

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED",
+  "sdk_version": "1.0.0-dev",
+  "scope": "Core-compatible group PSBT public preparation, verification/finalization and private/watch/offline operation lifecycle",
+  "entrypoints": [
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBT",
+      "signature": "(global_map: tuple, input_maps: tuple, output_maps: tuple) -> None",
+      "source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBT.prepared",
+      "signature": "(self, native: mercatura.crypto.native.NativeLibrary, network: mercatura.network.NetworkParameters, *, candidate_height: int, resources: mercatura.transactions.independent.TransactionResources | None = None) -> mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+      "source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBT.inspect",
+      "signature": "(self, native: mercatura.crypto.native.NativeLibrary, network: mercatura.network.NetworkParameters, *, candidate_height: int, resources: mercatura.transactions.independent.TransactionResources | None = None) -> mercatura.transactions.group_psbt.GroupPSBTInspection",
+      "source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBT.finalize",
+      "signature": "(self, native, network, *, limits, candidate_height, resources=None)",
+      "source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.prepare_group_psbt",
+      "signature": "(unsigned_raw: bytes, previous_transactions: tuple[bytes, ...], *, members: tuple[mercatura.transactions.mercaweave.GroupMember, ...], standard_public_keys: tuple[bytes | None, ...] | None = None) -> mercatura.transactions.group_psbt.GroupPSBT",
+      "source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, *, candidate_height: int)",
+      "source": "sdk/python/src/mercatura/wallet/group_psbt.py",
+      "source_sha256": "b8d09bbacbc3916f61084f6cf753c474917035c1ec55b6d768fd7d915c678abc"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT.approve",
+      "signature": "(self, operation, psbt, recipients, *, change_indexes=(), limits, authorize=False)",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT.export",
+      "signature": "(self, ticket, *, authorize=False)",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT.sign",
+      "signature": "(self, ticket, *, authorize=False, allow_partial=False)",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT.accept",
+      "signature": "(self, ticket, result, *, native, authorize=False)",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT.result",
+      "signature": "(self, ticket)",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
+    }
+  ]
+}

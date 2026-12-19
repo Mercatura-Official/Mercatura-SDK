@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.12",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "implementation_commit": "29a3660330fd2beffabbc90ba354e6890dfba401",
+  "required_recovery_commit": "8520357e4471c0187c20cb6476d452a55de0ae84",
+  "core": "SDK7_12_CORE_PSBT_QUALIFICATION.json",
+  "api": "SDK7_12_API_CONTRACT.json",
+  "reused_unchanged_partial": "SDK7_12_PARTIAL_QUALIFICATION.json:31source/31installed, includes15StandardPSBT+6groupSigner; unchanged relevant implementation",
+  "current_source_and_wheel": "SDK7_15_QUALIFICATION.json/SDK7_15_WHEEL_QUALIFICATION.json:56source/56installed,98exactentries includes10GroupPSBT+6recovery with actual private/offline/watch handoff",
+  "qualified": [
+    "Public full-parent/witness-UTXO preparation, strict Core proprietary namespace/reference/length/input ownership and supplied/final signature validation",
+    "Offline signing with actual OFFLINE_SIGNER role and no provider; watched online application has no private vault/authority",
+    "Actual child exit after export, native failure, one-time immutable approval, original artifact and persistent input reservation/hold",
+    "Recovery15 prerequisite now accepted; imported monitoring proof/independent current issuance namespace/financial attestations required before watch approval",
+    "Actual Core unsigned conversion/sign-false enrichment, SDK signing, exact Core finalized bytes, mempool acceptance and confirmed synthetic spend; recipients500+500,fee6,exact1955wallet balance"
+  ],
+  "resource_scope": "Bounded SDK parser8MiB/1000inputs and namespace/unknown-property budgets distinct from Core limits; no financial mutation retries",
+  "baseline": "SDK7.15 unchanged frozen110/prior snapshots/Core/native evidence reused; full3840 at17/18",
+  "restrictions": [
+    "Functional offline handoff not physical airgap certification",
+    "Four inherited maintenance matters and restricted-build/no public distribution controls remain",
+    "No automatic Core-managed signer replacement, no private group material disclosed to Core"
+  ]
+}

@@ -269,7 +269,7 @@ Read [MercaWeave guidance](../native/MERCAWEAVE.md) when choosing group boundari
 Standard-only policy or mixed inputs; offline/PSBT and complete recovery remain their
 separate mandatory SDK7 gates.
 
-## PSBT and offline work in progress
+## PSBT and offline signing
 
 The SDK7.12 checkpoint adds `prepare_group_psbt`, `GroupPSBT` and
 `GroupWalletPSBT(groups, candidate_height=...)` over the shared PSBTv0 parser and
@@ -286,11 +286,15 @@ started operation cannot be silently re-signed or cancelled. A real process-exit
 test preserves the original exported artifact and hold after restart. This is
 functional software/file-handoff evidence, not physical airgap certification.
 
-This subphase is **not yet accepted**: live Core PSBT interoperability and complete
-watch-only recovery-dependent integration remain mandatory. Imported watch-only
-groups cannot bypass their existing recovery hold. Do not use these development
-interfaces to claim complete restoration or production readiness. Keep private
-group material in the offline custody process; pass only public metadata and signed
-artifacts to online services. Shared authorization can reduce eligible input costs
-but increases the importance of group custody and backup completeness. Read the
-[MercaWeave guide](../native/MERCAWEAVE.md) and recovery limitations above.
+Core conversion, public wallet enrichment with signing disabled, SDK native signing
+and Core finalization produced identical bytes and a confirmed synthetic spend.
+Watch-only import, independently attested group recovery and an actual offline-signer
+file handoff are qualified separately. Imported watch-only groups cannot bypass
+recovery holds or acquire private authority. Use GroupWalletRecovery as described
+in [group recovery](BACKUP_RECOVERY.md); authentication alone is insufficient.
+Keep private group material in the offline custody process; pass only public
+metadata and signed artifacts to online services. Shared authorization can reduce
+eligible input costs but increases the importance of group custody and backup
+completeness. Read the [MercaWeave guide](../native/MERCAWEAVE.md).
+These tests do not establish physical airgap certification or unrestricted
+production readiness.

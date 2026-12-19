@@ -8,6 +8,14 @@
       "problem": "Merchant authority/identity rejections were mapped to AMBIGUOUS_BROADCAST/FEE_LIMIT_EXCEEDED registry labels despite safe rejection",
       "correction": "Use existing FINANCIAL_READINESS_FAILED8011 and OPERATION_ID_CONFLICT8018; no change to authorization, accounting, ownership or uncertain-operation holds",
       "evidence": "SDK8_4_QUALIFICATION.json current24source/24freshinstalled cases incl exact registry names"
+    },
+    {
+      "id": "SDK8-AGGREGATE-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "requirement": "Exact wallet/merchant aggregate assets are distinct from per-transaction MAX_MONEY",
+      "correction": "Narrow WalletSynchronizer.balances aggregate guard removal; all existing per-transaction/readiness/counter bounds preserved",
+      "evidence": "SDK8_AGGREGATE_001_QUALIFICATION.json"
     }
   ],
   "open_implementation_gates": [

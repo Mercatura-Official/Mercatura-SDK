@@ -81,9 +81,8 @@ class WalletSynchronizer:
             status=self.provider.status();ready=status.synchronized and status.height==height and status.block_hash==anchor
             with self.database._atomic(write=False) as db:
                 ready=ready and db.execute('SELECT revision FROM wallet_sync WHERE singleton=1').fetchone()[0]==revision
-        if ready:
-            from mercatura.amounts import MAX_MONEY
-            if values['confirmed']+values['unconfirmed']+values['immature']>MAX_MONEY:raise WalletError(6008)
+        # Aggregate wallet assets are exact accounting integers. MAX_MONEY is
+        # enforced on individual protocol amounts/transactions, not this sum.
         return BalanceSnapshot(values['confirmed'],values['unconfirmed'],values['immature'],values['unknown'],values['conflicted'],values['reserved'],values['confirmed']-values['reserved_confirmed'] if ready else None,height,anchor,ready)
 
     def _bootstrap(self,db):

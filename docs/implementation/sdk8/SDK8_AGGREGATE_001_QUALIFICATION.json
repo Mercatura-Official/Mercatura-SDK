@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "finding": "SDK8-AGGREGATE-001",
+  "severity": "MEDIUM",
+  "category": "Availability and monetary-model correctness; original behavior financially failclosed",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "base_commit": "44a4f4fce76fc7d645a40d21532e42463b5a5509",
+  "isolated_checkout": ".qualification/sdk8/aggregate-checkout",
+  "investigation": "Actual original3case run:2PASS/1ERROR; WalletSynchronizer.balances raisesWalletError6008 when legitimate aggregate confirmed assets exceed individual transaction MAX_MONEY",
+  "specification": "SDK_MONETARY_SPECIFICATION.md:MAX_MONEY is monetary validation boundary, not aggregate currency supply cap; exact balance/accounting aggregates distinct from individual protocol values",
+  "correction": "Remove only three-line aggregate MAX_MONEY rejection; preserve exact64-digit aggregate parser, nonnegative/reservation relationships, recovery/cursor/source revision/anchor checks, and per-Amount/per-transaction validation",
+  "source_cases": 8,
+  "installed_cases": 8,
+  "tests": "3newaggregate/watch/counter/hold cases +5unchangedpartial-sync budget/restart/reorg/corruption cases",
+  "scope": "Synthetic publicwatch/SQLite/qualifiedfunction execution; no Core/live financial run or unrestricted capacity claim",
+  "core_modified": false,
+  "native_modified": false,
+  "new_dependencies": [],
+  "wheel_entries": 105,
+  "artifact_negative_checks": {
+    "modified_sdk_bytes": "REJECTED",
+    "unexpected_entry": "REJECTED",
+    "duplicate_entry": "REJECTED"
+  },
+  "wheel": "SDK8_AGGREGATE_001_WHEEL_QUALIFICATION.json",
+  "source_sha256": "1791ae33848b3620da9977b01d433eb66d78c9c5e8015b395a61f61f2028a6a7",
+  "evidence": {
+    ".qualification/sdk8/aggregate/corrected-source.txt": "bc6f130d30b0997cd0d3164d8ee917c9e7c1cbebb6e50a7433c57e5124a90c5d",
+    ".qualification/sdk8/aggregate/original-source.txt": "33bfa319c404ebe41042a22a1231c0700323196eb6e96023abbeecdfa350be0d",
+    ".qualification/sdk8/aggregate/wheel.json": "a1726a7198ba603f9fc3717dbe271ff24e3af9b82b8df3604b4ae529ab40a631",
+    ".qualification/sdk8/aggregate/wheel.txt": "b4c685206c9cd846a660b923cb86b546570115c317035847f0032c69e15ec515"
+  },
+  "sdk8_accepted_percent": 25,
+  "overall_sdk_percent": 73,
+  "subphase5_accepted": false
+}

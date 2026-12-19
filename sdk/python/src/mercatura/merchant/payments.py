@@ -191,6 +191,8 @@ class MerchantPaymentMonitor(PaymentReader):
             if state in (InvoiceState.CREATED,InvoiceState.AWAITING_PAYMENT,InvoiceState.PAYMENT_DETECTED,InvoiceState.PARTIALLY_PAID,InvoiceState.CONFIRMING):
                 state=InvoiceState.PARTIALLY_PAID if updated[0]<invoice_record.amount.units else InvoiceState.CONFIRMING
             db.execute('UPDATE m_invoices SET state=?,revision=? WHERE instance=? AND merchant=? AND id=?',(state.value,revision,self.instance,self.merchant,invoice))
+        from .handling import update_activity
+        update_activity(self,db,receipt,invoice,record,json.loads(original) if type(original) is str else original)
 
     def step(self,*,maximum_rows: int=128):
         if type(maximum_rows) is not int or not 1<=maximum_rows<=min(1000,self.store.policy.maximum_page_size):raise ValidationError(4005)

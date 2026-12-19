@@ -54,6 +54,20 @@ class InvoicePolicy:
 
 
 @dataclass(frozen=True)
+class InvoiceHandlingPolicy:
+    late_payments: str='REVIEW'
+    excess_payments: str='REVIEW'
+    version: int=1
+
+    def __post_init__(self):
+        if (type(self.version) is not int or self.version!=1 or type(self.late_payments) is not str
+                or type(self.excess_payments) is not str or self.late_payments not in ('REVIEW','ACCEPT')
+                or self.excess_payments not in ('REVIEW','ACCEPT')):raise ValidationError(4005)
+
+    def to_dict(self):return dict(version=1,late_payments=self.late_payments,excess_payments=self.excess_payments)
+
+
+@dataclass(frozen=True)
 class Invoice:
     invoice_id: str
     merchant_id: str
@@ -193,6 +207,7 @@ class InvoiceService(InvoiceLifecycle):
 
     def create(self,invoice: str,order_reference: str,amount: Amount,*,scheme: str='STANDARD_PQ',
                created_at: int|None=None,lifetime_seconds: int|None=None,required_confirmations: int|None=None,
+               handling_policy: 'InvoiceHandlingPolicy|None'=None,
                authorize: bool=False) -> Invoice:
         if authorize is not True:raise FinancialSafetyError(8011)
         identifier(invoice);identifier(order_reference)
@@ -204,6 +219,9 @@ class InvoiceService(InvoiceLifecycle):
         request=dict(wallet_id=self.allocator.issuer.binding.wallet_id,issuer_context=self.allocator.issuer.context,
                      amount_base_units=amount.to_json(),scheme=scheme,created_at=created_at,lifetime_seconds=policy.lifetime_seconds,
                      required_confirmations=policy.required_confirmations)
+        if handling_policy is not None and type(handling_policy) is not InvoiceHandlingPolicy:raise ValidationError(4005)
+        handling=InvoiceHandlingPolicy() if handling_policy is None else handling_policy
+        if handling_policy is not None:request['handling_policy']=handling.to_dict()
         with self.store._read() as db:
             old=self._invoice(db,invoice)
             if old is not None:
@@ -226,5 +244,6 @@ class InvoiceService(InvoiceLifecycle):
             self.merchants._merchant(db,self.merchant,active=True)
             state=InvoiceState.EXPIRED if now>=expires else InvoiceState.AWAITING_PAYMENT
             db.execute('INSERT INTO m_invoices(instance,merchant,id,terms,state) VALUES (?,?,?,?,?)',(self.instance,self.merchant,invoice,canonical(terms),state.value))
+            db.execute('INSERT INTO m_invoice_handling VALUES (?,?,?,?)',(self.instance,self.merchant,invoice,canonical(handling.to_dict())))
             self._event(db,'INVOICE_CREATED',invoice,0,dict(amount_base_units=amount.to_json(),state=state.value),now)
             return self._invoice(db,invoice)

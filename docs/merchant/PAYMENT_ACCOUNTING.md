@@ -28,7 +28,7 @@ Amounts have different meanings:
 | `requested` | Original immutable `Amount` obligation |
 | `known_observed` | Sum of distinct authoritatively recognized positive outputs, retained after spending, conflicts or reorganization |
 | `sdk_accounted` | Incoming value recorded once in the durable SDK receipt journal; independent external ledgers retain their own authority |
-| `known_confirmed` | Last complete local active-chain subtotal, with no present freshness claim |
+| `known_confirmed` | Processed known active-chain subtotal; unknown receipts are excluded, with no present freshness claim |
 | `current_confirmed` | Current complete verified subtotal, or `None` |
 | `settled` / `refunded` | Unavailable until the separately qualified settlement/refund controllers establish their projections |
 | `unknown_receipts` | Recognized receipts whose current evidence needs reconciliation |

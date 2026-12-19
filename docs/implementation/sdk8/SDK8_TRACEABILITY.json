@@ -201,70 +201,76 @@
       "id": "SDK8.6",
       "title": "Confirmations, settlement and reorganizations",
       "weight": 8,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.6.1",
           "requirement": "Merchant default6 configurable positive confirmations, preserve exchange24 and maturity100/101 distinctions",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_6_QUALIFICATION.json"
         },
         {
           "id": "SDK8.6.2",
           "requirement": "Confirmation progression and settlement eligibility with durable idempotent effects",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_6_QUALIFICATION.json"
         },
         {
           "id": "SDK8.6.3",
           "requirement": "Confirmation loss/reorg/conflict/reconciliation holds with auditable reversals",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_6_QUALIFICATION.json"
         },
         {
           "id": "SDK8.6.4",
           "requirement": "Reevaluate thresholds on tip depth changes even while receipt block remains active",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_6_QUALIFICATION.json"
         },
         {
           "id": "SDK8.6.5",
           "requirement": "Separate observation settlement fulfillment and nonguaranteed future finality",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_6_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "83a941a081afe76b072d6f57de2a76da27a0d124"
     },
     {
       "id": "SDK8.7",
       "title": "Partial, excess, expired and late payments",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.7.1",
           "requirement": "Exact/underpayment/multiple-partial/overpayment accounting with explicit configurable policies",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_7_QUALIFICATION.json"
         },
         {
           "id": "SDK8.7.2",
           "requirement": "Expiry and late observation/discovery uncertainty with explicit merchant disposition",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_7_QUALIFICATION.json"
         },
         {
           "id": "SDK8.7.3",
           "requirement": "Preserve original obligation and all received evidence/amounts",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_7_QUALIFICATION.json"
         },
         {
           "id": "SDK8.7.4",
           "requirement": "Handle reorganized and duplicate observations without double effects",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_7_QUALIFICATION.json"
         },
         {
           "id": "SDK8.7.5",
           "requirement": "No discarded funds, ownership erasure, automatic unauthorized refund or reassignment",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_7_QUALIFICATION.json"
         }
       ]
     },

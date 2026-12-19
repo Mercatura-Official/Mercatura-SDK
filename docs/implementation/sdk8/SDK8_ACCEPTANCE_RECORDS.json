@@ -75,8 +75,8 @@
     {
       "id": "SDK8.6",
       "weight": 8,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "83a941a081afe76b072d6f57de2a76da27a0d124",
       "requirement_ids": [
         "SDK8.6.1",
         "SDK8.6.2",
@@ -89,7 +89,7 @@
     {
       "id": "SDK8.7",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "commit": null,
       "requirement_ids": [
         "SDK8.7.1",

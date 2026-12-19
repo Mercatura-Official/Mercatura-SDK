@@ -69,3 +69,18 @@ MERCHANT_GUARDS=MERCHANT_GUARDS+(
     "CREATE TRIGGER m_settlement_retain BEFORE DELETE ON m_settlements BEGIN SELECT RAISE(ABORT,'permanent settlement evidence'); END",
     "CREATE TRIGGER m_settlement_totals_retain BEFORE DELETE ON m_settlement_totals BEGIN SELECT RAISE(ABORT,'permanent settlement projection'); END",
 )
+
+MERCHANT_SCHEMA_V20=MERCHANT_SCHEMA
+MERCHANT_HANDLING_SCHEMA=(
+    "CREATE TABLE m_invoice_handling (instance TEXT NOT NULL, merchant TEXT NOT NULL, invoice TEXT NOT NULL, policy TEXT NOT NULL, PRIMARY KEY(instance,merchant,invoice), FOREIGN KEY(instance,merchant,invoice) REFERENCES m_invoices(instance,merchant,id))",
+    "CREATE TABLE m_receipt_activity (receipt INTEGER PRIMARY KEY REFERENCES m_receipts(sequence), source TEXT NOT NULL, active TEXT NOT NULL, late INTEGER NOT NULL CHECK(late IN (0,1)))",
+    "CREATE TABLE m_invoice_activity (instance TEXT NOT NULL, merchant TEXT NOT NULL, invoice TEXT NOT NULL, active TEXT NOT NULL, late_active TEXT NOT NULL, ever_late TEXT NOT NULL, PRIMARY KEY(instance,merchant,invoice), FOREIGN KEY(instance,merchant,invoice) REFERENCES m_invoices(instance,merchant,id))",
+)
+MERCHANT_SCHEMA=MERCHANT_SCHEMA_V20+MERCHANT_HANDLING_SCHEMA
+MERCHANT_GUARDS=MERCHANT_GUARDS+(
+    "CREATE TRIGGER m_handling_immutable_update BEFORE UPDATE ON m_invoice_handling BEGIN SELECT RAISE(ABORT,'immutable invoice handling policy'); END",
+    "CREATE TRIGGER m_handling_retain BEFORE DELETE ON m_invoice_handling BEGIN SELECT RAISE(ABORT,'permanent invoice handling policy'); END",
+    "CREATE TRIGGER m_activity_identity BEFORE UPDATE OF receipt,source,late ON m_receipt_activity BEGIN SELECT RAISE(ABORT,'immutable receipt activity identity'); END",
+    "CREATE TRIGGER m_activity_retain BEFORE DELETE ON m_receipt_activity BEGIN SELECT RAISE(ABORT,'permanent receipt activity'); END",
+    "CREATE TRIGGER m_invoice_activity_retain BEFORE DELETE ON m_invoice_activity BEGIN SELECT RAISE(ABORT,'permanent invoice activity'); END",
+)

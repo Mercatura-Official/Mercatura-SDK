@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.7",
+  "public_import": "mercatura.merchant",
+  "interfaces": {
+    "InvoiceHandlingPolicy": "Immutable version1; late_payments and excess_payments each REVIEW(default) or explicit ACCEPT; never financial authorization",
+    "InvoiceService.create(handling_policy=...)": "Persist original handling policy with new invoice; explicit policy participates in idempotency; legacy/default requests remain compatible",
+    "InvoicePaymentHandling.step": "Bounded receipt/settlement reconciliation and source-indexed activity backfill; durable cursor and immutable output identities",
+    "InvoicePaymentHandling.policy": "Original explicit policy or fixed legacy default version1",
+    "InvoicePaymentHandling.snapshot": "Typed InvoiceFunding with requested/ever-observed/known-active/nullable-current-active/remaining/excess/late/settled amounts and review reasons"
+  },
+  "funding_states": ["UNKNOWN", "UNPAID", "PARTIAL", "EXACT", "EXCESS"],
+  "timing_states": ["ACTIVE", "EXPIRED_UNPAID", "EXPIRED_WITH_RECEIPTS_OR_UNKNOWN", "LATE_DISCOVERY"],
+  "notification_types": ["PARTIAL_PAYMENT", "REQUESTED_AMOUNT_RECEIVED", "EXCESS_PAYMENT", "LATE_PAYMENT_DISCOVERED", "RECONCILIATION_REQUIRED"],
+  "receipt_activity": "Active confirmed or mempool receipts can satisfy current funding; conflicted/replaced receipts retain permanent historical accounting but do not satisfy it; unknown evidence holds currentness",
+  "late_evidence": "First merchant discovery after expiry is recorded; original broadcast time is not inferred",
+  "preservation": "No original amount/recipient changes, erased ownership or discarded funds; no automatic refund or fulfillment",
+  "persistence": "Existing SQLiteExchangeStore schema20 to21; immutable invoice handling policy and exact per-receipt/per-invoice activity projections; existing source and settlement machinery reused",
+  "future_languages": "Preserve versioned policy semantics, nullable currentness and exact arbitrary-precision aggregate decimal strings; do not interpret notification events as spending authorization"
+}

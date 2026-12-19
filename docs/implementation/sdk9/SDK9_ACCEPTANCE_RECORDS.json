@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "owner_authorization": "CombinedSDK9\u2013SDK10directive; SDK8accepted; automaticSDK10afterSDK9; stopafterSDK10/noSDK11",
-  "sdk9_accepted_percent": 10,
+  "sdk9_accepted_percent": 13,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 76.6,
+  "overall_sdk_percent": 76.78,
   "subphases": [
     {
       "id": "SDK9.1",
@@ -33,15 +33,15 @@
       "id": "SDK9.4",
       "title": "Unified error architecture",
       "weight": 3,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "824d4d99b5a72cd589110cb345a125f6c09332f0",
       "qualification": "SDK9_4_QUALIFICATION.json"
     },
     {
       "id": "SDK9.5",
       "title": "RPC transport and compatibility",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "commit": null,
       "qualification": "SDK9_5_QUALIFICATION.json"
     },

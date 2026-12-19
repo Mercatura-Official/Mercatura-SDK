@@ -9013,10 +9013,10 @@
       "source_sha256": "ae36aa1f26e028ba935112721ced0e1a9a05d6c44fad95ffa9d6ed0c8d653209",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ConnectionState",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9084,10 +9084,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.RPCClient",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9113,10 +9113,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.RPCRequest",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9142,10 +9142,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.RPCResponse",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9201,10 +9201,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.JSONRPCCodec",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9230,10 +9230,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.Credentials",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9259,10 +9259,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.CredentialProvider",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9288,10 +9288,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.StaticCredentials",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9317,10 +9317,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.EnvironmentCredentials",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9346,10 +9346,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ApplicationCredentials",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9375,10 +9375,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.CookieCredentials",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9422,10 +9422,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.Endpoint",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9444,10 +9444,10 @@
       "source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ExecutionClass",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9466,10 +9466,10 @@
       "source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.Capability",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9488,10 +9488,10 @@
       "source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.RPCDomain",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9523,10 +9523,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.RPCMethod",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9545,10 +9545,10 @@
       "source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.METHODS",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9576,10 +9576,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.BlockHashRequest",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9605,10 +9605,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.BlockHeaderRequest",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9634,10 +9634,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.TxOutRequest",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9656,10 +9656,10 @@
       "source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.TypedCall",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9739,10 +9739,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.TypedRPC",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9761,10 +9761,10 @@
       "source_sha256": "fe1279c29603208aa5ebd7816fdb65b5b041bb5141b272be3991602a268dcc52",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.hashIdentifier",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9785,10 +9785,10 @@
       "source_sha256": "fe1279c29603208aa5ebd7816fdb65b5b041bb5141b272be3991602a268dcc52",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.hexBytes",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9809,10 +9809,10 @@
       "source_sha256": "fe1279c29603208aa5ebd7816fdb65b5b041bb5141b272be3991602a268dcc52",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.fieldValue",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9833,10 +9833,10 @@
       "source_sha256": "fe1279c29603208aa5ebd7816fdb65b5b041bb5141b272be3991602a268dcc52",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.freezeJSON (internal)",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9864,10 +9864,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ChainInfo",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9893,10 +9893,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.NetworkInfo",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9922,10 +9922,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.BlockHeader",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9951,10 +9951,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.UTXOInfo",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -9980,10 +9980,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletInfo",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -10009,10 +10009,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WalletTransaction",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -10031,10 +10031,10 @@
       "source_sha256": "af43dd2d279d6bd1fe312cf463f14a78d1c750e303e49191e6be82a13d020a8f",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.TransportResponse",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -10072,10 +10072,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.Transport",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",
@@ -10119,10 +10119,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.HTTPTransport",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_5_QUALIFICATION.json (TypeScript); Go NOT_IMPLEMENTED",
+      "restriction": "160 public metadata records; qualified explicit read-only/admin subset; financial operations require later qualified journal-backed interfaces. Types map to interfaces where idiomatic; no Python application runtime.",
       "authoritative_requirement_ids": [
         "RPC-001",
         "RPC-002",

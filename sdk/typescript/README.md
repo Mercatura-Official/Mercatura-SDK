@@ -4,8 +4,11 @@ Development version1.0.0-dev. SDK9 is being implemented against accepted Python
 SDK3–SDK8 and pinned Mercatura Core1.0.4. This package currently exports exact monetary/fee primitives, explicit network
 profiles and activation/identity rules, Standard PQ/MercaWeave address and script
 encoding, all 124 stable error identifiers, safe error categories and execution
-outcome metadata, version/pin constants and typed representation contracts. It does not
-yet claim RPC, wallet, exchange or merchant parity. Availability is defined by actual public
+outcome metadata, version/pin constants and typed representation contracts. The
+RPC layer includes explicit endpoints and credentials, lossless JSON, HTTP/TLS,
+per-connection identity verification, deadlines/cancellation, bounded queues,
+wallet routing, the 160-entry public catalogue and typed response interfaces.
+It does not yet claim independent wallet, exchange or merchant parity. Availability is defined by actual public
 exports and recorded acceptance evidence, never by planned interfaces.
 
 Qualified build/runtime baselines are Node22.24.0 and24.24.0 on Linuxx86-64,
@@ -27,3 +30,12 @@ transaction-size, fee, storage and congestion benefits depend on actual inputs.
 Preserve group distribution, retirement, backup and recovery evidence, configure
 policies explicitly, and retain Standard PQ as the separate-authorization
 alternative. An invoice, preview or notification never authorizes spending.
+
+Use `bigint` for exact RPC integers and `ExactDecimal` for decimal JSON tokens.
+`Amount` and `SignedAmount` serialize as exact MCA numbers through `JSONRPCCodec`;
+ordinary JSON stringification has a separate base-unit representation. A raw
+RPC request cannot authorize financial operations. Journal-backed transaction
+interfaces remain under implementation. Explicit administrative mutation and
+read-only batches pass the same transport and identity checks. Cancellation
+after possible submission preserves an ambiguous outcome. Close clients to
+release sockets; closing a wallet view leaves its parent client available.

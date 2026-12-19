@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK9.5",
+  "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "public_rpc_catalogue_entries": 160,
+  "audited_live_public_methods": 159,
+  "live_unavailable_public_method": "getzmqnotifications; pinned build has ZMQ disabled",
+  "source_unique_rpc_cases": 31,
+  "current_source_rpc_executions": 62,
+  "source_runtimes": [
+    "22.24.0",
+    "24.24.0"
+  ],
+  "adjacent_reuse": {
+    "primitive_cases": 10,
+    "error_cases": 7,
+    "evidence": "SDK9_4_QUALIFICATION.json; relevant modules unchanged; current package consumers also reexecute all 17 adjacent cases"
+  },
+  "installed_cases_per_runtime_and_format": 48,
+  "installed_executions": 192,
+  "installed_runs": [
+    {
+      "node": "22.24.0",
+      "format": "esm",
+      "tests": 48,
+      "generated_cases": 1000
+    },
+    {
+      "node": "22.24.0",
+      "format": "cjs",
+      "tests": 48,
+      "generated_cases": 1000
+    },
+    {
+      "node": "24.24.0",
+      "format": "esm",
+      "tests": 48,
+      "generated_cases": 1000
+    },
+    {
+      "node": "24.24.0",
+      "format": "cjs",
+      "tests": 48,
+      "generated_cases": 1000
+    }
+  ],
+  "isolated_import_and_declaration_cases": 8,
+  "shared_transport_vector_counts": {
+    "request_valid": 5,
+    "request_invalid": 9,
+    "response_valid": 8,
+    "response_invalid": 23,
+    "numeric_precision": 11,
+    "wallet_routing": 11,
+    "batch_valid": 4,
+    "batch_invalid": 7
+  },
+  "executed_shared_transport_vectors_per_rpc_run": 78,
+  "shared_primitive_cases_per_installed_run": 1000,
+  "live_integration": {
+    "faucet_initial_accounting_complete": false,
+    "fixture": ".qualification/sdk8/fixtures/merchant-main",
+    "height_after": 128,
+    "height_before": 128,
+    "mining_performed": false,
+    "python_application_runtime": false,
+    "python_role": "Maintainer-only owned Core lifecycle guard; all qualified RPC calls execute independently in Node",
+    "runs": [
+      {
+        "format": "esm",
+        "log": ".qualification/sdk9/live-rpc/node22-esm.txt",
+        "node": "22.24.0",
+        "tests": 8
+      },
+      {
+        "format": "cjs",
+        "log": ".qualification/sdk9/live-rpc/node22-cjs.txt",
+        "node": "22.24.0",
+        "tests": 8
+      },
+      {
+        "format": "esm",
+        "log": ".qualification/sdk9/live-rpc/node24-esm.txt",
+        "node": "24.24.0",
+        "tests": 8
+      },
+      {
+        "format": "cjs",
+        "log": ".qualification/sdk9/live-rpc/node24-cjs.txt",
+        "node": "24.24.0",
+        "tests": 8
+      }
+    ],
+    "status": "PASS",
+    "test_executions": 32,
+    "transactions_created": false,
+    "wallet_readiness": "sdk8-merchant-rpc accounting complete; sdk8-faucet authoritative catchup hold or completed catchup verified; no flag override or forced balance"
+  },
+  "live_qualification_runtime": "Installed ESM/CJS archives on Node22.24.0/24.24.0, --no-addons and PATH=/nonexistent; Python owns fixture lifecycle only",
+  "identity_and_reconnection": "Explicit TCP/TLS sockets verified against chain, genesis, signet challenge and Core10004 before ordinary use; HTTP agent cannot replace a dead socket; reconnect re-verifies before execution",
+  "financial_raw_boundary": "Financial and unknown raw methods blocked; package-private mutation capability is not exported from @mercatura/sdk; controlled operations are never retried; full journal-backed transaction/wallet workflows remain later gates",
+  "concurrency": "Per-client ordinary invocation serialization as accepted Python; bounded transport supports up to4connections and256queued operations; cancellation removes queued work",
+  "tls": "TLS>=1.2 configured, custom CA, successful local HTTPS and explicit untrusted-chain/hostname rejection tested; no verification bypass",
+  "exact_json": "All integer tokens bigint, exact decimal tokens ExactDecimal; duplicate keys, UTF8 errors, lone surrogates, envelope/ID/batch ambiguity and bounded nesting/tokens/bytes rejected",
+  "runtime_dependencies": [],
+  "core_modified": false,
+  "mining_performed": false,
+  "package_qualification": "SDK9_5_PACKAGE_QUALIFICATION.json",
+  "source_logs": [
+    ".qualification/sdk9/rpc-current-node22.txt",
+    ".qualification/sdk9/rpc-current-node24.txt"
+  ],
+  "installed_logs": ".qualification/sdk9/package-5/functional-*.txt",
+  "failed_attempts": [
+    {
+      "log": ".qualification/sdk9/rpc-node24-first.txt",
+      "finding": "27/28 passed; closed pinned-socket callback threw asynchronously",
+      "disposition": "Corrected callback error delivery; current source and installed tests pass; no unverified mutation transmission observed"
+    },
+    {
+      "log": ".qualification/sdk9/rpc-package-qualification-failed-declaration.txt",
+      "finding": "Public declarations referenced build-only Node inspection/Buffer types",
+      "disposition": "Private inspection symbol and Uint8Array public representation; isolated strict consumers now pass"
+    },
+    {
+      "log": ".qualification/sdk9/live-rpc-qualification-failed-wallet-readiness.txt",
+      "finding": "Original faucet accounting incomplete; Core-4 balance refusal",
+      "disposition": "Actual Core/Python diagnosis preserved; ready merchant wallet and recovery-held faucet qualified independently"
+    },
+    {
+      "log": ".qualification/sdk9/live-rpc-qualification-failed-static-readiness.txt",
+      "finding": "Core catch-up completed asynchronously between language runs",
+      "disposition": "Qualify authoritative readiness and rechecked completion, preserve successful strict negative proof"
+    }
+  ],
+  "held_core_negative_evidence": {
+    ".qualification/sdk9/live-rpc/held-proof-node22-esm.txt": "bb58ae179908dfac5e35c8eaae34f5109b70f2ff716a19b68b19472c953f594a",
+    ".qualification/sdk9/live-rpc/held-proof-source.mjs": "0012c9eb935d3f743c29a0599b4fff9322c76c4a60f4c96a467e6a0f4a7cf17c",
+    ".qualification/sdk9/live-rpc/wallet-diagnostic.txt": "6ea591974fbf25ec14c4af847ebe5fab3d818eee64f8a53df3851b93b29efd64"
+  },
+  "source_sha256": {
+    "sdk/typescript/src/rpc-transport.ts": "8f908563c2e24bdfa3cd4b7336785aa97d6a56e6d0dc6e3f8e954727063cccfa",
+    "sdk/typescript/src/rpc-catalogue.ts": "371634fd93527d9d2bdba499ebb0950a2d9a5e8b3f306636fafda17308a9e434",
+    "sdk/typescript/src/rpc-models.ts": "07c8078629b9b0ac88bac5c7589de9a9ea02a0232200f1a30462d4a2aaee831a",
+    "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002",
+    "sdk/typescript/src/rpc-codec.ts": "dc2a53e3ec1ea0cb4973d6bb6799b99ada063dd6c28b65dc010bfbdc92409af0",
+    "sdk/typescript/src/rpc-config.ts": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8",
+    "sdk/typescript/src/rpc-client.ts": "1a3b4c359d71c977cd040cbb3743bec1cb49472223685c13fee76a3ec8af181e",
+    "sdk/typescript/src/index.ts": "1280643ba4afdda2fbedd6938df59eaa6fdd9f642b349bedfd1516d4697a98ca",
+    "sdk/typescript/tests/rpc.test.mjs": "a14ed03b6ce58d40f43ba94f31e2b2b4742bfeca181a6189bd25c08210aa6f40",
+    "sdk/typescript/tests/rpc-live.mjs": "0c5308b8fdd99721c72ee3de42d86a1c3109acfe5980ea4411d6342b2344aa4d",
+    "scripts/sdk9_rpc_live.py": "355746a5d886de3b3e4467a6e10cd9580956bbd2303886b64893b9aad411902c"
+  },
+  "sdk10_started": false,
+  "sdk11_started": false
+}

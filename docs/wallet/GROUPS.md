@@ -84,6 +84,51 @@ required. Preserve independent custody/recovery boundaries rather than combining
 groups solely for theoretical fee savings. See the economics discussion below and
 the [comprehensive MercaWeave guide](../native/MERCAWEAVE.md).
 
+## Plan eligible inputs without authorizing spending
+
+`GroupCoinSelector(groups, provider, policy=GroupSelectionPolicy(...))` extends the
+shared wallet selection/reservation controller. `plan(target, fee_rate=...,
+base_size=..., maximum_fee=..., explicit_inputs=None)` returns a public immutable
+estimate. Supply exact integer `Amount`/`FeeRate` values and a conservative unsigned
+base size including intended output/change framing; the later funding/signing
+stages must verify the actual transaction and final fees.
+
+Policies are `automatic`, `prefer_mercaweave`, `lowest_estimated_fee`,
+`standard_only`, `selected_groups`, `manual` and `consolidation`. Selected-group
+policy requires explicit permanent group UUIDs and never falls back to other
+groups or Standard PQ. Manual inputs retain caller order and every requested
+input; unaffordable/unsupported requests are rejected rather than shortened.
+Consolidation planning alone does not move funds or change customer accounting.
+
+Default budgets are4096 examined candidates,128 inputs,128 records/page,16 strategy
+trials and one confirmation for ordinary outputs. Coinbase selection still requires
+at least101 confirmations. Input, transaction byte, weight, verification-cost and
+storage mutation limits remain independent. `candidate_limit_reached` discloses
+bounded search; inability to find funds within a truncated candidate set is a
+resource failure, not proof that the entire wallet lacks funds.
+
+Automatic and lowest-fee policies compare deterministic bounded candidate orders,
+including Standard-only and eligible group strategies. They do not solve global
+coin-selection optimization. Reducing strategy/candidate budgets can increase fees
+or prevent finding an otherwise affordable plan. MercaWeave preference remains
+subject to exact eligibility and economic checks; a group of individually small
+outputs may jointly pay one authorization overhead. Retired groups can still spend
+owned funds. A destination label never establishes shared authorization eligibility.
+
+Planning verifies each group's native public-key/nonce commitment against its stored
+owned script. `reserve(operation, plan, wallet=wallet, intent=..., authorize=True)`
+additionally checks private derivation, live unspent evidence, captured chain/revision,
+financial readiness and exact immutable metadata, then uses the existing one-time
+claim and atomic reservation architecture. A reservation grants no signing or
+broadcast authority. Watch-only planning never acquires private authority. Never
+release uncertain reservations or recreate signed operations after a timeout.
+
+For wallet/exchange integrators this makes eligible grouped spending an explicit
+economic choice while preserving separate custody and recovery responsibilities.
+Read [comprehensive MercaWeave guidance](../native/MERCAWEAVE.md) before selecting
+group boundaries or consolidating funds. Grouped signing and actual Core spend
+qualification remain later SDK7 gates at this development checkpoint.
+
 ## Existing Core custody
 
 For RPC_BACKED roles, pass the qualified SDK3 WalletClient as `core_wallet`. `receive_core(operation, account=0, purpose="receive", label="", authorize=True)` delegates the existing journaled `getnewmercaweaveaddress` path, preserving recovery readiness and ambiguity protection. The local database pins the explicit endpoint/network/wallet binding before delegated execution. No independent seed is sent to Core.

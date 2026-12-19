@@ -30,6 +30,7 @@ class SelectionPolicy:
 
 @dataclass(frozen=True)
 class SelectionPlan:
+    _strategies=('largest_first','oldest_first')
     wallet_id: str
     genesis_hash: str
     outputs: tuple[StoredOutput,...]
@@ -52,7 +53,7 @@ class SelectionPlan:
         except (ValueError,TypeError,AttributeError):raise ValidationError(4001) from None
         if type(self.outputs) is not tuple or not 1<=len(self.outputs)<=16384 or any(type(row) is not StoredOutput for row in self.outputs):raise ValidationError(4001)
         if len({row.observation.outpoint for row in self.outputs})!=len(self.outputs):raise FinancialSafetyError(8005)
-        if any(type(value) is not Amount for value in (self.target,self.estimated_fee,self.maximum_fee)) or self.target.units<=0 or type(self.rate) is not FeeRate or self.strategy not in ('largest_first','oldest_first'):raise ValidationError(4001)
+        if any(type(value) is not Amount for value in (self.target,self.estimated_fee,self.maximum_fee)) or self.target.units<=0 or type(self.rate) is not FeeRate or self.strategy not in self._strategies:raise ValidationError(4001)
         for value,low,high in ((self.height,0,2147483647),(self.revision,0,2**63-2),(self.base_size,10,400000),(self.estimated_signed_size,1,8388608)):
             if type(value) is not int or not low<=value<=high:raise ValidationError(4001)
 
@@ -77,6 +78,7 @@ class InputReservation:
 
 
 class WalletCoinSelector:
+    _plan_type=SelectionPlan
     def __init__(self,database,provider,*,policy=None):
         if type(database) is not WalletDatabase or provider.network!=database.identity.network:raise ValidationError(4001)
         self.database=database;self.provider=provider;self.store=WalletStateStore(database)
@@ -89,6 +91,9 @@ class WalletCoinSelector:
         size=base_size+41*count+authorization_witness_size(count,0,0)+len(compact(count))-1+(2 if count else 0)
         try:return size,rate.fee(size)
         except ValueError:raise FinancialSafetyError(8002) from None
+
+    def _plan_estimate(self,plan):
+        return self._estimate(plan.base_size,len(plan.outputs),plan.rate)
 
     def plan(self,target,*,fee_rate,base_size,maximum_fee,explicit_inputs=None):
         if type(target) is not Amount or target.units<=0 or type(fee_rate) is not FeeRate or type(maximum_fee) is not Amount or type(base_size) is not int or not 10<=base_size<=400000:raise ValidationError(4001)
@@ -161,9 +166,9 @@ class WalletCoinSelector:
         from .encryption import EncryptedWallet
         if authorize is not True:raise FinancialSafetyError(8007)
         operation_id(operation)
-        if type(wallet) is not EncryptedWallet or wallet.database is not self.database or type(plan) is not SelectionPlan or plan.wallet_id!=self.database.identity.wallet_id or plan.genesis_hash!=self.database.identity.network.genesis_hash or type(intent) is not dict:raise ValidationError(4001)
+        if type(wallet) is not EncryptedWallet or wallet.database is not self.database or type(plan) is not self._plan_type or plan.wallet_id!=self.database.identity.wallet_id or plan.genesis_hash!=self.database.identity.network.genesis_hash or type(intent) is not dict:raise ValidationError(4001)
         if not 1<=len(plan.outputs)<=self.policy.maximum_inputs or len({row.sequence for row in plan.outputs})!=len(plan.outputs):raise ValidationError(4001)
-        size,fee=self._estimate(plan.base_size,len(plan.outputs),plan.rate)
+        size,fee=self._plan_estimate(plan)
         if size>self.database.storage_policy.maximum_transaction_bytes:raise ResourceError(9008)
         if size!=plan.estimated_signed_size or fee!=plan.estimated_fee or fee>plan.maximum_fee or plan.total.units<plan.target.units+fee.units:raise FinancialSafetyError(8006)
         with wallet._custody():

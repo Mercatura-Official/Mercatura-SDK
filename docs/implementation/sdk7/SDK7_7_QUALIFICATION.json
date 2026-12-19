@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.7",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_tests": 24,
+  "installed_tests": 24,
+  "scope": "9 MercaWeave plus15 inherited Standard selection/fee cases; zero skips. Boundary2 and trial-cap1 reruns cover final changes, not extra distinct cases.",
+  "wheel": "SDK7_7_WHEEL_QUALIFICATION.json",
+  "wheel_entries": 91,
+  "api": "SDK7_7_API_CONTRACT.json",
+  "qualified": [
+    "Configurable automatic/prefer-MercaWeave/lowest-estimated-fee/Standard-only/selected-groups/manual/consolidation policies",
+    "Exact native group key/nonce/script eligibility, bounded indexed candidates and bounded strategy trials",
+    "Manual order/all inputs retained; previously affordable prefix never substituted when final explicit inputs become unaffordable",
+    "Exact integer marginal group economics including members jointly paying anchor overhead; no witness discount",
+    "Separate bytes/weight/verification cost/input/work/fee limits and100/101 maturity separation",
+    "Inherited one-time claims, atomic input reservations, concurrent worker exclusion and cancellation safeguards",
+    "Explicit authority/native private derivation, immutable group metadata binding and live previous-output evidence revalidation",
+    "Unknown remote data, changed metadata, lock, incomplete sync and global financial holds fail closed"
+  ],
+  "limits": "Deterministic bounded heuristics, not globally optimal coin selection. Truncated candidate search disclosed, cannot prove whole-wallet insufficiency; continuous chain changes invalidate plans. Planning/reservations do not authorize signing/broadcast.",
+  "implementation": "Small typed extension hooks in existing SelectionPlan/WalletCoinSelector; no replacement wallet engine, database, schema change or dependency",
+  "chain_evidence": "Synthetic trusted provider/native eligibility, not live Core spending; live gates remain7.10/17",
+  "native_reuse": "SDK7.2 unchanged48exports/11artifacts; prior native18Debug/18Release/14SAN/4PythonSAN valid",
+  "baseline": "Frozen110/prior139/215/410/628 snapshots/pinned Core unchanged PASS",
+  "draft_corrections": "Nested SQLite read transaction removed using existing in-transaction row helper; manual-prefix underfunding rejected; maximum strategy trial cap applied to all compared orders. Initial failed attempt retained, no failures counted as passes.",
+  "pre_final_wheel": "SDK7_7_PRE_TRIAL_CAP_WHEEL_QUALIFICATION.json retained; final wheel requalified after trial-cap correction",
+  "logs_sha256": {
+    "/tmp/sdk7-7-selection-source.log": "10bacbc34d05196346c5153522e41c9918c9b9a4426a0472dfdfb99de3e797a9",
+    "/tmp/sdk7-7-selection-source-2.log": "4350532380891ec658c37a48fa306131ce72df5ca7f103f99f7e3d2d1e9960f1",
+    "/tmp/sdk7-7-final-source.log": "c9684185288b718df99b0320328533934ca8b121e75437a900e00ea44741ed4f",
+    "/tmp/sdk7-7-final-boundary.log": "2823ce420d72b3ad4a418ae2090203ae4867e7bdb3ca135c25462a59a1cdb365",
+    "/tmp/sdk7-7-trial-budget.log": "4e335160cf154d9f219376b901a94456bca63efef99913bfc15076d0c2ac1a24",
+    "/tmp/sdk7-7-wheel.log": "3d38ad24e2e711eca08ab631877e4a70df4328b2f6cf5b3794b8cdd09932a322",
+    "/tmp/sdk7-7-final-wheel.log": "3d38ad24e2e711eca08ab631877e4a70df4328b2f6cf5b3794b8cdd09932a322",
+    "/tmp/sdk7-7-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311",
+    "/tmp/sdk7-7-final-docs.log": "314808116ce392a93a446c2cd7132d365c7a3bec8d0c26911b451503dc58bd7b"
+  },
+  "next": "After authoritative sync SDK7 accepted36%,overall65.60%. SDK7.8 ordered group transaction construction; full group recovery remains explicit7.15 gate. NoSDK8"
+}

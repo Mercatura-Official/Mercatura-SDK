@@ -147,48 +147,52 @@
       "id": "SDK7.6",
       "title": "Group discovery and balances",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.6.1",
           "requirement": "Extend existing providers and discovery for group/address ownership and exact aggregate balances",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_6_QUALIFICATION.json"
         },
         {
           "id": "SDK7.6.2",
           "requirement": "Confirmed unconfirmed reserved immature and spendable states; preserve100/101 maturity distinction",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_6_QUALIFICATION.json"
         },
         {
           "id": "SDK7.6.3",
           "requirement": "Bounded resumable replay, reorganization and incomplete-history/recovery holds",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK7_6_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "7e702dc0145d73d3fe14478c2acf39f29c487b7f"
     },
     {
       "id": "SDK7.7",
       "title": "Group-aware coin selection",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.7.1",
           "requirement": "Typed automatic/prefer eligible MW/lowest fee/Standard-only/explicit groups/manual/consolidation policies",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_7_QUALIFICATION.json"
         },
         {
           "id": "SDK7.7.2",
           "requirement": "Respect explicit caller instructions, actual group eligibility and spending authority",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_7_QUALIFICATION.json"
         },
         {
           "id": "SDK7.7.3",
           "requirement": "Preserve confirmations maturity reservations resources costs and change safeguards",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK7_7_QUALIFICATION.json"
         }
       ]
     },
@@ -481,8 +485,8 @@
       ]
     }
   ],
-  "accepted_sdk7_percent": 24,
-  "overall_sdk_percent": 64.4,
+  "accepted_sdk7_percent": 30,
+  "overall_sdk_percent": 65.0,
   "formula": "62 + (0.10 * accepted SDK7 percentage)",
   "inherited_maintenance": "../sdk6/SDK6_MAINTENANCE_REGISTER.json"
 }

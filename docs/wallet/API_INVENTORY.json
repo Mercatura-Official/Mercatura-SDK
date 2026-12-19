@@ -1118,7 +1118,7 @@
       ],
       "returns": "SelectionPolicy",
       "source": "sdk/python/src/mercatura/wallet/selection.py",
-      "source_sha256": "46fb31d8f0c3ce388cf7d4a8ae8a8b9321ad715ffa4c04074b60f5f471746b03"
+      "source_sha256": "8d3a74208af47dbb29e8011615a21ec591357d7095f718538e9ec2584b0849b2"
     },
     {
       "qualified_name": "mercatura.wallet.selection.WalletCoinSelector",
@@ -1148,7 +1148,7 @@
       ],
       "returns": "WalletCoinSelector",
       "source": "sdk/python/src/mercatura/wallet/selection.py",
-      "source_sha256": "46fb31d8f0c3ce388cf7d4a8ae8a8b9321ad715ffa4c04074b60f5f471746b03"
+      "source_sha256": "8d3a74208af47dbb29e8011615a21ec591357d7095f718538e9ec2584b0849b2"
     },
     {
       "qualified_name": "mercatura.wallet.selection.WalletCoinSelector.plan",
@@ -1192,7 +1192,7 @@
       ],
       "returns": "SelectionPlan",
       "source": "sdk/python/src/mercatura/wallet/selection.py",
-      "source_sha256": "46fb31d8f0c3ce388cf7d4a8ae8a8b9321ad715ffa4c04074b60f5f471746b03"
+      "source_sha256": "8d3a74208af47dbb29e8011615a21ec591357d7095f718538e9ec2584b0849b2"
     },
     {
       "qualified_name": "mercatura.wallet.selection.WalletCoinSelector.reserve",
@@ -1236,7 +1236,7 @@
       ],
       "returns": "InputReservation",
       "source": "sdk/python/src/mercatura/wallet/selection.py",
-      "source_sha256": "46fb31d8f0c3ce388cf7d4a8ae8a8b9321ad715ffa4c04074b60f5f471746b03"
+      "source_sha256": "8d3a74208af47dbb29e8011615a21ec591357d7095f718538e9ec2584b0849b2"
     },
     {
       "qualified_name": "mercatura.wallet.selection.WalletCoinSelector.reservation",
@@ -1259,7 +1259,7 @@
       ],
       "returns": "InputReservation",
       "source": "sdk/python/src/mercatura/wallet/selection.py",
-      "source_sha256": "46fb31d8f0c3ce388cf7d4a8ae8a8b9321ad715ffa4c04074b60f5f471746b03"
+      "source_sha256": "8d3a74208af47dbb29e8011615a21ec591357d7095f718538e9ec2584b0849b2"
     },
     {
       "qualified_name": "mercatura.wallet.selection.WalletCoinSelector.cancel_unsigned",
@@ -1282,7 +1282,7 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/selection.py",
-      "source_sha256": "46fb31d8f0c3ce388cf7d4a8ae8a8b9321ad715ffa4c04074b60f5f471746b03"
+      "source_sha256": "8d3a74208af47dbb29e8011615a21ec591357d7095f718538e9ec2584b0849b2"
     },
     {
       "qualified_name": "mercatura.wallet.fees.WalletFeePlanner",

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "scope": "Bounded group selection and shared reservation extension",
+  "entrypoints": [
+    {
+      "name": "mercatura.wallet.group_selection.GroupSelectionPolicy",
+      "signature": "(strategy: str = 'automatic', maximum_candidates: int = 4096, maximum_inputs: int = 128, page_size: int = 128, minimum_confirmations: int = 1, selected_groups: tuple[str, ...] = (), maximum_strategy_trials: int = 16) -> None",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupInput",
+      "signature": "(output_sequence: int, group_id: str, public_key: bytes, nonce: bytes) -> None",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupSelectionPlan",
+      "signature": "(wallet_id: str, genesis_hash: str, outputs: tuple[mercatura.wallet.storage.StoredOutput, ...], target: mercatura.amounts.Amount, estimated_fee: mercatura.amounts.Amount, estimated_signed_size: int, base_size: int, rate: mercatura.amounts.FeeRate, maximum_fee: mercatura.amounts.Amount, height: int, block_hash: str, revision: int, strategy: str, group_inputs: tuple[mercatura.wallet.group_selection.GroupInput, ...] = (), resources: mercatura.transactions.independent.TransactionResources = <factory>, candidate_limit_reached: bool = False) -> None",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupSelectionPlan.approval",
+      "signature": "(self)",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupCoinSelector",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, provider, *, policy: mercatura.wallet.group_selection.GroupSelectionPolicy | None = None, resources: mercatura.transactions.independent.TransactionResources | None = None)",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupCoinSelector.plan",
+      "signature": "(self, target: mercatura.amounts.Amount, *, fee_rate: mercatura.amounts.FeeRate, base_size: int, maximum_fee: mercatura.amounts.Amount, explicit_inputs: tuple[mercatura.blockchain.utxo.OutPoint, ...] | None = None) -> mercatura.wallet.group_selection.GroupSelectionPlan",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupCoinSelector.reserve",
+      "signature": "(self, operation, plan, *, wallet, intent, authorize=False)",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    }
+  ]
+}

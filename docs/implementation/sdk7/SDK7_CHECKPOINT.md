@@ -1,3 +1,26 @@
+# Current SDK7 group selection acceptance checkpoint
+
+7.1-6 accepted/synchronized30%,overall65.00%,latest7e702dc.
+7.7 qualified24 source/24 fresh installed PASS,91 exact wheel entries; final targeted
+manual/selected-group2 and strategy-budget1 PASS, not extra distinct counts.
+Pending this commit/push; after authoritative sync36% SDK7,65.60% overall.
+GroupCoinSelector extends existing selection/reservation controller with bounded
+indexed candidates and typed policies, exact native group eligibility and explicit
+private authority, integer economics and separate resource dimensions. Manual order
+and ALL inputs preserved; no prefix substitution on underfunding. Concurrent claim
+exclusion/holds/maturity and inherited Standard selection/fees PASS. Bounded fee
+heuristics do not imply globally optimal selection or unlimited search.
+Native production unchanged7.2; frozen110/prior139/215/410/628/Core PASS. No Core node,
+mining or capacity benchmark; SDK6 mixed signed candidate untouched. All jobs done.
+Four inherited maintenance matters remain; group recovery held until mandatory7.15.
+NEXT verify7 authoritative sync, immediately7.8 ordered group transaction containers
+using existing ordered_unsigned/wire and TransactionResources. Verify actual Core
+serialization/group limits/activation; preserve repeated outputs and mappings.
+Then7.9 fee comparisons,7.10 actual independent grouped authorization/Core spending,
+7.11 mixed,7.12 PSBT, remaining accepted master order through7.18 STOPowner, noSDK8.
+
+## Previous checkpoints
+
 # Current SDK7 group monitoring acceptance checkpoint
 
 SDK7.1-5 accepted/synchronized24%,overall64.40%, latest40afb7c.

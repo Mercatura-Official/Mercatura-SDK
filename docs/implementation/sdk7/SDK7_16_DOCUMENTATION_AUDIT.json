@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "new_role_guides": [
+    "docs/mercaweave/API_REFERENCE.md",
+    "docs/mercaweave/EXCHANGES.md",
+    "docs/mercaweave/EXPLORERS.md",
+    "docs/mercaweave/FUNDAMENTALS.md",
+    "docs/mercaweave/GROUPS_ADDRESSES.md",
+    "docs/mercaweave/MERCHANTS.md",
+    "docs/mercaweave/MINING_POOLS.md",
+    "docs/mercaweave/MIXED_PSBT.md",
+    "docs/mercaweave/PAYMENTS_FEES.md",
+    "docs/mercaweave/PROCESSORS.md",
+    "docs/mercaweave/QUICKSTART.md",
+    "docs/mercaweave/README.md",
+    "docs/mercaweave/RECOVERY_CUSTODY.md",
+    "docs/mercaweave/TROUBLESHOOTING.md"
+  ],
+  "guide_count": 14,
+  "api_entries": 101,
+  "api_inventory": "../../mercaweave/API_INVENTORY.json",
+  "inherited_guides": "11 maintained wallet guides validated;8 wallet/native guides updated from future-only group claims, legacy Standard APIs preserved",
+  "role_topics": [
+    "Standard PQ/MercaWeave distinction",
+    "verified common authorization eligibility",
+    "transaction bytes/signatures/full-byte fees and congestion benefits",
+    "group compromise exposure and custody separation",
+    "independently current issuance/financial/recovery evidence",
+    "typed configurable policies and separate consensus/Core/SDK/business limits",
+    "links to comprehensive reference"
+  ],
+  "examples": [
+    "examples/python_mercaweave_wallet.py source+freshwheel executionPASS; offline synthetic inputs,2repeatedoutputs,1signature,fee6,heldfullrestore,no broadcast"
+  ],
+  "limitations": [
+    "Core-backed exchange framework remains distinct from independent-wallet adapter/complete processor/merchant/pool/explorer services",
+    "Linuxx86-64onlyqualified/no physical airgap certification/no independentaudit/no stable/publicrelease",
+    "four inherited maintenance/restricted-build limitations remain"
+  ],
+  "files": {
+    "docs/mercaweave/API_INVENTORY.json": "0626a9f5d80d67a240d8ff74c5f2bf4d924fd90bbf4d0584e68f7d7d3adf81d8",
+    "docs/mercaweave/API_REFERENCE.md": "c8a3deb630d1f92b9cbd66b71a08ef615e7b47d66565bb23b5c019c3cc819178",
+    "docs/mercaweave/EXCHANGES.md": "dc1835d273ca5ddbf87feedcce7ea5181e87ee37a92a8d1a24155c8591674112",
+    "docs/mercaweave/EXPLORERS.md": "28edd25d6a1fb09d3b112b5582e4cb3a634b36b62750a632736484392e05ff10",
+    "docs/mercaweave/FUNDAMENTALS.md": "a4d7c633afb6e4b75f6e5ea2f91086c97d8e6482970ecd2fb0d62cc52d16a22c",
+    "docs/mercaweave/GROUPS_ADDRESSES.md": "9b73a5dd7492bb90cc6e596fec5da33e75cc54bbffd8617b0469376a6c48f60e",
+    "docs/mercaweave/MERCHANTS.md": "4811c9dc05ffd6df6789110618594f7842b8c72a4eb2f9bc7101554e4a30ed20",
+    "docs/mercaweave/MINING_POOLS.md": "5d6f9d585b8c813832377d2d00067be2abebbee2b8287bed4d41f58c8fa039eb",
+    "docs/mercaweave/MIXED_PSBT.md": "0e43af39ca193d5fbff3a78fa05d3ea58cc5ef2dcaa6dd1c03a6f2997a13ef02",
+    "docs/mercaweave/PAYMENTS_FEES.md": "2c18566a71bb4265dca94013aa21db0ae25033b1e18922fb9148a836dbeb2245",
+    "docs/mercaweave/PROCESSORS.md": "d39d0073f108fa467f51eff3405435e4edb40816e694efe2220286ca440089dc",
+    "docs/mercaweave/QUICKSTART.md": "4f7ec936af167920876c25f10a46e1f105fa8afbaf67de2bf41c029c3e804949",
+    "docs/mercaweave/README.md": "580ed3ec61378fe9e3b51b448490ef611a53c35511ce42cc2fd332ec4962c539",
+    "docs/mercaweave/RECOVERY_CUSTODY.md": "6a563d02f63165cb474a6809b4e40c06a0d9ff43e4baa9ad6010cd67725efc03",
+    "docs/mercaweave/TROUBLESHOOTING.md": "92b99e4d932d3d2a8bc8bdf44c2ff6d1a213f7ac3e95e34b6bb18dec4d41f9f5"
+  }
+}

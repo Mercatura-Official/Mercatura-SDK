@@ -25,20 +25,22 @@ recovery policy. Arbitrary v3 inputs are not one group, and a payment to a v3
 recipient does not compress unrelated spending inputs. Do not fabricate grouping
 estimates from address type alone.
 
-SDK5 does not implement complete independent Standard PQ/MercaWeave wallets,
-transaction sighashes, grouped manifests, witness assembly, native UTXO selection,
-address distribution or independent monitoring proofs. Use the qualified Core-backed
-SDK4 MercaWeaveOptimizer and common authorized transaction/batching/consolidation
-workflows for those current operations. Existing measured SDK4 savings remain
-historical evidence, not new native throughput or fee benchmarks. Use measured
-final transactions to report actual economics.
+SDK5 supplies primitives rather than a complete wallet. Current SDK6/SDK7 layers
+add independent Standard/group custody, transaction digests/manifests, witness
+assembly, group-aware selection, permanent issuance, monitoring proofs, PSBT and
+recovery. See the [SDK7 integration guides](../mercaweave/README.md). Core-backed
+SDK4 optimization/batching/consolidation remains supported without requiring the
+native library for RPC operation. Measured prior workloads remain specific
+evidence, not universal savings or new throughput claims. Native ABI1.0 is extended
+compatibly by optional capability512 group-record MAC, using existing HMAC-SHA3-384
+and opaque master ownership; no new cryptographic scheme or secret export.
 
 Custodians must back up seeds, genesis/derivation coordinates, issued address
 ranges and required recovery records before distribution. Opaque native ownership
 and explicit export prevent ordinary accidental disclosure; they cannot guarantee
 recovery from missing issuance metadata or a compromised host. Group-aware backups,
 recovery readiness and authorization must remain intact when optimizing fees.
-Future independent wallet functionality needs its own SDK6/SDK7 qualification.
+Independent wallet qualification remains platform/deployment scoped; no unrestricted public release or independent cryptographic audit is implied.
 
 Read the [comprehensive protocol specification](../../specifications/SDK_MERCAWEAVE_SPECIFICATION.md),
 [exchange economics and grouping](../exchange/MERCAWEAVE.md),

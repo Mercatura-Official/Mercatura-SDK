@@ -1,3 +1,20 @@
+# SDK7.16 documentation checkpoint
+
+14newrole-specificguides,101currentSDK7APIentries,11maintainedwalletguides
+86legacyAPIs/158linksandexamplesyntaxPASS; source2/freshwheel2PASS99entries.
+Offlineexampleactualnative1sig2inputs/2repeatedoutputs/fee6/heldfullrestore,
+no node/broadcast. Runtime/native unchanged;8oldguidesupdatedSDK7current.
+Pushverify16=>91%SDK7/71.10%overall. Next17comprehensivequalification.
+ReuseCore10/11/12/13/14/15 evidence, no repeatmining/capacityfixtures.
+Source+freshwheelfullqualification:use sameinstalledwheel interpreterfor
+sourceparentisolated-child import contract (SDK6 knownsourceenv issue).
+Runnewgroupgeneratedcases+oldStd1000; full3840/nativeABI/deps/frozenCoregates.
+Then18final STOPowner/noSDK8. FourinheritedfindingsOPEN.CoreSTOPPED112,
+currentcustodyrestoredonly1937units+actualsharedsubmissionjournal.
+Noactivejobs.
+
+## Earlier checkpoint
+
 # SDK7.14 qualified checkpoint
 
 6finalfocusedsource+21unchangedadjacent source/27freshinstalledPASS,99exactentries.

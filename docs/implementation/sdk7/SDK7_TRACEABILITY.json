@@ -375,27 +375,28 @@
       "id": "SDK7.14",
       "title": "Group consolidation and management",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK7.14.1",
           "requirement": "Reuse qualified consolidation with group-aware previews eligibility fees and exact accounting",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_14_QUALIFICATION.json"
         },
         {
           "id": "SDK7.14.2",
           "requirement": "Explicitly authorized group-management transfers for applicable wallet roles",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_14_QUALIFICATION.json"
         },
         {
           "id": "SDK7.14.3",
           "requirement": "Preserve exchange customer identities/internal transfers; no duplicate or automatic unsafe infrastructure",
-          "status": "QUALIFIED",
+          "status": "ACCEPTED",
           "evidence": "SDK7_14_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "8387fe2bd059416f9c4aff21a7e56de614928356"
     },
     {
       "id": "SDK7.15",
@@ -434,27 +435,31 @@
       "id": "SDK7.16",
       "title": "Developer documentation and examples",
       "weight": 4,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK7.16.1",
           "requirement": "Quickstart/groups/addresses/selection/payments/fees/mixed/offline/backup/config/errors/API",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_16_QUALIFICATION.json"
         },
         {
           "id": "SDK7.16.2",
           "requirement": "Role-specific exchange/processor/merchant/pool/institutional-custody MercaWeave guides",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_16_QUALIFICATION.json"
         },
         {
           "id": "SDK7.16.3",
           "requirement": "Each applicable guide explains Standard vs MW eligibility/size/fees/congestion/custody compromise/recovery/policies",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_16_QUALIFICATION.json"
         },
         {
           "id": "SDK7.16.4",
           "requirement": "Safe executable examples, typed APIs and machine-readable contracts accurately match implementation",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK7_16_QUALIFICATION.json"
         }
       ]
     },

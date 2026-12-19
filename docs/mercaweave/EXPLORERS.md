@@ -1,0 +1,9 @@
+# MercaWeave for explorers and public-data applications
+
+Use qualified public providers and the shared transaction decoder to display supported Standard PQ and MercaWeave outputs, anchors, backward member references and separate groups. SDK7 does not provide a new indexing server or independent consensus engine. Public transaction metadata is not evidence of private ownership, address-customer association or recovery completeness.
+
+MercaWeave allows verified eligible inputs to share post-quantum authorization, potentially reducing signatures, total bytes, fees and block-space/congestion pressure. Explorers should display serialized bytes, conventional weight, verification cost, signature count and actual fee distinctly. Do not apply an inherited witness discount, infer universal savings from a v3 destination, or claim that unrelated groups share authority. Standard PQ remains supported and individual group inputs can be uneconomical.
+
+Configure bounded polling, pagination, replay and resource budgets according to infrastructure. A partial history or unknown transaction lookup is not confirmed absence; expose synchronization and reorganization state honestly. Pinned Core may perform internally materializing history work despite bounded SDK processing. Do not claim unlimited indexing capacity or permanent finality from confirmations.
+
+Public monitoring services should hold no group secrets. Compromised shared authorization material can affect associated funds, but an explorer cannot certify custody health from public records alone. Preserve relevant public group/transaction evidence and leave backup, independently current issuance and financial recovery responsibilities with authorized wallet operators. Protect customer privacy rather than publishing private group/customer associations. See [comprehensive MercaWeave guidance](../native/MERCAWEAVE.md), [API contracts](API_REFERENCE.md) and [custody/recovery boundaries](RECOVERY_CUSTODY.md).

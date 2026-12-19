@@ -1,0 +1,3390 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "core": "1.0.4",
+  "native_abi": "1.0",
+  "platform": "Linux x86-64 qualified; others not qualified",
+  "inherited_wallet_inventory": "../wallet/API_INVENTORY.json",
+  "entrypoints": [
+    {
+      "name": "mercatura.wallet.groups.GroupPolicy",
+      "signature": "(maximum_import_groups: int = 64, maximum_import_records: int = 4096) -> None",
+      "parameters": [
+        {
+          "name": "maximum_import_groups",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "64"
+        },
+        {
+          "name": "maximum_import_records",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "4096"
+        }
+      ],
+      "returns": "GroupPolicy",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.WalletGroup",
+      "signature": "(wallet_id: str, genesis_hash: str, record: mercatura.wallet.group_storage.StoredGroup) -> None",
+      "parameters": [
+        {
+          "name": "wallet_id",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "genesis_hash",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "record",
+          "type": "mercatura.wallet.group_storage.StoredGroup",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "WalletGroup",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager",
+      "signature": "(database: mercatura.wallet.independent_store.WalletDatabase, *, wallet: mercatura.wallet.encryption.EncryptedWallet | None = None, native: mercatura.crypto.native.NativeLibrary | None = None, core_wallet: 'WalletClient|None' = None, policy: mercatura.wallet.groups.GroupPolicy | None = None)",
+      "parameters": [
+        {
+          "name": "database",
+          "type": "mercatura.wallet.independent_store.WalletDatabase",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "wallet",
+          "type": "mercatura.wallet.encryption.EncryptedWallet | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "native",
+          "type": "mercatura.crypto.native.NativeLibrary | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "core_wallet",
+          "type": "WalletClient | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "policy",
+          "type": "mercatura.wallet.groups.GroupPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "GroupManager",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager.capabilities",
+      "signature": "(self) -> dict[str, bool]",
+      "parameters": [],
+      "returns": "dict[str, bool]",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager.create",
+      "signature": "(self, operation: str, *, account: int = 0, purpose: int = 0, label: str = '', authorize: bool = False) -> mercatura.wallet.groups.WalletGroup",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "account",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "purpose",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "label",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "mercatura.wallet.groups.WalletGroup",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager.inspect",
+      "signature": "(self, group: mercatura.wallet.groups.WalletGroup) -> mercatura.wallet.groups.WalletGroup",
+      "parameters": [
+        {
+          "name": "group",
+          "type": "mercatura.wallet.groups.WalletGroup",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "mercatura.wallet.groups.WalletGroup",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager.page",
+      "signature": "(self, *, after: int = 0, limit: int | None = None, account: int | None = None, purpose: int | None = None, active_only: bool = False) -> tuple[mercatura.wallet.groups.WalletGroup, ...]",
+      "parameters": [
+        {
+          "name": "after",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "limit",
+          "type": "int | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "account",
+          "type": "int | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "purpose",
+          "type": "int | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "active_only",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "tuple[mercatura.wallet.groups.WalletGroup, ...]",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager.label",
+      "signature": "(self, operation: str, group: mercatura.wallet.groups.WalletGroup, label: str, *, authorize: bool = False) -> mercatura.wallet.groups.WalletGroup",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "group",
+          "type": "mercatura.wallet.groups.WalletGroup",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "mercatura.wallet.groups.WalletGroup",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager.retire",
+      "signature": "(self, operation: str, group: mercatura.wallet.groups.WalletGroup, *, authorize: bool = False) -> mercatura.wallet.groups.WalletGroup",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "group",
+          "type": "mercatura.wallet.groups.WalletGroup",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "mercatura.wallet.groups.WalletGroup",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager.receive_core",
+      "signature": "(self, operation: str, *, account: int = 0, purpose: str = 'receive', label: str = '', authorize: bool = False) -> mercatura.addresses.Address",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "account",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "purpose",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "'receive'"
+        },
+        {
+          "name": "label",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "mercatura.addresses.Address",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager.trust_monitoring_signer",
+      "signature": "(self, operation: str, commitment: bytes, *, evidence_sha256: str, replace_current: bytes | None = None, authorize: bool = False) -> None",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "commitment",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "evidence_sha256",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "replace_current",
+          "type": "bytes | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager.public_records",
+      "signature": "(self, *, authorize: bool = False) -> mercatura.wallet.group_records.GroupRecords",
+      "parameters": [
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "mercatura.wallet.group_records.GroupRecords",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager.monitoring_certificate",
+      "signature": "(self, records: mercatura.wallet.group_records.GroupRecords, *, authorize: bool = False) -> tuple[mercatura.wallet.group_records.MonitoringCertificate, tuple[int, int, int]]",
+      "parameters": [
+        {
+          "name": "records",
+          "type": "mercatura.wallet.group_records.GroupRecords",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "tuple[mercatura.wallet.group_records.MonitoringCertificate, tuple[int, int, int]]",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager.import_records",
+      "signature": "(self, operation: str, data: bytes, *, certificate: mercatura.wallet.group_records.MonitoringCertificate | None = None, authorize: bool = False) -> tuple[mercatura.wallet.groups.WalletGroup, ...]",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "certificate",
+          "type": "mercatura.wallet.group_records.MonitoringCertificate | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "tuple[mercatura.wallet.groups.WalletGroup, ...]",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.groups.GroupManager.restore_groups",
+      "signature": "(self, operation: str, data: bytes, *, certificate: mercatura.wallet.group_records.MonitoringCertificate | None = None, authorize: bool = False) -> tuple[mercatura.wallet.groups.WalletGroup, ...]",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "data",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "certificate",
+          "type": "mercatura.wallet.group_records.MonitoringCertificate | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "tuple[mercatura.wallet.groups.WalletGroup, ...]",
+      "source": "sdk/python/src/mercatura/wallet/groups.py",
+      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+    },
+    {
+      "name": "mercatura.wallet.group_addresses.GroupAddress",
+      "signature": "(wallet_id: str, genesis_hash: str, group_id: str, position: int, nonce: bytes, record: mercatura.wallet.addresses.WalletAddress, distribution_operation: str | None) -> None",
+      "parameters": [
+        {
+          "name": "wallet_id",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "genesis_hash",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "group_id",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "position",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "nonce",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "record",
+          "type": "mercatura.wallet.addresses.WalletAddress",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "distribution_operation",
+          "type": "str | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupAddress",
+      "source": "sdk/python/src/mercatura/wallet/group_addresses.py",
+      "source_sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c"
+    },
+    {
+      "name": "mercatura.wallet.group_addresses.GroupAddressManager",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager)",
+      "parameters": [
+        {
+          "name": "groups",
+          "type": "mercatura.wallet.groups.GroupManager",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupAddressManager",
+      "source": "sdk/python/src/mercatura/wallet/group_addresses.py",
+      "source_sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c"
+    },
+    {
+      "name": "mercatura.wallet.group_addresses.GroupAddressManager.allocate",
+      "signature": "(self, operation: str, group: mercatura.wallet.groups.WalletGroup, *, authorize: bool = False) -> mercatura.wallet.group_addresses.GroupAddress",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "group",
+          "type": "mercatura.wallet.groups.WalletGroup",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "mercatura.wallet.group_addresses.GroupAddress",
+      "source": "sdk/python/src/mercatura/wallet/group_addresses.py",
+      "source_sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c"
+    },
+    {
+      "name": "mercatura.wallet.group_addresses.GroupAddressManager.page",
+      "signature": "(self, group: mercatura.wallet.groups.WalletGroup, *, after: int = -1, limit: int | None = None) -> tuple[mercatura.wallet.group_addresses.GroupAddress, ...]",
+      "parameters": [
+        {
+          "name": "group",
+          "type": "mercatura.wallet.groups.WalletGroup",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "after",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "-1"
+        },
+        {
+          "name": "limit",
+          "type": "int | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "tuple[mercatura.wallet.group_addresses.GroupAddress, ...]",
+      "source": "sdk/python/src/mercatura/wallet/group_addresses.py",
+      "source_sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c"
+    },
+    {
+      "name": "mercatura.wallet.group_addresses.GroupAddressManager.receive_core",
+      "signature": "(self, operation: str, *, account: int = 0, purpose: str = 'receive', label: str = '', authorize: bool = False) -> mercatura.addresses.Address",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "account",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "purpose",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "'receive'"
+        },
+        {
+          "name": "label",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "mercatura.addresses.Address",
+      "source": "sdk/python/src/mercatura/wallet/group_addresses.py",
+      "source_sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c"
+    },
+    {
+      "name": "mercatura.wallet.group_records.GroupEntry",
+      "signature": "(account: int, purpose: int, group: int, position: int, public_key: bytes, nonce: bytes) -> None",
+      "parameters": [
+        {
+          "name": "account",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "purpose",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "group",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "position",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "public_key",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "nonce",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupEntry",
+      "source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436"
+    },
+    {
+      "name": "mercatura.wallet.group_records.GroupRecords",
+      "signature": "(network: mercatura.network.NetworkParameters, entries: tuple[mercatura.wallet.group_records.GroupEntry, ...], mac: bytes) -> None",
+      "parameters": [
+        {
+          "name": "network",
+          "type": "mercatura.network.NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "entries",
+          "type": "tuple[mercatura.wallet.group_records.GroupEntry, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "mac",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupRecords",
+      "source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436"
+    },
+    {
+      "name": "mercatura.wallet.group_records.GroupRecords.parse",
+      "signature": "(data: bytes, network: mercatura.network.NetworkParameters) -> 'GroupRecords'",
+      "parameters": [
+        {
+          "name": "data",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "mercatura.network.NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupRecords",
+      "source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436"
+    },
+    {
+      "name": "mercatura.wallet.group_records.GroupRecords.encode",
+      "signature": "(self) -> bytes",
+      "parameters": [],
+      "returns": "bytes",
+      "source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436"
+    },
+    {
+      "name": "mercatura.wallet.group_records.GroupRecords.verify_private",
+      "signature": "(self, master: mercatura.crypto.native.MasterSeed, *, maximum_groups: int = 64, require_lock: bool = False) -> None",
+      "parameters": [
+        {
+          "name": "master",
+          "type": "mercatura.crypto.native.MasterSeed",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "maximum_groups",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "64"
+        },
+        {
+          "name": "require_lock",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436"
+    },
+    {
+      "name": "mercatura.wallet.group_records.GroupRecords.verify_public",
+      "signature": "(self, native: mercatura.crypto.native.NativeLibrary) -> None",
+      "parameters": [
+        {
+          "name": "native",
+          "type": "mercatura.crypto.native.NativeLibrary",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436"
+    },
+    {
+      "name": "mercatura.wallet.group_records.MonitoringCertificate",
+      "signature": "(public_key: bytes, signature: bytes) -> None",
+      "parameters": [
+        {
+          "name": "public_key",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "signature",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "MonitoringCertificate",
+      "source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436"
+    },
+    {
+      "name": "mercatura.wallet.group_records.MonitoringCertificate.parse",
+      "signature": "(data: bytes) -> 'MonitoringCertificate'",
+      "parameters": [
+        {
+          "name": "data",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "MonitoringCertificate",
+      "source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436"
+    },
+    {
+      "name": "mercatura.wallet.group_records.MonitoringCertificate.encode",
+      "signature": "(self) -> bytes",
+      "parameters": [],
+      "returns": "bytes",
+      "source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436"
+    },
+    {
+      "name": "mercatura.wallet.group_records.MonitoringCertificate.verify",
+      "signature": "(self, records: mercatura.wallet.group_records.GroupRecords, native: mercatura.crypto.native.NativeLibrary, *, trusted_commitment: bytes) -> None",
+      "parameters": [
+        {
+          "name": "records",
+          "type": "mercatura.wallet.group_records.GroupRecords",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "native",
+          "type": "mercatura.crypto.native.NativeLibrary",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "trusted_commitment",
+          "type": "bytes",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436"
+    },
+    {
+      "name": "mercatura.wallet.group_balances.GroupBalancePolicy",
+      "signature": "(records_per_step: int = 128) -> None",
+      "parameters": [
+        {
+          "name": "records_per_step",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "128"
+        }
+      ],
+      "returns": "GroupBalancePolicy",
+      "source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b"
+    },
+    {
+      "name": "mercatura.wallet.group_balances.GroupBalanceSnapshot",
+      "signature": "(scope: str, confirmed: int, unconfirmed: int, immature: int, unknown: int, conflicted: int, reserved: int, available: int | None, height: int, block_hash: str | None, ledger_revision: int, complete_at_anchor: bool, state: str, processed: int) -> None",
+      "parameters": [
+        {
+          "name": "scope",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "confirmed",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "unconfirmed",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "immature",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "unknown",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "conflicted",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "reserved",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "available",
+          "type": "int | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "block_hash",
+          "type": "str | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "ledger_revision",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "complete_at_anchor",
+          "type": "bool",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "state",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "processed",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupBalanceSnapshot",
+      "source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b"
+    },
+    {
+      "name": "mercatura.wallet.group_balances.GroupMonitor",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, provider: mercatura.wallet.provider.BlockchainProvider, *, policy: mercatura.wallet.group_balances.GroupBalancePolicy | None = None, sync_policy: mercatura.wallet.sync.SyncPolicy | None = None)",
+      "parameters": [
+        {
+          "name": "groups",
+          "type": "mercatura.wallet.groups.GroupManager",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "mercatura.wallet.provider.BlockchainProvider",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "policy",
+          "type": "mercatura.wallet.group_balances.GroupBalancePolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "sync_policy",
+          "type": "mercatura.wallet.sync.SyncPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "GroupMonitor",
+      "source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b"
+    },
+    {
+      "name": "mercatura.wallet.group_balances.GroupMonitor.step",
+      "signature": "(self) -> mercatura.wallet.sync.SyncProgress",
+      "parameters": [],
+      "returns": "mercatura.wallet.sync.SyncProgress",
+      "source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b"
+    },
+    {
+      "name": "mercatura.wallet.group_balances.GroupMonitor.wallet_balances",
+      "signature": "(self) -> mercatura.wallet.sync.BalanceSnapshot",
+      "parameters": [],
+      "returns": "mercatura.wallet.sync.BalanceSnapshot",
+      "source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b"
+    },
+    {
+      "name": "mercatura.wallet.group_balances.GroupMonitor.balances",
+      "signature": "(self, group: mercatura.wallet.groups.WalletGroup | None = None, *, address: mercatura.wallet.group_addresses.GroupAddress | None = None, restart: bool = False) -> mercatura.wallet.group_balances.GroupBalanceSnapshot",
+      "parameters": [
+        {
+          "name": "group",
+          "type": "mercatura.wallet.groups.WalletGroup | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "address",
+          "type": "mercatura.wallet.group_addresses.GroupAddress | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "restart",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "mercatura.wallet.group_balances.GroupBalanceSnapshot",
+      "source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupSelectionPolicy",
+      "signature": "(strategy: str = 'automatic', maximum_candidates: int = 4096, maximum_inputs: int = 128, page_size: int = 128, minimum_confirmations: int = 1, selected_groups: tuple[str, ...] = (), maximum_strategy_trials: int = 16) -> None",
+      "parameters": [
+        {
+          "name": "strategy",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "'automatic'"
+        },
+        {
+          "name": "maximum_candidates",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "4096"
+        },
+        {
+          "name": "maximum_inputs",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "128"
+        },
+        {
+          "name": "page_size",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "128"
+        },
+        {
+          "name": "minimum_confirmations",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "selected_groups",
+          "type": "tuple[str, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "()"
+        },
+        {
+          "name": "maximum_strategy_trials",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "16"
+        }
+      ],
+      "returns": "GroupSelectionPolicy",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupInput",
+      "signature": "(output_sequence: int, group_id: str, public_key: bytes, nonce: bytes) -> None",
+      "parameters": [
+        {
+          "name": "output_sequence",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "group_id",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "public_key",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "nonce",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupInput",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupSelectionPlan",
+      "signature": "(wallet_id: str, genesis_hash: str, outputs: tuple[mercatura.wallet.storage.StoredOutput, ...], target: mercatura.amounts.Amount, estimated_fee: mercatura.amounts.Amount, estimated_signed_size: int, base_size: int, rate: mercatura.amounts.FeeRate, maximum_fee: mercatura.amounts.Amount, height: int, block_hash: str, revision: int, strategy: str, group_inputs: tuple[mercatura.wallet.group_selection.GroupInput, ...] = (), resources: mercatura.transactions.independent.TransactionResources = <factory>, candidate_limit_reached: bool = False) -> None",
+      "parameters": [
+        {
+          "name": "wallet_id",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "genesis_hash",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "outputs",
+          "type": "tuple[mercatura.wallet.storage.StoredOutput, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "target",
+          "type": "mercatura.amounts.Amount",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "estimated_fee",
+          "type": "mercatura.amounts.Amount",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "estimated_signed_size",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "base_size",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "rate",
+          "type": "mercatura.amounts.FeeRate",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "maximum_fee",
+          "type": "mercatura.amounts.Amount",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "block_hash",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "revision",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "strategy",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "group_inputs",
+          "type": "tuple[mercatura.wallet.group_selection.GroupInput, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "()"
+        },
+        {
+          "name": "resources",
+          "type": "mercatura.transactions.independent.TransactionResources",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "<factory>"
+        },
+        {
+          "name": "candidate_limit_reached",
+          "type": "bool",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "GroupSelectionPlan",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupCoinSelector",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, provider, *, policy: mercatura.wallet.group_selection.GroupSelectionPolicy | None = None, resources: mercatura.transactions.independent.TransactionResources | None = None)",
+      "parameters": [
+        {
+          "name": "groups",
+          "type": "mercatura.wallet.groups.GroupManager",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "BlockchainProvider",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "policy",
+          "type": "mercatura.wallet.group_selection.GroupSelectionPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "resources",
+          "type": "mercatura.transactions.independent.TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "GroupCoinSelector",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupCoinSelector.plan",
+      "signature": "(self, target: mercatura.amounts.Amount, *, fee_rate: mercatura.amounts.FeeRate, base_size: int, maximum_fee: mercatura.amounts.Amount, explicit_inputs: tuple[mercatura.blockchain.utxo.OutPoint, ...] | None = None) -> mercatura.wallet.group_selection.GroupSelectionPlan",
+      "parameters": [
+        {
+          "name": "target",
+          "type": "mercatura.amounts.Amount",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "fee_rate",
+          "type": "mercatura.amounts.FeeRate",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "base_size",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "maximum_fee",
+          "type": "mercatura.amounts.Amount",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "explicit_inputs",
+          "type": "tuple[mercatura.blockchain.utxo.OutPoint, ...] | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "mercatura.wallet.group_selection.GroupSelectionPlan",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupCoinSelector.reserve",
+      "signature": "(self, operation, plan, *, wallet, intent, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "plan",
+          "type": "GroupSelectionPlan",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "wallet",
+          "type": "EncryptedWallet",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "intent",
+          "type": "dict[str,object]",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "InputReservation",
+      "source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupCoinSelector.reservation",
+      "signature": "(self, operation, *, claim)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "claim",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "InputReservation",
+      "source": "sdk/python/src/mercatura/wallet/selection.py",
+      "source_sha256": "8d3a74208af47dbb29e8011615a21ec591357d7095f718538e9ec2584b0849b2"
+    },
+    {
+      "name": "mercatura.wallet.group_selection.GroupCoinSelector.cancel_unsigned",
+      "signature": "(self, reservation, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "reservation",
+          "type": "InputReservation",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/selection.py",
+      "source_sha256": "8d3a74208af47dbb29e8011615a21ec591357d7095f718538e9ec2584b0849b2"
+    },
+    {
+      "name": "mercatura.transactions.mercaweave.GroupMember",
+      "signature": "(input_index: int, public_key: bytes, nonce: bytes) -> None",
+      "parameters": [
+        {
+          "name": "input_index",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "public_key",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "nonce",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupMember",
+      "source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727"
+    },
+    {
+      "name": "mercatura.transactions.mercaweave.AuthorizationGroup",
+      "signature": "(anchor: int, public_key: bytes, members: tuple[mercatura.transactions.mercaweave.GroupMember, ...]) -> None",
+      "parameters": [
+        {
+          "name": "anchor",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "public_key",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "members",
+          "type": "tuple[mercatura.transactions.mercaweave.GroupMember, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "AuthorizationGroup",
+      "source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727"
+    },
+    {
+      "name": "mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+      "signature": "(network: mercatura.network.NetworkParameters, transaction: mercatura.transactions.models.Transaction, recipient_indexes: tuple[int, ...], change_index: int | None, estimated_signed_metrics: mercatura.amounts.FeeSize, verification_cost: int, groups: tuple[mercatura.transactions.mercaweave.AuthorizationGroup, ...], spent_outputs: tuple[mercatura.transactions.models.SpentOutput, ...], candidate_height: int) -> None",
+      "parameters": [
+        {
+          "name": "network",
+          "type": "mercatura.network.NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "transaction",
+          "type": "mercatura.transactions.models.Transaction",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "recipient_indexes",
+          "type": "tuple[int, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "change_index",
+          "type": "int | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "estimated_signed_metrics",
+          "type": "mercatura.amounts.FeeSize",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "verification_cost",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "groups",
+          "type": "tuple[mercatura.transactions.mercaweave.AuthorizationGroup, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "spent_outputs",
+          "type": "tuple[mercatura.transactions.models.SpentOutput, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "candidate_height",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "UnsignedGroupTransaction",
+      "source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727"
+    },
+    {
+      "name": "mercatura.transactions.group_authorization.GroupDigests",
+      "signature": "(components: tuple[bytes, ...], transaction: bytes, manifest: bytes, authorization: tuple[bytes, ...]) -> None",
+      "parameters": [
+        {
+          "name": "components",
+          "type": "tuple[bytes, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "transaction",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "manifest",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorization",
+          "type": "tuple[bytes, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupDigests",
+      "source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b"
+    },
+    {
+      "name": "mercatura.wallet.group_fees.GroupFundingPreview",
+      "signature": "(selection: mercatura.wallet.group_selection.GroupSelectionPlan, prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction | mercatura.transactions.independent.UnsignedStandardTransaction, recipients: tuple[mercatura.transactions.models.TransactionOutput, ...], change: mercatura.transactions.models.TransactionOutput | None, encoded_fee: mercatura.amounts.Amount, required_fee: mercatura.amounts.Amount, limits: mercatura.amounts.FeeLimits, resources: mercatura.transactions.independent.TransactionResources, allow_fee_remainder: bool) -> None",
+      "parameters": [
+        {
+          "name": "selection",
+          "type": "mercatura.wallet.group_selection.GroupSelectionPlan",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "prepared",
+          "type": "mercatura.transactions.mercaweave.UnsignedGroupTransaction | mercatura.transactions.independent.UnsignedStandardTransaction",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "recipients",
+          "type": "tuple[mercatura.transactions.models.TransactionOutput, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "change",
+          "type": "mercatura.transactions.models.TransactionOutput | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "encoded_fee",
+          "type": "mercatura.amounts.Amount",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "required_fee",
+          "type": "mercatura.amounts.Amount",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "limits",
+          "type": "mercatura.amounts.FeeLimits",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "resources",
+          "type": "mercatura.transactions.independent.TransactionResources",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "allow_fee_remainder",
+          "type": "bool",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupFundingPreview",
+      "source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751"
+    },
+    {
+      "name": "mercatura.wallet.group_fees.FeeStrategyQuote",
+      "signature": "(metrics: mercatura.amounts.FeeSize, authorization_bytes: int, group_count: int, signature_count: int, required_fee: mercatura.amounts.Amount, evidence: str) -> None",
+      "parameters": [
+        {
+          "name": "metrics",
+          "type": "mercatura.amounts.FeeSize",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorization_bytes",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "group_count",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "signature_count",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "required_fee",
+          "type": "mercatura.amounts.Amount",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "evidence",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "FeeStrategyQuote",
+      "source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751"
+    },
+    {
+      "name": "mercatura.wallet.group_fees.GroupCostComparison",
+      "signature": "(standard: mercatura.wallet.group_fees.FeeStrategyQuote, grouped: mercatura.wallet.group_fees.FeeStrategyQuote) -> None",
+      "parameters": [
+        {
+          "name": "standard",
+          "type": "mercatura.wallet.group_fees.FeeStrategyQuote",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "grouped",
+          "type": "mercatura.wallet.group_fees.FeeStrategyQuote",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupCostComparison",
+      "source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751"
+    },
+    {
+      "name": "mercatura.wallet.group_fees.GroupFeePlanner",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager)",
+      "parameters": [
+        {
+          "name": "groups",
+          "type": "mercatura.wallet.groups.GroupManager",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupFeePlanner",
+      "source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751"
+    },
+    {
+      "name": "mercatura.wallet.group_fees.GroupFeePlanner.issue_change",
+      "signature": "(self, operation: str, group: mercatura.wallet.groups.WalletGroup, *, authorize: bool = False) -> mercatura.wallet.group_addresses.GroupAddress",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "group",
+          "type": "mercatura.wallet.groups.WalletGroup",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "mercatura.wallet.group_addresses.GroupAddress",
+      "source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751"
+    },
+    {
+      "name": "mercatura.wallet.group_fees.GroupFeePlanner.preview",
+      "signature": "(self, selection: mercatura.wallet.group_selection.GroupSelectionPlan, recipients: tuple[mercatura.transactions.models.TransactionOutput, ...], *, spent_outputs: tuple[mercatura.transactions.models.SpentOutput, ...], change: mercatura.wallet.group_addresses.GroupAddress, limits: mercatura.amounts.FeeLimits, **options) -> mercatura.wallet.group_fees.GroupFundingPreview",
+      "parameters": [
+        {
+          "name": "selection",
+          "type": "mercatura.wallet.group_selection.GroupSelectionPlan",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "recipients",
+          "type": "tuple[mercatura.transactions.models.TransactionOutput, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "spent_outputs",
+          "type": "tuple[mercatura.transactions.models.SpentOutput, ...]",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "change",
+          "type": "mercatura.wallet.group_addresses.GroupAddress",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "limits",
+          "type": "mercatura.amounts.FeeLimits",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "options",
+          "type": "dict[str,object]",
+          "kind": "VAR_KEYWORD",
+          "required": false,
+          "default": null
+        }
+      ],
+      "returns": "mercatura.wallet.group_fees.GroupFundingPreview",
+      "source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751"
+    },
+    {
+      "name": "mercatura.wallet.group_signing.GroupWalletSigner",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, provider, *, selection_policy: mercatura.wallet.group_selection.GroupSelectionPolicy | None = None, resources: mercatura.transactions.independent.TransactionResources | None = None, dust_rate: mercatura.amounts.FeeRate = FeeRate(numerator=1, denominator=1000))",
+      "parameters": [
+        {
+          "name": "groups",
+          "type": "mercatura.wallet.groups.GroupManager",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "BlockchainProvider",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "selection_policy",
+          "type": "mercatura.wallet.group_selection.GroupSelectionPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "resources",
+          "type": "mercatura.transactions.independent.TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "dust_rate",
+          "type": "mercatura.amounts.FeeRate",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "FeeRate(numerator=1, denominator=1000)"
+        }
+      ],
+      "returns": "GroupWalletSigner",
+      "source": "sdk/python/src/mercatura/wallet/group_signing.py",
+      "source_sha256": "8b0f0ee4daaf89bcb03fd3aa9d7db5249f25da72e35bfe2cbc5b4a2eca137d51"
+    },
+    {
+      "name": "mercatura.wallet.group_signing.GroupWalletSigner.approve",
+      "signature": "(self, operation, preview, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "preview",
+          "type": "GroupFundingPreview",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "InputReservation",
+      "source": "sdk/python/src/mercatura/wallet/signing.py",
+      "source_sha256": "3bb22b147cea5516c1e884efcb4b04fd9c686dd0916fabf0cf756b0c29350537"
+    },
+    {
+      "name": "mercatura.wallet.group_signing.GroupWalletSigner.sign",
+      "signature": "(self, operation, *, claim, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "claim",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "SignedPayment",
+      "source": "sdk/python/src/mercatura/wallet/signing.py",
+      "source_sha256": "3bb22b147cea5516c1e884efcb4b04fd9c686dd0916fabf0cf756b0c29350537"
+    },
+    {
+      "name": "mercatura.wallet.group_signing.GroupWalletSigner.evidence",
+      "signature": "(self, operation, *, claim)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "claim",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "SignedPayment",
+      "source": "sdk/python/src/mercatura/wallet/signing.py",
+      "source_sha256": "3bb22b147cea5516c1e884efcb4b04fd9c686dd0916fabf0cf756b0c29350537"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBTInspection",
+      "signature": "(prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction, complete: tuple[bool, ...], witnesses: tuple[tuple[bytes, ...], ...]) -> None",
+      "parameters": [
+        {
+          "name": "prepared",
+          "type": "mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "complete",
+          "type": "tuple[bool, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "witnesses",
+          "type": "tuple[tuple[bytes, ...], ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupPSBTInspection",
+      "source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBT",
+      "signature": "(global_map: tuple, input_maps: tuple, output_maps: tuple) -> None",
+      "parameters": [
+        {
+          "name": "global_map",
+          "type": "tuple",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "input_maps",
+          "type": "tuple",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "output_maps",
+          "type": "tuple",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupPSBT",
+      "source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBT.parse",
+      "signature": "(value)",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "bytes | str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupPSBT",
+      "source": "sdk/python/src/mercatura/transactions/psbt.py",
+      "source_sha256": "e52eca8a033b365dbef75da863d7375ed97a2234782f6075c6224ea41b8e1ca0"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBT.encode",
+      "signature": "(self)",
+      "parameters": [],
+      "returns": "str",
+      "source": "sdk/python/src/mercatura/transactions/psbt.py",
+      "source_sha256": "e52eca8a033b365dbef75da863d7375ed97a2234782f6075c6224ea41b8e1ca0"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBT.merge",
+      "signature": "(self, other)",
+      "parameters": [
+        {
+          "name": "other",
+          "type": "GroupPSBT",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupPSBT",
+      "source": "sdk/python/src/mercatura/transactions/psbt.py",
+      "source_sha256": "e52eca8a033b365dbef75da863d7375ed97a2234782f6075c6224ea41b8e1ca0"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBT.previous_outputs",
+      "signature": "(self, *, require_full=True)",
+      "parameters": [
+        {
+          "name": "require_full",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "True"
+        }
+      ],
+      "returns": "tuple[SpentOutput,...]",
+      "source": "sdk/python/src/mercatura/transactions/psbt.py",
+      "source_sha256": "e52eca8a033b365dbef75da863d7375ed97a2234782f6075c6224ea41b8e1ca0"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBT.prepared",
+      "signature": "(self, native: mercatura.crypto.native.NativeLibrary, network: mercatura.network.NetworkParameters, *, candidate_height: int, resources: mercatura.transactions.independent.TransactionResources | None = None) -> mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+      "parameters": [
+        {
+          "name": "native",
+          "type": "mercatura.crypto.native.NativeLibrary",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "mercatura.network.NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "candidate_height",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "resources",
+          "type": "mercatura.transactions.independent.TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+      "source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBT.inspect",
+      "signature": "(self, native: mercatura.crypto.native.NativeLibrary, network: mercatura.network.NetworkParameters, *, candidate_height: int, resources: mercatura.transactions.independent.TransactionResources | None = None) -> mercatura.transactions.group_psbt.GroupPSBTInspection",
+      "parameters": [
+        {
+          "name": "native",
+          "type": "mercatura.crypto.native.NativeLibrary",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "mercatura.network.NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "candidate_height",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "resources",
+          "type": "mercatura.transactions.independent.TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "mercatura.transactions.group_psbt.GroupPSBTInspection",
+      "source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.GroupPSBT.finalize",
+      "signature": "(self, native, network, *, limits, candidate_height, resources=None)",
+      "parameters": [
+        {
+          "name": "native",
+          "type": "NativeLibrary",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "limits",
+          "type": "FeeLimits",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "candidate_height",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "resources",
+          "type": "TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "bytes",
+      "source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, *, candidate_height: int)",
+      "parameters": [
+        {
+          "name": "groups",
+          "type": "mercatura.wallet.groups.GroupManager",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "candidate_height",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupWalletPSBT",
+      "source": "sdk/python/src/mercatura/wallet/group_psbt.py",
+      "source_sha256": "b8d09bbacbc3916f61084f6cf753c474917035c1ec55b6d768fd7d915c678abc"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT.approve",
+      "signature": "(self, operation, psbt, recipients, *, change_indexes=(), limits, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "psbt",
+          "type": "GroupPSBT",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "recipients",
+          "type": "tuple[TransactionOutput,...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "change_indexes",
+          "type": "tuple[int,...]",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "()"
+        },
+        {
+          "name": "limits",
+          "type": "FeeLimits",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "PSBTApproval",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT.export",
+      "signature": "(self, ticket, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "ticket",
+          "type": "PSBTApproval",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "GroupPSBT",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT.sign",
+      "signature": "(self, ticket, *, authorize=False, allow_partial=False)",
+      "parameters": [
+        {
+          "name": "ticket",
+          "type": "PSBTApproval",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        },
+        {
+          "name": "allow_partial",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "GroupPSBT",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT.accept",
+      "signature": "(self, ticket, result, *, native, authorize=False)",
+      "parameters": [
+        {
+          "name": "ticket",
+          "type": "PSBTApproval",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "result",
+          "type": "GroupPSBT",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "native",
+          "type": "NativeLibrary",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "bytes",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT.result",
+      "signature": "(self, ticket)",
+      "parameters": [
+        {
+          "name": "ticket",
+          "type": "PSBTApproval",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupPSBT",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
+    },
+    {
+      "name": "mercatura.wallet.group_psbt.GroupWalletPSBT.cancel_unsigned",
+      "signature": "(self, ticket, *, authorize=False)",
+      "parameters": [
+        {
+          "name": "ticket",
+          "type": "PSBTApproval",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/psbt.py",
+      "source_sha256": "d67665ce321a79bc4765578065e37e2df08a01d68a4bd9032b1715d8097f583b"
+    },
+    {
+      "name": "mercatura.wallet.group_recovery.GroupRecoveryPolicy",
+      "signature": "(groups_per_step: int = 1) -> None",
+      "parameters": [
+        {
+          "name": "groups_per_step",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "1"
+        }
+      ],
+      "returns": "GroupRecoveryPolicy",
+      "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
+      "source_sha256": "a45da7d2cb3631c72ec404bb78f69d664d14b24330ca6d946a0d79866162a8e5"
+    },
+    {
+      "name": "mercatura.wallet.group_recovery.GroupWalletRecovery",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, provider=None, *, journal=None, sync_policy=None, policy: mercatura.wallet.group_recovery.GroupRecoveryPolicy | None = None)",
+      "parameters": [
+        {
+          "name": "groups",
+          "type": "mercatura.wallet.groups.GroupManager",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "BlockchainProvider | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "journal",
+          "type": "SubmissionJournal | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "sync_policy",
+          "type": "SyncPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "policy",
+          "type": "mercatura.wallet.group_recovery.GroupRecoveryPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "GroupWalletRecovery",
+      "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
+      "source_sha256": "a45da7d2cb3631c72ec404bb78f69d664d14b24330ca6d946a0d79866162a8e5"
+    },
+    {
+      "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.issuance_digest",
+      "signature": "(self, group: mercatura.wallet.groups.WalletGroup) -> str",
+      "parameters": [
+        {
+          "name": "group",
+          "type": "mercatura.wallet.groups.WalletGroup",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "str",
+      "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
+      "source_sha256": "a45da7d2cb3631c72ec404bb78f69d664d14b24330ca6d946a0d79866162a8e5"
+    },
+    {
+      "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.restore_distribution",
+      "signature": "(self, records: tuple[tuple[mercatura.wallet.groups.WalletGroup, str, int], ...], *, evidence_sha256: str, authorize: bool = False) -> None",
+      "parameters": [
+        {
+          "name": "records",
+          "type": "tuple[tuple[mercatura.wallet.groups.WalletGroup, str, int], ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "evidence_sha256",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
+      "source_sha256": "a45da7d2cb3631c72ec404bb78f69d664d14b24330ca6d946a0d79866162a8e5"
+    },
+    {
+      "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.attest_group",
+      "signature": "(self, group: mercatura.wallet.groups.WalletGroup, *, expected_digest: str, evidence_sha256: str, authorize: bool = False) -> None",
+      "parameters": [
+        {
+          "name": "group",
+          "type": "mercatura.wallet.groups.WalletGroup",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "expected_digest",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "evidence_sha256",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
+      "source_sha256": "a45da7d2cb3631c72ec404bb78f69d664d14b24330ca6d946a0d79866162a8e5"
+    },
+    {
+      "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.attest_namespaces",
+      "signature": "(self, records: tuple[tuple[int, int, int], ...], *, expected_namespace_count: int, evidence_sha256: str, authorize: bool = False) -> None",
+      "parameters": [
+        {
+          "name": "records",
+          "type": "tuple[tuple[int, int, int], ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "expected_namespace_count",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "evidence_sha256",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
+      "source_sha256": "a45da7d2cb3631c72ec404bb78f69d664d14b24330ca6d946a0d79866162a8e5"
+    },
+    {
+      "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.attest_issuance",
+      "signature": "(self, ranges, *, evidence_sha256, authorize=False)",
+      "parameters": [
+        {
+          "name": "ranges",
+          "type": "tuple[tuple[int,int,int],...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "evidence_sha256",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/recovery.py",
+      "source_sha256": "9c95603ee388ec67819626661f2dfabf63d3e1ef5c68eafa9c6c5357736428f0"
+    },
+    {
+      "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.attest_financial_reconciliation",
+      "signature": "(self, *, evidence_sha256, no_missing_operation_evidence=False, authorize=False)",
+      "parameters": [
+        {
+          "name": "evidence_sha256",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "no_missing_operation_evidence",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "None",
+      "source": "sdk/python/src/mercatura/wallet/recovery.py",
+      "source_sha256": "9c95603ee388ec67819626661f2dfabf63d3e1ef5c68eafa9c6c5357736428f0"
+    },
+    {
+      "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.step",
+      "signature": "(self)",
+      "parameters": [],
+      "returns": "RecoveryProgress",
+      "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
+      "source_sha256": "a45da7d2cb3631c72ec404bb78f69d664d14b24330ca6d946a0d79866162a8e5"
+    },
+    {
+      "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.authorize_offline_custody",
+      "signature": "(self, *, evidence_sha256, authorize=False)",
+      "parameters": [
+        {
+          "name": "evidence_sha256",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "RecoveryProgress",
+      "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
+      "source_sha256": "a45da7d2cb3631c72ec404bb78f69d664d14b24330ca6d946a0d79866162a8e5"
+    },
+    {
+      "name": "mercatura.wallet.group_consolidation.GroupConsolidationPolicy",
+      "signature": "(minimum_inputs: int = 2, minimum_input_total: mercatura.amounts.Amount = Amount(units=1), minimum_output: mercatura.amounts.Amount = Amount(units=1), allow_external_destinations: bool = False) -> None",
+      "parameters": [
+        {
+          "name": "minimum_inputs",
+          "type": "int",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "2"
+        },
+        {
+          "name": "minimum_input_total",
+          "type": "mercatura.amounts.Amount",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "Amount(units=1)"
+        },
+        {
+          "name": "minimum_output",
+          "type": "mercatura.amounts.Amount",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "Amount(units=1)"
+        },
+        {
+          "name": "allow_external_destinations",
+          "type": "bool",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "GroupConsolidationPolicy",
+      "source": "sdk/python/src/mercatura/wallet/group_consolidation.py",
+      "source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2"
+    },
+    {
+      "name": "mercatura.wallet.group_consolidation.GroupConsolidationPreview",
+      "signature": "(funding: mercatura.wallet.group_fees.GroupFundingPreview, comparison: mercatura.wallet.group_fees.GroupCostComparison, owned_destination: bool) -> None",
+      "parameters": [
+        {
+          "name": "funding",
+          "type": "mercatura.wallet.group_fees.GroupFundingPreview",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "comparison",
+          "type": "mercatura.wallet.group_fees.GroupCostComparison",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "owned_destination",
+          "type": "bool",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "GroupConsolidationPreview",
+      "source": "sdk/python/src/mercatura/wallet/group_consolidation.py",
+      "source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2"
+    },
+    {
+      "name": "mercatura.wallet.group_consolidation.GroupConsolidationPlanner",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, provider, *, policy: mercatura.wallet.group_consolidation.GroupConsolidationPolicy | None = None, selection_policy: mercatura.wallet.group_selection.GroupSelectionPolicy | None = None, resources: mercatura.transactions.independent.TransactionResources | None = None)",
+      "parameters": [
+        {
+          "name": "groups",
+          "type": "mercatura.wallet.groups.GroupManager",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "BlockchainProvider",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "policy",
+          "type": "mercatura.wallet.group_consolidation.GroupConsolidationPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "selection_policy",
+          "type": "mercatura.wallet.group_selection.GroupSelectionPolicy | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "resources",
+          "type": "mercatura.transactions.independent.TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "GroupConsolidationPlanner",
+      "source": "sdk/python/src/mercatura/wallet/group_consolidation.py",
+      "source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2"
+    },
+    {
+      "name": "mercatura.wallet.group_consolidation.GroupConsolidationPlanner.preview",
+      "signature": "(self, destination: mercatura.addresses.Address, *, rate: mercatura.amounts.FeeRate, limits: mercatura.amounts.FeeLimits, explicit_inputs: tuple[mercatura.blockchain.utxo.OutPoint, ...] | None = None) -> mercatura.wallet.group_consolidation.GroupConsolidationPreview",
+      "parameters": [
+        {
+          "name": "destination",
+          "type": "mercatura.addresses.Address",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "rate",
+          "type": "mercatura.amounts.FeeRate",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "limits",
+          "type": "mercatura.amounts.FeeLimits",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "explicit_inputs",
+          "type": "tuple[mercatura.blockchain.utxo.OutPoint, ...] | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "mercatura.wallet.group_consolidation.GroupConsolidationPreview",
+      "source": "sdk/python/src/mercatura/wallet/group_consolidation.py",
+      "source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2"
+    },
+    {
+      "name": "mercatura.wallet.submission.WalletSubmitter",
+      "signature": "(database, provider, journal)",
+      "parameters": [
+        {
+          "name": "database",
+          "type": "WalletDatabase",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "CoreBlockchainProvider",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "journal",
+          "type": "SubmissionJournal | None",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "WalletSubmitter",
+      "source": "sdk/python/src/mercatura/wallet/submission.py",
+      "source_sha256": "0618305812212c2d7f19733466f991e4d02eef9cd697289bc1694a5cceef2db6"
+    },
+    {
+      "name": "mercatura.wallet.submission.WalletSubmitter.broadcast",
+      "signature": "(self, operation, *, claim, authorize=False)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "claim",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "authorize",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        }
+      ],
+      "returns": "SubmissionStatus",
+      "source": "sdk/python/src/mercatura/wallet/submission.py",
+      "source_sha256": "0618305812212c2d7f19733466f991e4d02eef9cd697289bc1694a5cceef2db6"
+    },
+    {
+      "name": "mercatura.wallet.submission.WalletSubmitter.reconcile",
+      "signature": "(self, operation, *, claim)",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "str",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "claim",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "SubmissionStatus",
+      "source": "sdk/python/src/mercatura/wallet/submission.py",
+      "source_sha256": "0618305812212c2d7f19733466f991e4d02eef9cd697289bc1694a5cceef2db6"
+    },
+    {
+      "name": "mercatura.transactions.mercaweave.construct_grouped",
+      "signature": "(native: mercatura.crypto.native.NativeLibrary, network: mercatura.network.NetworkParameters, inputs: tuple[mercatura.transactions.models.TransactionInput, ...], recipients: tuple[mercatura.transactions.models.TransactionOutput, ...], *, spent_outputs: tuple[mercatura.transactions.models.SpentOutput, ...], members: tuple[mercatura.transactions.mercaweave.GroupMember, ...], candidate_height: int, change: mercatura.transactions.models.TransactionOutput | None = None, change_position: int | None = None, locktime: int = 0, resources: mercatura.transactions.independent.TransactionResources | None = None) -> mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+      "parameters": [
+        {
+          "name": "native",
+          "type": "mercatura.crypto.native.NativeLibrary",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "mercatura.network.NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "inputs",
+          "type": "tuple[mercatura.transactions.models.TransactionInput, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "recipients",
+          "type": "tuple[mercatura.transactions.models.TransactionOutput, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "spent_outputs",
+          "type": "tuple[mercatura.transactions.models.SpentOutput, ...]",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "members",
+          "type": "tuple[mercatura.transactions.mercaweave.GroupMember, ...]",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "candidate_height",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "change",
+          "type": "mercatura.transactions.models.TransactionOutput | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "change_position",
+          "type": "int | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "locktime",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "resources",
+          "type": "mercatura.transactions.independent.TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+      "source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727"
+    },
+    {
+      "name": "mercatura.transactions.mercaweave.group_manifest",
+      "signature": "(groups: tuple[mercatura.transactions.mercaweave.AuthorizationGroup, ...]) -> bytes",
+      "parameters": [
+        {
+          "name": "groups",
+          "type": "tuple[mercatura.transactions.mercaweave.AuthorizationGroup, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "bytes",
+      "source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727"
+    },
+    {
+      "name": "mercatura.transactions.group_authorization.grouped_digests",
+      "signature": "(native: mercatura.crypto.native.NativeLibrary, prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction) -> mercatura.transactions.group_authorization.GroupDigests",
+      "parameters": [
+        {
+          "name": "native",
+          "type": "mercatura.crypto.native.NativeLibrary",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "prepared",
+          "type": "mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "mercatura.transactions.group_authorization.GroupDigests",
+      "source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b"
+    },
+    {
+      "name": "mercatura.transactions.group_authorization.attach_group_signatures",
+      "signature": "(prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction, signatures: tuple[bytes, ...], *, standard_witnesses: tuple[tuple[bytes, ...] | None, ...] | None = None, resources: mercatura.transactions.independent.TransactionResources | None = None) -> bytes",
+      "parameters": [
+        {
+          "name": "prepared",
+          "type": "mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "signatures",
+          "type": "tuple[bytes, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "standard_witnesses",
+          "type": "tuple[tuple[bytes, ...] | None, ...] | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "resources",
+          "type": "mercatura.transactions.independent.TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "bytes",
+      "source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b"
+    },
+    {
+      "name": "mercatura.transactions.group_authorization.verify_grouped",
+      "signature": "(native: mercatura.crypto.native.NativeLibrary, prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction, raw: bytes, *, resources: mercatura.transactions.independent.TransactionResources | None = None) -> bool",
+      "parameters": [
+        {
+          "name": "native",
+          "type": "mercatura.crypto.native.NativeLibrary",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "prepared",
+          "type": "mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "raw",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "resources",
+          "type": "mercatura.transactions.independent.TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "bool",
+      "source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b"
+    },
+    {
+      "name": "mercatura.wallet.group_fees.fund_grouped",
+      "signature": "(native: mercatura.crypto.native.NativeLibrary, network: mercatura.network.NetworkParameters, selection: mercatura.wallet.group_selection.GroupSelectionPlan, recipients: tuple[mercatura.transactions.models.TransactionOutput, ...], *, spent_outputs: tuple[mercatura.transactions.models.SpentOutput, ...], change_address: mercatura.addresses.Address, limits: mercatura.amounts.FeeLimits, dust_rate: mercatura.amounts.FeeRate = FeeRate(numerator=1, denominator=1000), change_position: int | None = None, locktime: int = 0, allow_fee_remainder: bool = False, resources: mercatura.transactions.independent.TransactionResources | None = None, sequences: tuple[int, ...] | None = None) -> mercatura.wallet.group_fees.GroupFundingPreview",
+      "parameters": [
+        {
+          "name": "native",
+          "type": "mercatura.crypto.native.NativeLibrary",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "network",
+          "type": "mercatura.network.NetworkParameters",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "selection",
+          "type": "mercatura.wallet.group_selection.GroupSelectionPlan",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "recipients",
+          "type": "tuple[mercatura.transactions.models.TransactionOutput, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "spent_outputs",
+          "type": "tuple[mercatura.transactions.models.SpentOutput, ...]",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "change_address",
+          "type": "mercatura.addresses.Address",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "limits",
+          "type": "mercatura.amounts.FeeLimits",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "dust_rate",
+          "type": "mercatura.amounts.FeeRate",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "FeeRate(numerator=1, denominator=1000)"
+        },
+        {
+          "name": "change_position",
+          "type": "int | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "locktime",
+          "type": "int",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "allow_fee_remainder",
+          "type": "bool",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "False"
+        },
+        {
+          "name": "resources",
+          "type": "mercatura.transactions.independent.TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "sequences",
+          "type": "tuple[int, ...] | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "mercatura.wallet.group_fees.GroupFundingPreview",
+      "source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751"
+    },
+    {
+      "name": "mercatura.wallet.group_fees.compare_group_costs",
+      "signature": "(prepared: mercatura.transactions.mercaweave.UnsignedGroupTransaction | mercatura.transactions.independent.UnsignedStandardTransaction, rate: mercatura.amounts.FeeRate, *, observed_raw: bytes | None = None, resources: mercatura.transactions.independent.TransactionResources | None = None) -> mercatura.wallet.group_fees.GroupCostComparison",
+      "parameters": [
+        {
+          "name": "prepared",
+          "type": "mercatura.transactions.mercaweave.UnsignedGroupTransaction | mercatura.transactions.independent.UnsignedStandardTransaction",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "rate",
+          "type": "mercatura.amounts.FeeRate",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "observed_raw",
+          "type": "bytes | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        },
+        {
+          "name": "resources",
+          "type": "mercatura.transactions.independent.TransactionResources | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "mercatura.wallet.group_fees.GroupCostComparison",
+      "source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751"
+    },
+    {
+      "name": "mercatura.wallet.group_fees.verify_grouped_fees",
+      "signature": "(preview: mercatura.wallet.group_fees.GroupFundingPreview, raw: bytes) -> mercatura.amounts.Amount",
+      "parameters": [
+        {
+          "name": "preview",
+          "type": "mercatura.wallet.group_fees.GroupFundingPreview",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "raw",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "mercatura.amounts.Amount",
+      "source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751"
+    },
+    {
+      "name": "mercatura.transactions.group_psbt.prepare_group_psbt",
+      "signature": "(unsigned_raw: bytes, previous_transactions: tuple[bytes, ...], *, members: tuple[mercatura.transactions.mercaweave.GroupMember, ...], standard_public_keys: tuple[bytes | None, ...] | None = None) -> mercatura.transactions.group_psbt.GroupPSBT",
+      "parameters": [
+        {
+          "name": "unsigned_raw",
+          "type": "bytes",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "previous_transactions",
+          "type": "tuple[bytes, ...]",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "members",
+          "type": "tuple[mercatura.transactions.mercaweave.GroupMember, ...]",
+          "kind": "KEYWORD_ONLY",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "standard_public_keys",
+          "type": "tuple[bytes | None, ...] | None",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "None"
+        }
+      ],
+      "returns": "mercatura.transactions.group_psbt.GroupPSBT",
+      "source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222"
+    },
+    {
+      "name": "mercatura.wallet.group_recovery.group_issuance_digest",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, group: mercatura.wallet.groups.WalletGroup) -> str",
+      "parameters": [
+        {
+          "name": "groups",
+          "type": "mercatura.wallet.groups.GroupManager",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "group",
+          "type": "mercatura.wallet.groups.WalletGroup",
+          "kind": "POSITIONAL_OR_KEYWORD",
+          "required": true,
+          "default": null
+        }
+      ],
+      "returns": "str",
+      "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
+      "source_sha256": "a45da7d2cb3631c72ec404bb78f69d664d14b24330ca6d946a0d79866162a8e5"
+    }
+  ]
+}

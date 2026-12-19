@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK7.16",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "source_tests": 2,
+  "installed_tests": 2,
+  "wheel": "SDK7_16_WHEEL_QUALIFICATION.json",
+  "wheel_entries": 99,
+  "documentation_audit": "SDK7_16_DOCUMENTATION_AUDIT.json",
+  "new_guides": 14,
+  "new_api_entries": 101,
+  "legacy_api_entries": 86,
+  "maintained_wallet_guides": 11,
+  "validated_links": 158,
+  "example": "Offline native groupedPSBT2syntheticinputs/2repeatedoutputs/1sig/fee6 plusauthenticated heldrestore; no node/broadcast",
+  "scope": "Documentation/example/API validation; Python/native runtime unchanged since14,27 prior wheel/sourcecases reused",
+  "baseline": "Frozen110/prior139/215/410/628/pinnedCore unchangedPASS; full3840 gate17/18",
+  "native": "No changes48exports11artifacts/no dependency changes/restricted99entrywheel",
+  "qualified": [
+    "Professional human/AI Markdown and current machine contracts with101 actualcallable signatures/sourcehashes/requiredoptionaltypes",
+    "Role-specific fundamentals,quickstart,groups,addressissuance,selection/fees,mixedPSBT,offlineinstitutionalcustody,recovery,exchanges,processors,merchants,miningpools,explorers,errors/API",
+    "Every newguide coversStandard/groupeligibility,sizefeecongestionbenefits,group compromise/recovery/configuration and comprehensiveMercaWeavelink",
+    "Current wallet/native guides now accurately exposeSDK7 capability alongside preservedStandard/Core-backedinterfaces; no futureSDK8 claim",
+    "Actual source+fresh installedexample and101interfaceprovenancechecksPASS; exact99entrywheel/negativeguards0runtime"
+  ],
+  "restrictions": "All four inherited findings/open production and restrictedbuild/sdist/platform/audit limitations retained",
+  "logs_sha256": {
+    "/tmp/sdk7-16-example.log": "e8a6838da00bd7f0713b2d0cba184e31811abae260536150ea6f5b5729ef4ec0",
+    "/tmp/sdk7-16-source.log": "e649290510ebf014e9e14654b6992a234d1604b95caf6dbaceedf17ad5b508c7",
+    "/tmp/sdk7-16-wheel.log": "e851c0625dce4689ea5ee85606d87eacec02071460cf211345389714896b8277",
+    "/tmp/sdk7-16-docs-final.log": "5ec8666c1f692bd3acd3a011ea81fe9746df58155c8cb676ce7dde294356f301",
+    "/tmp/sdk7-16-existing-docs-final.log": "82ecc5d820f76fac7ac0631cc6265d28c6390a69e4ac74e59bebedad15f293bf",
+    "/tmp/sdk7-16-baseline.log": "7904fc9063c496fdaeda35d7f0a49f00e4b5737900e0e5991f173e947d521311"
+  }
+}

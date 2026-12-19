@@ -51,3 +51,21 @@ MERCHANT_GUARDS=MERCHANT_GUARDS+(
 MERCHANT_INDEXES=MERCHANT_INDEXES+(
     'CREATE INDEX m_projection_unknown ON m_receipt_projections(source,unknown,receipt)',
 )
+
+MERCHANT_SCHEMA_V19=MERCHANT_SCHEMA
+MERCHANT_SETTLEMENT_SCHEMA=(
+    "CREATE TABLE m_settlements (receipt INTEGER PRIMARY KEY REFERENCES m_receipts(sequence), source TEXT NOT NULL, required_height INTEGER CHECK(required_height IS NULL OR required_height>=0), eligible INTEGER NOT NULL CHECK(eligible IN (0,1)), state TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision>=0), evidence TEXT NOT NULL)",
+    "CREATE TABLE m_settlement_work (receipt INTEGER PRIMARY KEY REFERENCES m_receipts(sequence), source TEXT NOT NULL)",
+    "CREATE TABLE m_settlement_totals (instance TEXT NOT NULL, merchant TEXT NOT NULL, invoice TEXT NOT NULL, units TEXT NOT NULL, PRIMARY KEY(instance,merchant,invoice), FOREIGN KEY(instance,merchant,invoice) REFERENCES m_invoices(instance,merchant,id))",
+)
+MERCHANT_SCHEMA=MERCHANT_SCHEMA_V19+MERCHANT_SETTLEMENT_SCHEMA
+MERCHANT_INDEXES=MERCHANT_INDEXES+(
+    'CREATE INDEX m_projection_source ON m_receipt_projections(source,receipt)',
+    'CREATE INDEX m_settlement_queue ON m_settlement_work(source,receipt)',
+    'CREATE INDEX m_settlement_due ON m_settlements(source,eligible,required_height,receipt)',
+)
+MERCHANT_GUARDS=MERCHANT_GUARDS+(
+    "CREATE TRIGGER m_settlement_identity BEFORE UPDATE OF receipt,source ON m_settlements BEGIN SELECT RAISE(ABORT,'permanent settlement identity'); END",
+    "CREATE TRIGGER m_settlement_retain BEFORE DELETE ON m_settlements BEGIN SELECT RAISE(ABORT,'permanent settlement evidence'); END",
+    "CREATE TRIGGER m_settlement_totals_retain BEFORE DELETE ON m_settlement_totals BEGIN SELECT RAISE(ABORT,'permanent settlement projection'); END",
+)

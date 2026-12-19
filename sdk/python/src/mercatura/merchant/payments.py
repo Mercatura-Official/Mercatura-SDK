@@ -142,6 +142,7 @@ class MerchantPaymentMonitor(PaymentReader):
             proven=0 if prior is None else prior[0];old_confirmed=0 if prior is None else _total(prior[1]);old_unknown=0 if prior is None else prior[2]
             self._amounts(db,invoice,0,-old_confirmed,0,1-old_unknown)
             db.execute('INSERT INTO m_receipt_projections VALUES (?,?,?,?,?,?) ON CONFLICT(receipt) DO UPDATE SET confirmed=excluded.confirmed,unknown=excluded.unknown,tip=excluded.tip',(receipt,self.source.key,proven,'0',1,None))
+            db.execute('INSERT OR IGNORE INTO m_settlement_work VALUES (?,?)',(receipt,self.source.key))
             return
         identity=db.execute('SELECT units,script,original FROM m_receipts WHERE genesis=? AND txid=? AND vout=?',(self.merchants.identity.network.genesis_hash,record.outpoint.txid,record.outpoint.index)).fetchone()
         if identity is not None and (identity[0]!=record.amount.units or identity[1]!=record.script.hex() or json.loads(identity[2]).get('coinbase') is not record.coinbase):raise FinancialSafetyError(8011)
@@ -179,6 +180,7 @@ class MerchantPaymentMonitor(PaymentReader):
         updated=self._amounts(db,invoice,record.amount.units if first else 0,confirmed-old_confirmed,record.amount.units if first else 0,unknown-old_unknown)
         db.execute('INSERT INTO m_receipt_projections VALUES (?,?,?,?,?,?) ON CONFLICT(receipt) DO UPDATE SET proven=excluded.proven,confirmed=excluded.confirmed,unknown=excluded.unknown,tip=excluded.tip',
                    (receipt,self.source.key,1,str(confirmed),unknown,record.tip))
+        db.execute('INSERT OR IGNORE INTO m_settlement_work VALUES (?,?)',(receipt,self.source.key))
         if first:
             effect=_hash([self.instance,self.merchant,genesis,point.txid,point.index,'SDK_RECEIPT_RECORDED'])
             db.execute('INSERT INTO m_effects(instance,merchant,invoice,id,kind,details) VALUES (?,?,?,?,?,?)',(self.instance,self.merchant,invoice,effect,'SDK_RECEIPT_RECORDED',canonical(dict(txid=point.txid,vout=point.index,amount_base_units=record.amount.to_json()))))

@@ -1,0 +1,79 @@
+{
+  "additional_blocks_mined": 5,
+  "configured_one_to_two_crossing": true,
+  "configured_policy": 2,
+  "core_version": "1.0.4",
+  "default_five_to_six_crossing": true,
+  "default_policy": 6,
+  "duplicate_financial_effects": false,
+  "effects": {
+    "MERCHANT_SETTLEMENT_ELIGIBLE": 7,
+    "MERCHANT_SETTLEMENT_REVERSED": 3
+  },
+  "fixture": ".qualification/sdk8/fixtures/merchant-main",
+  "height": 107,
+  "independent_lower_threshold_preserved": true,
+  "input_sha256": {
+    "exchange/merchant_schema.py": "d6675d9e38a13c16e81ccd097bd9e80d86d023682ab53e460c32fe539e1510fa",
+    "exchange/settlement.py": "635e9fc817476fcb64dccc75bfe2c7577251c47abb0f5d97463ab3519022a983",
+    "exchange/store.py": "851fcdf767398a2daf53fb02a683e7a5ae828039c758d73a03a3bede5e6272f0",
+    "merchant/payment_sources.py": "7157f83805162b3ca5632b4c36e2d7a9f1388c656fc60dacad226507c1f495d4",
+    "merchant/payments.py": "8407b22feb2a316361ef824122d0f605eb38386dd80f549082d81bbc29718051",
+    "merchant/settlement.py": "9ce9410e6563cb26eabfc5b82d506f2f1ec49774f2d603cf614dcbc3e528dc88",
+    "wallet/sync.py": "1791ae33848b3620da9977b01d433eb66d78c9c5e8015b395a61f61f2028a6a7"
+  },
+  "mature_chain_regenerated": false,
+  "native_private_keys_loaded": false,
+  "node_state_after_context": "STOPPED",
+  "original_chain_restoration": true,
+  "receipts": 4,
+  "results": [
+    {
+      "current": true,
+      "current_eligible_base_units": "10000",
+      "finality_guaranteed": false,
+      "invoice": "native-standard",
+      "known_eligible_base_units": "10000",
+      "recorded_tip": "cf0b3c8822d6f1434a0033eb29674ff495b820d6c9cfa8d02b37720a7a23d590",
+      "required_confirmations": 6,
+      "spending_authorized": false
+    },
+    {
+      "current": true,
+      "current_eligible_base_units": "12500",
+      "finality_guaranteed": false,
+      "invoice": "native-mercaweave",
+      "known_eligible_base_units": "12500",
+      "recorded_tip": "cf0b3c8822d6f1434a0033eb29674ff495b820d6c9cfa8d02b37720a7a23d590",
+      "required_confirmations": 6,
+      "spending_authorized": false
+    },
+    {
+      "current": true,
+      "current_eligible_base_units": "17500",
+      "finality_guaranteed": false,
+      "invoice": "rpc-standard",
+      "known_eligible_base_units": "17500",
+      "recorded_tip": "cf0b3c8822d6f1434a0033eb29674ff495b820d6c9cfa8d02b37720a7a23d590",
+      "required_confirmations": 6,
+      "spending_authorized": false
+    },
+    {
+      "current": true,
+      "current_eligible_base_units": "2500",
+      "finality_guaranteed": false,
+      "invoice": "rpc-two",
+      "known_eligible_base_units": "2500",
+      "recorded_tip": "cf0b3c8822d6f1434a0033eb29674ff495b820d6c9cfa8d02b37720a7a23d590",
+      "required_confirmations": 2,
+      "spending_authorized": false
+    }
+  ],
+  "schema_version": 1,
+  "scope": "SDK8.6 actual merchant policy eligibility; no spending/fulfillment/finality authorization",
+  "seconds": 21.658,
+  "status": "PASS",
+  "surviving_receipt_block_depth_loss": true,
+  "synthetic_regtest": true,
+  "zero_confirmation_settlement": false
+}

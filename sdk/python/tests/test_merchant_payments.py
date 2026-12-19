@@ -176,7 +176,8 @@ class MerchantPaymentTests(unittest.TestCase):
         path=self.fixture.fixture.path
         self.fixture.fixture.store.close()
         with sqlite3.connect(path) as db:
-            for name in ('m_totals','m_receipt_projections'):
+            for statement in reversed(SQLiteExchangeStore._schema[len(SQLiteExchangeStore._schema_v18):]):
+                name=statement.split()[2]
                 db.execute('DROP TABLE '+name)
                 db.execute('DELETE FROM ex_storage_counts WHERE name=?',(name,))
             db.execute('PRAGMA user_version=18')

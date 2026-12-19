@@ -14,3 +14,6 @@ __all__ += ["Invoice", "InvoiceState", "InvoicePolicy", "InvoiceReader", "Invoic
 from .payment_sources import NativeReceiptSource, CoreReceiptSource, ReceiptObservation
 from .payments import PaymentReader, PaymentTotals, MerchantPaymentMonitor
 __all__ += ["NativeReceiptSource", "CoreReceiptSource", "ReceiptObservation", "PaymentReader", "PaymentTotals", "MerchantPaymentMonitor"]
+
+from .settlement import MerchantSettlement, MerchantSettlementEngine
+__all__ += ["MerchantSettlement", "MerchantSettlementEngine"]

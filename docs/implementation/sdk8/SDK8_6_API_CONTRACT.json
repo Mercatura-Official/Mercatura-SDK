@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.6",
+  "public_import": "mercatura.merchant",
+  "interfaces": {
+    "MerchantSettlementEngine": "Requires a qualified MerchantPaymentMonitor; existing source/store/wallet binding reused",
+    "step(maximum_rows=128)": "Bounded incoming reconciliation, historical seeding, changed receipt queue and indexed threshold/depth-loss work",
+    "settlement(invoice_id)": "Typed MerchantSettlement: known eligible integer, nullable current eligible integer, saved confirmation policy, currentness and recorded tip",
+    "totals(invoice_id)": "PaymentTotals with current settled amount only when both receipt and settlement projections are current"
+  },
+  "default_merchant_confirmations": 6,
+  "default_exchange_confirmations": 24,
+  "configurable_invoice_confirmations": "Positive1 through1000000 under existing SDK4 ConfirmationPolicy; immutable original invoice terms",
+  "zero_confirmation_settlement": false,
+  "coinbase": "Existing candidate100/normal wallet101 distinction retained",
+  "effects": ["MERCHANT_SETTLEMENT_ELIGIBLE", "MERCHANT_SETTLEMENT_REVERSED"],
+  "events": ["SETTLEMENT", "CONFIRMATION_LOSS"],
+  "holds": "Incomplete/unknown/conflicting source or unprocessed settlement work makes current eligibility unavailable; known evidence is retained",
+  "persistence": "Existing SQLiteExchangeStore schema19 to20; three merchant settlement projection/work tables; indexed source and due-height queries; immutable effect journal reused",
+  "authority": "Local policy eligibility only. No spending, financial authorization, fulfillment authorization or guaranteed finality.",
+  "future_languages": "Preserve arbitrary-precision aggregate integers/decimal strings, nullable currentness, exact signed effect deltas and bounded durable work semantics"
+}

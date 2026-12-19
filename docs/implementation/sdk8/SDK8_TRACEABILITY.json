@@ -156,76 +156,82 @@
       "id": "SDK8.5",
       "title": "Payment detection and accounting",
       "weight": 10,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.5.1",
           "requirement": "Reuse authoritative providers/history/deposit monitoring/wallet accounting with watch-only support",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_5_QUALIFICATION.json"
         },
         {
           "id": "SDK8.5.2",
           "requirement": "Attribute network+txid+vout output identities to owned invoices, enforce immutable amount/destination and deduplication across sources",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_5_QUALIFICATION.json"
         },
         {
           "id": "SDK8.5.3",
           "requirement": "Mempool and confirmed recognition, multiple receipts and exact aggregate totals",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_5_QUALIFICATION.json"
         },
         {
           "id": "SDK8.5.4",
           "requirement": "Separate requested observed confirmed settled refunded and accounted amounts",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_5_QUALIFICATION.json"
         },
         {
           "id": "SDK8.5.5",
           "requirement": "Durable checkpoints, bounded historical replay and restart recovery",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_5_QUALIFICATION.json"
         },
         {
           "id": "SDK8.5.6",
           "requirement": "Fail closed on incomplete ownership/history and conflicting observations",
-          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "status": "ACCEPTED",
           "evidence": "SDK8_5_QUALIFICATION.json"
         }
-      ]
+      ],
+      "commit": "e40654de07e33d98220d21d85ec6ff16152589a9"
     },
     {
       "id": "SDK8.6",
       "title": "Confirmations, settlement and reorganizations",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.6.1",
           "requirement": "Merchant default6 configurable positive confirmations, preserve exchange24 and maturity100/101 distinctions",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_6_QUALIFICATION.json"
         },
         {
           "id": "SDK8.6.2",
           "requirement": "Confirmation progression and settlement eligibility with durable idempotent effects",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_6_QUALIFICATION.json"
         },
         {
           "id": "SDK8.6.3",
           "requirement": "Confirmation loss/reorg/conflict/reconciliation holds with auditable reversals",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_6_QUALIFICATION.json"
         },
         {
           "id": "SDK8.6.4",
           "requirement": "Reevaluate thresholds on tip depth changes even while receipt block remains active",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_6_QUALIFICATION.json"
         },
         {
           "id": "SDK8.6.5",
           "requirement": "Separate observation settlement fulfillment and nonguaranteed future finality",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+          "evidence": "SDK8_6_QUALIFICATION.json"
         }
       ]
     },

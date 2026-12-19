@@ -543,37 +543,42 @@
       "id": "SDK8.14",
       "title": "Documentation and examples",
       "weight": 4,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
+      "status": "ACCEPTED",
       "requirements": [
         {
           "id": "SDK8.14.1",
           "requirement": "Quickstart/checkout/POS/QR/processor/invoice/monitoring/watch/noncustodial/multi-merchant guides",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_14_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_14_QUALIFICATION.json",
+          "commit": "76720b4f5b88026f424621de037cdc9814cb182b"
         },
         {
           "id": "SDK8.14.2",
           "requirement": "Events/webhooks/refund/treasury/consolidation/backup/restart/config/API/troubleshooting guides",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_14_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_14_QUALIFICATION.json",
+          "commit": "76720b4f5b88026f424621de037cdc9814cb182b"
         },
         {
           "id": "SDK8.14.3",
           "requirement": "Applicable role-specific MercaWeave eligibility/fees/storage/congestion/custody/recovery/Standard alternatives/configurable policy guidance",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_14_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_14_QUALIFICATION.json",
+          "commit": "76720b4f5b88026f424621de037cdc9814cb182b"
         },
         {
           "id": "SDK8.14.4",
           "requirement": "Typed APIs and machine inventories for human and AI-assisted integration",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_14_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_14_QUALIFICATION.json",
+          "commit": "76720b4f5b88026f424621de037cdc9814cb182b"
         },
         {
           "id": "SDK8.14.5",
           "requirement": "Safe executable examples match actual qualified interfaces",
-          "status": "QUALIFIED",
-          "evidence": "SDK8_14_QUALIFICATION.json"
+          "status": "ACCEPTED",
+          "evidence": "SDK8_14_QUALIFICATION.json",
+          "commit": "76720b4f5b88026f424621de037cdc9814cb182b"
         }
       ]
     },
@@ -581,42 +586,49 @@
       "id": "SDK8.15",
       "title": "Integrated qualification",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNCHRONIZATION",
       "requirements": [
         {
           "id": "SDK8.15.1",
           "requirement": "Owned pinned regtest synthetic Standard/MercaWeave merchant receipts, invoices/ownership/idempotency and exact partial/excess/late/expired accounting",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_15_QUALIFICATION.json"
         },
         {
           "id": "SDK8.15.2",
           "requirement": "Configurable thresholds, surviving-receipt-block depth loss/reorg/conflict/duplicates and settlement/reversal evidence",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_15_QUALIFICATION.json"
         },
         {
           "id": "SDK8.15.3",
           "requirement": "Durable event/replay and actual authenticated webhook delivery",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_15_QUALIFICATION.json"
         },
         {
           "id": "SDK8.15.4",
           "requirement": "Actual full/partial refunds/concurrent exclusion, payouts/treasury/consolidation financial evidence",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_15_QUALIFICATION.json"
         },
         {
           "id": "SDK8.15.5",
           "requirement": "Multi-merchant isolation/watch monitoring/process interruption/restart and backup-dependent workflows",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_15_QUALIFICATION.json"
         },
         {
           "id": "SDK8.15.6",
           "requirement": "Full accumulated source/freshwheel, relevant generated properties, dependency/package integrity",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_15_QUALIFICATION.json"
         },
         {
           "id": "SDK8.15.7",
           "requirement": "Historical/frozen/prior implementation/Core integrity with valid input-hash evidence reuse",
-          "status": "NOT_STARTED"
+          "status": "QUALIFIED",
+          "evidence": "SDK8_15_QUALIFICATION.json"
         }
       ]
     },
@@ -654,8 +666,8 @@
       ]
     }
   ],
-  "accepted_sdk8_percent": 88,
-  "overall_sdk_percent": 75.52,
+  "accepted_sdk8_percent": 92,
+  "overall_sdk_percent": 75.68,
   "formula": "72 + (0.04 * accepted SDK8 percentage)",
   "no_sdk9": true
 }

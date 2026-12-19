@@ -1,0 +1,57 @@
+{
+  "actual_authenticated_https": true,
+  "certificate_reused": true,
+  "height": 128,
+  "merchant_secret_and_inbox_separation": true,
+  "merchants": [
+    {
+      "callbacks": 38,
+      "event_types": {
+        "CONFIRMATION_LOSS": 2,
+        "EXCESS_PAYMENT": 1,
+        "INVOICE_CREATED": 5,
+        "PARTIAL_PAYMENT": 1,
+        "PAYMENT_DETECTED": 6,
+        "RECONCILIATION_REQUIRED": 1,
+        "REFUND_AUTHORIZED": 3,
+        "REFUND_CONFIRMED": 3,
+        "REFUND_SUBMITTED": 3,
+        "REQUESTED_AMOUNT_RECEIVED": 5,
+        "SETTLEMENT": 8
+      },
+      "https_requests": 38,
+      "merchant": "native-shop",
+      "original_body_hashes_verified": true,
+      "receiver_financial_records": 0,
+      "source_events": 38
+    },
+    {
+      "callbacks": 23,
+      "event_types": {
+        "CONFIRMATION_LOSS": 1,
+        "EXCESS_PAYMENT": 2,
+        "INVOICE_CREATED": 5,
+        "LATE_PAYMENT_DISCOVERED": 2,
+        "PAYMENT_DETECTED": 4,
+        "REQUESTED_AMOUNT_RECEIVED": 4,
+        "SETTLEMENT": 5
+      },
+      "https_requests": 23,
+      "merchant": "rpc-shop",
+      "original_body_hashes_verified": true,
+      "receiver_financial_records": 0,
+      "source_events": 23
+    }
+  ],
+  "new_blocks": 0,
+  "new_financial_operations": 0,
+  "new_native_builds": 0,
+  "nine_original_refund_events": true,
+  "node_and_owned_servers_after_context": "STOPPED",
+  "original_retry_restart_contract_reused": "SDK8_8_LIVE_QUALIFICATION.json unchanged auth/transport/delivery functions; mandatory full source/wheel rechecks",
+  "original_stable_event_and_body": true,
+  "schema_version": 1,
+  "status": "PASS",
+  "subphase": "SDK8.15",
+  "zero_financial_authority": true
+}

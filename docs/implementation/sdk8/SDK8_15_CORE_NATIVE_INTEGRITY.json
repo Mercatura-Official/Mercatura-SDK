@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "tracked_core_tree_clean": true,
+  "owner_untracked_core_build_support_artifacts": "PRESENT_UNTOUCHED",
+  "core_source_and_binary_integrity_log": ".qualification/sdk8/integrated/frozen-historical-core.txt",
+  "frozen_specification_hashes": 110,
+  "historical_evidence_checks": 3840,
+  "historical_validation": "Accepted tracked counts and unchanged validator/input digests; old expensive3840 checks not rerun",
+  "prior_snapshot_counts": [
+    139,
+    215,
+    410,
+    628,
+    698
+  ],
+  "sdk7_evidence_snapshot_count": 83,
+  "native_artifacts": 11,
+  "native_exports": 48,
+  "native_rebuilt": false,
+  "core_oracle_sha256": "c4304057074e4a0e4ce26e9ecca2d71b91b1410e6601e794620aa498191c321d",
+  "sdk9_started": false
+}

@@ -45,7 +45,7 @@ def validate(write=False):
     guides=sorted(D.glob('*.md'));links=0
     for guide in guides:
         body=guide.read_text();low=body.lower()
-        for term in ('mercaweave','standard pq','congestion','recover','configur'):
+        for term in ('mercaweave','standard pq','eligible','shar','authoriz','fee','storag','custody','congestion','recover','configur'):
             if term not in low:raise ValueError('missing role guidance '+guide.name+':'+term)
         for target in re.findall(r'\]\(([^)]+)\)',body):
             if '://' not in target and not target.startswith('#') and not (guide.parent/target.split('#')[0]).exists() and not (write and target=='DOCUMENT_INVENTORY.json'):raise ValueError('missing local link '+guide.name+':'+target)

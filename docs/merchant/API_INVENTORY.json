@@ -166,7 +166,7 @@
       "module": "mercatura.merchant.api",
       "signature": "(processor: mercatura.merchant.processor.MerchantProcessor)",
       "source": "sdk/python/src/mercatura/merchant/api.py",
-      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "source_sha256": "196026095302288d56d6c7a8d393e9cb880c6a3d217b5a370873262ec91afa16",
       "methods": {
         "grant": "(self, merchant: str, actor: str, grant: str, permissions: tuple[mercatura.merchant.api.MerchantPermission, ...], *, authorize=False)",
         "revoke": "(self, merchant: str, actor: str, grant: str, *, authorize=False)"
@@ -196,7 +196,7 @@
       "module": "mercatura.merchant.api",
       "signature": "(scope: mercatura.merchant.processor.MerchantScope, actor: str, grant: str) -> None",
       "source": "sdk/python/src/mercatura/merchant/api.py",
-      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "source_sha256": "196026095302288d56d6c7a8d393e9cb880c6a3d217b5a370873262ec91afa16",
       "methods": {
         "events": "(self, event_store)",
         "finance": "(self, service)",
@@ -302,7 +302,7 @@
       "module": "mercatura.merchant.api",
       "signature": "(client: mercatura.merchant.api.MerchantClient, stream: mercatura.merchant.events.MerchantEventStream) -> None",
       "source": "sdk/python/src/mercatura/merchant/api.py",
-      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "source_sha256": "196026095302288d56d6c7a8d393e9cb880c6a3d217b5a370873262ec91afa16",
       "methods": {
         "acknowledge": "(self, consumer: str, sequence: str)",
         "close_subscription": "(self, consumer: str)",
@@ -316,7 +316,7 @@
       "module": "mercatura.merchant.api",
       "signature": "(client: mercatura.merchant.api.MerchantClient, service: mercatura.merchant.refunds.RefundService | mercatura.merchant.treasury.MerchantPayouts | mercatura.merchant.treasury.MerchantColdTreasury | mercatura.merchant.consolidation.MerchantConsolidation | mercatura.merchant.consolidation.IndependentMerchantConsolidation)",
       "source": "sdk/python/src/mercatura/merchant/api.py",
-      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "source_sha256": "196026095302288d56d6c7a8d393e9cb880c6a3d217b5a370873262ec91afa16",
       "methods": {
         "authorize_batch": "(self, local_id: str, payout_ids: tuple[str, ...], **kwargs)",
         "authorize_consolidation": "(self, local_id: str, **kwargs)",
@@ -358,7 +358,7 @@
       "module": "mercatura.merchant.api",
       "signature": "(client: mercatura.merchant.api.MerchantClient, service: mercatura.merchant.invoices.InvoiceService) -> None",
       "source": "sdk/python/src/mercatura/merchant/api.py",
-      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "source_sha256": "196026095302288d56d6c7a8d393e9cb880c6a3d217b5a370873262ec91afa16",
       "methods": {
         "create": "(self, invoice: str, order_reference: str, amount: mercatura.amounts.Amount, **kwargs) -> mercatura.merchant.invoices.Invoice"
       }
@@ -368,7 +368,7 @@
       "module": "mercatura.merchant.api",
       "signature": "(client: mercatura.merchant.api.MerchantClient, engine: mercatura.merchant.settlement.MerchantSettlementEngine) -> None",
       "source": "sdk/python/src/mercatura/merchant/api.py",
-      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "source_sha256": "196026095302288d56d6c7a8d393e9cb880c6a3d217b5a370873262ec91afa16",
       "methods": {
         "settlement": "(self, invoice: str)",
         "step": "(self, *, maximum_rows: int = 128)"
@@ -421,7 +421,7 @@
       "module": "mercatura.merchant.api",
       "signature": "(value, names=None, *, module=None, qualname=None, type=None, start=1)",
       "source": "sdk/python/src/mercatura/merchant/api.py",
-      "source_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+      "source_sha256": "196026095302288d56d6c7a8d393e9cb880c6a3d217b5a370873262ec91afa16",
       "values": [
         "READ",
         "ISSUE",

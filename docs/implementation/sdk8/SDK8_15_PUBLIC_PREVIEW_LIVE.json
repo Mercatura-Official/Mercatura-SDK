@@ -1,0 +1,20 @@
+{
+  "actual_watch_only_preview": true,
+  "candidate_input_total_units": "23857",
+  "custody_overlap": "Public watch projection includes original owner MercaWeave receipts; this quote neither credits them again nor combines merchants",
+  "eligible_inputs": 5,
+  "financial_authorization": false,
+  "height": 128,
+  "input_reservation": false,
+  "new_blocks": 0,
+  "new_financial_operations": 0,
+  "new_submissions": 0,
+  "node_after_context": "STOPPED",
+  "private_owner_handle": false,
+  "private_vault": false,
+  "restriction": "Preview only; explicit allowed destination/group policy, actual signing and financial authorization remain separate",
+  "schema_version": 1,
+  "serialized_bytes": 16208,
+  "status": "PASS",
+  "subphase": "SDK8.15"
+}

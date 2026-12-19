@@ -25,6 +25,6 @@
     "docs/merchant/WATCH_ONLY_RECOVERY.md": "4d449f54648e93a1de6b47516642f352a17b12a2d3d48f8a8ade26cb5a485bd8",
     "docs/merchant/WEBHOOK_WIRE_FORMAT.md": "1b32db69cf8bb8cd3569acfae237989b9439cd09588bf9c319ed804c7201d0d5",
     "examples/python_merchant_checkout.py": "7bc115862c37d8a03bba46dcf0f56c69c8b256ab75848d5bd726e94fa2b04ccf",
-    "docs/merchant/API_INVENTORY.json": "f69393dca1271f283e96e5fe8c87cbc9749ba9383fbfa20ae29bcfbcb8bb8bd1"
+    "docs/merchant/API_INVENTORY.json": "05ee414f773378a0f0ce051a12cb9adb54d34b854b8fd93b582e2670fe5c1997"
   }
 }

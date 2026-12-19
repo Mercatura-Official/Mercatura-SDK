@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "RECORDED_EXECUTION_CLARIFICATION",
+  "subphase": "SDK8.15",
+  "watch_owner_issuance": "SDK8.13 initial live job uses an owner component/context that closes private custody before public monitoring in that same job; its owner-process-lifetime phrase is not a claim of separate OS execution.",
+  "separate_watch_monitoring": "SDK8_13_WATCH_RESTART.json is a separate actual script/daemon/public-database reopen, with genuine WATCH_ONLY/noVault and no private wallet/signer construction; current SDK8.15 public audit reuses the public source.",
+  "public_preview": "SDK8-ACCESS-001 requires a genuine WATCH_ONLY/noVault/noowner planner for watch/noncustodial application preview; actual source/wheel/live corrected gate must pass.",
+  "cold_isolation": "SDK8.10 owned cold Core runtime uses networkactive=false and0connections, actual native backup/restore and offline signing/PSBT handoff; no physical air-gap or independent-host proof.",
+  "application_boundary": "External application authenticates actor; public IDs are not credentials. Trusted SDK objects and underlying provider administration remain privileged; Python facades are not hostile in-process isolation.",
+  "finality": "Current ordinary confirmation eligibility is not consensus maturity, future instant finality or guaranteed finality.",
+  "production": "Synthetic isolated pinned Core regtest and inherited Linux/development/release restrictions; no unrestricted production claim."
+}

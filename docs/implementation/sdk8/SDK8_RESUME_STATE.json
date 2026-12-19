@@ -1,12 +1,12 @@
 {
-  "status": "SDK8_14_IN_PROGRESS",
-  "last_accepted_subphase": "SDK8.13",
-  "last_synchronized_commit": "0de68ae7131661df755c68abd1302caaf0d996a9",
-  "accepted_sdk8_percent": 88,
-  "overall_sdk_percent": 75.52,
-  "current_subphase": "SDK8.14",
+  "status": "SDK8_15_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "last_accepted_subphase": "SDK8.14",
+  "last_synchronized_commit": "76720b4f5b88026f424621de037cdc9814cb182b",
+  "accepted_sdk8_percent": 92,
+  "overall_sdk_percent": 75.68,
+  "current_subphase": "SDK8.15",
   "unfinished": [
-    "SDK8.14\u201316 mandatory gates"
+    "SDK8.15\u201316 mandatory gates"
   ],
   "uncommitted_scope": [],
   "passed": [
@@ -46,13 +46,21 @@
     "SDK8.12 actualpreservedCore/native10scope/alias/source rejects,independentmerchantconsumers,0newfinancialwallets/blocks PASS",
     "SDK8-METADATA-001 reproduceddefaultcaps thenreusedfixture1000+only1wallet/consumer\u21921001each boundedexport; explicitbudgets/activecold preserved PASS",
     "SDK8.12 authoritative mainfdde92a106d166f51f7a8535122bf4224b4a7153 directly verified83%/75.32%",
-    "SDK8.13 mandatory qualification PASS; authoritative main 0de68ae7131661df755c68abd1302caaf0d996a9; SDK888% overall75.52%"
+    "SDK8.13 mandatory qualification PASS; authoritative main 0de68ae7131661df755c68abd1302caaf0d996a9; SDK888% overall75.52%",
+    "SDK8.14 mandatory qualification PASS; authoritative main 76720b4f5b88026f424621de037cdc9814cb182b; SDK892% overall75.68%",
+    "SDK8.15 current actual public native/Core/watch settlement, original10receipts62857/7signedfinancials/15114finance/22500refundprincipal PASS;0newfinancialtx/mining",
+    "SDK8.15 current61actualHTTPSnotifications38native/23rpc including9refundevents,separatemerchantsecrets/inboxes,originalbodies,0financialeffects PASS",
+    "SDK8.15 frozen110/prior snapshots/historical3840evidence-inputs/Core/native11artifacts48exports intact PASS",
+    "Full baseline796source/796freshinstalled, zeroerrors/failures/skips; exact118entrywheel/dependencies7/494/21; baselineinprocessline89.93% recorded, notsecurityproof"
   ],
   "failed": [
     "First8.1push transient TLS handshake failure;unchangedretryPASS"
   ],
   "outstanding": [
-    "SDK8.14\u201316 mandatory gates"
+    "Complete original full796 source/wheel run session87952 (inputs still frozen unchanged)",
+    "SDK8-ACCESS-001 MEDIUM reproduced: candidate saved but NOT APPLIED; wait for original run before changing runtime files",
+    "Apply candidate api.py and2newtests, qualify current20API/source+freshwheel + actual publicwatch preview; compose final798 unique cases from778 unchanged+20current, with explicit baseline/current byte+AST proof OR rerun full if necessary",
+    "SDK8.15 acceptance/commit/sync thenSDK8.16 inventories/finalaudit/receipt/commit/sync/ownerstop"
   ],
   "persistent_evidence": ".qualification/sdk8/",
   "owned_fixtures": [
@@ -61,8 +69,21 @@
     ".qualification/sdk8/webhooks protected TLS/sender/receiver fixtures retained"
   ],
   "active_jobs": [],
-  "next_action": "SDK8.14 finish human+AI merchant guides, safe executable examples and exact API/package/document inventories; then15fullsource/freshwheel/property/live integrity;16audit/sync/ownerstop. Preservemain128/cold125 and all original evidence; no SDK9.",
+  "next_action": "Commit/push/directverify SDK8.15, then16inventories/audit/finalreport/receipt/cleanremote and stopowner. NoSDK9.",
   "sdk9_started": false,
   "webhook_approval": "SDK8_WEBHOOK_APPROVAL.json OWNER_APPROVED; fresh perretry timestamp/MAC with stable eventID/body,300s,6attempts15/60/300/900/3600,constant-time,durable dedup,qualifiedconfiglimits,crosslanguagevectors; NOTfinancialauthorization",
-  "qualified_pending_synchronization": []
+  "qualified_pending_synchronization": [],
+  "correction_candidate": {
+    "api": ".qualification/sdk8/integrated/access-correction/api.py",
+    "tests": ".qualification/sdk8/integrated/access-correction/test_merchant_watch_preview_access.py",
+    "scope": ".qualification/sdk8/integrated/access-correction/ast-scope.json",
+    "reproduction": ".qualification/sdk8/integrated/access-correction/reproduction.json",
+    "candidate_probe": ".qualification/sdk8/integrated/access-correction/candidate-probe-correct-enum.txt",
+    "status": "APPLIED_AFTER_FROZEN_FULL_RUN_COMPLETED",
+    "changed_methods": [
+      "MerchantFinanceAPI.__init__",
+      "MerchantFinanceAPI._check"
+    ],
+    "unchanged_functions": 53
+  }
 }

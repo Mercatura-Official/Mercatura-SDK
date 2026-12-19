@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK8.15",
+  "status": "PASS_PENDING_COMMIT_AND_SYNCHRONIZATION",
+  "source_tests": 798,
+  "installed_tests": 798,
+  "qualification_composition": "Complete796source/796freshinstalled baseline with0failures/errors/skips; after SDK8-ACCESS-001 correction,20current source/20freshwheel supersede18API cases, reuse778 unaffected =>798distinct current cases each mode",
+  "baseline": "SDK8_15_WHEEL_QUALIFICATION.json",
+  "baseline_source": "SDK8_15_SOURCE_COVERAGE.json",
+  "baseline_installed": "SDK8_15_INSTALLED_COVERAGE.json",
+  "current": "SDK8_15_ACCESS_QUALIFICATION.json",
+  "current_wheel": "SDK8_15_ACCESS_WHEEL_QUALIFICATION.json",
+  "coverage": "Baseline Python in-process89.93%; excludes native/live/children and is not relabelled current single-run coverage or a security/correctness proof; no arbitrary percentage threshold",
+  "generated": {
+    "new_merchant_state_transitions": 1000,
+    "merchant_uri_cases": 1000,
+    "inherited_group_container_cases": 1000,
+    "execution": "Each corresponding property unit passed in both baseline source/wheel; public container generation is not a valid-spend claim"
+  },
+  "wheel_inventory": 118,
+  "runtime_dependencies": [],
+  "dependency_review": {
+    "pinned_versions": 7,
+    "record_files": 494,
+    "license_digests": 21
+  },
+  "gates": {
+    "uri_and_qr": "SDK8_2_QUALIFICATION.json:11source/11wheel,1000generated,10actualpinnedCoreQt parser cases; complete current URI unit rerun; protocol and GUI QR limits separate",
+    "invoices_ownership_and_accounting": "SDK8_15_LIVE_AUDIT.json:10originalreceipts/62857units acrossnative/Core/watch,10currentinvoice snapshots,exactoutputs/globaldedup/permanentownership; originalcreation/idempotency/migration/concurrency/restart gates reused/currentfullunits",
+    "settlement_and_reorg": "SDK8_6_LIVE_QUALIFICATION.json actualdefault6/configured2 crossings, survivingreceiptblock depthloss,7eligible/3reversed effects; unchangedsettlementfunctions plusnew1000modelcases/currentpublicaudit; ordinaryconfirmationsnotfinality",
+    "partial_excess_expired_late": "SDK8_7_LIVE_QUALIFICATION.json actual4newreceipts,partial/excess/expiredunpaid/late/defaultREVIEW/explicitACCEPT, noautorefund; permanentoriginals/currentamounts reverified",
+    "events_webhooks": "SDK8_15_NOTIFICATION_AUDIT.json:61currentactualHTTPS38native/23rpc,9refundevents,separatemerchantsecrets/inboxes/stablebodies/0financialeffects. SDK8.8actualsender/receiverrestart+freshretryMAC/dedup/20events21requests reused; currentfullauth/transport/deliveryunits and4OpenSSLvectors",
+    "refunds": "SDK8_9_LIVE_QUALIFICATION.json actual3refunds22500/18fees,2partials+1full,concurrentexclusion/overrefunddeny/oneuncertainoriginaldaemon-store restart/9events; originalsignedbytes/currentbalances reverified",
+    "treasury_payout_cold": "SDK8_10_LIVE_QUALIFICATION.json actual2000hotcold/250coldhot/600batchStdMW,18fees,actualnativebackuprestore+offlinePSBT; separate2liquidityguards/3unsignedcancels with0newtx; current7financialoriginals reverified",
+    "consolidation": "SDK8_11_LIVE_QUALIFICATION.json actual2MWinputs1group/6fee,5520bytes/6054weight/6cost, fullbytes5520; hypotheticalStd10716/11fee. Independent33500ownerpreview reused. Currentpublic5inputs23857/16208bytes no owner/vault/auth/reservations/submissions",
+    "multi_merchant_watch_and_access": "SDK8.12actual10scope/source/alias/rejection and independentconsumer state; SDK8.13actualStd123/MW234 watch357 and actualdaemon/publicDBrestart; currentwatch357 and publicpreviewreverified; current20grant/role/sourcechecks closeSDK8-ACCESS-001",
+    "process_backup_recovery": "Originalexit73/migrationrollback/restart/nativecoldbackuprestore/publicgroupcurrentattestations/uncertainsignedjournal gates reused with currentunit/full and originalchain/signed-byte proof; no newmaturechains/nativebuilds/recoveryrepetition",
+    "historical_core_native": "SDK8_15_CORE_NATIVE_INTEGRITY.json and persistentfrozen-historical-core.txt:110frozen,3840historicalacceptedcounts/inputvalidatorintegrity,snapshots139/215/410/628/698+83, Corepin/source/binary,11nativeartifacts48exports unchanged",
+    "docs_package_security": "20guides/68exports/222methods/37links/3source3installedsafeexamplecases; exact118wheel/negativeartifactchecks/dependencies; all10SDK8findings resolvedqualified, noHIGH/CRITICAL; inheritedrestrictions retained"
+  },
+  "reuse": "SDK8_15_EVIDENCE_REUSE.json",
+  "security": "SDK8_15_SECURITY_REVIEW.json",
+  "execution_limits": "SDK8_15_EXECUTION_LIMITS.json",
+  "important_logs": ".qualification/sdk8/integrated/",
+  "owned_fixtures": "merchant-main128STOPPED,merchant-cold125STOPPED; all original signed bytes, private backups/journals, TLS/delivery/inbox/group proofs preserved in .qualification/",
+  "failed_incomplete_attempts": [
+    "InitialSDK8.13watch harness table-name correction retained; originalinvoices and recovery reused",
+    "InitialAPIcandidateprobe Enum identity harness mismatch retained; finalactualsource/wheel20PASS",
+    "Documentation literal shared matcher rejected grammatical share/sharing; semantic/manualreview and consistentwordstem audit ofeligible/sharedauthorization/fees/storage/custody/recovery/config/alternatives/congestion PASS"
+  ],
+  "release_state": "QUALIFIED_WITH_RESTRICTIONS; developmentSDK/ownedregtest/Linux platform; no publicpublication/tags/SDK9, no unrestrictedproduction/finality/physicalairgap/hostileinprocessisolation claim",
+  "sdk9_started": false,
+  "input_sha256": {
+    "scripts/sdk8_integrated_live_audit.py": "be455ca4fdf597bbe7bf11256aaf656538bd3d30352a39f5fc25d841bbb2c95d",
+    "scripts/sdk8_integrated_notifications.py": "396fcc3c26ce79f320cbecc23aca1dc45f2a4bf906d822505e4d88d386dfb1ed",
+    "scripts/sdk8_public_preview_live_qualify.py": "33efb4b4a2dbb2d367f3f1905e8ad784942647261612b1e51aaec755dae0be8f",
+    "scripts/sdk8_docs_validate.py": "e42fa2e8cbe85e86c06f9abca849e8bd7119f526dc676d6893ea5927a19a3f89",
+    "sdk/python/src/mercatura/merchant/api.py": "196026095302288d56d6c7a8d393e9cb880c6a3d217b5a370873262ec91afa16",
+    "sdk/python/tests/test_merchant_properties.py": "ad4a6d12e08253d2107f50277ca8f0d5a6f6239754e7e6fcb97a0455235fbd25",
+    "sdk/python/tests/test_merchant_watch_preview_access.py": "0e3785af6b7e561f1c1900c9f65449953b3627b9c27194adb83bd841eb7a6b46"
+  }
+}

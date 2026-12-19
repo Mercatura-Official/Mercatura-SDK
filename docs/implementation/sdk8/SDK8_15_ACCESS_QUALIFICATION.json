@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "subphase": "SDK8.15",
+  "finding": "SDK8-ACCESS-001",
+  "source_tests": 20,
+  "installed_tests": 20,
+  "test_ids": [
+    "test_merchant_api.MerchantAPITests.test_consumer_names_separate_actors_and_grants_and_revocation",
+    "test_merchant_api.MerchantAPITests.test_each_call_reloads_revocation_and_old_grant_cannot_be_reactivated",
+    "test_merchant_api.MerchantAPITests.test_grants_are_immutable_not_credentials_and_fail_unknown_contexts",
+    "test_merchant_api.MerchantAPITests.test_invalid_monitor_and_finance_handles_cannot_cross_scope",
+    "test_merchant_api.MerchantAPITests.test_missing_private_original_cannot_become_recovery_issuance",
+    "test_merchant_api.MerchantAPITests.test_owner_side_standard_issuance_records_watch_local_proof_without_keys",
+    "test_merchant_api.MerchantAPITests.test_permissions_separate_sign_submit_and_financial_authorization",
+    "test_merchant_api.MerchantAPITests.test_read_without_issuer_and_explicit_creation",
+    "test_merchant_api.MerchantAPITests.test_retirement_keeps_read_history_but_blocks_new_issuance",
+    "test_merchant_api.MerchantAPITests.test_watch_and_noncustodial_cannot_grant_financial_authority",
+    "test_merchant_api.MerchantAPITests.test_watch_coordinator_requires_same_merchant_owner_and_cannot_enter_gateway",
+    "test_merchant_api_finance.MerchantFinancialAPITests.test_foreign_scope_cannot_bind_financial_handle",
+    "test_merchant_api_finance.MerchantFinancialAPITests.test_gateway_cannot_receive_a_private_financial_controller_even_with_read_role",
+    "test_merchant_api_finance.MerchantFinancialAPITests.test_policy_reference_mismatch_fails_before_existing_authorization",
+    "test_merchant_api_finance.MerchantFinancialAPITests.test_read_balance_does_not_need_signer_grant",
+    "test_merchant_api_finance.MerchantFinancialAPITests.test_retirement_permits_original_reconciliation_but_no_new_signing",
+    "test_merchant_api_finance.MerchantFinancialAPITests.test_revoked_bound_finance_handle_never_reaches_controller",
+    "test_merchant_api_finance.MerchantFinancialAPITests.test_signer_cannot_submit_or_authorize_and_authorize_flag_not_inferred",
+    "test_merchant_watch_preview_access.MerchantPublicPreviewAccessTests.test_genuine_public_preview_is_available_and_each_call_rechecks_no_owner",
+    "test_merchant_watch_preview_access.MerchantPublicPreviewAccessTests.test_private_native_owner_handle_is_rejected_in_watch_and_noncustodial"
+  ],
+  "complete_accumulated_source_tests": 798,
+  "complete_accumulated_installed_tests": 798,
+  "composition": "778unchanged from clean full796 +20current API cases (18superseded,2new)",
+  "baseline": "SDK8_15_WHEEL_QUALIFICATION.json with actual796source/796installed; original source/installed coverage is baseline execution, not relabelled current single-run",
+  "current_wheel": "SDK8_15_ACCESS_WHEEL_QUALIFICATION.json",
+  "changed_wheel_entries": [
+    "mercatura/merchant/api.py",
+    "mercatura_sdk-1.0.0.dev0.dist-info/RECORD"
+  ],
+  "changed_methods": [
+    "MerchantFinanceAPI.__init__",
+    "MerchantFinanceAPI._check"
+  ],
+  "added_private_helper": [
+    "_public_finance"
+  ],
+  "unchanged_api_functions": 53,
+  "scope_proof": "All baseline/current runtime and test files identical exceptapi.py and2newtests; all existing finance-facade callers are in18superseded API cases;53otherAPI functions AST-identical. Financial engines/native/Core unchanged.",
+  "actual_public_gate": "SDK8_15_PUBLIC_PREVIEW_LIVE.json",
+  "reproduction": ".qualification/sdk8/integrated/access-correction/reproduction.json",
+  "source_logs": [
+    ".qualification/sdk8/integrated/access-correction/source18.txt",
+    ".qualification/sdk8/integrated/access-correction/source2.txt"
+  ],
+  "failed_probe": "Initial isolated candidate probe used distinct module-local permission Enum classes; harness unified identical enum identity,2candidate cases PASS. Final source/wheel use actual package types; no acceptance based on that initial probe.",
+  "prior_source_api_sha256": "a4a923b90576d6e1f3ee95cdc1a2d9ec55c3bed01eeef8b904e251b89a13d80b",
+  "current_source_api_sha256": "196026095302288d56d6c7a8d393e9cb880c6a3d217b5a370873262ec91afa16",
+  "sdk9_started": false
+}

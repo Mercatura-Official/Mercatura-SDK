@@ -80,10 +80,18 @@
       "correction": "Optional defaultNone metadata provisioningbudgets, explicitlimits retained; boundedlegacywallet query and indexedexistingkeyset export; activecoldcustody default1000 preserved",
       "evidence": "SDK8_12_METADATA_QUALIFICATION.json retainedfixture1000\u21921001each withonly2newmetadata records; source37/installed37 current",
       "commit": "fdde92a106d166f51f7a8535122bf4224b4a7153"
+    },
+    {
+      "id": "SDK8-ACCESS-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED_QUALIFIED_PENDING_SYNCHRONIZATION",
+      "problem": "Watch/noncustodial application facade accepted a read-only independent consolidation planner retaining a private owner handle; it granted no spend, but violated key-free monitoring boundary",
+      "correction": "Require genuine WATCH_ONLY/noVault/noowner handle for public-mode independent previews, validate original source UUID/network, recheck on every call; public-source preview remains available",
+      "evidence": "SDK8_15_ACCESS_QUALIFICATION.json: actual reproduction;20current source/installed + unchanged778 =798; actual public5input23857preview no owner/vault/reservations/submissions"
     }
   ],
   "open_implementation_gates": [
-    "SDK8.14\u201316 mandatory gates"
+    "SDK8.15\u201316 mandatory gates"
   ],
   "no_unresolved_high_or_critical": true
 }

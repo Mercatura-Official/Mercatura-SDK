@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "status": "VERIFIED_PRIOR_EXECUTION_WITH_CURRENT_GATES",
+  "phase_reports": [
+    {
+      "report": "SDK8_2_QUALIFICATION.json",
+      "report_sha256": "32e0623ff6f4078d86cea3e771adb6e3622ffee0e86b035dba5bd85386cd6e61",
+      "same_whole_file_inputs": 0,
+      "changed_or_contextual_inputs": [],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    },
+    {
+      "report": "SDK8_3_QUALIFICATION.json",
+      "report_sha256": "c115a34a147a2c5445d95f6a54c358125757a6434a6fb80d6b6187eb4ca8d543",
+      "same_whole_file_inputs": 0,
+      "changed_or_contextual_inputs": [],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    },
+    {
+      "report": "SDK8_4_QUALIFICATION.json",
+      "report_sha256": "90090db70ce4fb68d9377896a99415294be0724a4780d6ddc7bb277142abbcb3",
+      "same_whole_file_inputs": 0,
+      "changed_or_contextual_inputs": [],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    },
+    {
+      "report": "SDK8_5_QUALIFICATION.json",
+      "report_sha256": "57f9c8b05c7f2f8a785ea66ef4e15a4625e2d964c00048350f56d0c8ea95b477",
+      "same_whole_file_inputs": 0,
+      "changed_or_contextual_inputs": [],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    },
+    {
+      "report": "SDK8_6_QUALIFICATION.json",
+      "report_sha256": "4fbba2a359fe05a322d2dba08f46b13c37e5903d5b3d593258f88bf166ff8b5e",
+      "same_whole_file_inputs": 0,
+      "changed_or_contextual_inputs": [],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    },
+    {
+      "report": "SDK8_7_QUALIFICATION.json",
+      "report_sha256": "a7a4c33c06b9da02d448e9ae8e83ea84492fb4c4a4453bd8ed353dafe11c9d2c",
+      "same_whole_file_inputs": 0,
+      "changed_or_contextual_inputs": [],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    },
+    {
+      "report": "SDK8_8_QUALIFICATION.json",
+      "report_sha256": "5f86a83ec7dc663e6d5b663b3064d190062d0571530ef92fc5242a38a7943246",
+      "same_whole_file_inputs": 0,
+      "changed_or_contextual_inputs": [],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    },
+    {
+      "report": "SDK8_9_QUALIFICATION.json",
+      "report_sha256": "53aa8671f5a7f9247bbe2e6439c68e5ee377cf705960784ab0d15bc5ce964a65",
+      "same_whole_file_inputs": 7,
+      "changed_or_contextual_inputs": [
+        {
+          "path": "sdk/python/src/mercatura/exchange/store.py",
+          "state": "CHANGED_SINCE_ORIGINAL_REPORT"
+        },
+        {
+          "path": "sdk/python/src/mercatura/exchange/merchant_schema.py",
+          "state": "CHANGED_SINCE_ORIGINAL_REPORT"
+        }
+      ],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    },
+    {
+      "report": "SDK8_10_QUALIFICATION.json",
+      "report_sha256": "76451c1ddbf0a35f0b162a17cd0d8d9c9d4281c3f06c903e7e618e2932c2ab3d",
+      "same_whole_file_inputs": 6,
+      "changed_or_contextual_inputs": [
+        {
+          "path": "sdk/python/src/mercatura/merchant/treasury.py",
+          "state": "CHANGED_SINCE_ORIGINAL_REPORT"
+        },
+        {
+          "path": "sdk/python/src/mercatura/merchant/__init__.py",
+          "state": "CHANGED_SINCE_ORIGINAL_REPORT"
+        }
+      ],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    },
+    {
+      "report": "SDK8_11_QUALIFICATION.json",
+      "report_sha256": "47ea20c2fa2e9b40ee6af1702c7d222db400127a4c2b12aee1fc68ed37244899",
+      "same_whole_file_inputs": 8,
+      "changed_or_contextual_inputs": [],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    },
+    {
+      "report": "SDK8_12_QUALIFICATION.json",
+      "report_sha256": "b7591350f8fa745e6a32dfaf34e0aa2be9081d45f0cb91233c74871e62b7519b",
+      "same_whole_file_inputs": 6,
+      "changed_or_contextual_inputs": [],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    },
+    {
+      "report": "SDK8_13_QUALIFICATION.json",
+      "report_sha256": "16e124dadb5ee28f6f1f6dcd7e662632e8b51ccc20ec2d1a223d067b449bb5c9",
+      "same_whole_file_inputs": 22,
+      "changed_or_contextual_inputs": [],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    },
+    {
+      "report": "SDK8_14_QUALIFICATION.json",
+      "report_sha256": "e6a370d57becc9e198a07982c7413b7c890c2e3787f2efd0d847989c6598472c",
+      "same_whole_file_inputs": 3,
+      "changed_or_contextual_inputs": [],
+      "disposition": "Original completed execution remains historical evidence. Current runtime affected guarantees rechecked by mandatory complete source/wheel and current original-only live/notification audits; original financial transactions, expensive recovery/native/maturechains are not recreated. No assertion that all historical whole-file inputs remain identical."
+    }
+  ],
+  "current_live_audit": "SDK8_15_LIVE_AUDIT.json",
+  "current_notification_audit": "SDK8_15_NOTIFICATION_AUDIT.json",
+  "reused_expensive_gates": [
+    "SDK7 accepted native11artifacts48exports/sanitizer: unchanged production inputs/hash-verified artifacts",
+    "SDK8 existing maturity101faucet and original signed receipt/refund/treasury/consolidation transactions, current chain/balance reverified without new financials/mining",
+    "SDK8.9 uncertain originalsend+daemon/store restart and actual3refunds/concurrency; same refund/withdrawal source functions unchanged since9",
+    "SDK8.10 actual native cold backup/restore/receipt and offlinePSBT handoff; financial source inputs unchanged since10",
+    "SDK8.11 original 2MWreceipt authorizedconsolidation/independentreadonlyquote; current planner inventory guards qualified",
+    "SDK8.8 exact retry MAC/dedup sender+receiver restart/actual21HTTPS20events; auth/transport/delivery functions unchanged; current61events includeall9refundevents",
+    "SDK8.13 authenticated watch recovery357 and actual node/publicDB restart; current watch357 reverified"
+  ],
+  "temporal_qualification": "Reports are dated execution evidence at original inputs. They are not claims that old snapshots prove current freshness. Current affected gates remain mandatory.",
+  "missing_temporary_evidence": "Some pre-SDK8 historical sole /tmp logs were lost in the Windows restart and are not claimed recovered. Accepted tracked reports and source/input hashes are reused as recorded; all new indispensable SDK8 logs/fixtures/wheels/checkpoints are persistent.",
+  "sdk9_started": false,
+  "final_current_correction": "SDK8_15_ACCESS_QUALIFICATION.json: baseline796 + current20 minus18 superseded =798distinct source/installed; onlyapi.py/RECORD wheel payload changes,53otherAPI functions AST-identical; actualpublicwatchpreviewPASS"
+}

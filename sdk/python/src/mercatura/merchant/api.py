@@ -189,16 +189,26 @@ class MerchantEventsAPI:
         return self.stream.close_subscription(self._consumer(consumer))
 
 
+def _public_finance(client,service):
+    if type(service) is IndependentMerchantConsolidation:
+        database=service.planner.database
+        if database.identity.wallet_id!=service.wallet_id or database.identity.network!=client.scope.merchants.identity.network:raise CompatibilityError(5001)
+    if client.scope.policy.mode in (ProcessorMode.NONCUSTODIAL_PROCESSOR,ProcessorMode.WATCH_ONLY_GATEWAY):
+        if type(service) is not IndependentMerchantConsolidation:_deny()
+        if database.identity.kind.value!='WATCH_ONLY' or database.vault() is not None or service.planner.groups.wallet is not None:_deny()
+
+
 class MerchantFinanceAPI:
     """Per-call scope/grant checks; original financial authorization still required."""
     def __init__(self,client: MerchantClient,service: RefundService|MerchantPayouts|MerchantColdTreasury|MerchantConsolidation|IndependentMerchantConsolidation):
         if type(service) not in (RefundService,MerchantPayouts,MerchantColdTreasury,MerchantConsolidation,IndependentMerchantConsolidation):raise ValidationError(4005)
         _owned(client,service)
-        if client.scope.policy.mode in (ProcessorMode.NONCUSTODIAL_PROCESSOR,ProcessorMode.WATCH_ONLY_GATEWAY) and type(service) is not IndependentMerchantConsolidation:_deny()
+        _public_finance(client,service)
         self._client=client;self._service=service
 
     def _check(self,permission,*,active=True):
         _owned(self._client,self._service)
+        _public_finance(self._client,self._service)
         self._client.require(permission,active=active)
         s=self._service;c=self._client
         wallet=s.finance_wallet if type(s) is RefundService else s.wallet_id

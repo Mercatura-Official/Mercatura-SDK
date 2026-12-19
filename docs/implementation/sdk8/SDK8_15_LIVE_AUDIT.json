@@ -1,0 +1,428 @@
+{
+  "all_original_signed_bytes_preserved": true,
+  "bounded_public_reconciliation_steps": {
+    "core": 3,
+    "native": 22,
+    "watch": 1
+  },
+  "exact_observed_units": "62857",
+  "finance_wallet_units": "15114",
+  "height": 128,
+  "merchant_invoice_snapshots": [
+    {
+      "invoice": "mw-partial",
+      "merchant": "native-shop",
+      "payment": {
+        "current_confirmed_base_units": "11000",
+        "known_confirmed_base_units": "11000",
+        "known_observed_base_units": "11000",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "refunded_base_units": null,
+        "requested_base_units": "10000",
+        "sdk_accounted_base_units": "11000",
+        "settled_base_units": "11000",
+        "source_current": true,
+        "unknown_receipts": 0
+      },
+      "requested_units": "10000",
+      "settlement": {
+        "current": true,
+        "current_eligible_base_units": "11000",
+        "finality_guaranteed": false,
+        "known_eligible_base_units": "11000",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "required_confirmations": 6,
+        "spending_authorized": false
+      }
+    },
+    {
+      "invoice": "native-mercaweave",
+      "merchant": "native-shop",
+      "payment": {
+        "current_confirmed_base_units": "12500",
+        "known_confirmed_base_units": "12500",
+        "known_observed_base_units": "12500",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "refunded_base_units": null,
+        "requested_base_units": "12500",
+        "sdk_accounted_base_units": "12500",
+        "settled_base_units": "12500",
+        "source_current": true,
+        "unknown_receipts": 0
+      },
+      "requested_units": "12500",
+      "settlement": {
+        "current": true,
+        "current_eligible_base_units": "12500",
+        "finality_guaranteed": false,
+        "known_eligible_base_units": "12500",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "required_confirmations": 6,
+        "spending_authorized": false
+      }
+    },
+    {
+      "invoice": "native-standard",
+      "merchant": "native-shop",
+      "payment": {
+        "current_confirmed_base_units": "10000",
+        "known_confirmed_base_units": "10000",
+        "known_observed_base_units": "10000",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "refunded_base_units": null,
+        "requested_base_units": "10000",
+        "sdk_accounted_base_units": "10000",
+        "settled_base_units": "10000",
+        "source_current": true,
+        "unknown_receipts": 0
+      },
+      "requested_units": "10000",
+      "settlement": {
+        "current": true,
+        "current_eligible_base_units": "10000",
+        "finality_guaranteed": false,
+        "known_eligible_base_units": "10000",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "required_confirmations": 6,
+        "spending_authorized": false
+      }
+    },
+    {
+      "invoice": "expired-unpaid",
+      "merchant": "rpc-shop",
+      "payment": {
+        "current_confirmed_base_units": "0",
+        "known_confirmed_base_units": "0",
+        "known_observed_base_units": "0",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "refunded_base_units": null,
+        "requested_base_units": "3000",
+        "sdk_accounted_base_units": "0",
+        "settled_base_units": "0",
+        "source_current": true,
+        "unknown_receipts": 0
+      },
+      "requested_units": "3000",
+      "settlement": {
+        "current": true,
+        "current_eligible_base_units": "0",
+        "finality_guaranteed": false,
+        "known_eligible_base_units": "0",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "required_confirmations": 6,
+        "spending_authorized": false
+      }
+    },
+    {
+      "invoice": "late-accept",
+      "merchant": "rpc-shop",
+      "payment": {
+        "current_confirmed_base_units": "3000",
+        "known_confirmed_base_units": "3000",
+        "known_observed_base_units": "3000",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "refunded_base_units": null,
+        "requested_base_units": "2500",
+        "sdk_accounted_base_units": "3000",
+        "settled_base_units": "3000",
+        "source_current": true,
+        "unknown_receipts": 0
+      },
+      "requested_units": "2500",
+      "settlement": {
+        "current": true,
+        "current_eligible_base_units": "3000",
+        "finality_guaranteed": false,
+        "known_eligible_base_units": "3000",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "required_confirmations": 6,
+        "spending_authorized": false
+      }
+    },
+    {
+      "invoice": "late-review",
+      "merchant": "rpc-shop",
+      "payment": {
+        "current_confirmed_base_units": "6000",
+        "known_confirmed_base_units": "6000",
+        "known_observed_base_units": "6000",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "refunded_base_units": null,
+        "requested_base_units": "5000",
+        "sdk_accounted_base_units": "6000",
+        "settled_base_units": "6000",
+        "source_current": true,
+        "unknown_receipts": 0
+      },
+      "requested_units": "5000",
+      "settlement": {
+        "current": true,
+        "current_eligible_base_units": "6000",
+        "finality_guaranteed": false,
+        "known_eligible_base_units": "6000",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "required_confirmations": 6,
+        "spending_authorized": false
+      }
+    },
+    {
+      "invoice": "rpc-standard",
+      "merchant": "rpc-shop",
+      "payment": {
+        "current_confirmed_base_units": "17500",
+        "known_confirmed_base_units": "17500",
+        "known_observed_base_units": "17500",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "refunded_base_units": null,
+        "requested_base_units": "17500",
+        "sdk_accounted_base_units": "17500",
+        "settled_base_units": "17500",
+        "source_current": true,
+        "unknown_receipts": 0
+      },
+      "requested_units": "17500",
+      "settlement": {
+        "current": true,
+        "current_eligible_base_units": "17500",
+        "finality_guaranteed": false,
+        "known_eligible_base_units": "17500",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "required_confirmations": 6,
+        "spending_authorized": false
+      }
+    },
+    {
+      "invoice": "rpc-two",
+      "merchant": "rpc-shop",
+      "payment": {
+        "current_confirmed_base_units": "2500",
+        "known_confirmed_base_units": "2500",
+        "known_observed_base_units": "2500",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "refunded_base_units": null,
+        "requested_base_units": "2500",
+        "sdk_accounted_base_units": "2500",
+        "settled_base_units": "2500",
+        "source_current": true,
+        "unknown_receipts": 0
+      },
+      "requested_units": "2500",
+      "settlement": {
+        "current": true,
+        "current_eligible_base_units": "2500",
+        "finality_guaranteed": false,
+        "known_eligible_base_units": "2500",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "required_confirmations": 2,
+        "spending_authorized": false
+      }
+    },
+    {
+      "invoice": "watch-mercaweave",
+      "merchant": "native-shop",
+      "payment": {
+        "current_confirmed_base_units": "234",
+        "known_confirmed_base_units": "234",
+        "known_observed_base_units": "234",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "refunded_base_units": null,
+        "requested_base_units": "234",
+        "sdk_accounted_base_units": "234",
+        "settled_base_units": "234",
+        "source_current": true,
+        "unknown_receipts": 0
+      },
+      "requested_units": "234",
+      "settlement": {
+        "current": true,
+        "current_eligible_base_units": "234",
+        "finality_guaranteed": false,
+        "known_eligible_base_units": "234",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "required_confirmations": 2,
+        "spending_authorized": false
+      }
+    },
+    {
+      "invoice": "watch-standard",
+      "merchant": "native-shop",
+      "payment": {
+        "current_confirmed_base_units": "123",
+        "known_confirmed_base_units": "123",
+        "known_observed_base_units": "123",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "refunded_base_units": null,
+        "requested_base_units": "123",
+        "sdk_accounted_base_units": "123",
+        "settled_base_units": "123",
+        "source_current": true,
+        "unknown_receipts": 0
+      },
+      "requested_units": "123",
+      "settlement": {
+        "current": true,
+        "current_eligible_base_units": "123",
+        "finality_guaranteed": false,
+        "known_eligible_base_units": "123",
+        "recorded_tip": "6c0a9183ec7d924349f4dec8be763c92b989d511a2936d4b5d2f8766edbef5ee",
+        "required_confirmations": 2,
+        "spending_authorized": false
+      }
+    }
+  ],
+  "native_watch_overlap": "357units have one owner and one receipt attribution; private/public wallet projections are never summed",
+  "new_blocks": 0,
+  "new_financial_operations": 0,
+  "new_transactions": 0,
+  "node_after_context": "STOPPED",
+  "original_financial_count": 7,
+  "original_financial_transactions": [
+    {
+      "confirmations": 7,
+      "fee_units": "6",
+      "identity": "live-full",
+      "kind": "refunds-live",
+      "signed_sha256": "7c3e267b0251923f125aa840596ceccbc4067ca75a769169764b3435da983791",
+      "txid": "0cf7e945792318ff095d229493e875cabcdb81bddabf9c5aa49bc25f53c4287a"
+    },
+    {
+      "confirmations": 9,
+      "fee_units": "6",
+      "identity": "live-partial-one",
+      "kind": "refunds-live",
+      "signed_sha256": "1957d1df937377bbb3a1d8e0f8af5465eb8444dd175a2b85455fdeb16ea6dbae",
+      "txid": "8c2c378a2290f44c0caa10b2a34f0dcd7f8680ca59fdf9c33d7f2916c02d26cd"
+    },
+    {
+      "confirmations": 8,
+      "fee_units": "6",
+      "identity": "live-partial-two-a",
+      "kind": "refunds-live",
+      "signed_sha256": "6bfe79b5d9a538470948f385a8a558df525f173f31771ecdc4590910d53ff804",
+      "txid": "f863817d498f7e64b5a2939988cc140f4f32069f124f74b3313c7bbabc3bad5d"
+    },
+    {
+      "confirmations": 5,
+      "fee_units": "6",
+      "identity": "live-cold-in",
+      "kind": "treasury-live",
+      "signed_sha256": "43cae10d792d1582eaa5104f4a42ae2b0f037d890ba4210edfa48649d7daec55",
+      "txid": "e9bb3385653a9791344292936f64ca1fdb70199f2b54e54aca9ded2f792b40e4"
+    },
+    {
+      "confirmations": 6,
+      "fee_units": "6",
+      "identity": "live-cold-out",
+      "kind": "treasury-live",
+      "signed_sha256": "b983c3ed250171c947ff2be3b6130adecd3786c52cff955594a48cf17d5b964d",
+      "txid": "524d5748a24cdbe497154bece6343fd7360a4e388dac9af82b2ed620fb67a06e"
+    },
+    {
+      "confirmations": 4,
+      "fee_units": "6",
+      "identity": "live-payout-batch",
+      "kind": "treasury-live",
+      "signed_sha256": "c399e0824fe52ab816da8226b05d7c97ac9568a181635cd3c8e11d5d7cd7a69b",
+      "txid": "632741dce4a8cd101ef4c5283a08e9ffc069fb268817ba367f8ce1da58ce41d1"
+    },
+    {
+      "confirmations": 3,
+      "fee_units": "6",
+      "identity": "consolidation",
+      "kind": "consolidation-live",
+      "signed_sha256": "e0cc1b54aea2d72a5b092b439fd52e4058fa68a05bf2072d9757913a58fa6273",
+      "txid": "1649f1145d3e80f090554d2239fd6d55100e90510eb9dab62be0f10348df315e"
+    }
+  ],
+  "pinned_core": "1.0.4",
+  "receipt_count": 10,
+  "receipts": [
+    {
+      "confirmations": 27,
+      "invoice": "native-standard",
+      "merchant": "native-shop",
+      "txid": "bad2ca704323fce760131af85e52d6ec3a6c720c6e85aa69586b980425471d9b",
+      "units": "10000",
+      "vout": 0
+    },
+    {
+      "confirmations": 27,
+      "invoice": "native-mercaweave",
+      "merchant": "native-shop",
+      "txid": "bad2ca704323fce760131af85e52d6ec3a6c720c6e85aa69586b980425471d9b",
+      "units": "12500",
+      "vout": 1
+    },
+    {
+      "confirmations": 27,
+      "invoice": "rpc-standard",
+      "merchant": "rpc-shop",
+      "txid": "bad2ca704323fce760131af85e52d6ec3a6c720c6e85aa69586b980425471d9b",
+      "units": "17500",
+      "vout": 3
+    },
+    {
+      "confirmations": 26,
+      "invoice": "rpc-two",
+      "merchant": "rpc-shop",
+      "txid": "6842ed6e3261661a9f5f4c7dd64ce94d6f46d65cfe5b634d97903eac26feb583",
+      "units": "2500",
+      "vout": 1
+    },
+    {
+      "confirmations": 21,
+      "invoice": "mw-partial",
+      "merchant": "native-shop",
+      "txid": "cc71995a9dd355e4e2fd7b9892a46ba0c1dfe73fbef311a279587a08c2d4b8c0",
+      "units": "4000",
+      "vout": 0
+    },
+    {
+      "confirmations": 21,
+      "invoice": "late-review",
+      "merchant": "rpc-shop",
+      "txid": "cc71995a9dd355e4e2fd7b9892a46ba0c1dfe73fbef311a279587a08c2d4b8c0",
+      "units": "6000",
+      "vout": 1
+    },
+    {
+      "confirmations": 21,
+      "invoice": "late-accept",
+      "merchant": "rpc-shop",
+      "txid": "cc71995a9dd355e4e2fd7b9892a46ba0c1dfe73fbef311a279587a08c2d4b8c0",
+      "units": "3000",
+      "vout": 2
+    },
+    {
+      "confirmations": 21,
+      "invoice": "mw-partial",
+      "merchant": "native-shop",
+      "txid": "c06636814e99b2677b7befeed2a3d4f041cc436e17a721721e7ede9e098d6b9a",
+      "units": "7000",
+      "vout": 1
+    },
+    {
+      "confirmations": 2,
+      "invoice": "watch-standard",
+      "merchant": "native-shop",
+      "txid": "f6c6e4cb1683adcc435959678325105ad1c105d2ea17a4835f300d63aafe5fd6",
+      "units": "123",
+      "vout": 0
+    },
+    {
+      "confirmations": 2,
+      "invoice": "watch-mercaweave",
+      "merchant": "native-shop",
+      "txid": "f6c6e4cb1683adcc435959678325105ad1c105d2ea17a4835f300d63aafe5fd6",
+      "units": "234",
+      "vout": 2
+    }
+  ],
+  "refunded_principal_units": "22500",
+  "reused_mature_fixture": true,
+  "schema_version": 1,
+  "seconds": 16.6,
+  "status": "PASS",
+  "subphase": "SDK8.15",
+  "synthetic_regtest": true
+}

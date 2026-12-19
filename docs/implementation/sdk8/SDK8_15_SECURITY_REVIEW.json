@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "status": "PASS_MANUAL_AND_QUALIFIED_CORRECTION",
+  "scope": "Current merchant code, directly affected SDK4 corrections, approved contract and recorded synthetic financial execution; full mandatory source/wheel results are a separate pending gate",
+  "checks": [
+    {
+      "area": "Amounts and invoice obligations",
+      "disposition": "PASS_MANUAL",
+      "evidence": "Exact integer Amount/per-output checks, decimal-string aggregate accounting, immutable original request/address/order/policy; known versus current/unknown preserved."
+    },
+    {
+      "area": "Custody and merchant scopes",
+      "disposition": "PASS_MANUAL",
+      "evidence": "Permanent wallet/source/merchant bindings; actual Core endpoint/wallet uniqueness; deployment maximum roles plus immutable application grants and fresh per-call revocation; genuine key-free watch source, owner-only issuance coordinator excluded from gateways."
+    },
+    {
+      "area": "Refunds/payouts/consolidation",
+      "disposition": "PASS_MANUAL",
+      "evidence": "Existing SDK4 financial engine/policy/claims/reservations/journal; explicit authorize flags; original signed bytes under uncertainty; exact refund principal budget, same-controller concurrency guard and transactional cross-controller exclusion; liquidity checks include competing reservations."
+    },
+    {
+      "area": "Notification authentication and endpoints",
+      "disposition": "PASS_MANUAL",
+      "evidence": "Owner-approved v1 length-framed HMAC-SHA3-384 over timestamp/eventID/exactbody, constant-time verification,300second tolerance; dedicated secrets, fixed bounded retries/resources; validated pinned HTTPS/no redirects/proxies/DNS changes; durable inbox/delivery dedup; notifications confer no financial authority."
+    },
+    {
+      "area": "Reorganization and evidence",
+      "disposition": "PASS_MANUAL",
+      "evidence": "Depth loss even with surviving receipt block, immutable positive/reversal effects, no duplicated transaction outputs; incomplete ownership/history fails closed; original financial/backup/cold-PSBT evidence retained."
+    },
+    {
+      "area": "Dependencies/native/Core/specification",
+      "disposition": "PASS_MANUAL",
+      "evidence": "No new runtime/build dependency, algorithm or database; exact118entrywheel guards; unchanged11native artifacts/48exports verified; native sanitizer evidence reused without new native change; frozen110/Core pin and prior snapshots/historical3840 evidence-input gate PASS."
+    },
+    {
+      "area": "Persistence and bounded operations",
+      "disposition": "PASS_MANUAL",
+      "evidence": "Persistent ignored .qualification stores logs/originalsignedbytes/privatefixtures/checkpoints; bounded indexed pages/jobs, no new lifetime record ceiling; optional explicit metadata provisioning budgets preserve operator control."
+    },
+    {
+      "area": "Application boundary limits",
+      "disposition": "DOCUMENTED",
+      "evidence": "Authentication is external. Actor/grant IDs are not credentials; trusted admin retains direct SDK access. Facades do not sandbox hostile Python code or retract in-flight authorizations. Revocation is checked at call entry. Ordinary confirmations are not finality."
+    },
+    {
+      "area": "Maintenance and deployment",
+      "disposition": "RESTRICTIONS_RETAINED",
+      "evidence": "SDK3-BUILD-001 restricted setuptools84.2.1;100candidate/101wallet coinbase; repeated-destination RPC restriction/orderedSDK;SDK4-HISTORY-001 Core internal history costs; production/platform/release/sdist/publication not unrestrictedly qualified."
+    }
+  ],
+  "no_unresolved_sdk8_high_or_critical": true,
+  "new_dependencies": 0,
+  "new_cryptographic_algorithms": 0,
+  "core_modified": false,
+  "unrestricted_production_qualified": false,
+  "sdk9_started": false,
+  "finding_ids_reviewed": [
+    "SDK8-ERROR-001",
+    "SDK8-AGGREGATE-001",
+    "SDK8-ACTIVITY-001",
+    "SDK8-EVENT-001",
+    "SDK8-EVIDENCE-001",
+    "SDK8-WITHDRAWAL-001",
+    "SDK8-INVENTORY-001",
+    "SDK8-CONSOLIDATION-001",
+    "SDK8-METADATA-001",
+    "SDK8-ACCESS-001"
+  ],
+  "finding_register_key": "items",
+  "blocking_corrective_gate": null,
+  "correction_evidence": "SDK8_15_ACCESS_QUALIFICATION.json andSDK8_15_PUBLIC_PREVIEW_LIVE.json"
+}

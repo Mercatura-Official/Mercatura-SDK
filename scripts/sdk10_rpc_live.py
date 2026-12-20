@@ -6,11 +6,12 @@ from pathlib import Path
 from sdk8_core_fixture import core_fixture,durable,ROOT
 
 def main():
- out=ROOT/'.qualification/sdk10/rpc/live';out.mkdir(mode=0o700,parents=True,exist_ok=True)
+ base=ROOT/'.qualification/sdk10/rpc/live';base.mkdir(mode=0o700,parents=True,exist_ok=True)
+ out=base/('verification-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'));out.mkdir(mode=0o700)
  checkpoint=json.loads((ROOT/'.qualification/sdk10/CONTINUATION.json').read_text())
  record=json.loads((ROOT/'.qualification/sdk8/fixtures/merchant-main/owner.json').read_text());owned=next(v for v in checkpoint['owned_fixtures']if v['name']=='merchant-main');assert record['nonce']==owned['nonce']
  with core_fixture()as(fixture,_maintainer_guard,cli):
-  height=cli('getblockcount');tip=cli('getbestblockhash');assert height==178 and tip==owned['tip']
+  height=cli('getblockcount');tip=cli('getbestblockhash');assert height==owned['height'] and height>=178 and tip==owned['tip']
   wallet='sdk8-merchant-rpc'
   if wallet not in cli('listwallets'):cli('loadwallet',wallet)
   assert cli('-rpcwallet='+wallet,'getwalletinfo')['accounting_complete']is True

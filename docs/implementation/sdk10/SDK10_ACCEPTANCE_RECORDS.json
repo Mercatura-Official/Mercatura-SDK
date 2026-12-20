@@ -33,8 +33,8 @@
       "id": "SDK10.5",
       "title": "RPC transport and compatibility",
       "weight": 7,
-      "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
-      "commit": null
+      "status": "ACCEPTED",
+      "commit": "3b5d6cf0e9e78e24e77c80e13c13ad107a948ab8"
     },
     {
       "id": "SDK10.6",
@@ -114,7 +114,7 @@
       "commit": null
     }
   ],
-  "sdk10_accepted_percent": 13,
-  "overall_accepted_percent": 82.78,
-  "last_synchronized_commit": "b9d1ec9097428e4e2ade26deef824c5ee38f9b15"
+  "sdk10_accepted_percent": 20,
+  "overall_accepted_percent": 83.2,
+  "last_synchronized_commit": "e9ec459929e35d9cbeb14dd4bb9ef9ce0ecf5c9f"
 }

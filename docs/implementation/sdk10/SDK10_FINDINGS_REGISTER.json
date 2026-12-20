@@ -26,6 +26,19 @@
         "SDK10_5_QUALIFICATION.json"
       ],
       "limits": "Original failed path already retained ambiguous execution and reconciliation; no replay or financial loss occurred"
+    },
+    {
+      "id": "SDK10-READINESS-001",
+      "severity": "MEDIUM",
+      "state": "RESOLVED",
+      "finding": "An unaccepted Go readiness observation could retain Ready=true alongside a failed final tip verification error. Financial dispatch already checked and rejected that error.",
+      "correction": "Clear readiness on a changed/unavailable final tip; preserve Core/transport errors and accepted chain_changed facade behavior.",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json",
+        ".qualification/sdk10/blockchain/readiness-correction-race-attempt1.jsonl",
+        ".qualification/sdk10/blockchain/live-readiness-controller-attempt1.txt"
+      ],
+      "limits": "No financial authorization bypass or production activity; current affected-path native Core transaction independently qualified with original bytes retained."
     }
   ],
   "inherited_matters": [

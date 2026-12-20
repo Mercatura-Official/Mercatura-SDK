@@ -1,0 +1,1386 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_PENDING_SYNC",
+  "declarations": [
+    {
+      "python": "mercatura.addresses.__init__.AddressObservation",
+      "typescript": "@mercatura/sdk.AddressObservation",
+      "go_equivalent": "addresses.Observation",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.addresses.__init__.AddressClient",
+      "typescript": "@mercatura/sdk.AddressClient",
+      "go_equivalent": "addresses.Client",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.__init__.HistoricalAvailability",
+      "typescript": "@mercatura/sdk.HistoricalAvailability",
+      "go_equivalent": "blockchain.HistoricalAvailability",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.__init__.ChainObservation",
+      "typescript": "@mercatura/sdk.ChainObservation",
+      "go_equivalent": "blockchain.ChainObservation",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.__init__.ConfirmationObservation",
+      "typescript": "@mercatura/sdk.ConfirmationObservation",
+      "go_equivalent": "blockchain.ConfirmationObservation",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.__init__.DecodedBlock",
+      "typescript": "@mercatura/sdk.DecodedBlock",
+      "go_equivalent": "blockchain.DecodedBlock",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.__init__.EmissionInfo",
+      "typescript": "@mercatura/sdk.EmissionInfo",
+      "go_equivalent": "blockchain.EmissionInfo",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.__init__.BlockchainClient",
+      "typescript": "@mercatura/sdk.BlockchainClient",
+      "go_equivalent": "blockchain.Client",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.utxo.UTXOState",
+      "typescript": "@mercatura/sdk.UTXOState",
+      "go_equivalent": "blockchain.UTXOState",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.utxo.observation_state",
+      "typescript": "@mercatura/sdk.observationState",
+      "go_equivalent": "blockchain.ObservationState",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.utxo.coinbase_mature",
+      "typescript": "@mercatura/sdk.coinbaseMature",
+      "go_equivalent": "blockchain.CoinbaseMature",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.utxo.UTXOObservation",
+      "typescript": "@mercatura/sdk.UTXOObservation",
+      "go_equivalent": "blockchain.UTXOObservation",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.utxo.WalletUTXO",
+      "typescript": "@mercatura/sdk.WalletUTXO",
+      "go_equivalent": "blockchain.WalletUTXO",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.utxo.WalletUTXOCandidates",
+      "typescript": "@mercatura/sdk.WalletUTXOCandidates",
+      "go_equivalent": "blockchain.WalletCandidates",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.blockchain.utxo.UTXOClient",
+      "typescript": "@mercatura/sdk.UTXOClient",
+      "go_equivalent": "blockchain.UTXOClient",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.rpc.models.hash_identifier",
+      "typescript": "@mercatura/sdk.hashIdentifier",
+      "go_equivalent": "rpc.HashIdentifier",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.rpc.models.hex_bytes",
+      "typescript": "@mercatura/sdk.hexBytes",
+      "go_equivalent": "rpc.HexBytes",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.rpc.models.field_value",
+      "typescript": "@mercatura/sdk.fieldValue",
+      "go_equivalent": "rpc.FieldValue plus StringField/IntegerField/BooleanField/ArrayField and Field[T]",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.rpc.models.freeze",
+      "typescript": "sdk/typescript/src/rpc-models.ts.freezeJSON (package internal)",
+      "go_equivalent": "Caller-owned JSON snapshots from typed observations; internal/jsonvalue.Copy protects retained records",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.rpc.models.ChainInfo",
+      "typescript": "@mercatura/sdk.ChainInfo",
+      "go_equivalent": "rpc.ChainInfo",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.rpc.models.NetworkInfo",
+      "typescript": "@mercatura/sdk.NetworkInfo",
+      "go_equivalent": "rpc.NetworkInfo",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.rpc.models.BlockHeader",
+      "typescript": "@mercatura/sdk.BlockHeader",
+      "go_equivalent": "rpc.BlockHeader",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.rpc.models.UTXOInfo",
+      "typescript": "@mercatura/sdk.UTXOInfo",
+      "go_equivalent": "rpc.UTXOInfo",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.rpc.models.WalletInfo",
+      "typescript": "@mercatura/sdk.WalletInfo",
+      "go_equivalent": "rpc.WalletInfo",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.rpc.models.WalletTransaction",
+      "typescript": "@mercatura/sdk.WalletTransaction",
+      "go_equivalent": "rpc.WalletTransaction",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.__init__.FundedTransaction",
+      "typescript": "@mercatura/sdk.FundedTransaction",
+      "go_equivalent": "transactions.FundedTransaction",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.__init__.SigningResult",
+      "typescript": "@mercatura/sdk.SigningResult",
+      "go_equivalent": "transactions.SigningResult",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.__init__.PSBTResult",
+      "typescript": "@mercatura/sdk.PSBTResult",
+      "go_equivalent": "transactions.PSBTResult",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.__init__.TransactionClient",
+      "typescript": "@mercatura/sdk.TransactionClient",
+      "go_equivalent": "transactions.Client",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.journal.JournalStoragePolicy",
+      "typescript": "@mercatura/sdk.JournalStoragePolicy",
+      "go_equivalent": "transactions.JournalPolicy",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.journal.SubmissionJournal",
+      "typescript": "@mercatura/sdk.SubmissionJournal",
+      "go_equivalent": "transactions.Journal",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.uint",
+      "typescript": "@mercatura/sdk.uint",
+      "go_equivalent": "Typed uint32 protocol boundaries; strict numeric parsing in RPC and identifier constructors",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.compact",
+      "typescript": "@mercatura/sdk.compact",
+      "go_equivalent": "transactions/wire.Compact",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.vector",
+      "typescript": "@mercatura/sdk.vector",
+      "go_equivalent": "transactions/wire.Vector",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.digest",
+      "typescript": "@mercatura/sdk.transactionDigest",
+      "go_equivalent": "transactions/wire.Decode/Unsigned produce ID and WitnessID from exact serialized bytes",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.TransactionID",
+      "typescript": "@mercatura/sdk.TransactionID",
+      "go_equivalent": "identifiers.TransactionID with transactions alias",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.WitnessTransactionID",
+      "typescript": "@mercatura/sdk.WitnessTransactionID",
+      "go_equivalent": "identifiers.WitnessTransactionID with transactions alias",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.TransactionState",
+      "typescript": "@mercatura/sdk.TransactionState",
+      "go_equivalent": "transactions.State",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.TransactionInput",
+      "typescript": "@mercatura/sdk.TransactionInput",
+      "go_equivalent": "transactions.Input",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.TransactionOutput",
+      "typescript": "@mercatura/sdk.TransactionOutput",
+      "go_equivalent": "transactions.Recipient",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.DecodedOutput",
+      "typescript": "@mercatura/sdk.DecodedOutput",
+      "go_equivalent": "transactions.Output",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.SpentOutput",
+      "typescript": "@mercatura/sdk.SpentOutput",
+      "go_equivalent": "transactions.SpentOutput",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.TransactionStatus",
+      "typescript": "@mercatura/sdk.TransactionStatus",
+      "go_equivalent": "transactions.Status",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.models.Transaction",
+      "typescript": "@mercatura/sdk.Transaction",
+      "go_equivalent": "transactions.Transaction",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.ordered.ordered_unsigned",
+      "typescript": "@mercatura/sdk.orderedUnsigned",
+      "go_equivalent": "transactions/wire.Unsigned",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.ordered.verify_ordered_outputs",
+      "typescript": "@mercatura/sdk.verifyOrderedOutputs",
+      "go_equivalent": "transactions.VerifyOrderedOutputs",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.readiness.WalletReadiness",
+      "typescript": "@mercatura/sdk.WalletReadiness",
+      "go_equivalent": "transactions.WalletReadiness",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.readiness.require_ready",
+      "typescript": "sdk/typescript/src/wallet-readiness.ts.requireWalletReady (package internal)",
+      "go_equivalent": "transactions.RequireWalletReady",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.wire.WireReader",
+      "typescript": "@mercatura/sdk.WireReader",
+      "go_equivalent": "transactions/wire.Reader",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.wire.decode_transaction",
+      "typescript": "@mercatura/sdk.decodeTransaction",
+      "go_equivalent": "transactions/wire.Decode",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.transactions.wire.serialize_transaction",
+      "typescript": "@mercatura/sdk.serializeTransaction",
+      "go_equivalent": "transactions/wire.Serialize",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.wallet.__init__.WalletBalances",
+      "typescript": "@mercatura/sdk.WalletBalances",
+      "go_equivalent": "wallet.CoreBalances",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.wallet.__init__.WalletHistoryEntry",
+      "typescript": "@mercatura/sdk.WalletHistoryEntry",
+      "go_equivalent": "wallet.CoreHistoryEntry",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "python": "mercatura.wallet.__init__.WalletClient",
+      "typescript": "@mercatura/sdk.WalletClient",
+      "go_equivalent": "wallet.CoreClient / transactions.CoreWallet",
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    }
+  ],
+  "classes": [
+    {
+      "python": "mercatura.addresses.__init__.AddressClient",
+      "typescript": "@mercatura/sdk.AddressClient",
+      "source": "sdk/typescript/src/address-client.ts",
+      "source_sha256": "f985f12e7d4f8f5f1b86b907348fec85412536b92748cfb7b83b242af5ef8e1c",
+      "methods": [
+        {
+          "python_method": "validate",
+          "typescript_methods": [
+            "validate"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Validate"
+        }
+      ],
+      "go_interface": "addresses.Client",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.blockchain.__init__.ChainObservation",
+      "typescript": "@mercatura/sdk.ChainObservation",
+      "source": "sdk/typescript/src/blockchain.ts",
+      "source_sha256": "2934564881724a0cd456811d55c6fb8abad71317cc5229bac82a03f61a5cc245",
+      "methods": [
+        {
+          "python_method": "synchronized",
+          "typescript_methods": [
+            "synchronized"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Synchronized"
+        }
+      ],
+      "go_interface": "blockchain.ChainObservation",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.blockchain.__init__.DecodedBlock",
+      "typescript": "@mercatura/sdk.DecodedBlock",
+      "source": "sdk/typescript/src/blockchain.ts",
+      "source_sha256": "2934564881724a0cd456811d55c6fb8abad71317cc5229bac82a03f61a5cc245",
+      "methods": [
+        {
+          "python_method": "from_rpc",
+          "typescript_methods": [
+            "fromRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "blockchain.ParseDecodedBlock"
+        }
+      ],
+      "go_interface": "blockchain.DecodedBlock",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.blockchain.__init__.EmissionInfo",
+      "typescript": "@mercatura/sdk.EmissionInfo",
+      "source": "sdk/typescript/src/blockchain.ts",
+      "source_sha256": "2934564881724a0cd456811d55c6fb8abad71317cc5229bac82a03f61a5cc245",
+      "methods": [
+        {
+          "python_method": "from_rpc",
+          "typescript_methods": [
+            "fromRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "blockchain.ParseEmissionInfo"
+        }
+      ],
+      "go_interface": "blockchain.EmissionInfo",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.blockchain.__init__.BlockchainClient",
+      "typescript": "@mercatura/sdk.BlockchainClient",
+      "source": "sdk/typescript/src/blockchain.ts",
+      "source_sha256": "2934564881724a0cd456811d55c6fb8abad71317cc5229bac82a03f61a5cc245",
+      "methods": [
+        {
+          "python_method": "info",
+          "typescript_methods": [
+            "info"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Info"
+        },
+        {
+          "python_method": "height",
+          "typescript_methods": [
+            "height"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Height"
+        },
+        {
+          "python_method": "best_block_hash",
+          "typescript_methods": [
+            "bestBlockHash"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "BestBlockHash"
+        },
+        {
+          "python_method": "block_hash",
+          "typescript_methods": [
+            "blockHash"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "BlockHash"
+        },
+        {
+          "python_method": "header",
+          "typescript_methods": [
+            "header"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Header"
+        },
+        {
+          "python_method": "network_info",
+          "typescript_methods": [
+            "networkInfo"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "NetworkInfo"
+        },
+        {
+          "python_method": "observation",
+          "typescript_methods": [
+            "observation"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Observation"
+        },
+        {
+          "python_method": "historical_availability",
+          "typescript_methods": [
+            "historicalAvailability"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "HistoricalAvailability"
+        },
+        {
+          "python_method": "block",
+          "typescript_methods": [
+            "block"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Block (decoded verbosity) / RawBlock"
+        },
+        {
+          "python_method": "block_statistics",
+          "typescript_methods": [
+            "blockStatistics"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "BlockStatistics"
+        },
+        {
+          "python_method": "confirmations",
+          "typescript_methods": [
+            "confirmations"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Confirmations"
+        },
+        {
+          "python_method": "is_active",
+          "typescript_methods": [
+            "isActive"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "IsActive"
+        },
+        {
+          "python_method": "difficulty",
+          "typescript_methods": [
+            "difficulty"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Difficulty"
+        },
+        {
+          "python_method": "chainwork",
+          "typescript_methods": [
+            "chainwork"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Chainwork"
+        },
+        {
+          "python_method": "peers",
+          "typescript_methods": [
+            "peers"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Peers"
+        },
+        {
+          "python_method": "mempool",
+          "typescript_methods": [
+            "mempool"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Mempool"
+        },
+        {
+          "python_method": "mining",
+          "typescript_methods": [
+            "mining"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Mining"
+        },
+        {
+          "python_method": "activations",
+          "typescript_methods": [
+            "activations"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Activations"
+        },
+        {
+          "python_method": "emission",
+          "typescript_methods": [
+            "emission"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Emission"
+        },
+        {
+          "python_method": "capacity",
+          "typescript_methods": [
+            "capacity"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Capacity"
+        },
+        {
+          "python_method": "native_activations",
+          "typescript_methods": [
+            "nativeActivations"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "NativeActivations"
+        },
+        {
+          "python_method": "iter_block_hashes",
+          "typescript_methods": [
+            "iterBlockHashes"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "BlockHashes (bounded slice iteration)"
+        }
+      ],
+      "go_interface": "blockchain.Client",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.blockchain.utxo.UTXOObservation",
+      "typescript": "@mercatura/sdk.UTXOObservation",
+      "source": "sdk/typescript/src/utxo.ts",
+      "source_sha256": "620e49c56a9a43e795db18b6b13640b2eac8f7e7c9e9a0945172029593f225be",
+      "methods": [
+        {
+          "python_method": "mature",
+          "typescript_methods": [
+            "mature"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Mature"
+        }
+      ],
+      "go_interface": "blockchain.UTXOObservation",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.blockchain.utxo.WalletUTXO",
+      "typescript": "@mercatura/sdk.WalletUTXO",
+      "source": "sdk/typescript/src/utxo.ts",
+      "source_sha256": "620e49c56a9a43e795db18b6b13640b2eac8f7e7c9e9a0945172029593f225be",
+      "methods": [
+        {
+          "python_method": "eligible",
+          "typescript_methods": [
+            "eligible"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Eligible"
+        }
+      ],
+      "go_interface": "blockchain.WalletUTXO",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.blockchain.utxo.UTXOClient",
+      "typescript": "@mercatura/sdk.UTXOClient",
+      "source": "sdk/typescript/src/utxo.ts",
+      "source_sha256": "620e49c56a9a43e795db18b6b13640b2eac8f7e7c9e9a0945172029593f225be",
+      "methods": [
+        {
+          "python_method": "lookup",
+          "typescript_methods": [
+            "lookup"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Lookup"
+        },
+        {
+          "python_method": "wallet_unspent",
+          "typescript_methods": [
+            "walletUnspent"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "WalletUnspent"
+        },
+        {
+          "python_method": "wallet_candidates",
+          "typescript_methods": [
+            "walletCandidates"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "WalletCandidates"
+        },
+        {
+          "python_method": "wallet_locks",
+          "typescript_methods": [
+            "walletLocks"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "WalletLocks"
+        },
+        {
+          "python_method": "utxo_set_info",
+          "typescript_methods": [
+            "utxoSetInfo"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "SetInfo"
+        },
+        {
+          "python_method": "scan_addresses",
+          "typescript_methods": [
+            "scanAddresses"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ScanAddresses"
+        },
+        {
+          "python_method": "scan_status",
+          "typescript_methods": [
+            "scanStatus"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ScanStatus"
+        },
+        {
+          "python_method": "abort_scan",
+          "typescript_methods": [
+            "abortScan"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "AbortScan"
+        },
+        {
+          "python_method": "iter_wallet_unspent",
+          "typescript_methods": [
+            "iterWalletUnspent"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "range over complete bounded WalletUnspent result"
+        },
+        {
+          "python_method": "total",
+          "typescript_methods": [
+            "total"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "blockchain.ObservedTotal"
+        }
+      ],
+      "go_interface": "blockchain.UTXOClient",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.models.ChainInfo",
+      "typescript": "@mercatura/sdk.ChainInfo",
+      "source": "sdk/typescript/src/rpc-models.ts",
+      "source_sha256": "07c8078629b9b0ac88bac5c7589de9a9ea02a0232200f1a30462d4a2aaee831a",
+      "methods": [
+        {
+          "python_method": "from_rpc",
+          "typescript_methods": [
+            "fromRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "rpc.ParseChainInfo"
+        }
+      ],
+      "go_interface": "rpc.ChainInfo",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.models.NetworkInfo",
+      "typescript": "@mercatura/sdk.NetworkInfo",
+      "source": "sdk/typescript/src/rpc-models.ts",
+      "source_sha256": "07c8078629b9b0ac88bac5c7589de9a9ea02a0232200f1a30462d4a2aaee831a",
+      "methods": [
+        {
+          "python_method": "from_rpc",
+          "typescript_methods": [
+            "fromRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "rpc.ParseNetworkInfo"
+        }
+      ],
+      "go_interface": "rpc.NetworkInfo",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.models.BlockHeader",
+      "typescript": "@mercatura/sdk.BlockHeader",
+      "source": "sdk/typescript/src/rpc-models.ts",
+      "source_sha256": "07c8078629b9b0ac88bac5c7589de9a9ea02a0232200f1a30462d4a2aaee831a",
+      "methods": [
+        {
+          "python_method": "from_rpc",
+          "typescript_methods": [
+            "fromRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "rpc.ParseBlockHeader"
+        }
+      ],
+      "go_interface": "rpc.BlockHeader",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.models.UTXOInfo",
+      "typescript": "@mercatura/sdk.UTXOInfo",
+      "source": "sdk/typescript/src/rpc-models.ts",
+      "source_sha256": "07c8078629b9b0ac88bac5c7589de9a9ea02a0232200f1a30462d4a2aaee831a",
+      "methods": [
+        {
+          "python_method": "from_rpc",
+          "typescript_methods": [
+            "fromRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "rpc.ParseUTXOInfo"
+        }
+      ],
+      "go_interface": "rpc.UTXOInfo",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.models.WalletInfo",
+      "typescript": "@mercatura/sdk.WalletInfo",
+      "source": "sdk/typescript/src/rpc-models.ts",
+      "source_sha256": "07c8078629b9b0ac88bac5c7589de9a9ea02a0232200f1a30462d4a2aaee831a",
+      "methods": [
+        {
+          "python_method": "from_rpc",
+          "typescript_methods": [
+            "fromRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "rpc.ParseWalletInfo"
+        }
+      ],
+      "go_interface": "rpc.WalletInfo",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.models.WalletTransaction",
+      "typescript": "@mercatura/sdk.WalletTransaction",
+      "source": "sdk/typescript/src/rpc-models.ts",
+      "source_sha256": "07c8078629b9b0ac88bac5c7589de9a9ea02a0232200f1a30462d4a2aaee831a",
+      "methods": [
+        {
+          "python_method": "from_rpc",
+          "typescript_methods": [
+            "fromRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "rpc.ParseWalletTransaction"
+        }
+      ],
+      "go_interface": "rpc.WalletTransaction",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.__init__.TransactionClient",
+      "typescript": "@mercatura/sdk.TransactionClient",
+      "source": "sdk/typescript/src/transactions.ts",
+      "source_sha256": "0522bff01f5b605dc1f413f26b3b550c3f28f45dde84e7be012d58fa37c74021",
+      "methods": [
+        {
+          "python_method": "construct",
+          "typescript_methods": [
+            "construct"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Construct"
+        },
+        {
+          "python_method": "decode",
+          "typescript_methods": [
+            "decode"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Decode"
+        },
+        {
+          "python_method": "construct_ordered",
+          "typescript_methods": [
+            "constructOrdered"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ConstructOrdered"
+        },
+        {
+          "python_method": "psbt_convert",
+          "typescript_methods": [
+            "psbtConvert"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "PSBTConvert"
+        },
+        {
+          "python_method": "raw_transaction",
+          "typescript_methods": [
+            "rawTransaction"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "RawTransaction"
+        },
+        {
+          "python_method": "wallet_transaction",
+          "typescript_methods": [
+            "walletTransaction"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "WalletTransaction"
+        },
+        {
+          "python_method": "status",
+          "typescript_methods": [
+            "status"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Status"
+        },
+        {
+          "python_method": "estimate_rate",
+          "typescript_methods": [
+            "estimateRate"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "EstimateRate"
+        },
+        {
+          "python_method": "spent_outputs",
+          "typescript_methods": [
+            "spentOutputs"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "SpentOutputs"
+        },
+        {
+          "python_method": "fund",
+          "typescript_methods": [
+            "fund"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Fund"
+        },
+        {
+          "python_method": "sign",
+          "typescript_methods": [
+            "sign"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Sign"
+        },
+        {
+          "python_method": "psbt_create",
+          "typescript_methods": [
+            "psbtCreate"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "PSBTCreate"
+        },
+        {
+          "python_method": "psbt_inspect",
+          "typescript_methods": [
+            "psbtInspect"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "PSBTInspect"
+        },
+        {
+          "python_method": "psbt_fund",
+          "typescript_methods": [
+            "psbtFund"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "PSBTFund"
+        },
+        {
+          "python_method": "psbt_process",
+          "typescript_methods": [
+            "psbtProcess"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "PSBTProcess"
+        },
+        {
+          "python_method": "psbt_finalize",
+          "typescript_methods": [
+            "psbtFinalize"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "PSBTFinalize"
+        },
+        {
+          "python_method": "test_acceptance",
+          "typescript_methods": [
+            "testAcceptance"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "TestAcceptance"
+        },
+        {
+          "python_method": "broadcast",
+          "typescript_methods": [
+            "broadcast"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Broadcast"
+        },
+        {
+          "python_method": "reconcile",
+          "typescript_methods": [
+            "reconcile"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Reconcile"
+        }
+      ],
+      "go_interface": "transactions.Client",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.journal.SubmissionJournal",
+      "typescript": "@mercatura/sdk.SubmissionJournal",
+      "source": "sdk/typescript/src/submission-journal.ts",
+      "source_sha256": "3ac58300f86a32c817691bf0544af0b45e7dafc5e1ef9a640aa883837920e084",
+      "methods": [
+        {
+          "python_method": "storage_status",
+          "typescript_methods": [
+            "storageStatus"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "StorageStatus"
+        },
+        {
+          "python_method": "prepare",
+          "typescript_methods": [
+            "prepare"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Internal prepareHeld composed by typed Client and CoreWallet operations"
+        },
+        {
+          "python_method": "record",
+          "typescript_methods": [
+            "record"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Internal recordHeld composed by typed Client and CoreWallet operations"
+        },
+        {
+          "python_method": "evidence",
+          "typescript_methods": [
+            "evidence"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Evidence"
+        },
+        {
+          "python_method": "recovery_required",
+          "typescript_methods": [
+            "recoveryRequired"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "HasRecoveryScope"
+        },
+        {
+          "python_method": "has_unresolved",
+          "typescript_methods": [
+            "hasUnresolved"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "HasUnresolved"
+        },
+        {
+          "python_method": "reconcile_broadcast",
+          "typescript_methods": [
+            "TransactionClient.reconcile",
+            "WalletSubmitter.reconcile"
+          ],
+          "disposition": "Trusted journal transition is package-internal JOURNAL_RECONCILE, invoked only after original transaction evidence; public controllers retain the supported reconciliation functionality.",
+          "go_equivalent": "transactions.Client.Reconcile after current original-transaction observations"
+        },
+        {
+          "python_method": "close",
+          "typescript_methods": [
+            "close"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Close"
+        }
+      ],
+      "go_interface": "transactions.Journal",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.models.TransactionInput",
+      "typescript": "@mercatura/sdk.TransactionInput",
+      "source": "sdk/typescript/src/transactions-wire.ts",
+      "source_sha256": "cbfb292dd11236c3183162990bd0e2f95509b28023f31263b7d9b4cf429c7a87",
+      "methods": [
+        {
+          "python_method": "to_rpc",
+          "typescript_methods": [
+            "toRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "RPC"
+        }
+      ],
+      "go_interface": "transactions.Input",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.models.Transaction",
+      "typescript": "@mercatura/sdk.Transaction",
+      "source": "sdk/typescript/src/transactions-wire.ts",
+      "source_sha256": "cbfb292dd11236c3183162990bd0e2f95509b28023f31263b7d9b4cf429c7a87",
+      "methods": [
+        {
+          "python_method": "from_rpc",
+          "typescript_methods": [
+            "fromRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "transactions.FromRPC"
+        }
+      ],
+      "go_interface": "transactions.Transaction",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.readiness.WalletReadiness",
+      "typescript": "@mercatura/sdk.WalletReadiness",
+      "source": "sdk/typescript/src/wallet-readiness.ts",
+      "source_sha256": "134d4639c272cf51eeda00371fd3ab5a48e59a982e26c8583fce8b5405bf86b5",
+      "methods": [
+        {
+          "python_method": "evaluate",
+          "typescript_methods": [
+            "evaluate"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "transactions.EvaluateWalletReadiness"
+        }
+      ],
+      "go_interface": "transactions.WalletReadiness",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.wire.WireReader",
+      "typescript": "@mercatura/sdk.WireReader",
+      "source": "sdk/typescript/src/transactions-wire.ts",
+      "source_sha256": "cbfb292dd11236c3183162990bd0e2f95509b28023f31263b7d9b4cf429c7a87",
+      "methods": [
+        {
+          "python_method": "take",
+          "typescript_methods": [
+            "take"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Take"
+        },
+        {
+          "python_method": "integer",
+          "typescript_methods": [
+            "integer"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Integer"
+        },
+        {
+          "python_method": "compact",
+          "typescript_methods": [
+            "compact"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Compact"
+        },
+        {
+          "python_method": "blob",
+          "typescript_methods": [
+            "blob"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Blob"
+        }
+      ],
+      "go_interface": "transactions/wire.Reader",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.__init__.WalletClient",
+      "typescript": "@mercatura/sdk.WalletClient",
+      "source": "sdk/typescript/src/wallet-core.ts",
+      "source_sha256": "d9407f75b56fa28de90b8b6d585e4db2a9590ec40e0513d1ee517090472e287c",
+      "methods": [
+        {
+          "python_method": "for_wallet",
+          "typescript_methods": [
+            "forWallet"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ForWallet"
+        },
+        {
+          "python_method": "inventory",
+          "typescript_methods": [
+            "inventory"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Inventory"
+        },
+        {
+          "python_method": "create",
+          "typescript_methods": [
+            "create"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Create"
+        },
+        {
+          "python_method": "load",
+          "typescript_methods": [
+            "load"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Load"
+        },
+        {
+          "python_method": "unload",
+          "typescript_methods": [
+            "unload"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Unload"
+        },
+        {
+          "python_method": "info",
+          "typescript_methods": [
+            "info"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Info"
+        },
+        {
+          "python_method": "readiness",
+          "typescript_methods": [
+            "readiness"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Readiness"
+        },
+        {
+          "python_method": "capabilities",
+          "typescript_methods": [
+            "capabilities"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Capabilities"
+        },
+        {
+          "python_method": "balances",
+          "typescript_methods": [
+            "balances"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Balances"
+        },
+        {
+          "python_method": "receive",
+          "typescript_methods": [
+            "receive"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Receive"
+        },
+        {
+          "python_method": "address_info",
+          "typescript_methods": [
+            "addressInfo"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "AddressInfo"
+        },
+        {
+          "python_method": "history",
+          "typescript_methods": [
+            "history"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "History"
+        },
+        {
+          "python_method": "lock",
+          "typescript_methods": [
+            "lock"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Lock"
+        },
+        {
+          "python_method": "unlock",
+          "typescript_methods": [
+            "unlock"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Unlock"
+        },
+        {
+          "python_method": "backup",
+          "typescript_methods": [
+            "backup"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Backup"
+        },
+        {
+          "python_method": "restore",
+          "typescript_methods": [
+            "restore"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Restore"
+        },
+        {
+          "python_method": "rescan",
+          "typescript_methods": [
+            "rescan"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Rescan"
+        },
+        {
+          "python_method": "scan_progress",
+          "typescript_methods": [
+            "scanProgress"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ScanProgress"
+        },
+        {
+          "python_method": "abort_rescan",
+          "typescript_methods": [
+            "abortRescan"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "AbortRescan"
+        }
+      ],
+      "go_interface": "wallet.CoreClient / transactions.CoreWallet",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "evidence": [
+        "SDK10_6_QUALIFICATION.json"
+      ]
+    }
+  ],
+  "scope": "Existing SDK9 inventories reused. Methods map observable behavior; Go typed parameters, constructors, functions and slice iteration replace mechanical class duplication. Journal mutation is controller-internal. Mining observations are composed from blockchain; unknown catalogue methods remain explicitly unavailable.",
+  "mapped_declarations": 54,
+  "mapped_classes": 21,
+  "mapped_methods": 97
+}

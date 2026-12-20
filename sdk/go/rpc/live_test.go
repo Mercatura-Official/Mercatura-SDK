@@ -8,6 +8,7 @@ import (
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/network"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/rpc"
 	"os"
+	"strconv"
 	"testing"
 	"time"
 )
@@ -31,7 +32,7 @@ func TestOwnedCoreRPC(t *testing.T) {
 		Height int64  `json:"height"`
 		Tip    string `json:"tip"`
 	}
-	if e = json.Unmarshal(raw, &cfg); e != nil || cfg.Owner != "SDK10_OWNED_READ_ONLY" || cfg.Port < 1024 || cfg.Cookie == "" || cfg.Wallet != "sdk8-merchant-rpc" || cfg.Height != 178 {
+	if e = json.Unmarshal(raw, &cfg); e != nil || cfg.Owner != "SDK10_OWNED_READ_ONLY" || cfg.Port < 1024 || cfg.Cookie == "" || cfg.Wallet != "sdk8-merchant-rpc" || cfg.Height < 178 {
 		t.Fatal("owned fixture configuration rejected")
 	}
 	params, e := network.New(network.Regtest, network.Options{MercaWeave: &network.Activation{Scheduled: true, Height: 0}})
@@ -54,7 +55,7 @@ func TestOwnedCoreRPC(t *testing.T) {
 	ctx := context.Background()
 	t.Run("chain_and_physical_identity", func(t *testing.T) {
 		value, e := client.Call(ctx, "getblockcount", nil)
-		if e != nil || value.(json.Number).String() != "178" {
+		if e != nil || value.(json.Number).String() != strconv.FormatInt(cfg.Height, 10) {
 			t.Fatal("owned chain height", e)
 		}
 		value, e = client.Call(ctx, "getbestblockhash", nil)
@@ -89,7 +90,7 @@ func TestOwnedCoreRPC(t *testing.T) {
 	})
 	t.Run("batch_and_runtime_capability", func(t *testing.T) {
 		responses, e := client.Batch(ctx, []rpc.Request{{Method: "getblockcount"}, {Method: "getbestblockhash"}})
-		if e != nil || len(responses) != 2 || responses[0].Result().(json.Number).String() != "178" || responses[1].Result() != cfg.Tip {
+		if e != nil || len(responses) != 2 || responses[0].Result().(json.Number).String() != strconv.FormatInt(cfg.Height, 10) || responses[1].Result() != cfg.Tip {
 			t.Fatal("live batch correlation", e)
 		}
 		available, e := client.Capability(ctx, "getblockcount")

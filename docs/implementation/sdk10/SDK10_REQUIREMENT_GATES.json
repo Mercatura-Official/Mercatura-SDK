@@ -630,13 +630,13 @@
       "id": "SDK10.5",
       "title": "RPC transport and compatibility",
       "weight": 7,
-      "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "3b5d6cf0e9e78e24e77c80e13c13ad107a948ab8",
       "requirements": [
         {
           "id": "SDK10.5.1",
           "requirement": "160-entry applicable catalogue and typed financial boundary",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_RPC.md"
@@ -645,7 +645,7 @@
         {
           "id": "SDK10.5.2",
           "requirement": "HTTP/TLS/auth/cookie/wallet paths and verified physical connections",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_RPC.md"
@@ -654,7 +654,7 @@
         {
           "id": "SDK10.5.3",
           "requirement": "Bounded pooling/size/work/deadlines/context and exact JSON/envelopes/IDs",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_RPC.md"
@@ -663,7 +663,7 @@
         {
           "id": "SDK10.5.4",
           "requirement": "Capabilities, compatibility and default/custom signet; SDK3-RPC-001/NET-002",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_RPC.md"
@@ -672,7 +672,7 @@
         {
           "id": "SDK10.5.5",
           "requirement": "Read-only retries, batch, socket replacement/failures and ambiguous financial dispatch",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_RPC.md"
@@ -684,32 +684,44 @@
       "id": "SDK10.6",
       "title": "Blockchain and transaction interfaces",
       "weight": 6,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNC",
       "commit": null,
       "requirements": [
         {
           "id": "SDK10.6.1",
           "requirement": "Blockchain status/blocks/headers/tips/UTXO/mempool/transaction/mining",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_6_INTERFACE_MAP.json"
+          ]
         },
         {
           "id": "SDK10.6.2",
           "requirement": "Wire parsing/serialization, prevouts, fees and eligibility",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_6_INTERFACE_MAP.json"
+          ]
         },
         {
           "id": "SDK10.6.3",
           "requirement": "Ordered repeated destinations, raw/PSBT/signing/submission/reconciliation",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_6_INTERFACE_MAP.json"
+          ]
         },
         {
           "id": "SDK10.6.4",
           "requirement": "Owned live regtest; preserve offline reserved inputs and original evidence",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_6_INTERFACE_MAP.json"
+          ]
         }
       ]
     },
@@ -1158,9 +1170,9 @@
       ]
     }
   ],
-  "accepted_sdk10_percent": 13,
-  "accepted_overall_percent": 82.78,
-  "sdk10_accepted_percent": 13,
-  "overall_accepted_percent": 82.78,
-  "last_synchronized_commit": "b9d1ec9097428e4e2ade26deef824c5ee38f9b15"
+  "accepted_sdk10_percent": 20,
+  "accepted_overall_percent": 83.2,
+  "sdk10_accepted_percent": 20,
+  "overall_accepted_percent": 83.2,
+  "last_synchronized_commit": "e9ec459929e35d9cbeb14dd4bb9ef9ce0ecf5c9f"
 }

@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Maintainer-only verification with accepted TypeScript. No native signatures.
+import fs from 'node:fs';import assert from 'node:assert/strict';
+import{decodeTransaction,serializeTransaction}from'../sdk/typescript/dist/esm/transactions-wire.js';
+import{StandardPSBT}from'../sdk/typescript/dist/esm/transactions-psbt.js';
+const vectors=JSON.parse(fs.readFileSync(new URL('../sdk/go/transactions/wire/testdata/interop.json',import.meta.url),'utf8'));let assertions=0;
+for(const v of vectors.wire){const tx=decodeTransaction(Buffer.from(v.raw,'hex'));for(const[a,b]of[[tx.txid.value,v.txid],[tx.wtxid.value,v.wtxid],[tx.version.toString(),v.version],[tx.locktime.toString(),v.locktime],[String(tx.metrics.serialized),v.serialized],[String(tx.metrics.stripped),v.stripped],[String(tx.metrics.weight),v.weight],[String(tx.metrics.effective),v.effective],[Buffer.from(serializeTransaction(tx)).toString('hex'),v.raw]]){assert.equal(a,b);assertions++;}for(let i=0;i<tx.inputs.length;i++){const a=tx.inputs[i],b=v.inputs[i];assert.equal(a.outpoint.txid,b.txid);assert.equal(a.outpoint.index.toString(),b.index);assert.equal(a.sequence.toString(),b.sequence);assert.deepEqual(a.witness.map(x=>Buffer.from(x).toString('hex')),b.witness);assertions+=4;}for(let i=0;i<tx.outputs.length;i++){const a=tx.outputs[i],b=v.outputs[i];assert.equal(a.index.toString(),b.index);assert.equal(a.amount.units.toString(),b.units);assert.equal(Buffer.from(a.script).toString('hex'),b.script);assertions+=3;}}
+for(const v of vectors.psbt){const p=StandardPSBT.parse(v.encoded),spent=p.previousOutputs();assert.equal(p.encode(),v.canonical);assert.equal(p.unsigned.raw,v.unsigned);assert.equal(spent[0].amount.units.toString(),v.units);assert.equal(Buffer.from(spent[0].script).toString('hex'),v.script);assertions+=4;}
+console.log(`PASS accepted TypeScript verification: ${assertions} assertions; ${vectors.wire.length} wire/${vectors.psbt.length} PSBT containers`);

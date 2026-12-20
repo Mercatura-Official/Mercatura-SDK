@@ -199,3 +199,8 @@ func (l FeeLimits) Validate(fee Amount, size int64) error {
 	}
 	return nil
 }
+
+// MaximumFee and MaximumRate return immutable copies of explicit spending limits.
+func (l FeeLimits) MaximumFee() Amount   { return l.maximumFee }
+func (l FeeLimits) MaximumRate() FeeRate { return l.maximumRate }
+func (l FeeLimits) Valid() bool          { return l.maximumRate.Valid() }

@@ -201,6 +201,42 @@
       "documentation": ""
     },
     {
+      "package": "sdk/go/addresses",
+      "name": "Observation",
+      "kind": "type",
+      "declaration": "Observation struct {\n\tAddress                Address\n\tSyntaxValid, CoreValid bool\n\tOwned, Spendable       *bool\n}",
+      "source": "sdk/go/addresses/client.go",
+      "source_sha256": "5298a1f7dc1ec103b5993bcc931d7e94bacb8cb49a01f02a5d7feb573d7b4d45",
+      "documentation": "Observation separates address syntax, Core recognition and unknown ownership.\n"
+    },
+    {
+      "package": "sdk/go/addresses",
+      "name": "Client",
+      "kind": "type",
+      "declaration": "Client struct{ rpc *rpc.Client }",
+      "source": "sdk/go/addresses/client.go",
+      "source_sha256": "5298a1f7dc1ec103b5993bcc931d7e94bacb8cb49a01f02a5d7feb573d7b4d45",
+      "documentation": "Client borrows RPC and retains no private wallet handle. Zero is invalid.\n"
+    },
+    {
+      "package": "sdk/go/addresses",
+      "name": "NewClient",
+      "kind": "function",
+      "declaration": "func NewClient(client *rpc.Client) (*Client, error)",
+      "source": "sdk/go/addresses/client.go",
+      "source_sha256": "5298a1f7dc1ec103b5993bcc931d7e94bacb8cb49a01f02a5d7feb573d7b4d45",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/addresses",
+      "name": "*Client.Validate",
+      "kind": "function",
+      "declaration": "func (c *Client) Validate(ctx context.Context, address Address) (Observation, error)",
+      "source": "sdk/go/addresses/client.go",
+      "source_sha256": "5298a1f7dc1ec103b5993bcc931d7e94bacb8cb49a01f02a5d7feb573d7b4d45",
+      "documentation": ""
+    },
+    {
       "package": "sdk/go/amounts",
       "name": "RPCUnits",
       "kind": "function",
@@ -494,7 +530,7 @@
       "kind": "type",
       "declaration": "FeeRate struct{ numerator, denominator int64 }",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": "FeeRate is an exact reduced fraction of base units per fee-accounting byte.\nIts zero value is invalid: use NewFeeRate, including for a zero fee rate.\n"
     },
     {
@@ -503,7 +539,7 @@
       "kind": "function",
       "declaration": "func NewFeeRate(numerator, denominator int64) (FeeRate, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -512,7 +548,7 @@
       "kind": "function",
       "declaration": "func (r FeeRate) Valid() bool",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -521,7 +557,7 @@
       "kind": "function",
       "declaration": "func (r FeeRate) Numerator() int64",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -530,7 +566,7 @@
       "kind": "function",
       "declaration": "func (r FeeRate) Denominator() int64",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -539,7 +575,7 @@
       "kind": "function",
       "declaration": "func (r FeeRate) Compare(b FeeRate) (int, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -548,7 +584,7 @@
       "kind": "function",
       "declaration": "// Fee rounds positive fractional base units upward using a wide intermediate.\nfunc (r FeeRate) Fee(size int64) (Amount, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": "Fee rounds positive fractional base units upward using a wide intermediate.\n"
     },
     {
@@ -557,7 +593,7 @@
       "kind": "function",
       "declaration": "func MaxFeeRateFromRPC(token string) (FeeRate, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -566,7 +602,7 @@
       "kind": "function",
       "declaration": "func WalletFeeRateFromRPC(token string) (FeeRate, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -575,7 +611,7 @@
       "kind": "type",
       "declaration": "FeeSize struct{ serialized, stripped, sigopCost, bytesPerSigop int64 }",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": "FeeSize preserves distinct serialized, stripped, weight and policy fee sizes.\nZero is a valid empty measurement, not proof of transaction validity.\n"
     },
     {
@@ -584,7 +620,7 @@
       "kind": "function",
       "declaration": "func NewFeeSize(serialized, stripped, sigopCost, bytesPerSigop int64) (FeeSize, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -593,7 +629,7 @@
       "kind": "function",
       "declaration": "func (s FeeSize) Serialized() int64",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -602,7 +638,7 @@
       "kind": "function",
       "declaration": "func (s FeeSize) Stripped() int64",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -611,7 +647,7 @@
       "kind": "function",
       "declaration": "func (s FeeSize) SigopCost() int64",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -620,7 +656,7 @@
       "kind": "function",
       "declaration": "func (s FeeSize) BytesPerSigop() int64",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -629,7 +665,7 @@
       "kind": "function",
       "declaration": "func (s FeeSize) Weight() int64",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -638,7 +674,7 @@
       "kind": "function",
       "declaration": "func (s FeeSize) Virtual() int64",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -647,7 +683,7 @@
       "kind": "function",
       "declaration": "func (s FeeSize) Effective() int64",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -656,7 +692,7 @@
       "kind": "function",
       "declaration": "func AuthorizationWitnessSize(pq, groups, grouped int64) (int64, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -665,7 +701,7 @@
       "kind": "function",
       "declaration": "func AuthorizationCost(pq, groups, grouped int64) (int64, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -674,7 +710,7 @@
       "kind": "type",
       "declaration": "InputAmount struct {\n\tOutpoint string\n\tAmount   Amount\n}",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": "InputAmount associates verified previous-output value with a permanent input ID.\n"
     },
     {
@@ -683,7 +719,7 @@
       "kind": "type",
       "declaration": "Balance struct{ inputTotal, outputTotal, fee Amount }",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": "Balance's private fields ensure input = output + fee. Its zero value is zero.\n"
     },
     {
@@ -692,7 +728,7 @@
       "kind": "function",
       "declaration": "func (b Balance) InputTotal() Amount",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -701,7 +737,7 @@
       "kind": "function",
       "declaration": "func (b Balance) OutputTotal() Amount",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -710,7 +746,7 @@
       "kind": "function",
       "declaration": "func (b Balance) Fee() Amount",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -719,7 +755,7 @@
       "kind": "function",
       "declaration": "func NewBalance(input, output, fee Amount) (Balance, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -728,7 +764,7 @@
       "kind": "function",
       "declaration": "func TransactionBalance(inputs []InputAmount, outputs []Amount) (Balance, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -737,7 +773,7 @@
       "kind": "type",
       "declaration": "FeeQuote struct {\n\trate      FeeRate\n\tsize      FeeSize\n\testimated bool\n}",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": "FeeQuote explicitly separates preliminary estimates from measured final fees.\n"
     },
     {
@@ -746,7 +782,7 @@
       "kind": "function",
       "declaration": "func NewFeeQuote(rate FeeRate, size FeeSize, estimated bool) (FeeQuote, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -755,7 +791,7 @@
       "kind": "function",
       "declaration": "func (q FeeQuote) Fee() (Amount, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -764,7 +800,7 @@
       "kind": "function",
       "declaration": "func (q FeeQuote) Estimated() bool",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -773,7 +809,7 @@
       "kind": "function",
       "declaration": "func (q FeeQuote) Rate() FeeRate",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -782,7 +818,7 @@
       "kind": "function",
       "declaration": "func (q FeeQuote) Size() FeeSize",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -791,7 +827,7 @@
       "kind": "type",
       "declaration": "FeeLimits struct {\n\tmaximumFee  Amount\n\tmaximumRate FeeRate\n}",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": "FeeLimits requires explicit maximum absolute fee and maximum exact fee rate.\nIts zero value fails closed. Limits never authorize spending on their own.\n"
     },
     {
@@ -800,7 +836,7 @@
       "kind": "function",
       "declaration": "func NewFeeLimits(maximumFee Amount, maximumRate FeeRate) (FeeLimits, error)",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
       "documentation": ""
     },
     {
@@ -809,7 +845,619 @@
       "kind": "function",
       "declaration": "func (l FeeLimits) Validate(fee Amount, size int64) error",
       "source": "sdk/go/amounts/fees.go",
-      "source_sha256": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/amounts",
+      "name": "FeeLimits.MaximumFee",
+      "kind": "function",
+      "declaration": "// MaximumFee and MaximumRate return immutable copies of explicit spending limits.\nfunc (l FeeLimits) MaximumFee() Amount",
+      "source": "sdk/go/amounts/fees.go",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
+      "documentation": "MaximumFee and MaximumRate return immutable copies of explicit spending limits.\n"
+    },
+    {
+      "package": "sdk/go/amounts",
+      "name": "FeeLimits.MaximumRate",
+      "kind": "function",
+      "declaration": "func (l FeeLimits) MaximumRate() FeeRate",
+      "source": "sdk/go/amounts/fees.go",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/amounts",
+      "name": "FeeLimits.Valid",
+      "kind": "function",
+      "declaration": "func (l FeeLimits) Valid() bool",
+      "source": "sdk/go/amounts/fees.go",
+      "source_sha256": "d6b360a6c93f76ff45a03d71448818f1a414ba2296e8ea76455e76d16d16ddd1",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "ChainObservation",
+      "kind": "type",
+      "declaration": "ChainObservation struct {\n\tobserved                         bool\n\tBestBlockHash                    id.BlockHash\n\tHeight, Headers                  int64\n\tInitialBlockDownload             bool\n\tVerificationProgress, Difficulty rpc.ExactNumber\n\tChainwork                        id.Hash256\n\tPruned                           bool\n\tPruneHeight                      *int64\n}",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": "ChainObservation is a caller-owned bounded snapshot, not an atomic node view.\n"
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "ChainObservation.Synchronized",
+      "kind": "function",
+      "declaration": "func (o ChainObservation) Synchronized() bool",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "ConfirmationObservation",
+      "kind": "type",
+      "declaration": "ConfirmationObservation struct {\n\tBlockHash     id.BlockHash\n\tBlockHeight   int64\n\tTipHash       id.BlockHash\n\tTipHeight     int64\n\tActive        bool\n\tConfirmations int64\n\tSource        string\n\tAtomic        bool\n}",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": "ConfirmationObservation explicitly records multi-call chain anchoring; Atomic\nremains false. Ordinary confirmation policy is not a guarantee of finality.\n"
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "HistoricalAvailability",
+      "kind": "type",
+      "declaration": "HistoricalAvailability string",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "Pruned",
+      "kind": "const",
+      "declaration": "Pruned HistoricalAvailability = \"PRUNED\"",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "NotDownloaded",
+      "kind": "const",
+      "declaration": "NotDownloaded HistoricalAvailability = \"NOT_DOWNLOADED\"",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "Unknown",
+      "kind": "const",
+      "declaration": "Unknown HistoricalAvailability = \"UNKNOWN\"",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "BodyExpected",
+      "kind": "const",
+      "declaration": "BodyExpected HistoricalAvailability = \"BODY_EXPECTED\"",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "DecodedBlock",
+      "kind": "type",
+      "declaration": "DecodedBlock struct {\n\tHash                  id.BlockHash\n\tHeight, Confirmations int64\n\ttransactions          []any\n\tadditional            map[string]any\n}",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "DecodedBlock.Transactions",
+      "kind": "function",
+      "declaration": "func (b DecodedBlock) Transactions() []any",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "DecodedBlock.AdditionalFields",
+      "kind": "function",
+      "declaration": "func (b DecodedBlock) AdditionalFields() map[string]any",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "ParseDecodedBlock",
+      "kind": "function",
+      "declaration": "func ParseDecodedBlock(value any) (DecodedBlock, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "EmissionInfo",
+      "kind": "type",
+      "declaration": "EmissionInfo struct {\n\tHeight         int64\n\tBestBlockHash  id.BlockHash\n\tPhase          string\n\tCurrentSubsidy *amounts.Amount\n\tNextHeight     int64\n\tNextSubsidy    amounts.Amount\n\tadditional     map[string]any\n}",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "EmissionInfo.AdditionalFields",
+      "kind": "function",
+      "declaration": "func (e EmissionInfo) AdditionalFields() map[string]any",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "ParseEmissionInfo",
+      "kind": "function",
+      "declaration": "func ParseEmissionInfo(value any) (EmissionInfo, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "Client",
+      "kind": "type",
+      "declaration": "Client struct {\n\trpc   *rpc.Client\n\ttyped *rpc.TypedClient\n}",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": "Client requires an explicitly selected root RPC client and starts no workers.\nIts zero value is invalid. It borrows the RPC client; Close belongs to its owner.\n"
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "New",
+      "kind": "function",
+      "declaration": "func New(client *rpc.Client) (*Client, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Info",
+      "kind": "function",
+      "declaration": "func (c *Client) Info(ctx context.Context) (rpc.ChainInfo, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Height",
+      "kind": "function",
+      "declaration": "func (c *Client) Height(ctx context.Context) (int64, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.BestBlockHash",
+      "kind": "function",
+      "declaration": "func (c *Client) BestBlockHash(ctx context.Context) (id.BlockHash, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.BlockHash",
+      "kind": "function",
+      "declaration": "func (c *Client) BlockHash(ctx context.Context, h int64) (id.BlockHash, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Header",
+      "kind": "function",
+      "declaration": "func (c *Client) Header(ctx context.Context, hash id.BlockHash) (rpc.BlockHeader, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.NetworkInfo",
+      "kind": "function",
+      "declaration": "func (c *Client) NetworkInfo(ctx context.Context) (rpc.NetworkInfo, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Observation",
+      "kind": "function",
+      "declaration": "func (c *Client) Observation(ctx context.Context) (ChainObservation, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.HistoricalAvailability",
+      "kind": "function",
+      "declaration": "func (c *Client) HistoricalAvailability(ctx context.Context, h int64) (HistoricalAvailability, ChainObservation, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.RawBlock",
+      "kind": "function",
+      "declaration": "func (c *Client) RawBlock(ctx context.Context, hash id.BlockHash) ([]byte, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Block",
+      "kind": "function",
+      "declaration": "func (c *Client) Block(ctx context.Context, hash id.BlockHash, verbosity int) (DecodedBlock, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.BlockStatistics",
+      "kind": "function",
+      "declaration": "func (c *Client) BlockStatistics(ctx context.Context, hash id.BlockHash, fields []string) (map[string]any, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Confirmations",
+      "kind": "function",
+      "declaration": "func (c *Client) Confirmations(ctx context.Context, hash id.BlockHash) (ConfirmationObservation, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.IsActive",
+      "kind": "function",
+      "declaration": "func (c *Client) IsActive(ctx context.Context, hash id.BlockHash) (bool, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Difficulty",
+      "kind": "function",
+      "declaration": "func (c *Client) Difficulty(ctx context.Context) (rpc.ExactNumber, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Chainwork",
+      "kind": "function",
+      "declaration": "func (c *Client) Chainwork(ctx context.Context) (*big.Int, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Mempool",
+      "kind": "function",
+      "declaration": "func (c *Client) Mempool(ctx context.Context) (map[string]any, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Mining",
+      "kind": "function",
+      "declaration": "func (c *Client) Mining(ctx context.Context) (map[string]any, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Activations",
+      "kind": "function",
+      "declaration": "func (c *Client) Activations(ctx context.Context) (map[string]any, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Emission",
+      "kind": "function",
+      "declaration": "func (c *Client) Emission(ctx context.Context) (EmissionInfo, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Peers",
+      "kind": "function",
+      "declaration": "func (c *Client) Peers(ctx context.Context) ([]any, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.Capacity",
+      "kind": "function",
+      "declaration": "func (c *Client) Capacity(h int64) (int64, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.NativeActivations",
+      "kind": "function",
+      "declaration": "func (c *Client) NativeActivations(h int64) (map[string]any, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*Client.BlockHashes",
+      "kind": "function",
+      "declaration": "// BlockHashes performs bounded client-side iteration with a checked anchor. It\n// invents no server pagination and stops on cancellation or changed chain context.\nfunc (c *Client) BlockHashes(ctx context.Context, start, stop int64, maximum int) ([]struct {\n\tHeight int64\n\tHash   id.BlockHash\n}, error)",
+      "source": "sdk/go/blockchain/blockchain.go",
+      "source_sha256": "3686ac00d0183a9bfc9ca4a21ac8f9b0bfdecd240973810d18c38db67b3c6532",
+      "documentation": "BlockHashes performs bounded client-side iteration with a checked anchor. It\ninvents no server pagination and stops on cancellation or changed chain context.\n"
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "UTXOState",
+      "kind": "type",
+      "declaration": "UTXOState string",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "Unspent",
+      "kind": "const",
+      "declaration": "Unspent UTXOState = \"UNSPENT\"",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "Spent",
+      "kind": "const",
+      "declaration": "Spent UTXOState = \"SPENT\"",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "UnknownUTXO",
+      "kind": "const",
+      "declaration": "UnknownUTXO UTXOState = \"UNKNOWN\"",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "Inconsistent",
+      "kind": "const",
+      "declaration": "Inconsistent UTXOState = \"INCONSISTENT\"",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "ObservationState",
+      "kind": "function",
+      "declaration": "func ObservationState(found *bool, spentEvidence bool) UTXOState",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "CoinbaseMature",
+      "kind": "function",
+      "declaration": "func CoinbaseMature(created, candidate int64) (bool, error)",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "UTXOObservation",
+      "kind": "type",
+      "declaration": "UTXOObservation struct {\n\tOutpoint      id.Outpoint\n\tState         UTXOState\n\tBestBlockHash id.BlockHash\n\tAmount        *amounts.Amount\n\tConfirmations *int64\n\tCoinbase      *bool\n\tScript        *addresses.ScriptPubKey\n\tSource        string\n}",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": "UTXOObservation records unknown amount/script separately from a known zero.\nA missing gettxout response does not establish that an output was spent.\n"
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "UTXOObservation.Mature",
+      "kind": "function",
+      "declaration": "func (o UTXOObservation) Mature() *bool",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "WalletUTXO",
+      "kind": "type",
+      "declaration": "WalletUTXO struct {\n\tOutpoint                  id.Outpoint\n\tAmount                    amounts.Amount\n\tConfirmations             int64\n\tScript                    addresses.ScriptPubKey\n\tSpendable, Solvable, Safe bool\n\tObservation               UTXOObservation\n\tLocked, WalletEligible    bool\n\tadditional                map[string]any\n}",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "WalletUTXO.Eligible",
+      "kind": "function",
+      "declaration": "func (w WalletUTXO) Eligible() bool",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "WalletUTXO.AdditionalFields",
+      "kind": "function",
+      "declaration": "func (w WalletUTXO) AdditionalFields() map[string]any",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "WalletCandidates",
+      "kind": "type",
+      "declaration": "WalletCandidates struct {\n\tOutputs        []WalletUTXO\n\tComplete       bool\n\tMaximumOutputs int\n}",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "UTXOOptions",
+      "kind": "type",
+      "declaration": "UTXOOptions struct {\n\tMinimumConfirmations, MaximumConfirmations *int64\n\tMaximumOutputs                             int\n\tIncludeImmature, EligibleOnly              bool\n\tAddresses                                  []addresses.Address\n}",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": "UTXOOptions limits a single current observation, not lifetime financial history.\nZero selects minimum1/maximum9999999 confirmations and100outputs.\n"
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "UTXOClient",
+      "kind": "type",
+      "declaration": "UTXOClient struct {\n\trpc   *rpc.Client\n\ttyped *rpc.TypedClient\n}",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "NewUTXO",
+      "kind": "function",
+      "declaration": "func NewUTXO(client *rpc.Client) (*UTXOClient, error)",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*UTXOClient.Lookup",
+      "kind": "function",
+      "declaration": "func (c *UTXOClient) Lookup(ctx context.Context, point id.Outpoint, includeMempool bool) (UTXOObservation, error)",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*UTXOClient.WalletLocks",
+      "kind": "function",
+      "declaration": "func (c *UTXOClient) WalletLocks(ctx context.Context) ([]id.Outpoint, error)",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*UTXOClient.WalletCandidates",
+      "kind": "function",
+      "declaration": "func (c *UTXOClient) WalletCandidates(ctx context.Context, options UTXOOptions) (WalletCandidates, error)",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*UTXOClient.WalletUnspent",
+      "kind": "function",
+      "declaration": "func (c *UTXOClient) WalletUnspent(ctx context.Context, options UTXOOptions) ([]WalletUTXO, error)",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*UTXOClient.SetInfo",
+      "kind": "function",
+      "declaration": "func (c *UTXOClient) SetInfo(ctx context.Context) (map[string]any, error)",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*UTXOClient.ScanAddresses",
+      "kind": "function",
+      "declaration": "func (c *UTXOClient) ScanAddresses(ctx context.Context, values []addresses.Address, authorize bool, maximumOutputs int) (map[string]any, error)",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*UTXOClient.ScanStatus",
+      "kind": "function",
+      "declaration": "func (c *UTXOClient) ScanStatus(ctx context.Context) (map[string]any, error)",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "*UTXOClient.AbortScan",
+      "kind": "function",
+      "declaration": "func (c *UTXOClient) AbortScan(ctx context.Context, authorize bool) (bool, error)",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "ObservedTotal",
+      "kind": "function",
+      "declaration": "func ObservedTotal(values []WalletUTXO) (amounts.Amount, error)",
+      "source": "sdk/go/blockchain/utxo.go",
+      "source_sha256": "c76dc45babdd12988a9741471a5f0a9a097edb5facc321f5832d8610f9cd918e",
       "documentation": ""
     },
     {
@@ -2541,6 +3189,375 @@
       "documentation": ""
     },
     {
+      "package": "sdk/go/identifiers",
+      "name": "Hash256",
+      "kind": "type",
+      "declaration": "Hash256 [32]byte",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": "Hash256 holds display-order bytes by value. Its zero value is the all-zero hash.\n"
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "ParseHash256",
+      "kind": "function",
+      "declaration": "func ParseHash256(text string) (Hash256, error)",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "Hash256.String",
+      "kind": "function",
+      "declaration": "func (h Hash256) String() string",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "Hash256.WireBytes",
+      "kind": "function",
+      "declaration": "func (h Hash256) WireBytes() []byte",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "Hash256.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (h Hash256) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "*Hash256.UnmarshalJSON",
+      "kind": "function",
+      "declaration": "func (h *Hash256) UnmarshalJSON(raw []byte) error",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "TransactionID",
+      "kind": "type",
+      "declaration": "TransactionID Hash256",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "WitnessTransactionID",
+      "kind": "type",
+      "declaration": "WitnessTransactionID Hash256",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "BlockHash",
+      "kind": "type",
+      "declaration": "BlockHash Hash256",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "ParseTransactionID",
+      "kind": "function",
+      "declaration": "func ParseTransactionID(text string) (TransactionID, error)",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "ParseWitnessTransactionID",
+      "kind": "function",
+      "declaration": "func ParseWitnessTransactionID(text string) (WitnessTransactionID, error)",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "ParseBlockHash",
+      "kind": "function",
+      "declaration": "func ParseBlockHash(text string) (BlockHash, error)",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "TransactionID.String",
+      "kind": "function",
+      "declaration": "func (h TransactionID) String() string",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "TransactionID.WireBytes",
+      "kind": "function",
+      "declaration": "func (h TransactionID) WireBytes() []byte",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "TransactionID.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (h TransactionID) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "*TransactionID.UnmarshalJSON",
+      "kind": "function",
+      "declaration": "func (h *TransactionID) UnmarshalJSON(raw []byte) error",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "WitnessTransactionID.String",
+      "kind": "function",
+      "declaration": "func (h WitnessTransactionID) String() string",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "WitnessTransactionID.WireBytes",
+      "kind": "function",
+      "declaration": "func (h WitnessTransactionID) WireBytes() []byte",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "WitnessTransactionID.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (h WitnessTransactionID) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "*WitnessTransactionID.UnmarshalJSON",
+      "kind": "function",
+      "declaration": "func (h *WitnessTransactionID) UnmarshalJSON(raw []byte) error",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "BlockHash.String",
+      "kind": "function",
+      "declaration": "func (h BlockHash) String() string",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "BlockHash.WireBytes",
+      "kind": "function",
+      "declaration": "func (h BlockHash) WireBytes() []byte",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "BlockHash.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (h BlockHash) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "*BlockHash.UnmarshalJSON",
+      "kind": "function",
+      "declaration": "func (h *BlockHash) UnmarshalJSON(raw []byte) error",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "Outpoint",
+      "kind": "type",
+      "declaration": "Outpoint struct {\n\tTransaction TransactionID\n\tIndex       uint32\n}",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": "Outpoint identifies one exact output. Output ordering is never merged by address.\n"
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "Outpoint.String",
+      "kind": "function",
+      "declaration": "func (o Outpoint) String() string",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "ParseOutpoint",
+      "kind": "function",
+      "declaration": "func ParseOutpoint(text string) (Outpoint, error)",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "BlockHeight",
+      "kind": "type",
+      "declaration": "BlockHeight struct{ height int64 }",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": "BlockHeight is a validated nonnegative signed64 height. Its zero value is zero.\n"
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "NewBlockHeight",
+      "kind": "function",
+      "declaration": "func NewBlockHeight(n int64) (BlockHeight, error)",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "BlockHeight.Int64",
+      "kind": "function",
+      "declaration": "func (h BlockHeight) Int64() int64",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "BlockHeight.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (h BlockHeight) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "Confirmations",
+      "kind": "type",
+      "declaration": "Confirmations int64",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": "Confirmations permits Core's negative conflicted observations; zero is unconfirmed.\n"
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "Confirmations.Confirmed",
+      "kind": "function",
+      "declaration": "func (c Confirmations) Confirmed() bool",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "Confirmations.Conflicted",
+      "kind": "function",
+      "declaration": "func (c Confirmations) Conflicted() bool",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "Confirmations.WalletEligible",
+      "kind": "function",
+      "declaration": "// WalletEligible preserves normal Core wallet selection policy (101 confirmations\n// for coinbase) separately from 100-confirmation candidate consensus eligibility.\nfunc (c Confirmations) WalletEligible(coinbase bool) bool",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": "WalletEligible preserves normal Core wallet selection policy (101 confirmations\nfor coinbase) separately from 100-confirmation candidate consensus eligibility.\n"
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "Confirmations.CandidateEligible",
+      "kind": "function",
+      "declaration": "func (c Confirmations) CandidateEligible(coinbase bool) bool",
+      "source": "sdk/go/identifiers/identifiers.go",
+      "source_sha256": "dc6a387be19d14027f53c77d8c33e90770a1c79d40742d2f705b1f98b8b78f3a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/mining",
+      "name": "Client",
+      "kind": "type",
+      "declaration": "Client struct{ chain *blockchain.Client }",
+      "source": "sdk/go/mining/mining.go",
+      "source_sha256": "eef76ac98820733c619cd403daffb6f724bb49b6c96e16a615271ada1df0091b",
+      "documentation": "Client borrows a root RPC scope and starts no workers. Zero is invalid.\n"
+    },
+    {
+      "package": "sdk/go/mining",
+      "name": "New",
+      "kind": "function",
+      "declaration": "// New performs no network operation or mining and retains no wallet authority.\nfunc New(client *rpc.Client) (*Client, error)",
+      "source": "sdk/go/mining/mining.go",
+      "source_sha256": "eef76ac98820733c619cd403daffb6f724bb49b6c96e16a615271ada1df0091b",
+      "documentation": "New performs no network operation or mining and retains no wallet authority.\n"
+    },
+    {
+      "package": "sdk/go/mining",
+      "name": "*Client.Info",
+      "kind": "function",
+      "declaration": "func (c *Client) Info(ctx context.Context) (map[string]any, error)",
+      "source": "sdk/go/mining/mining.go",
+      "source_sha256": "eef76ac98820733c619cd403daffb6f724bb49b6c96e16a615271ada1df0091b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/mining",
+      "name": "*Client.Capacity",
+      "kind": "function",
+      "declaration": "func (c *Client) Capacity(height int64) (int64, error)",
+      "source": "sdk/go/mining/mining.go",
+      "source_sha256": "eef76ac98820733c619cd403daffb6f724bb49b6c96e16a615271ada1df0091b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/mining",
+      "name": "*Client.Emission",
+      "kind": "function",
+      "declaration": "func (c *Client) Emission(ctx context.Context) (blockchain.EmissionInfo, error)",
+      "source": "sdk/go/mining/mining.go",
+      "source_sha256": "eef76ac98820733c619cd403daffb6f724bb49b6c96e16a615271ada1df0091b",
+      "documentation": ""
+    },
+    {
       "package": "sdk/go/network",
       "name": "Name",
       "kind": "type",
@@ -2800,6 +3817,186 @@
       "source": "sdk/go/network/network.go",
       "source_sha256": "4c9ed8d1a9123fe4db6c3aa4836f44d10a6ff4eaef2b70c32e5192169c1634e2",
       "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "MaximumBytes",
+      "kind": "const",
+      "declaration": "MaximumBytes = 8 \u003c\u003c 20",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "MaximumEntries",
+      "kind": "const",
+      "declaration": "MaximumEntries = 4096",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Entry",
+      "kind": "type",
+      "declaration": "Entry struct{ Key, Value []byte }",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": "Entry is caller-owned. Constructors copy every key and value.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container",
+      "kind": "type",
+      "declaration": "Container struct {\n\tglobals         []Entry\n\tinputs, outputs [][]Entry\n\tunsigned        wire.Transaction\n\tvalid           bool\n}",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": "Container owns immutable maps and an independently decoded unsigned transaction.\nIts zero value is invalid. Unknown proprietary fields are preserved exactly.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.Valid",
+      "kind": "function",
+      "declaration": "func (c Container) Valid() bool",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.Global",
+      "kind": "function",
+      "declaration": "func (c Container) Global() []Entry",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.Inputs",
+      "kind": "function",
+      "declaration": "func (c Container) Inputs() [][]Entry",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.Outputs",
+      "kind": "function",
+      "declaration": "func (c Container) Outputs() [][]Entry",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.Unsigned",
+      "kind": "function",
+      "declaration": "func (c Container) Unsigned() wire.Transaction",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.String",
+      "kind": "function",
+      "declaration": "func (c Container) String() string",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.GoString",
+      "kind": "function",
+      "declaration": "func (c Container) GoString() string",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "DecodeEncoding",
+      "kind": "function",
+      "declaration": "// DecodeEncoding validates bounded canonical Base64 and PSBT magic. Core may use\n// this envelope with a zero-input draft; full Parse additionally requires a real\n// unsigned transaction with at least one ordinary input.\nfunc DecodeEncoding(text string) ([]byte, error)",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": "DecodeEncoding validates bounded canonical Base64 and PSBT magic. Core may use\nthis envelope with a zero-input draft; full Parse additionally requires a real\nunsigned transaction with at least one ordinary input.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Field",
+      "kind": "function",
+      "declaration": "// Field separates a minimally encoded field type from its key data.\nfunc Field(key []byte) (uint64, []byte, error)",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": "Field separates a minimally encoded field type from its key data.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Parse",
+      "kind": "function",
+      "declaration": "func Parse(text string) (Container, error)",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "ParseBytes",
+      "kind": "function",
+      "declaration": "func ParseBytes(raw []byte) (Container, error)",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.Bytes",
+      "kind": "function",
+      "declaration": "func (c Container) Bytes() ([]byte, error)",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.Encoded",
+      "kind": "function",
+      "declaration": "func (c Container) Encoded() (string, error)",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "New",
+      "kind": "function",
+      "declaration": "// New validates through the same parser; no unchecked maps enter a Container.\nfunc New(globals []Entry, inputs, outputs [][]Entry) (Container, error)",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": "New validates through the same parser; no unchecked maps enter a Container.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.Merge",
+      "kind": "function",
+      "declaration": "// Merge preserves unknown fields and rejects conflicting evidence. The unsigned\n// transaction must be byte-identical; merging never signs or changes recipients.\nfunc (c Container) Merge(other Container) (Container, error)",
+      "source": "sdk/go/psbt/container.go",
+      "source_sha256": "a87ce8919e1f6be09d115485f39bc4df90ac27095d5cf3857e1d1462da925707",
+      "documentation": "Merge preserves unknown fields and rejects conflicting evidence. The unsigned\ntransaction must be byte-identical; merging never signs or changes recipients.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.PreviousOutputs",
+      "kind": "function",
+      "declaration": "// PreviousOutputs validates every supplied full previous transaction and witness\n// UTXO. requireFull is mandatory for independent offline signing; a witness UTXO\n// alone is permitted only when another authority independently verifies it.\nfunc (c Container) PreviousOutputs(requireFull bool) ([]wire.SpentOutput, error)",
+      "source": "sdk/go/psbt/previous.go",
+      "source_sha256": "372b56df9343f31467f974fdbf875b8f239baa9213bc3e7277631a63f6d95146",
+      "documentation": "PreviousOutputs validates every supplied full previous transaction and witness\nUTXO. requireFull is mandatory for independent offline signing; a witness UTXO\nalone is permitted only when another authority independently verifies it.\n"
     },
     {
       "package": "sdk/go/rpc",
@@ -3122,7 +4319,7 @@
       "kind": "type",
       "declaration": "Codec struct {\n\tRequestLimit, ResponseLimit          int64\n\tDepthLimit, NumericLimit, BatchLimit int\n\tAllowLargeResponses                  bool\n}",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": "Codec's zero value selects approved ordinary limits. Larger responses require\nexplicit AllowLargeResponses and a positive configured maximum, not a new\nlifetime or block-capacity ceiling. Limits apply before allocating JSON trees.\n"
     },
     {
@@ -3131,7 +4328,7 @@
       "kind": "function",
       "declaration": "// Decode preserves every exact number as json.Number, rejects duplicate keys,\n// invalid UTF-8/UTF-16, trailing JSON, nonfinite values and excessive nesting.\nfunc (c Codec) Decode(raw []byte) (any, error)",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": "Decode preserves every exact number as json.Number, rejects duplicate keys,\ninvalid UTF-8/UTF-16, trailing JSON, nonfinite values and excessive nesting.\n"
     },
     {
@@ -3140,7 +4337,7 @@
       "kind": "function",
       "declaration": "// Encode accepts exact integer values, json.Number, Amount/SignedAmount, strings,\n// booleans, nil, slices/arrays and string-keyed maps. Floating point, arbitrary\n// marshalers and structs are rejected. Amounts become exact MCA number tokens.\nfunc (c Codec) Encode(value any) ([]byte, error)",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": "Encode accepts exact integer values, json.Number, Amount/SignedAmount, strings,\nbooleans, nil, slices/arrays and string-keyed maps. Floating point, arbitrary\nmarshalers and structs are rejected. Amounts become exact MCA number tokens.\n"
     },
     {
@@ -3149,7 +4346,7 @@
       "kind": "type",
       "declaration": "Request struct {\n\tMethod     string\n\tParameters any\n}",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": "Request is a public request description. It has no financial authorization.\nParameters are encoded after bounded admission. Callers must not mutate supplied\nparameters until the call returns. Diagnostics omit parameters.\n"
     },
     {
@@ -3158,7 +4355,7 @@
       "kind": "function",
       "declaration": "func (r Request) String() string",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": ""
     },
     {
@@ -3167,7 +4364,7 @@
       "kind": "function",
       "declaration": "func (r Request) GoString() string",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": ""
     },
     {
@@ -3176,7 +4373,7 @@
       "kind": "function",
       "declaration": "func (r Request) MarshalJSON() ([]byte, error)",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": ""
     },
     {
@@ -3185,7 +4382,7 @@
       "kind": "type",
       "declaration": "Response struct {\n\tvalid            bool\n\tid               string\n\tresult           any\n\trpcError         *sdk.Error\n\tadditional       map[string]any\n\terrorDataPresent bool\n}",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": "Response retains exact successful results and explicit safe error metadata.\nResult and AdditionalFields return independent copies of parsed JSON values.\n"
     },
     {
@@ -3194,7 +4391,7 @@
       "kind": "function",
       "declaration": "func (r Response) ID() string",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": ""
     },
     {
@@ -3203,7 +4400,7 @@
       "kind": "function",
       "declaration": "func (r Response) Successful() bool",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": ""
     },
     {
@@ -3212,7 +4409,7 @@
       "kind": "function",
       "declaration": "func (r Response) Error() error",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": ""
     },
     {
@@ -3221,7 +4418,7 @@
       "kind": "function",
       "declaration": "func (r Response) Result() any",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": ""
     },
     {
@@ -3230,7 +4427,7 @@
       "kind": "function",
       "declaration": "func (r Response) AdditionalFields() map[string]any",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": ""
     },
     {
@@ -3239,7 +4436,7 @@
       "kind": "function",
       "declaration": "func (r Response) ErrorDataPresent() bool",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": ""
     },
     {
@@ -3248,7 +4445,7 @@
       "kind": "function",
       "declaration": "func (r Response) ErrorData() any",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": ""
     },
     {
@@ -3257,7 +4454,7 @@
       "kind": "function",
       "declaration": "func (r Response) String() string",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": ""
     },
     {
@@ -3266,7 +4463,7 @@
       "kind": "function",
       "declaration": "func (r Response) GoString() string",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": ""
     },
     {
@@ -3275,7 +4472,7 @@
       "kind": "function",
       "declaration": "// DecodeResponse validates an ordinary envelope and distinguishes null from absent.\nfunc (c Codec) DecodeResponse(raw []byte, id string) (Response, error)",
       "source": "sdk/go/rpc/codec.go",
-      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "source_sha256": "06adad06aa28d3718789ce0f7b7e41366f187bb00637f45ec6ab3e91210fabed",
       "documentation": "DecodeResponse validates an ordinary envelope and distinguishes null from absent.\n"
     },
     {
@@ -3604,6 +4801,78 @@
     },
     {
       "package": "sdk/go/rpc",
+      "name": "*Client.ExecuteControlled",
+      "kind": "function",
+      "declaration": "// ExecuteControlled is a sealed SDK-controller boundary. Applications cannot\n// construct its internal authority type. A zero value cannot authorize anything;\n// arbitrary method strings are never accepted here. Typed controllers enforce\n// spending policy, readiness and permanent journals before constructing authority.\nfunc (c *Client) ExecuteControlled(ctx context.Context, operation rpcauthority.Operation) (Response, error)",
+      "source": "sdk/go/rpc/controlled.go",
+      "source_sha256": "4019a46bea68db57991597f214d2f3bc70f051635b611adf6b0864b94b3fd471",
+      "documentation": "ExecuteControlled is a sealed SDK-controller boundary. Applications cannot\nconstruct its internal authority type. A zero value cannot authorize anything;\narbitrary method strings are never accepted here. Typed controllers enforce\nspending policy, readiness and permanent journals before constructing authority.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ExactNumber",
+      "kind": "type",
+      "declaration": "ExactNumber struct{ token string }",
+      "source": "sdk/go/rpc/exact.go",
+      "source_sha256": "797715faeddb216ed105eb22b2a498fa40047404a5dc01b1e6ea7c15643424cf",
+      "documentation": "ExactNumber preserves bounded nonmonetary RPC decimals without binary floats.\nIts zero value is zero. Rat returns a copy; callers cannot mutate this value.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "NewExactNumber",
+      "kind": "function",
+      "declaration": "func NewExactNumber(token string) (ExactNumber, error)",
+      "source": "sdk/go/rpc/exact.go",
+      "source_sha256": "797715faeddb216ed105eb22b2a498fa40047404a5dc01b1e6ea7c15643424cf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ExactNumber.String",
+      "kind": "function",
+      "declaration": "func (n ExactNumber) String() string",
+      "source": "sdk/go/rpc/exact.go",
+      "source_sha256": "797715faeddb216ed105eb22b2a498fa40047404a5dc01b1e6ea7c15643424cf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ExactNumber.Rat",
+      "kind": "function",
+      "declaration": "func (n ExactNumber) Rat() *big.Rat",
+      "source": "sdk/go/rpc/exact.go",
+      "source_sha256": "797715faeddb216ed105eb22b2a498fa40047404a5dc01b1e6ea7c15643424cf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ExactNumber.Sign",
+      "kind": "function",
+      "declaration": "func (n ExactNumber) Sign() int",
+      "source": "sdk/go/rpc/exact.go",
+      "source_sha256": "797715faeddb216ed105eb22b2a498fa40047404a5dc01b1e6ea7c15643424cf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ExactNumber.Compare",
+      "kind": "function",
+      "declaration": "func (n ExactNumber) Compare(other ExactNumber) int",
+      "source": "sdk/go/rpc/exact.go",
+      "source_sha256": "797715faeddb216ed105eb22b2a498fa40047404a5dc01b1e6ea7c15643424cf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ExactNumber.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (n ExactNumber) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/rpc/exact.go",
+      "source_sha256": "797715faeddb216ed105eb22b2a498fa40047404a5dc01b1e6ea7c15643424cf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
       "name": "Method",
       "kind": "type",
       "declaration": "Method struct {\n\tName, Category, WalletScope, ExecutionClass, Source string\n\tSourceLine                                          int\n\tTypedResult                                         bool\n}",
@@ -3648,13 +4917,967 @@
       "documentation": ""
     },
     {
+      "package": "sdk/go/rpc",
+      "name": "Field",
+      "kind": "type",
+      "declaration": "Field[T any] struct {\n\tPresent, Null bool\n\tValue         T\n}",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": "Field preserves absence and null independently from a value's zero value.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Object",
+      "kind": "function",
+      "declaration": "func Object(value any) (map[string]any, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "FieldValue",
+      "kind": "function",
+      "declaration": "func FieldValue(value any, name string) (any, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "StringField",
+      "kind": "function",
+      "declaration": "func StringField(value any, name string) (string, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "IntegerField",
+      "kind": "function",
+      "declaration": "func IntegerField(value any, name string) (int64, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "UnsignedField",
+      "kind": "function",
+      "declaration": "func UnsignedField(value any, name string) (uint64, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "BooleanField",
+      "kind": "function",
+      "declaration": "func BooleanField(value any, name string) (bool, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ArrayField",
+      "kind": "function",
+      "declaration": "func ArrayField(value any, name string) ([]any, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "HashIdentifier",
+      "kind": "function",
+      "declaration": "// HashIdentifier explicitly normalizes RPC hexadecimal input to canonical display\n// order. Strict identifier constructors remain separate at public interchange boundaries.\nfunc HashIdentifier(value any) (id.Hash256, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": "HashIdentifier explicitly normalizes RPC hexadecimal input to canonical display\norder. Strict identifier constructors remain separate at public interchange boundaries.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "HexBytes",
+      "kind": "function",
+      "declaration": "func HexBytes(value any, maximum int64) ([]byte, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ChainInfo",
+      "kind": "type",
+      "declaration": "ChainInfo struct {\n\tChain                        string\n\tBlocks, Headers              int64\n\tBestBlockHash                id.BlockHash\n\tInitialBlockDownload, Pruned bool\n\tadditional                   map[string]any\n}",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": "ChainInfo is a caller-owned observation, not wallet financial authorization.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ChainInfo.AdditionalFields",
+      "kind": "function",
+      "declaration": "func (c ChainInfo) AdditionalFields() map[string]any",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ParseChainInfo",
+      "kind": "function",
+      "declaration": "func ParseChainInfo(value any) (ChainInfo, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "NetworkInfo",
+      "kind": "type",
+      "declaration": "NetworkInfo struct {\n\tVersion         int64\n\tSubversion      string\n\tProtocolVersion int64\n\tNetworkActive   bool\n\tConnections     int64\n\tadditional      map[string]any\n}",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "NetworkInfo.AdditionalFields",
+      "kind": "function",
+      "declaration": "func (n NetworkInfo) AdditionalFields() map[string]any",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ParseNetworkInfo",
+      "kind": "function",
+      "declaration": "func ParseNetworkInfo(value any) (NetworkInfo, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "BlockHeader",
+      "kind": "type",
+      "declaration": "BlockHeader struct {\n\tHash           id.BlockHash\n\tConfirmations  id.Confirmations\n\tHeight         int64\n\tPrevious, Next *id.BlockHash\n\tadditional     map[string]any\n}",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "BlockHeader.AdditionalFields",
+      "kind": "function",
+      "declaration": "func (h BlockHeader) AdditionalFields() map[string]any",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ParseBlockHeader",
+      "kind": "function",
+      "declaration": "func ParseBlockHeader(value any) (BlockHeader, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "UTXOInfo",
+      "kind": "type",
+      "declaration": "UTXOInfo struct {\n\tBestBlock     id.BlockHash\n\tConfirmations int64\n\tAmount        amounts.Amount\n\tCoinbase      bool\n\tscript        map[string]any\n\tadditional    map[string]any\n}",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "UTXOInfo.ScriptPubKey",
+      "kind": "function",
+      "declaration": "func (u UTXOInfo) ScriptPubKey() map[string]any",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "UTXOInfo.AdditionalFields",
+      "kind": "function",
+      "declaration": "func (u UTXOInfo) AdditionalFields() map[string]any",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ParseUTXOInfo",
+      "kind": "function",
+      "declaration": "func ParseUTXOInfo(value any) (*UTXOInfo, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "WalletInfo",
+      "kind": "type",
+      "declaration": "WalletInfo struct {\n\tWalletName    string\n\tWalletVersion int64\n\tscanning      Field[any]\n\tadditional    map[string]any\n}",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "WalletInfo.Scanning",
+      "kind": "function",
+      "declaration": "func (w WalletInfo) Scanning() Field[any]",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "WalletInfo.AdditionalFields",
+      "kind": "function",
+      "declaration": "func (w WalletInfo) AdditionalFields() map[string]any",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ParseWalletInfo",
+      "kind": "function",
+      "declaration": "func ParseWalletInfo(value any) (WalletInfo, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "WalletTransaction",
+      "kind": "type",
+      "declaration": "WalletTransaction struct {\n\tID            id.TransactionID\n\tAmount        amounts.SignedAmount\n\tFee           *amounts.SignedAmount\n\tConfirmations id.Confirmations\n\tadditional    map[string]any\n}",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "WalletTransaction.AdditionalFields",
+      "kind": "function",
+      "declaration": "func (w WalletTransaction) AdditionalFields() map[string]any",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ParseWalletTransaction",
+      "kind": "function",
+      "declaration": "func ParseWalletTransaction(value any) (WalletTransaction, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "TypedClient",
+      "kind": "type",
+      "declaration": "TypedClient struct{ client *Client }",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": "TypedClient validates accepted method-specific response fields after envelopes.\nIt retains only the RPC scope and never independent private wallet handles.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "NewTyped",
+      "kind": "function",
+      "declaration": "func NewTyped(client *Client) (*TypedClient, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Execute",
+      "kind": "function",
+      "declaration": "// Execute is a typed read-only extension boundary. Application decoders establish\n// no SDK qualification or financial authority; execution still uses the safety gate.\nfunc Execute[T any](ctx context.Context, client *Client, request Request, decode func(any) (T, error)) (T, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": "Execute is a typed read-only extension boundary. Application decoders establish\nno SDK qualification or financial authority; execution still uses the safety gate.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*TypedClient.ChainInfo",
+      "kind": "function",
+      "declaration": "func (t *TypedClient) ChainInfo(ctx context.Context) (ChainInfo, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*TypedClient.NetworkInfo",
+      "kind": "function",
+      "declaration": "func (t *TypedClient) NetworkInfo(ctx context.Context) (NetworkInfo, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*TypedClient.BlockHash",
+      "kind": "function",
+      "declaration": "func (t *TypedClient) BlockHash(ctx context.Context, height int64) (id.BlockHash, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*TypedClient.BlockHeader",
+      "kind": "function",
+      "declaration": "func (t *TypedClient) BlockHeader(ctx context.Context, hash id.BlockHash) (BlockHeader, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*TypedClient.TxOut",
+      "kind": "function",
+      "declaration": "func (t *TypedClient) TxOut(ctx context.Context, outpoint id.Outpoint, includeMempool bool) (*UTXOInfo, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*TypedClient.WalletInfo",
+      "kind": "function",
+      "declaration": "func (t *TypedClient) WalletInfo(ctx context.Context) (WalletInfo, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*TypedClient.WalletTransaction",
+      "kind": "function",
+      "declaration": "func (t *TypedClient) WalletTransaction(ctx context.Context, txid id.TransactionID) (WalletTransaction, error)",
+      "source": "sdk/go/rpc/models.go",
+      "source_sha256": "e9358b7c14898f18632a179951aa202be4fb48f957515152902895da450eb70c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Client",
+      "kind": "type",
+      "declaration": "Client struct {\n\trpc     *rpc.Client\n\tjournal *Journal\n\ttyped   *rpc.TypedClient\n}",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": "Client composes explicitly authorized Core workflows and a concrete permanent\njournal. It borrows both resources and performs no financial action on creation.\nWire-only users can import transactions/wire without SQLite or native crypto.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "New",
+      "kind": "function",
+      "declaration": "func New(client *rpc.Client, journal *Journal) (*Client, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.Decode",
+      "kind": "function",
+      "declaration": "func (c *Client) Decode(ctx context.Context, raw []byte) (Transaction, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.Construct",
+      "kind": "function",
+      "declaration": "func (c *Client) Construct(ctx context.Context, inputs []Input, outputs []Recipient, locktime uint32, replaceable bool) (Transaction, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.ConstructOrdered",
+      "kind": "function",
+      "declaration": "func (c *Client) ConstructOrdered(ctx context.Context, inputs []Input, outputs []Recipient, locktime uint32) (Transaction, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.RawTransaction",
+      "kind": "function",
+      "declaration": "func (c *Client) RawTransaction(ctx context.Context, txid TransactionID, block *BlockHash) (Transaction, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.WalletTransaction",
+      "kind": "function",
+      "declaration": "func (c *Client) WalletTransaction(ctx context.Context, txid TransactionID) (rpc.WalletTransaction, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Status",
+      "kind": "type",
+      "declaration": "Status struct {\n\tID            TransactionID\n\tState         State\n\tConfirmations *Confirmations\n\tBlock         *BlockHash\n\tObservedTip   BlockHash\n\tSource        string\n}",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.Status",
+      "kind": "function",
+      "declaration": "func (c *Client) Status(ctx context.Context, txid TransactionID, required uint32) (Status, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.EstimateRate",
+      "kind": "function",
+      "declaration": "func (c *Client) EstimateRate(ctx context.Context, target uint32) (*amounts.FeeRate, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.SpentOutputs",
+      "kind": "function",
+      "declaration": "func (c *Client) SpentOutputs(ctx context.Context, tx Transaction) ([]SpentOutput, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "FinancialOptions",
+      "kind": "type",
+      "declaration": "FinancialOptions struct {\n\tAuthorize   bool\n\tOperationID string\n\tLimits      amounts.FeeLimits\n}",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": "FinancialOptions requires explicit authority, immutable limits and a permanent\noperation ID. Its zero value cannot sign, fund, process or submit anything.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "FundingOptions",
+      "kind": "type",
+      "declaration": "FundingOptions struct {\n\tFinancialOptions\n\tChange         addresses.Address\n\tRate           amounts.FeeRate\n\tChangePosition *uint32\n\tAddInputs      bool\n\tSpendingMode   string\n}",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "FundedTransaction",
+      "kind": "type",
+      "declaration": "FundedTransaction struct {\n\tTransaction    Transaction\n\tFee            amounts.Amount\n\tChangePosition int64\n}",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "SigningResult",
+      "kind": "type",
+      "declaration": "SigningResult struct {\n\tTransaction Transaction\n\tComplete    bool\n}",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.Fund",
+      "kind": "function",
+      "declaration": "func (c *Client) Fund(ctx context.Context, raw []byte, o FundingOptions) (FundedTransaction, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.Sign",
+      "kind": "function",
+      "declaration": "func (c *Client) Sign(ctx context.Context, raw []byte, o FinancialOptions) (SigningResult, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.TestAcceptance",
+      "kind": "function",
+      "declaration": "func (c *Client) TestAcceptance(ctx context.Context, raw []byte, limits amounts.FeeLimits) (map[string]any, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.Broadcast",
+      "kind": "function",
+      "declaration": "func (c *Client) Broadcast(ctx context.Context, raw []byte, o FinancialOptions) (TransactionID, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.Reconcile",
+      "kind": "function",
+      "declaration": "func (c *Client) Reconcile(ctx context.Context, operationID string) (State, error)",
+      "source": "sdk/go/transactions/client.go",
+      "source_sha256": "b8fc44f25e2168a5f7415c74db76c86ec640d38fe3efdb35606b61b7ba6b4e9a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "PSBTResult",
+      "kind": "type",
+      "declaration": "PSBTResult struct {\n\tencoded        string\n\tComplete       *bool\n\tTransaction    *Transaction\n\tFee            *amounts.Amount\n\tChangePosition *int64\n}",
+      "source": "sdk/go/transactions/core_psbt.go",
+      "source_sha256": "ab274c55a17de90d928377fd48438354cf87fb98c58108dfc49a5c8faf51bb55",
+      "documentation": "PSBTResult retains its exact portable encoding privately. Encoded is an explicit\nsensitive-data export. Zero is invalid and grants no signing authority.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "PSBTResult.Encoded",
+      "kind": "function",
+      "declaration": "func (p PSBTResult) Encoded() string",
+      "source": "sdk/go/transactions/core_psbt.go",
+      "source_sha256": "ab274c55a17de90d928377fd48438354cf87fb98c58108dfc49a5c8faf51bb55",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "PSBTResult.String",
+      "kind": "function",
+      "declaration": "func (p PSBTResult) String() string",
+      "source": "sdk/go/transactions/core_psbt.go",
+      "source_sha256": "ab274c55a17de90d928377fd48438354cf87fb98c58108dfc49a5c8faf51bb55",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "PSBTResult.GoString",
+      "kind": "function",
+      "declaration": "func (p PSBTResult) GoString() string",
+      "source": "sdk/go/transactions/core_psbt.go",
+      "source_sha256": "ab274c55a17de90d928377fd48438354cf87fb98c58108dfc49a5c8faf51bb55",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "PSBTResult.Valid",
+      "kind": "function",
+      "declaration": "func (p PSBTResult) Valid() bool",
+      "source": "sdk/go/transactions/core_psbt.go",
+      "source_sha256": "ab274c55a17de90d928377fd48438354cf87fb98c58108dfc49a5c8faf51bb55",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.PSBTCreate",
+      "kind": "function",
+      "declaration": "func (c *Client) PSBTCreate(ctx context.Context, inputs []Input, outputs []Recipient, locktime uint32) (PSBTResult, error)",
+      "source": "sdk/go/transactions/core_psbt.go",
+      "source_sha256": "ab274c55a17de90d928377fd48438354cf87fb98c58108dfc49a5c8faf51bb55",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.PSBTInspect",
+      "kind": "function",
+      "declaration": "func (c *Client) PSBTInspect(ctx context.Context, text string, analyze bool) (map[string]any, error)",
+      "source": "sdk/go/transactions/core_psbt.go",
+      "source_sha256": "ab274c55a17de90d928377fd48438354cf87fb98c58108dfc49a5c8faf51bb55",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.PSBTConvert",
+      "kind": "function",
+      "declaration": "// PSBTConvert enriches an already funded unsigned transaction without signing.\n// Core conversion and metadata processing never imply offline ownership proof.\nfunc (c *Client) PSBTConvert(ctx context.Context, raw []byte, o FinancialOptions) (PSBTResult, error)",
+      "source": "sdk/go/transactions/core_psbt.go",
+      "source_sha256": "ab274c55a17de90d928377fd48438354cf87fb98c58108dfc49a5c8faf51bb55",
+      "documentation": "PSBTConvert enriches an already funded unsigned transaction without signing.\nCore conversion and metadata processing never imply offline ownership proof.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.PSBTProcess",
+      "kind": "function",
+      "declaration": "func (c *Client) PSBTProcess(ctx context.Context, text string, o FinancialOptions) (PSBTResult, error)",
+      "source": "sdk/go/transactions/core_psbt.go",
+      "source_sha256": "ab274c55a17de90d928377fd48438354cf87fb98c58108dfc49a5c8faf51bb55",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.PSBTFund",
+      "kind": "function",
+      "declaration": "func (c *Client) PSBTFund(ctx context.Context, inputs []Input, outputs []Recipient, locktime uint32, o FundingOptions) (PSBTResult, error)",
+      "source": "sdk/go/transactions/core_psbt.go",
+      "source_sha256": "ab274c55a17de90d928377fd48438354cf87fb98c58108dfc49a5c8faf51bb55",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Client.PSBTFinalize",
+      "kind": "function",
+      "declaration": "// PSBTFinalize extracts bytes only. It performs no submission; applications must\n// apply their independent authorization, fee and current-chain gates afterwards.\nfunc (c *Client) PSBTFinalize(ctx context.Context, text string) (PSBTResult, error)",
+      "source": "sdk/go/transactions/core_psbt.go",
+      "source_sha256": "ab274c55a17de90d928377fd48438354cf87fb98c58108dfc49a5c8faf51bb55",
+      "documentation": "PSBTFinalize extracts bytes only. It performs no submission; applications must\napply their independent authorization, fee and current-chain gates afterwards.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "CoreWallet",
+      "kind": "type",
+      "declaration": "CoreWallet struct {\n\toperations *Client\n\townsScope  bool\n}",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": "CoreWallet borrows an explicitly selected Core RPC scope and permanent journal.\nIt holds no independent private key, creates no worker, and does nothing on import.\nIts zero value is invalid. Close the RPC owner and journal explicitly.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewCoreWallet",
+      "kind": "function",
+      "declaration": "func NewCoreWallet(client *rpc.Client, journal *Journal) (*CoreWallet, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "WalletOperation",
+      "kind": "type",
+      "declaration": "WalletOperation struct {\n\tAuthorize   bool\n\tOperationID string\n}",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": "WalletOperation's zero value cannot mutate a wallet or issue an address.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.ForWallet",
+      "kind": "function",
+      "declaration": "// ForWallet returns a borrowed shared-transport scope. The returned child RPC\n// lifetime is bounded by its root owner; it creates no new background resource.\nfunc (w *CoreWallet) ForWallet(name string) (*CoreWallet, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": "ForWallet returns a borrowed shared-transport scope. The returned child RPC\nlifetime is bounded by its root owner; it creates no new background resource.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Close",
+      "kind": "function",
+      "declaration": "// Close releases an owned child scope; borrowed root resources remain the explicit\n// application owner's responsibility. Closing during dispatch preserves ambiguity.\nfunc (w *CoreWallet) Close() error",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": "Close releases an owned child scope; borrowed root resources remain the explicit\napplication owner's responsibility. Closing during dispatch preserves ambiguity.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "WalletInventory",
+      "kind": "type",
+      "declaration": "WalletInventory struct {\n\tLoaded    []string\n\tDirectory []any\n}",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Inventory",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Inventory(ctx context.Context) (WalletInventory, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Create",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Create(ctx context.Context, name, passphrase string, o WalletOperation) (any, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Load",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Load(ctx context.Context, name string, o WalletOperation) (any, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Unload",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Unload(ctx context.Context, o WalletOperation) (any, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Info",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Info(ctx context.Context) (rpc.WalletInfo, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Readiness",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Readiness(ctx context.Context, mercaweave bool) (WalletReadiness, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Capabilities",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Capabilities(ctx context.Context) (map[string]any, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "WalletBalances",
+      "kind": "type",
+      "declaration": "WalletBalances struct {\n\tAvailable                                        bool\n\tConfirmed, Trusted, UnconfirmedPending, Immature *amounts.Amount\n\tObservedTip                                      *BlockHash\n\tReason                                           string\n}",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Balances",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Balances(ctx context.Context) (WalletBalances, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "ReceiveOptions",
+      "kind": "type",
+      "declaration": "ReceiveOptions struct {\n\tWalletOperation\n\tLabel      string\n\tMercaWeave bool\n\tAccount    uint32\n\tPurpose    string\n}",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Receive",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Receive(ctx context.Context, o ReceiveOptions) (addresses.Address, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.AddressInfo",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) AddressInfo(ctx context.Context, a addresses.Address) (map[string]any, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "WalletHistoryEntry",
+      "kind": "type",
+      "declaration": "WalletHistoryEntry struct {\n\tID            TransactionID\n\tAmount        amounts.SignedAmount\n\tConfirmations Confirmations\n\tCategory      string\n\tadditional    map[string]any\n}",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "WalletHistoryEntry.AdditionalFields",
+      "kind": "function",
+      "declaration": "func (e WalletHistoryEntry) AdditionalFields() map[string]any",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.History",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) History(ctx context.Context, count, skip int) ([]WalletHistoryEntry, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Lock",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Lock(ctx context.Context, o WalletOperation) (any, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Unlock",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Unlock(ctx context.Context, passphrase string, seconds uint32, o WalletOperation) (any, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Backup",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Backup(ctx context.Context, nodePath string, o WalletOperation) (any, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Restore",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Restore(ctx context.Context, name, nodePath string, issuedRangesReconciled bool, o WalletOperation) (any, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.Rescan",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) Rescan(ctx context.Context, start uint32, stop *uint32, readinessTimeout time.Duration, o WalletOperation) (map[string]any, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.ScanProgress",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) ScanProgress(ctx context.Context) (rpc.Field[any], error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.AbortRescan",
+      "kind": "function",
+      "declaration": "func (w *CoreWallet) AbortRescan(ctx context.Context, o WalletOperation) (any, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*CoreWallet.ReceiveReceipt",
+      "kind": "function",
+      "declaration": "// ReceiveReceipt recovers only the original durable issuance result. A current\n// Core ownership/script observation is required before resolving an uncertain\n// issuance; this never asks Core to issue another address.\nfunc (w *CoreWallet) ReceiveReceipt(ctx context.Context, id string) (addresses.Address, error)",
+      "source": "sdk/go/transactions/core_wallet.go",
+      "source_sha256": "1a808140a100f0c813edf34770f5ac85bf6277a7ef468d584575b04c34e29dc9",
+      "documentation": "ReceiveReceipt recovers only the original durable issuance result. A current\nCore ownership/script observation is required before resolving an uncertain\nissuance; this never asks Core to issue another address.\n"
+    },
+    {
       "package": "sdk/go/transactions",
       "name": "Hash256",
       "kind": "type",
-      "declaration": "Hash256 [32]byte",
+      "declaration": "Hash256 = identifiers.Hash256",
       "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": "Hash256 holds display-order bytes by value. Its zero value is the all-zero hash.\n"
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
+      "documentation": "Identifier aliases preserve the transaction API while allowing RPC models and\nblockchain queries to share types without a transport/transaction import cycle.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "TransactionID",
+      "kind": "type",
+      "declaration": "TransactionID = identifiers.TransactionID",
+      "source": "sdk/go/transactions/identifiers.go",
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "WitnessTransactionID",
+      "kind": "type",
+      "declaration": "WitnessTransactionID = identifiers.WitnessTransactionID",
+      "source": "sdk/go/transactions/identifiers.go",
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "BlockHash",
+      "kind": "type",
+      "declaration": "BlockHash = identifiers.BlockHash",
+      "source": "sdk/go/transactions/identifiers.go",
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Outpoint",
+      "kind": "type",
+      "declaration": "Outpoint = identifiers.Outpoint",
+      "source": "sdk/go/transactions/identifiers.go",
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "BlockHeight",
+      "kind": "type",
+      "declaration": "BlockHeight = identifiers.BlockHeight",
+      "source": "sdk/go/transactions/identifiers.go",
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Confirmations",
+      "kind": "type",
+      "declaration": "Confirmations = identifiers.Confirmations",
+      "source": "sdk/go/transactions/identifiers.go",
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
+      "documentation": ""
     },
     {
       "package": "sdk/go/transactions",
@@ -3662,70 +5885,7 @@
       "kind": "function",
       "declaration": "func ParseHash256(text string) (Hash256, error)",
       "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "Hash256.String",
-      "kind": "function",
-      "declaration": "func (h Hash256) String() string",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "Hash256.WireBytes",
-      "kind": "function",
-      "declaration": "func (h Hash256) WireBytes() []byte",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "Hash256.MarshalJSON",
-      "kind": "function",
-      "declaration": "func (h Hash256) MarshalJSON() ([]byte, error)",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "*Hash256.UnmarshalJSON",
-      "kind": "function",
-      "declaration": "func (h *Hash256) UnmarshalJSON(raw []byte) error",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "TransactionID",
-      "kind": "type",
-      "declaration": "TransactionID Hash256",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "WitnessTransactionID",
-      "kind": "type",
-      "declaration": "WitnessTransactionID Hash256",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "BlockHash",
-      "kind": "type",
-      "declaration": "BlockHash Hash256",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
       "documentation": ""
     },
     {
@@ -3734,7 +5894,7 @@
       "kind": "function",
       "declaration": "func ParseTransactionID(text string) (TransactionID, error)",
       "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
       "documentation": ""
     },
     {
@@ -3743,7 +5903,7 @@
       "kind": "function",
       "declaration": "func ParseWitnessTransactionID(text string) (WitnessTransactionID, error)",
       "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
       "documentation": ""
     },
     {
@@ -3752,133 +5912,7 @@
       "kind": "function",
       "declaration": "func ParseBlockHash(text string) (BlockHash, error)",
       "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "TransactionID.String",
-      "kind": "function",
-      "declaration": "func (h TransactionID) String() string",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "TransactionID.WireBytes",
-      "kind": "function",
-      "declaration": "func (h TransactionID) WireBytes() []byte",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "TransactionID.MarshalJSON",
-      "kind": "function",
-      "declaration": "func (h TransactionID) MarshalJSON() ([]byte, error)",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "*TransactionID.UnmarshalJSON",
-      "kind": "function",
-      "declaration": "func (h *TransactionID) UnmarshalJSON(raw []byte) error",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "WitnessTransactionID.String",
-      "kind": "function",
-      "declaration": "func (h WitnessTransactionID) String() string",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "WitnessTransactionID.WireBytes",
-      "kind": "function",
-      "declaration": "func (h WitnessTransactionID) WireBytes() []byte",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "WitnessTransactionID.MarshalJSON",
-      "kind": "function",
-      "declaration": "func (h WitnessTransactionID) MarshalJSON() ([]byte, error)",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "*WitnessTransactionID.UnmarshalJSON",
-      "kind": "function",
-      "declaration": "func (h *WitnessTransactionID) UnmarshalJSON(raw []byte) error",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "BlockHash.String",
-      "kind": "function",
-      "declaration": "func (h BlockHash) String() string",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "BlockHash.WireBytes",
-      "kind": "function",
-      "declaration": "func (h BlockHash) WireBytes() []byte",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "BlockHash.MarshalJSON",
-      "kind": "function",
-      "declaration": "func (h BlockHash) MarshalJSON() ([]byte, error)",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "*BlockHash.UnmarshalJSON",
-      "kind": "function",
-      "declaration": "func (h *BlockHash) UnmarshalJSON(raw []byte) error",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "Outpoint",
-      "kind": "type",
-      "declaration": "Outpoint struct {\n\tTransaction TransactionID\n\tIndex       uint32\n}",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": "Outpoint identifies one exact output. Output ordering is never merged by address.\n"
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "Outpoint.String",
-      "kind": "function",
-      "declaration": "func (o Outpoint) String() string",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
       "documentation": ""
     },
     {
@@ -3887,89 +5921,1295 @@
       "kind": "function",
       "declaration": "func ParseOutpoint(text string) (Outpoint, error)",
       "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
       "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "BlockHeight",
-      "kind": "type",
-      "declaration": "BlockHeight struct{ height int64 }",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": "BlockHeight is a validated nonnegative signed64 height. Its zero value is zero.\n"
     },
     {
       "package": "sdk/go/transactions",
       "name": "NewBlockHeight",
       "kind": "function",
-      "declaration": "func NewBlockHeight(n int64) (BlockHeight, error)",
+      "declaration": "func NewBlockHeight(height int64) (BlockHeight, error)",
       "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
+      "source_sha256": "fd95f7ee28878498ebd9345cce9881583b4fcd7f9df27c12bd7f604aa71e4e0b",
       "documentation": ""
     },
     {
       "package": "sdk/go/transactions",
-      "name": "BlockHeight.Int64",
-      "kind": "function",
-      "declaration": "func (h BlockHeight) Int64() int64",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "BlockHeight.MarshalJSON",
-      "kind": "function",
-      "declaration": "func (h BlockHeight) MarshalJSON() ([]byte, error)",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/transactions",
-      "name": "Confirmations",
+      "name": "JournalPolicy",
       "kind": "type",
-      "declaration": "Confirmations int64",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": "Confirmations permits Core's negative conflicted observations; zero is unconfirmed.\n"
+      "declaration": "JournalPolicy struct {\n\tWarningUsedPercent, CriticalUsedPercent int\n\tMaximumOperations                       *int64\n\tMaximumDatabaseBytes                    int64\n\tMinimumFreeBytes                        uint64\n\tBusyMilliseconds, CacheKiB              int\n\tTimeout                                 time.Duration\n}",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
+      "documentation": "JournalPolicy specifies local provisioning limits separately from spending\npolicy. There is no default lifetime operation ceiling or eviction policy.\n"
     },
     {
       "package": "sdk/go/transactions",
-      "name": "Confirmations.Confirmed",
+      "name": "Journal",
+      "kind": "type",
+      "declaration": "Journal struct {\n\tdone                 chan struct{}\n\tcloseError           error\n\tmaximumDatabaseBytes int64\n\tminimumFreeBytes     uint64\n\twarning, critical    int\n\tmu                   sync.Mutex\n\tclosing              bool\n\tactive               sync.WaitGroup\n\tdb                   *sqlite.DB\n\tmaximumOperations    *int64\n}",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
+      "documentation": "Journal owns a dedicated private local SQLite schema4 database. It retains\npermanent claims and original submission evidence. Close prevents new leases\nand waits for already accepted financial operations to persist their outcomes.\nZero is closed. SQLite/ACL qualification currently requires Linux and cgo.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewJournal",
       "kind": "function",
-      "declaration": "func (c Confirmations) Confirmed() bool",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
+      "declaration": "func NewJournal(ctx context.Context, path string, policy JournalPolicy) (*Journal, error)",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
       "documentation": ""
     },
     {
       "package": "sdk/go/transactions",
-      "name": "Confirmations.Conflicted",
+      "name": "*Journal.Close",
       "kind": "function",
-      "declaration": "func (c Confirmations) Conflicted() bool",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
+      "declaration": "func (j *Journal) Close() error",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
       "documentation": ""
     },
     {
       "package": "sdk/go/transactions",
-      "name": "Confirmations.WalletEligible",
+      "name": "*Journal.String",
       "kind": "function",
-      "declaration": "// WalletEligible preserves normal Core wallet selection policy (101 confirmations\n// for coinbase) separately from 100-confirmation candidate consensus eligibility.\nfunc (c Confirmations) WalletEligible(coinbase bool) bool",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
-      "documentation": "WalletEligible preserves normal Core wallet selection policy (101 confirmations\nfor coinbase) separately from 100-confirmation candidate consensus eligibility.\n"
+      "declaration": "func (j *Journal) String() string",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
+      "documentation": ""
     },
     {
       "package": "sdk/go/transactions",
-      "name": "Confirmations.CandidateEligible",
+      "name": "*Journal.GoString",
       "kind": "function",
-      "declaration": "func (c Confirmations) CandidateEligible(coinbase bool) bool",
-      "source": "sdk/go/transactions/identifiers.go",
-      "source_sha256": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
+      "declaration": "func (j *Journal) GoString() string",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
       "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "JournalRecord",
+      "kind": "type",
+      "declaration": "JournalRecord struct {\n\tID, Kind, Digest, State string\n\tpayload                 map[string]any\n}",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
+      "documentation": "JournalRecord returns explicit original evidence only through Evidence().\nOrdinary formatting redacts all contents and operation identifiers.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "JournalRecord.Evidence",
+      "kind": "function",
+      "declaration": "func (r JournalRecord) Evidence() map[string]any",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "JournalRecord.String",
+      "kind": "function",
+      "declaration": "func (r JournalRecord) String() string",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "JournalRecord.GoString",
+      "kind": "function",
+      "declaration": "func (r JournalRecord) GoString() string",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Journal.Evidence",
+      "kind": "function",
+      "declaration": "func (j *Journal) Evidence(ctx context.Context, operationID string) (*JournalRecord, error)",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Journal.HasUnresolved",
+      "kind": "function",
+      "declaration": "func (j *Journal) HasUnresolved(ctx context.Context) (bool, error)",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Journal.HasRecoveryScope",
+      "kind": "function",
+      "declaration": "func (j *Journal) HasRecoveryScope(ctx context.Context, scope map[string]any) (bool, error)",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "JournalStorageStatus",
+      "kind": "type",
+      "declaration": "JournalStorageStatus struct {\n\tSchemaVersion             int\n\tStatus                    string\n\tUsedPercent               int64\n\tOperations, DatabaseBytes int64\n\tMaximumOperations         *int64\n\tMaximumDatabaseBytes      *int64\n\tFilesystemFreeBytes       uint64\n\tUnresolved                bool\n\tRetention                 string\n}",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Journal.StorageStatus",
+      "kind": "function",
+      "declaration": "func (j *Journal) StorageStatus(ctx context.Context) (JournalStorageStatus, error)",
+      "source": "sdk/go/transactions/journal.go",
+      "source_sha256": "0df0563983db552ccd6b63e9c0e302abe787160668abca14335cb113c6928cc5",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Journal.ResultEvidence",
+      "kind": "function",
+      "declaration": "// ResultEvidence explicitly exports a copy of original completed signing or PSBT\n// bytes. It remains available after cancellation, Close/reopen or reconciliation.\n// Presence establishes recorded evidence, never transaction acceptance or finality.\nfunc (j *Journal) ResultEvidence(ctx context.Context, id string) (map[string]any, error)",
+      "source": "sdk/go/transactions/journal_results.go",
+      "source_sha256": "aaf0c5a892a60be1cf9b3f4406557f8a4234388a41e4587ec8de75b70b451685",
+      "documentation": "ResultEvidence explicitly exports a copy of original completed signing or PSBT\nbytes. It remains available after cancellation, Close/reopen or reconciliation.\nPresence establishes recorded evidence, never transaction acceptance or finality.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "VerifyOrderedOutputs",
+      "kind": "function",
+      "declaration": "// VerifyOrderedOutputs returns one independently mapped index per original\n// recipient, including repeated destinations. It validates identity/accounting;\n// cryptographic verification, policy acceptance and submission remain separate.\nfunc VerifyOrderedOutputs(transaction Transaction, recipients []Recipient, funded FundedTransaction, change addresses.Address, limits amounts.FeeLimits) ([]uint32, error)",
+      "source": "sdk/go/transactions/ordered.go",
+      "source_sha256": "d58e5cd17b49212cb69a69b96ecbe05508bdcd8009a7c97408e8020148fa4ea0",
+      "documentation": "VerifyOrderedOutputs returns one independently mapped index per original\nrecipient, including repeated destinations. It validates identity/accounting;\ncryptographic verification, policy acceptance and submission remain separate.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "WalletReadiness",
+      "kind": "type",
+      "declaration": "WalletReadiness struct {\n\tReady       bool\n\tReasons     []string\n\tObservedTip *BlockHash\n}",
+      "source": "sdk/go/transactions/readiness.go",
+      "source_sha256": "61dc08eff2335d76f9bd01e79182a425c098dc25c68ca20817a9e0f403c77733",
+      "documentation": "WalletReadiness keeps independent evidence gates explicit. A zero value is not\nready. Missing booleans are unknown, never inferred false or financially ready.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "EvaluateWalletReadiness",
+      "kind": "function",
+      "declaration": "func EvaluateWalletReadiness(chain, wallet map[string]any, mercaweave bool) WalletReadiness",
+      "source": "sdk/go/transactions/readiness.go",
+      "source_sha256": "61dc08eff2335d76f9bd01e79182a425c098dc25c68ca20817a9e0f403c77733",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "RequireWalletReady",
+      "kind": "function",
+      "declaration": "func RequireWalletReady(ctx context.Context, client *rpc.Client, mercaweave bool) (WalletReadiness, error)",
+      "source": "sdk/go/transactions/readiness.go",
+      "source_sha256": "61dc08eff2335d76f9bd01e79182a425c098dc25c68ca20817a9e0f403c77733",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Hash256",
+      "kind": "type",
+      "declaration": "Hash256 = id.Hash256",
+      "source": "sdk/go/transactions/wire/identifiers.go",
+      "source_sha256": "7ad260eeb1481ea1f6c7d255499e54cde59b6ca80a0706858c19f59a89f5c905",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "TransactionID",
+      "kind": "type",
+      "declaration": "TransactionID = id.TransactionID",
+      "source": "sdk/go/transactions/wire/identifiers.go",
+      "source_sha256": "7ad260eeb1481ea1f6c7d255499e54cde59b6ca80a0706858c19f59a89f5c905",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "WitnessTransactionID",
+      "kind": "type",
+      "declaration": "WitnessTransactionID = id.WitnessTransactionID",
+      "source": "sdk/go/transactions/wire/identifiers.go",
+      "source_sha256": "7ad260eeb1481ea1f6c7d255499e54cde59b6ca80a0706858c19f59a89f5c905",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Outpoint",
+      "kind": "type",
+      "declaration": "Outpoint = id.Outpoint",
+      "source": "sdk/go/transactions/wire/identifiers.go",
+      "source_sha256": "7ad260eeb1481ea1f6c7d255499e54cde59b6ca80a0706858c19f59a89f5c905",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "BlockHash",
+      "kind": "type",
+      "declaration": "BlockHash = id.BlockHash",
+      "source": "sdk/go/transactions/wire/identifiers.go",
+      "source_sha256": "7ad260eeb1481ea1f6c7d255499e54cde59b6ca80a0706858c19f59a89f5c905",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "MaxRawBytes",
+      "kind": "const",
+      "declaration": "MaxRawBytes = 8388608",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": "MaxRawBytes leaves room for hexadecimal encoding within ordinary RPC limits.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Compact",
+      "kind": "function",
+      "declaration": "// Compact encodes canonical unsigned64 CompactSize without monetary conversion.\nfunc Compact(n uint64) []byte",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": "Compact encodes canonical unsigned64 CompactSize without monetary conversion.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Vector",
+      "kind": "function",
+      "declaration": "func Vector(raw []byte) ([]byte, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "State",
+      "kind": "type",
+      "declaration": "State string",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Draft",
+      "kind": "const",
+      "declaration": "Draft State = \"DRAFT\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Funded",
+      "kind": "const",
+      "declaration": "Funded State = \"FUNDED\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Signed",
+      "kind": "const",
+      "declaration": "Signed State = \"SIGNED\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "LocallyValidated",
+      "kind": "const",
+      "declaration": "LocallyValidated State = \"LOCALLY_VALIDATED\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "BroadcastSubmitted",
+      "kind": "const",
+      "declaration": "BroadcastSubmitted State = \"BROADCAST_SUBMITTED\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "MempoolObserved",
+      "kind": "const",
+      "declaration": "MempoolObserved State = \"MEMPOOL_OBSERVED\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Confirmed",
+      "kind": "const",
+      "declaration": "Confirmed State = \"CONFIRMED\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "ConfirmationRequirementMet",
+      "kind": "const",
+      "declaration": "ConfirmationRequirementMet State = \"CONFIRMATION_REQUIREMENT_MET\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Rejected",
+      "kind": "const",
+      "declaration": "Rejected State = \"REJECTED\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Ambiguous",
+      "kind": "const",
+      "declaration": "Ambiguous State = \"AMBIGUOUS\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Conflicted",
+      "kind": "const",
+      "declaration": "Conflicted State = \"CONFLICTED\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Replaced",
+      "kind": "const",
+      "declaration": "Replaced State = \"REPLACED\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Evicted",
+      "kind": "const",
+      "declaration": "Evicted State = \"EVICTED\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Reorganized",
+      "kind": "const",
+      "declaration": "Reorganized State = \"REORGANIZED\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Unknown",
+      "kind": "const",
+      "declaration": "Unknown State = \"UNKNOWN\"",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Input",
+      "kind": "type",
+      "declaration": "Input struct {\n\toutpoint Outpoint\n\tsequence uint32\n\tscript   []byte\n\twitness  [][]byte\n\tcoinbase bool\n}",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": "Input owns copied script and witness data. Coinbase is derived from the null\noutpoint rather than caller-declared spendability. Zero is an ordinary zero-hash\noutput identity, never evidence of ownership or an authorization.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "NewInput",
+      "kind": "function",
+      "declaration": "func NewInput(point Outpoint, sequence uint32, script []byte, witness [][]byte) (Input, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Input.Outpoint",
+      "kind": "function",
+      "declaration": "func (i Input) Outpoint() Outpoint",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Input.Sequence",
+      "kind": "function",
+      "declaration": "func (i Input) Sequence() uint32",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Input.ScriptSig",
+      "kind": "function",
+      "declaration": "func (i Input) ScriptSig() []byte",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Input.Witness",
+      "kind": "function",
+      "declaration": "func (i Input) Witness() [][]byte",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Input.Coinbase",
+      "kind": "function",
+      "declaration": "func (i Input) Coinbase() bool",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Input.RPC",
+      "kind": "function",
+      "declaration": "func (i Input) RPC() map[string]any",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Input.EqualIdentity",
+      "kind": "function",
+      "declaration": "func (i Input) EqualIdentity(other Input) bool",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Recipient",
+      "kind": "type",
+      "declaration": "Recipient struct {\n\taddress addresses.Address\n\tamount  amounts.Amount\n}",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": "Recipient is an explicit nonzero payment destination, preserving every entry's\nordering even when multiple entries share the same address.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "NewRecipient",
+      "kind": "function",
+      "declaration": "func NewRecipient(address addresses.Address, amount amounts.Amount) (Recipient, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Recipient.Address",
+      "kind": "function",
+      "declaration": "func (r Recipient) Address() addresses.Address",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Recipient.Amount",
+      "kind": "function",
+      "declaration": "func (r Recipient) Amount() amounts.Amount",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Output",
+      "kind": "type",
+      "declaration": "Output struct {\n\tindex  uint32\n\tamount amounts.Amount\n\tscript []byte\n}",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": "Output preserves authoritative index, amount and locking script independently\nof whether its destination is recognized. Zero amounts are valid observations.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "NewOutput",
+      "kind": "function",
+      "declaration": "func NewOutput(index uint32, amount amounts.Amount, script []byte) (Output, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Output.Index",
+      "kind": "function",
+      "declaration": "func (o Output) Index() uint32",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Output.Amount",
+      "kind": "function",
+      "declaration": "func (o Output) Amount() amounts.Amount",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Output.Script",
+      "kind": "function",
+      "declaration": "func (o Output) Script() []byte",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Output.Equal",
+      "kind": "function",
+      "declaration": "func (o Output) Equal(other Output) bool",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "SpentOutput",
+      "kind": "type",
+      "declaration": "SpentOutput struct {\n\toutpoint Outpoint\n\tamount   amounts.Amount\n\tscript   []byte\n\ttip      *BlockHash\n}",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": "SpentOutput records explicitly supplied previous-output evidence, not a current\nunspent claim. An absent tip remains absent; it is never fabricated as genesis.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "NewSpentOutput",
+      "kind": "function",
+      "declaration": "func NewSpentOutput(point Outpoint, amount amounts.Amount, script []byte, tip *BlockHash) (SpentOutput, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "SpentOutput.Outpoint",
+      "kind": "function",
+      "declaration": "func (s SpentOutput) Outpoint() Outpoint",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "SpentOutput.Amount",
+      "kind": "function",
+      "declaration": "func (s SpentOutput) Amount() amounts.Amount",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "SpentOutput.Script",
+      "kind": "function",
+      "declaration": "func (s SpentOutput) Script() []byte",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "SpentOutput.ObservedTip",
+      "kind": "function",
+      "declaration": "func (s SpentOutput) ObservedTip() *BlockHash",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction",
+      "kind": "type",
+      "declaration": "Transaction struct {\n\ttxid              TransactionID\n\twtxid             WitnessTransactionID\n\tversion, locktime uint32\n\tinputs            []Input\n\toutputs           []Output\n\tmetrics           amounts.FeeSize\n\traw               []byte\n\tadditional        map[string]any\n}",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": "Transaction is an immutable parsed wire container. Container validity is not\ncryptographic, consensus, mempool or financial validation. Zero is invalid.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.Valid",
+      "kind": "function",
+      "declaration": "func (t Transaction) Valid() bool",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.DraftOnly",
+      "kind": "function",
+      "declaration": "func (t Transaction) DraftOnly() bool",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.ID",
+      "kind": "function",
+      "declaration": "func (t Transaction) ID() TransactionID",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.WitnessID",
+      "kind": "function",
+      "declaration": "func (t Transaction) WitnessID() WitnessTransactionID",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.Version",
+      "kind": "function",
+      "declaration": "func (t Transaction) Version() uint32",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.Locktime",
+      "kind": "function",
+      "declaration": "func (t Transaction) Locktime() uint32",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.Inputs",
+      "kind": "function",
+      "declaration": "func (t Transaction) Inputs() []Input",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.Outputs",
+      "kind": "function",
+      "declaration": "func (t Transaction) Outputs() []Output",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.Metrics",
+      "kind": "function",
+      "declaration": "// Metrics retains conventional diagnostic weight. Full-byte policy weight is\n// separate; verification cost remains unknown until independently established.\nfunc (t Transaction) Metrics() amounts.FeeSize",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": "Metrics retains conventional diagnostic weight. Full-byte policy weight is\nseparate; verification cost remains unknown until independently established.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.PolicyWeight",
+      "kind": "function",
+      "declaration": "func (t Transaction) PolicyWeight() int64",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.VerificationCost",
+      "kind": "function",
+      "declaration": "func (t Transaction) VerificationCost() rpc.Field[int64]",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.Raw",
+      "kind": "function",
+      "declaration": "func (t Transaction) Raw() []byte",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.Hex",
+      "kind": "function",
+      "declaration": "func (t Transaction) Hex() string",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.String",
+      "kind": "function",
+      "declaration": "func (t Transaction) String() string",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.GoString",
+      "kind": "function",
+      "declaration": "func (t Transaction) GoString() string",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Limits",
+      "kind": "type",
+      "declaration": "Limits struct{ MaximumBytes, MaximumInputs, MaximumOutputs int }",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": "Limits bounds one parse/serialization operation, never lifetime history.\nIts zero fields select ordinary400000bytes/1000inputs/1000outputs.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Reader",
+      "kind": "type",
+      "declaration": "Reader struct {\n\tdata     []byte\n\tposition int\n}",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": "WireReader owns a copy and rejects truncated or noncanonical encodings.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "NewReader",
+      "kind": "function",
+      "declaration": "func NewReader(raw []byte, maximum int) (*Reader, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "*Reader.Position",
+      "kind": "function",
+      "declaration": "func (r *Reader) Position() int",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "*Reader.Remaining",
+      "kind": "function",
+      "declaration": "func (r *Reader) Remaining() int",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "*Reader.Take",
+      "kind": "function",
+      "declaration": "func (r *Reader) Take(count int) ([]byte, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "*Reader.Integer",
+      "kind": "function",
+      "declaration": "func (r *Reader) Integer(size int) (uint64, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "*Reader.Compact",
+      "kind": "function",
+      "declaration": "func (r *Reader) Compact(maximum uint64) (uint64, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "*Reader.Blob",
+      "kind": "function",
+      "declaration": "func (r *Reader) Blob(maximum int) ([]byte, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Encode",
+      "kind": "function",
+      "declaration": "func Encode(version uint32, inputs []Input, outputs []Output, locktime uint32, witnesses [][][]byte, maximum int) ([]byte, []byte, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Decode",
+      "kind": "function",
+      "declaration": "func Decode(raw []byte, limits Limits) (Transaction, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Serialize",
+      "kind": "function",
+      "declaration": "func Serialize(transaction Transaction, witnesses [][][]byte, maximum int) ([]byte, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Unsigned",
+      "kind": "function",
+      "declaration": "// Unsigned preserves ordered recipient entries, including repeated destinations.\n// It performs no signing, reservation or financial operation.\nfunc Unsigned(params network.Parameters, inputs []Input, recipients []Recipient, locktime uint32) (Transaction, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": "Unsigned preserves ordered recipient entries, including repeated destinations.\nIt performs no signing, reservation or financial operation.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "FromRPC",
+      "kind": "function",
+      "declaration": "// FromRPC correlates every Core field with independently parsed canonical bytes.\nfunc FromRPC(value any, raw []byte) (Transaction, error)",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": "FromRPC correlates every Core field with independently parsed canonical bytes.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "Transaction.AdditionalFields",
+      "kind": "function",
+      "declaration": "func (t Transaction) AdditionalFields() map[string]any",
+      "source": "sdk/go/transactions/wire/wire.go",
+      "source_sha256": "e9a8d0d0972c27da44462d5926a39e6c6e83000295fded53de75f49cd3ede28f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "MaxRawBytes",
+      "kind": "const",
+      "declaration": "MaxRawBytes = wire.MaxRawBytes",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "State",
+      "kind": "type",
+      "declaration": "State = wire.State",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Draft",
+      "kind": "const",
+      "declaration": "Draft = wire.Draft",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Funded",
+      "kind": "const",
+      "declaration": "Funded = wire.Funded",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Signed",
+      "kind": "const",
+      "declaration": "Signed = wire.Signed",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "LocallyValidated",
+      "kind": "const",
+      "declaration": "LocallyValidated = wire.LocallyValidated",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "BroadcastSubmitted",
+      "kind": "const",
+      "declaration": "BroadcastSubmitted = wire.BroadcastSubmitted",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "MempoolObserved",
+      "kind": "const",
+      "declaration": "MempoolObserved = wire.MempoolObserved",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Confirmed",
+      "kind": "const",
+      "declaration": "Confirmed = wire.Confirmed",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "ConfirmationRequirementMet",
+      "kind": "const",
+      "declaration": "ConfirmationRequirementMet = wire.ConfirmationRequirementMet",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Rejected",
+      "kind": "const",
+      "declaration": "Rejected = wire.Rejected",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Ambiguous",
+      "kind": "const",
+      "declaration": "Ambiguous = wire.Ambiguous",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Conflicted",
+      "kind": "const",
+      "declaration": "Conflicted = wire.Conflicted",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Replaced",
+      "kind": "const",
+      "declaration": "Replaced = wire.Replaced",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Evicted",
+      "kind": "const",
+      "declaration": "Evicted = wire.Evicted",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Reorganized",
+      "kind": "const",
+      "declaration": "Reorganized = wire.Reorganized",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Unknown",
+      "kind": "const",
+      "declaration": "Unknown = wire.Unknown",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Input",
+      "kind": "type",
+      "declaration": "Input = wire.Input",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Recipient",
+      "kind": "type",
+      "declaration": "Recipient = wire.Recipient",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Output",
+      "kind": "type",
+      "declaration": "Output = wire.Output",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "SpentOutput",
+      "kind": "type",
+      "declaration": "SpentOutput = wire.SpentOutput",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Transaction",
+      "kind": "type",
+      "declaration": "Transaction = wire.Transaction",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Limits",
+      "kind": "type",
+      "declaration": "Limits = wire.Limits",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "WireReader",
+      "kind": "type",
+      "declaration": "WireReader = wire.Reader",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Compact",
+      "kind": "function",
+      "declaration": "func Compact(n uint64) []byte",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Vector",
+      "kind": "function",
+      "declaration": "func Vector(raw []byte) ([]byte, error)",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewInput",
+      "kind": "function",
+      "declaration": "func NewInput(point Outpoint, sequence uint32, script []byte, witness [][]byte) (Input, error)",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewRecipient",
+      "kind": "function",
+      "declaration": "func NewRecipient(address addresses.Address, amount amounts.Amount) (Recipient, error)",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewOutput",
+      "kind": "function",
+      "declaration": "func NewOutput(index uint32, amount amounts.Amount, script []byte) (Output, error)",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewSpentOutput",
+      "kind": "function",
+      "declaration": "func NewSpentOutput(point Outpoint, amount amounts.Amount, script []byte, tip *BlockHash) (SpentOutput, error)",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewWireReader",
+      "kind": "function",
+      "declaration": "func NewWireReader(raw []byte, maximum int) (*WireReader, error)",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Encode",
+      "kind": "function",
+      "declaration": "func Encode(version uint32, inputs []Input, outputs []Output, locktime uint32, witnesses [][][]byte, maximum int) ([]byte, []byte, error)",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Decode",
+      "kind": "function",
+      "declaration": "func Decode(raw []byte, limits Limits) (Transaction, error)",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Serialize",
+      "kind": "function",
+      "declaration": "func Serialize(transaction Transaction, witnesses [][][]byte, maximum int) ([]byte, error)",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "Unsigned",
+      "kind": "function",
+      "declaration": "func Unsigned(params network.Parameters, inputs []Input, recipients []Recipient, locktime uint32) (Transaction, error)",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "FromRPC",
+      "kind": "function",
+      "declaration": "func FromRPC(value any, raw []byte) (Transaction, error)",
+      "source": "sdk/go/transactions/wire.go",
+      "source_sha256": "c59ab30ea9b65cdf77032cc5dddfece5c322a7a11759e5f07b2e381aea13384a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CoreClient",
+      "kind": "type",
+      "declaration": "CoreClient = transactions.CoreWallet",
+      "source": "sdk/go/wallet/core.go",
+      "source_sha256": "5b08e8b4c9673d8fc54fdf64cd6dae8bdc1673321c90fb79302e87f826e370fa",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CoreOperation",
+      "kind": "type",
+      "declaration": "CoreOperation = transactions.WalletOperation",
+      "source": "sdk/go/wallet/core.go",
+      "source_sha256": "5b08e8b4c9673d8fc54fdf64cd6dae8bdc1673321c90fb79302e87f826e370fa",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CoreReceiveOptions",
+      "kind": "type",
+      "declaration": "CoreReceiveOptions = transactions.ReceiveOptions",
+      "source": "sdk/go/wallet/core.go",
+      "source_sha256": "5b08e8b4c9673d8fc54fdf64cd6dae8bdc1673321c90fb79302e87f826e370fa",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CoreBalances",
+      "kind": "type",
+      "declaration": "CoreBalances = transactions.WalletBalances",
+      "source": "sdk/go/wallet/core.go",
+      "source_sha256": "5b08e8b4c9673d8fc54fdf64cd6dae8bdc1673321c90fb79302e87f826e370fa",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CoreHistoryEntry",
+      "kind": "type",
+      "declaration": "CoreHistoryEntry = transactions.WalletHistoryEntry",
+      "source": "sdk/go/wallet/core.go",
+      "source_sha256": "5b08e8b4c9673d8fc54fdf64cd6dae8bdc1673321c90fb79302e87f826e370fa",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewCore",
+      "kind": "function",
+      "declaration": "// NewCore borrows the selected RPC scope and concrete permanent submission journal.\nfunc NewCore(client *rpc.Client, journal *transactions.Journal) (*CoreClient, error)",
+      "source": "sdk/go/wallet/core.go",
+      "source_sha256": "5b08e8b4c9673d8fc54fdf64cd6dae8bdc1673321c90fb79302e87f826e370fa",
+      "documentation": "NewCore borrows the selected RPC scope and concrete permanent submission journal.\n"
     }
   ]
 }

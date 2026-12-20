@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.0-dev",
+  "module": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go",
+  "module_language": "go1.25.0",
+  "qualified_compiler": "go1.27.5 linux/amd64",
+  "external_go_modules": [],
+  "packages": [
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/addresses",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/amounts",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/blockchain",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/identifiers",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/canonical",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/failure",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/jsonvalue",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/reference",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/rpcauthority",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/rpctest",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/sqlite",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/mining",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/network",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/psbt",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/rpc",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/transactions",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/transactions/wire",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/wallet"
+  ],
+  "native_runtime": [
+    {
+      "identity": "SQLite",
+      "version": "3.37.2",
+      "distribution_version": "3.37.2-2ubuntu0.10",
+      "role": "RUNTIME for concrete durable journal; independent wallet/exchange provider qualification remains SDK10.8",
+      "license": "Public domain; Debian packaging notices retained in system copyright file",
+      "provenance_review": "Existing accepted Python engine; Ubuntu package metadata and installed header/library identities retained. No new engine source vendored.",
+      "security_review": "https://ubuntu.com/security/notices/USN-9511-1 installed revision matches fixed package",
+      "provider_choice": "In-repository cgo adapter; no external Go module; transactional migration/interruption/backup qualification mandatory",
+      "source": "Existing Ubuntu signed package metadata and approved source provenance",
+      "integrity": {
+        "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6": "80f2dcdb46bca270633ca0438ba5d6a18fea3baa67246c3d7a1cedafd95f6d96",
+        "/usr/include/sqlite3.h": "de5b5775b52d5575e5e99d5bb706cdbcf6cc2328d67760f3a7823592be00e146",
+        "/usr/bin/x86_64-linux-gnu-gcc-11": "8523dc4c746ae72c8c27e437c272fd7d7065cca9274a16d06d2d09895d5501dc",
+        "/usr/share/doc/libsqlite3-0/copyright": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873",
+        "/usr/share/doc/gcc-11/copyright": "c2ff6bea4ff8eb81e93a10878e3a03db5015051b32272b363a6f23d3b86b11a2"
+      },
+      "evidence": "SDK10_6_QUALIFICATION.json"
+    }
+  ],
+  "native_build": [
+    {
+      "identity": "GCC/G++11.4.0",
+      "distribution_version": "11.4.0-1ubuntu1~22.04.5",
+      "role": "BUILD; existing compiler",
+      "license": "GPL-3.0-or-later WITH GCC-exception-3.1; existing authorized compiler only, no new GPL production library adoption",
+      "source": "Ubuntu signed APT package index; exact binary checksum recorded",
+      "security_review": "https://ubuntu.com/security/notices/USN-9793-1 installed version matches fixed package"
+    }
+  ],
+  "standard_library_license": "BSD-3-Clause; pinned official Go distribution",
+  "sdk_license": "MIT; Bech32 notice preserved",
+  "additional_unqualified_native_crypto": "libmercatura integration is SDK10.7; ordinary RPC/wire/PSBT never load it",
+  "module_evidence_sha256": "d684b672ad2d7a7eba69defe85149de2392749dfa225f73a305cb3fd5dbac981",
+  "runtime_linkage_sha256": "0fe3b47f2e9373c7bd826bc11f860cc48ff07c1f61cae3c29d75d922fd18eb83",
+  "limitations": [
+    "Linuxamd64 development only",
+    "No direct live SQLite interchange across languages",
+    "No system compiler/library replacement or external Go module adopted"
+  ]
+}

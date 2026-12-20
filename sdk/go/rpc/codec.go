@@ -11,6 +11,7 @@ import (
 	m "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/amounts"
 	sdk "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/jsonvalue"
 	"io"
 	"reflect"
 	"regexp"
@@ -353,24 +354,8 @@ func (r Response) Error() error {
 	}
 	return r.rpcError
 }
-func clone(v any) any {
-	switch x := v.(type) {
-	case map[string]any:
-		m := make(map[string]any, len(x))
-		for k, v := range x {
-			m[k] = clone(v)
-		}
-		return m
-	case []any:
-		a := make([]any, len(x))
-		for i, v := range x {
-			a[i] = clone(v)
-		}
-		return a
-	default:
-		return v
-	}
-}
+func clone(v any) any { return jsonvalue.Copy(v) }
+
 func (r Response) Result() any { return clone(r.result) }
 func (r Response) AdditionalFields() map[string]any {
 	if r.additional == nil {

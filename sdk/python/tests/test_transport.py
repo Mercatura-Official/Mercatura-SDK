@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: MIT
 from concurrent.futures import ThreadPoolExecutor
+from email.message import Message
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import socket
 import threading
 import time
 import unittest
+from unittest.mock import Mock, patch
 from mercatura.network import network_parameters
 from mercatura.rpc.config import Endpoint, Credentials
 from mercatura.rpc.transport import HTTPTransport
@@ -81,6 +83,40 @@ class TransportTests(unittest.TestCase):
             with self.assertRaises(MercaturaError) as error:transport.request(b'x',self.credentials,cancel=cancelled)
             self.assertEqual(error.exception.execution_state,ExecutionState.NOT_SUBMITTED)
             with self.assertRaises(MercaturaError):transport.request(b'x',self.credentials,deadline=time.monotonic()-1)
+
+    def test_total_deadline_interrupts_buffered_read(self):
+        client, peer = socket.socketpair()
+        self.addCleanup(client.close)
+        self.addCleanup(peer.close)
+        response = Mock(status=200, headers=Message(), will_close=False)
+        response.getheader.side_effect = response.headers.get
+        peer.settimeout(2)
+        response.read.side_effect = lambda count: peer.recv(count)
+        connection = Mock(sock=client)
+        connection.getresponse.return_value = response
+        with patch('mercatura.rpc.transport.http.client.HTTPConnection', return_value=connection):
+            with HTTPTransport(self.endpoint, total_timeout=.2) as transport:
+                with self.assertRaises(MercaturaError) as error:
+                    transport.request(b'normal', self.credentials)
+                self.assertEqual(error.exception.sdk_code, 1004)
+                self.assertEqual(error.exception.execution_state, ExecutionState.AMBIGUOUS)
+                self.assertFalse(transport._idle)
+        response.read.assert_called_once()
+
+    def test_verification_cannot_replace_the_request_socket(self):
+        connection = Mock(sock=Mock())
+
+        def replace_socket(verified, deadline, cancel):
+            verified.sock = Mock()
+
+        with patch('mercatura.rpc.transport.http.client.HTTPConnection', return_value=connection):
+            with HTTPTransport(self.endpoint) as transport:
+                transport.set_connection_verifier(replace_socket)
+                with self.assertRaises(MercaturaError) as error:
+                    transport.request(b'normal', self.credentials)
+                self.assertEqual(error.exception.sdk_code, 1006)
+                self.assertEqual(error.exception.execution_state, ExecutionState.NOT_SUBMITTED)
+        connection.request.assert_not_called()
 
     def test_pool_and_concurrency(self):
         with HTTPTransport(self.endpoint,max_connections=2) as transport:

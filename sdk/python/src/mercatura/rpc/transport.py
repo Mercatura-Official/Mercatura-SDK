@@ -26,6 +26,13 @@ class Transport(Protocol):
     def close(self) -> None: ...
 
 
+def _interrupt_socket(connection_socket):
+    try:
+        connection_socket.shutdown(socket.SHUT_RDWR)
+    except OSError:
+        pass
+
+
 class HTTPTransport:
     def __init__(self, endpoint: Endpoint, *, connection_timeout: float = 5,
                  response_timeout: float = 30, total_timeout: float = 60,
@@ -95,9 +102,11 @@ class HTTPTransport:
         if self.endpoint.wallet is not None and endpoint_path!=self.endpoint.path: raise ValueError('wallet fallback prohibited')
         end=deadline if deadline is not None else time.monotonic()+self.total_timeout
         connection=self._acquire(end,cancel); reusable=False; submitted=False
+        deadline_timer=None
         try:
             self._check(end,cancel)
-            if connection is None:
+            new_connection=connection is None
+            if new_connection:
                 timeout=min(self.connection_timeout,end-time.monotonic())
                 if self.endpoint.scheme=='https':
                     connection=http.client.HTTPSConnection(self.endpoint.host,self.endpoint.port,timeout=timeout,context=self.endpoint.tls_context())
@@ -109,11 +118,20 @@ class HTTPTransport:
                     self._check(end,cancel)
                     self._connections.add(connection)
                 connection.connect()
-                if self._connection_verifier is not None:
-                    self._connection_verifier(connection,end,cancel)
-            self._check(end,cancel)
             current_socket=connection.sock
             if current_socket is None: raise TransportError(1006,execution_state=ExecutionState.AMBIGUOUS if submitted else ExecutionState.NOT_SUBMITTED)
+            self._check(end,cancel)
+            # A buffered HTTP read can perform many socket reads. The socket's
+            # inactivity timeout alone cannot enforce an absolute deadline.
+            timer=threading.Timer(max(0,end-time.monotonic()),_interrupt_socket,(current_socket,))
+            timer.daemon=True
+            timer.start()
+            deadline_timer=timer
+            if new_connection and self._connection_verifier is not None:
+                self._connection_verifier(connection,end,cancel)
+            self._check(end,cancel)
+            if connection.sock is not current_socket:
+                raise TransportError(1006,execution_state=ExecutionState.NOT_SUBMITTED)
             current_socket.settimeout(min(self.response_timeout,max(.001,end-time.monotonic())))
             # A failure in request() can occur after partial transmission.
             submitted=True
@@ -147,16 +165,23 @@ class HTTPTransport:
             return TransportResponse(response.status,b''.join(parts))
         except ssl.SSLCertVerificationError:
             raise HTTPError(2007,execution_state=ExecutionState.NOT_SUBMITTED) from None
+        except MercaturaError:
+            if time.monotonic()>=end:raise TransportError(1004,execution_state=ExecutionState.AMBIGUOUS if submitted else ExecutionState.NOT_SUBMITTED) from None
+            raise
         except (socket.timeout,TimeoutError):
             code=1004 if time.monotonic()>=end else (1003 if submitted else 1002)
             raise TransportError(code,execution_state=ExecutionState.AMBIGUOUS if submitted else ExecutionState.NOT_SUBMITTED) from None
         except (OSError,http.client.HTTPException):
+            if time.monotonic()>=end:raise TransportError(1004,execution_state=ExecutionState.AMBIGUOUS if submitted else ExecutionState.NOT_SUBMITTED) from None
             raise TransportError(1005 if submitted else 1001,execution_state=ExecutionState.AMBIGUOUS if submitted else ExecutionState.NOT_SUBMITTED) from None
         finally:
+            if deadline_timer is not None:
+                deadline_timer.cancel()
+                deadline_timer.join()
             with self._condition:
                 self._active-=1
                 if connection is not None:
-                    if reusable and not self._closed:self._idle.append((connection,time.monotonic()))
+                    if reusable and not self._closed and time.monotonic()<end:self._idle.append((connection,time.monotonic()))
                     else:connection.close();self._connections.discard(connection)
                 self._condition.notify_all()
 

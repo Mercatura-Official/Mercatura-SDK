@@ -2181,7 +2181,7 @@
       ],
       "typescript": "@mercatura/sdk.Exchange",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2220,7 +2220,7 @@
       ],
       "typescript": "@mercatura/sdk.IdempotentLedgerConsumer",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2259,7 +2259,7 @@
       ],
       "typescript": "@mercatura/sdk.AccountingOperation",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2304,7 +2304,7 @@
       ],
       "typescript": "@mercatura/sdk.ReconciliationReport",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2409,7 +2409,7 @@
       ],
       "typescript": "@mercatura/sdk.AccountingService",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2441,7 +2441,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.ExchangeAddressPolicy",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2480,7 +2480,7 @@
       ],
       "typescript": "@mercatura/sdk.AddressAllocation",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2537,7 +2537,7 @@
       ],
       "typescript": "@mercatura/sdk.AddressAllocator",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2569,7 +2569,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.BatchPolicy",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2656,7 +2656,7 @@
       ],
       "typescript": "@mercatura/sdk.BatchWithdrawalService",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2688,7 +2688,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.ConsolidationPolicy",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2702,14 +2702,15 @@
       ],
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
-      "typescript_source_sha256": "6485fa11dc5ab567108d086a7700820bfcf206512d37cb4a6e0705865709e4de",
+      "typescript_source_sha256": "f8a9d44f38bf65589459b455ea02c9b9b6d805bc182b9f5336c9cebe0281e366",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
         "SDK9_11_PACKAGE_QUALIFICATION.json",
         "sdk/typescript/tests/exchange-*.test.mjs",
         "scripts/sdk9_exchange_properties.mjs",
         "scripts/sdk9_exchange_concurrency.mjs",
-        "sdk/typescript/tests/exchange-live.mjs"
+        "sdk/typescript/tests/exchange-live.mjs",
+        "SDK9_12_QUALIFICATION.json: narrow internal capability adapter; current merchant matrix and adjacent gates"
       ]
     },
     {
@@ -2720,7 +2721,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.ConsolidationPreview",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2734,14 +2735,15 @@
       ],
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
-      "typescript_source_sha256": "6485fa11dc5ab567108d086a7700820bfcf206512d37cb4a6e0705865709e4de",
+      "typescript_source_sha256": "f8a9d44f38bf65589459b455ea02c9b9b6d805bc182b9f5336c9cebe0281e366",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
         "SDK9_11_PACKAGE_QUALIFICATION.json",
         "sdk/typescript/tests/exchange-*.test.mjs",
         "scripts/sdk9_exchange_properties.mjs",
         "scripts/sdk9_exchange_concurrency.mjs",
-        "sdk/typescript/tests/exchange-live.mjs"
+        "sdk/typescript/tests/exchange-live.mjs",
+        "SDK9_12_QUALIFICATION.json: narrow internal capability adapter; current merchant matrix and adjacent gates"
       ]
     },
     {
@@ -2765,7 +2767,7 @@
       ],
       "typescript": "@mercatura/sdk.ConsolidationPlanner",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2779,14 +2781,15 @@
       ],
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
-      "typescript_source_sha256": "6485fa11dc5ab567108d086a7700820bfcf206512d37cb4a6e0705865709e4de",
+      "typescript_source_sha256": "f8a9d44f38bf65589459b455ea02c9b9b6d805bc182b9f5336c9cebe0281e366",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
         "SDK9_11_PACKAGE_QUALIFICATION.json",
         "sdk/typescript/tests/exchange-*.test.mjs",
         "scripts/sdk9_exchange_properties.mjs",
         "scripts/sdk9_exchange_concurrency.mjs",
-        "sdk/typescript/tests/exchange-live.mjs"
+        "sdk/typescript/tests/exchange-live.mjs",
+        "SDK9_12_QUALIFICATION.json: narrow internal capability adapter; current merchant matrix and adjacent gates"
       ]
     },
     {
@@ -2852,7 +2855,7 @@
       ],
       "typescript": "@mercatura/sdk.ConsolidationService",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2866,14 +2869,15 @@
       ],
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
-      "typescript_source_sha256": "6485fa11dc5ab567108d086a7700820bfcf206512d37cb4a6e0705865709e4de",
+      "typescript_source_sha256": "f8a9d44f38bf65589459b455ea02c9b9b6d805bc182b9f5336c9cebe0281e366",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
         "SDK9_11_PACKAGE_QUALIFICATION.json",
         "sdk/typescript/tests/exchange-*.test.mjs",
         "scripts/sdk9_exchange_properties.mjs",
         "scripts/sdk9_exchange_concurrency.mjs",
-        "sdk/typescript/tests/exchange-live.mjs"
+        "sdk/typescript/tests/exchange-live.mjs",
+        "SDK9_12_QUALIFICATION.json: narrow internal capability adapter; current merchant matrix and adjacent gates"
       ]
     },
     {
@@ -2915,7 +2919,7 @@
       ],
       "typescript": "@mercatura/sdk.DepositMonitor",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2947,7 +2951,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.proportionalAllocation",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -2988,7 +2992,7 @@
       ],
       "typescript": "@mercatura/sdk.FeePolicy",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3020,7 +3024,7 @@
       "methods": [],
       "typescript": "sdk/typescript/src/exchange-fee-policy.ts::approvedFeePolicy (package-private helper)",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3054,7 +3058,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.allocateNetworkFee",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3088,7 +3092,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.customerDebitLimit",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3122,7 +3126,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.chargeSummary",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3156,7 +3160,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.ExchangeFeeQuote",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3188,7 +3192,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.FeeMeasurement",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3239,7 +3243,7 @@
       ],
       "typescript": "@mercatura/sdk.FeeManager",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3271,7 +3275,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.compareFeeOutcomes",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3305,7 +3309,7 @@
       "methods": [],
       "typescript": "sdk/typescript/src/exchange-history-state.ts::initialHistory (package-private helper)",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3339,7 +3343,7 @@
       "methods": [],
       "typescript": "sdk/typescript/src/exchange-history-state.ts::validateHistory (package-private helper)",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3386,7 +3390,7 @@
       ],
       "typescript": "@mercatura/sdk.WalletHistoryPager",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3418,7 +3422,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.GroupInventory",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3450,7 +3454,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.ExchangeInputPlan",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3507,7 +3511,7 @@
       ],
       "typescript": "@mercatura/sdk.MercaWeaveOptimizer",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3539,7 +3543,7 @@
       "methods": [],
       "typescript": "sdk/typescript/src/exchange-models.ts::identifier (package-private helper)",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3573,7 +3577,7 @@
       "methods": [],
       "typescript": "sdk/typescript/src/exchange-models.ts::canonicalExchange (package-private helper)",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3607,7 +3611,7 @@
       "methods": [],
       "typescript": "sdk/typescript/src/exchange-models.ts::networkScope (package-private helper)",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3641,7 +3645,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.ExchangeIdentity",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3673,7 +3677,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.ExchangePolicy",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3712,7 +3716,7 @@
       ],
       "typescript": "@mercatura/sdk.Operation",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3744,7 +3748,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.ExchangeOperationClaim",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3776,7 +3780,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.NodeObservation",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3808,7 +3812,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.MonitoringPolicy",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3853,7 +3857,7 @@
       ],
       "typescript": "@mercatura/sdk.OperationalSnapshot",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3910,7 +3914,7 @@
       ],
       "typescript": "@mercatura/sdk.ExecutionControl",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3967,7 +3971,7 @@
       ],
       "typescript": "@mercatura/sdk.OperationalMonitor",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -3999,7 +4003,7 @@
       "methods": [],
       "typescript": "sdk/typescript/src/exchange-reconciliation.ts::sourceContribution (package-private helper)",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -4033,7 +4037,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.SourceReconciliationState",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -4084,7 +4088,7 @@
       ],
       "typescript": "@mercatura/sdk.SourceReconciliation",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -4116,7 +4120,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.RecoveryReview",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -4173,7 +4177,7 @@
       ],
       "typescript": "@mercatura/sdk.RecoveryService",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -4205,7 +4209,7 @@
       "methods": [],
       "typescript": "sdk/typescript/src/exchange-selection.ts::economicalInputs (package-private helper)",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -4239,7 +4243,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.measureAuthorization",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -4273,7 +4277,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.ConfirmationTier",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -4324,7 +4328,7 @@
       ],
       "typescript": "@mercatura/sdk.ConfirmationPolicy",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -4375,7 +4379,7 @@
       ],
       "typescript": "@mercatura/sdk.SettlementEngine",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -4407,7 +4411,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.StoragePolicy",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -4422,7 +4426,7 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "typescript_exchange_business_implementation": "@mercatura/sdk.StoragePolicy",
-      "typescript_exchange_business_qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization)",
+      "typescript_exchange_business_qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1",
       "typescript_source_sha256": "b97e5dcbb1c38f656b9390d8243c38d2865f43a2c140c762be182d27b1b845e6",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
@@ -5054,7 +5058,7 @@
       ],
       "typescript": null,
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -5069,7 +5073,7 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "typescript_exchange_business_implementation": "@mercatura/sdk.ExchangeStore",
-      "typescript_exchange_business_qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization)",
+      "typescript_exchange_business_qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1",
       "typescript_source_sha256": "b6c4684678563c5abc7793a332cb8fcdcfc6646042746a3ccab5c2d87a33a545",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
@@ -5707,7 +5711,7 @@
       ],
       "typescript": "@mercatura/sdk.SQLiteExchangeStore",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -5722,7 +5726,7 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "typescript_exchange_business_implementation": "@mercatura/sdk.SQLiteExchangeStore",
-      "typescript_exchange_business_qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization)",
+      "typescript_exchange_business_qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1",
       "typescript_source_sha256": "b6c4684678563c5abc7793a332cb8fcdcfc6646042746a3ccab5c2d87a33a545",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
@@ -5760,7 +5764,7 @@
       ],
       "typescript": "@mercatura/sdk.TreasuryEnvelope",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -5792,7 +5796,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.LiquidityPolicy",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -5824,7 +5828,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.LiquidityObservation",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -5869,7 +5873,7 @@
       ],
       "typescript": "@mercatura/sdk.LiquidityMonitor",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -5914,7 +5918,7 @@
       ],
       "typescript": "@mercatura/sdk.OfflineCustodyManifest",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -5959,7 +5963,7 @@
       ],
       "typescript": "@mercatura/sdk.ConfiguredOfflineVerifier",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6010,7 +6014,7 @@
       ],
       "typescript": "@mercatura/sdk.OfflineCoreSigner",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6103,7 +6107,7 @@
       ],
       "typescript": "@mercatura/sdk.TreasuryService",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6117,14 +6121,15 @@
       ],
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
-      "typescript_source_sha256": "a63e8ae127ca00f5daab3be671ffe5beef802c4eeef40659736bc97ae56c5394",
+      "typescript_source_sha256": "5a07f4246f9ca5264165c0f6ca764eb4e0c9074e150d05269d97335d03335296",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
         "SDK9_11_PACKAGE_QUALIFICATION.json",
         "sdk/typescript/tests/exchange-*.test.mjs",
         "scripts/sdk9_exchange_properties.mjs",
         "scripts/sdk9_exchange_concurrency.mjs",
-        "sdk/typescript/tests/exchange-live.mjs"
+        "sdk/typescript/tests/exchange-live.mjs",
+        "SDK9_12_QUALIFICATION.json: narrow internal capability adapter; current merchant matrix and adjacent gates"
       ]
     },
     {
@@ -6135,7 +6140,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.UnlockPolicy",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6167,7 +6172,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.BackupEvidence",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6212,7 +6217,7 @@
       ],
       "typescript": "@mercatura/sdk.BackupVerifier",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6263,7 +6268,7 @@
       ],
       "typescript": "@mercatura/sdk.LocalBackupVerifier",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6295,7 +6300,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.ExchangeBalances",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6327,7 +6332,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.WalletHealth",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6420,7 +6425,7 @@
       ],
       "typescript": "@mercatura/sdk.WalletRegistry",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6459,7 +6464,7 @@
       ],
       "typescript": "@mercatura/sdk.ExternalApprovalPolicy",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6473,14 +6478,15 @@
       ],
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
-      "typescript_source_sha256": "b3fa2bfeae246d2f2d7f91ecf92fd2ffeba060cd988ead84b2aec411cb642464",
+      "typescript_source_sha256": "6a94ffe488b65611c257e27e8d9c636f58df33656797b46aada61b10485bc618",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
         "SDK9_11_PACKAGE_QUALIFICATION.json",
         "sdk/typescript/tests/exchange-*.test.mjs",
         "scripts/sdk9_exchange_properties.mjs",
         "scripts/sdk9_exchange_concurrency.mjs",
-        "sdk/typescript/tests/exchange-live.mjs"
+        "sdk/typescript/tests/exchange-live.mjs",
+        "SDK9_12_QUALIFICATION.json: narrow internal capability adapter; current merchant matrix and adjacent gates"
       ]
     },
     {
@@ -6498,7 +6504,7 @@
       ],
       "typescript": "@mercatura/sdk.ExplicitApprovalPolicy",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6512,14 +6518,15 @@
       ],
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
-      "typescript_source_sha256": "b3fa2bfeae246d2f2d7f91ecf92fd2ffeba060cd988ead84b2aec411cb642464",
+      "typescript_source_sha256": "6a94ffe488b65611c257e27e8d9c636f58df33656797b46aada61b10485bc618",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
         "SDK9_11_PACKAGE_QUALIFICATION.json",
         "sdk/typescript/tests/exchange-*.test.mjs",
         "scripts/sdk9_exchange_properties.mjs",
         "scripts/sdk9_exchange_concurrency.mjs",
-        "sdk/typescript/tests/exchange-live.mjs"
+        "sdk/typescript/tests/exchange-live.mjs",
+        "SDK9_12_QUALIFICATION.json: narrow internal capability adapter; current merchant matrix and adjacent gates"
       ]
     },
     {
@@ -6530,7 +6537,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.WithdrawalLimits",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6544,14 +6551,15 @@
       ],
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
-      "typescript_source_sha256": "b3fa2bfeae246d2f2d7f91ecf92fd2ffeba060cd988ead84b2aec411cb642464",
+      "typescript_source_sha256": "6a94ffe488b65611c257e27e8d9c636f58df33656797b46aada61b10485bc618",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
         "SDK9_11_PACKAGE_QUALIFICATION.json",
         "sdk/typescript/tests/exchange-*.test.mjs",
         "scripts/sdk9_exchange_properties.mjs",
         "scripts/sdk9_exchange_concurrency.mjs",
-        "sdk/typescript/tests/exchange-live.mjs"
+        "sdk/typescript/tests/exchange-live.mjs",
+        "SDK9_12_QUALIFICATION.json: narrow internal capability adapter; current merchant matrix and adjacent gates"
       ]
     },
     {
@@ -6562,7 +6570,7 @@
       "methods": [],
       "typescript": "@mercatura/sdk.WithdrawalObservation",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6576,14 +6584,15 @@
       ],
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
-      "typescript_source_sha256": "b3fa2bfeae246d2f2d7f91ecf92fd2ffeba060cd988ead84b2aec411cb642464",
+      "typescript_source_sha256": "6a94ffe488b65611c257e27e8d9c636f58df33656797b46aada61b10485bc618",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
         "SDK9_11_PACKAGE_QUALIFICATION.json",
         "sdk/typescript/tests/exchange-*.test.mjs",
         "scripts/sdk9_exchange_properties.mjs",
         "scripts/sdk9_exchange_concurrency.mjs",
-        "sdk/typescript/tests/exchange-live.mjs"
+        "sdk/typescript/tests/exchange-live.mjs",
+        "SDK9_12_QUALIFICATION.json: narrow internal capability adapter; current merchant matrix and adjacent gates"
       ]
     },
     {
@@ -6667,7 +6676,7 @@
       ],
       "typescript": "@mercatura/sdk.WithdrawalService",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json (qualified pending synchronization); Go NOT_IMPLEMENTED",
+      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
       "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
       "authoritative_requirement_ids": [
         "EX-001",
@@ -6681,14 +6690,15 @@
       ],
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
-      "typescript_source_sha256": "b3fa2bfeae246d2f2d7f91ecf92fd2ffeba060cd988ead84b2aec411cb642464",
+      "typescript_source_sha256": "6a94ffe488b65611c257e27e8d9c636f58df33656797b46aada61b10485bc618",
       "typescript_behavior_evidence": [
         "SDK9_11_QUALIFICATION.json",
         "SDK9_11_PACKAGE_QUALIFICATION.json",
         "sdk/typescript/tests/exchange-*.test.mjs",
         "scripts/sdk9_exchange_properties.mjs",
         "scripts/sdk9_exchange_concurrency.mjs",
-        "sdk/typescript/tests/exchange-live.mjs"
+        "sdk/typescript/tests/exchange-live.mjs",
+        "SDK9_12_QUALIFICATION.json: narrow internal capability adapter; current merchant matrix and adjacent gates"
       ]
     },
     {
@@ -6722,10 +6732,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.IndependentMerchantIssuer",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -6737,7 +6747,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f5ea8f8ddf59e159634bb1461523fd880762f7a7af353bd285042244c36d6998",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.addresses.RPCMerchantIssuer",
@@ -6770,10 +6789,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.RPCMerchantIssuer",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -6785,7 +6804,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f5ea8f8ddf59e159634bb1461523fd880762f7a7af353bd285042244c36d6998",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.addresses.WatchOnlyMerchantIssuer",
@@ -6818,10 +6846,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.WatchOnlyMerchantIssuer",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -6833,7 +6861,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f5ea8f8ddf59e159634bb1461523fd880762f7a7af353bd285042244c36d6998",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.addresses.MerchantAddressAllocator",
@@ -6860,10 +6897,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantAddressAllocator",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -6875,7 +6912,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f5ea8f8ddf59e159634bb1461523fd880762f7a7af353bd285042244c36d6998",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.api.MerchantPermission",
@@ -6883,10 +6929,10 @@
       "source_sha256": "196026095302288d56d6c7a8d393e9cb880c6a3d217b5a370873262ec91afa16",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantPermission",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -6898,7 +6944,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f5a37138e3bdda2a8ec1f476c1b9c21b72f32836a106956ba37b26c679bc2ae3",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.api.MerchantAccessAdmin",
@@ -6925,10 +6980,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantAccessAdmin",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -6940,7 +6995,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f5a37138e3bdda2a8ec1f476c1b9c21b72f32836a106956ba37b26c679bc2ae3",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.api.MerchantClient",
@@ -7003,10 +7067,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantClient",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7018,7 +7082,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f5a37138e3bdda2a8ec1f476c1b9c21b72f32836a106956ba37b26c679bc2ae3",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.api.MerchantInvoiceAPI",
@@ -7033,10 +7106,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantInvoiceAPI",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7048,7 +7121,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f5a37138e3bdda2a8ec1f476c1b9c21b72f32836a106956ba37b26c679bc2ae3",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.api.MerchantMonitorAPI",
@@ -7069,10 +7151,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantMonitorAPI",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7084,7 +7166,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f5a37138e3bdda2a8ec1f476c1b9c21b72f32836a106956ba37b26c679bc2ae3",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.api.MerchantEventsAPI",
@@ -7123,10 +7214,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantEventsAPI",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7138,7 +7229,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f5a37138e3bdda2a8ec1f476c1b9c21b72f32836a106956ba37b26c679bc2ae3",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.api.MerchantFinanceAPI",
@@ -7303,10 +7403,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantFinanceAPI",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7318,7 +7418,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f5a37138e3bdda2a8ec1f476c1b9c21b72f32836a106956ba37b26c679bc2ae3",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.consolidation.MerchantConsolidationPreview",
@@ -7326,10 +7435,10 @@
       "source_sha256": "a1ce738d524d082149c47bc8dfb664d2a48b252feebe55a77e5225d3a4c46326",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantConsolidationPreview",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7341,7 +7450,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "c82eaab40bab50159c8a73837f2e1199cfed96bee6402157e42664e4478044ae",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.consolidation.MerchantConsolidation",
@@ -7368,10 +7486,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantConsolidation",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7383,7 +7501,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "c82eaab40bab50159c8a73837f2e1199cfed96bee6402157e42664e4478044ae",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.consolidation.IndependentMerchantConsolidation",
@@ -7404,10 +7531,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.IndependentMerchantConsolidation",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7419,7 +7546,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "c82eaab40bab50159c8a73837f2e1199cfed96bee6402157e42664e4478044ae",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.events.MerchantEvent",
@@ -7427,10 +7563,10 @@
       "source_sha256": "db075085cc819667f58118ff2744262a058f3e599b07ada05bc6172f7522ac30",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantEvent",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7442,7 +7578,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "743d6e5950e89a6e428e1b1fd0612f3e090a6fbefbfea5d8d22a055116c98398",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.events.MerchantEventStream",
@@ -7499,10 +7644,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantEventStream",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7514,7 +7659,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "743d6e5950e89a6e428e1b1fd0612f3e090a6fbefbfea5d8d22a055116c98398",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.handling.update_activity",
@@ -7522,10 +7676,10 @@
       "source_sha256": "974eb9881e9e807f47ff09e898c9b383ce0a6878f56f200d280ea742b6b11ba6",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "sdk/typescript/src/merchant-activity.ts.updateMerchantActivity (package internal)",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7539,7 +7693,16 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "signature": "monitor, db, receipt, invoice, record, original",
-      "returns": null
+      "returns": null,
+      "typescript_source_sha256": "2e5e7d4f5fa069b2c77aefe8c15ed2e6a2e08d48bf3143779874bb95e4660fd5",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.handling.InvoiceFunding",
@@ -7566,10 +7729,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.InvoiceFunding",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7581,7 +7744,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "763768e4fbf4566676a69ee61222bdbef086e8ee152b3b1701a6a464d4fd4b0c",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.handling.InvoicePaymentHandling",
@@ -7614,10 +7786,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.InvoicePaymentHandling",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7629,7 +7801,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "763768e4fbf4566676a69ee61222bdbef086e8ee152b3b1701a6a464d4fd4b0c",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.invoices.InvoiceState",
@@ -7637,10 +7818,10 @@
       "source_sha256": "0a170270d8c190849b10790904932537ef80cd07b3c082fbeef76421b762c3f3",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.InvoiceState",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7652,7 +7833,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "2f1bb0668f92651ac115e5718e98a6b4d713a2dfa421d37b6d75b86cb927285f",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.invoices.InvoicePolicy",
@@ -7667,10 +7857,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.InvoicePolicy",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7682,7 +7872,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "2f1bb0668f92651ac115e5718e98a6b4d713a2dfa421d37b6d75b86cb927285f",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.invoices.InvoiceHandlingPolicy",
@@ -7697,10 +7896,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.InvoiceHandlingPolicy",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7712,7 +7911,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "2f1bb0668f92651ac115e5718e98a6b4d713a2dfa421d37b6d75b86cb927285f",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.invoices.Invoice",
@@ -7745,10 +7953,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.Invoice",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7760,7 +7968,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "2f1bb0668f92651ac115e5718e98a6b4d713a2dfa421d37b6d75b86cb927285f",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.invoices.InvoiceReader",
@@ -7787,10 +8004,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.InvoiceReader",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7802,7 +8019,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "2f1bb0668f92651ac115e5718e98a6b4d713a2dfa421d37b6d75b86cb927285f",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.invoices.InvoiceLifecycle",
@@ -7823,10 +8049,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.InvoiceLifecycle",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7838,7 +8064,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "2f1bb0668f92651ac115e5718e98a6b4d713a2dfa421d37b6d75b86cb927285f",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.invoices.InvoiceService",
@@ -7859,10 +8094,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.InvoiceService",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7874,7 +8109,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "2f1bb0668f92651ac115e5718e98a6b4d713a2dfa421d37b6d75b86cb927285f",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.payment_sources.ReceiptObservation",
@@ -7889,10 +8133,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ReceiptObservation",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7904,7 +8148,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "60964290d02c2e33ca53998da5fedf11ea3606e909ec9fe760ee8e23a217e193",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.payment_sources.ReceiptSourceSnapshot",
@@ -7919,10 +8172,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ReceiptSourceSnapshot",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -7934,7 +8187,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "60964290d02c2e33ca53998da5fedf11ea3606e909ec9fe760ee8e23a217e193",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.payment_sources.NativeReceiptSource",
@@ -7997,10 +8259,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.NativeReceiptSource",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8012,7 +8274,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "60964290d02c2e33ca53998da5fedf11ea3606e909ec9fe760ee8e23a217e193",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.payment_sources.CoreReceiptSource",
@@ -8075,10 +8346,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.CoreReceiptSource",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8090,7 +8361,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "60964290d02c2e33ca53998da5fedf11ea3606e909ec9fe760ee8e23a217e193",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.payments.PaymentTotals",
@@ -8105,10 +8385,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.PaymentTotals",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8120,7 +8400,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "5362ed1bf04ef97887e013c0ec17418a4c4206817bd6bd438f6cc033eeb051ea",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.payments.PaymentReader",
@@ -8141,10 +8430,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.PaymentReader",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8156,7 +8445,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "5362ed1bf04ef97887e013c0ec17418a4c4206817bd6bd438f6cc033eeb051ea",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.payments.MerchantPaymentMonitor",
@@ -8183,10 +8481,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantPaymentMonitor",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8198,7 +8496,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "5362ed1bf04ef97887e013c0ec17418a4c4206817bd6bd438f6cc033eeb051ea",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.processor.ProcessorMode",
@@ -8206,10 +8513,10 @@
       "source_sha256": "3fea228830ce250362f2c38f11e7d6774e7c19bed2ac8346cce3e3643742f146",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ProcessorMode",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8221,7 +8528,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "63f75a81528b792537461a3a8da6dc26d2ac2a5c08db0c4b67dfefb84e8b04c4",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.processor.ProcessorPolicy",
@@ -8242,10 +8558,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ProcessorPolicy",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8257,7 +8573,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "63f75a81528b792537461a3a8da6dc26d2ac2a5c08db0c4b67dfefb84e8b04c4",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.processor.MerchantProcessor",
@@ -8290,10 +8615,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantProcessor",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8305,7 +8630,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "63f75a81528b792537461a3a8da6dc26d2ac2a5c08db0c4b67dfefb84e8b04c4",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.processor.MerchantScope",
@@ -8362,10 +8696,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantScope",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8377,7 +8711,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "63f75a81528b792537461a3a8da6dc26d2ac2a5c08db0c4b67dfefb84e8b04c4",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.refunds.Refund",
@@ -8385,10 +8728,10 @@
       "source_sha256": "7c81f80fc4f8d8b07f25e84ae1474e9b137bb2aa6c817d0170290ae2dc07a0ea",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.Refund",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8400,7 +8743,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "5a602727d95a1fd4e33de323b271276ffc65f99744e1e8aa2bd88ba9fec77eae",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.refunds.RefundBalance",
@@ -8408,10 +8760,10 @@
       "source_sha256": "7c81f80fc4f8d8b07f25e84ae1474e9b137bb2aa6c817d0170290ae2dc07a0ea",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.RefundBalance",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8423,7 +8775,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "5a602727d95a1fd4e33de323b271276ffc65f99744e1e8aa2bd88ba9fec77eae",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.refunds.RefundPreview",
@@ -8431,10 +8792,10 @@
       "source_sha256": "7c81f80fc4f8d8b07f25e84ae1474e9b137bb2aa6c817d0170290ae2dc07a0ea",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.RefundPreview",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8446,7 +8807,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "5a602727d95a1fd4e33de323b271276ffc65f99744e1e8aa2bd88ba9fec77eae",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.refunds.RefundService",
@@ -8557,10 +8927,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.RefundService",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8572,7 +8942,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "5a602727d95a1fd4e33de323b271276ffc65f99744e1e8aa2bd88ba9fec77eae",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.settlement.MerchantSettlement",
@@ -8587,10 +8966,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantSettlement",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8602,7 +8981,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "22cabe0af1aad3833cbda1c5cd6a833fa2355b67d39ba0c01196fc7bd71f6456",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.settlement.MerchantSettlementEngine",
@@ -8635,10 +9023,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantSettlementEngine",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8650,7 +9038,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "22cabe0af1aad3833cbda1c5cd6a833fa2355b67d39ba0c01196fc7bd71f6456",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.storage.MerchantWalletBinding",
@@ -8671,10 +9068,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantWalletBinding",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8686,7 +9083,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "283221d3fc2d3400b1beff70e6a7c2848b6c8f1a7966b4231e526c60eac3eca8",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.storage.MerchantAllocation",
@@ -8694,10 +9100,10 @@
       "source_sha256": "cd209967e3a405b9156456e1c03ab97ead8a8b203e66f9e22387d4c0fea776c3",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantAllocation",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8709,7 +9115,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "283221d3fc2d3400b1beff70e6a7c2848b6c8f1a7966b4231e526c60eac3eca8",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.storage.MerchantStore",
@@ -8772,10 +9187,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantStore",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8787,7 +9202,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "283221d3fc2d3400b1beff70e6a7c2848b6c8f1a7966b4231e526c60eac3eca8",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.treasury.merchant_custody_identity",
@@ -8795,10 +9219,10 @@
       "source_sha256": "7390be65707672f992104dcd0fc3b7f5580d8240fc7e1fa5e58d3b56e86a6cdc",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.merchantCustodyIdentity",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8812,7 +9236,16 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "signature": "instance_id: str, merchant_id: str, local_id: str",
-      "returns": "str"
+      "returns": "str",
+      "typescript_source_sha256": "596b44209d01aabd2df6605263bfd679a91190119e796081640645c2501f5487",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.treasury.MerchantFinancialOperation",
@@ -8820,10 +9253,10 @@
       "source_sha256": "7390be65707672f992104dcd0fc3b7f5580d8240fc7e1fa5e58d3b56e86a6cdc",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantFinancialOperation",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8835,7 +9268,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "596b44209d01aabd2df6605263bfd679a91190119e796081640645c2501f5487",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.treasury.PayoutPreview",
@@ -8843,10 +9285,10 @@
       "source_sha256": "7390be65707672f992104dcd0fc3b7f5580d8240fc7e1fa5e58d3b56e86a6cdc",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.PayoutPreview",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8858,7 +9300,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "596b44209d01aabd2df6605263bfd679a91190119e796081640645c2501f5487",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.treasury.MerchantPayouts",
@@ -8909,10 +9360,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantPayouts",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -8924,7 +9375,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "596b44209d01aabd2df6605263bfd679a91190119e796081640645c2501f5487",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.treasury.MerchantColdTreasury",
@@ -8987,10 +9447,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.MerchantColdTreasury",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -9002,7 +9462,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "596b44209d01aabd2df6605263bfd679a91190119e796081640645c2501f5487",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.uri.QRRenderer",
@@ -9017,10 +9486,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.QRRenderer",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -9032,7 +9501,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "8edddfe085e96142cc7698b6697f95990ac1664739ef97e044c6d0394a02dd91",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.uri.QRPayload",
@@ -9047,10 +9525,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.QRPayload",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -9062,7 +9540,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "8edddfe085e96142cc7698b6697f95990ac1664739ef97e044c6d0394a02dd91",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.uri.PaymentURI",
@@ -9083,10 +9570,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.PaymentURI",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -9098,7 +9585,16 @@
         "specifications/SDK_MERCHANT_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "8edddfe085e96142cc7698b6697f95990ac1664739ef97e044c6d0394a02dd91",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.uri.parse_payment_uri",
@@ -9106,10 +9602,10 @@
       "source_sha256": "68437b3bca140367e57b6e1a75e6d1b6ff004da269d4293de08ade812f191605",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.parsePaymentURI",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9_12_QUALIFICATION.json; qualified pending synchronization; Go NOT_IMPLEMENTED",
+      "restriction": "Qualified recorded Linux baseline; explicit financial authority; SDK8-ACCESS-001 private-handle boundary; no unrestricted production/live database interchange claim",
       "authoritative_requirement_ids": [
         "MERCHANT-001",
         "MERCHANT-002",
@@ -9123,7 +9619,16 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "signature": "value: str, network: NetworkParameters",
-      "returns": "PaymentURI"
+      "returns": "PaymentURI",
+      "typescript_source_sha256": "8edddfe085e96142cc7698b6697f95990ac1664739ef97e044c6d0394a02dd91",
+      "typescript_behavior_evidence": [
+        "SDK9_12_QUALIFICATION.json",
+        "SDK9_12_PACKAGE_QUALIFICATION.json",
+        "sdk/typescript/tests/merchant-*.test.mjs",
+        "scripts/sdk9_merchant_properties.mjs",
+        "scripts/sdk9_merchant_concurrency.mjs",
+        "sdk/typescript/tests/merchant-live.mjs"
+      ]
     },
     {
       "python": "mercatura.merchant.webhook_auth.WebhookSecret",
@@ -16639,7 +17144,7 @@
     11,
     2
   ],
-  "sdk9_accepted_percent": 59,
+  "sdk9_accepted_percent": 69,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 79.54
+  "overall_sdk_percent": 80.14
 }

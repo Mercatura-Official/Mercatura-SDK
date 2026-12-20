@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "owner_authorization": "CombinedSDK9\u2013SDK10directive; SDK8accepted; automaticSDK10afterSDK9; stopafterSDK10/noSDK11",
-  "sdk9_accepted_percent": 59,
+  "sdk9_accepted_percent": 69,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 79.54,
+  "overall_sdk_percent": 80.14,
   "subphases": [
     {
       "id": "SDK9.1",
@@ -89,15 +89,15 @@
       "id": "SDK9.11",
       "title": "Exchange integration",
       "weight": 10,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "2e5ab8b97165b1ab74aa0414685f1a9daa0485f1",
       "qualification": "SDK9_11_QUALIFICATION.json"
     },
     {
       "id": "SDK9.12",
       "title": "Merchant integration",
       "weight": 9,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "commit": null,
       "qualification": "SDK9_12_QUALIFICATION.json"
     },

@@ -16,8 +16,8 @@ Independent Standard PQ controllers now cover encrypted custody, permanent recei
 and change addresses, bounded discovery, exact selection and fees, explicit signing,
 retained-byte submission, offline PSBT, authenticated backups and attested recovery.
 Their qualification is recorded separately from complete language parity. MercaWeave wallet qualification has its own accepted SDK9.10 evidence.
-Exchange services and shared durable events are undergoing SDK9.11 qualification;
-merchant and complete event/webhook parity remain subsequent SDK9 gates. Availability
+Exchange services and shared durable events have separate SDK9.11 qualification.
+Merchant controllers are implemented for SDK9.12; complete authenticated webhook parity remains a subsequent SDK9 gate. Availability
 is defined by actual public exports and recorded acceptance evidence.
 
 Qualified build/runtime baselines are Node22.24.0 and24.24.0 on Linuxx86-64,
@@ -150,3 +150,14 @@ scheduling never authorize spending. `RecoveryService`, `ExecutionControl` and
 `OperationalMonitor` preserve holds and provide bounded secret-safe observations.
 See the repository guide `docs/guides/typescript/exchange.md` for lifecycle,
 MercaWeave, custody, backup, recovery and maintained restrictions.
+
+Merchant controllers reuse the existing wallet, exchange, SQLite and durable event
+infrastructure. Payment URIs preserve exact amounts, Standard PQ and MercaWeave
+addresses. Invoice identities, original policies and receiving ownership remain
+permanent after expiry or retirement. Settlement defaults to6 configurable
+confirmations; observation, accounting, settlement and finality remain distinct.
+Refunds, payouts, cold handoffs and consolidation require explicit established
+destinations, readiness, policy and spending authorization. Application grants are
+revocable per-call capabilities, not credentials. Watch-only and noncustodial
+facades reject private financial services even for read-only requests.
+See `docs/guides/typescript/merchant.md` for qualified interfaces and restrictions.

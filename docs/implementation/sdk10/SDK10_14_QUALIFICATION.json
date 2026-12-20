@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK10.14",
+  "status": "PASS_QUALIFIED_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T20:38:29.873600+00:00",
+  "target_sdk10_after_sync": 87,
+  "target_overall_after_sync": 87.22,
+  "public_entries": 2633,
+  "documented_constructors": 156,
+  "packages": 19,
+  "examples": [
+    {
+      "example": "sdk/go/examples/exchange/main.go",
+      "source_sha256": "80f3d46375ef5f93e085842546edab1207e88a4c68f6c941f892f7137fd630bd",
+      "binary_sha256": "d268dbc984826ebcac18010180cf153fd525b57b47e9bf5f78ae4eb91607515c",
+      "status": "PASS",
+      "network": false,
+      "financial_signing": false,
+      "application_path": "/nonexistent"
+    },
+    {
+      "example": "sdk/go/examples/first-rpc/main.go",
+      "source_sha256": "5208b6e8d7d354cbdeae449298fe458d9f59d549d6680e0f8506f3fece294cb2",
+      "binary_sha256": "9b757ef1d7d887f4efc49de76d90324aab9d391f745959651d4c26592b90e1e6",
+      "status": "PASS",
+      "network": false,
+      "financial_signing": false,
+      "application_path": "/nonexistent"
+    },
+    {
+      "example": "sdk/go/examples/independent-wallet/main.go",
+      "source_sha256": "ff9d1bdf3067911207171a95e603bc8ddf6499142ba8017dee66dbd629649ff2",
+      "binary_sha256": "173b264f22b4588194f03096b2c2c5eef629955fef0fcb64a2fff6057bdf1f69",
+      "status": "PASS",
+      "network": false,
+      "financial_signing": false,
+      "application_path": "/nonexistent"
+    },
+    {
+      "example": "sdk/go/examples/mercaweave/main.go",
+      "source_sha256": "4ce8bd983f37c4ca8261cdc9670a5e4ffe7c4ac4edc5e20a89e376fade66b515",
+      "binary_sha256": "1a3e92e1cf8a6615a0623ea1447a4e2d15309deee237ed8f6325995c4005ff1a",
+      "status": "PASS",
+      "network": false,
+      "financial_signing": false,
+      "application_path": "/nonexistent"
+    },
+    {
+      "example": "sdk/go/examples/merchant/main.go",
+      "source_sha256": "c446deae2f0f61fb5ef186a57022ef75b5d850d0788b5e73b7231d14f0da21fb",
+      "binary_sha256": "c21acd063c35b440e90b5ccb321fd387ec38bc5416a8b2dc448c51d39d01995a",
+      "status": "PASS",
+      "network": false,
+      "financial_signing": false,
+      "application_path": "/nonexistent"
+    },
+    {
+      "example": "sdk/go/examples/notifications/main.go",
+      "source_sha256": "22a8a2aa845c2f63c621b3e7aa6829c0c177f6fba30f0098a1e9eee373bb1ead",
+      "binary_sha256": "04a8962c8b00d60db2c7fc9e799c5934eedc9b0f532f6cacfa8eef1e1e2b9a92",
+      "status": "PASS",
+      "network": false,
+      "financial_signing": false,
+      "application_path": "/nonexistent"
+    },
+    {
+      "example": "sdk/go/examples/psbt/main.go",
+      "source_sha256": "0c1a100a252b5964fd55bf2171c7ba5dfcb8d6d1f41b9358d8ba9ce802e0f519",
+      "binary_sha256": "44a0b6b7ad9725a7f27c3977e7fa0acf1a62b22d13c4ee84f8e0bdedf0488875",
+      "status": "PASS",
+      "network": false,
+      "financial_signing": false,
+      "application_path": "/nonexistent"
+    }
+  ],
+  "guides": [
+    "docs/go/API_REFERENCE.md",
+    "docs/go/EVENTS_AND_WEBHOOKS.md",
+    "docs/go/EXCHANGE.md",
+    "docs/go/GETTING_STARTED.md",
+    "docs/go/INDEPENDENT_WALLETS.md",
+    "docs/go/LIFECYCLE_AND_RECOVERY.md",
+    "docs/go/MERCAWEAVE.md",
+    "docs/go/MERCHANT.md"
+  ],
+  "generated_pages": [
+    "docs/go/api/mercatura.md",
+    "docs/go/api/addresses.md",
+    "docs/go/api/amounts.md",
+    "docs/go/api/blockchain.md",
+    "docs/go/api/crypto.md",
+    "docs/go/api/errors.md",
+    "docs/go/api/events.md",
+    "docs/go/api/exchange.md",
+    "docs/go/api/identifiers.md",
+    "docs/go/api/mercaweave.md",
+    "docs/go/api/merchant.md",
+    "docs/go/api/mining.md",
+    "docs/go/api/native.md",
+    "docs/go/api/network.md",
+    "docs/go/api/psbt.md",
+    "docs/go/api/rpc.md",
+    "docs/go/api/transactions.md",
+    "docs/go/api/transactions-wire.md",
+    "docs/go/api/wallet.md"
+  ],
+  "links_checked": 3076,
+  "coverage": [
+    "Installation/compiler/native/CGO/isolated module",
+    "Exact primitives/network verification/custom signet/errors/contexts/resources/concurrency",
+    "Independent Standard PQ/MercaWeave/mixed/watch/offlinePSBT/backup/restoration",
+    "Exchange/merchant/deposits/withdrawals/refunds/payouts/consolidation/treasury/accounting",
+    "Events/webhook exact authentication/durable consumers/restart/receiver dedup",
+    "MercaWeave eligibility/conditional savings/shared custody/distribution/retirement/recovery/Standard PQ/configurable policies",
+    "Complete exact signature reference plus constructor lifecycle/zero-value contracts; machine inventory"
+  ],
+  "qualification": {
+    "compilation": "PASS all7 actual executable examples",
+    "execution": "PASS all7 PATH=/nonexistent; new isolated encrypted/group wallets and local public metadata only",
+    "actual_first_rpc": "PASS verified owned regtest234 read-only; no mining/signatures/submissions/funding; all3reserved inputs unchanged; fixture safely stopped",
+    "local_inbox": "PASS actual SQLite dedup before/after ACK",
+    "vet": "PASS",
+    "links": "PASS local targets in all guides/reference pages/SDK README",
+    "public_signature_integrity": "PASS every inventory declaration present in generated reference",
+    "runtime_dependencies": "No Python/Node/TypeScript/application subprocess or hidden service; existing native/SQLite requirements explicit"
+  },
+  "go_implementation_change": "Only two safe executable examples; production packages unchanged from accepted SDK10.13",
+  "restrictions": "Six inherited matters and explicit group-attestation grammars retained; no stable/additional-platform/production security or universal MercaWeave savings/finality/exactly-once claim",
+  "evidence_sha256": {
+    "examples": "8bf39f900d38c916e6baed0d75b849d1422f5dc023eab6bb5d96cefb5b8e9732",
+    "links": "0cbf3d08998a2dc8e1b73e852137ceb8e7f6e58e8fc4aac80187758a207a3bf9",
+    "inventory": "7c577db3563b875204e57d5cbc0c656adf0e383e704a26d4f57dd9d435a2b99f"
+  }
+}

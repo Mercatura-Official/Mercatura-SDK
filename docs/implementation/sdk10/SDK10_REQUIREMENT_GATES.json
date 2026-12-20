@@ -1093,13 +1093,13 @@
       "id": "SDK10.13",
       "title": "Events and webhooks",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_SYNC",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "678b6eb2ed94d4e8a968d4575a27dc7f6bdf0564",
       "requirements": [
         {
           "id": "SDK10.13.1",
           "requirement": "Permanent identities/order/replay/consumers/acknowledgement/restart/bounded delivery",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_13_QUALIFICATION.json",
             "SDK10_13_INTERFACE_MAP.json",
@@ -1109,7 +1109,7 @@
         {
           "id": "SDK10.13.2",
           "requirement": "Approved length-framed HMAC-SHA3-384 exact bytes; inclusive 300 seconds",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_13_QUALIFICATION.json",
             "SDK10_13_INTERFACE_MAP.json",
@@ -1119,7 +1119,7 @@
         {
           "id": "SDK10.13.3",
           "requirement": "Six attempts/15,60,300,900,3600 delays; fresh timestamp/stable body and ID",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_13_QUALIFICATION.json",
             "SDK10_13_INTERFACE_MAP.json",
@@ -1129,7 +1129,7 @@
         {
           "id": "SDK10.13.4",
           "requirement": "TLS/dedup/dedicated per-merchant secrets/persistent retry state/exact integers",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_13_QUALIFICATION.json",
             "SDK10_13_INTERFACE_MAP.json",
@@ -1139,7 +1139,7 @@
         {
           "id": "SDK10.13.5",
           "requirement": "Four shared vectors and three-language owned TLS/retry/restart/replay",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_13_QUALIFICATION.json",
             "SDK10_13_INTERFACE_MAP.json",
@@ -1152,44 +1152,68 @@
       "id": "SDK10.14",
       "title": "Documentation and examples",
       "weight": 4,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNC",
       "commit": null,
       "requirements": [
         {
           "id": "SDK10.14.1",
           "requirement": "Installation/toolchains/native/CGO/RPC/network/money/errors/contexts/resources/concurrency",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_14_QUALIFICATION.json",
+            "SDK10_DOCUMENTATION_INVENTORY.json",
+            "../../go/GETTING_STARTED.md"
+          ]
         },
         {
           "id": "SDK10.14.2",
           "requirement": "Standard PQ/MercaWeave/mixed/watch-only/offline/PSBT/backup/recovery",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_14_QUALIFICATION.json",
+            "SDK10_DOCUMENTATION_INVENTORY.json",
+            "../../go/GETTING_STARTED.md"
+          ]
         },
         {
           "id": "SDK10.14.3",
           "requirement": "Exchange/deposits/withdrawals/consolidation/hot-cold/accounting",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_14_QUALIFICATION.json",
+            "SDK10_DOCUMENTATION_INVENTORY.json",
+            "../../go/GETTING_STARTED.md"
+          ]
         },
         {
           "id": "SDK10.14.4",
           "requirement": "Merchant/processors/invoices/refunds/events/webhooks/reconciliation",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_14_QUALIFICATION.json",
+            "SDK10_DOCUMENTATION_INVENTORY.json",
+            "../../go/GETTING_STARTED.md"
+          ]
         },
         {
           "id": "SDK10.14.5",
           "requirement": "Actual executable examples/API inventory/links/configuration and compatibility limits",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_14_QUALIFICATION.json",
+            "SDK10_DOCUMENTATION_INVENTORY.json",
+            "../../go/GETTING_STARTED.md"
+          ]
         },
         {
           "id": "SDK10.14.6",
           "requirement": "MercaWeave eligibility/conditional savings/custody/distribution/retirement/recovery/alternatives",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_14_QUALIFICATION.json",
+            "SDK10_DOCUMENTATION_INVENTORY.json",
+            "../../go/GETTING_STARTED.md"
+          ]
         }
       ]
     },
@@ -1314,9 +1338,9 @@
       ]
     }
   ],
-  "accepted_sdk10_percent": 78,
-  "accepted_overall_percent": 86.68,
-  "sdk10_accepted_percent": 78,
-  "overall_accepted_percent": 86.68,
-  "last_synchronized_commit": "6dc4f6c790c80a221e0b340dedd08a4d1a642726"
+  "accepted_sdk10_percent": 83,
+  "accepted_overall_percent": 86.98,
+  "sdk10_accepted_percent": 83,
+  "overall_accepted_percent": 86.98,
+  "last_synchronized_commit": "678b6eb2ed94d4e8a968d4575a27dc7f6bdf0564"
 }

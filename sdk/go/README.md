@@ -4,7 +4,10 @@ Module: `git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go`.
 Version: `1.0.0-dev`. Development compiler: Go 1.27.5 on Linux amd64.
 The module language minimum is 1.25; older compiler qualification is not claimed.
 
-SDK10 implementation is in progress. The current public surface is inventoried
+Start with [installation and the developer guide](../../docs/go/GETTING_STARTED.md),
+[resource ownership and recovery](../../docs/go/LIFECYCLE_AND_RECOVERY.md), and
+the [complete public API reference](../../docs/go/API_REFERENCE.md).
+The current public surface is inventoried
 in `docs/implementation/sdk10/SDK10_API_INVENTORY.json` in the repository.
 Package presence and interface declarations do not establish wallet functionality,
 financial readiness, cross-language parity or production qualification.

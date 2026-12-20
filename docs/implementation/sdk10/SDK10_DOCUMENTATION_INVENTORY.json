@@ -1,0 +1,1175 @@
+{
+  "schema_version": 1,
+  "status": "PASS_QUALIFIED_SDK10.14",
+  "public_entries": 2633,
+  "packages": 19,
+  "constructors": 156,
+  "constructor_inventory": [
+    {
+      "package": "sdk/go/addresses",
+      "name": "New",
+      "reference": "docs/go/api/addresses.md#new",
+      "signature": "// New constructs an immutable native address from a copied 32-byte program.\nfunc New(params network.Parameters, version byte, program []byte) (Address, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/addresses",
+      "name": "NewScriptPubKey",
+      "reference": "docs/go/api/addresses.md#newscriptpubkey",
+      "signature": "func NewScriptPubKey(raw []byte) (ScriptPubKey, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/addresses",
+      "name": "NewClient",
+      "reference": "docs/go/api/addresses.md#newclient",
+      "signature": "func NewClient(client *rpc.Client) (*Client, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/amounts",
+      "name": "New",
+      "reference": "docs/go/api/amounts.md#new",
+      "signature": "// New constructs an individual amount from exact base units.\nfunc New(units int64) (Amount, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/amounts",
+      "name": "NewSigned",
+      "reference": "docs/go/api/amounts.md#newsigned",
+      "signature": "func NewSigned(units int64) (SignedAmount, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/amounts",
+      "name": "NewFeeRate",
+      "reference": "docs/go/api/amounts.md#newfeerate",
+      "signature": "func NewFeeRate(numerator, denominator int64) (FeeRate, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/amounts",
+      "name": "NewFeeSize",
+      "reference": "docs/go/api/amounts.md#newfeesize",
+      "signature": "func NewFeeSize(serialized, stripped, sigopCost, bytesPerSigop int64) (FeeSize, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/amounts",
+      "name": "NewBalance",
+      "reference": "docs/go/api/amounts.md#newbalance",
+      "signature": "func NewBalance(input, output, fee Amount) (Balance, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/amounts",
+      "name": "NewFeeQuote",
+      "reference": "docs/go/api/amounts.md#newfeequote",
+      "signature": "func NewFeeQuote(rate FeeRate, size FeeSize, estimated bool) (FeeQuote, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/amounts",
+      "name": "NewFeeLimits",
+      "reference": "docs/go/api/amounts.md#newfeelimits",
+      "signature": "func NewFeeLimits(maximumFee Amount, maximumRate FeeRate) (FeeLimits, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "New",
+      "reference": "docs/go/api/blockchain.md#new",
+      "signature": "func New(client *rpc.Client) (*Client, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/blockchain",
+      "name": "NewUTXO",
+      "reference": "docs/go/api/blockchain.md#newutxo",
+      "signature": "func NewUTXO(client *rpc.Client) (*UTXOClient, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "NewStandardAuthorization",
+      "reference": "docs/go/api/crypto.md#newstandardauthorization",
+      "signature": "// NewStandardAuthorization validates exact ordered prevout identities and native\n// scripts. Supplied prevouts are context, not proof that an output is unspent.\n// Financial controllers must independently verify provenance and authorization.\nfunc NewStandardAuthorization(ctx context.Context, library *native.Library, profile network.Parameters, transaction wire.Transaction, spent []wire.SpentOutput) (*StandardAuthorization, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "Open",
+      "reference": "docs/go/api/crypto.md#open",
+      "signature": "// Open binds the explicitly configured trusted native artifact and performs no\n// wallet, transaction or network operation. The caller must Close the library.\nfunc Open(ctx context.Context, config Config) (*NativeLibrary, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/errors",
+      "name": "New",
+      "reference": "docs/go/api/errors.md#new",
+      "signature": "// New validates metadata and derives mandatory reconciliation holds. It never\n// retains arbitrary remote text and does not initiate retries or recovery.\nfunc New(code Code, options Options) (*Error, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/errors",
+      "name": "NewCore",
+      "reference": "docs/go/api/errors.md#newcore",
+      "signature": "// NewCore preserves the signed Core RPC code, never the remote error message.\nfunc NewCore(coreCode int32, sensitive bool) (*Error, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/events",
+      "name": "NewPoller",
+      "reference": "docs/go/api/events.md#newpoller",
+      "signature": "func NewPoller(client *rpc.Client, store CheckpointStore, options PollerOptions) (*Poller, error)",
+      "guide": "docs/go/EVENTS_AND_WEBHOOKS.md"
+    },
+    {
+      "package": "sdk/go/events",
+      "name": "OpenStore",
+      "reference": "docs/go/api/events.md#openstore",
+      "signature": "func OpenStore(ctx context.Context, path string, identity Identity, policy StoragePolicy) (*Store, error)",
+      "guide": "docs/go/EVENTS_AND_WEBHOOKS.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewAccountingService",
+      "reference": "docs/go/api/exchange.md#newaccountingservice",
+      "signature": "func NewAccountingService(engine *SettlementEngine) (*AccountingService, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewAddressAllocator",
+      "reference": "docs/go/api/exchange.md#newaddressallocator",
+      "signature": "func NewAddressAllocator(registry *WalletRegistry) (*AddressAllocator, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewLocalBackupVerifier",
+      "reference": "docs/go/api/exchange.md#newlocalbackupverifier",
+      "signature": "func NewLocalBackupVerifier(assertLocalCore bool, maximumBytes int64) (*LocalBackupVerifier, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewBatchPolicy",
+      "reference": "docs/go/api/exchange.md#newbatchpolicy",
+      "signature": "func NewBatchPolicy(options BatchPolicyOptions) (BatchPolicy, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewBatchWithdrawalService",
+      "reference": "docs/go/api/exchange.md#newbatchwithdrawalservice",
+      "signature": "func NewBatchWithdrawalService(ctx context.Context, registry *WalletRegistry, accounting *AccountingService, policy BatchPolicy, options WithdrawalOptions) (*BatchWithdrawalService, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewConsolidationService",
+      "reference": "docs/go/api/exchange.md#newconsolidationservice",
+      "signature": "func NewConsolidationService(ctx context.Context, registry *WalletRegistry, accounting, target *AccountingService, policy ConsolidationPolicy, options WithdrawalOptions) (*ConsolidationService, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewConsolidationPolicy",
+      "reference": "docs/go/api/exchange.md#newconsolidationpolicy",
+      "signature": "func NewConsolidationPolicy(options ConsolidationPolicyOptions) (ConsolidationPolicy, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewConsolidationPlanner",
+      "reference": "docs/go/api/exchange.md#newconsolidationplanner",
+      "signature": "func NewConsolidationPlanner(ctx context.Context, registry *WalletRegistry, source, target string, policy ConsolidationPolicy) (*ConsolidationPlanner, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewOfflineCustodyManifest",
+      "reference": "docs/go/api/exchange.md#newofflinecustodymanifest",
+      "signature": "func NewOfflineCustodyManifest(options OfflineManifestOptions) (OfflineCustodyManifest, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewConfiguredOfflineVerifier",
+      "reference": "docs/go/api/exchange.md#newconfiguredofflineverifier",
+      "signature": "func NewConfiguredOfflineVerifier(expectedDigest, operator, recoveryTest string, assertOfflineIsolationVerified bool) (*ConfiguredOfflineVerifier, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewDepositMonitor",
+      "reference": "docs/go/api/exchange.md#newdepositmonitor",
+      "signature": "func NewDepositMonitor(ctx context.Context, registry *WalletRegistry, alias string, eventStore *events.Store, options DepositMonitorOptions) (*DepositMonitor, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewExchange",
+      "reference": "docs/go/api/exchange.md#newexchange",
+      "signature": "func NewExchange(ctx context.Context, identity Identity, store *Store, client *rpc.Client, nodeID string, policy Policy) (*Exchange, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "OpenExchange",
+      "reference": "docs/go/api/exchange.md#openexchange",
+      "signature": "func OpenExchange(ctx context.Context, identity Identity, path string, client *rpc.Client, nodeID string, policy Policy, storage StoragePolicy) (*Exchange, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewFeeManager",
+      "reference": "docs/go/api/exchange.md#newfeemanager",
+      "signature": "func NewFeeManager(client *rpc.Client) (*FeeManager, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewLiquidityMonitor",
+      "reference": "docs/go/api/exchange.md#newliquiditymonitor",
+      "signature": "func NewLiquidityMonitor(ctx context.Context, registry *WalletRegistry, alias string, policy LiquidityPolicy) (*LiquidityMonitor, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewMercaWeaveOptimizer",
+      "reference": "docs/go/api/exchange.md#newmercaweaveoptimizer",
+      "signature": "func NewMercaWeaveOptimizer(registry *WalletRegistry, alias string) (*MercaWeaveOptimizer, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewIdentity",
+      "reference": "docs/go/api/exchange.md#newidentity",
+      "signature": "func NewIdentity(instance string, profile network.Parameters) (Identity, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewOperationClaim",
+      "reference": "docs/go/api/exchange.md#newoperationclaim",
+      "signature": "func NewOperationClaim(operation, token string) (OperationClaim, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewOperationalMonitor",
+      "reference": "docs/go/api/exchange.md#newoperationalmonitor",
+      "signature": "func NewOperationalMonitor(accounting *AccountingService, policy MonitoringPolicy, liquidity *LiquidityMonitor) (*OperationalMonitor, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewExecutionController",
+      "reference": "docs/go/api/exchange.md#newexecutioncontroller",
+      "signature": "func NewExecutionController(exchange *Exchange) (*ExecutionController, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewOfflineCoreSigner",
+      "reference": "docs/go/api/exchange.md#newofflinecoresigner",
+      "signature": "func NewOfflineCoreSigner(client *rpc.Client, journal *transactions.Journal, allowedHotDestinations []addresses.Address, assertOfflineOperator bool) (*OfflineCoreSigner, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewRecoveryService",
+      "reference": "docs/go/api/exchange.md#newrecoveryservice",
+      "signature": "func NewRecoveryService(service *WithdrawalService) (*RecoveryService, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewTreasuryRecoveryService",
+      "reference": "docs/go/api/exchange.md#newtreasuryrecoveryservice",
+      "signature": "func NewTreasuryRecoveryService(service *TreasuryService) (*RecoveryService, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewConsolidationRecoveryService",
+      "reference": "docs/go/api/exchange.md#newconsolidationrecoveryservice",
+      "signature": "func NewConsolidationRecoveryService(service *ConsolidationService) (*RecoveryService, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewSettlementEngine",
+      "reference": "docs/go/api/exchange.md#newsettlementengine",
+      "signature": "func NewSettlementEngine(ctx context.Context, monitor *DepositMonitor, policy ConfirmationPolicy) (*SettlementEngine, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewStoragePolicy",
+      "reference": "docs/go/api/exchange.md#newstoragepolicy",
+      "signature": "func NewStoragePolicy(o StorageOptions) (StoragePolicy, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "OpenStore",
+      "reference": "docs/go/api/exchange.md#openstore",
+      "signature": "// OpenStore opens or initializes owned private storage and qualifies exact\n// historical schema and event barriers. Caller owns Close. This authorizes no\n// signing, submission, exchange credit, customer withdrawal or merchant refund.\nfunc OpenStore(ctx context.Context, path string, policy StoragePolicy) (*Store, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewTreasuryService",
+      "reference": "docs/go/api/exchange.md#newtreasuryservice",
+      "signature": "func NewTreasuryService(ctx context.Context, registry *WalletRegistry, accounting *AccountingService, options TreasuryOptions) (*TreasuryService, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewTreasuryEnvelope",
+      "reference": "docs/go/api/exchange.md#newtreasuryenvelope",
+      "signature": "func NewTreasuryEnvelope(value map[string]any) (TreasuryEnvelope, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewWalletRegistry",
+      "reference": "docs/go/api/exchange.md#newwalletregistry",
+      "signature": "func NewWalletRegistry(ctx context.Context, exchange *Exchange, journal *transactions.Journal, policy UnlockPolicy) (*WalletRegistry, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewWithdrawalService",
+      "reference": "docs/go/api/exchange.md#newwithdrawalservice",
+      "signature": "func NewWithdrawalService(ctx context.Context, registry *WalletRegistry, accounting *AccountingService, options WithdrawalOptions) (*WithdrawalService, error)",
+      "guide": "docs/go/EXCHANGE.md"
+    },
+    {
+      "package": "sdk/go/identifiers",
+      "name": "NewBlockHeight",
+      "reference": "docs/go/api/identifiers.md#newblockheight",
+      "signature": "func NewBlockHeight(n int64) (BlockHeight, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/mercaweave",
+      "name": "NewEntry",
+      "reference": "docs/go/api/mercaweave.md#newentry",
+      "signature": "func NewEntry(account, purpose, group, position uint32, public, nonce []byte) (Entry, error)",
+      "guide": "docs/go/MERCAWEAVE.md"
+    },
+    {
+      "package": "sdk/go/mercaweave",
+      "name": "NewRecords",
+      "reference": "docs/go/api/mercaweave.md#newrecords",
+      "signature": "// NewRecords checks bounded sequential namespace ordering and permanent-script\n// uniqueness. Canonical export controllers must order their bounded record sample\n// by original group reservation/member order before invoking this constructor.\nfunc NewRecords(profile network.Parameters, entries []Entry, mac []byte) (Records, error)",
+      "guide": "docs/go/MERCAWEAVE.md"
+    },
+    {
+      "package": "sdk/go/mercaweave",
+      "name": "NewMonitoringCertificate",
+      "reference": "docs/go/api/mercaweave.md#newmonitoringcertificate",
+      "signature": "func NewMonitoringCertificate(public, signature []byte) (MonitoringCertificate, error)",
+      "guide": "docs/go/MERCAWEAVE.md"
+    },
+    {
+      "package": "sdk/go/mercaweave",
+      "name": "NewMember",
+      "reference": "docs/go/api/mercaweave.md#newmember",
+      "signature": "func NewMember(index uint32, public, nonce []byte) (Member, error)",
+      "guide": "docs/go/MERCAWEAVE.md"
+    },
+    {
+      "package": "sdk/go/mercaweave",
+      "name": "NewAuthorizationGroup",
+      "reference": "docs/go/api/mercaweave.md#newauthorizationgroup",
+      "signature": "func NewAuthorizationGroup(anchor uint32, public []byte, members []Member) (AuthorizationGroup, error)",
+      "guide": "docs/go/MERCAWEAVE.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewIndependentIssuer",
+      "reference": "docs/go/api/merchant.md#newindependentissuer",
+      "signature": "func NewIndependentIssuer(ctx context.Context, standard *wallet.AddressManager, grouped *wallet.GroupAddressManager, group wallet.WalletGroup) (*IndependentIssuer, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewRPCIssuer",
+      "reference": "docs/go/api/merchant.md#newrpcissuer",
+      "signature": "func NewRPCIssuer(ctx context.Context, allocator *exchange.AddressAllocator, alias, backupPath string) (*RPCIssuer, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWatchOnlyIssuer",
+      "reference": "docs/go/api/merchant.md#newwatchonlyissuer",
+      "signature": "func NewWatchOnlyIssuer(ctx context.Context, owner Issuer, public *IndependentIssuer) (*WatchOnlyIssuer, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewAddressAllocator",
+      "reference": "docs/go/api/merchant.md#newaddressallocator",
+      "signature": "func NewAddressAllocator(ctx context.Context, store *Store, merchant string, issuer Issuer) (*AddressAllocator, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewAccessAdmin",
+      "reference": "docs/go/api/merchant.md#newaccessadmin",
+      "signature": "func NewAccessAdmin(processor *Processor) (*AccessAdmin, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewClient",
+      "reference": "docs/go/api/merchant.md#newclient",
+      "signature": "func NewClient(scope *Scope, actor, grant string) (*Client, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewInvoiceAPI",
+      "reference": "docs/go/api/merchant.md#newinvoiceapi",
+      "signature": "func NewInvoiceAPI(ctx context.Context, client *Client, service *InvoiceService) (*InvoiceAPI, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewMonitorAPI",
+      "reference": "docs/go/api/merchant.md#newmonitorapi",
+      "signature": "func NewMonitorAPI(ctx context.Context, client *Client, engine *SettlementEngine) (*MonitorAPI, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewConsolidation",
+      "reference": "docs/go/api/merchant.md#newconsolidation",
+      "signature": "func NewConsolidation(ctx context.Context, store *Store, merchant string, engine *exchange.ConsolidationService, configuration string, authorize bool) (*Consolidation, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewIndependentConsolidation",
+      "reference": "docs/go/api/merchant.md#newindependentconsolidation",
+      "signature": "func NewIndependentConsolidation(ctx context.Context, store *Store, merchant string, planner *wallet.GroupConsolidationPlanner, allowed []addresses.Address, configuration string, authorize bool) (*IndependentConsolidation, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewEventStream",
+      "reference": "docs/go/api/merchant.md#neweventstream",
+      "signature": "func NewEventStream(ctx context.Context, store *Store, merchant string, eventStore *events.Store) (*EventStream, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewEventsAPI",
+      "reference": "docs/go/api/merchant.md#neweventsapi",
+      "signature": "func NewEventsAPI(client *Client, stream *EventStream) (*EventsAPI, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewFinanceAPI",
+      "reference": "docs/go/api/merchant.md#newfinanceapi",
+      "signature": "func NewFinanceAPI(ctx context.Context, client *Client, controller FinancialController) (*FinanceAPI, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewIndependentConsolidationAPI",
+      "reference": "docs/go/api/merchant.md#newindependentconsolidationapi",
+      "signature": "func NewIndependentConsolidationAPI(ctx context.Context, client *Client, controller *IndependentConsolidation) (*IndependentConsolidationAPI, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewPaymentHandling",
+      "reference": "docs/go/api/merchant.md#newpaymenthandling",
+      "signature": "func NewPaymentHandling(engine *SettlementEngine) (*PaymentHandling, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewInvoiceReader",
+      "reference": "docs/go/api/merchant.md#newinvoicereader",
+      "signature": "func NewInvoiceReader(ctx context.Context, store *Store, merchant string) (*InvoiceReader, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewInvoiceLifecycle",
+      "reference": "docs/go/api/merchant.md#newinvoicelifecycle",
+      "signature": "func NewInvoiceLifecycle(ctx context.Context, store *Store, merchant string) (*InvoiceLifecycle, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewInvoiceService",
+      "reference": "docs/go/api/merchant.md#newinvoiceservice",
+      "signature": "func NewInvoiceService(ctx context.Context, allocator *AddressAllocator, provider wallet.BlockchainProvider, policy InvoicePolicy) (*InvoiceService, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWalletBinding",
+      "reference": "docs/go/api/merchant.md#newwalletbinding",
+      "signature": "func NewWalletBinding(wallet string, profile network.Parameters, mode WalletMode, source string, capabilities []string) (WalletBinding, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewNativeReceiptSource",
+      "reference": "docs/go/api/merchant.md#newnativereceiptsource",
+      "signature": "func NewNativeReceiptSource(synchronizer *wallet.Synchronizer) (*NativeReceiptSource, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewCoreReceiptSource",
+      "reference": "docs/go/api/merchant.md#newcorereceiptsource",
+      "signature": "func NewCoreReceiptSource(ctx context.Context, monitor *exchange.DepositMonitor, store *Store, merchant string) (*CoreReceiptSource, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewPaymentReader",
+      "reference": "docs/go/api/merchant.md#newpaymentreader",
+      "signature": "func NewPaymentReader(ctx context.Context, store *Store, merchant string) (*PaymentReader, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewPaymentMonitor",
+      "reference": "docs/go/api/merchant.md#newpaymentmonitor",
+      "signature": "func NewPaymentMonitor(ctx context.Context, store *Store, merchant string, source ReceiptSource) (*PaymentMonitor, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewPayouts",
+      "reference": "docs/go/api/merchant.md#newpayouts",
+      "signature": "func NewPayouts(ctx context.Context, store *Store, merchant string, engine *exchange.BatchWithdrawalService, allowed []addresses.Address, liquidity exchange.LiquidityPolicy, configuration string, authorize bool) (*Payouts, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewProcessor",
+      "reference": "docs/go/api/merchant.md#newprocessor",
+      "signature": "func NewProcessor(store *Store, deployment string) (*Processor, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewRefundAPI",
+      "reference": "docs/go/api/merchant.md#newrefundapi",
+      "signature": "func NewRefundAPI(ctx context.Context, client *Client, service *RefundService) (*RefundAPI, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewRefundService",
+      "reference": "docs/go/api/merchant.md#newrefundservice",
+      "signature": "func NewRefundService(ctx context.Context, settlement *SettlementEngine, engine *exchange.WithdrawalService, financeWallet string) (*RefundService, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewSettlementEngine",
+      "reference": "docs/go/api/merchant.md#newsettlementengine",
+      "signature": "func NewSettlementEngine(monitor *PaymentMonitor) (*SettlementEngine, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewStore",
+      "reference": "docs/go/api/merchant.md#newstore",
+      "signature": "func NewStore(ctx context.Context, owner *exchange.Store, identity exchange.Identity) (*Store, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewColdTreasury",
+      "reference": "docs/go/api/merchant.md#newcoldtreasury",
+      "signature": "func NewColdTreasury(ctx context.Context, store *Store, merchant string, engine *exchange.TreasuryService) (*ColdTreasury, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewPaymentURI",
+      "reference": "docs/go/api/merchant.md#newpaymenturi",
+      "signature": "func NewPaymentURI(destination addresses.Address, amount *amounts.Amount, label, message string, required []string) (PaymentURI, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewQRPayload",
+      "reference": "docs/go/api/merchant.md#newqrpayload",
+      "signature": "func NewQRPayload(data []byte) (QRPayload, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWebhookSecret",
+      "reference": "docs/go/api/merchant.md#newwebhooksecret",
+      "signature": "// NewWebhookSecret copies32..4096 dedicated notification-secret bytes. It owns\n// no native resource, starts no worker and never consults wallet/RPC credentials.\nfunc NewWebhookSecret(key []byte) (*WebhookSecret, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWebhookRetryPolicy",
+      "reference": "docs/go/api/merchant.md#newwebhookretrypolicy",
+      "signature": "func NewWebhookRetryPolicy(o WebhookRetryOptions) (WebhookRetryPolicy, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWebhookDispatcher",
+      "reference": "docs/go/api/merchant.md#newwebhookdispatcher",
+      "signature": "func NewWebhookDispatcher(ctx context.Context, stream *EventStream, subscription string, secrets *NotificationSecrets, options WebhookDispatcherOptions) (*WebhookDispatcher, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWebhookAPI",
+      "reference": "docs/go/api/merchant.md#newwebhookapi",
+      "signature": "func NewWebhookAPI(ctx context.Context, client *Client, dispatcher *WebhookDispatcher) (*WebhookAPI, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewNotificationSecrets",
+      "reference": "docs/go/api/merchant.md#newnotificationsecrets",
+      "signature": "func NewNotificationSecrets(values map[string]*WebhookSecret) (*NotificationSecrets, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWebhookInbox",
+      "reference": "docs/go/api/merchant.md#newwebhookinbox",
+      "signature": "func NewWebhookInbox(ctx context.Context, store *Store, merchant, sender, secretReference string, secrets *NotificationSecrets, authorize bool) (*WebhookInbox, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWebhookEndpoint",
+      "reference": "docs/go/api/merchant.md#newwebhookendpoint",
+      "signature": "func NewWebhookEndpoint(url string, options WebhookEndpointOptions) (WebhookEndpoint, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewPinnedWebhookHTTPS",
+      "reference": "docs/go/api/merchant.md#newpinnedwebhookhttps",
+      "signature": "func NewPinnedWebhookHTTPS(endpoint WebhookEndpoint, options PinnedWebhookOptions) (*PinnedWebhookHTTPS, error)",
+      "guide": "docs/go/MERCHANT.md"
+    },
+    {
+      "package": "sdk/go/mining",
+      "name": "New",
+      "reference": "docs/go/api/mining.md#new",
+      "signature": "// New performs no network operation or mining and retains no wallet authority.\nfunc New(client *rpc.Client) (*Client, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Open",
+      "reference": "docs/go/api/native.md#open",
+      "signature": "// Open verifies the selected artifact before loading and checks the actual ABI,\n// version and capabilities. No key or wallet is created. Caller owns Close.\nfunc Open(ctx context.Context, config Config) (*Library, error)",
+      "guide": "docs/go/LIFECYCLE_AND_RECOVERY.md"
+    },
+    {
+      "package": "sdk/go/network",
+      "name": "New",
+      "reference": "docs/go/api/network.md#new",
+      "signature": "// New constructs a recognized network. It never falls back to mainnet.\nfunc New(name Name, options Options) (Parameters, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "New",
+      "reference": "docs/go/api/psbt.md#new",
+      "signature": "// New validates through the same parser; no unchecked maps enter a Container.\nfunc New(globals []Entry, inputs, outputs [][]Entry) (Container, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "New",
+      "reference": "docs/go/api/rpc.md#new",
+      "signature": "func New(endpoint Endpoint, credentials CredentialProvider, config Config) (*Client, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "NewCredentials",
+      "reference": "docs/go/api/rpc.md#newcredentials",
+      "signature": "func NewCredentials(username, password string) (Credentials, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "NewCookieCredentials",
+      "reference": "docs/go/api/rpc.md#newcookiecredentials",
+      "signature": "func NewCookieCredentials(path string) (CookieCredentials, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "NewEndpoint",
+      "reference": "docs/go/api/rpc.md#newendpoint",
+      "signature": "func NewEndpoint(params network.Parameters, options EndpointOptions) (Endpoint, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "NewExactNumber",
+      "reference": "docs/go/api/rpc.md#newexactnumber",
+      "signature": "func NewExactNumber(token string) (ExactNumber, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "NewTyped",
+      "reference": "docs/go/api/rpc.md#newtyped",
+      "signature": "func NewTyped(client *Client) (*TypedClient, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "New",
+      "reference": "docs/go/api/transactions.md#new",
+      "signature": "func New(client *rpc.Client, journal *Journal) (*Client, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewCoreWallet",
+      "reference": "docs/go/api/transactions.md#newcorewallet",
+      "signature": "func NewCoreWallet(client *rpc.Client, journal *Journal) (*CoreWallet, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewBlockHeight",
+      "reference": "docs/go/api/transactions.md#newblockheight",
+      "signature": "func NewBlockHeight(height int64) (BlockHeight, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewTransactionResources",
+      "reference": "docs/go/api/transactions.md#newtransactionresources",
+      "signature": "func NewTransactionResources(options ResourceOptions) (TransactionResources, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewJournal",
+      "reference": "docs/go/api/transactions.md#newjournal",
+      "signature": "func NewJournal(ctx context.Context, path string, policy JournalPolicy) (*Journal, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewInput",
+      "reference": "docs/go/api/transactions.md#newinput",
+      "signature": "func NewInput(point Outpoint, sequence uint32, script []byte, witness [][]byte) (Input, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewRecipient",
+      "reference": "docs/go/api/transactions.md#newrecipient",
+      "signature": "func NewRecipient(address addresses.Address, amount amounts.Amount) (Recipient, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewOutput",
+      "reference": "docs/go/api/transactions.md#newoutput",
+      "signature": "func NewOutput(index uint32, amount amounts.Amount, script []byte) (Output, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewSpentOutput",
+      "reference": "docs/go/api/transactions.md#newspentoutput",
+      "signature": "func NewSpentOutput(point Outpoint, amount amounts.Amount, script []byte, tip *BlockHash) (SpentOutput, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewWireReader",
+      "reference": "docs/go/api/transactions.md#newwirereader",
+      "signature": "func NewWireReader(raw []byte, maximum int) (*WireReader, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "NewTransactionResources",
+      "reference": "docs/go/api/transactions-wire.md#newtransactionresources",
+      "signature": "func NewTransactionResources(o ResourceOptions) (TransactionResources, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "NewInput",
+      "reference": "docs/go/api/transactions-wire.md#newinput",
+      "signature": "func NewInput(point Outpoint, sequence uint32, script []byte, witness [][]byte) (Input, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "NewRecipient",
+      "reference": "docs/go/api/transactions-wire.md#newrecipient",
+      "signature": "func NewRecipient(address addresses.Address, amount amounts.Amount) (Recipient, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "NewOutput",
+      "reference": "docs/go/api/transactions-wire.md#newoutput",
+      "signature": "func NewOutput(index uint32, amount amounts.Amount, script []byte) (Output, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "NewSpentOutput",
+      "reference": "docs/go/api/transactions-wire.md#newspentoutput",
+      "signature": "func NewSpentOutput(point Outpoint, amount amounts.Amount, script []byte, tip *BlockHash) (SpentOutput, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "NewReader",
+      "reference": "docs/go/api/transactions-wire.md#newreader",
+      "signature": "func NewReader(raw []byte, maximum int) (*Reader, error)",
+      "guide": "docs/go/GETTING_STARTED.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewAddressManager",
+      "reference": "docs/go/api/wallet.md#newaddressmanager",
+      "signature": "func NewAddressManager(database *Database, wallet *Encrypted) (*AddressManager, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CreateBackup",
+      "reference": "docs/go/api/wallet.md#createbackup",
+      "signature": "// CreateBackup captures opaque encrypted custody, durable wallet state and any\n// required submission journal in the established authenticated MCA6BKP1 format.\n// Source custody must be unlocked; no private key is exported into Go memory.\nfunc CreateBackup(ctx context.Context, source *Encrypted, destination string, password []byte, options BackupOptions, authorize bool) (BackupReceipt, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CreateWatchOnlyBackup",
+      "reference": "docs/go/api/wallet.md#createwatchonlybackup",
+      "signature": "// CreateWatchOnlyBackup uses a dedicated ephemeral native data key and retains\n// no private wallet owner. Its plaintext snapshot must contain no custody rows.\nfunc CreateWatchOnlyBackup(ctx context.Context, database *Database, library *native.Library, destination string, password []byte, options BackupOptions, authorize bool) (BackupReceipt, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "RestoreBackup",
+      "reference": "docs/go/api/wallet.md#restorebackup",
+      "signature": "// RestoreBackup authenticates every frame and file digest before SQLite parsing.\n// It publishes a new private directory only after identity/custody validation and\n// durable recovery holds. The restored wallet always reopens locked and unready.\nfunc RestoreBackup(ctx context.Context, source, destination string, password []byte, profile network.Parameters, library *native.Library, options RestoreBackupOptions, authorize bool) (string, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewCore",
+      "reference": "docs/go/api/wallet.md#newcore",
+      "signature": "// NewCore borrows the selected RPC scope and concrete permanent submission journal.\nfunc NewCore(client *rpc.Client, journal *transactions.Journal) (*CoreClient, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CreateDatabase",
+      "reference": "docs/go/api/wallet.md#createdatabase",
+      "signature": "// CreateDatabase exclusively creates a wallet file in an existing owned private\n// directory. Existing files are never replaced, initialized or reassigned.\nfunc CreateDatabase(ctx context.Context, path string, identity Identity, policy StoragePolicy) (*Database, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OpenDatabase",
+      "reference": "docs/go/api/wallet.md#opendatabase",
+      "signature": "// OpenDatabase opens an existing wallet, qualifies historical migrations and\n// preserves its identity. Opening never establishes synchronization or readiness.\nfunc OpenDatabase(ctx context.Context, path string, policy StoragePolicy) (*Database, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OpenEncrypted",
+      "reference": "docs/go/api/wallet.md#openencrypted",
+      "signature": "func OpenEncrypted(ctx context.Context, database *Database, library *native.Library, options EncryptedOptions) (*Encrypted, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CreateEncrypted",
+      "reference": "docs/go/api/wallet.md#createencrypted",
+      "signature": "// CreateEncrypted creates independent authenticated custody and returns locked.\n// Kind must be Private or OfflineSigner. Password is caller-owned during the\n// call; no plaintext seed/expanded key is copied into Go or persisted.\nfunc CreateEncrypted(ctx context.Context, path string, profile network.Parameters, password []byte, library *native.Library, kind Kind, options EncryptedOptions) (*Encrypted, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewFeePlanner",
+      "reference": "docs/go/api/wallet.md#newfeeplanner",
+      "signature": "func NewFeePlanner(wallet *Encrypted) (*FeePlanner, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewGroupAddressManager",
+      "reference": "docs/go/api/wallet.md#newgroupaddressmanager",
+      "signature": "func NewGroupAddressManager(groups *GroupManager) (*GroupAddressManager, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewGroupConsolidationPlanner",
+      "reference": "docs/go/api/wallet.md#newgroupconsolidationplanner",
+      "signature": "func NewGroupConsolidationPlanner(groups *GroupManager, provider BlockchainProvider, policy GroupConsolidationPolicy, selection GroupSelectionPolicy, resources transactions.TransactionResources) (*GroupConsolidationPlanner, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewGroupFeePlanner",
+      "reference": "docs/go/api/wallet.md#newgroupfeeplanner",
+      "signature": "func NewGroupFeePlanner(groups *GroupManager) (*GroupFeePlanner, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewGroupMonitor",
+      "reference": "docs/go/api/wallet.md#newgroupmonitor",
+      "signature": "func NewGroupMonitor(groups *GroupManager, provider BlockchainProvider, policy GroupBalancePolicy, syncPolicy SyncPolicy) (*GroupMonitor, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewGroupPSBTController",
+      "reference": "docs/go/api/wallet.md#newgrouppsbtcontroller",
+      "signature": "func NewGroupPSBTController(groups *GroupManager, candidateHeight int64) (*GroupPSBTController, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewGroupRecovery",
+      "reference": "docs/go/api/wallet.md#newgrouprecovery",
+      "signature": "func NewGroupRecovery(groups *GroupManager, options GroupRecoveryOptions) (*GroupRecovery, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewGroupCoinSelector",
+      "reference": "docs/go/api/wallet.md#newgroupcoinselector",
+      "signature": "func NewGroupCoinSelector(groups *GroupManager, provider BlockchainProvider, policy GroupSelectionPolicy, resources transactions.TransactionResources) (*GroupCoinSelector, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewGroupSigner",
+      "reference": "docs/go/api/wallet.md#newgroupsigner",
+      "signature": "func NewGroupSigner(groups *GroupManager, provider BlockchainProvider, policy GroupSelectionPolicy, resources transactions.TransactionResources, dust amounts.FeeRate) (*GroupSigner, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewGroupManager",
+      "reference": "docs/go/api/wallet.md#newgroupmanager",
+      "signature": "func NewGroupManager(database *Database, options GroupManagerOptions) (*GroupManager, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewIdentity",
+      "reference": "docs/go/api/wallet.md#newidentity",
+      "signature": "// NewIdentity requires a canonical UUIDv4, explicit network and custody kind.\n// Private/offline identities require a 32-byte root commitment in lowercase hex;\n// watch-only/RPC-backed identities require an empty root commitment.\nfunc NewIdentity(id string, kind Kind, profile network.Parameters, rootCommitment string) (Identity, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewKeyManager",
+      "reference": "docs/go/api/wallet.md#newkeymanager",
+      "signature": "func NewKeyManager(session *Session, database *Database) (*KeyManager, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewCoreBlockchainProvider",
+      "reference": "docs/go/api/wallet.md#newcoreblockchainprovider",
+      "signature": "func NewCoreBlockchainProvider(client *rpc.Client, profile network.Parameters, policy ProviderPolicy) (*CoreBlockchainProvider, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewPSBTController",
+      "reference": "docs/go/api/wallet.md#newpsbtcontroller",
+      "signature": "func NewPSBTController(database *Database, wallet *Encrypted) (*PSBTController, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewRecovery",
+      "reference": "docs/go/api/wallet.md#newrecovery",
+      "signature": "func NewRecovery(database *Database, options RecoveryOptions) (*Recovery, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "RestorePortable",
+      "reference": "docs/go/api/wallet.md#restoreportable",
+      "signature": "// RestorePortable authenticates the established record with the native engine,\n// then creates independent encrypted custody in a new directory. Seed counters\n// are retained as recovery targets, never as proof of current complete issuance.\n// It returns locked, under independent issuance and financial reconciliation holds.\nfunc RestorePortable(ctx context.Context, source, destination string, password []byte, profile network.Parameters, library *native.Library, options RestorePortableOptions, authorize bool) (string, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewCoinSelector",
+      "reference": "docs/go/api/wallet.md#newcoinselector",
+      "signature": "func NewCoinSelector(database *Database, provider BlockchainProvider, policy SelectionPolicy) (*CoinSelector, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OpenSession",
+      "reference": "docs/go/api/wallet.md#opensession",
+      "signature": "// OpenSession verifies exact public identity/root before taking ownership of the\n// supplied Master. On failure, ownership stays with the caller. No database or\n// network connection is created. Watch-only/RPC sessions accept no private master.\nfunc OpenSession(ctx context.Context, identity Identity, options SessionOptions) (*Session, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CreateSession",
+      "reference": "docs/go/api/wallet.md#createsession",
+      "signature": "// CreateSession creates scoped opaque RAM custody. Persistent encrypted custody\n// uses CreateEncrypted. A newly created session has no financial readiness.\nfunc CreateSession(ctx context.Context, kind Kind, profile network.Parameters, options SessionOptions) (*Session, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewStandardSigner",
+      "reference": "docs/go/api/wallet.md#newstandardsigner",
+      "signature": "func NewStandardSigner(wallet *Encrypted, provider BlockchainProvider, dust amounts.FeeRate) (*StandardSigner, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewSigningStore",
+      "reference": "docs/go/api/wallet.md#newsigningstore",
+      "signature": "func NewSigningStore(database *Database) (*SigningStore, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewOutputObservation",
+      "reference": "docs/go/api/wallet.md#newoutputobservation",
+      "signature": "func NewOutputObservation(point id.Outpoint, amount amounts.Amount, address int64, state OutputState, height *int64, block *id.BlockHash, coinbase bool, spending *id.TransactionID) (OutputObservation, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewStateStore",
+      "reference": "docs/go/api/wallet.md#newstatestore",
+      "signature": "func NewStateStore(database *Database) (*StateStore, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewStoragePolicy",
+      "reference": "docs/go/api/wallet.md#newstoragepolicy",
+      "signature": "func NewStoragePolicy(o StorageOptions) (StoragePolicy, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewSubmitter",
+      "reference": "docs/go/api/wallet.md#newsubmitter",
+      "signature": "func NewSubmitter(database *Database, provider *CoreBlockchainProvider, journal *transactions.Journal) (*Submitter, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewSynchronizer",
+      "reference": "docs/go/api/wallet.md#newsynchronizer",
+      "signature": "func NewSynchronizer(database *Database, provider BlockchainProvider, policy SyncPolicy) (*Synchronizer, error)",
+      "guide": "docs/go/INDEPENDENT_WALLETS.md"
+    }
+  ],
+  "generated_pages": [
+    "docs/go/api/mercatura.md",
+    "docs/go/api/addresses.md",
+    "docs/go/api/amounts.md",
+    "docs/go/api/blockchain.md",
+    "docs/go/api/crypto.md",
+    "docs/go/api/errors.md",
+    "docs/go/api/events.md",
+    "docs/go/api/exchange.md",
+    "docs/go/api/identifiers.md",
+    "docs/go/api/mercaweave.md",
+    "docs/go/api/merchant.md",
+    "docs/go/api/mining.md",
+    "docs/go/api/native.md",
+    "docs/go/api/network.md",
+    "docs/go/api/psbt.md",
+    "docs/go/api/rpc.md",
+    "docs/go/api/transactions.md",
+    "docs/go/api/transactions-wire.md",
+    "docs/go/api/wallet.md"
+  ],
+  "source_inventory_sha256": "d8aaf864532dc6587e7be4de5fbe052cf62075cef8aa8c58aec5438997944fe3",
+  "guides": [
+    "docs/go/API_REFERENCE.md",
+    "docs/go/EVENTS_AND_WEBHOOKS.md",
+    "docs/go/EXCHANGE.md",
+    "docs/go/GETTING_STARTED.md",
+    "docs/go/INDEPENDENT_WALLETS.md",
+    "docs/go/LIFECYCLE_AND_RECOVERY.md",
+    "docs/go/MERCAWEAVE.md",
+    "docs/go/MERCHANT.md"
+  ],
+  "examples": [
+    "sdk/go/examples/exchange/main.go",
+    "sdk/go/examples/first-rpc/main.go",
+    "sdk/go/examples/independent-wallet/main.go",
+    "sdk/go/examples/mercaweave/main.go",
+    "sdk/go/examples/merchant/main.go",
+    "sdk/go/examples/notifications/main.go",
+    "sdk/go/examples/psbt/main.go"
+  ],
+  "links_checked": 3076,
+  "examples_qualified": 7,
+  "actual_owned_read_only_rpc": true,
+  "guide_sha256": {
+    "docs/go/API_REFERENCE.md": "d794bdcefbab13619faf54d7b34e2f71ce0dc76336c59a015f880fd8baf9d887",
+    "docs/go/EVENTS_AND_WEBHOOKS.md": "61da4525d4e6db6a8ac13cf943d99b6011cf54ee5557dc8a33749bad41bc8d6b",
+    "docs/go/EXCHANGE.md": "38b9d9a0a0a92963e32ba6a6186ecad5429ac8d29fa0295cfd2f2609f1686843",
+    "docs/go/GETTING_STARTED.md": "4d2fe12ab16f0e60ab3b8ba1f1b6970a803e8541ec8464cedd75fbb89f656d67",
+    "docs/go/INDEPENDENT_WALLETS.md": "36348f0ff90c51caa4766abf8dd52bc027a4bf8ce21b4db18df4931ef3e15399",
+    "docs/go/LIFECYCLE_AND_RECOVERY.md": "813f70dbf53ae0ec36cd7960411c9507daffd3653e0d1182791aec040ff5c828",
+    "docs/go/MERCAWEAVE.md": "1cfb2dfebfc0ff6f8c33c76175976a278bf22c4a97a3d5cb89de667bff43a0cf",
+    "docs/go/MERCHANT.md": "a96de1ca321e4d56840aed0c8d2e2eda858ee66b6436755738d7c75678ec96a3",
+    "docs/go/api/mercatura.md": "85ffc95f99939a7eeb87a0df54c0964b6cb3993da618d1ace3ee28cd56d48ff8",
+    "docs/go/api/addresses.md": "7f1a6cd783fb84eed42f221f390973fd9487ebbffdc36b196781ed278eb6e24b",
+    "docs/go/api/amounts.md": "f6c3912740fe590478b65e3d98e50c1012241067684c9506e73990dec6438e42",
+    "docs/go/api/blockchain.md": "7e3333526c872439628f347532b7bed9bb3b9086ed240bb30895211f60890081",
+    "docs/go/api/crypto.md": "00df6634335a4d6eec102e1bd91e0c1ebd366c6456d9773d1ee4cdd94706dbf4",
+    "docs/go/api/errors.md": "3bf6b7890eff688fc5deac481d2e4683d0c39130e9941ee06ec42746e0d5dcb6",
+    "docs/go/api/events.md": "a4f43236700226a8361f27df682152a0cafee25b864a3a8217b89b22791f1bab",
+    "docs/go/api/exchange.md": "29e74e855b911a492e93508953d1531a6dad4c804c2d748c51b1d62f1c6ac8ee",
+    "docs/go/api/identifiers.md": "bfe07d4e99c04ba618c2c49c4cc60ac32ef7cac8d79e18263ac6574e21f52509",
+    "docs/go/api/mercaweave.md": "5e4c3f65f6bbc64c6b094b3f7d4704ff90cb8caff9947525953f09cd277b74d2",
+    "docs/go/api/merchant.md": "42f7a35f1aae1b5a37bc13a53da890773a7186c75fc6e0b3e0245827c0cd5178",
+    "docs/go/api/mining.md": "41e75b919ec4c231ab66abc56c6d15ef60c8da875c413580c317361135b038db",
+    "docs/go/api/native.md": "5cf3494da0f69463c8e228c3a5abbea590a449a65370c329089ada3f07a69620",
+    "docs/go/api/network.md": "cfe864bbaae43cfd52371e1f8c700dc73ffdd2f6cd0b03da5035d068da4f722f",
+    "docs/go/api/psbt.md": "baef290382912d1c3bf3e554b4c3320a9057c0cbcf68c68ac4d6483ab5685f7b",
+    "docs/go/api/rpc.md": "a0f570b4fa24886046653f45b66be63d2bac72713c8012ef7808b6daee868bd9",
+    "docs/go/api/transactions.md": "a0a59ee7a86c26087fdd3bee107e96222890744d8532de8e26b7f27aecfa110f",
+    "docs/go/api/transactions-wire.md": "ddde7301a7c34c8d1680884e058b06885f494453a3bb2a32b7eb4992337ae035",
+    "docs/go/api/wallet.md": "92f5841f79c93bffde6e3b4da33c0e8d2ebecb7caa3f60e0fb10aa284b0521cf",
+    "sdk/go/README.md": "c75fd66993fd08d0d16c85e24dc0273f212b3efae19f4970e869c98c85a7b649"
+  }
+}

@@ -1351,7 +1351,7 @@
       "go_package_plan": "events",
       "go_interface": "events.NotificationTransport",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -1398,7 +1398,7 @@
       "go_package_plan": "events",
       "go_interface": "events.StreamIdentity",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -1445,7 +1445,7 @@
       "go_package_plan": "events",
       "go_interface": "events.Poller",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -1492,7 +1492,7 @@
       "go_package_plan": "events",
       "go_interface": "events.StreamIdentity / events.Store.Subscribe",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -1539,7 +1539,7 @@
       "go_package_plan": "events",
       "go_interface": "events.LocalIdentity / merchant.EventIdentity",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -1586,7 +1586,7 @@
       "go_package_plan": "events",
       "go_interface": "events.Store.Commit / events.Event.Record",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -1633,7 +1633,7 @@
       "go_package_plan": "events",
       "go_interface": "events.Checkpoint",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -1680,7 +1680,7 @@
       "go_package_plan": "events",
       "go_interface": "events.CheckpointStore",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -1727,7 +1727,7 @@
       "go_package_plan": "events",
       "go_interface": "events.Store",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -6879,7 +6879,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.WebhookSecret",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -6955,7 +6955,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.VerifiedWebhook",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7031,7 +7031,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.WebhookFrame",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7107,7 +7107,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.WebhookMAC",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7183,7 +7183,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.WebhookHeaders",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7259,7 +7259,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.VerifyWebhook",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7335,7 +7335,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.WebhookRetryPolicy",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7411,7 +7411,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.WebhookEndpoint",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7487,7 +7487,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.WebhookHTTPResult",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7563,7 +7563,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.PinnedWebhookHTTPS",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7639,7 +7639,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.NotificationSecrets",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7715,7 +7715,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.WebhookDeliveryOutcome",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7791,7 +7791,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.WebhookDispatcher",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7867,7 +7867,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.InboxNotification",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -7943,7 +7943,7 @@
       "go_package_plan": "merchant",
       "go_interface": "merchant.WebhookInbox",
       "observable_behavior": "Bounded durable ordered observations and independent replay; exact approved HMAC-SHA3-384 framing; pinned verified TLS; permanent merchant-scoped receiver dedup; durable six-attempt retry state with fresh authentication and original identity/body; explicit scoped execution boundaries. Protocol-only hint/provider contracts do not claim a bundled alternative engine.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "tests": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -15162,7 +15162,7 @@
           "go_equivalent": [
             "events.NotificationTransport.WaitHint"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15177,7 +15177,7 @@
           "go_equivalent": [
             "events.NotificationTransport.Close"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15185,7 +15185,7 @@
         }
       ],
       "go_interface": "events.NotificationTransport",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "evidence": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -15223,7 +15223,7 @@
           "go_equivalent": [
             "events.Poller.Poll"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15238,7 +15238,7 @@
           "go_equivalent": [
             "events.Poller.Run"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15253,7 +15253,7 @@
           "go_equivalent": [
             "events.Poller.Run"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15268,7 +15268,7 @@
           "go_equivalent": [
             "events.Poller.Consume"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15283,7 +15283,7 @@
           "go_equivalent": [
             "events.Poller.ZMQCapability"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15298,7 +15298,7 @@
           "go_equivalent": [
             "events.Poller.Close"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15306,7 +15306,7 @@
         }
       ],
       "go_interface": "events.Poller",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "evidence": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -15344,7 +15344,7 @@
           "go_equivalent": [
             "events.Checkpoint.Record"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15359,7 +15359,7 @@
           "go_equivalent": [
             "events.Checkpoint.Ready"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15367,7 +15367,7 @@
         }
       ],
       "go_interface": "events.Checkpoint",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "evidence": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -15405,7 +15405,7 @@
           "go_equivalent": [
             "events.CheckpointStore.Checkpoint"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15420,7 +15420,7 @@
           "go_equivalent": [
             "events.CheckpointStore.Snapshot"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15435,7 +15435,7 @@
           "go_equivalent": [
             "events.CheckpointStore.Commit"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15450,7 +15450,7 @@
           "go_equivalent": [
             "events.CheckpointStore.MarkRequired"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15465,7 +15465,7 @@
           "go_equivalent": [
             "events.CheckpointStore.Subscribe"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15480,7 +15480,7 @@
           "go_equivalent": [
             "events.CheckpointStore.Read"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15495,7 +15495,7 @@
           "go_equivalent": [
             "events.CheckpointStore.Acknowledge"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15510,7 +15510,7 @@
           "go_equivalent": [
             "events.CheckpointStore.CloseSubscription"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15525,7 +15525,7 @@
           "go_equivalent": [
             "events.CheckpointStore.DeliveryFailed"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15533,7 +15533,7 @@
         }
       ],
       "go_interface": "events.CheckpointStore",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "evidence": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -15571,7 +15571,7 @@
           "go_equivalent": [
             "events.Store.Snapshot"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15586,7 +15586,7 @@
           "go_equivalent": [
             "events.Store.Checkpoint"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15601,7 +15601,7 @@
           "go_equivalent": [
             "events.Store.Commit"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15616,7 +15616,7 @@
           "go_equivalent": [
             "events.Store.MarkRequired"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15631,7 +15631,7 @@
           "go_equivalent": [
             "events.Store.Subscribe"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15646,7 +15646,7 @@
           "go_equivalent": [
             "events.Store.Read"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15661,7 +15661,7 @@
           "go_equivalent": [
             "events.Store.Acknowledge"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15676,7 +15676,7 @@
           "go_equivalent": [
             "events.Store.DeliveryFailed"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15691,7 +15691,7 @@
           "go_equivalent": [
             "events.Store.CloseSubscription"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15706,7 +15706,7 @@
           "go_equivalent": [
             "events.Store.PruneAcknowledged"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15721,7 +15721,7 @@
           "go_equivalent": [
             "events.Store.Close"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -15729,7 +15729,7 @@
         }
       ],
       "go_interface": "events.Store",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "evidence": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -24624,7 +24624,7 @@
           "go_equivalent": [
             "merchant.WebhookRetryPolicy.Record"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -24632,7 +24632,7 @@
         }
       ],
       "go_interface": "merchant.WebhookRetryPolicy",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "evidence": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -24696,7 +24696,7 @@
           "go_equivalent": [
             "merchant.WebhookEndpoint.Record"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -24704,7 +24704,7 @@
         }
       ],
       "go_interface": "merchant.WebhookEndpoint",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "evidence": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -24768,7 +24768,7 @@
           "go_equivalent": [
             "merchant.PinnedWebhookHTTPS.Post"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -24776,7 +24776,7 @@
         }
       ],
       "go_interface": "merchant.PinnedWebhookHTTPS",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "evidence": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -24840,7 +24840,7 @@
           "go_equivalent": [
             "merchant.NotificationSecrets.Get"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -24848,7 +24848,7 @@
         }
       ],
       "go_interface": "merchant.NotificationSecrets",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "evidence": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -24912,7 +24912,7 @@
           "go_equivalent": [
             "merchant.RegisterWebhook"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -24927,7 +24927,7 @@
           "go_equivalent": [
             "merchant.WebhookDispatcher.Step"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -24942,7 +24942,7 @@
           "go_equivalent": [
             "merchant.WebhookDispatcher.AcknowledgeFailure"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -24950,7 +24950,7 @@
         }
       ],
       "go_interface": "merchant.WebhookDispatcher",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "evidence": [
         "SDK10_13_QUALIFICATION.json"
       ],
@@ -25014,7 +25014,7 @@
           "go_equivalent": [
             "merchant.WebhookInbox.Accept"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -25029,7 +25029,7 @@
           "go_equivalent": [
             "merchant.WebhookInbox.Pending"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -25044,7 +25044,7 @@
           "go_equivalent": [
             "merchant.WebhookInbox.Acknowledge"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+          "go_status": "QUALIFIED_SDK10.13",
           "evidence": [
             "SDK10_13_QUALIFICATION.json"
           ],
@@ -25052,7 +25052,7 @@
         }
       ],
       "go_interface": "merchant.WebhookInbox",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.13",
+      "go_status": "QUALIFIED_SDK10.13",
       "evidence": [
         "SDK10_13_QUALIFICATION.json"
       ],

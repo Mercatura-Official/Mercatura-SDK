@@ -89,8 +89,8 @@
       "id": "SDK10.13",
       "title": "Events and webhooks",
       "weight": 5,
-      "status": "NOT_STARTED",
-      "commit": null
+      "status": "ACCEPTED",
+      "commit": "678b6eb2ed94d4e8a968d4575a27dc7f6bdf0564"
     },
     {
       "id": "SDK10.14",
@@ -114,7 +114,7 @@
       "commit": null
     }
   ],
-  "sdk10_accepted_percent": 78,
-  "overall_accepted_percent": 86.68,
-  "last_synchronized_commit": "6dc4f6c790c80a221e0b340dedd08a4d1a642726"
+  "sdk10_accepted_percent": 83,
+  "overall_accepted_percent": 86.98,
+  "last_synchronized_commit": "678b6eb2ed94d4e8a968d4575a27dc7f6bdf0564"
 }

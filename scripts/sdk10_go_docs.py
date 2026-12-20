@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Generate exact public signature reference; inventories never substitute for tests."""
+import collections,hashlib,json,re
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];D=ROOT/'docs/go';API=ROOT/'docs/implementation/sdk10/SDK10_API_INVENTORY.json'
+GUIDES={'wallet':'INDEPENDENT_WALLETS.md','mercaweave':'MERCAWEAVE.md','exchange':'EXCHANGE.md','merchant':'MERCHANT.md','events':'EVENTS_AND_WEBHOOKS.md','native':'LIFECYCLE_AND_RECOVERY.md','crypto':'INDEPENDENT_WALLETS.md'}
+def main():
+ data=json.loads(API.read_text());groups=collections.defaultdict(list)
+ for v in data['entries']:groups[v['package']].append(v)
+ (D/'api').mkdir(exist_ok=True);index=['# Go public API reference','','Development version `1.0.0-dev`. Exact exported signatures are generated from the','current Go syntax inventory; behavioral acceptance is recorded separately. Use','[installation](GETTING_STARTED.md), [ownership and zero values](LIFECYCLE_AND_RECOVERY.md),','and the linked capability guides before composing financial controllers.','','No constructor starts an uncontrolled worker or authorizes a payment by itself.','Zero option/policy defaults are specific to their contracts. Validated identities','and resource controllers require successful construction; monetary zero is valid.','Records/enums may represent absent evidence. Caller callbacks are trusted, context-aware','application boundaries. Constructor signatures below show every required input.','','| Package | Public declarations | Constructors |','| --- | ---: | ---: |'];constructors=[];pages=[]
+ for package,entries in sorted(groups.items()):
+  name=package.removeprefix('sdk/go').lstrip('/')or'mercatura';filename=name.replace('/','-')+'.md';guide=GUIDES.get(name,'GETTING_STARTED.md');page=['# Package '+name,'','Import `git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go'+('/'+name if name!='mercatura'else'')+'`.','','[Capability guide](../'+guide+') · [Ownership, cancellation and recovery](../LIFECYCLE_AND_RECOVERY.md) · [API index](../API_REFERENCE.md)','','Signatures preserve exact typed fields and interfaces. Pointer receivers retain','the resource ownership documented in the capability/lifecycle guide. A constructor','error leaves no usable result; follow its guide for exclusive file creation,','transferred database ownership and explicit authorization. Imported packages perform','no financial action. This reference does not claim every zero struct is ready.','']
+  count=0
+  for v in entries:
+   anchor=re.sub('[^a-z0-9]+','-',v['name'].lower()).strip('-');page+=['<a id="'+anchor+'"></a>','','## '+v['name'],'']
+   if v['documentation']:page+=[v['documentation'].strip(),'']
+   declaration=v['declaration'];kind=v['kind'];prefix=kind+' 'if kind in('type','const','var')else'';page+=['```go',prefix+declaration,'```','', '[Source](../../../'+v['source']+')','']
+   if kind=='function'and v['name'].startswith(('New','Open','Create','Restore','Import')):
+    count+=1;constructors.append(dict(package=package,name=v['name'],reference='docs/go/api/'+filename+'#'+anchor,signature=declaration,guide='docs/go/'+guide));page+=['Construction: follow the [capability guide](../'+guide+') for required identity,','authority and policy inputs. Resource and borrowed-owner lifetime rules are in','[the lifecycle table](../LIFECYCLE_AND_RECOVERY.md). Inspect the error before using','the returned value; successful construction alone does not prove financial readiness.','']
+  path=D/'api'/filename;path.write_text('\n'.join(page));pages.append(str(path.relative_to(ROOT)));index.append('| ['+name+'](api/'+filename+') | '+str(len(entries))+' | '+str(count)+' |')
+ index+=['','MercaWeave uses eligible shared authorization. Suitable groups can reduce bytes,','fees and congestion; benefits depend on structure and configurable policy. Shared','custody requires distribution, retirement, permanent issuance and recovery. Standard','PQ remains the separate-authorization alternative. See [MercaWeave](MERCAWEAVE.md).',''];(D/'API_REFERENCE.md').write_text('\n'.join(index))
+ out=ROOT/'docs/implementation/sdk10/SDK10_DOCUMENTATION_INVENTORY.json';value=dict(schema_version=1,status='GENERATED_REQUIRES_EXECUTION_AND_LINK_QUALIFICATION',public_entries=len(data['entries']),packages=len(groups),constructors=len(constructors),constructor_inventory=constructors,generated_pages=pages,source_inventory_sha256=hashlib.sha256(API.read_bytes()).hexdigest(),guides=sorted(str(p.relative_to(ROOT))for p in D.glob('*.md')),examples=sorted(str(p.relative_to(ROOT))for p in(ROOT/'sdk/go/examples').glob('*/main.go')));out.write_text(json.dumps(value,indent=2)+'\n');print('PASS exact public reference',len(data['entries']),'entries;',len(constructors),'documented constructors;',len(groups),'packages')
+if __name__=='__main__':main()

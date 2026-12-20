@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK11.5",
+  "status": "PASS_QUALIFIED_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "scope": "Defensive implementation review, synthetic secrets and functional verification against approved results.",
+  "review": [
+    {
+      "area": "ML-DSA-65 and OS randomness",
+      "inputs": [
+        "native/src/mldsa.cpp",
+        "native/src/random.cpp",
+        "native/tests/backend_failures.cpp"
+      ],
+      "result": "Fixed parameter sizes and contexts are checked before native operations. Linux random reads retry interruption and cleanse output on terminal failure. Known answers and backend failure tests preserve the distinction between verification errors and authorization success."
+    },
+    {
+      "area": "Domains, networks and format integrity",
+      "inputs": [
+        "native/src/domains.cpp",
+        "native/src/group_records.cpp",
+        "native/src/portable.cpp",
+        "native/tests/domains.py"
+      ],
+      "result": "Frozen domain, derivation, recovery and Core interoperability checks pass in the verified build. Genesis and context checks retain the approved format distinctions."
+    },
+    {
+      "area": "Custody resource handling",
+      "inputs": [
+        "native/src/memory.cpp",
+        "native/src/boundary.hpp",
+        "native/src/wallet_crypto.cpp",
+        "native/tests/sdk6/wallet_crypto.cpp",
+        "native/tests/robust.cpp"
+      ],
+      "result": "Native workspaces and handles use explicit ownership and cleansing. Encrypted records authenticate the approved context before release. Argon2 retains the fixed approved profile and bounded concurrent admission."
+    },
+    {
+      "area": "Language ownership",
+      "inputs": [
+        "docs/implementation/sdk9/SDK9_7_QUALIFICATION.json",
+        "docs/implementation/sdk10/SDK10_7_QUALIFICATION.json",
+        "docs/implementation/sdk7/SDK7_CURRENT_ABI.json"
+      ],
+      "result": "Bindings use the reviewed shared native image. SDK11.6 covers wallet watch-only and recovery behavior."
+    }
+  ],
+  "native_sanitizers": {
+    "checks": [
+      "ASan",
+      "UBSan",
+      "LSan"
+    ],
+    "unique_cases": 9,
+    "cases": [
+      "native_backend_failure_classification",
+      "native_encrypted_custody",
+      "native_exception_translation",
+      "native_malformed_lifecycle_concurrency",
+      "native_mldsa65",
+      "native_opaque_seed_keypair",
+      "native_os_randomness",
+      "native_portable_and_backup_recovery",
+      "native_secure_memory"
+    ],
+    "attempt_sha256": {
+      "ctest-attempt1.log": "c22526c246107206c26ee00fcb61424c7a090648d48ee3db4c162a20bdbbc604",
+      "ctest-attempt2.log": "1329d3a5bc5ae0e28f636a67984b417ed05b541ec87d496fa1c1ff29de4799a3"
+    },
+    "attempt1_disposition": "The sandbox blocked LSan process inspection. The same instrumented build passed all nine selected cases with leak checking enabled in the permitted execution context."
+  },
+  "node22_current": {
+    "unique_cases": 20,
+    "physical_executions": 21,
+    "adapter_sha256": "265c55f858a9524a224b53c1c844b289ca56fee3ceb41f2ed8b21c993541239d",
+    "source_sha256": "0a79923b04365dbae0c9db2b0c0f68cad1fb77807518d0ae435d9d7bb49169e4",
+    "attempt_sha256": {
+      "test-attempt1.tap": "a008bfbf44fe9dc66867c64456ae49251bdcb5f2b596307a96235412f58ea1cb",
+      "legacy-attempt2.tap": "d2548faab56a1cff3900c18f8308b897b7d6806db7e2a8551091dda9d82f38fe"
+    },
+    "attempt1_disposition": "The isolated fixture lacked the legacy library paths. The affected case passed with those exact local profiles supplied. The other 19 cases had already passed."
+  },
+  "retained_node_evidence_sha256": {
+    ".qualification/sdk9/native/sanitizer-node-22.24.0-002.txt": "f070ebf692293758ffb05382347acb657276b3a6c1220a337ca05fd7ca022066",
+    ".qualification/sdk9/native/sanitizer-node-24.24.0-002.txt": "3ce1f6175171e2a814c8c72df56cb86f654f9aca240692c4479155864fe6108a",
+    ".qualification/sdk9/native/node24-sanitizer-baseline-empty.txt": "bdb66f6608400c7f8053147431cf07bb51fa29013bd108a3d972db8ce67484be",
+    ".qualification/sdk9/native/node24-sanitizer-baseline-crypto.txt": "b233b90838b9df89ebfd5399577794fc9a24fa16849535d52b317afeb47bfc99"
+  },
+  "node24": "Retained the 24-byte OpenSSL process-exit allocation with and without the SDK. Zero-leak qualification remains open.",
+  "limits": "Results support reviewed implementation behavior and tested profiles. Managed-runtime erasure and primitive hardness guarantees are outside these claims."
+}

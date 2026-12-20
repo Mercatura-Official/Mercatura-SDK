@@ -31,7 +31,13 @@
       "severity": "LOW",
       "state": "INHERITED_RESTRICTED",
       "restriction": "Node24 independent24-byte OpenSSL exit allocation; retain Node22 clean sanitizer evidence; no Go defect demonstrated",
-      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+      "sdk11_status": "VERIFIED_RESTRICTION",
+      "affected": "Node.js 24.24.0 Linux x86-64 sanitizer exit",
+      "impact": "24-byte upstream OpenSSL process-exit allocation",
+      "mitigation": "Use the verified Node22 adapter sanitizer context for matching inputs and report Node24 separately.",
+      "verification": "SDK11_5_QUALIFICATION.json",
+      "release_implications": "Node24 zero-leak sanitizer qualification remains open.",
+      "maintenance_owner": "SDK release maintenance and Node.js/OpenSSL upstream"
     },
     {
       "id": "SDK9-GROUP-001-PYTHON",

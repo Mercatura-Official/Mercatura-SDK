@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "status": "PASS_QUALIFIED_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T22:23:16.452211+00:00",
+  "accepted_sdk10_checkpoint": "61b72aedec16386d680207325967587403a147b8",
+  "sdk10_receipt_sha256": "2ba8a48f0e4c44f0a72e4126a06bf926a1cac2e078491201bea387306232b37b",
+  "sdk10_report_sha256": "82bc454f84932059cd2a752d063e11b9983e44a830c6dcdce5ccd304731074c1",
+  "core": {
+    "version": "1.0.4",
+    "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd"
+  },
+  "sdk_version": "1.0.0-dev",
+  "frozen_artifacts": 110,
+  "historical_fresh": {
+    "passed": 3840,
+    "failed": 0,
+    "suites": {
+      "scripts/sdk_blockchain_validate.py": 145,
+      "scripts/sdk_event_validate.py": 205,
+      "scripts/sdk_exchange_validate.py": 197,
+      "scripts/sdk_language_binding_validate.py": 214,
+      "scripts/sdk_licensing_dependency_validate.py": 286,
+      "scripts/sdk_mercaweave_validate.py": 95,
+      "scripts/sdk_merchant_validate.py": 138,
+      "scripts/sdk_monetary_validate.py": 183,
+      "scripts/sdk_native_crypto_validate.py": 171,
+      "scripts/sdk_protocol_validate.py": 219,
+      "scripts/sdk_rpc_schema_validate.py": 192,
+      "scripts/sdk_rpc_transport_validate.py": 150,
+      "scripts/sdk_security_testing_validate.py": 307,
+      "scripts/sdk_specification_validate.py": 1076,
+      "scripts/sdk_standard_pq_validate.py": 157,
+      "scripts/sdk_wallet_recovery_validate.py": 105
+    },
+    "validator_sha256": {
+      "scripts/sdk_blockchain_validate.py": "375240b72a33102d0daa755dab62bbafed5dd5a3bcb713dacfd0c43381a621e1",
+      "scripts/sdk_event_validate.py": "18199b3379da5439b3bc62995ea75595fe2e1803afdae3fe21a76edf74899d3e",
+      "scripts/sdk_exchange_validate.py": "cde860431aa069b5be9225cc70914ce3a09959d6d37b21aecbcd9ed757ae802d",
+      "scripts/sdk_language_binding_validate.py": "e0388f6c6c734d289a1fc837f6f1f62d71e3dd74b424a0bf8d066829b6ef9552",
+      "scripts/sdk_licensing_dependency_validate.py": "65c975cfec0a7cf2dbd8dece1a0d05dfc1b3d85bfb37984127bd62aeb7ef86f1",
+      "scripts/sdk_mercaweave_validate.py": "47dfbf27abe64681d8fab677338383d31f0357738bd2601a5989454ce7274081",
+      "scripts/sdk_merchant_validate.py": "04234522ff4e76a83eb3f80b41aeb888f8c09512ce8d67c5344a75411bc413ba",
+      "scripts/sdk_monetary_validate.py": "9f2a42f206a92367b96a58df000870ca247aaf8679e81d3b54d09da4d80c8e7b",
+      "scripts/sdk_native_crypto_validate.py": "88c41080f8485944493b3ab35d88c8e0fae1c85b244baeb6b3ca372c64e776db",
+      "scripts/sdk_protocol_validate.py": "8045fdece0892e9326653af70d47506eb8c99fc6d7abca9164d33f034cfa088a",
+      "scripts/sdk_rpc_schema_validate.py": "e9e740661c1c547261e400a54de85f886aac20cb65656c372283903f9081f84d",
+      "scripts/sdk_rpc_transport_validate.py": "e47e3324e028bebeec60ac848303fb567e75ed7af83cb9691098599cb5c99f39",
+      "scripts/sdk_security_testing_validate.py": "f1fd73cb1a8b45977b213d247eb474005a41ffd58017806e9702b7bfaf582d33",
+      "scripts/sdk_specification_validate.py": "1595235a9fe3bc0c349786b5a8fc2a2ba7f505f070149445245b9da35fc57f86",
+      "scripts/sdk_standard_pq_validate.py": "7459bcffafbd6e0d6af8d7d8a5b89cadbb00e91db69870e59e897c385c6c9f3f",
+      "scripts/sdk_wallet_recovery_validate.py": "f98c63bff6bb7b6bc595b0c3d50a4c4390d24713901112bb91676fa612eefa9c"
+    }
+  },
+  "typescript_snapshot_files": 228,
+  "typescript_archive_members": 499,
+  "python_wheel_members": 118,
+  "go_snapshot_files": 353,
+  "go_inputs_verified": 353,
+  "historical_go_contexts": {
+    ".qualification/sdk10/integrated/source-attempt1.jsonl": {
+      "count": 1122,
+      "sha256": "e66c5c25fe42dd94e6219d0f1f402c99ed53bc6420a120f6d42f3efa5de42329"
+    },
+    ".qualification/sdk10/integrated/race-attempt1.jsonl": {
+      "count": 1122,
+      "sha256": "dc5c933ac0351a5acb1df66f0c0fdd7261265511c1145bb44c27daebc64cfd70"
+    },
+    ".qualification/sdk10/integrated/consumer-attempt1/module-cgo0.jsonl": {
+      "count": 819,
+      "sha256": "23f8b8bfdc2a0a9bad27463aedce14349d76760497464914b61d7ab27eda66ac"
+    }
+  },
+  "sdk10_evidence_matching": 617,
+  "sdk10_evidence_excluded": [
+    {
+      "path": ".qualification/sdk10/baseline/INPUT_AUDIT.json",
+      "expected_sha256": "5924754cd670006f49f313f90d37ea26c1a59c47ec63c608d376ceaf39586661",
+      "actual_sha256": "1a3293608c49cbb8dde97edba6084665fbfa9d993549d0376545b18e9f34ce30"
+    },
+    {
+      "path": ".qualification/sdk10/native/CONSOLIDATION-attempt1.txt",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "eecc8563022c89228a977065f29ceca434e9e5af1441b78d049fd638cf59a6be"
+    },
+    {
+      "path": ".qualification/sdk10/storage/CONSOLIDATION-attempt1.txt",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "c364ba5b69b72b4be2085d4eefd4a47e57a39403e1f9864cf825adcea9a3d75c"
+    }
+  ],
+  "native_install_entries": 11,
+  "native_exports": [
+    "mca_double_sha256",
+    "mca_get_abi_version",
+    "mca_get_capabilities",
+    "mca_get_domain",
+    "mca_get_library_version",
+    "mca_hkdf_sha3_384",
+    "mca_hmac_sha3_384",
+    "mca_master_seed_destroy",
+    "mca_master_seed_export",
+    "mca_master_seed_generate",
+    "mca_master_seed_import",
+    "mca_master_seed_keypair",
+    "mca_master_seed_memory_status",
+    "mca_mercaweave_address_nonce",
+    "mca_mercaweave_key_commitment",
+    "mca_mercaweave_keypair_derive",
+    "mca_mercaweave_records_mac",
+    "mca_mldsa65_keypair_from_seed",
+    "mca_mldsa65_keypair_generate",
+    "mca_mldsa65_sign",
+    "mca_mldsa65_verify",
+    "mca_portable_export",
+    "mca_portable_import",
+    "mca_pqh384",
+    "mca_public_key_destroy",
+    "mca_public_key_export",
+    "mca_public_key_import",
+    "mca_random_bytes",
+    "mca_secret_key_destroy",
+    "mca_secret_key_export",
+    "mca_secret_key_memory_status",
+    "mca_secret_key_public_key",
+    "mca_sha256",
+    "mca_sha3_384",
+    "mca_standard_key_commitment",
+    "mca_standard_keypair_derive",
+    "mca_tagged_sha256",
+    "mca_validate_protocol_context",
+    "mca_wallet_crypto_profile",
+    "mca_wallet_key_destroy",
+    "mca_wallet_key_generate",
+    "mca_wallet_key_memory_status",
+    "mca_wallet_key_open_chunk",
+    "mca_wallet_key_open_seed",
+    "mca_wallet_key_seal_chunk",
+    "mca_wallet_key_seal_seed",
+    "mca_wallet_key_unwrap",
+    "mca_wallet_key_wrap"
+  ],
+  "native_abi": 65536,
+  "native_capabilities": 1023,
+  "sdk8_integrity_log_sha256": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+  "owned_fixtures_stopped": true,
+  "sealed_ledger_unchanged": true,
+  "private_records_verified_and_ignored": true,
+  "subphase": "SDK11.1",
+  "owner_acceptance": "The owner accepted the SDK10 completion checkpoint and authorized SDK11.1 through SDK11.12.",
+  "frozen_scope": {
+    "requirements": "specifications/SDK_REQUIREMENTS_TRACEABILITY.json",
+    "deferred": "specifications/SDK_DEFERRED_REQUIREMENTS.json",
+    "sdk11": [
+      "DEF-021",
+      "DEF-022",
+      "DEF-023"
+    ],
+    "sdk12": [
+      "DEF-024",
+      "DEF-025",
+      "DEF-026",
+      "DEF-027"
+    ],
+    "future": [
+      "DEF-028",
+      "DEF-029",
+      "DEF-030"
+    ]
+  },
+  "environment": {
+    "linux": "Ubuntu 22.04 WSL2 Linux 6.6.87.2 x86-64",
+    "windows_probe": "Native Windows x64 10.0.26300 available via host interop; qualification pending",
+    "hardware": {
+      "processor": "AMD Ryzen 5 4600G",
+      "available_logical_cpus": 12,
+      "wsl_visible_ram_gib": 13,
+      "qualification_free_disk_gib": 846
+    },
+    "python": "3.10.12-1~22.04.19",
+    "node_baseline": [
+      "22.24.0",
+      "24.24.0"
+    ],
+    "node_default_shell": "20.20.1",
+    "npm_default_shell": "10.8.2",
+    "go": "1.27.5 linux/amd64",
+    "gcc": "11.4.0-1ubuntu1~22.04.5",
+    "clang": "14.0.0-1ubuntu1.1",
+    "cmake": "3.31.10",
+    "ninja": "1.10.1",
+    "binutils": "2.38-4ubuntu2.14",
+    "glibc": "2.35-0ubuntu3.19",
+    "openssl_system": "3.0.2-0ubuntu1.31",
+    "sqlite_system": "3.37.2-2ubuntu0.10",
+    "openssl_bundled_node": "3.5.10",
+    "sqlite_bundled_node": "3.54.1",
+    "host_scope": "Existing qualified development baseline; new platform and production qualification pending"
+  },
+  "evidence_sha256": {
+    "SDK10_EVIDENCE_HASH_AUDIT.json": "c53e367877c2203d099e96a3206034e1faa408e85301057093b3b52f938adcb6",
+    "INPUT_AUDIT.json": "841df0a1cde19fbf871ca2682e8e6f56ab9fab64e1e957c968cee416eeef45ba",
+    "AUTHORITATIVE_MAIN.txt": "6b52151fb690181278a19768a5a05af0b37591135d4199491652bc3c1beba19c"
+  }
+}

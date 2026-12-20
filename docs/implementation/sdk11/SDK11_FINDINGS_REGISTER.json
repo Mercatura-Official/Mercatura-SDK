@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "inherited_matters": [
+    {
+      "id": "SDK3-BUILD-001",
+      "severity": "MEDIUM",
+      "state": "INHERITED_RESTRICTED",
+      "restriction": "Restricted setuptools build conditions; preserve explicit inclusion and exact artifacts; corrected toolchain remains future work",
+      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+    },
+    {
+      "id": "COINBASE-MATURITY-POLICY",
+      "state": "INHERITED_OPEN",
+      "restriction": "Consensus100 candidate eligibility versus101 normal Core wallet selection; no Core or consensus policy change",
+      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+    },
+    {
+      "id": "REPEATED-DESTINATION-CORE-RPC",
+      "state": "INHERITED_OPEN",
+      "restriction": "Construction limitation, not destination uniqueness consensus; preserve ordered outputs and exact mapping",
+      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+    },
+    {
+      "id": "SDK4-HISTORY-001",
+      "state": "INHERITED_RESTRICTED",
+      "restriction": "Bounded SDK processing does not bound internal Core wallet-history RPC cost; preserve orphan/removed evidence and completeness",
+      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+    },
+    {
+      "id": "SDK9-NATIVE-003",
+      "severity": "LOW",
+      "state": "INHERITED_RESTRICTED",
+      "restriction": "Node24 independent24-byte OpenSSL exit allocation; retain Node22 clean sanitizer evidence; no Go defect demonstrated",
+      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+    },
+    {
+      "id": "SDK9-GROUP-001-PYTHON",
+      "severity": "MEDIUM",
+      "state": "INHERITED_RESTRICTED",
+      "restriction": "Python concurrent portable group export needs serialized completion; full backups preserve ownership; Go must use canonical bounded ordering; no Python correction authorized",
+      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+    },
+    {
+      "id": "RETIREMENT-ATTESTATION-GRAMMAR",
+      "state": "INHERITED_COMPATIBILITY_RESTRICTION",
+      "restriction": "Preserve Python-v1 integer and TypeScript-v1 boolean values and their original digests; Go accepts both explicitly named grammars. Canonicalization is future format work.",
+      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+    },
+    {
+      "id": "SDK10-EVIDENCE-001",
+      "severity": "LOW",
+      "state": "INHERITED_REUSE_RESTRICTION",
+      "restriction": "Exclude three derived summaries with digest discrepancies. Preserve the original digests and records. Use qualified underlying files and independent current evidence.",
+      "sdk11_status": "BASELINE_REVERIFIED",
+      "evidence": "SDK11_1_QUALIFICATION.json"
+    }
+  ],
+  "sdk11_findings": []
+}

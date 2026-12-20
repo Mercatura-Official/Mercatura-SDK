@@ -1221,13 +1221,13 @@
       "id": "SDK10.15",
       "title": "Integrated qualification",
       "weight": 11,
-      "status": "QUALIFIED_PENDING_SYNC",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "bd18248fcf985924b4acebe5d8d3ddb7843883c3",
       "requirements": [
         {
           "id": "SDK10.15.1",
           "requirement": "Module/isolated consumers/public interfaces/dependency/license/native handling/RPC-only",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_15_QUALIFICATION.json",
             "SDK10_THREE_LANGUAGE_COMPATIBILITY.json",
@@ -1237,7 +1237,7 @@
         {
           "id": "SDK10.15.2",
           "requirement": "Protocol/shared vectors/address/amount/error/RPC/transactions/PSBT/crypto/fees",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_15_QUALIFICATION.json",
             "SDK10_THREE_LANGUAGE_COMPATIBILITY.json",
@@ -1247,7 +1247,7 @@
         {
           "id": "SDK10.15.3",
           "requirement": "Native resource/lock/cancel/concurrency/interop/sanitizer and race",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_15_QUALIFICATION.json",
             "SDK10_THREE_LANGUAGE_COMPATIBILITY.json",
@@ -1257,7 +1257,7 @@
         {
           "id": "SDK10.15.4",
           "requirement": "Storage migrations/process failure/claims/pagination/exhaustion/backup/restart",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_15_QUALIFICATION.json",
             "SDK10_THREE_LANGUAGE_COMPATIBILITY.json",
@@ -1267,7 +1267,7 @@
         {
           "id": "SDK10.15.5",
           "requirement": "Independent Standard PQ/MercaWeave/mixed/watch-only/offline/recovery/ambiguous submission",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_15_QUALIFICATION.json",
             "SDK10_THREE_LANGUAGE_COMPATIBILITY.json",
@@ -1277,7 +1277,7 @@
         {
           "id": "SDK10.15.6",
           "requirement": "Exchange live financial and concurrent accounting/recovery",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_15_QUALIFICATION.json",
             "SDK10_THREE_LANGUAGE_COMPATIBILITY.json",
@@ -1287,7 +1287,7 @@
         {
           "id": "SDK10.15.7",
           "requirement": "Merchant live payment/refund/scope/access/watch-only/payout qualification",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_15_QUALIFICATION.json",
             "SDK10_THREE_LANGUAGE_COMPATIBILITY.json",
@@ -1297,7 +1297,7 @@
         {
           "id": "SDK10.15.8",
           "requirement": "Events/webhook replay/dedup/TLS/restart and three-language formats",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_15_QUALIFICATION.json",
             "SDK10_THREE_LANGUAGE_COMPATIBILITY.json",
@@ -1307,7 +1307,7 @@
         {
           "id": "SDK10.15.9",
           "requirement": "Complete 405 declaration/902 method applicable parity and traceability",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_15_QUALIFICATION.json",
             "SDK10_THREE_LANGUAGE_COMPATIBILITY.json",
@@ -1317,7 +1317,7 @@
         {
           "id": "SDK10.15.10",
           "requirement": "go test, go test -race, go vet, applicable targeted fuzz/property checks",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_15_QUALIFICATION.json",
             "SDK10_THREE_LANGUAGE_COMPATIBILITY.json",
@@ -1327,7 +1327,7 @@
         {
           "id": "SDK10.15.11",
           "requirement": "Examples/docs/security findings/restrictions/evidence source and consumer count separation",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_15_QUALIFICATION.json",
             "SDK10_THREE_LANGUAGE_COMPATIBILITY.json",
@@ -1340,51 +1340,75 @@
       "id": "SDK10.16",
       "title": "Final audit",
       "weight": 2,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNC",
       "commit": null,
       "requirements": [
         {
           "id": "SDK10.16.1",
           "requirement": "All 16 subphases accepted with separate commits and final technical inventories",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_16_QUALIFICATION.json",
+            "SDK10_COMPLETION_REPORT.md",
+            "SDK10_COMPLETION_RECEIPT.json (written after verified implementation sync)"
+          ]
         },
         {
           "id": "SDK10.16.2",
           "requirement": "No unresolved mandatory SDK10 requirement or HIGH/CRITICAL finding",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_16_QUALIFICATION.json",
+            "SDK10_COMPLETION_REPORT.md",
+            "SDK10_COMPLETION_RECEIPT.json (written after verified implementation sync)"
+          ]
         },
         {
           "id": "SDK10.16.3",
           "requirement": "110 frozen hashes, Core, Python, TypeScript, native, historical snapshots intact",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_16_QUALIFICATION.json",
+            "SDK10_COMPLETION_REPORT.md",
+            "SDK10_COMPLETION_RECEIPT.json (written after verified implementation sync)"
+          ]
         },
         {
           "id": "SDK10.16.4",
           "requirement": "Private decisions/reports ignored and untracked; fixture jobs safely stopped",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_16_QUALIFICATION.json",
+            "SDK10_COMPLETION_REPORT.md",
+            "SDK10_COMPLETION_RECEIPT.json (written after verified implementation sync)"
+          ]
         },
         {
           "id": "SDK10.16.5",
           "requirement": "Completion report/commit/push; HEAD=origin/main=direct authoritative main; clean tree",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_16_QUALIFICATION.json",
+            "SDK10_COMPLETION_REPORT.md",
+            "SDK10_COMPLETION_RECEIPT.json (written after verified implementation sync)"
+          ]
         },
         {
           "id": "SDK10.16.6",
           "requirement": "Combined private report, elapsed time, sync evidence and SDK11 continuation only",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_16_QUALIFICATION.json",
+            "SDK10_COMPLETION_REPORT.md",
+            "SDK10_COMPLETION_RECEIPT.json (written after verified implementation sync)"
+          ]
         }
       ]
     }
   ],
-  "accepted_sdk10_percent": 87,
-  "accepted_overall_percent": 87.22,
-  "sdk10_accepted_percent": 87,
-  "overall_accepted_percent": 87.22,
-  "last_synchronized_commit": "8800e352241eda1b225abbb8c4606c4d49cfb676"
+  "accepted_sdk10_percent": 98,
+  "accepted_overall_percent": 87.88,
+  "sdk10_accepted_percent": 98,
+  "overall_accepted_percent": 87.88,
+  "last_synchronized_commit": "bd18248fcf985924b4acebe5d8d3ddb7843883c3"
 }

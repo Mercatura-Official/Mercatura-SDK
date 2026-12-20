@@ -17,13 +17,16 @@ explicit compiler paths; no system tool changes or application-time downloads.
 
 ## Packages and dependency direction
 
-Pure Go foundations: `amounts`, `addresses`, `network`, `errors`, `compatibility`.
+Pure Go foundations: `amounts`, `addresses`, `identifiers`, `network`, `errors`.
+Compatibility values live in the root and `rpc` packages.
 Transport and read interfaces: `rpc`, `blockchain`, `mining`.
 Protocol serialization and typed authorization: `transactions`, `psbt`.
 Native C ABI ownership: `native`; public cryptographic composition: `crypto`.
-SQLite provider/schema machinery: `internal/sqlite`, `internal/storage`.
-Independent custody and durable financial state: `wallet`, `standardpq`,
-`mercaweave`, `recovery`.
+SQLite provider/schema machinery: `internal/sqlite` and sealed `internal/financialdb`
+plus public storage owners in `wallet`, `exchange`, `events` and `transactions`.
+Independent Standard PQ custody, durable state and recovery compose the `wallet`
+package. MercaWeave public records live in `mercaweave`; wallet group controllers
+compose them. No separate `standardpq` or `recovery` package stub is needed.
 Integrations: `exchange`, `merchant`; shared replay/authentication: `events`.
 Executable examples import only controlled public packages.
 

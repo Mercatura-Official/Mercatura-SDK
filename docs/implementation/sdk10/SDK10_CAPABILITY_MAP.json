@@ -8090,7 +8090,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.ConnectionState",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -8233,7 +8233,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Client",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -8376,7 +8376,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Request",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -8519,7 +8519,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Response",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -8662,7 +8662,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Codec",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -8805,7 +8805,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Credentials",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -8948,7 +8948,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.CredentialProvider",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -9091,7 +9091,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.StaticCredentials",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -9234,7 +9234,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.EnvironmentCredentials",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -9377,7 +9377,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.ApplicationCredentials",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -9520,7 +9520,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.CookieCredentials",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -9663,7 +9663,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Endpoint",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -9806,7 +9806,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Method",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -9949,7 +9949,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.CapabilityState",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -10092,7 +10092,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Method",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -10235,7 +10235,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Method",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -10378,7 +10378,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Catalogue",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -10521,7 +10521,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.TypedClient",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -10664,7 +10664,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.TypedClient",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -10807,7 +10807,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.TypedClient",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -10950,7 +10950,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Execute",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -11093,7 +11093,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.TypedClient",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -11496,7 +11496,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Response",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -11639,7 +11639,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Client",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -11782,7 +11782,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.Client",
       "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "tests": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -28712,7 +28712,7 @@
           "go_equivalent": [
             "rpc.Client.State"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -28729,7 +28729,7 @@
           "go_equivalent": [
             "rpc.Client.Synchronized"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -28746,7 +28746,7 @@
           "go_equivalent": [
             "rpc.Client.FinanciallyReady"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -28763,7 +28763,7 @@
           "go_equivalent": [
             "rpc.Client.ForWallet"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -28780,7 +28780,7 @@
           "go_equivalent": [
             "rpc.Client.Call"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -28797,7 +28797,7 @@
           "go_equivalent": [
             "rpc.Client.Batch"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -28814,7 +28814,7 @@
           "go_equivalent": [
             "rpc.Client.Close"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -28824,7 +28824,7 @@
         }
       ],
       "go_interface": "rpc.Client",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -28956,7 +28956,7 @@
             "rpc.Request.MarshalJSON",
             "rpc.Codec.Decode"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -28966,7 +28966,7 @@
         }
       ],
       "go_interface": "rpc.Request",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -29097,7 +29097,7 @@
           "go_equivalent": [
             "rpc.Response.Successful"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -29107,7 +29107,7 @@
         }
       ],
       "go_interface": "rpc.Response",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -29238,7 +29238,7 @@
           "go_equivalent": [
             "rpc.Codec.Decode"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -29255,7 +29255,7 @@
           "go_equivalent": [
             "rpc.Codec.Encode"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -29273,7 +29273,7 @@
             "rpc.Codec.Encode",
             "rpc.Request.MarshalJSON"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -29291,7 +29291,7 @@
             "rpc.Codec.Encode",
             "rpc.Client.Batch"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -29308,7 +29308,7 @@
           "go_equivalent": [
             "rpc.Codec.DecodeResponse"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -29325,7 +29325,7 @@
           "go_equivalent": [
             "rpc.Client.Batch"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -29335,7 +29335,7 @@
         }
       ],
       "go_interface": "rpc.Codec",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -29468,7 +29468,7 @@
             "rpc.StaticCredentials",
             "rpc.Client.Call"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -29478,7 +29478,7 @@
         }
       ],
       "go_interface": "rpc.Credentials",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -29609,7 +29609,7 @@
           "go_equivalent": [
             "rpc.CredentialProvider.Credentials"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -29619,7 +29619,7 @@
         }
       ],
       "go_interface": "rpc.CredentialProvider",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -29751,7 +29751,7 @@
             "rpc.StaticCredentials",
             "rpc.CredentialProvider.Credentials"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -29761,7 +29761,7 @@
         }
       ],
       "go_interface": "rpc.StaticCredentials",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -29892,7 +29892,7 @@
           "go_equivalent": [
             "rpc.EnvironmentCredentials.Credentials"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -29902,7 +29902,7 @@
         }
       ],
       "go_interface": "rpc.EnvironmentCredentials",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -30033,7 +30033,7 @@
           "go_equivalent": [
             "rpc.ApplicationCredentials.Credentials"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -30043,7 +30043,7 @@
         }
       ],
       "go_interface": "rpc.ApplicationCredentials",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -30174,7 +30174,7 @@
           "go_equivalent": [
             "rpc.CookieCredentials.Credentials"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -30184,7 +30184,7 @@
         }
       ],
       "go_interface": "rpc.CookieCredentials",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -30315,7 +30315,7 @@
           "go_equivalent": [
             "rpc.NewEndpoint"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -30332,7 +30332,7 @@
           "go_equivalent": [
             "rpc.Endpoint.Path"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -30349,7 +30349,7 @@
           "go_equivalent": [
             "rpc.Endpoint.ForWallet"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -30368,7 +30368,7 @@
             "rpc.New",
             "rpc.Client.Call"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -30378,7 +30378,7 @@
         }
       ],
       "go_interface": "rpc.Endpoint",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -30509,7 +30509,7 @@
           "go_equivalent": [
             "rpc.Method.Domain"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -30526,7 +30526,7 @@
           "go_equivalent": [
             "rpc.Method.Operational"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -30536,7 +30536,7 @@
         }
       ],
       "go_interface": "rpc.Method",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -30667,7 +30667,7 @@
           "go_equivalent": [
             "rpc.TypedClient.BlockHash"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -30677,7 +30677,7 @@
         }
       ],
       "go_interface": "rpc.TypedClient",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -30808,7 +30808,7 @@
           "go_equivalent": [
             "rpc.TypedClient.BlockHeader"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -30818,7 +30818,7 @@
         }
       ],
       "go_interface": "rpc.TypedClient",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -30949,7 +30949,7 @@
           "go_equivalent": [
             "rpc.TypedClient.TxOut"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -30959,7 +30959,7 @@
         }
       ],
       "go_interface": "rpc.TypedClient",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -31090,7 +31090,7 @@
           "go_equivalent": [
             "rpc.Execute"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31107,7 +31107,7 @@
           "go_equivalent": [
             "rpc.TypedClient.ChainInfo"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31124,7 +31124,7 @@
           "go_equivalent": [
             "rpc.TypedClient.NetworkInfo"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31141,7 +31141,7 @@
           "go_equivalent": [
             "rpc.TypedClient.BlockHash"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31158,7 +31158,7 @@
           "go_equivalent": [
             "rpc.TypedClient.BlockHeader"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31175,7 +31175,7 @@
           "go_equivalent": [
             "rpc.TypedClient.TxOut"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31192,7 +31192,7 @@
           "go_equivalent": [
             "rpc.TypedClient.WalletInfo"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31209,7 +31209,7 @@
           "go_equivalent": [
             "rpc.TypedClient.WalletTransaction"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31226,7 +31226,7 @@
           "go_equivalent": [
             "rpc.Client.Capability"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31236,7 +31236,7 @@
         }
       ],
       "go_interface": "rpc.TypedClient",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -31524,7 +31524,7 @@
             "rpc.Client.Call",
             "rpc.Client.Do"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31542,7 +31542,7 @@
             "rpc.New",
             "rpc.Client.Call"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31559,7 +31559,7 @@
           "go_equivalent": [
             "rpc.Client.Close"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31569,7 +31569,7 @@
         }
       ],
       "go_interface": "rpc.Client",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",
@@ -31701,7 +31701,7 @@
             "rpc.New",
             "rpc.Client.Call"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31719,7 +31719,7 @@
             "rpc.Client.Call",
             "rpc.Client.Do"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31736,7 +31736,7 @@
           "go_equivalent": [
             "rpc.Client.Close"
           ],
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "go_status": "QUALIFIED_SDK10.15",
           "evidence": [
             "SDK10_5_QUALIFICATION.json",
             "SDK10_6_QUALIFICATION.json",
@@ -31746,7 +31746,7 @@
         }
       ],
       "go_interface": "rpc.Client",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "go_status": "QUALIFIED_SDK10.15",
       "evidence": [
         "SDK10_5_QUALIFICATION.json",
         "SDK10_6_QUALIFICATION.json",

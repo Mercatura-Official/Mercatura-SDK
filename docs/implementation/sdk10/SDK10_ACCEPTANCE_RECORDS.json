@@ -103,8 +103,8 @@
       "id": "SDK10.15",
       "title": "Integrated qualification",
       "weight": 11,
-      "status": "NOT_STARTED",
-      "commit": null
+      "status": "ACCEPTED",
+      "commit": "bd18248fcf985924b4acebe5d8d3ddb7843883c3"
     },
     {
       "id": "SDK10.16",
@@ -114,7 +114,7 @@
       "commit": null
     }
   ],
-  "sdk10_accepted_percent": 87,
-  "overall_accepted_percent": 87.22,
-  "last_synchronized_commit": "8800e352241eda1b225abbb8c4606c4d49cfb676"
+  "sdk10_accepted_percent": 98,
+  "overall_accepted_percent": 87.88,
+  "last_synchronized_commit": "bd18248fcf985924b4acebe5d8d3ddb7843883c3"
 }

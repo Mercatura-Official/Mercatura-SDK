@@ -906,13 +906,13 @@
       "id": "SDK10.10",
       "title": "MercaWeave wallets and transactions",
       "weight": 9,
-      "status": "QUALIFIED_PENDING_SYNC",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "692a6332c2e731069d4ed14ad87d7fdbe659a187",
       "requirements": [
         {
           "id": "SDK10.10.1",
           "requirement": "Groups/identity/commitments/namespace/distribution/ownership/idempotency/retirement",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_10_QUALIFICATION.json",
             "SDK10_10_INTERFACE_MAP.json",
@@ -922,7 +922,7 @@
         {
           "id": "SDK10.10.2",
           "requirement": "Recovery attestations and original distribution/retirement evidence",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_10_QUALIFICATION.json",
             "SDK10_10_INTERFACE_MAP.json",
@@ -932,7 +932,7 @@
         {
           "id": "SDK10.10.3",
           "requirement": "Grouped/mixed transactions/fees/resources/native/offline/PSBT/consolidation",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_10_QUALIFICATION.json",
             "SDK10_10_INTERFACE_MAP.json",
@@ -942,7 +942,7 @@
         {
           "id": "SDK10.10.4",
           "requirement": "Watch-only/backups; correct canonical bounded export with sentinel",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_10_QUALIFICATION.json",
             "SDK10_10_INTERFACE_MAP.json",
@@ -952,7 +952,7 @@
         {
           "id": "SDK10.10.5",
           "requirement": "Competing handles complete out of order; portable interop and owned Core qualification",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_10_QUALIFICATION.json",
             "SDK10_10_INTERFACE_MAP.json",
@@ -965,44 +965,68 @@
       "id": "SDK10.11",
       "title": "Exchange integration",
       "weight": 10,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNC",
       "commit": null,
       "requirements": [
         {
           "id": "SDK10.11.1",
           "requirement": "Instances/wallet roles/backup readiness/permanent customer deposits/settlement/reorg/credits",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_11_QUALIFICATION.json",
+            "SDK10_11_INTERFACE_MAP.json",
+            "SDK10_11_EXCHANGE.md"
+          ]
         },
         {
           "id": "SDK10.11.2",
           "requirement": "Withdrawal request/approval/claims/reservations/immutable batches/repeated outputs/exact fees",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_11_QUALIFICATION.json",
+            "SDK10_11_INTERFACE_MAP.json",
+            "SDK10_11_EXCHANGE.md"
+          ]
         },
         {
           "id": "SDK10.11.3",
           "requirement": "Original signed evidence/uncertain recovery/consolidation/internal transfers",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_11_QUALIFICATION.json",
+            "SDK10_11_INTERFACE_MAP.json",
+            "SDK10_11_EXCHANGE.md"
+          ]
         },
         {
           "id": "SDK10.11.4",
           "requirement": "Hot/cold liquidity/replenishment authorization/offline PSBT/treasury",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_11_QUALIFICATION.json",
+            "SDK10_11_INTERFACE_MAP.json",
+            "SDK10_11_EXCHANGE.md"
+          ]
         },
         {
           "id": "SDK10.11.5",
           "requirement": "Accounting/reconciliation/durable events/replay/recovery; default 24 confirmations",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_11_QUALIFICATION.json",
+            "SDK10_11_INTERFACE_MAP.json",
+            "SDK10_11_EXCHANGE.md"
+          ]
         },
         {
           "id": "SDK10.11.6",
           "requirement": "Concurrency/fencing/bounded queues/stale workers/cancellation and independent live Go workflows",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_11_QUALIFICATION.json",
+            "SDK10_11_INTERFACE_MAP.json",
+            "SDK10_11_EXCHANGE.md"
+          ]
         }
       ]
     },
@@ -1250,9 +1274,9 @@
       ]
     }
   ],
-  "accepted_sdk10_percent": 50,
-  "accepted_overall_percent": 85.0,
-  "sdk10_accepted_percent": 50,
-  "overall_accepted_percent": 85.0,
-  "last_synchronized_commit": "7ada301eb8d05403d49e6afe6c6517f2e0611a21"
+  "accepted_sdk10_percent": 59,
+  "accepted_overall_percent": 85.54,
+  "sdk10_accepted_percent": 59,
+  "overall_accepted_percent": 85.54,
+  "last_synchronized_commit": "692a6332c2e731069d4ed14ad87d7fdbe659a187"
 }

@@ -4,6 +4,7 @@
 package exchange
 
 import (
+	"context"
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
@@ -25,6 +26,14 @@ var coreWalletPattern = regexp.MustCompile(`^[A-Za-z0-9_-]{1,128}$`)
 
 func invalid() error                { return failure.New(sdk.INVALID_RESPONSE_FIELD) }
 func financial(code sdk.Code) error { return failure.New(code) }
+func contextError(ctx context.Context) error {
+	code := sdk.REQUEST_CANCELLED
+	if ctx.Err() == context.DeadlineExceeded {
+		code = sdk.REQUEST_DEADLINE_EXCEEDED
+	}
+	e, _ := sdk.New(code, sdk.Options{Cause: ctx.Err()})
+	return e
+}
 func identifiers(values ...string) error {
 	for _, v := range values {
 		if !identifierPattern.MatchString(v) {

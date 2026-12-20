@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_PENDING_SYNC",
+  "findings": [
+    {
+      "id": "SDK10-SCOPE-001",
+      "severity": "MEDIUM",
+      "state": "RESOLVED",
+      "description": "CoreWallet.PublicBinding redacted SDK-generated native integer activation heights. Exact journal scope could not match; preserved numeric identity through trusted canonical round-trip, without broadening untrusted observation copier.",
+      "affected": [
+        "sdk/go/transactions/core_wallet.go",
+        "sdk/go/wallet/groups.go"
+      ],
+      "compatibility": "Exact original redacted group binding may upgrade only at unchanged endpoint/wallet with independently matching full permanent network identity; original evidence is retained atomically. Other mismatches reject.",
+      "evidence": [
+        ".qualification/sdk10/exchange/registry-allocation-attempt1.log",
+        ".qualification/sdk10/exchange/registry-allocation-attempt2.log",
+        ".qualification/sdk10/exchange/registry-allocation-attempt3.log",
+        ".qualification/sdk10/exchange/scope-fix-attempt2.log",
+        "SDK10_11_QUALIFICATION.json",
+        "current-scope-source-attempt1.jsonl",
+        "loopback-affected-race-attempt2.jsonl"
+      ]
+    }
+  ],
+  "unresolved_high_or_critical": []
+}

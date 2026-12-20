@@ -68,8 +68,8 @@
       "id": "SDK10.10",
       "title": "MercaWeave wallets and transactions",
       "weight": 9,
-      "status": "NOT_STARTED",
-      "commit": null
+      "status": "ACCEPTED",
+      "commit": "692a6332c2e731069d4ed14ad87d7fdbe659a187"
     },
     {
       "id": "SDK10.11",
@@ -114,7 +114,7 @@
       "commit": null
     }
   ],
-  "sdk10_accepted_percent": 50,
-  "overall_accepted_percent": 85.0,
-  "last_synchronized_commit": "7ada301eb8d05403d49e6afe6c6517f2e0611a21"
+  "sdk10_accepted_percent": 59,
+  "overall_accepted_percent": 85.54,
+  "last_synchronized_commit": "692a6332c2e731069d4ed14ad87d7fdbe659a187"
 }

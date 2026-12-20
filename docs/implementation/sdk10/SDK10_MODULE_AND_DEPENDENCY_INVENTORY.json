@@ -12,6 +12,8 @@
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/blockchain",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/crypto",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/events",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/exchange",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/independent-wallet",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/mercaweave",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/exchange",
@@ -115,5 +117,6 @@
     "application_subprocess_dependencies": [],
     "qualification": "SDK10_10_QUALIFICATION.json",
     "public_types": "native opaque custody; immutable group/record/transaction values; caller-owned exact rational comparison results"
-  }
+  },
+  "sdk10_11_dependency_review": "No new dependency/engine/provider. Existing SQLite cgo supports exact exchange22 and dedicated Go event schema; no live database sharing claim. Explicit native engine/CGO requirements unchanged."
 }

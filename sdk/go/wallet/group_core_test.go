@@ -70,6 +70,9 @@ func TestGroupCoreDelegationPermanentScopeAndPublicBindingCredentialExclusion(t 
 	if e != nil || endpoint.Scheme() != "http" || endpoint.Wallet() != "owned-group" {
 		t.Fatal("public binding", e)
 	}
+	if height, ok := scope["mercaweave_height"].(json.Number); !ok || height.String() != "0" {
+		t.Fatal("numeric activation identity was redacted", scope["mercaweave_height"])
+	}
 	encoded, e := json.Marshal(scope)
 	if e != nil || bytes.Contains(encoded, []byte("owned-synthetic")) {
 		t.Fatal("credentials exposed by public binding", e)
@@ -100,9 +103,38 @@ func TestGroupCoreDelegationPermanentScopeAndPublicBindingCredentialExclusion(t 
 		t.Fatal("implicit Core group issuance", e)
 	}
 	options := CoreReceiveOptions{WalletOperation: CoreOperation{Authorize: true}, Account: 3, Purpose: "change"}
+	legacyScope := map[string]any{}
+	for key, value := range second {
+		legacyScope[key] = value
+	}
+	legacyScope["mercaweave_height"] = "[REDACTED]"
+	legacy := map[string]any{"scope": legacyScope, "host": endpoint.Host(), "port": endpoint.Port(), "scheme": endpoint.Scheme()}
+	if e = database.atomic(ctx, true, func(tx *sqlite.Tx) error { return saveInternalCheckpoint(tx, "__sdk7_core_binding", legacy, true) }); e != nil {
+		t.Fatal(e)
+	}
 	issued, e := groups.ReceiveCore(ctx, "original-core-group", options)
 	if e != nil || !issued.Equal(selected) || issuance.Load() != 1 {
 		t.Fatal("typed delegated group issuance", e)
+	}
+	if e = database.atomic(ctx, false, func(tx *sqlite.Tx) error {
+		old, e := internalCheckpoint(tx, "__sdk7_core_binding_legacy")
+		if e != nil {
+			return e
+		}
+		current, e := internalCheckpoint(tx, "__sdk7_core_binding")
+		if e != nil {
+			return e
+		}
+		if !canonicalEqual(old, legacy, 4096) {
+			t.Fatal("original scope evidence lost")
+		}
+		expected := map[string]any{"scope": second, "host": endpoint.Host(), "port": endpoint.Port(), "scheme": endpoint.Scheme()}
+		if !canonicalEqual(current, expected, 4096) {
+			t.Fatal("activation scope not repaired")
+		}
+		return nil
+	}); e != nil {
+		t.Fatal(e)
 	}
 	if _, e = groups.ReceiveCore(ctx, "original-core-group", options); !errors.Is(e, sdk.DUPLICATE_OPERATION) || issuance.Load() != 1 {
 		t.Fatal("delegated operation replay", e)

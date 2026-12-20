@@ -145,6 +145,18 @@
         ".qualification/sdk10/mercaweave/group-reverse-archives-race-attempt1.jsonl"
       ],
       "limits": "Accepted Python/TypeScript default local recovery attestation digests differ. Go explicitly supports both exact named grammars and preserves all original source evidence and completeness gates. Core commitments/portable formats/signatures are unaffected; reference sources unchanged. Default cross-language digest equality is not claimed."
+    },
+    {
+      "id": "SDK10-SCOPE-001",
+      "severity": "MEDIUM",
+      "state": "RESOLVED",
+      "finding": "CoreWallet.PublicBinding redacted SDK-generated native integer activation heights. Exact journal scope could not match; preserved numeric identity through trusted canonical round-trip, without broadening untrusted observation copier.",
+      "correction": "Exact original redacted group binding may upgrade only at unchanged endpoint/wallet with independently matching full permanent network identity; original evidence is retained atomically. Other mismatches reject.",
+      "evidence": [
+        "SDK10_11_SECURITY_FINDINGS.json",
+        "SDK10_11_QUALIFICATION.json"
+      ],
+      "limits": "Full permanent network identity and same endpoint/wallet required; original legacy checkpoint retained. No accepted Python/TypeScript/Core change."
     }
   ],
   "inherited_matters": [

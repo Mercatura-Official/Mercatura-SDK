@@ -34,7 +34,24 @@ func (w *CoreWallet) PublicBinding() (rpc.Endpoint, map[string]any, error) {
 	if e := w.scoped(); e != nil {
 		return rpc.Endpoint{}, nil, e
 	}
-	return w.operations.rpc.Endpoint(), rpcClone(w.operations.scope()), nil
+	// scope() is SDK-generated and contains native integer activation heights.
+	// The public-observation copier intentionally redacts arbitrary application
+	// object types, including native integers. Canonical round-trip this trusted
+	// exact record so its integers survive as json.Number without accepting any
+	// private handles or relaxing the general observation-copy boundary.
+	raw, e := canonicalRecord(w.operations.scope())
+	if e != nil {
+		return rpc.Endpoint{}, nil, e
+	}
+	value, e := (rpc.Codec{ResponseLimit: 4096}).Decode([]byte(raw))
+	if e != nil {
+		return rpc.Endpoint{}, nil, e
+	}
+	scope, e := rpc.Object(value)
+	if e != nil {
+		return rpc.Endpoint{}, nil, e
+	}
+	return w.operations.rpc.Endpoint(), scope, nil
 }
 
 func NewCoreWallet(client *rpc.Client, journal *Journal) (*CoreWallet, error) {

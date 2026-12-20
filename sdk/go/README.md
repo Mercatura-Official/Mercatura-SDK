@@ -19,8 +19,10 @@ SQLite storage uses the explicitly qualified existing SQLite engine/provider.
 Independent Standard PQ wallet, PSBT, backup and recovery interfaces are described
 in [the wallet guide](../../docs/go/INDEPENDENT_WALLETS.md). Independent group,
 mixed transaction, offline PSBT, distribution, monitoring and recovery interfaces
-are described in [the MercaWeave guide](../../docs/go/MERCAWEAVE.md). Exchange and
-merchant integration retain their separate mandatory implementation gates.
+are described in [the MercaWeave guide](../../docs/go/MERCAWEAVE.md). Scoped exchange
+allocation, settlement, withdrawals, grouped batches, consolidation, offline
+treasury and reconciliation are described in [the exchange guide](../../docs/go/EXCHANGE.md).
+Merchant integration retains its separate mandatory implementation gate.
 Use explicit `Close`/`defer` for resources, and never infer spending permission
 from a capability or matching balance.
 

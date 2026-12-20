@@ -97,4 +97,17 @@ func (o *OwnedJournal) ReconcileBroadcast(ctx context.Context, id string) error 
 	defer release()
 	return o.state.journal.reconcileBroadcastHeld(ctx, id)
 }
+
+// ReconcileAddress records reconciliation by a sealed SDK controller only after
+// it independently verifies original permanent issuance identity and current
+// Core ownership. This cannot dispatch another issuance or grant financial RPC
+// authority. The underlying journal checks the exact original scope and method.
+func (o *OwnedJournal) ReconcileAddress(ctx context.Context, id string, scope map[string]any, method string) error {
+	release, e := o.enter()
+	if e != nil {
+		return e
+	}
+	defer release()
+	return o.state.journal.reconcileAddressHeld(ctx, id, scope, method)
+}
 func (o *OwnedJournal) String() string { return "OwnedJournal([SDK INTERNAL SEALED SCOPE])" }

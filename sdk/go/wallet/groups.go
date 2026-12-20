@@ -348,7 +348,37 @@ func (g *GroupManager) ReceiveCore(ctx context.Context, operation string, option
 			return e
 		}
 		if prior != nil && !canonicalEqual(prior, binding, 4096) {
-			return walletError(sdk.RECOVERY_RECORD_CONFLICT)
+			// SDK10.10's public copier redacted native integer activation
+			// heights. The durable wallet identity independently pins the full
+			// network (verified above). Permit only this exact historical
+			// projection at the same endpoint and wallet, retain its original
+			// evidence, and replace it with the complete canonical scope.
+			legacyScope := map[string]any{}
+			for key, value := range scope {
+				legacyScope[key] = value
+			}
+			for _, key := range []string{"mercahash_v2_height", "mercaweave_height", "witness_resource_height"} {
+				if legacyScope[key] != nil {
+					legacyScope[key] = "[REDACTED]"
+				}
+			}
+			legacy := map[string]any{"scope": legacyScope, "host": endpoint.Host(), "port": endpoint.Port(), "scheme": endpoint.Scheme()}
+			if !canonicalEqual(prior, legacy, 4096) {
+				return walletError(sdk.RECOVERY_RECORD_CONFLICT)
+			}
+			saved, e := internalCheckpoint(tx, "__sdk7_core_binding_legacy")
+			if e != nil {
+				return e
+			}
+			if saved != nil && !canonicalEqual(saved, prior, 4096) {
+				return walletError(sdk.RECOVERY_RECORD_CONFLICT)
+			}
+			if saved == nil {
+				if e = saveInternalCheckpoint(tx, "__sdk7_core_binding_legacy", prior, true); e != nil {
+					return e
+				}
+			}
+			return saveInternalCheckpoint(tx, "__sdk7_core_binding", binding, true)
 		}
 		if prior == nil {
 			return saveInternalCheckpoint(tx, "__sdk7_core_binding", binding, true)

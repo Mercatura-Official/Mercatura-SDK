@@ -217,3 +217,81 @@ func TestEventMissingSequenceAndChangedIdentityFailClosed(t *testing.T) {
 		t.Fatal("foreign stream silently adopted", e)
 	}
 }
+
+func TestEventDeliveryRejectsCorruptFullEnvelopeAndPreservesConsumer(t *testing.T) {
+	for _, field := range []string{"schema_version", "genesis_hash", "source_id", "stream_id", "source_type", "observed_at", "payload", "event_id", "unexpected"} {
+		t.Run(field, func(t *testing.T) {
+			store, _, _ := eventFixture(t, 4)
+			ctx := context.Background()
+			if e := store.Subscribe(ctx, "consumer"); e != nil {
+				t.Fatal(e)
+			}
+			state, e := store.Snapshot(ctx)
+			if e != nil {
+				t.Fatal(e)
+			}
+			if e = store.Commit(ctx, state, []PendingEvent{{"ORIGINAL", map[string]any{"exact_units": "9007199254740993"}}}); e != nil {
+				t.Fatal(e)
+			}
+			e = store.atomic(ctx, true, func(tx *sqlite.Tx) error {
+				row, e := one(tx, "SELECT value FROM event_log WHERE sequence=?", sequenceKey(1))
+				if e != nil {
+					return e
+				}
+				value, e := object(row[0].(string), 263168)
+				if e != nil {
+					return e
+				}
+				switch field {
+				case "schema_version":
+					value[field] = int64(2)
+				case "genesis_hash":
+					value[field] = "another-genesis"
+				case "source_id":
+					value[field] = "foreign-source"
+				case "stream_id":
+					value[field] = "foreign-stream"
+				case "source_type":
+					value[field] = "UNIDENTIFIED"
+				case "observed_at":
+					value[field] = int64(-1)
+				case "payload":
+					value[field] = nil
+				case "event_id":
+					value[field] = "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+				case "unexpected":
+					value[field] = true
+				}
+				text, e := encode(value, 263168)
+				if e != nil {
+					return e
+				}
+				_, e = tx.Exec("UPDATE event_log SET value=? WHERE sequence=?", text, sequenceKey(1))
+				return e
+			})
+			if e != nil {
+				t.Fatal(e)
+			}
+			if _, e = store.Read(ctx, "consumer", 1); !errors.Is(e, sdk.STORAGE_ERROR) {
+				t.Fatal("corrupt envelope delivered", field, e)
+			}
+			e = store.atomic(ctx, false, func(tx *sqlite.Tx) error {
+				row, e := one(tx, "SELECT delivered,attempts FROM subscriptions WHERE id='consumer'")
+				if e != nil {
+					return e
+				}
+				sequence, e := sequenceNumber(row[0])
+				if e != nil {
+					return e
+				}
+				if sequence != 0 || row[1] != int64(0) {
+					return storageError()
+				}
+				return nil
+			})
+			if e != nil {
+				t.Fatal("rejected envelope advanced consumer", e)
+			}
+		})
+	}
+}

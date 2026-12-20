@@ -24,7 +24,8 @@ allocation, settlement, withdrawals, grouped batches, consolidation, offline
 treasury and reconciliation are described in [the exchange guide](../../docs/go/EXCHANGE.md).
 Permanent invoices, payment monitoring, explicit refunds, payouts, grouped
 consolidation, merchant scopes, watch-only gateways and offline custody are
-described in [the merchant guide](../../docs/go/MERCHANT.md). Qualification and
+described in [the merchant guide](../../docs/go/MERCHANT.md). Durable replay and
+authenticated notifications are described in [the event/webhook guide](../../docs/go/EVENTS_AND_WEBHOOKS.md). Qualification and
 acceptance remain recorded separately in the SDK10 implementation reports.
 Use explicit `Close`/`defer` for resources, and never infer spending permission
 from a capability or matching balance.

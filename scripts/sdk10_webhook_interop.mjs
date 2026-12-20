@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Maintainer-only format verification; no Node application runtime dependency.
+import {isDeepStrictEqual}from'node:util';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath}from'node:url';import {createHash}from'node:crypto';
+import {WebhookSecret,WebhookRetryPolicy,webhookFrame,webhookMAC,webhookHeaders,verifyWebhook}from'../sdk/typescript/dist/esm/merchant-webhook-auth.js';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url))),out=process.argv[2],go=JSON.parse(fs.readFileSync(path.join(out,'GO.json'))),body=Buffer.from(go.body_hex,'hex'),secret=new WebhookSecret(Buffer.from(go.secret_hex,'hex'));let checks=0;
+function check(b){if(!b)throw Error('webhook interoperability mismatch');checks++}
+for(const row of JSON.parse(fs.readFileSync(path.join(root,'docs/implementation/sdk8/SDK8_WEBHOOK_REFERENCE_VECTORS.json'))).cases){const s=new WebhookSecret(Buffer.from(row.secret_hex,'hex')),b=Buffer.from(row.body_hex,'hex'),ts=BigInt(row.timestamp_uint64_decimal);check(Buffer.from(webhookFrame(ts,row.event_id_utf8,b)).toString('hex')===row.frame_hex);check(webhookMAC(s,ts,row.event_id_utf8,b)===row.hmac_sha3_384_hex);s.close()}
+for(const now of [1699999700n,1700000000n,1700000300n])check(Buffer.from(verifyWebhook(secret,go.headers,body,{now}).body).equals(body));check(isDeepStrictEqual(new WebhookRetryPolicy().toRecord(),go.policy));
+const headers=webhookHeaders(secret,1700000016n,go.headers['X-Mercatura-Event-Id'],body);fs.writeFileSync(path.join(out,'TYPESCRIPT.json'),JSON.stringify({status:'PASS',checks,body_hex:body.toString('hex'),headers,accepted_source_sha256:createHash('sha256').update(fs.readFileSync(path.join(root,'sdk/typescript/dist/esm/merchant-webhook-auth.js'))).digest('hex')},null,2)+'\n');secret.close();console.log('PASS TypeScript webhook interop',checks);

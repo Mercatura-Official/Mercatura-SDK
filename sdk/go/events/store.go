@@ -3,6 +3,7 @@ package events
 
 import (
 	"context"
+	"encoding/hex"
 	sdk "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/failure"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/sqlite"
@@ -403,6 +404,10 @@ func (s *Store) Read(ctx context.Context, subscription string, limit int) (out [
 	if !identifierPattern.MatchString(subscription) || limit < 1 || limit > 1000 {
 		return nil, invalid()
 	}
+	identity, e := s.Identity().Record()
+	if e != nil {
+		return nil, e
+	}
 	err = s.atomic(ctx, true, func(tx *sqlite.Tx) error {
 		r, e := one(tx, "SELECT acknowledged,delivered,active FROM subscriptions WHERE id=?", subscription)
 		if e != nil {
@@ -458,12 +463,27 @@ func (s *Store) Read(ctx context.Context, subscription string, limit int) (out [
 			if e != nil {
 				return e
 			}
+			version, e := signed(value["schema_version"])
+			if e != nil || version != 1 || len(value) != 10 || value["genesis_hash"] != identity["genesis_hash"] || value["source_id"] != identity["source_id"] || value["stream_id"] != identity["stream_id"] || value["source_type"] != "RPC_POLLING" {
+				return storageError()
+			}
+			observed, e := signed(value["observed_at"])
+			if e != nil || observed < 0 {
+				return storageError()
+			}
+			if _, ok := value["payload"].(map[string]any); !ok {
+				return storageError()
+			}
 			seq, ok := value["sequence"].(string)
 			if !ok || seq != strconv.FormatUint(sequence, 10) {
 				return storageError()
 			}
 			eventID, ok := value["event_id"].(string)
 			if !ok || len(eventID) != 32 {
+				return storageError()
+			}
+			identifier, e := hex.DecodeString(eventID)
+			if e != nil || hex.EncodeToString(identifier) != eventID {
 				return storageError()
 			}
 			kind, ok := value["event_type"].(string)

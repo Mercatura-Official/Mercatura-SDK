@@ -31,14 +31,14 @@ type PollerOptions struct {
 // completeness; exchange monitoring separately normalizes permanent wallet history.
 type Poller struct {
 	rpc     *rpc.Client
-	store   *Store
+	store   CheckpointStore
 	options PollerOptions
 	gate    sync.Mutex
 	stop    context.Context
 	cancel  context.CancelFunc
 }
 
-func NewPoller(client *rpc.Client, store *Store, options PollerOptions) (*Poller, error) {
+func NewPoller(client *rpc.Client, store CheckpointStore, options PollerOptions) (*Poller, error) {
 	if client == nil || client.State() == rpc.Closed || store == nil {
 		return nil, invalid()
 	}

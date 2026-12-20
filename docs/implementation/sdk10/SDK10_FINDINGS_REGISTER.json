@@ -171,6 +171,18 @@
         ".qualification/sdk10/merchant/adjacent-race-attempt1.jsonl"
       ],
       "limits": "Availability correction before acceptance; no demonstrated financial replay or accepted Core/reference/native modification. Current source/race and pending-writer regression tests pass; no pre-correction dynamic reproduction is claimed."
+    },
+    {
+      "id": "SDK10-EVENT-001",
+      "severity": "MEDIUM",
+      "state": "RESOLVED",
+      "finding": "Code inspection identified that the shared event reader could advance a consumer without validating the entire stored envelope identity. New corruption cases cover mismatched source, stream, genesis, schema, payload, timestamp, event ID and fields.",
+      "correction": "Validate original full qualified envelope before advancing delivery state; leave malformed event and consumer checkpoint intact for explicit reconciliation.",
+      "evidence": [
+        "SDK10_13_QUALIFICATION.json",
+        "sdk/go/events/store_test.go"
+      ],
+      "limits": "Defensive corruption hardening. No pre-correction dynamic financial exploit or accepted reference/Core/native change is claimed. Current negative regression leaves consumer delivery state unchanged."
     }
   ],
   "inherited_matters": [

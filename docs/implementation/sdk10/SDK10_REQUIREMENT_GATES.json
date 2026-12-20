@@ -1034,13 +1034,13 @@
       "id": "SDK10.12",
       "title": "Merchant integration",
       "weight": 9,
-      "status": "QUALIFIED_PENDING_SYNC",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "6dc4f6c790c80a221e0b340dedd08a4d1a642726",
       "requirements": [
         {
           "id": "SDK10.12.1",
           "requirement": "Registration/URIs/QR/permanent addresses/invoice lifecycle/exact payment accounting",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_12_QUALIFICATION.json",
             "SDK10_12_INTERFACE_MAP.json",
@@ -1050,7 +1050,7 @@
         {
           "id": "SDK10.12.2",
           "requirement": "Partial/excess/late/expired policies/confirmations/settlement/reorganizations; default six",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_12_QUALIFICATION.json",
             "SDK10_12_INTERFACE_MAP.json",
@@ -1060,7 +1060,7 @@
         {
           "id": "SDK10.12.3",
           "requirement": "Explicit authorized refunds/destinations/partial accounting/payouts/treasury/consolidation",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_12_QUALIFICATION.json",
             "SDK10_12_INTERFACE_MAP.json",
@@ -1070,7 +1070,7 @@
         {
           "id": "SDK10.12.4",
           "requirement": "Multi-merchant scopes/processors/grants/revocation/durable reports",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_12_QUALIFICATION.json",
             "SDK10_12_INTERFACE_MAP.json",
@@ -1080,7 +1080,7 @@
         {
           "id": "SDK10.12.5",
           "requirement": "SDK8-ACCESS-001 watch-only facades; offline custody and owned live financial qualification",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_12_QUALIFICATION.json",
             "SDK10_12_INTERFACE_MAP.json",
@@ -1093,38 +1093,58 @@
       "id": "SDK10.13",
       "title": "Events and webhooks",
       "weight": 5,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNC",
       "commit": null,
       "requirements": [
         {
           "id": "SDK10.13.1",
           "requirement": "Permanent identities/order/replay/consumers/acknowledgement/restart/bounded delivery",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_13_QUALIFICATION.json",
+            "SDK10_13_INTERFACE_MAP.json",
+            "SDK10_13_EVENTS.md"
+          ]
         },
         {
           "id": "SDK10.13.2",
           "requirement": "Approved length-framed HMAC-SHA3-384 exact bytes; inclusive 300 seconds",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_13_QUALIFICATION.json",
+            "SDK10_13_INTERFACE_MAP.json",
+            "SDK10_13_EVENTS.md"
+          ]
         },
         {
           "id": "SDK10.13.3",
           "requirement": "Six attempts/15,60,300,900,3600 delays; fresh timestamp/stable body and ID",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_13_QUALIFICATION.json",
+            "SDK10_13_INTERFACE_MAP.json",
+            "SDK10_13_EVENTS.md"
+          ]
         },
         {
           "id": "SDK10.13.4",
           "requirement": "TLS/dedup/dedicated per-merchant secrets/persistent retry state/exact integers",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_13_QUALIFICATION.json",
+            "SDK10_13_INTERFACE_MAP.json",
+            "SDK10_13_EVENTS.md"
+          ]
         },
         {
           "id": "SDK10.13.5",
           "requirement": "Four shared vectors and three-language owned TLS/retry/restart/replay",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_13_QUALIFICATION.json",
+            "SDK10_13_INTERFACE_MAP.json",
+            "SDK10_13_EVENTS.md"
+          ]
         }
       ]
     },
@@ -1294,9 +1314,9 @@
       ]
     }
   ],
-  "accepted_sdk10_percent": 69,
-  "accepted_overall_percent": 86.14,
-  "sdk10_accepted_percent": 69,
-  "overall_accepted_percent": 86.14,
-  "last_synchronized_commit": "974d01b173c636ede1249dd10467f629eb89c059"
+  "accepted_sdk10_percent": 78,
+  "accepted_overall_percent": 86.68,
+  "sdk10_accepted_percent": 78,
+  "overall_accepted_percent": 86.68,
+  "last_synchronized_commit": "6dc4f6c790c80a221e0b340dedd08a4d1a642726"
 }

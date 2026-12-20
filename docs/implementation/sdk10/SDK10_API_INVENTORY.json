@@ -3478,6 +3478,24 @@
     },
     {
       "package": "sdk/go/events",
+      "name": "CheckpointStore",
+      "kind": "type",
+      "declaration": "CheckpointStore interface {\n\tIdentity() Identity\n\tCheckpoint(context.Context) (Checkpoint, bool, error)\n\tSnapshot(context.Context) (Snapshot, error)\n\tCommit(context.Context, Snapshot, []PendingEvent) error\n\tMarkRequired(context.Context) error\n\tSubscribe(context.Context, string) error\n\tRead(context.Context, string, int) ([]Event, error)\n\tAcknowledge(context.Context, string, string) error\n\tCloseSubscription(context.Context, string) error\n\tDeliveryFailed(context.Context, string, string) error\n}",
+      "source": "sdk/go/events/contracts.go",
+      "source_sha256": "4b0694deb404d983c80bb3c48989a5ce37bb30c79eb25d8773dc5582fbb902ed",
+      "documentation": "CheckpointStore is the existing replaceable event durability contract. The\nbundled qualified implementation is Store (SQLite); no alternative backend is\nprovided. Implementations must honor context, atomic revision/sequence checks,\npermanent event identity, consumer isolation and bounded processing. A custom\nimplementation requires its own durability qualification. Poller borrows it.\n"
+    },
+    {
+      "package": "sdk/go/events",
+      "name": "NotificationTransport",
+      "kind": "type",
+      "declaration": "NotificationTransport interface {\n\tWaitHint(context.Context, time.Duration) error\n\tClose() error\n}",
+      "source": "sdk/go/events/contracts.go",
+      "source_sha256": "4b0694deb404d983c80bb3c48989a5ce37bb30c79eb25d8773dc5582fbb902ed",
+      "documentation": "NotificationTransport is the accepted optional hint-provider contract only.\nNo ZeroMQ implementation/dependency is bundled. Hints never prove acceptance\nor financial readiness: reconcile authoritative RPC state after any hint.\nAn integrator owns the provider and must qualify its context/Close behavior.\n"
+    },
+    {
+      "package": "sdk/go/events",
       "name": "Identity",
       "kind": "type",
       "declaration": "Identity struct{ record string }",
@@ -3671,25 +3689,25 @@
       "kind": "type",
       "declaration": "PollerOptions struct {\n\tSourceID, StreamID                  string\n\tStartHeight, RequiredConfirmations  int64\n\tRecentHistory, MaximumBlocksPerPoll int\n\tInterval, OperationTimeout          time.Duration\n\tWalletJournal                       *transactions.Journal\n\tChainOnly                           bool\n}",
       "source": "sdk/go/events/poller.go",
-      "source_sha256": "07f6b5a0e172faacc53a15cc5c30471d27f1fea2dd945f0bf7ff917fb6e6457e",
+      "source_sha256": "3f8c9eb0625b488352dad1760ee431fde187d384b6e17b9ef109d0dedf459561",
       "documentation": ""
     },
     {
       "package": "sdk/go/events",
       "name": "Poller",
       "kind": "type",
-      "declaration": "Poller struct {\n\trpc     *rpc.Client\n\tstore   *Store\n\toptions PollerOptions\n\tgate    sync.Mutex\n\tstop    context.Context\n\tcancel  context.CancelFunc\n}",
+      "declaration": "Poller struct {\n\trpc     *rpc.Client\n\tstore   CheckpointStore\n\toptions PollerOptions\n\tgate    sync.Mutex\n\tstop    context.Context\n\tcancel  context.CancelFunc\n}",
       "source": "sdk/go/events/poller.go",
-      "source_sha256": "07f6b5a0e172faacc53a15cc5c30471d27f1fea2dd945f0bf7ff917fb6e6457e",
+      "source_sha256": "3f8c9eb0625b488352dad1760ee431fde187d384b6e17b9ef109d0dedf459561",
       "documentation": "Poller borrows RPC, Store and optional wallet journal. Construction starts no\nworkers. Poll is nonoverlapping; Run is an explicit blocking loop. Close cancels\naccepted read-only polling and drains it, without closing borrowed resources.\nChainOnly omits the finite legacy wallet map and claims no wallet accounting\ncompleteness; exchange monitoring separately normalizes permanent wallet history.\n"
     },
     {
       "package": "sdk/go/events",
       "name": "NewPoller",
       "kind": "function",
-      "declaration": "func NewPoller(client *rpc.Client, store *Store, options PollerOptions) (*Poller, error)",
+      "declaration": "func NewPoller(client *rpc.Client, store CheckpointStore, options PollerOptions) (*Poller, error)",
       "source": "sdk/go/events/poller.go",
-      "source_sha256": "07f6b5a0e172faacc53a15cc5c30471d27f1fea2dd945f0bf7ff917fb6e6457e",
+      "source_sha256": "3f8c9eb0625b488352dad1760ee431fde187d384b6e17b9ef109d0dedf459561",
       "documentation": ""
     },
     {
@@ -3698,7 +3716,7 @@
       "kind": "function",
       "declaration": "func (p *Poller) Poll(ctx context.Context) (out Checkpoint, err error)",
       "source": "sdk/go/events/poller.go",
-      "source_sha256": "07f6b5a0e172faacc53a15cc5c30471d27f1fea2dd945f0bf7ff917fb6e6457e",
+      "source_sha256": "3f8c9eb0625b488352dad1760ee431fde187d384b6e17b9ef109d0dedf459561",
       "documentation": ""
     },
     {
@@ -3707,7 +3725,7 @@
       "kind": "function",
       "declaration": "// Run blocks until caller cancellation or Close. It creates no worker and retries\n// only read-only polling, with bounded backoff; consumers retain independent ack.\nfunc (p *Poller) Run(ctx context.Context) error",
       "source": "sdk/go/events/poller.go",
-      "source_sha256": "07f6b5a0e172faacc53a15cc5c30471d27f1fea2dd945f0bf7ff917fb6e6457e",
+      "source_sha256": "3f8c9eb0625b488352dad1760ee431fde187d384b6e17b9ef109d0dedf459561",
       "documentation": "Run blocks until caller cancellation or Close. It creates no worker and retries\nonly read-only polling, with bounded backoff; consumers retain independent ack.\n"
     },
     {
@@ -3716,7 +3734,7 @@
       "kind": "function",
       "declaration": "func (p *Poller) Consume(ctx context.Context, subscription string, callback func(Event) error, limit int) error",
       "source": "sdk/go/events/poller.go",
-      "source_sha256": "07f6b5a0e172faacc53a15cc5c30471d27f1fea2dd945f0bf7ff917fb6e6457e",
+      "source_sha256": "3f8c9eb0625b488352dad1760ee431fde187d384b6e17b9ef109d0dedf459561",
       "documentation": ""
     },
     {
@@ -3725,7 +3743,7 @@
       "kind": "function",
       "declaration": "func (p *Poller) ZMQCapability(ctx context.Context) (rpc.CapabilityState, error)",
       "source": "sdk/go/events/poller.go",
-      "source_sha256": "07f6b5a0e172faacc53a15cc5c30471d27f1fea2dd945f0bf7ff917fb6e6457e",
+      "source_sha256": "3f8c9eb0625b488352dad1760ee431fde187d384b6e17b9ef109d0dedf459561",
       "documentation": ""
     },
     {
@@ -3734,7 +3752,7 @@
       "kind": "function",
       "declaration": "func (p *Poller) Close() error",
       "source": "sdk/go/events/poller.go",
-      "source_sha256": "07f6b5a0e172faacc53a15cc5c30471d27f1fea2dd945f0bf7ff917fb6e6457e",
+      "source_sha256": "3f8c9eb0625b488352dad1760ee431fde187d384b6e17b9ef109d0dedf459561",
       "documentation": ""
     },
     {
@@ -3743,7 +3761,7 @@
       "kind": "type",
       "declaration": "StoragePolicy struct {\n\tMaximumPending       int\n\tMaximumDatabaseBytes int64\n\tMinimumFreeBytes     *uint64\n\tBusyTimeout          *time.Duration\n\tOperationTimeout     time.Duration\n\tCacheKiB             int\n}",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3752,7 +3770,7 @@
       "kind": "type",
       "declaration": "Store struct{ state *storeState }",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": "Store owns a dedicated trusted private local SQLite event database. Zero is\nclosed; aliases share ownership. Close drains operations. The Go-specific\napplication identity/schema does not claim direct live Python/TypeScript DB\ninterchange; exact portable event and checkpoint representations are shared.\n"
     },
     {
@@ -3761,7 +3779,7 @@
       "kind": "function",
       "declaration": "func OpenStore(ctx context.Context, path string, identity Identity, policy StoragePolicy) (*Store, error)",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3770,7 +3788,7 @@
       "kind": "function",
       "declaration": "func (s *Store) Identity() Identity",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3779,7 +3797,7 @@
       "kind": "function",
       "declaration": "func (s *Store) Snapshot(ctx context.Context) (out Snapshot, err error)",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3788,7 +3806,7 @@
       "kind": "function",
       "declaration": "func (s *Store) Checkpoint(ctx context.Context) (Checkpoint, bool, error)",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3797,7 +3815,7 @@
       "kind": "function",
       "declaration": "func (s *Store) Commit(ctx context.Context, previous Snapshot, events []PendingEvent) error",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3806,7 +3824,7 @@
       "kind": "function",
       "declaration": "func (s *Store) MarkRequired(ctx context.Context) error",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3815,7 +3833,7 @@
       "kind": "function",
       "declaration": "func (s *Store) Subscribe(ctx context.Context, subscription string) error",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3824,7 +3842,7 @@
       "kind": "function",
       "declaration": "func (s *Store) Read(ctx context.Context, subscription string, limit int) (out []Event, err error)",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3833,7 +3851,7 @@
       "kind": "function",
       "declaration": "func (s *Store) Acknowledge(ctx context.Context, subscription, sequence string) error",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3842,7 +3860,7 @@
       "kind": "function",
       "declaration": "func (s *Store) DeliveryFailed(ctx context.Context, subscription, sequence string) error",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3851,7 +3869,7 @@
       "kind": "function",
       "declaration": "func (s *Store) CloseSubscription(ctx context.Context, subscription string) error",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3860,7 +3878,7 @@
       "kind": "function",
       "declaration": "// PruneAcknowledged removes at most limit entries older than thirty days and\n// acknowledged by every retained subscriber. Sequence identities never restart.\n// A new consumer requesting pruned history fails closed on the resulting gap.\nfunc (s *Store) PruneAcknowledged(ctx context.Context, limit int) (out int, err error)",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": "PruneAcknowledged removes at most limit entries older than thirty days and\nacknowledged by every retained subscriber. Sequence identities never restart.\nA new consumer requesting pruned history fails closed on the resulting gap.\n"
     },
     {
@@ -3869,7 +3887,7 @@
       "kind": "function",
       "declaration": "func (s *Store) Close() error",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3878,7 +3896,7 @@
       "kind": "function",
       "declaration": "func (s *Store) String() string",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -3887,7 +3905,7 @@
       "kind": "function",
       "declaration": "func (s *Store) GoString() string",
       "source": "sdk/go/events/store.go",
-      "source_sha256": "102299000e35bdca77ac490bab2aa73635b284c5b2f6eb003e5efca2c69ee40d",
+      "source_sha256": "56f6fa32898167f1159d117cc1c6c3b3fdfac7286b3d94e9f7b46829edf32706",
       "documentation": ""
     },
     {
@@ -13986,6 +14004,744 @@
       "declaration": "func (p QRPayload) GoString() string",
       "source": "sdk/go/merchant/uri.go",
       "source_sha256": "59101fb79cfa41050bd9198cd5966e0d7ecb2baaa3c6501d44f5364d9daeaa05",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookTimestampTolerance",
+      "kind": "const",
+      "declaration": "WebhookTimestampTolerance uint64 = 300",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "MaximumWebhookBodyBytes",
+      "kind": "const",
+      "declaration": "MaximumWebhookBodyBytes = 262144",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookSecret",
+      "kind": "type",
+      "declaration": "WebhookSecret struct{ key string }",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": "WebhookSecret is immutable dedicated notification material, never a wallet\nhandle or financial authority. Zero is invalid. Construction copies key bytes;\nno accessor or serialization exposes them. Provision separately from custody.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWebhookSecret",
+      "kind": "function",
+      "declaration": "// NewWebhookSecret copies32..4096 dedicated notification-secret bytes. It owns\n// no native resource, starts no worker and never consults wallet/RPC credentials.\nfunc NewWebhookSecret(key []byte) (*WebhookSecret, error)",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": "NewWebhookSecret copies32..4096 dedicated notification-secret bytes. It owns\nno native resource, starts no worker and never consults wallet/RPC credentials.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookSecret.String",
+      "kind": "function",
+      "declaration": "func (WebhookSecret) String() string",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookSecret.GoString",
+      "kind": "function",
+      "declaration": "func (s WebhookSecret) GoString() string",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "VerifiedWebhook",
+      "kind": "type",
+      "declaration": "VerifiedWebhook struct {\n\tevent     string\n\ttimestamp uint64\n\tbody      string\n}",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": "VerifiedWebhook is an immutable authenticated observation. It grants no\nspending, fulfillment, recipient-selection or financial-reconciliation power.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "VerifiedWebhook.EventID",
+      "kind": "function",
+      "declaration": "func (v VerifiedWebhook) EventID() string",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "VerifiedWebhook.Timestamp",
+      "kind": "function",
+      "declaration": "func (v VerifiedWebhook) Timestamp() uint64",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "VerifiedWebhook.ExactBody",
+      "kind": "function",
+      "declaration": "func (v VerifiedWebhook) ExactBody() []byte",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "VerifiedWebhook.String",
+      "kind": "function",
+      "declaration": "func (VerifiedWebhook) String() string",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "VerifiedWebhook.GoString",
+      "kind": "function",
+      "declaration": "func (v VerifiedWebhook) GoString() string",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookFrame",
+      "kind": "function",
+      "declaration": "// WebhookFrame implements the approved v1 length-framed wire primitive. It\n// preserves arbitrary valid UTF8 IDs and binary bodies without normalization.\n// The HTTP profile separately restricts event IDs to the established SDK grammar.\nfunc WebhookFrame(timestamp uint64, eventID string, body []byte) ([]byte, error)",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": "WebhookFrame implements the approved v1 length-framed wire primitive. It\npreserves arbitrary valid UTF8 IDs and binary bodies without normalization.\nThe HTTP profile separately restricts event IDs to the established SDK grammar.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookMAC",
+      "kind": "function",
+      "declaration": "// WebhookMAC returns the canonical96 lowercase hex HMAC-SHA3-384 code.\nfunc WebhookMAC(secret *WebhookSecret, timestamp uint64, eventID string, body []byte) (string, error)",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": "WebhookMAC returns the canonical96 lowercase hex HMAC-SHA3-384 code.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookHeaders",
+      "kind": "function",
+      "declaration": "// WebhookHeaders authenticates a fresh delivery timestamp and the exact original\n// stable event ID/body. Retries must preserve the ID/body and call this again.\nfunc WebhookHeaders(secret *WebhookSecret, timestamp uint64, eventID string, body []byte) (http.Header, error)",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": "WebhookHeaders authenticates a fresh delivery timestamp and the exact original\nstable event ID/body. Retries must preserve the ID/body and call this again.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "VerifyWebhook",
+      "kind": "function",
+      "declaration": "// VerifyWebhook authenticates the exact body before interpretation. Canonical\n// fixed-length codes use constant-time comparison. Skew300seconds is inclusive;\n// uint64 subtraction is ordered to avoid overflow, including above signed64.\nfunc VerifyWebhook(secret *WebhookSecret, headers http.Header, body []byte, now uint64) (VerifiedWebhook, error)",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": "VerifyWebhook authenticates the exact body before interpretation. Canonical\nfixed-length codes use constant-time comparison. Skew300seconds is inclusive;\nuint64 subtraction is ordered to avoid overflow, including above signed64.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookRetryOptions",
+      "kind": "type",
+      "declaration": "WebhookRetryOptions struct {\n\tMaximumAttempts                        int\n\tDelaysSeconds                          []int64\n\tTimeoutSeconds                         int64\n\tMaximumBodyBytes, MaximumResponseBytes int\n}",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookRetryPolicy",
+      "kind": "type",
+      "declaration": "WebhookRetryPolicy struct {\n\tattempts       int\n\tdelays         []int64\n\ttimeout        int64\n\tbody, response int\n}",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": "WebhookRetryPolicy is immutable. Zero selects the approved six attempts,\n15/60/300/900/3600-second retry delays,10-second deadline,256KiB body and64KiB\nentire HTTP response budget. Configuration can only narrow qualified bounds.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWebhookRetryPolicy",
+      "kind": "function",
+      "declaration": "func NewWebhookRetryPolicy(o WebhookRetryOptions) (WebhookRetryPolicy, error)",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookRetryPolicy.Record",
+      "kind": "function",
+      "declaration": "func (p WebhookRetryPolicy) Record() (map[string]any, error)",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookRetryPolicy.MaximumAttempts",
+      "kind": "function",
+      "declaration": "func (p WebhookRetryPolicy) MaximumAttempts() int",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookRetryPolicy.DelaysSeconds",
+      "kind": "function",
+      "declaration": "func (p WebhookRetryPolicy) DelaysSeconds() []int64",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookRetryPolicy.TimeoutSeconds",
+      "kind": "function",
+      "declaration": "func (p WebhookRetryPolicy) TimeoutSeconds() int64",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookRetryPolicy.String",
+      "kind": "function",
+      "declaration": "func (WebhookRetryPolicy) String() string",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookRetryPolicy.GoString",
+      "kind": "function",
+      "declaration": "func (p WebhookRetryPolicy) GoString() string",
+      "source": "sdk/go/merchant/webhook_auth.go",
+      "source_sha256": "34c02cd5d0b7572dccaf52d5420ab6a80d96efec325b09c5d080a077ff993c5e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "RegisterWebhook",
+      "kind": "function",
+      "declaration": "// RegisterWebhook explicitly records immutable endpoint, secret-reference and\n// bounded retry policy, then subscribes its durable consumer. It sends nothing.\nfunc RegisterWebhook(ctx context.Context, stream *EventStream, subscription string, endpoint WebhookEndpoint, secretReference string, policy WebhookRetryPolicy, authorize bool) error",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": "RegisterWebhook explicitly records immutable endpoint, secret-reference and\nbounded retry policy, then subscribes its durable consumer. It sends nothing.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookDispatcherOptions",
+      "kind": "type",
+      "declaration": "WebhookDispatcherOptions struct {\n\t// Transport is borrowed. Nil creates an owned default verified transport.\n\tTransport *PinnedWebhookHTTPS\n\t// Clock is a trusted context-aware UTC-second source; nil uses time.Now.\n\tClock func(context.Context) (int64, error)\n}",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookDeliveryOutcome",
+      "kind": "type",
+      "declaration": "WebhookDeliveryOutcome struct {\n\tEventID, State string\n\tAttempts       int\n\tNextAt         *int64\n\tHTTPStatus     *int\n}",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookDeliveryOutcome.String",
+      "kind": "function",
+      "declaration": "func (WebhookDeliveryOutcome) String() string",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookDeliveryOutcome.GoString",
+      "kind": "function",
+      "declaration": "func (o WebhookDeliveryOutcome) GoString() string",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookDispatcher",
+      "kind": "type",
+      "declaration": "WebhookDispatcher struct{ state *webhookDispatcherState }",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": "WebhookDispatcher owns no wallet and starts no worker. Each explicit Step is\nbounded; durable leases fence competing handles and retain uncertain attempts.\nClose cancels/drains its calls and closes only an automatically owned transport.\nExact stable event/body bytes survive retries; delivery is at least once.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWebhookDispatcher",
+      "kind": "function",
+      "declaration": "func NewWebhookDispatcher(ctx context.Context, stream *EventStream, subscription string, secrets *NotificationSecrets, options WebhookDispatcherOptions) (*WebhookDispatcher, error)",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*WebhookDispatcher.Close",
+      "kind": "function",
+      "declaration": "func (d *WebhookDispatcher) Close() error",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*WebhookDispatcher.Step",
+      "kind": "function",
+      "declaration": "// Step attempts at most16 notifications synchronously, preserving head-of-line\n// ordering. A failed/uncertain POST consumes an attempt and waits durably. A\n// recovered SENDING lease never implies non-delivery; receiver dedup is required.\nfunc (d *WebhookDispatcher) Step(ctx context.Context, maximumEvents int) (out []WebhookDeliveryOutcome, err error)",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": "Step attempts at most16 notifications synchronously, preserving head-of-line\nordering. A failed/uncertain POST consumes an attempt and waits durably. A\nrecovered SENDING lease never implies non-delivery; receiver dedup is required.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*WebhookDispatcher.AcknowledgeFailure",
+      "kind": "function",
+      "declaration": "// AcknowledgeFailure explicitly releases an exhausted notification. It performs\n// no financial action and never turns an exhausted event into delivered success.\nfunc (d *WebhookDispatcher) AcknowledgeFailure(ctx context.Context, authorize bool) error",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": "AcknowledgeFailure explicitly releases an exhausted notification. It performs\nno financial action and never turns an exhausted event into delivered success.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookDispatcher.String",
+      "kind": "function",
+      "declaration": "func (WebhookDispatcher) String() string",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*WebhookDispatcher.GoString",
+      "kind": "function",
+      "declaration": "func (d *WebhookDispatcher) GoString() string",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookAPI",
+      "kind": "type",
+      "declaration": "WebhookAPI struct {\n\tclient     *Client\n\tdispatcher *WebhookDispatcher\n}",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": "WebhookAPI is the deployed application boundary; every call rechecks NOTIFY,\nmerchant identity and the durable grant. The owner-side dispatcher remains\nseparate from trusted application administration and carries no custody key.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWebhookAPI",
+      "kind": "function",
+      "declaration": "func NewWebhookAPI(ctx context.Context, client *Client, dispatcher *WebhookDispatcher) (*WebhookAPI, error)",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*WebhookAPI.Step",
+      "kind": "function",
+      "declaration": "func (a *WebhookAPI) Step(ctx context.Context, maximum int) ([]WebhookDeliveryOutcome, error)",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*WebhookAPI.AcknowledgeFailure",
+      "kind": "function",
+      "declaration": "func (a *WebhookAPI) AcknowledgeFailure(ctx context.Context, authorize bool) error",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookAPI.String",
+      "kind": "function",
+      "declaration": "func (WebhookAPI) String() string",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*WebhookAPI.GoString",
+      "kind": "function",
+      "declaration": "func (a *WebhookAPI) GoString() string",
+      "source": "sdk/go/merchant/webhook_dispatcher.go",
+      "source_sha256": "02f9672e94c6bf491f0ed34bb9a7152d36065b2288a051e50144ddc1b9f7758d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NotificationSecrets",
+      "kind": "type",
+      "declaration": "NotificationSecrets struct{ values map[string]*WebhookSecret }",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": "NotificationSecrets is an immutable bounded collection of dedicated secret\nreferences. Fetch vault material before construction; no application service,\nwallet, RPC credential or provider callback is retained. Zero is invalid.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewNotificationSecrets",
+      "kind": "function",
+      "declaration": "func NewNotificationSecrets(values map[string]*WebhookSecret) (*NotificationSecrets, error)",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*NotificationSecrets.Get",
+      "kind": "function",
+      "declaration": "func (s *NotificationSecrets) Get(reference string) (*WebhookSecret, error)",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NotificationSecrets.String",
+      "kind": "function",
+      "declaration": "func (NotificationSecrets) String() string",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*NotificationSecrets.GoString",
+      "kind": "function",
+      "declaration": "func (s *NotificationSecrets) GoString() string",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "InboxNotification",
+      "kind": "type",
+      "declaration": "InboxNotification struct {\n\tsequence                int64\n\tevent, body             string\n\tduplicate, acknowledged bool\n}",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": "InboxNotification retains exact authenticated bytes and a permanent local\nidentity. Duplicate pending effects can be replayed; acknowledgement requires\nthe application's independently authorized, idempotent notification effect.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "InboxNotification.Sequence",
+      "kind": "function",
+      "declaration": "func (n InboxNotification) Sequence() int64",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "InboxNotification.EventID",
+      "kind": "function",
+      "declaration": "func (n InboxNotification) EventID() string",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "InboxNotification.ExactBody",
+      "kind": "function",
+      "declaration": "func (n InboxNotification) ExactBody() []byte",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "InboxNotification.Duplicate",
+      "kind": "function",
+      "declaration": "func (n InboxNotification) Duplicate() bool",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "InboxNotification.Acknowledged",
+      "kind": "function",
+      "declaration": "func (n InboxNotification) Acknowledged() bool",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "InboxNotification.String",
+      "kind": "function",
+      "declaration": "func (InboxNotification) String() string",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "InboxNotification.GoString",
+      "kind": "function",
+      "declaration": "func (n InboxNotification) GoString() string",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookInbox",
+      "kind": "type",
+      "declaration": "WebhookInbox struct {\n\t*InvoiceReader\n\tsender, reference, configuration string\n\tsecrets                          *NotificationSecrets\n}",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": "WebhookInbox borrows only public merchant storage and dedicated notification\nsecrets. It never mutates invoices, settlement, wallet state or financial\nauthority. Permanent deduplication survives ACK, reopen and restart.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWebhookInbox",
+      "kind": "function",
+      "declaration": "func NewWebhookInbox(ctx context.Context, store *Store, merchant, sender, secretReference string, secrets *NotificationSecrets, authorize bool) (*WebhookInbox, error)",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*WebhookInbox.Accept",
+      "kind": "function",
+      "declaration": "// Accept authenticates the original bytes before JSON parsing and atomically\n// records PENDING state. A cancellation racing commit never establishes rollback;\n// retry the exact stable event and body to recover its existing durable identity.\nfunc (s *WebhookInbox) Accept(ctx context.Context, headers http.Header, body []byte, now *int64) (out InboxNotification, err error)",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": "Accept authenticates the original bytes before JSON parsing and atomically\nrecords PENDING state. A cancellation racing commit never establishes rollback;\nretry the exact stable event and body to recover its existing durable identity.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*WebhookInbox.Pending",
+      "kind": "function",
+      "declaration": "func (s *WebhookInbox) Pending(ctx context.Context, after int64, limit int) (out []InboxNotification, err error)",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*WebhookInbox.Acknowledge",
+      "kind": "function",
+      "declaration": "func (s *WebhookInbox) Acknowledge(ctx context.Context, sequence int64) error",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookInbox.String",
+      "kind": "function",
+      "declaration": "func (WebhookInbox) String() string",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*WebhookInbox.GoString",
+      "kind": "function",
+      "declaration": "func (s *WebhookInbox) GoString() string",
+      "source": "sdk/go/merchant/webhook_inbox.go",
+      "source_sha256": "32e774c57955920e6e738cad7deff500eb6e71e624af96a32d54e226867f6ea6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookEndpointOptions",
+      "kind": "type",
+      "declaration": "WebhookEndpointOptions struct{ PinnedIPs, PermittedPrivateIPs []string }",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookEndpoint",
+      "kind": "type",
+      "declaration": "WebhookEndpoint struct {\n\turl, host, path, record string\n\tport                    uint16\n\tpins                    []netip.Addr\n}",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": "WebhookEndpoint is immutable administrator-approved routing. Hostnames require\nexplicit IP pins; no runtime DNS, proxy or redirect is used. Private addresses\nrequire exact allowlisting; link-local/metadata, multicast and unspecified\naddresses are prohibited even if allowlisted. Zero is invalid.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewWebhookEndpoint",
+      "kind": "function",
+      "declaration": "func NewWebhookEndpoint(url string, options WebhookEndpointOptions) (WebhookEndpoint, error)",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookEndpoint.Valid",
+      "kind": "function",
+      "declaration": "func (e WebhookEndpoint) Valid() bool",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookEndpoint.Record",
+      "kind": "function",
+      "declaration": "func (e WebhookEndpoint) Record() (map[string]any, error)",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookEndpoint.Equal",
+      "kind": "function",
+      "declaration": "func (e WebhookEndpoint) Equal(other WebhookEndpoint) bool",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookEndpoint.String",
+      "kind": "function",
+      "declaration": "func (WebhookEndpoint) String() string",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookEndpoint.GoString",
+      "kind": "function",
+      "declaration": "func (e WebhookEndpoint) GoString() string",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookHTTPResult",
+      "kind": "type",
+      "declaration": "WebhookHTTPResult struct {\n\tStatus, ResponseBytes int\n\tTLSVersion            string\n}",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookHTTPResult.String",
+      "kind": "function",
+      "declaration": "func (WebhookHTTPResult) String() string",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "WebhookHTTPResult.GoString",
+      "kind": "function",
+      "declaration": "func (r WebhookHTTPResult) GoString() string",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "PinnedWebhookOptions",
+      "kind": "type",
+      "declaration": "PinnedWebhookOptions struct{ TrustedCA []byte }",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "PinnedWebhookHTTPS",
+      "kind": "type",
+      "declaration": "PinnedWebhookHTTPS struct{ state *webhookHTTPSState }",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": "PinnedWebhookHTTPS owns bounded outbound notification sockets: one active,\nat most16 waiting, no background worker, no keep-alive or automatic replay.\nClose cancels/drains accepted calls and is shared by aliases. Caller inputs\nmust remain unmodified during a call. Zero is closed/invalid.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "NewPinnedWebhookHTTPS",
+      "kind": "function",
+      "declaration": "func NewPinnedWebhookHTTPS(endpoint WebhookEndpoint, options PinnedWebhookOptions) (*PinnedWebhookHTTPS, error)",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*PinnedWebhookHTTPS.Endpoint",
+      "kind": "function",
+      "declaration": "func (p *PinnedWebhookHTTPS) Endpoint() WebhookEndpoint",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*PinnedWebhookHTTPS.Close",
+      "kind": "function",
+      "declaration": "func (p *PinnedWebhookHTTPS) Close() error",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*PinnedWebhookHTTPS.Post",
+      "kind": "function",
+      "declaration": "// Post uses one absolute context deadline for queueing, TCP, TLS, writing and\n// complete bounded response parsing. Another pin is attempted only after a TCP\n// connection failure before any TLS/request dispatch; uncertainty never causes\n// an automatic replay. HTTP redirects are returned without following them.\nfunc (p *PinnedWebhookHTTPS) Post(ctx context.Context, headers http.Header, body []byte, policy WebhookRetryPolicy) (WebhookHTTPResult, error)",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": "Post uses one absolute context deadline for queueing, TCP, TLS, writing and\ncomplete bounded response parsing. Another pin is attempted only after a TCP\nconnection failure before any TLS/request dispatch; uncertainty never causes\nan automatic replay. HTTP redirects are returned without following them.\n"
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "PinnedWebhookHTTPS.String",
+      "kind": "function",
+      "declaration": "func (PinnedWebhookHTTPS) String() string",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/merchant",
+      "name": "*PinnedWebhookHTTPS.GoString",
+      "kind": "function",
+      "declaration": "func (p *PinnedWebhookHTTPS) GoString() string",
+      "source": "sdk/go/merchant/webhook_transport.go",
+      "source_sha256": "c189626bf3f0fc7f7b9f59ae649a8f353e8cfbcc86252afb91b8c76bada62518",
       "documentation": ""
     },
     {

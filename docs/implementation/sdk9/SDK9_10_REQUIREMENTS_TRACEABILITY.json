@@ -9,10 +9,10 @@
       "source_sha256": "8512fc91471a44ea2ddda61fe68e1e6002ffb2f460958c4a7188d76a60ff7ba8",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.AddressKind",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Idiomatic TypeScript literal union, type-only; runtime values are exact approved strings",
       "authoritative_requirement_ids": [
         "NET-001",
         "PQ-001",
@@ -24,7 +24,13 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "99d2560d253dcde55b9382cd4282cb3aec4e234720d1d98970b2d25d825c7271",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_6_QUALIFICATION.json",
+        "SDK9_11_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.addresses.__init__.recognize",
@@ -32,10 +38,10 @@
       "source_sha256": "8512fc91471a44ea2ddda61fe68e1e6002ffb2f460958c4a7188d76a60ff7ba8",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.recognizeAddress",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "NET-001",
         "PQ-001",
@@ -49,7 +55,13 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "signature": "version: int, program_bytes: int",
-      "returns": "AddressKind"
+      "returns": "AddressKind",
+      "typescript_source_sha256": "99d2560d253dcde55b9382cd4282cb3aec4e234720d1d98970b2d25d825c7271",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.addresses.__init__.Address",
@@ -82,10 +94,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.Address",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "NET-001",
         "PQ-001",
@@ -97,7 +109,13 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "99d2560d253dcde55b9382cd4282cb3aec4e234720d1d98970b2d25d825c7271",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_6_QUALIFICATION.json",
+        "SDK9_11_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.addresses.__init__.ScriptPubKey",
@@ -118,10 +136,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ScriptPubKey",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "NET-001",
         "PQ-001",
@@ -133,7 +151,13 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "99d2560d253dcde55b9382cd4282cb3aec4e234720d1d98970b2d25d825c7271",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.addresses.__init__.AddressObservation",
@@ -141,10 +165,10 @@
       "source_sha256": "8512fc91471a44ea2ddda61fe68e1e6002ffb2f460958c4a7188d76a60ff7ba8",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.AddressObservation",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "NET-001",
         "PQ-001",
@@ -156,7 +180,13 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f985f12e7d4f8f5f1b86b907348fec85412536b92748cfb7b83b242af5ef8e1c",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_6_QUALIFICATION.json",
+        "SDK9_11_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.addresses.__init__.AddressClient",
@@ -177,10 +207,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.AddressClient",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "NET-001",
         "PQ-001",
@@ -192,7 +222,13 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "f985f12e7d4f8f5f1b86b907348fec85412536b92748cfb7b83b242af5ef8e1c",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_6_QUALIFICATION.json",
+        "SDK9_11_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.rpc_units",
@@ -200,10 +236,10 @@
       "source_sha256": "1e437c5710282998671c980f0c16fbe09596140861ccfd08b1197f7aa40f33d5",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.rpcUnits",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -214,7 +250,13 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "signature": "value: str | Decimal | int, *, decimals: int=2, signed: bool=False",
-      "returns": "int"
+      "returns": "int",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.Amount",
@@ -241,10 +283,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.Amount",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -253,7 +295,13 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.SignedAmount",
@@ -261,10 +309,10 @@
       "source_sha256": "1e437c5710282998671c980f0c16fbe09596140861ccfd08b1197f7aa40f33d5",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.SignedAmount",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -273,7 +321,13 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.FeeRate",
@@ -300,10 +354,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.FeeRate",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -312,7 +366,13 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.FeeSize",
@@ -339,10 +399,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.FeeSize",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -351,7 +411,13 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.authorization_witness_size",
@@ -359,10 +425,10 @@
       "source_sha256": "1e437c5710282998671c980f0c16fbe09596140861ccfd08b1197f7aa40f33d5",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.authorizationWitnessSize",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -373,7 +439,13 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "signature": "pq: int, groups: int, grouped: int",
-      "returns": "int"
+      "returns": "int",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.authorization_cost",
@@ -381,10 +453,10 @@
       "source_sha256": "1e437c5710282998671c980f0c16fbe09596140861ccfd08b1197f7aa40f33d5",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.authorizationCost",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -395,7 +467,13 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "signature": "pq: int, groups: int, grouped: int",
-      "returns": "int"
+      "returns": "int",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.checked_total",
@@ -403,10 +481,10 @@
       "source_sha256": "1e437c5710282998671c980f0c16fbe09596140861ccfd08b1197f7aa40f33d5",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.checkedTotal",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -417,7 +495,13 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "signature": "values: Iterable[Amount], *, limit: int=100000",
-      "returns": "Amount"
+      "returns": "Amount",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.Balance",
@@ -425,10 +509,10 @@
       "source_sha256": "1e437c5710282998671c980f0c16fbe09596140861ccfd08b1197f7aa40f33d5",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.Balance",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -437,7 +521,13 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.transaction_balance",
@@ -445,10 +535,10 @@
       "source_sha256": "1e437c5710282998671c980f0c16fbe09596140861ccfd08b1197f7aa40f33d5",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.transactionBalance",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -459,7 +549,13 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "signature": "inputs: Iterable[tuple[str, Amount]], outputs: Iterable[Amount]",
-      "returns": "Balance"
+      "returns": "Balance",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.FeeQuote",
@@ -474,10 +570,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.FeeQuote",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -486,7 +582,13 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.FeeLimits",
@@ -501,10 +603,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.FeeLimits",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -513,7 +615,13 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.historical_total",
@@ -521,10 +629,10 @@
       "source_sha256": "1e437c5710282998671c980f0c16fbe09596140861ccfd08b1197f7aa40f33d5",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.historicalTotal",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "MONEY-001",
         "MONEY-002"
@@ -535,7 +643,13 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "signature": "values: Iterable[int], *, max_entries: int, max_digits: int",
-      "returns": "int"
+      "returns": "int",
+      "typescript_source_sha256": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.blockchain.__init__.HistoricalAvailability",
@@ -5128,10 +5242,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.ExchangeStore",
       "go": null,
-      "qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1; Go NOT_IMPLEMENTED",
-      "restriction": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Type-only qualified SQLite provider contract; alternate backends and live inter-language database interchange unqualified",
       "authoritative_requirement_ids": [
         "EX-001",
         "EX-002",
@@ -5148,12 +5262,9 @@
       "typescript_exchange_business_qualification": "SDK9_11_QUALIFICATION.json; synchronized 2e5ab8b97165b1ab74aa0414685f1a9daa0485f1",
       "typescript_source_sha256": "b6c4684678563c5abc7793a332cb8fcdcfc6646042746a3ccab5c2d87a33a545",
       "typescript_behavior_evidence": [
-        "SDK9_11_QUALIFICATION.json",
-        "SDK9_11_PACKAGE_QUALIFICATION.json",
-        "sdk/typescript/tests/exchange-*.test.mjs",
-        "scripts/sdk9_exchange_properties.mjs",
-        "scripts/sdk9_exchange_concurrency.mjs",
-        "sdk/typescript/tests/exchange-live.mjs"
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_8_QUALIFICATION.json",
+        "SDK9_11_QUALIFICATION.json"
       ]
     },
     {
@@ -10271,10 +10382,10 @@
       "source_sha256": "d6292483ac0f943d9200aafe91344c94cc6cdb2dcfb2d2c378ddd5771367358a",
       "kind": "class",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.NetworkName",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Idiomatic TypeScript literal union, type-only; runtime values are exact approved strings",
       "authoritative_requirement_ids": [
         "NET-001",
         "NET-002"
@@ -10283,7 +10394,13 @@
         "specifications/SDK_PROTOCOL_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "a77d5b5acd5db814b5b8e2002a1718126ff130825520c292980c387f3ff9da6f",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.network.__init__.NetworkParameters",
@@ -10358,10 +10475,10 @@
           "async_operation": false
         }
       ],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.NetworkParameters",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "NET-001",
         "NET-002"
@@ -10370,7 +10487,13 @@
         "specifications/SDK_PROTOCOL_SPECIFICATION.md"
       ],
       "typescript_scope": "SDK9",
-      "go_scope": "SDK10"
+      "go_scope": "SDK10",
+      "typescript_source_sha256": "3d09d42d09e66d6bcaa0945e02ede29a165900bf1ecdcbfd101f9452108dc618",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.network.__init__.network_parameters",
@@ -10378,10 +10501,10 @@
       "source_sha256": "d6292483ac0f943d9200aafe91344c94cc6cdb2dcfb2d2c378ddd5771367358a",
       "kind": "function",
       "methods": [],
-      "typescript": null,
+      "typescript": "@mercatura/sdk.networkParameters",
       "go": null,
-      "qualification": "NOT_IMPLEMENTED",
-      "restriction": "No parity claimed until independent language qualification",
+      "qualification": "SDK9.14 trace closure for already implemented qualified primitives/store contract; SDK9.15 accumulated gate remains open; Go NOT_IMPLEMENTED",
+      "restriction": "Exact financial and network semantics; recorded platform/production restrictions retained",
       "authoritative_requirement_ids": [
         "NET-001",
         "NET-002"
@@ -10392,7 +10515,13 @@
       "typescript_scope": "SDK9",
       "go_scope": "SDK10",
       "signature": "network: Network | str",
-      "returns": "NetworkParameters"
+      "returns": "NetworkParameters",
+      "typescript_source_sha256": "3d09d42d09e66d6bcaa0945e02ede29a165900bf1ecdcbfd101f9452108dc618",
+      "typescript_behavior_evidence": [
+        "SDK9_14_QUALIFICATION.json",
+        "SDK9_3_QUALIFICATION.json",
+        "SDK9_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.rpc.client.ConnectionState",
@@ -17078,7 +17207,7 @@
       "typescript": "@mercatura/sdk.WalletStoragePolicy",
       "go": null,
       "qualification": "SDK9_8_QUALIFICATION.json (TypeScript foundation scope); Go NOT_IMPLEMENTED",
-      "restriction": "Full domain/session behavior remains explicit later gates: WalletDatabase.open_session/WalletSession andfinancialstate9.9;groupcontrollers9.10;fullSQLiteExchangeStorebusinessoperations9.11\u20139.13. SQLmetadata alone is not financial readiness. Only actual qualified interfaces inventoried.",
+      "restriction": "Full domain/session behavior remains explicit later gates: WalletDatabase.open_session/WalletSession andfinancialstate9.9;groupcontrollers9.10;fullSQLiteExchangeStorebusinessoperations9.11–9.13. SQLmetadata alone is not financial readiness. Only actual qualified interfaces inventoried.",
       "authoritative_requirement_ids": [
         "WALLET-001",
         "WALLET-002",

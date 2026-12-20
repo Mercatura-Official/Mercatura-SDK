@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SDK9_13_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "status": "SDK9_14_QUALIFIED_PENDING_SYNCHRONIZATION",
   "runtime": [
     {
       "name": "AccountingOperation",
@@ -2571,5 +2571,5 @@
     "dist/cjs/wallet-submission.d.ts": "51df0d6f05b37a5495d2f0d38317ef25cf281c7535003e949a5a28dc66936111",
     "dist/cjs/wallet-sync.d.ts": "2556a26cb1fb7b988b86ecb90525356621b154b834714bf70a0ee137b731c833"
   },
-  "scope": "Exact public callable/type declarations through implemented SDK9.13 complete events/webhook services. SDK9.13 acceptance requires package/live qualification and synchronization. Documentation/integrated/final audit remain open; Go NOT_IMPLEMENTED."
+  "scope": "Exact controlled public runtime/type exports and emitted declarations through SDK9.13, unchanged by SDK9.14 documentation. SDK9.15 accumulated qualification and SDK9.16 final audit open; Go NOT_IMPLEMENTED."
 }

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "SDK9_14_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "guides": [
+    {
+      "path": "docs/guides/typescript/README.md",
+      "sha256": "674e4eabfa1697890ffd9acc22c5b437311ec0ab47149b842f61394077ac8af5"
+    },
+    {
+      "path": "docs/guides/typescript/api.md",
+      "sha256": "c6c1cfc3e1602bf8071b779eff1024227950c95f5d65a41c83856d9dafe6ff3c"
+    },
+    {
+      "path": "docs/guides/typescript/compatibility.md",
+      "sha256": "38df71b7ee6b07b1b5e07ede811bb0240820261aed23398e20964884547cc86a"
+    },
+    {
+      "path": "docs/guides/typescript/exchange.md",
+      "sha256": "06168099cbb0c667346c9dfb8e61941282944077b48113b660146cf49c8c4106"
+    },
+    {
+      "path": "docs/guides/typescript/installation.md",
+      "sha256": "b40e3e7e7fe2a1f7fac0aaa1874ab06e2f235f63dbf6f72b0c29258b0718c372"
+    },
+    {
+      "path": "docs/guides/typescript/merchant.md",
+      "sha256": "dfaa7b341c42257bef2d337821ce8f7070abf07abbe1ed04a3e7269a8fa628f6"
+    },
+    {
+      "path": "docs/guides/typescript/operations.md",
+      "sha256": "a62c4568a39b500feeb715c1b2eefcbb8860b11deb986c59b0439bff0baf395d"
+    },
+    {
+      "path": "docs/guides/typescript/recovery.md",
+      "sha256": "0ea18d99513a65512e58338d42a04d33ab83ff4fc5f3801f3937a875d8bd8f29"
+    },
+    {
+      "path": "docs/guides/typescript/rpc.md",
+      "sha256": "f54848bc125ee42d4895263b943a5707d5d4a0c9c58b8f6b7c67b99a82ee8656"
+    },
+    {
+      "path": "docs/guides/typescript/wallets.md",
+      "sha256": "0017cc617687bf4414e79a53eb37fade326dde6bd0cf0ab1441f128830e7a019"
+    },
+    {
+      "path": "docs/guides/typescript/webhooks.md",
+      "sha256": "8ce1248e1bc6ed54d19d0ef7206a3aa6f2958788a08b8f708a4cf8748d178679"
+    }
+  ],
+  "examples": [
+    {
+      "path": "examples/typescript/exact-transaction.mjs",
+      "sha256": "fcdf56bd6b0415f7089f83fc168f1928b98ef6e44889bd4a4bfa329280abe743",
+      "mode": "Safe offline execution"
+    },
+    {
+      "path": "examples/typescript/exchange-policy.mjs",
+      "sha256": "bd78346ed2802812b8c3bc5ec944f6db0b849134ff9dadf968fe7f06eb94d598",
+      "mode": "Safe offline execution"
+    },
+    {
+      "path": "examples/typescript/merchant-policy.mjs",
+      "sha256": "cca62500c26d7fa8c77202779873962810b5fecb724ac9a62518eb6f6d8161a8",
+      "mode": "Safe offline execution"
+    },
+    {
+      "path": "examples/typescript/rpc-readonly.mjs",
+      "sha256": "fe9169d8b162db4fa4dc90388a95b78db61a7b02d7563065f397e90d1042036f",
+      "mode": "Dry run; --execute permits only owned regtest reads"
+    },
+    {
+      "path": "examples/typescript/wallet-workflows.mts",
+      "sha256": "c1f50efc40bd2c8239f0222f7557ad0639a0331ca496e14e1eb19f158dd54916",
+      "mode": "Compiled functions, no work on import"
+    },
+    {
+      "path": "examples/typescript/webhook-auth.mjs",
+      "sha256": "79c75ddb840ec8a9aeb841298934bb9a56d5ac49362d63c5478d9cfef30f63d9",
+      "mode": "Safe offline execution"
+    }
+  ],
+  "public_api": "SDK9_PUBLIC_SIGNATURES.json",
+  "emitted_declarations": "SDK9_API_INVENTORY.json",
+  "python_declarations_mapped": 405,
+  "go_status": "NOT_IMPLEMENTED"
+}

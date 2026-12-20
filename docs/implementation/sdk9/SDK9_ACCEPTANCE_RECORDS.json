@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "owner_authorization": "CombinedSDK9\u2013SDK10directive; SDK8accepted; automaticSDK10afterSDK9; stopafterSDK10/noSDK11",
-  "sdk9_accepted_percent": 78,
+  "sdk9_accepted_percent": 83,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 80.68,
+  "overall_sdk_percent": 80.98,
   "subphases": [
     {
       "id": "SDK9.1",
@@ -105,15 +105,15 @@
       "id": "SDK9.13",
       "title": "Events and webhooks",
       "weight": 5,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "e4ae64ed8083af8abb6e6197e5a7db0bd7d34934",
       "qualification": "SDK9_13_QUALIFICATION.json"
     },
     {
       "id": "SDK9.14",
       "title": "Documentation and examples",
       "weight": 4,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "commit": null,
       "qualification": "SDK9_14_QUALIFICATION.json"
     },

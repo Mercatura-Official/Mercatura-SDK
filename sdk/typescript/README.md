@@ -169,3 +169,11 @@ HMAC-SHA3-384 envelope with300-second tolerance. Six total default attempts use
 identity/body. Pinned HTTPS uses explicit administrator destinations, verified
 hostnames, bounded resources and no runtime DNS, redirects or financial authority.
 See `docs/guides/typescript/webhooks.md` for exact formats, ownership and recovery.
+
+The repository [TypeScript developer guide](../../docs/guides/typescript/README.md)
+contains installation, quickstart, RPC/blockchain, wallet/transaction, offline custody,
+backup/recovery, exchange, merchant/processor, webhook, operations and compatibility
+guides. Its generated API reference and machine-readable inventory preserve exact
+controlled exports and compiler declarations. Safe executable examples are under
+`examples/typescript`; the RPC example is a dry run unless explicitly executed.
+SDK9 integrated/final acceptance remains a separate recorded gate.

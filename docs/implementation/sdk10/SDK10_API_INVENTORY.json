@@ -3342,6 +3342,591 @@
       "documentation": ""
     },
     {
+      "package": "sdk/go/exchange",
+      "name": "Canonical",
+      "kind": "function",
+      "declaration": "// Canonical encodes the accepted bounded ASCII exact exchange JSON format.\n// Binary floating point, binary blobs and integers outside signed64 are rejected.\nfunc Canonical(value any) (string, error)",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": "Canonical encodes the accepted bounded ASCII exact exchange JSON format.\nBinary floating point, binary blobs and integers outside signed64 are rejected.\n"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Identity",
+      "kind": "type",
+      "declaration": "Identity struct {\n\tinstance string\n\tnetwork  network.Parameters\n}",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": "Identity is immutable instance/network scope. Zero is invalid and no constructor\ncreates an account, wallet, network connection or financial authorization.\n"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewIdentity",
+      "kind": "function",
+      "declaration": "func NewIdentity(instance string, profile network.Parameters) (Identity, error)",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Identity.InstanceID",
+      "kind": "function",
+      "declaration": "func (i Identity) InstanceID() string",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Identity.Network",
+      "kind": "function",
+      "declaration": "func (i Identity) Network() network.Parameters",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Identity.Valid",
+      "kind": "function",
+      "declaration": "func (i Identity) Valid() bool",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NetworkScope",
+      "kind": "function",
+      "declaration": "func NetworkScope(profile network.Parameters) (map[string]any, error)",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NodeBinding",
+      "kind": "type",
+      "declaration": "NodeBinding struct {\n\tNodeID, Host, Scheme string\n\tPort                 uint16\n\tNetwork              network.Parameters\n}",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Operation",
+      "kind": "type",
+      "declaration": "Operation struct{ id, node, kind, state, details string }",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": "Operation is a copied immutable local lifecycle record. Details returns a new\nexact JSON snapshot on each call; ordinary formatting redacts its contents.\n"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Operation.ID",
+      "kind": "function",
+      "declaration": "func (o Operation) ID() string",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Operation.NodeID",
+      "kind": "function",
+      "declaration": "func (o Operation) NodeID() string",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Operation.Kind",
+      "kind": "function",
+      "declaration": "func (o Operation) Kind() string",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Operation.State",
+      "kind": "function",
+      "declaration": "func (o Operation) State() string",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Operation.Details",
+      "kind": "function",
+      "declaration": "func (o Operation) Details() (any, error)",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Operation.String",
+      "kind": "function",
+      "declaration": "func (o Operation) String() string",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Operation.GoString",
+      "kind": "function",
+      "declaration": "func (o Operation) GoString() string",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "OperationClaim",
+      "kind": "type",
+      "declaration": "OperationClaim struct{ operation, token string }",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": "OperationClaim is an explicit opaque one-time local operation capability.\nZero is invalid. Token access/import is explicit for durable owner recovery.\n"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewOperationClaim",
+      "kind": "function",
+      "declaration": "func NewOperationClaim(operation, token string) (OperationClaim, error)",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "OperationClaim.OperationID",
+      "kind": "function",
+      "declaration": "func (c OperationClaim) OperationID() string",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "OperationClaim.Token",
+      "kind": "function",
+      "declaration": "func (c OperationClaim) Token() string",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "OperationClaim.String",
+      "kind": "function",
+      "declaration": "func (c OperationClaim) String() string",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "OperationClaim.GoString",
+      "kind": "function",
+      "declaration": "func (c OperationClaim) GoString() string",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "OperationClaim.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (c OperationClaim) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/exchange/models.go",
+      "source_sha256": "f66f3d90702d5d39c56ef5fbaea9184c73402cafb8a03cb411fd8a206a7bab2c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "StorageOptions",
+      "kind": "type",
+      "declaration": "StorageOptions struct {\n\tPageSize, MaximumPageSize, MaximumMaterialized, MaximumPendingEvents, MaximumBatchQueue int\n\tMaximumInstances, MaximumNodesPerInstance                                               int\n\tMaximumWalletsPerInstance, MaximumConsumersPerInstance                                  int64 // Zero is unlimited.\n\tMaximumDatabaseBytes                                                                    int64 // Zero is unlimited.\n\tMinimumFreeBytes                                                                        *int64\n\tBusyTimeout                                                                             *time.Duration\n\tMigrationTimeout, OperationTimeout                                                      time.Duration\n\tCacheKiB, WarningUsedPercent, CriticalUsedPercent                                       int\n\tRecordQuotas                                                                            map[string]int64 // Optional capacity policy; copied at construction.\n}",
+      "source": "sdk/go/exchange/storage_policy.go",
+      "source_sha256": "f3fa51ff4289bba311303207fa8736778b34ee584beb33a9ebdbfd4da4d1d82c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "StoragePolicy",
+      "kind": "type",
+      "declaration": "StoragePolicy struct{ limits *storeLimits }",
+      "source": "sdk/go/exchange/storage_policy.go",
+      "source_sha256": "f3fa51ff4289bba311303207fa8736778b34ee584beb33a9ebdbfd4da4d1d82c",
+      "documentation": "StoragePolicy is immutable and has no default lifetime record ceiling. Zero\nselects ordinary approved defaults; infrastructure limits never authorize money.\n"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "NewStoragePolicy",
+      "kind": "function",
+      "declaration": "func NewStoragePolicy(o StorageOptions) (StoragePolicy, error)",
+      "source": "sdk/go/exchange/storage_policy.go",
+      "source_sha256": "f3fa51ff4289bba311303207fa8736778b34ee584beb33a9ebdbfd4da4d1d82c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "StoragePolicy.PageSize",
+      "kind": "function",
+      "declaration": "func (p StoragePolicy) PageSize() int",
+      "source": "sdk/go/exchange/storage_policy.go",
+      "source_sha256": "f3fa51ff4289bba311303207fa8736778b34ee584beb33a9ebdbfd4da4d1d82c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "StoragePolicy.MaximumPageSize",
+      "kind": "function",
+      "declaration": "func (p StoragePolicy) MaximumPageSize() int",
+      "source": "sdk/go/exchange/storage_policy.go",
+      "source_sha256": "f3fa51ff4289bba311303207fa8736778b34ee584beb33a9ebdbfd4da4d1d82c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "StoragePolicy.MaximumMaterialized",
+      "kind": "function",
+      "declaration": "func (p StoragePolicy) MaximumMaterialized() int",
+      "source": "sdk/go/exchange/storage_policy.go",
+      "source_sha256": "f3fa51ff4289bba311303207fa8736778b34ee584beb33a9ebdbfd4da4d1d82c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "StoragePolicy.RecordQuotas",
+      "kind": "function",
+      "declaration": "func (p StoragePolicy) RecordQuotas() map[string]int64",
+      "source": "sdk/go/exchange/storage_policy.go",
+      "source_sha256": "f3fa51ff4289bba311303207fa8736778b34ee584beb33a9ebdbfd4da4d1d82c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Store",
+      "kind": "type",
+      "declaration": "Store struct{ state *storeState }",
+      "source": "sdk/go/exchange/store.go",
+      "source_sha256": "c8717ef94522012291950ef2ad2ea0289aa73b9c4d3301f21f8b528c99d6b300",
+      "documentation": "Store owns permanent exchange, merchant and event evidence in the accepted\nSQLite schema. Copies alias ownership. Zero is closed; explicit Close drains\naccepted work. No wallet handle, private key or network service is retained.\n"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "OpenStore",
+      "kind": "function",
+      "declaration": "// OpenStore opens or initializes owned private storage and qualifies exact\n// historical schema and event barriers. Caller owns Close. This authorizes no\n// signing, submission, exchange credit, customer withdrawal or merchant refund.\nfunc OpenStore(ctx context.Context, path string, policy StoragePolicy) (*Store, error)",
+      "source": "sdk/go/exchange/store.go",
+      "source_sha256": "c8717ef94522012291950ef2ad2ea0289aa73b9c4d3301f21f8b528c99d6b300",
+      "documentation": "OpenStore opens or initializes owned private storage and qualifies exact\nhistorical schema and event barriers. Caller owns Close. This authorizes no\nsigning, submission, exchange credit, customer withdrawal or merchant refund.\n"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.Policy",
+      "kind": "function",
+      "declaration": "func (s *Store) Policy() StoragePolicy",
+      "source": "sdk/go/exchange/store.go",
+      "source_sha256": "c8717ef94522012291950ef2ad2ea0289aa73b9c4d3301f21f8b528c99d6b300",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.Closed",
+      "kind": "function",
+      "declaration": "func (s *Store) Closed() bool",
+      "source": "sdk/go/exchange/store.go",
+      "source_sha256": "c8717ef94522012291950ef2ad2ea0289aa73b9c4d3301f21f8b528c99d6b300",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.Close",
+      "kind": "function",
+      "declaration": "func (s *Store) Close() error",
+      "source": "sdk/go/exchange/store.go",
+      "source_sha256": "c8717ef94522012291950ef2ad2ea0289aa73b9c4d3301f21f8b528c99d6b300",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.String",
+      "kind": "function",
+      "declaration": "func (s *Store) String() string",
+      "source": "sdk/go/exchange/store.go",
+      "source_sha256": "c8717ef94522012291950ef2ad2ea0289aa73b9c4d3301f21f8b528c99d6b300",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.GoString",
+      "kind": "function",
+      "declaration": "func (s *Store) GoString() string",
+      "source": "sdk/go/exchange/store.go",
+      "source_sha256": "c8717ef94522012291950ef2ad2ea0289aa73b9c4d3301f21f8b528c99d6b300",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (s *Store) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/exchange/store.go",
+      "source_sha256": "c8717ef94522012291950ef2ad2ea0289aa73b9c4d3301f21f8b528c99d6b300",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.RecordOperation",
+      "kind": "function",
+      "declaration": "func (s *Store) RecordOperation(ctx context.Context, instance, node, operation, kind string, details any) (Operation, error)",
+      "source": "sdk/go/exchange/store_operations.go",
+      "source_sha256": "ecdb34894b9111441ffcbf849cc89916792804885ea09fa14cea6d0afac95794",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.Operation",
+      "kind": "function",
+      "declaration": "func (s *Store) Operation(ctx context.Context, instance, operation string) (Operation, bool, error)",
+      "source": "sdk/go/exchange/store_operations.go",
+      "source_sha256": "ecdb34894b9111441ffcbf849cc89916792804885ea09fa14cea6d0afac95794",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.Claim",
+      "kind": "function",
+      "declaration": "// Claim permanently acquires one local configuration/observation operation.\n// Local claims do not authorize arbitrary financial RPC execution or spending.\nfunc (s *Store) Claim(ctx context.Context, instance, operation string) (OperationClaim, error)",
+      "source": "sdk/go/exchange/store_operations.go",
+      "source_sha256": "ecdb34894b9111441ffcbf849cc89916792804885ea09fa14cea6d0afac95794",
+      "documentation": "Claim permanently acquires one local configuration/observation operation.\nLocal claims do not authorize arbitrary financial RPC execution or spending.\n"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.Suspend",
+      "kind": "function",
+      "declaration": "func (s *Store) Suspend(ctx context.Context, instance string, claim OperationClaim) error",
+      "source": "sdk/go/exchange/store_operations.go",
+      "source_sha256": "ecdb34894b9111441ffcbf849cc89916792804885ea09fa14cea6d0afac95794",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.CompleteLocal",
+      "kind": "function",
+      "declaration": "func (s *Store) CompleteLocal(ctx context.Context, instance string, claim OperationClaim) error",
+      "source": "sdk/go/exchange/store_operations.go",
+      "source_sha256": "ecdb34894b9111441ffcbf849cc89916792804885ea09fa14cea6d0afac95794",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "HistoryRecord",
+      "kind": "type",
+      "declaration": "HistoryRecord struct {\n\tPrevious, Current string\n\tPreviousPresent   bool\n\tTimestamp         int64\n}",
+      "source": "sdk/go/exchange/store_operations.go",
+      "source_sha256": "ecdb34894b9111441ffcbf849cc89916792804885ea09fa14cea6d0afac95794",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.History",
+      "kind": "function",
+      "declaration": "func (s *Store) History(ctx context.Context, instance, operation string) ([]HistoryRecord, error)",
+      "source": "sdk/go/exchange/store_operations.go",
+      "source_sha256": "ecdb34894b9111441ffcbf849cc89916792804885ea09fa14cea6d0afac95794",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "PageKind",
+      "kind": "type",
+      "declaration": "PageKind string",
+      "source": "sdk/go/exchange/store_pages.go",
+      "source_sha256": "eff8bc8c3110dc96fccedc32e83cd55d8b2a55cd0428ee9b493df8fca6a30d47",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "WalletBindings",
+      "kind": "const",
+      "declaration": "WalletBindings PageKind = \"wallet_bindings\"",
+      "source": "sdk/go/exchange/store_pages.go",
+      "source_sha256": "eff8bc8c3110dc96fccedc32e83cd55d8b2a55cd0428ee9b493df8fca6a30d47",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "AccountingConsumers",
+      "kind": "const",
+      "declaration": "AccountingConsumers PageKind = \"accounting_consumers\"",
+      "source": "sdk/go/exchange/store_pages.go",
+      "source_sha256": "eff8bc8c3110dc96fccedc32e83cd55d8b2a55cd0428ee9b493df8fca6a30d47",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Operations",
+      "kind": "const",
+      "declaration": "Operations PageKind = \"operations\"",
+      "source": "sdk/go/exchange/store_pages.go",
+      "source_sha256": "eff8bc8c3110dc96fccedc32e83cd55d8b2a55cd0428ee9b493df8fca6a30d47",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Allocations",
+      "kind": "const",
+      "declaration": "Allocations PageKind = \"allocations\"",
+      "source": "sdk/go/exchange/store_pages.go",
+      "source_sha256": "eff8bc8c3110dc96fccedc32e83cd55d8b2a55cd0428ee9b493df8fca6a30d47",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "Deposits",
+      "kind": "const",
+      "declaration": "Deposits PageKind = \"deposits\"",
+      "source": "sdk/go/exchange/store_pages.go",
+      "source_sha256": "eff8bc8c3110dc96fccedc32e83cd55d8b2a55cd0428ee9b493df8fca6a30d47",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "FinancialOperations",
+      "kind": "const",
+      "declaration": "FinancialOperations PageKind = \"financial_operations\"",
+      "source": "sdk/go/exchange/store_pages.go",
+      "source_sha256": "eff8bc8c3110dc96fccedc32e83cd55d8b2a55cd0428ee9b493df8fca6a30d47",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "PageCursor",
+      "kind": "type",
+      "declaration": "PageCursor struct {\n\tPresent bool\n\tKey     string\n\tIndex   int64\n}",
+      "source": "sdk/go/exchange/store_pages.go",
+      "source_sha256": "eff8bc8c3110dc96fccedc32e83cd55d8b2a55cd0428ee9b493df8fca6a30d47",
+      "documentation": "PageCursor resumes an indexed scan; zero is before the first row. Index is used\nonly for deposit outpoints. Multi-page exports do not prove financial readiness.\n"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "PageOptions",
+      "kind": "type",
+      "declaration": "PageOptions struct {\n\tAfter PageCursor\n\tLimit int\n}",
+      "source": "sdk/go/exchange/store_pages.go",
+      "source_sha256": "eff8bc8c3110dc96fccedc32e83cd55d8b2a55cd0428ee9b493df8fca6a30d47",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "PageRecord",
+      "kind": "type",
+      "declaration": "PageRecord struct {\n\tValues map[string]any\n\tCursor PageCursor\n}",
+      "source": "sdk/go/exchange/store_pages.go",
+      "source_sha256": "eff8bc8c3110dc96fccedc32e83cd55d8b2a55cd0428ee9b493df8fca6a30d47",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.Page",
+      "kind": "function",
+      "declaration": "// Page returns bounded copied SQL values using a closed catalogue of indexed\n// read-only views. It never accepts application SQL or changes durable state.\nfunc (s *Store) Page(ctx context.Context, kind PageKind, instance, alias string, options PageOptions) ([]PageRecord, error)",
+      "source": "sdk/go/exchange/store_pages.go",
+      "source_sha256": "eff8bc8c3110dc96fccedc32e83cd55d8b2a55cd0428ee9b493df8fca6a30d47",
+      "documentation": "Page returns bounded copied SQL values using a closed catalogue of indexed\nread-only views. It never accepts application SQL or changes durable state.\n"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.BindInstance",
+      "kind": "function",
+      "declaration": "func (s *Store) BindInstance(ctx context.Context, identity Identity) error",
+      "source": "sdk/go/exchange/store_registration.go",
+      "source_sha256": "31c894baa4484e6dde23653201237f278dd1f307f82fbf467e544225a9b03857",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.BindNode",
+      "kind": "function",
+      "declaration": "func (s *Store) BindNode(ctx context.Context, instance string, node NodeBinding) error",
+      "source": "sdk/go/exchange/store_registration.go",
+      "source_sha256": "31c894baa4484e6dde23653201237f278dd1f307f82fbf467e544225a9b03857",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "WalletRegistration",
+      "kind": "type",
+      "declaration": "WalletRegistration struct {\n\tAlias, NodeID, Wallet, Anchor, Custody string\n\tRoles                                  []string\n}",
+      "source": "sdk/go/exchange/store_registration.go",
+      "source_sha256": "31c894baa4484e6dde23653201237f278dd1f307f82fbf467e544225a9b03857",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "WalletBinding",
+      "kind": "type",
+      "declaration": "WalletBinding struct {\n\tAlias, NodeID, Wallet, Anchor, Custody string\n\tRoles                                  []string\n\tBackup                                 any\n}",
+      "source": "sdk/go/exchange/store_registration.go",
+      "source_sha256": "31c894baa4484e6dde23653201237f278dd1f307f82fbf467e544225a9b03857",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.BindWallet",
+      "kind": "function",
+      "declaration": "func (s *Store) BindWallet(ctx context.Context, instance string, binding WalletRegistration) error",
+      "source": "sdk/go/exchange/store_registration.go",
+      "source_sha256": "31c894baa4484e6dde23653201237f278dd1f307f82fbf467e544225a9b03857",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.Wallets",
+      "kind": "function",
+      "declaration": "func (s *Store) Wallets(ctx context.Context, instance, alias string) ([]WalletBinding, error)",
+      "source": "sdk/go/exchange/store_registration.go",
+      "source_sha256": "31c894baa4484e6dde23653201237f278dd1f307f82fbf467e544225a9b03857",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.RecordBackup",
+      "kind": "function",
+      "declaration": "// RecordBackup stores verification evidence supplied by the approved backup\n// controller. Recording an arbitrary object alone never enables financial readiness.\nfunc (s *Store) RecordBackup(ctx context.Context, instance, alias string, evidence any) error",
+      "source": "sdk/go/exchange/store_registration.go",
+      "source_sha256": "31c894baa4484e6dde23653201237f278dd1f307f82fbf467e544225a9b03857",
+      "documentation": "RecordBackup stores verification evidence supplied by the approved backup\ncontroller. Recording an arbitrary object alone never enables financial readiness.\n"
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "StorageStatus",
+      "kind": "type",
+      "declaration": "StorageStatus struct {\n\tSchemaVersion                                                                                 int\n\tStatus                                                                                        string\n\tDatabaseBytes, FreeDatabaseBytes, ConfiguredMaximumBytes, SQLiteMaximumBytes                  int64\n\tFilesystemFreeBytes                                                                           uint64\n\tUsedPercent                                                                                   uint64\n\tRecordCounts                                                                                  map[string]int64\n\tRecordQuotaUsedPercent                                                                        map[string]uint64\n\tUnacknowledgedEvents                                                                          int64\n\tTransactions, FailedTransactions, LastTransactionMicroseconds, MaximumTransactionMicroseconds uint64\n\tPageSize, MaximumPageSize, MaximumMaterialized, CacheKiB                                      int\n\tRetention                                                                                     string\n}",
+      "source": "sdk/go/exchange/store_status.go",
+      "source_sha256": "099993447c2d70137586f34430a5e64602ecb65139a07ab828147987c63acc3c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/exchange",
+      "name": "*Store.StorageStatus",
+      "kind": "function",
+      "declaration": "func (s *Store) StorageStatus(ctx context.Context) (StorageStatus, error)",
+      "source": "sdk/go/exchange/store_status.go",
+      "source_sha256": "099993447c2d70137586f34430a5e64602ecb65139a07ab828147987c63acc3c",
+      "documentation": ""
+    },
+    {
       "package": "sdk/go/identifiers",
       "name": "Hash256",
       "kind": "type",
@@ -8326,6 +8911,555 @@
       "source": "sdk/go/wallet/core.go",
       "source_sha256": "5b08e8b4c9673d8fc54fdf64cd6dae8bdc1673321c90fb79302e87f826e370fa",
       "documentation": "NewCore borrows the selected RPC scope and concrete permanent submission journal.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Database",
+      "kind": "type",
+      "declaration": "Database struct{ state *databaseState }",
+      "source": "sdk/go/wallet/database.go",
+      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "documentation": "Database owns one private SQLite connection with permanent immutable wallet\nidentity. Copies share state; Close revokes aliases and drains accepted calls.\nZero is closed. It stores encrypted custody and public state, never plaintext keys.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CreateDatabase",
+      "kind": "function",
+      "declaration": "// CreateDatabase exclusively creates a wallet file in an existing owned private\n// directory. Existing files are never replaced, initialized or reassigned.\nfunc CreateDatabase(ctx context.Context, path string, identity Identity, policy StoragePolicy) (*Database, error)",
+      "source": "sdk/go/wallet/database.go",
+      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "documentation": "CreateDatabase exclusively creates a wallet file in an existing owned private\ndirectory. Existing files are never replaced, initialized or reassigned.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OpenDatabase",
+      "kind": "function",
+      "declaration": "// OpenDatabase opens an existing wallet, qualifies historical migrations and\n// preserves its identity. Opening never establishes synchronization or readiness.\nfunc OpenDatabase(ctx context.Context, path string, policy StoragePolicy) (*Database, error)",
+      "source": "sdk/go/wallet/database.go",
+      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "documentation": "OpenDatabase opens an existing wallet, qualifies historical migrations and\npreserves its identity. Opening never establishes synchronization or readiness.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.Identity",
+      "kind": "function",
+      "declaration": "func (d *Database) Identity() (Identity, error)",
+      "source": "sdk/go/wallet/database.go",
+      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.Closed",
+      "kind": "function",
+      "declaration": "func (d *Database) Closed() bool",
+      "source": "sdk/go/wallet/database.go",
+      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.Close",
+      "kind": "function",
+      "declaration": "func (d *Database) Close() error",
+      "source": "sdk/go/wallet/database.go",
+      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.Policy",
+      "kind": "function",
+      "declaration": "func (d *Database) Policy() StoragePolicy",
+      "source": "sdk/go/wallet/database.go",
+      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.StorageStatus",
+      "kind": "function",
+      "declaration": "func (d *Database) StorageStatus(ctx context.Context) (StorageStatus, error)",
+      "source": "sdk/go/wallet/database.go",
+      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "AddressRecord",
+      "kind": "type",
+      "declaration": "AddressRecord struct {\n\tSequence              int64\n\tRecordID, OperationID string\n\tKeySequence           int64\n\tAddress               string\n\tScript                []byte\n\tOrigin                Origin\n}",
+      "source": "sdk/go/wallet/database_addresses.go",
+      "source_sha256": "8de12c0f7b0860adf23bee2040b7e912567a4a288d874af473ba33f9fc56750e",
+      "documentation": "AddressRecord is copied permanent ownership evidence. KeySequence is zero when\nabsent; sequence identities are positive and never recycled. Script is copied.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "AddressRegistration",
+      "kind": "type",
+      "declaration": "AddressRegistration struct {\n\tKeySequence     int64\n\tOrigin          Origin\n\tGeneration      int64\n\tFreshDerivation bool\n}",
+      "source": "sdk/go/wallet/database_addresses.go",
+      "source_sha256": "8de12c0f7b0860adf23bee2040b7e912567a4a288d874af473ba33f9fc56750e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.RegisterAddress",
+      "kind": "function",
+      "declaration": "// RegisterAddress retains Standard PQ ownership and idempotent issuance identity.\n// It never signs, scans or establishes readiness. Group ownership uses the group\n// controller's atomic distribution records rather than this Standard PQ path.\nfunc (d *Database) RegisterAddress(ctx context.Context, operation string, address addresses.Address, options AddressRegistration) (AddressRecord, error)",
+      "source": "sdk/go/wallet/database_addresses.go",
+      "source_sha256": "8de12c0f7b0860adf23bee2040b7e912567a4a288d874af473ba33f9fc56750e",
+      "documentation": "RegisterAddress retains Standard PQ ownership and idempotent issuance identity.\nIt never signs, scans or establishes readiness. Group ownership uses the group\ncontroller's atomic distribution records rather than this Standard PQ path.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.AddressPage",
+      "kind": "function",
+      "declaration": "func (d *Database) AddressPage(ctx context.Context, after int64, limit int) ([]AddressRecord, error)",
+      "source": "sdk/go/wallet/database_addresses.go",
+      "source_sha256": "8de12c0f7b0860adf23bee2040b7e912567a4a288d874af473ba33f9fc56750e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.AddressLookup",
+      "kind": "function",
+      "declaration": "func (d *Database) AddressLookup(ctx context.Context, script []byte) (AddressRecord, bool, error)",
+      "source": "sdk/go/wallet/database_addresses.go",
+      "source_sha256": "8de12c0f7b0860adf23bee2040b7e912567a4a288d874af473ba33f9fc56750e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.String",
+      "kind": "function",
+      "declaration": "func (d *Database) String() string",
+      "source": "sdk/go/wallet/database_addresses.go",
+      "source_sha256": "8de12c0f7b0860adf23bee2040b7e912567a4a288d874af473ba33f9fc56750e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.GoString",
+      "kind": "function",
+      "declaration": "func (d *Database) GoString() string",
+      "source": "sdk/go/wallet/database_addresses.go",
+      "source_sha256": "8de12c0f7b0860adf23bee2040b7e912567a4a288d874af473ba33f9fc56750e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (d *Database) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/wallet/database_addresses.go",
+      "source_sha256": "8de12c0f7b0860adf23bee2040b7e912567a4a288d874af473ba33f9fc56750e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Vault",
+      "kind": "type",
+      "declaration": "Vault struct {\n\tRecordID                 string\n\tGeneration               int64\n\tWrappedKey, MasterCipher []byte\n}",
+      "source": "sdk/go/wallet/database_custody.go",
+      "source_sha256": "4b9aaab72255581642756d222d888c311f18bbfb562fe6c173c19fc02030a25a",
+      "documentation": "Vault contains copied encrypted custody records, never a private native handle.\nIts zero value is absent. Ordinary formatting hides wallet ciphertext contents.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Vault.String",
+      "kind": "function",
+      "declaration": "func (v Vault) String() string",
+      "source": "sdk/go/wallet/database_custody.go",
+      "source_sha256": "4b9aaab72255581642756d222d888c311f18bbfb562fe6c173c19fc02030a25a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Vault.GoString",
+      "kind": "function",
+      "declaration": "func (v Vault) GoString() string",
+      "source": "sdk/go/wallet/database_custody.go",
+      "source_sha256": "4b9aaab72255581642756d222d888c311f18bbfb562fe6c173c19fc02030a25a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.Vault",
+      "kind": "function",
+      "declaration": "func (d *Database) Vault(ctx context.Context) (Vault, bool, error)",
+      "source": "sdk/go/wallet/database_custody.go",
+      "source_sha256": "4b9aaab72255581642756d222d888c311f18bbfb562fe6c173c19fc02030a25a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.InitializeVault",
+      "kind": "function",
+      "declaration": "func (d *Database) InitializeVault(ctx context.Context, recordID string, wrappedKey, masterCipher []byte) error",
+      "source": "sdk/go/wallet/database_custody.go",
+      "source_sha256": "4b9aaab72255581642756d222d888c311f18bbfb562fe6c173c19fc02030a25a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.RequireGeneration",
+      "kind": "function",
+      "declaration": "func (d *Database) RequireGeneration(ctx context.Context, generation int64) error",
+      "source": "sdk/go/wallet/database_custody.go",
+      "source_sha256": "4b9aaab72255581642756d222d888c311f18bbfb562fe6c173c19fc02030a25a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.RewrapVault",
+      "kind": "function",
+      "declaration": "func (d *Database) RewrapVault(ctx context.Context, generation int64, oldWrapped, newWrapped []byte) error",
+      "source": "sdk/go/wallet/database_custody.go",
+      "source_sha256": "4b9aaab72255581642756d222d888c311f18bbfb562fe6c173c19fc02030a25a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.ReserveImport",
+      "kind": "function",
+      "declaration": "func (d *Database) ReserveImport(ctx context.Context, operation string, generation int64) error",
+      "source": "sdk/go/wallet/database_custody.go",
+      "source_sha256": "4b9aaab72255581642756d222d888c311f18bbfb562fe6c173c19fc02030a25a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.FinishEncryptedImport",
+      "kind": "function",
+      "declaration": "func (d *Database) FinishEncryptedImport(ctx context.Context, operation string, public []byte, commitment string, cipher []byte, generation int64) error",
+      "source": "sdk/go/wallet/database_custody.go",
+      "source_sha256": "4b9aaab72255581642756d222d888c311f18bbfb562fe6c173c19fc02030a25a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.EncryptedImport",
+      "kind": "function",
+      "declaration": "func (d *Database) EncryptedImport(ctx context.Context, keySequence int64) ([]byte, error)",
+      "source": "sdk/go/wallet/database_custody.go",
+      "source_sha256": "4b9aaab72255581642756d222d888c311f18bbfb562fe6c173c19fc02030a25a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Origin",
+      "kind": "type",
+      "declaration": "Origin string",
+      "source": "sdk/go/wallet/database_keys.go",
+      "source_sha256": "512bea599a41d90940c02da47319a15d68c20446f4087e0298d4a258961a0be0",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Derived",
+      "kind": "const",
+      "declaration": "Derived Origin = \"DERIVED\"",
+      "source": "sdk/go/wallet/database_keys.go",
+      "source_sha256": "512bea599a41d90940c02da47319a15d68c20446f4087e0298d4a258961a0be0",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Imported",
+      "kind": "const",
+      "declaration": "Imported Origin = \"IMPORTED\"",
+      "source": "sdk/go/wallet/database_keys.go",
+      "source_sha256": "512bea599a41d90940c02da47319a15d68c20446f4087e0298d4a258961a0be0",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "WatchOnlyOrigin",
+      "kind": "const",
+      "declaration": "WatchOnlyOrigin Origin = \"WATCH_ONLY\"",
+      "source": "sdk/go/wallet/database_keys.go",
+      "source_sha256": "512bea599a41d90940c02da47319a15d68c20446f4087e0298d4a258961a0be0",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "MercaWeaveOrigin",
+      "kind": "const",
+      "declaration": "MercaWeaveOrigin Origin = \"MERCAWEAVE\"",
+      "source": "sdk/go/wallet/database_keys.go",
+      "source_sha256": "512bea599a41d90940c02da47319a15d68c20446f4087e0298d4a258961a0be0",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "KeyRecord",
+      "kind": "type",
+      "declaration": "KeyRecord struct {\n\tSequence               int64\n\tRecordID, OperationID  string\n\tOrigin                 Origin\n\tAccount, Branch, Index uint32\n\tState                  string\n\tPublicKey              []byte\n\tCommitment             string\n}",
+      "source": "sdk/go/wallet/database_keys.go",
+      "source_sha256": "512bea599a41d90940c02da47319a15d68c20446f4087e0298d4a258961a0be0",
+      "documentation": "KeyRecord contains public ownership evidence, with uint32 coordinates only for\nOrigin Derived. PublicKey is a caller-owned copy; no private key is included.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.KeyRecord",
+      "kind": "function",
+      "declaration": "func (d *Database) KeyRecord(ctx context.Context, operation string) (KeyRecord, bool, error)",
+      "source": "sdk/go/wallet/database_keys.go",
+      "source_sha256": "512bea599a41d90940c02da47319a15d68c20446f4087e0298d4a258961a0be0",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.ReserveKey",
+      "kind": "function",
+      "declaration": "// ReserveKey permanently reserves the next coordinate under an idempotent\n// operation identity. Reservation alone grants neither a usable key nor custody.\nfunc (d *Database) ReserveKey(ctx context.Context, operation string, account, branch uint32) error",
+      "source": "sdk/go/wallet/database_keys.go",
+      "source_sha256": "512bea599a41d90940c02da47319a15d68c20446f4087e0298d4a258961a0be0",
+      "documentation": "ReserveKey permanently reserves the next coordinate under an idempotent\noperation identity. Reservation alone grants neither a usable key nor custody.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.FinishKey",
+      "kind": "function",
+      "declaration": "func (d *Database) FinishKey(ctx context.Context, operation string, public []byte, commitment string, imported bool) error",
+      "source": "sdk/go/wallet/database_keys.go",
+      "source_sha256": "512bea599a41d90940c02da47319a15d68c20446f4087e0298d4a258961a0be0",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.KeyPage",
+      "kind": "function",
+      "declaration": "func (d *Database) KeyPage(ctx context.Context, after int64, limit int) ([]KeyRecord, error)",
+      "source": "sdk/go/wallet/database_keys.go",
+      "source_sha256": "512bea599a41d90940c02da47319a15d68c20446f4087e0298d4a258961a0be0",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Kind",
+      "kind": "type",
+      "declaration": "Kind string",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Private",
+      "kind": "const",
+      "declaration": "Private Kind = \"PRIVATE\"",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "WatchOnly",
+      "kind": "const",
+      "declaration": "WatchOnly Kind = \"WATCH_ONLY\"",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OfflineSigner",
+      "kind": "const",
+      "declaration": "OfflineSigner Kind = \"OFFLINE_SIGNER\"",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "RPCBacked",
+      "kind": "const",
+      "declaration": "RPCBacked Kind = \"RPC_BACKED\"",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Identity",
+      "kind": "type",
+      "declaration": "Identity struct {\n\tid      string\n\tkind    Kind\n\tnetwork network.Parameters\n\troot    string\n}",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": "Identity is immutable public wallet identity. Zero is invalid. It proves\nneither possession of a private root, backup completeness nor financial readiness.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewIdentity",
+      "kind": "function",
+      "declaration": "// NewIdentity requires a canonical UUIDv4, explicit network and custody kind.\n// Private/offline identities require a 32-byte root commitment in lowercase hex;\n// watch-only/RPC-backed identities require an empty root commitment.\nfunc NewIdentity(id string, kind Kind, profile network.Parameters, rootCommitment string) (Identity, error)",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": "NewIdentity requires a canonical UUIDv4, explicit network and custody kind.\nPrivate/offline identities require a 32-byte root commitment in lowercase hex;\nwatch-only/RPC-backed identities require an empty root commitment.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Identity.Valid",
+      "kind": "function",
+      "declaration": "func (i Identity) Valid() bool",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Identity.WalletID",
+      "kind": "function",
+      "declaration": "func (i Identity) WalletID() string",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Identity.Kind",
+      "kind": "function",
+      "declaration": "func (i Identity) Kind() Kind",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Identity.Network",
+      "kind": "function",
+      "declaration": "func (i Identity) Network() network.Parameters",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Identity.RootCommitment",
+      "kind": "function",
+      "declaration": "func (i Identity) RootCommitment() string",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Identity.Equal",
+      "kind": "function",
+      "declaration": "func (i Identity) Equal(other Identity) bool",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Identity.Record",
+      "kind": "function",
+      "declaration": "func (i Identity) Record() (map[string]any, error)",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Identity.Encode",
+      "kind": "function",
+      "declaration": "func (i Identity) Encode() (string, error)",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Identity.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (i Identity) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "DecodeIdentity",
+      "kind": "function",
+      "declaration": "// DecodeIdentity accepts exactly the canonical shared public identity encoding.\nfunc DecodeIdentity(text string) (Identity, error)",
+      "source": "sdk/go/wallet/identity.go",
+      "source_sha256": "4dfe9dfd57fa77d6360d197354a5cb27efffed0f02308750b86d107a5eea8b49",
+      "documentation": "DecodeIdentity accepts exactly the canonical shared public identity encoding.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "StorageOptions",
+      "kind": "type",
+      "declaration": "StorageOptions struct {\n\tCacheKiB, PageSize, MaximumPageSize, MutationBatch, MaximumTransactionBytes int\n\tMaximumDatabaseBytes                                                        int64          // Zero means no operator size quota.\n\tMinimumFreeBytes                                                            *int64         // Nil selects 64 MiB; explicit zero is supported.\n\tBusyTimeout                                                                 *time.Duration // Nil selects five seconds.\n\tMigrationTimeout, OperationTimeout                                          time.Duration  // Defaults 120 and 60 seconds.\n\tWarningUsedPercent, CriticalUsedPercent                                     int            // Defaults 80 and 95.\n}",
+      "source": "sdk/go/wallet/storage_policy.go",
+      "source_sha256": "60e0b7c3e1a451d0efa66e2bc8845961a528349869940917e557730f52a9190a",
+      "documentation": "StorageOptions sets per-operation infrastructure budgets, never lifetime row\nceilings. Zero fields select documented defaults. Pointer fields distinguish\nan explicit zero from a default and are copied during construction.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "StoragePolicy",
+      "kind": "type",
+      "declaration": "StoragePolicy struct{ limits storageLimits }",
+      "source": "sdk/go/wallet/storage_policy.go",
+      "source_sha256": "60e0b7c3e1a451d0efa66e2bc8845961a528349869940917e557730f52a9190a",
+      "documentation": "StoragePolicy is immutable; zero selects the approved ordinary defaults.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewStoragePolicy",
+      "kind": "function",
+      "declaration": "func NewStoragePolicy(o StorageOptions) (StoragePolicy, error)",
+      "source": "sdk/go/wallet/storage_policy.go",
+      "source_sha256": "60e0b7c3e1a451d0efa66e2bc8845961a528349869940917e557730f52a9190a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "StoragePolicy.PageSize",
+      "kind": "function",
+      "declaration": "func (p StoragePolicy) PageSize() int",
+      "source": "sdk/go/wallet/storage_policy.go",
+      "source_sha256": "60e0b7c3e1a451d0efa66e2bc8845961a528349869940917e557730f52a9190a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "StoragePolicy.MaximumPageSize",
+      "kind": "function",
+      "declaration": "func (p StoragePolicy) MaximumPageSize() int",
+      "source": "sdk/go/wallet/storage_policy.go",
+      "source_sha256": "60e0b7c3e1a451d0efa66e2bc8845961a528349869940917e557730f52a9190a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "StoragePolicy.MutationBatch",
+      "kind": "function",
+      "declaration": "func (p StoragePolicy) MutationBatch() int",
+      "source": "sdk/go/wallet/storage_policy.go",
+      "source_sha256": "60e0b7c3e1a451d0efa66e2bc8845961a528349869940917e557730f52a9190a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "StoragePolicy.MaximumTransactionBytes",
+      "kind": "function",
+      "declaration": "func (p StoragePolicy) MaximumTransactionBytes() int",
+      "source": "sdk/go/wallet/storage_policy.go",
+      "source_sha256": "60e0b7c3e1a451d0efa66e2bc8845961a528349869940917e557730f52a9190a",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "StorageStatus",
+      "kind": "type",
+      "declaration": "StorageStatus struct {\n\tSchemaVersion                       int\n\tStatus                              string\n\tDatabaseBytes, MaximumDatabaseBytes int64\n\tFilesystemFreeBytes                 uint64\n\tUsedPercent                         int64\n\tUsedPercentKnown                    bool\n\tCacheKiB, PageSize, MaximumPageSize int\n\tRetention                           string\n}",
+      "source": "sdk/go/wallet/storage_policy.go",
+      "source_sha256": "60e0b7c3e1a451d0efa66e2bc8845961a528349869940917e557730f52a9190a",
+      "documentation": "StorageStatus observes capacity without granting signing or readiness.\nUsedPercentKnown is false when no operator database-size quota is configured.\n"
     }
   ]
 }

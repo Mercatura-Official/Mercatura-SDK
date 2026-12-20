@@ -38,13 +38,15 @@ import (
 )
 
 type backend struct {
-	pending chan struct{}
-	finish  func()
-	ptr     *C.sqlite3
-	gate    chan struct{}
-	closed  atomic.Bool
-	options Options
-	path    string
+	pending    chan struct{}
+	finish     func()
+	ptr        *C.sqlite3
+	gate       chan struct{}
+	closed     atomic.Bool
+	options    Options
+	path       string
+	done       chan struct{}
+	closeError error
 }
 
 func Available() bool  { return true }
@@ -68,7 +70,7 @@ func storage(ctx context.Context, outcome m.ExecutionOutcome) error {
 }
 func normalize(o Options) (Options, error) {
 	d := DefaultOptions()
-	if o.BusyMilliseconds == 0 {
+	if o.BusyMilliseconds == 0 && !o.NoBusyWait {
 		o.BusyMilliseconds = d.BusyMilliseconds
 	}
 	if o.CacheKiB == 0 {
@@ -80,63 +82,71 @@ func normalize(o Options) (Options, error) {
 	if o.MaximumQueryBytes == 0 {
 		o.MaximumQueryBytes = d.MaximumQueryBytes
 	}
-	if o.MinimumFreeBytes == 0 {
+	if o.MinimumFreeBytes == 0 && !o.AllowZeroMinimumFree {
 		o.MinimumFreeBytes = d.MinimumFreeBytes
 	}
 	if o.Timeout == 0 {
 		o.Timeout = d.Timeout
 	}
-	if o.BusyMilliseconds < 1 || o.BusyMilliseconds > 60000 || o.CacheKiB < 256 || o.CacheKiB > 1048576 || o.MaximumValueBytes < 1024 || o.MaximumValueBytes > 1<<30 || o.MaximumQueryBytes < 1024 || o.MaximumQueryBytes > 1<<30 || o.MaximumDatabaseBytes != 0 && o.MaximumDatabaseBytes < 1<<20 || o.Timeout <= 0 || o.Timeout > 24*time.Hour {
+	if o.Mode > Existing || o.BusyMilliseconds < 0 || o.BusyMilliseconds > 60000 || o.CacheKiB < 256 || o.CacheKiB > 1048576 || o.MaximumValueBytes < 1024 || o.MaximumValueBytes > 1<<30 || o.MaximumQueryBytes < 1024 || o.MaximumQueryBytes > 1<<30 || o.MaximumDatabaseBytes != 0 && o.MaximumDatabaseBytes < 1<<20 || o.Timeout <= 0 || o.Timeout > 24*time.Hour {
 		return o, failure.New(sdk.INVALID_CONFIGURATION)
 	}
 	return o, nil
 }
-func private(path string) error {
+func private(path string, mode OpenMode) (os.FileInfo, bool, error) {
 	parent := filepath.Dir(path)
 	resolved, e := filepath.EvalSymlinks(parent)
 	if e != nil || resolved != parent {
-		return failure.New(sdk.STORAGE_ERROR)
+		return nil, false, failure.New(sdk.STORAGE_ERROR)
 	}
 	stat, e := os.Lstat(parent)
 	if e != nil || !stat.IsDir() || stat.Mode().Perm()&0077 != 0 {
-		return failure.New(sdk.STORAGE_ERROR)
+		return nil, false, failure.New(sdk.STORAGE_ERROR)
 	}
 	owner, ok := stat.Sys().(*syscall.Stat_t)
 	if !ok || int(owner.Uid) != os.Getuid() {
-		return failure.New(sdk.STORAGE_ERROR)
+		return nil, false, failure.New(sdk.STORAGE_ERROR)
 	}
-	file, e := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0600)
-	if e == nil {
+	var file *os.File
+	created := false
+	if mode != Existing {
+		file, e = os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW, 0600)
+		created = e == nil
+	}
+	if file != nil {
 		if e = file.Sync(); e != nil {
 			_ = file.Close()
-			return failure.New(sdk.STORAGE_ERROR)
+			return nil, false, failure.New(sdk.STORAGE_ERROR)
 		}
 		_ = file.Close()
 		dir, e := os.Open(parent)
 		if e != nil {
-			return failure.New(sdk.STORAGE_ERROR)
+			return nil, false, failure.New(sdk.STORAGE_ERROR)
 		}
 		e = dir.Sync()
 		_ = dir.Close()
 		if e != nil {
-			return failure.New(sdk.STORAGE_ERROR)
+			return nil, false, failure.New(sdk.STORAGE_ERROR)
 		}
-	} else if !os.IsExist(e) {
-		return failure.New(sdk.STORAGE_ERROR)
+	} else if mode != Existing && (mode == Exclusive || !os.IsExist(e)) {
+		return nil, false, failure.New(sdk.STORAGE_ERROR)
 	}
 	stat, e = os.Lstat(path)
 	if e != nil || !stat.Mode().IsRegular() || stat.Mode().Perm()&0077 != 0 {
-		return failure.New(sdk.STORAGE_ERROR)
+		return nil, false, failure.New(sdk.STORAGE_ERROR)
 	}
 	owner, ok = stat.Sys().(*syscall.Stat_t)
-	if !ok || int(owner.Uid) != os.Getuid() {
-		return failure.New(sdk.STORAGE_ERROR)
+	if !ok || int(owner.Uid) != os.Getuid() || owner.Nlink != 1 {
+		return nil, false, failure.New(sdk.STORAGE_ERROR)
 	}
-	return nil
+	return stat, created, nil
 }
 func Open(ctx context.Context, path string, options Options) (*DB, error) {
-	if ctx == nil || ctx.Err() != nil || path == "" || strings.ContainsRune(path, 0) {
+	if ctx == nil || path == "" || strings.ContainsRune(path, 0) {
 		return nil, failure.New(sdk.INVALID_CONFIGURATION)
+	}
+	if ctx.Err() != nil {
+		return nil, storage(ctx, m.NotSubmitted)
 	}
 	o, e := normalize(options)
 	if e != nil {
@@ -149,20 +159,28 @@ func Open(ctx context.Context, path string, options Options) (*DB, error) {
 	if e != nil {
 		return nil, failure.New(sdk.STORAGE_ERROR)
 	}
-	if e = private(path); e != nil {
+	before, created, e := private(path, o.Mode)
+	if e != nil {
 		return nil, e
 	}
-	db := &DB{state: &backend{gate: make(chan struct{}, 1), pending: make(chan struct{}, 257), options: o, path: path}}
-	if e = db.Space(); e != nil {
-		return nil, e
+	db := &DB{state: &backend{gate: make(chan struct{}, 1), pending: make(chan struct{}, 257), options: o, path: path, done: make(chan struct{})}}
+	if created {
+		if e = db.Space(); e != nil {
+			return nil, e
+		}
 	}
 	name := C.CString(path)
 	defer C.free(unsafe.Pointer(name))
-	status := C.sqlite3_open_v2(name, &db.state.ptr, C.SQLITE_OPEN_READWRITE|C.SQLITE_OPEN_CREATE|C.SQLITE_OPEN_FULLMUTEX|C.SQLITE_OPEN_NOFOLLOW, nil)
+	status := C.sqlite3_open_v2(name, &db.state.ptr, C.SQLITE_OPEN_READWRITE|C.SQLITE_OPEN_FULLMUTEX|C.SQLITE_OPEN_NOFOLLOW, nil)
 	if status != C.SQLITE_OK {
 		if db.state.ptr != nil {
 			C.sqlite3_close_v2(db.state.ptr)
 		}
+		return nil, failure.New(sdk.STORAGE_ERROR)
+	}
+	after, err := os.Lstat(path)
+	if err != nil || !os.SameFile(before, after) {
+		_ = db.Close()
 		return nil, failure.New(sdk.STORAGE_ERROR)
 	}
 	if C.mca_go_sql_defensive(db.state.ptr) != C.SQLITE_OK {
@@ -212,7 +230,15 @@ func (db *DB) Space() error {
 	if syscall.Statfs(filepath.Dir(db.state.path), &stat) != nil {
 		return failure.New(sdk.STORAGE_ERROR)
 	}
-	if stat.Bsize <= 0 || stat.Bavail < db.state.options.MinimumFreeBytes/uint64(stat.Bsize)+1 {
+	if stat.Bsize <= 0 {
+		return failure.New(sdk.STORAGE_ERROR)
+	}
+	unit := uint64(stat.Bsize)
+	needed := db.state.options.MinimumFreeBytes / unit
+	if db.state.options.MinimumFreeBytes%unit != 0 {
+		needed++
+	}
+	if stat.Bavail < needed {
 		return failure.New(sdk.RESOURCE_LIMIT_EXCEEDED)
 	}
 	return nil
@@ -265,13 +291,19 @@ func (db *DB) enter(parent context.Context) (context.Context, func(), error) {
 	return ctx, release, nil
 }
 func (db *DB) Close() error {
-	if db == nil || db.state == nil || db.state.closed.Swap(true) {
+	if db == nil || db.state == nil {
 		return nil
 	}
+	if db.state.closed.Swap(true) {
+		<-db.state.done
+		return db.state.closeError
+	}
+	defer close(db.state.done)
 	db.state.gate <- struct{}{}
 	defer func() { <-db.state.gate }()
 	if C.sqlite3_close_v2(db.state.ptr) != C.SQLITE_OK {
-		return failure.New(sdk.STORAGE_ERROR)
+		db.state.closeError = failure.New(sdk.STORAGE_ERROR)
+		return db.state.closeError
 	}
 	db.state.ptr = nil
 	return nil
@@ -353,7 +385,7 @@ func (db *DB) prepare(ctx context.Context, sql string, args []any) (*C.sqlite3_s
 	var stmt *C.sqlite3_stmt
 	var tail *C.char
 	if C.sqlite3_prepare_v2(db.state.ptr, text, C.int(len(sql)), &stmt, &tail) != C.SQLITE_OK {
-		return nil, storage(ctx, m.NotSubmitted)
+		return nil, &EngineError{status: int(C.sqlite3_extended_errcode(db.state.ptr)), cause: storage(ctx, m.NotSubmitted)}
 	}
 	if stmt == nil || strings.TrimSpace(C.GoString(tail)) != "" {
 		if stmt != nil {
@@ -384,7 +416,7 @@ func (db *DB) exec(ctx context.Context, sql string, args []any) (Result, error) 
 			if !readonly {
 				outcome = m.Ambiguous
 			}
-			return Result{}, storage(ctx, outcome)
+			return Result{}, &EngineError{status: int(C.sqlite3_extended_errcode(db.state.ptr)), cause: storage(ctx, outcome)}
 		}
 		result := Result{Changes: int64(C.sqlite3_changes64(db.state.ptr)), LastInsertID: int64(C.sqlite3_last_insert_rowid(db.state.ptr)), Committed: !readonly && C.sqlite3_get_autocommit(db.state.ptr) != 0}
 		if readonly {
@@ -490,6 +522,12 @@ func (t *Tx) Query(sql string, maximum int, args ...any) (Page, error) {
 	return t.db.query(t.ctx, sql, maximum, args)
 }
 func (db *DB) Transaction(parent context.Context, callback func(*Tx) error) (TransactionResult, error) {
+	return db.transaction(parent, callback, true)
+}
+func (db *DB) ReadTransaction(parent context.Context, callback func(*Tx) error) (TransactionResult, error) {
+	return db.transaction(parent, callback, false)
+}
+func (db *DB) transaction(parent context.Context, callback func(*Tx) error, write bool) (TransactionResult, error) {
 	if callback == nil {
 		return TransactionResult{}, failure.New(sdk.INVALID_PARAMETER)
 	}
@@ -498,7 +536,11 @@ func (db *DB) Transaction(parent context.Context, callback func(*Tx) error) (Tra
 		return TransactionResult{}, e
 	}
 	defer release()
-	if _, e = db.exec(ctx, "BEGIN IMMEDIATE", nil); e != nil {
+	begin := "BEGIN"
+	if write {
+		begin = "BEGIN IMMEDIATE"
+	}
+	if _, e = db.exec(ctx, begin, nil); e != nil {
 		return TransactionResult{}, e
 	}
 	tx := &Tx{db: db, ctx: ctx, active: true}

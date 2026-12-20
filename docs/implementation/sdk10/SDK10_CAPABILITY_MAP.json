@@ -831,7 +831,7 @@
       "go_package_plan": "crypto",
       "go_interface": "native.Library / crypto.NativeLibrary",
       "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "go_status": "QUALIFIED_SDK10.7",
       "tests": [
         "SDK10_7_QUALIFICATION.json"
       ],
@@ -855,7 +855,7 @@
       "go_package_plan": "crypto",
       "go_interface": "native.WalletKey / crypto.WalletKey",
       "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "go_status": "QUALIFIED_SDK10.7",
       "tests": [
         "SDK10_7_QUALIFICATION.json"
       ],
@@ -879,7 +879,7 @@
       "go_package_plan": "crypto",
       "go_interface": "native.MasterSeed / crypto.MasterSeed",
       "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "go_status": "QUALIFIED_SDK10.7",
       "tests": [
         "SDK10_7_QUALIFICATION.json"
       ],
@@ -903,7 +903,7 @@
       "go_package_plan": "crypto",
       "go_interface": "native.SecretKey / crypto.SecretKey",
       "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "go_status": "QUALIFIED_SDK10.7",
       "tests": [
         "SDK10_7_QUALIFICATION.json"
       ],
@@ -927,7 +927,7 @@
       "go_package_plan": "crypto",
       "go_interface": "native.PublicKey / crypto.PublicKey",
       "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "go_status": "QUALIFIED_SDK10.7",
       "tests": [
         "SDK10_7_QUALIFICATION.json"
       ],
@@ -2325,10 +2325,12 @@
         "specifications/SDK_EXCHANGE_SPECIFICATION.md"
       ],
       "go_package_plan": "exchange",
-      "go_interface": null,
-      "observable_behavior": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "Identifier validation composed by exchange constructors and typed store boundaries",
+      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "tests": [
+        "SDK10_8_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -2350,10 +2352,12 @@
         "specifications/SDK_EXCHANGE_SPECIFICATION.md"
       ],
       "go_package_plan": "exchange",
-      "go_interface": null,
-      "observable_behavior": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "exchange.Canonical",
+      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "tests": [
+        "SDK10_8_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -2375,10 +2379,12 @@
         "specifications/SDK_EXCHANGE_SPECIFICATION.md"
       ],
       "go_package_plan": "exchange",
-      "go_interface": null,
-      "observable_behavior": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "exchange.NetworkScope",
+      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "tests": [
+        "SDK10_8_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -2400,10 +2406,12 @@
         "specifications/SDK_EXCHANGE_SPECIFICATION.md"
       ],
       "go_package_plan": "exchange",
-      "go_interface": null,
-      "observable_behavior": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "exchange.Identity / NewIdentity",
+      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "tests": [
+        "SDK10_8_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -2450,10 +2458,12 @@
         "specifications/SDK_EXCHANGE_SPECIFICATION.md"
       ],
       "go_package_plan": "exchange",
-      "go_interface": null,
-      "observable_behavior": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "exchange.Operation from typed Store.RecordOperation / Operation",
+      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "tests": [
+        "SDK10_8_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -2475,10 +2485,12 @@
         "specifications/SDK_EXCHANGE_SPECIFICATION.md"
       ],
       "go_package_plan": "exchange",
-      "go_interface": null,
-      "observable_behavior": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "exchange.OperationClaim / NewOperationClaim",
+      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "tests": [
+        "SDK10_8_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -2875,10 +2887,12 @@
         "specifications/SDK_EXCHANGE_SPECIFICATION.md"
       ],
       "go_package_plan": "exchange",
-      "go_interface": null,
-      "observable_behavior": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "exchange.StoragePolicy / StorageOptions",
+      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "tests": [
+        "SDK10_8_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -2925,10 +2939,12 @@
         "specifications/SDK_EXCHANGE_SPECIFICATION.md"
       ],
       "go_package_plan": "exchange",
-      "go_interface": null,
-      "observable_behavior": "Qualified recorded Linux baseline; no unrestricted production or direct live database interchange claim; private internal helpers remain outside package exports",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "exchange.Store / OpenStore",
+      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
+      "go_status": "PARTIAL_FOUNDATION_SDK10.8",
+      "tests": [
+        "SDK10_8_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -9039,10 +9055,12 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "wallet.Kind",
+      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "tests": [
+        "SDK10_8_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -9067,10 +9085,12 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "wallet.Identity / NewIdentity / DecodeIdentity",
+      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "tests": [
+        "SDK10_8_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -9151,10 +9171,12 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "wallet.Database / CreateDatabase / OpenDatabase",
+      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
+      "go_status": "PARTIAL_FOUNDATION_SDK10.8",
+      "tests": [
+        "SDK10_8_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -10355,10 +10377,12 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Full domain/session behavior remains explicit later gates: WalletDatabase.open_session/WalletSession andfinancialstate9.9;groupcontrollers9.10;fullSQLiteExchangeStorebusinessoperations9.11\u20139.13. SQLmetadata alone is not financial readiness. Only actual qualified interfaces inventoried.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "wallet.StoragePolicy / StorageOptions",
+      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "tests": [
+        "SDK10_8_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -11339,7 +11363,7 @@
         }
       ],
       "go_interface": "native.Library / crypto.NativeLibrary",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "go_status": "QUALIFIED_SDK10.7",
       "evidence": [
         "SDK10_7_QUALIFICATION.json"
       ]
@@ -11398,7 +11422,7 @@
         }
       ],
       "go_interface": "native.WalletKey / crypto.WalletKey",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "go_status": "QUALIFIED_SDK10.7",
       "evidence": [
         "SDK10_7_QUALIFICATION.json"
       ]
@@ -11459,7 +11483,7 @@
         }
       ],
       "go_interface": "native.MasterSeed / crypto.MasterSeed",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "go_status": "QUALIFIED_SDK10.7",
       "evidence": [
         "SDK10_7_QUALIFICATION.json"
       ]
@@ -11488,7 +11512,7 @@
         }
       ],
       "go_interface": "native.SecretKey / crypto.SecretKey",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "go_status": "QUALIFIED_SDK10.7",
       "evidence": [
         "SDK10_7_QUALIFICATION.json"
       ]
@@ -11545,7 +11569,7 @@
         }
       ],
       "go_interface": "native.PublicKey / crypto.PublicKey",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "go_status": "QUALIFIED_SDK10.7",
       "evidence": [
         "SDK10_7_QUALIFICATION.json"
       ]
@@ -12377,12 +12401,19 @@
           "typescript_methods": [
             "constructor"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "Typed Store.RecordOperation / Operation construct copied immutable observations",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "exchange.Operation from typed Store.RecordOperation / Operation",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "evidence": [
+        "SDK10_8_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.exchange.monitoring.OperationalSnapshot",
@@ -13324,719 +13355,1055 @@
           "typescript_methods": [
             "executionControl"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "require_execution_enabled",
           "typescript_methods": [
             "requireExecutionEnabled"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "set_execution_suspension",
           "typescript_methods": [
             "setExecutionSuspension"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "operational_backlog",
           "typescript_methods": [
             "operationalBacklog"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "storage_status",
           "typescript_methods": [
             "storageStatus"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "StorageStatus",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "page",
           "typescript_methods": [
             "page"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Page",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "financial_operation",
           "typescript_methods": [
             "financialOperation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "bind_instance",
           "typescript_methods": [
             "bindInstance"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "BindInstance",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "bind_node",
           "typescript_methods": [
             "bindNode"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "BindNode",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "record_operation",
           "typescript_methods": [
             "recordOperation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "RecordOperation",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "operation",
           "typescript_methods": [
             "operation"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Operation",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "claim",
           "typescript_methods": [
             "claim"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Claim",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "suspend",
           "typescript_methods": [
             "suspend"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Suspend",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "complete_local",
           "typescript_methods": [
             "completeLocal"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "CompleteLocal",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "history",
           "typescript_methods": [
             "history"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "History",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "bind_wallet",
           "typescript_methods": [
             "bindWallet"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "BindWallet",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "wallets",
           "typescript_methods": [
             "wallets"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Wallets",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "record_backup",
           "typescript_methods": [
             "recordBackup"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "RecordBackup",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "allocation",
           "typescript_methods": [
             "allocation"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "preallocation_request",
           "typescript_methods": [
             "preallocationRequest"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "reserve_allocation",
           "typescript_methods": [
             "reserveAllocation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "associate_allocation",
           "typescript_methods": [
             "associateAllocation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "protect_internal_destination",
           "typescript_methods": [
             "protectInternalDestination"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "bind_custody_profile",
           "typescript_methods": [
             "bindCustodyProfile"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "custody_profile",
           "typescript_methods": [
             "custodyProfile"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "authorize_treasury",
           "typescript_methods": [
             "authorizeTreasury"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "reserve_exact_inputs",
           "typescript_methods": [
             "reserveExactInputs"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "record_treasury_receipt",
           "typescript_methods": [
             "recordTreasuryReceipt"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "finish_allocation",
           "typescript_methods": [
             "finishAllocation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "customer_allocation",
           "typescript_methods": [
             "customerAllocation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "plan_allocation_backup",
           "typescript_methods": [
             "planAllocationBackup"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "assigned_scripts",
           "typescript_methods": [
             "assignedScripts"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "bind_monitor",
           "typescript_methods": [
             "bindMonitor"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "monitor",
           "typescript_methods": [
             "monitor"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "update_monitor",
           "typescript_methods": [
             "updateMonitor"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "recognize_deposit",
           "typescript_methods": [
             "recognizeDeposit"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "deposits",
           "typescript_methods": [
             "deposits"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "deposit_events",
           "typescript_methods": [
             "depositEvents"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "begin_settlement_work",
           "typescript_methods": [
             "beginSettlementWork"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "settlement_work_state",
           "typescript_methods": [
             "settlementWorkState"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "advance_settlement_work",
           "typescript_methods": [
             "advanceSettlementWork"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "bind_settlement_policy",
           "typescript_methods": [
             "bindSettlementPolicy"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "record_settlements",
           "typescript_methods": [
             "recordSettlements"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "settlements",
           "typescript_methods": [
             "settlements"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "suspend_settlements",
           "typescript_methods": [
             "suspendSettlements"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "flush_settlement_notice",
           "typescript_methods": [
             "flushSettlementNotice"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "financial_operations",
           "typescript_methods": [
             "financialOperations"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "record_financial_operation",
           "typescript_methods": [
             "recordFinancialOperation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "authorize_internal_transfer",
           "typescript_methods": [
             "authorizeInternalTransfer"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "consolidation_deadline",
           "typescript_methods": [
             "consolidationDeadline"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "due_consolidations",
           "typescript_methods": [
             "dueConsolidations"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "observe_internal_receipt",
           "typescript_methods": [
             "observeInternalReceipt"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "credit_request",
           "typescript_methods": [
             "creditRequest"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "financial_receipt",
           "typescript_methods": [
             "financialReceipt"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "financial_reversal_receipt",
           "typescript_methods": [
             "financialReversalReceipt"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "record_accounting_report",
           "typescript_methods": [
             "recordAccountingReport"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "financial_hold_exists",
           "typescript_methods": [
             "financialHoldExists"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "settlement",
           "typescript_methods": [
             "settlement"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "subscribe_accounting",
           "typescript_methods": [
             "subscribeAccounting"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "accounting_events",
           "typescript_methods": [
             "accountingEvents"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "acknowledge_accounting",
           "typescript_methods": [
             "acknowledgeAccounting"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "acknowledge_accounting_batch",
           "typescript_methods": [
             "acknowledgeAccountingBatch"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "withdrawal",
           "typescript_methods": [
             "withdrawal"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "bind_withdrawal_settings",
           "typescript_methods": [
             "bindWithdrawalSettings"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "verify_withdrawal_claim",
           "typescript_methods": [
             "verifyWithdrawalClaim"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "authorize_withdrawal",
           "typescript_methods": [
             "authorizeWithdrawal"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "claim_withdrawal",
           "typescript_methods": [
             "claimWithdrawal"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "reserve_withdrawal",
           "typescript_methods": [
             "reserveWithdrawal"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "transition_withdrawal",
           "typescript_methods": [
             "transitionWithdrawal"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "confirm_withdrawal_observation",
           "typescript_methods": [
             "confirmWithdrawalObservation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "hold_withdrawal",
           "typescript_methods": [
             "holdWithdrawal"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "recovery_page",
           "typescript_methods": [
             "recoveryPage"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "recover_submission_claim",
           "typescript_methods": [
             "recoverSubmissionClaim"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "cancel_withdrawal",
           "typescript_methods": [
             "cancelWithdrawal"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "accounting_gate",
           "typescript_methods": [
             "accountingGate"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "bind_batch_policy",
           "typescript_methods": [
             "bindBatchPolicy"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "revise_batch_policy",
           "typescript_methods": [
             "reviseBatchPolicy"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "enqueue_batch",
           "typescript_methods": [
             "enqueueBatch"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "queued_batches",
           "typescript_methods": [
             "queuedBatches"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "create_batch",
           "typescript_methods": [
             "createBatch"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "verify_batch_membership",
           "typescript_methods": [
             "verifyBatchMembership"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "unreserved_candidates",
           "typescript_methods": [
             "unreservedCandidates"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "record_batch_selection",
           "typescript_methods": [
             "recordBatchSelection"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "member_batch",
           "typescript_methods": [
             "memberBatch"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "batch_selection",
           "typescript_methods": [
             "batchSelection"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "batch_member_rows",
           "typescript_methods": [
             "batchMemberRows"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "begin_source_reconciliation",
           "typescript_methods": [
             "beginSourceReconciliation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "source_reconciliation_state",
           "typescript_methods": [
             "sourceReconciliationState"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "advance_source_reconciliation",
           "typescript_methods": [
             "advanceSourceReconciliation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "begin_history",
           "typescript_methods": [
             "beginHistory"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "history_target",
           "typescript_methods": [
             "historyTarget"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "history_state",
           "typescript_methods": [
             "historyState"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "history_claim",
           "typescript_methods": [
             "historyClaim"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "history_release",
           "typescript_methods": [
             "historyRelease"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "history_save",
           "typescript_methods": [
             "historySave"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "history_contains",
           "typescript_methods": [
             "historyContains"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "history_page",
           "typescript_methods": [
             "historyPage"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "history_observe",
           "typescript_methods": [
             "historyObserve"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "history_match_addresses",
           "typescript_methods": [
             "historyMatchAddresses"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "history_ready",
           "typescript_methods": [
             "historyReady"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "advance_core_audit",
           "typescript_methods": [
             "advanceCoreAudit"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "close",
           "typescript_methods": [
             "close"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Close",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "exchange.Store / OpenStore",
+      "go_status": "PARTIAL_FOUNDATION_SDK10.8",
+      "evidence": [
+        "SDK10_8_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.exchange.treasury.TreasuryEnvelope",
@@ -18307,131 +18674,221 @@
           "typescript_methods": [
             "identity"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Identity",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "open_session",
           "typescript_methods": [
             "openSession"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": null,
+          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
+          "evidence": []
         },
         {
           "python_method": "key_record",
           "typescript_methods": [
             "keyRecord"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "KeyRecord",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "reserve_key",
           "typescript_methods": [
             "reserveKey"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ReserveKey",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "finish_key",
           "typescript_methods": [
             "finishKey"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "FinishKey",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "key_page",
           "typescript_methods": [
             "keyPage"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "KeyPage",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "storage_status",
           "typescript_methods": [
             "storageStatus"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "StorageStatus",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "vault",
           "typescript_methods": [
             "vault"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Vault",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "initialize_vault",
           "typescript_methods": [
             "initializeVault"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "InitializeVault",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "require_generation",
           "typescript_methods": [
             "requireGeneration"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "RequireGeneration",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "rewrap_vault",
           "typescript_methods": [
             "rewrapVault"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "RewrapVault",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "reserve_import",
           "typescript_methods": [
             "reserveImport"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ReserveImport",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "finish_encrypted_import",
           "typescript_methods": [
             "finishEncryptedImport"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "FinishEncryptedImport",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "encrypted_import",
           "typescript_methods": [
             "encryptedImport"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "EncryptedImport",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "register_address",
           "typescript_methods": [
             "registerAddress"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "RegisterAddress",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "address_page",
           "typescript_methods": [
             "addressPage"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "AddressPage",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "address_lookup",
           "typescript_methods": [
             "addressLookup"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "AddressLookup",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "close",
           "typescript_methods": [
             "close"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Close",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.Database / CreateDatabase / OpenDatabase",
+      "go_status": "PARTIAL_FOUNDATION_SDK10.8",
+      "evidence": [
+        "SDK10_8_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.keys.PublicKeyRecord",

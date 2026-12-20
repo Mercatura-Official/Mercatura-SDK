@@ -56,6 +56,35 @@
         ".qualification/sdk10/native/asan-ubsan-lsan-final-attempt2.jsonl"
       ],
       "limits": "Discovered and corrected before binding acceptance; no production/mainnet use or accepted native/Core/reference-source modifications."
+    },
+    {
+      "id": "SDK10-STORAGE-001",
+      "severity": "MEDIUM",
+      "state": "RESOLVED",
+      "finding": "Review of the Go private SQLite path check found that an owned regular file could still have multiple hard links. The accepted wallet file identity contract requires exactly one name.",
+      "correction": "Require link count one before opening and verify the same filesystem identity after SQLite open. Add explicit existing/exclusive modes and regression checks for both hard-link names.",
+      "evidence": [
+        ".qualification/sdk10/storage/provider-boundaries-attempt1.jsonl",
+        "SDK10_8_QUALIFICATION.json",
+        ".qualification/sdk10/storage/source-final-attempt1.jsonl",
+        ".qualification/sdk10/storage/race-final-attempt1.jsonl"
+      ],
+      "limits": "Corrected before storage acceptance; current source/race/cgocheck/sanitizer and isolated-consumer gates pass. No production/mainnet or accepted reference/Core/native modifications."
+    },
+    {
+      "id": "SDK10-STORAGE-002",
+      "severity": "MEDIUM",
+      "state": "RESOLVED",
+      "finding": "A negative current-schema fixture found the unaccepted Go exchange opener could recreate a missing index through the historical migration helper. A current version must reject missing or altered accepted objects.",
+      "correction": "Run historical exchange mutation only when the stored version actually changes; require exact current objects and complete nonnegative table-counter identities before exposure.",
+      "evidence": [
+        ".qualification/sdk10/storage/schema-boundaries-race-attempt1.jsonl",
+        ".qualification/sdk10/storage/schema-boundaries-race-attempt2.jsonl",
+        "SDK10_8_QUALIFICATION.json",
+        ".qualification/sdk10/storage/source-final-attempt1.jsonl",
+        ".qualification/sdk10/storage/race-final-attempt1.jsonl"
+      ],
+      "limits": "Corrected before storage acceptance; current source/race/cgocheck/sanitizer and isolated-consumer gates pass. No production/mainnet or accepted reference/Core/native modifications."
     }
   ],
   "inherited_matters": [

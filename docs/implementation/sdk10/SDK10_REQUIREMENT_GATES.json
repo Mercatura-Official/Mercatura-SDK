@@ -729,13 +729,13 @@
       "id": "SDK10.7",
       "title": "Native cgo binding",
       "weight": 8,
-      "status": "QUALIFIED_PENDING_SYNC",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "a33e8ce6ce43f2bcac78a90788009c161adc524e",
       "requirements": [
         {
           "id": "SDK10.7.1",
           "requirement": "All 48 applicable native ABI exports and capability checks",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_7_QUALIFICATION.json",
             "SDK10_7_NATIVE_INVENTORY.json",
@@ -745,7 +745,7 @@
         {
           "id": "SDK10.7.2",
           "requirement": "cgo pointers, ownership, opaque secrets, close and concurrent cancellation",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_7_QUALIFICATION.json",
             "SDK10_7_NATIVE_INVENTORY.json",
@@ -755,7 +755,7 @@
         {
           "id": "SDK10.7.3",
           "requirement": "Native error translation, bounded expensive work and wallet-lock semantics",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_7_QUALIFICATION.json",
             "SDK10_7_NATIVE_INVENTORY.json",
@@ -765,7 +765,7 @@
         {
           "id": "SDK10.7.4",
           "requirement": "RPC-only CGO_ENABLED=0; real native interop, race and sanitizer evidence",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_7_QUALIFICATION.json",
             "SDK10_7_NATIVE_INVENTORY.json",
@@ -778,38 +778,58 @@
       "id": "SDK10.8",
       "title": "Storage and durable state",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNC",
       "commit": null,
       "requirements": [
         {
           "id": "SDK10.8.1",
           "requirement": "SQLite candidate/provider exact integers/resource/cancellation qualification",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json",
+            "SDK10_8_INTERFACE_MAP.json",
+            "SDK10_8_DURABLE_STORAGE.md"
+          ]
         },
         {
           "id": "SDK10.8.2",
           "requirement": "All wallet/exchange schemas and 36 historical migrations with object/identity preservation",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json",
+            "SDK10_8_INTERFACE_MAP.json",
+            "SDK10_8_DURABLE_STORAGE.md"
+          ]
         },
         {
           "id": "SDK10.8.3",
           "requirement": "Permanent claims/ownership/reservations/original bytes/journals/events/recovery",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json",
+            "SDK10_8_INTERFACE_MAP.json",
+            "SDK10_8_DURABLE_STORAGE.md"
+          ]
         },
         {
           "id": "SDK10.8.4",
           "requirement": "Indexed bounded queries without lifetime ceilings",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json",
+            "SDK10_8_INTERFACE_MAP.json",
+            "SDK10_8_DURABLE_STORAGE.md"
+          ]
         },
         {
           "id": "SDK10.8.5",
           "requirement": "Concurrent init/claims/rollback/interruption/restart/exhaustion/commit ambiguity",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_8_QUALIFICATION.json",
+            "SDK10_8_INTERFACE_MAP.json",
+            "SDK10_8_DURABLE_STORAGE.md"
+          ]
         }
       ]
     },
@@ -1186,9 +1206,9 @@
       ]
     }
   ],
-  "accepted_sdk10_percent": 26,
-  "accepted_overall_percent": 83.56,
-  "sdk10_accepted_percent": 26,
-  "overall_accepted_percent": 83.56,
-  "last_synchronized_commit": "402766f49aa083fd3187680775afc96252048bc1"
+  "accepted_sdk10_percent": 34,
+  "accepted_overall_percent": 84.04,
+  "sdk10_accepted_percent": 34,
+  "overall_accepted_percent": 84.04,
+  "last_synchronized_commit": "a33e8ce6ce43f2bcac78a90788009c161adc524e"
 }

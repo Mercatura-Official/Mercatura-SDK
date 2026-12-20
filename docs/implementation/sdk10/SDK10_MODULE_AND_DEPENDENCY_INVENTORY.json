@@ -12,9 +12,11 @@
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/blockchain",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/crypto",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/exchange",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/identifiers",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/canonical",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/failure",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/financialdb",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/jsonvalue",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/reference",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/rpcauthority",
@@ -34,7 +36,7 @@
       "identity": "SQLite",
       "version": "3.37.2",
       "distribution_version": "3.37.2-2ubuntu0.10",
-      "role": "RUNTIME for concrete durable journal; independent wallet/exchange provider qualification remains SDK10.8",
+      "role": "RUNTIME for concrete Go wallet/exchange storage and durable journal; existing approved engine; no external Go module",
       "license": "Public domain; Debian packaging notices retained in system copyright file",
       "provenance_review": "Existing accepted Python engine; Ubuntu package metadata and installed header/library identities retained. No new engine source vendored.",
       "security_review": "https://ubuntu.com/security/notices/USN-9511-1 installed revision matches fixed package",
@@ -47,7 +49,9 @@
         "/usr/share/doc/libsqlite3-0/copyright": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873",
         "/usr/share/doc/gcc-11/copyright": "c2ff6bea4ff8eb81e93a10878e3a03db5015051b32272b363a6f23d3b86b11a2"
       },
-      "evidence": "SDK10_6_QUALIFICATION.json"
+      "evidence": "SDK10_8_QUALIFICATION.json",
+      "provider": "In-repository cgo adapter; native busy/progress cancellation and deterministic ownership",
+      "schema_provenance": "SDK9_8_SCHEMA_PROVENANCE.json plus exact Go projection; 483 accepted SQL statements; all36 historical migrations independently qualified"
     },
     {
       "identity": "libmercatura",
@@ -88,5 +92,6 @@
     "No direct live SQLite interchange across languages",
     "No system compiler/library replacement or external Go module adopted"
   ],
-  "native_crypto_rpc_independence": "CGO_ENABLED=0 RPC works; native.Open fails DEPENDENCY_UNAVAILABLE. No external Go modules, Python or Node application runtime dependency."
+  "native_crypto_rpc_independence": "CGO_ENABLED=0 RPC works; native.Open fails DEPENDENCY_UNAVAILABLE. No external Go modules, Python or Node application runtime dependency.",
+  "storage_rpc_independence": "CGO_ENABLED=0 retains ordinary RPC/public formats; native SQLite-dependent opens return DEPENDENCY_UNAVAILABLE. No Python/Node application subprocess or runtime dependency."
 }

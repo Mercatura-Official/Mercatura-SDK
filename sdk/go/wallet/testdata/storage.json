@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "source": "Accepted Python public storage formats; no private material",
+  "identities": [
+    {
+      "network": "mainnet",
+      "challenge": null,
+      "kind": "PRIVATE",
+      "root": "abababababababababababababababababababababababababababababababab",
+      "encoded": "{\"kind\":\"PRIVATE\",\"network\":{\"genesis_hash\":\"e10822155d7901d42232ed8a75eff88ab6016a8aac7805d6fa9012ccb952f3e3\",\"mercahash_v2_height\":0,\"mercaweave_height\":0,\"network\":\"mainnet\",\"signet_challenge\":null,\"witness_resource_height\":0},\"root_commitment\":\"abababababababababababababababababababababababababababababababab\",\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "mainnet",
+      "challenge": null,
+      "kind": "WATCH_ONLY",
+      "root": null,
+      "encoded": "{\"kind\":\"WATCH_ONLY\",\"network\":{\"genesis_hash\":\"e10822155d7901d42232ed8a75eff88ab6016a8aac7805d6fa9012ccb952f3e3\",\"mercahash_v2_height\":0,\"mercaweave_height\":0,\"network\":\"mainnet\",\"signet_challenge\":null,\"witness_resource_height\":0},\"root_commitment\":null,\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "mainnet",
+      "challenge": null,
+      "kind": "OFFLINE_SIGNER",
+      "root": "abababababababababababababababababababababababababababababababab",
+      "encoded": "{\"kind\":\"OFFLINE_SIGNER\",\"network\":{\"genesis_hash\":\"e10822155d7901d42232ed8a75eff88ab6016a8aac7805d6fa9012ccb952f3e3\",\"mercahash_v2_height\":0,\"mercaweave_height\":0,\"network\":\"mainnet\",\"signet_challenge\":null,\"witness_resource_height\":0},\"root_commitment\":\"abababababababababababababababababababababababababababababababab\",\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "mainnet",
+      "challenge": null,
+      "kind": "RPC_BACKED",
+      "root": null,
+      "encoded": "{\"kind\":\"RPC_BACKED\",\"network\":{\"genesis_hash\":\"e10822155d7901d42232ed8a75eff88ab6016a8aac7805d6fa9012ccb952f3e3\",\"mercahash_v2_height\":0,\"mercaweave_height\":0,\"network\":\"mainnet\",\"signet_challenge\":null,\"witness_resource_height\":0},\"root_commitment\":null,\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "testnet",
+      "challenge": null,
+      "kind": "PRIVATE",
+      "root": "abababababababababababababababababababababababababababababababab",
+      "encoded": "{\"kind\":\"PRIVATE\",\"network\":{\"genesis_hash\":\"b3fc707c9a89dc45d1cf6a837284b22ad2b6fd41b99af601079db9dcbeff6920\",\"mercahash_v2_height\":17000,\"mercaweave_height\":23000,\"network\":\"testnet\",\"signet_challenge\":null,\"witness_resource_height\":null},\"root_commitment\":\"abababababababababababababababababababababababababababababababab\",\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "testnet",
+      "challenge": null,
+      "kind": "WATCH_ONLY",
+      "root": null,
+      "encoded": "{\"kind\":\"WATCH_ONLY\",\"network\":{\"genesis_hash\":\"b3fc707c9a89dc45d1cf6a837284b22ad2b6fd41b99af601079db9dcbeff6920\",\"mercahash_v2_height\":17000,\"mercaweave_height\":23000,\"network\":\"testnet\",\"signet_challenge\":null,\"witness_resource_height\":null},\"root_commitment\":null,\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "testnet",
+      "challenge": null,
+      "kind": "OFFLINE_SIGNER",
+      "root": "abababababababababababababababababababababababababababababababab",
+      "encoded": "{\"kind\":\"OFFLINE_SIGNER\",\"network\":{\"genesis_hash\":\"b3fc707c9a89dc45d1cf6a837284b22ad2b6fd41b99af601079db9dcbeff6920\",\"mercahash_v2_height\":17000,\"mercaweave_height\":23000,\"network\":\"testnet\",\"signet_challenge\":null,\"witness_resource_height\":null},\"root_commitment\":\"abababababababababababababababababababababababababababababababab\",\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "testnet",
+      "challenge": null,
+      "kind": "RPC_BACKED",
+      "root": null,
+      "encoded": "{\"kind\":\"RPC_BACKED\",\"network\":{\"genesis_hash\":\"b3fc707c9a89dc45d1cf6a837284b22ad2b6fd41b99af601079db9dcbeff6920\",\"mercahash_v2_height\":17000,\"mercaweave_height\":23000,\"network\":\"testnet\",\"signet_challenge\":null,\"witness_resource_height\":null},\"root_commitment\":null,\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "regtest",
+      "challenge": null,
+      "kind": "PRIVATE",
+      "root": "abababababababababababababababababababababababababababababababab",
+      "encoded": "{\"kind\":\"PRIVATE\",\"network\":{\"genesis_hash\":\"8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685\",\"mercahash_v2_height\":null,\"mercaweave_height\":null,\"network\":\"regtest\",\"signet_challenge\":null,\"witness_resource_height\":null},\"root_commitment\":\"abababababababababababababababababababababababababababababababab\",\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "regtest",
+      "challenge": null,
+      "kind": "WATCH_ONLY",
+      "root": null,
+      "encoded": "{\"kind\":\"WATCH_ONLY\",\"network\":{\"genesis_hash\":\"8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685\",\"mercahash_v2_height\":null,\"mercaweave_height\":null,\"network\":\"regtest\",\"signet_challenge\":null,\"witness_resource_height\":null},\"root_commitment\":null,\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "regtest",
+      "challenge": null,
+      "kind": "OFFLINE_SIGNER",
+      "root": "abababababababababababababababababababababababababababababababab",
+      "encoded": "{\"kind\":\"OFFLINE_SIGNER\",\"network\":{\"genesis_hash\":\"8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685\",\"mercahash_v2_height\":null,\"mercaweave_height\":null,\"network\":\"regtest\",\"signet_challenge\":null,\"witness_resource_height\":null},\"root_commitment\":\"abababababababababababababababababababababababababababababababab\",\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "regtest",
+      "challenge": null,
+      "kind": "RPC_BACKED",
+      "root": null,
+      "encoded": "{\"kind\":\"RPC_BACKED\",\"network\":{\"genesis_hash\":\"8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685\",\"mercahash_v2_height\":null,\"mercaweave_height\":null,\"network\":\"regtest\",\"signet_challenge\":null,\"witness_resource_height\":null},\"root_commitment\":null,\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "signet",
+      "challenge": null,
+      "kind": "PRIVATE",
+      "root": "abababababababababababababababababababababababababababababababab",
+      "encoded": "{\"kind\":\"PRIVATE\",\"network\":{\"genesis_hash\":\"eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b\",\"mercahash_v2_height\":null,\"mercaweave_height\":null,\"network\":\"signet\",\"signet_challenge\":null,\"witness_resource_height\":null},\"root_commitment\":\"abababababababababababababababababababababababababababababababab\",\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "signet",
+      "challenge": null,
+      "kind": "WATCH_ONLY",
+      "root": null,
+      "encoded": "{\"kind\":\"WATCH_ONLY\",\"network\":{\"genesis_hash\":\"eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b\",\"mercahash_v2_height\":null,\"mercaweave_height\":null,\"network\":\"signet\",\"signet_challenge\":null,\"witness_resource_height\":null},\"root_commitment\":null,\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "signet",
+      "challenge": null,
+      "kind": "OFFLINE_SIGNER",
+      "root": "abababababababababababababababababababababababababababababababab",
+      "encoded": "{\"kind\":\"OFFLINE_SIGNER\",\"network\":{\"genesis_hash\":\"eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b\",\"mercahash_v2_height\":null,\"mercaweave_height\":null,\"network\":\"signet\",\"signet_challenge\":null,\"witness_resource_height\":null},\"root_commitment\":\"abababababababababababababababababababababababababababababababab\",\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "signet",
+      "challenge": null,
+      "kind": "RPC_BACKED",
+      "root": null,
+      "encoded": "{\"kind\":\"RPC_BACKED\",\"network\":{\"genesis_hash\":\"eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b\",\"mercahash_v2_height\":null,\"mercaweave_height\":null,\"network\":\"signet\",\"signet_challenge\":null,\"witness_resource_height\":null},\"root_commitment\":null,\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    },
+    {
+      "network": "signet",
+      "challenge": "51",
+      "kind": "WATCH_ONLY",
+      "root": null,
+      "encoded": "{\"kind\":\"WATCH_ONLY\",\"network\":{\"genesis_hash\":\"eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b\",\"mercahash_v2_height\":null,\"mercaweave_height\":null,\"network\":\"signet\",\"signet_challenge\":\"51\",\"witness_resource_height\":null},\"root_commitment\":null,\"wallet_id\":\"40000000-0000-4000-8000-000000000008\"}"
+    }
+  ],
+  "scopes": [
+    {
+      "network": "mainnet",
+      "challenge": null,
+      "encoded": "{\"core_version\":10004,\"genesis\":\"e10822155d7901d42232ed8a75eff88ab6016a8aac7805d6fa9012ccb952f3e3\",\"mercahash_v2_height\":0,\"mercaweave_height\":0,\"network\":\"mainnet\",\"signet_challenge\":null,\"witness_resource_height\":0}"
+    },
+    {
+      "network": "testnet",
+      "challenge": null,
+      "encoded": "{\"core_version\":10004,\"genesis\":\"b3fc707c9a89dc45d1cf6a837284b22ad2b6fd41b99af601079db9dcbeff6920\",\"mercahash_v2_height\":17000,\"mercaweave_height\":23000,\"network\":\"testnet\",\"signet_challenge\":null,\"witness_resource_height\":null}"
+    },
+    {
+      "network": "regtest",
+      "challenge": null,
+      "encoded": "{\"core_version\":10004,\"genesis\":\"8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685\",\"mercahash_v2_height\":null,\"mercaweave_height\":null,\"network\":\"regtest\",\"signet_challenge\":null,\"witness_resource_height\":null}"
+    },
+    {
+      "network": "signet",
+      "challenge": null,
+      "encoded": "{\"core_version\":10004,\"genesis\":\"eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b\",\"mercahash_v2_height\":null,\"mercaweave_height\":null,\"network\":\"signet\",\"signet_challenge\":\"5220a61fde7ab59366186f3270da2f342cd7d05ea76b11c885d6711d55c2ae21a997\",\"witness_resource_height\":null}"
+    },
+    {
+      "network": "signet",
+      "challenge": "51",
+      "encoded": "{\"core_version\":10004,\"genesis\":\"eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b\",\"mercahash_v2_height\":null,\"mercaweave_height\":null,\"network\":\"signet\",\"signet_challenge\":\"51\",\"witness_resource_height\":null}"
+    }
+  ],
+  "canonical": [
+    {
+      "input": "null",
+      "expected": "null"
+    },
+    {
+      "input": "true",
+      "expected": "true"
+    },
+    {
+      "input": "false",
+      "expected": "false"
+    },
+    {
+      "input": "0",
+      "expected": "0"
+    },
+    {
+      "input": "-9223372036854775808",
+      "expected": "-9223372036854775808"
+    },
+    {
+      "input": "9223372036854775807",
+      "expected": "9223372036854775807"
+    },
+    {
+      "input": "9007199254740993",
+      "expected": "9007199254740993"
+    },
+    {
+      "input": "\"\u65e5\u672c\u8a9e\ud83d\ude00\u007f\"",
+      "expected": "\"\\u65e5\\u672c\\u8a9e\\ud83d\\ude00\\u007f\""
+    },
+    {
+      "input": "{\"z\": [1, 2, null], \"\u00e9\": \"\u00e9\", \"a\": \"<>&\"}",
+      "expected": "{\"a\":\"<>&\",\"z\":[1,2,null],\"\\u00e9\":\"\\u00e9\"}"
+    },
+    {
+      "input": "[{\"units\": 9007199254740993}, true]",
+      "expected": "[{\"units\":9007199254740993},true]"
+    }
+  ],
+  "source_sha256": {
+    "sdk/python/src/mercatura/wallet/independent.py": "d30967a8d2085d15cb17c6546c39f68ceabb68c5579bdf542d4acba027ff4155",
+    "sdk/python/src/mercatura/wallet/independent_store.py": "9b93319625447473dcd5e63ca93fd53c8c5bc495916dad1adf32c318d33eeb6b",
+    "sdk/python/src/mercatura/exchange/models.py": "a0b1c0cad9852f8b10b5cf587adbcfa00721b7f4e330de6be8d998e9588473ba"
+  }
+}

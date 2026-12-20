@@ -28,6 +28,9 @@ func (db *DB) Query(context.Context, string, int, ...any) (Page, error) {
 func (db *DB) Transaction(context.Context, func(*Tx) error) (TransactionResult, error) {
 	return TransactionResult{}, failure.New(sdk.DEPENDENCY_UNAVAILABLE)
 }
+func (db *DB) ReadTransaction(context.Context, func(*Tx) error) (TransactionResult, error) {
+	return TransactionResult{}, failure.New(sdk.DEPENDENCY_UNAVAILABLE)
+}
 func (db *DB) Integrity(context.Context) error { return failure.New(sdk.DEPENDENCY_UNAVAILABLE) }
 func (t *Tx) Exec(string, ...any) (Result, error) {
 	return Result{}, failure.New(sdk.DEPENDENCY_UNAVAILABLE)

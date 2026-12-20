@@ -5,8 +5,17 @@ package sqlite
 
 import (
 	"context"
+	"errors"
 	"sync"
 	"time"
+)
+
+type OpenMode uint8
+
+const (
+	CreateOrOpen OpenMode = iota
+	Exclusive
+	Existing
 )
 
 type Options struct {
@@ -14,6 +23,23 @@ type Options struct {
 	MaximumDatabaseBytes                                             int64
 	MinimumFreeBytes                                                 uint64
 	Timeout                                                          time.Duration
+	Mode                                                             OpenMode
+	AllowZeroMinimumFree, NoBusyWait                                 bool
+}
+
+// EngineError retains a numeric SQLite disposition without exposing SQL, bound
+// values or database contents. Shared SDK errors remain discoverable by wrapping.
+type EngineError struct {
+	status int
+	cause  error
+}
+
+func (e *EngineError) Error() string { return e.cause.Error() }
+func (e *EngineError) Unwrap() error { return e.cause }
+func (e *EngineError) Code() int     { return e.status }
+func IsConstraint(err error) bool {
+	var e *EngineError
+	return errors.As(err, &e) && e.status&255 == 19
 }
 
 func DefaultOptions() Options {
@@ -29,6 +55,11 @@ type Page struct {
 	Rows [][]any
 	More bool
 }
+
+// TransactionResult records positive completion evidence. Both false means no
+// proof from this return value. SQLite can automatically roll back an interrupted
+// write before explicit rollback; callers must not infer commit or rollback from
+// cancellation alone and may establish state through a subsequent owned read.
 type TransactionResult struct{ Committed, RolledBack bool }
 type Tx struct {
 	db     *DB

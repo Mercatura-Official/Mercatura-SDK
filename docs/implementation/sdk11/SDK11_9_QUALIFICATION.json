@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK11.9",
+  "status": "PASS_QUALIFIED_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T22:47:32.876913+00:00",
+  "baseline_mapping": {
+    "declarations": 405,
+    "classes": 179,
+    "methods": 902,
+    "traceability": "SDK11_REQUIREMENTS_TRACEABILITY.json"
+  },
+  "verification": [
+    {
+      "area": "Shared network and monetary values",
+      "evidence": "SDK10_3_QUALIFICATION.json and current source results",
+      "directions": "Exact address/network, activation, amounts, and wire integers"
+    },
+    {
+      "area": "Errors and execution state",
+      "evidence": "SDK10_4_QUALIFICATION.json and SDK11.7",
+      "directions": "Shared codes and safe execution state across bindings"
+    },
+    {
+      "area": "Native derivation and authorization",
+      "evidence": "SDK10_7_QUALIFICATION.json and SDK11.5",
+      "directions": "Approved derivation, Standard PQ and MercaWeave signatures independently verify; SDK9 reverse evidence includes 18 verified randomized signatures"
+    },
+    {
+      "area": "Transaction, PSBT and portable recovery",
+      "evidence": "SDK10_9_QUALIFICATION.json and SDK10_10_QUALIFICATION.json",
+      "directions": "Standard, grouped and mixed transaction digests, PSBT finalization and authenticated recovery archives; portable records and certificates verified in both directions"
+    },
+    {
+      "area": "Retirement attestations",
+      "evidence": "SDK10_10_QUALIFICATION.json and current Go attestation case",
+      "directions": "Python-v1 int and TypeScript-v1 bool remain explicitly named and keep original digests"
+    },
+    {
+      "area": "Exchange, merchant and webhook behavior",
+      "evidence": "SDK11_8_QUALIFICATION.json and SDK10_11_QUALIFICATION.json / SDK10_12_QUALIFICATION.json",
+      "directions": "Original transaction and PSBT identity, amount and state parity, bidirectional exact-body authentication and persistent event deduplication"
+    }
+  ],
+  "retained": {
+    "go_evidence_files": 406,
+    "typescript_raw_logs": 10,
+    "typescript_test_inputs": 91,
+    "typescript_runtime_source_matches": 123,
+    "typescript_packaged_delta_since_accumulated_test": [
+      "README.md"
+    ],
+    "reference_source": {
+      "docs/implementation/sdk9/SDK9_15_QUALIFICATION.json": "332552dbd8c64d2dc77dc592d8970c68cdb7d319f87437448a25f75d7f36d269"
+    }
+  },
+  "limitations": [
+    "Native and SQLite operations require platform capability and explicit local installation.",
+    "No simultaneous live cross-language access to a SQLite database is qualified.",
+    "Historical portable grammar digests are preserved. No format migration occurred.",
+    "Application consumers do not require a separate reference-language runtime."
+  ]
+}

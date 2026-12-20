@@ -74,7 +74,13 @@
       "id": "RETIREMENT-ATTESTATION-GRAMMAR",
       "state": "INHERITED_COMPATIBILITY_RESTRICTION",
       "restriction": "Preserve Python-v1 integer and TypeScript-v1 boolean values and their original digests; Go accepts both explicitly named grammars. Canonicalization is future format work.",
-      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+      "sdk11_status": "VERIFIED_RESTRICTION",
+      "affected": "Python-v1 and TypeScript-v1 historical MercaWeave retirement attestations; explicit Go import of both",
+      "impact": "Changing int to bool or bool to int would change an authenticated historical digest.",
+      "mitigation": "Preserve original bytes and select the accepted named grammar explicitly.",
+      "verification": "SDK11_9_QUALIFICATION.json verifies retained bidirectional archive evidence and the current Go grammar regression.",
+      "release_implications": "No automatic normalization. Canonicalization requires separate format authorization.",
+      "maintenance_owner": "SDK recovery format maintainers"
     },
     {
       "id": "SDK10-EVIDENCE-001",

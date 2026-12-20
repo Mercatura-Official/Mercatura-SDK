@@ -16,6 +16,7 @@
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/exchange",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/independent-wallet",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/mercaweave",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/merchant",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/exchange",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/identifiers",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/canonical",
@@ -24,11 +25,13 @@
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/financialdb",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/journalaccess",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/jsonvalue",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/merchantaccess",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/reference",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/rpcauthority",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/rpctest",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/sqlite",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/mercaweave",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/merchant",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/mining",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/native",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/network",
@@ -118,5 +121,6 @@
     "qualification": "SDK10_10_QUALIFICATION.json",
     "public_types": "native opaque custody; immutable group/record/transaction values; caller-owned exact rational comparison results"
   },
-  "sdk10_11_dependency_review": "No new dependency/engine/provider. Existing SQLite cgo supports exact exchange22 and dedicated Go event schema; no live database sharing claim. Explicit native engine/CGO requirements unchanged."
+  "sdk10_11_dependency_review": "No new dependency/engine/provider. Existing SQLite cgo supports exact exchange22 and dedicated Go event schema; no live database sharing claim. Explicit native engine/CGO requirements unchanged.",
+  "sdk10_12_dependency_review": "No new dependency/engine/provider. Merchant state reuses existing SQLite exchange22; QR renderer remains explicit trusted callback. Applications independently qualified with PATH=/nonexistent and CGO1/0."
 }

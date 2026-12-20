@@ -22,7 +22,10 @@ mixed transaction, offline PSBT, distribution, monitoring and recovery interface
 are described in [the MercaWeave guide](../../docs/go/MERCAWEAVE.md). Scoped exchange
 allocation, settlement, withdrawals, grouped batches, consolidation, offline
 treasury and reconciliation are described in [the exchange guide](../../docs/go/EXCHANGE.md).
-Merchant integration retains its separate mandatory implementation gate.
+Permanent invoices, payment monitoring, explicit refunds, payouts, grouped
+consolidation, merchant scopes, watch-only gateways and offline custody are
+described in [the merchant guide](../../docs/go/MERCHANT.md). Qualification and
+acceptance remain recorded separately in the SDK10 implementation reports.
 Use explicit `Close`/`defer` for resources, and never infer spending permission
 from a capability or matching balance.
 

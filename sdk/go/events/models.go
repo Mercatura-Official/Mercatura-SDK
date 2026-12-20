@@ -13,6 +13,7 @@ import (
 	id "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/identifiers"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/canonical"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/failure"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/network"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/rpc"
 	"regexp"
 	"strconv"
@@ -130,6 +131,42 @@ func StreamIdentity(endpoint rpc.Endpoint, sourceID, streamID string) (Identity,
 		return Identity{}, e
 	}
 	return Identity{record}, nil
+}
+
+// LocalIdentity binds a public durable outbox to its full network/challenge and
+// activation profile, explicit kind and bounded immutable application scope.
+// It creates no store, network connection or worker and grants no financial right.
+func LocalIdentity(profile network.Parameters, sourceID, streamID, kind string, scope map[string]string) (Identity, error) {
+	if !profile.Valid() || !identifierPattern.MatchString(sourceID) || !identifierPattern.MatchString(streamID) || !identifierPattern.MatchString(kind) || len(scope) < 1 || len(scope) > 16 {
+		return Identity{}, invalid()
+	}
+	record := map[string]any{"genesis_hash": profile.GenesisHash(), "network": string(profile.Name()), "source_id": sourceID, "stream_id": streamID, "kind": kind}
+	activation := func(feature string) any {
+		value, e := profile.ActivationHeight(feature)
+		if e != nil || !value.Scheduled {
+			return nil
+		}
+		return value.Height
+	}
+	var challenge any
+	if c := profile.ExpectedSignetChallenge(); len(c) > 0 {
+		challenge = hex.EncodeToString(c)
+	}
+	record["network_context"] = map[string]any{"mercahash_v2_height": activation("mercahash_v2"), "mercaweave_height": activation("mercaweave"), "witness_resource_height": activation("witness_resource"), "signet_challenge": challenge}
+	for key, value := range scope {
+		if !identifierPattern.MatchString(key) || !identifierPattern.MatchString(value) {
+			return Identity{}, invalid()
+		}
+		if _, exists := record[key]; exists {
+			return Identity{}, invalid()
+		}
+		record[key] = value
+	}
+	text, e := encode(record, 4096)
+	if e != nil {
+		return Identity{}, e
+	}
+	return Identity{text}, nil
 }
 func (i Identity) Valid() bool                     { return i.record != "" }
 func (i Identity) Equal(other Identity) bool       { return i.Valid() && i.record == other.record }

@@ -965,13 +965,13 @@
       "id": "SDK10.11",
       "title": "Exchange integration",
       "weight": 10,
-      "status": "QUALIFIED_PENDING_SYNC",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "974d01b173c636ede1249dd10467f629eb89c059",
       "requirements": [
         {
           "id": "SDK10.11.1",
           "requirement": "Instances/wallet roles/backup readiness/permanent customer deposits/settlement/reorg/credits",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_11_QUALIFICATION.json",
             "SDK10_11_INTERFACE_MAP.json",
@@ -981,7 +981,7 @@
         {
           "id": "SDK10.11.2",
           "requirement": "Withdrawal request/approval/claims/reservations/immutable batches/repeated outputs/exact fees",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_11_QUALIFICATION.json",
             "SDK10_11_INTERFACE_MAP.json",
@@ -991,7 +991,7 @@
         {
           "id": "SDK10.11.3",
           "requirement": "Original signed evidence/uncertain recovery/consolidation/internal transfers",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_11_QUALIFICATION.json",
             "SDK10_11_INTERFACE_MAP.json",
@@ -1001,7 +1001,7 @@
         {
           "id": "SDK10.11.4",
           "requirement": "Hot/cold liquidity/replenishment authorization/offline PSBT/treasury",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_11_QUALIFICATION.json",
             "SDK10_11_INTERFACE_MAP.json",
@@ -1011,7 +1011,7 @@
         {
           "id": "SDK10.11.5",
           "requirement": "Accounting/reconciliation/durable events/replay/recovery; default 24 confirmations",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_11_QUALIFICATION.json",
             "SDK10_11_INTERFACE_MAP.json",
@@ -1021,7 +1021,7 @@
         {
           "id": "SDK10.11.6",
           "requirement": "Concurrency/fencing/bounded queues/stale workers/cancellation and independent live Go workflows",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_11_QUALIFICATION.json",
             "SDK10_11_INTERFACE_MAP.json",
@@ -1034,38 +1034,58 @@
       "id": "SDK10.12",
       "title": "Merchant integration",
       "weight": 9,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNC",
       "commit": null,
       "requirements": [
         {
           "id": "SDK10.12.1",
           "requirement": "Registration/URIs/QR/permanent addresses/invoice lifecycle/exact payment accounting",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_12_QUALIFICATION.json",
+            "SDK10_12_INTERFACE_MAP.json",
+            "SDK10_12_MERCHANT.md"
+          ]
         },
         {
           "id": "SDK10.12.2",
           "requirement": "Partial/excess/late/expired policies/confirmations/settlement/reorganizations; default six",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_12_QUALIFICATION.json",
+            "SDK10_12_INTERFACE_MAP.json",
+            "SDK10_12_MERCHANT.md"
+          ]
         },
         {
           "id": "SDK10.12.3",
           "requirement": "Explicit authorized refunds/destinations/partial accounting/payouts/treasury/consolidation",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_12_QUALIFICATION.json",
+            "SDK10_12_INTERFACE_MAP.json",
+            "SDK10_12_MERCHANT.md"
+          ]
         },
         {
           "id": "SDK10.12.4",
           "requirement": "Multi-merchant scopes/processors/grants/revocation/durable reports",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_12_QUALIFICATION.json",
+            "SDK10_12_INTERFACE_MAP.json",
+            "SDK10_12_MERCHANT.md"
+          ]
         },
         {
           "id": "SDK10.12.5",
           "requirement": "SDK8-ACCESS-001 watch-only facades; offline custody and owned live financial qualification",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_12_QUALIFICATION.json",
+            "SDK10_12_INTERFACE_MAP.json",
+            "SDK10_12_MERCHANT.md"
+          ]
         }
       ]
     },
@@ -1274,9 +1294,9 @@
       ]
     }
   ],
-  "accepted_sdk10_percent": 59,
-  "accepted_overall_percent": 85.54,
-  "sdk10_accepted_percent": 59,
-  "overall_accepted_percent": 85.54,
-  "last_synchronized_commit": "692a6332c2e731069d4ed14ad87d7fdbe659a187"
+  "accepted_sdk10_percent": 69,
+  "accepted_overall_percent": 86.14,
+  "sdk10_accepted_percent": 69,
+  "overall_accepted_percent": 86.14,
+  "last_synchronized_commit": "974d01b173c636ede1249dd10467f629eb89c059"
 }

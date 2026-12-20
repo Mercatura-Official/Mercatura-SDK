@@ -234,3 +234,7 @@ func (r SettlementEvaluation) record() (map[string]any, error) {
 	}
 	return map[string]any{"genesis": r.Deposit.Genesis, "txid": r.Deposit.TxID, "vout": r.Deposit.Vout, "state": r.State, "eligible": r.Eligible, "units": r.Deposit.Amount.Units(), "required_confirmations": r.RequiredConfirmations, "observed_confirmations": count, "below_minimum": r.BelowMinimum, "coinbase": r.Deposit.Coinbase, "coinbase_consensus_next_candidate": r.ConsensusCandidateEligible, "coinbase_normal_wallet": r.NormalWalletEligible}, nil
 }
+
+// Record returns an exact independent public eligibility projection. It grants
+// no credit, spending, settlement-finality or refund authority.
+func (r SettlementEvaluation) Record() (map[string]any, error) { return r.record() }

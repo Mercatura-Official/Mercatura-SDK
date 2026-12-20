@@ -123,6 +123,15 @@ func (s *Store) BindCustodyProfile(ctx context.Context, instance string, manifes
 		if len(identity) != 1 || identity[0] != scope {
 			return financial(sdk.NETWORK_MISMATCH)
 		}
+		for _, address := range options.Addresses {
+			merchant, e := one(tx, "SELECT 1 FROM m_addresses WHERE genesis=? AND script=?", address.Network().GenesisHash(), hex.EncodeToString(address.ScriptPubKey()))
+			if e != nil {
+				return e
+			}
+			if merchant != nil {
+				return financial(sdk.DUPLICATE_OPERATION)
+			}
+		}
 		current, e := one(tx, "SELECT digest,record,verification FROM ex_custody_profiles WHERE instance=? AND id=? AND active=1", instance, options.CustodyID)
 		if e != nil {
 			return e

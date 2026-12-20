@@ -468,6 +468,13 @@ func (s *Store) ProtectInternalDestination(ctx context.Context, instance, alias 
 			return financial(sdk.NETWORK_MISMATCH)
 		}
 		genesis := destination.Network().GenesisHash()
+		merchant, e := one(tx, "SELECT 1 FROM m_addresses WHERE genesis=? AND script=?", genesis, script)
+		if e != nil {
+			return e
+		}
+		if merchant != nil {
+			return financial(sdk.DUPLICATE_OPERATION)
+		}
 		r, e := one(tx, "SELECT 1 FROM ex_allocations WHERE genesis=? AND script=?", genesis, script)
 		if e != nil {
 			return e

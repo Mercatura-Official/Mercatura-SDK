@@ -157,6 +157,20 @@
         "SDK10_11_QUALIFICATION.json"
       ],
       "limits": "Full permanent network identity and same endpoint/wallet required; original legacy checkpoint retained. No accepted Python/TypeScript/Core change."
+    },
+    {
+      "id": "SDK10-MERCHANT-001",
+      "severity": "MEDIUM",
+      "state": "RESOLVED",
+      "finding": "Code inspection identified possible reentrant read-lock deadlock in the unaccepted merchant sealed bridge when a Close writer was already pending.",
+      "correction": "Use existing atomic lifecycle lease; avoid calling owner Closed() or reentering source ownership checks while holding the borrowed transaction. Preserve original errors and evidence.",
+      "evidence": [
+        "SDK10_12_QUALIFICATION.json",
+        "SDK10_12_MERCHANT.md",
+        ".qualification/sdk10/merchant/separation-close-race-attempt1.jsonl",
+        ".qualification/sdk10/merchant/adjacent-race-attempt1.jsonl"
+      ],
+      "limits": "Availability correction before acceptance; no demonstrated financial replay or accepted Core/reference/native modification. Current source/race and pending-writer regression tests pass; no pre-correction dynamic reproduction is claimed."
     }
   ],
   "inherited_matters": [

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "status": "SDK9_QUALIFIED_ACCEPTANCE_RECORDED_SEPARATELY",
   "scope": "SDK9 complete independent TypeScript mandatory categories;recordedrestrictionsapply;SDK10separate",
   "gates": [
     {
@@ -171,5 +171,6 @@
       "status": "PASS",
       "evidence": "SDK9_7_QUALIFICATION.json;SDK9_10_QUALIFICATION.json;SDK9_11_QUALIFICATION.json;SDK9_12_QUALIFICATION.json;SDK9_13_QUALIFICATION.json"
     }
-  ]
+  ],
+  "acceptance_receipt": "SDK9_COMPLETION_RECEIPT.json"
 }

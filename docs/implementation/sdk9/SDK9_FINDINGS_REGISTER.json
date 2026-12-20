@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "status": "REVIEWED",
+  "findings": [
+    {
+      "id": "SDK9-JOURNAL-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "finding": "Journalclosedafterpossiblesubmissionformerlyreportedgenericstorageerrorwithoutfinancialreconciliationflag",
+      "correction": "Preserveoriginaldurableclaim andsignedbytes; report8017/AMBIGUOUS/reconciliationrequired, preservingCorecodewhereavailable",
+      "qualification": "Source/installedjournalclosurecaseplusactualdurablesubmissionCoreintegration",
+      "record": "docs/implementation/sdk9/SDK9_6_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-NATIVE-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "finding": "Forced Worker termination could abort the new adapter when JavaScript was already disallowed",
+      "correction": "No C++ exception crosses async completion; cleanup remains safe with JavaScript disabled",
+      "evidence": "Source, isolatedinstalled andNode22ASan/UBSan/LSanWorkerterminationcases pass",
+      "record": "docs/implementation/sdk9/SDK9_7_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-NATIVE-002",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "finding": "Forced termination stranded19Node-APIpromise-deferred allocations/152bytes",
+      "correction": "TypeScript owns promises; C++ owns explicitly deletable callback references and drains jobs via async cleanup hook",
+      "evidence": "Node22full20caseLSanrun clean; native globalresources/environmentsreturntobaseline",
+      "record": "docs/implementation/sdk9/SDK9_7_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-NATIVE-003",
+      "severity": "LOW",
+      "status": "OPEN_RUNTIME_RESTRICTION",
+      "finding": "Unmodified Node24.24.0 OpenSSL compression-context process-exit allocation of24bytes",
+      "disposition": "Documented restrictedNode24zero-leakqualification; identicaldiagnosticwithSDKabsent; no suppression/runtimechange",
+      "evidence": [
+        "node24-sanitizer-baseline-empty.txt",
+        "node24-sanitizer-baseline-crypto.txt",
+        "sanitizer-node-24.24.0-002.txt"
+      ],
+      "record": "docs/implementation/sdk9/SDK9_7_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-STORAGE-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "finding": "Provider previously rejected every new SQL template after128distinctcachedqueries",
+      "correction": "BoundedLRUeviction;512templatecasepasses; no lifetime operation ceiling",
+      "record": "docs/implementation/sdk9/SDK9_8_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-STORAGE-002",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "finding": "New foundation validation differed from accepted portable Core wallet identifiers, absolute wallet paths and wallet resource/validation error identities",
+      "correction": "Accepted128characterportableidentifiercontract; absolute/privatepathvalidation; typed4001/9008errors andstrictnonnullpolicyoptions",
+      "evidence": "Final65casecurrentbase onbothsources/all4installedcontexts",
+      "record": "docs/implementation/sdk9/SDK9_8_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-STORAGE-003",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "finding": "Maximum65536materializedrows needed one extra overflow sentinel in providerguard",
+      "correction": "Allow65537per-queryinternalrowmaximum;32MiBbytebudgetunchanged;onlyguardconstantchanged",
+      "evidence": "2source/4installedboundaryexecutions;133packagefilesandeveryotherfunctionunchanged",
+      "record": "docs/implementation/sdk9/SDK9_8_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-WALLET-001",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "scope": "Transient owned password cleanup on malformed portable input or already-closed/unsupported custody context",
+      "correction": "Context/role validation before password allocation and unconditional cleanup scope around portable input reading",
+      "qualification": "Two new regression cases on both source runtimes and all4installed consumers; original live wallet records reverified with no new financial actions",
+      "record": "docs/implementation/sdk9/SDK9_9_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-GROUP-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED_FOR_TYPESCRIPT",
+      "actual": "Two handles can finish groups out of namespace reservation order; inherited address-order export rejects valid owned records6008",
+      "correction": "Normalize the indexed4097-row sentinel sample in permanent reservation/member order after enforcing4096portable-record bound",
+      "qualification": "Controlled real-native reproduction;9affected source cases on both runtimes and4installed formats; exact3file package delta; original live records/custody/financial bytes/accounting independently revalidated",
+      "ownership_lost": false,
+      "record": "docs/implementation/sdk9/SDK9_10_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-GROUP-002",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "actual": "Unsupported GroupAddress wrapper forwarded to public transaction constructor",
+      "correction": "Narrow constructor option forwarding; no approval, signature or submission occurred on failed path",
+      "record": "docs/implementation/sdk9/SDK9_10_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-GROUP-001-PYTHON",
+      "severity": "MEDIUM",
+      "status": "DOCUMENTED_OUTSIDE_LANGUAGE_RUNTIME",
+      "actual": "Accepted Python exporter independently reproduced6008 on the same128valid records in an owned unfunded offline copy",
+      "restriction": "Serialize Python group creation/completion before portable export; full authenticated backups retain ownership; frozen accepted Python sources unchanged",
+      "record": "docs/implementation/sdk9/SDK9_10_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-EXCHANGE-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "actual": "Inbound treasury reconciliation could raise a receipt-proof error without durably holding its submitted row",
+      "correction": "Reuse established receiptOrHold path; original one-send bytes/identity retained",
+      "evidence": "Focused original1FAIL/corrected1PASS; regression included in all six final source/installed contexts",
+      "record": "docs/implementation/sdk9/SDK9_11_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-EXCHANGE-002",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "actual": "Four installed strict declaration diagnostics under consumer optional-property settings",
+      "correction": "Equivalent structural type intersections; no runtime changes; all consumer declarations pass",
+      "record": "docs/implementation/sdk9/SDK9_11_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-MERCHANT-001",
+      "severity": "LOW",
+      "actual": "Explicit null invoice/handling class policy was silently defaulted",
+      "correction": "Validate explicit policy classes; default only omitted values",
+      "evidence": "Original first failure and focused correction retained; all six final matrix contexts pass",
+      "status": "RESOLVED",
+      "record": "docs/implementation/sdk9/SDK9_12_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-MERCHANT-002",
+      "severity": "MEDIUM",
+      "actual": "New refund refresh queried id rather than the established operation column",
+      "correction": "Reuse existing withdrawalRow DAO in the current transaction",
+      "evidence": "Read-only original database diagnosis, preserved original source and seven original failures; seven focused corrections and all final matrix contexts pass",
+      "status": "RESOLVED",
+      "record": "docs/implementation/sdk9/SDK9_12_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-WEBHOOK-001",
+      "severity": "LOW",
+      "actual": "Public computed inspection methods emitted build-only node:util type imports into installed declarations",
+      "correction": "Private runtime prototype inspection hooks preserve redaction without public Node type imports",
+      "evidence": "Original two consumer diagnostics and all8current isolated consumer checks retained",
+      "status": "RESOLVED",
+      "record": "docs/implementation/sdk9/SDK9_13_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-WEBHOOK-002",
+      "severity": "LOW",
+      "actual": "Framing encoded oversized identifier text before enforcing its limit",
+      "correction": "Validate bounded text and body before UTF8 allocation; exact valid frames unchanged",
+      "evidence": "Bounded original1FAIL/corrected1PASS reproduction and all six current contexts",
+      "status": "RESOLVED",
+      "record": "docs/implementation/sdk9/SDK9_13_QUALIFICATION.json"
+    }
+  ],
+  "unresolved_high_or_critical": [],
+  "retained_restrictions": [
+    "SDK9-NATIVE-003 LOW Node24 OpenSSL process-exit allocation;Node22 sanitizer evidence retained",
+    "SDK9-GROUP-001-PYTHON MEDIUM inherited accepted Python portable-export concurrency restriction"
+  ],
+  "prior_security": "SDK3 RPC/network/signet findings remain resolved;current accumulated RPC identity/reconnection tests independently qualify the TypeScript path"
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SDK9_14_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "status": "SDK9_QUALIFIED_ACCEPTANCE_RECORDED_SEPARATELY",
   "generation": "Exact emitted compiler declaration blocks for controlled root exports; aliases retain their original declaration names; private/protected markings retain compiler access restrictions",
   "compiler_version": "7.1.2",
   "exports": [
@@ -5033,5 +5033,6 @@
     "No financial or custody authority follows from a signature",
     "Go SDK10 remains unimplemented",
     "Qualification/production/platform restrictions remain separate"
-  ]
+  ],
+  "acceptance_receipt": "SDK9_COMPLETION_RECEIPT.json"
 }

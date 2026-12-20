@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SDK9_14_ACCEPTED_DOCUMENTATION_FORMAT_ONLY_SDK9_15",
+  "status": "SDK9_QUALIFIED_ACCEPTANCE_RECORDED_SEPARATELY",
   "guides": [
     {
       "path": "docs/guides/typescript/README.md",
@@ -82,5 +82,6 @@
   "public_api": "SDK9_PUBLIC_SIGNATURES.json",
   "emitted_declarations": "SDK9_API_INVENTORY.json",
   "python_declarations_mapped": 405,
-  "go_status": "NOT_IMPLEMENTED"
+  "go_status": "NOT_IMPLEMENTED",
+  "acceptance_receipt": "SDK9_COMPLETION_RECEIPT.json"
 }

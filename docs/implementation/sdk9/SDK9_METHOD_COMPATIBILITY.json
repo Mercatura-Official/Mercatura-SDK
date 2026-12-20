@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SDK9_15_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "status": "SDK9_QUALIFIED_ACCEPTANCE_RECORDED_SEPARATELY",
   "scope": "902 public method declarations on root-equivalent Python classes; original405entry trace also covers remaining package-internal helpers/functions",
   "public_methods_reviewed": 902,
   "class_entries": 179,
@@ -7763,5 +7763,6 @@
     "Explicit cleanup/callback scopes replace Python context managers",
     "No private wallet or mutable transport security handle is introduced",
     "Go parity remains SDK10"
-  ]
+  ],
+  "acceptance_receipt": "SDK9_COMPLETION_RECEIPT.json"
 }

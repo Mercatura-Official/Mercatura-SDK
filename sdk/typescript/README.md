@@ -1,7 +1,8 @@
 # @mercatura/sdk
 
-Development version1.0.0-dev. SDK9 is being implemented against accepted Python
-SDK3–SDK8 and pinned Mercatura Core1.0.4. This package currently exports exact monetary/fee primitives, explicit network
+Development version1.0.0-dev. The TypeScript implementation covers accepted Python
+SDK3–SDK8 functionality against pinned Mercatura Core1.0.4. Qualification, acceptance
+and maintained restrictions are recorded in the repository SDK9 completion report. This package currently exports exact monetary/fee primitives, explicit network
 profiles and activation/identity rules, Standard PQ/MercaWeave address and script
 encoding, all 124 stable error identifiers, safe error categories and execution
 outcome metadata, version/pin constants and typed representation contracts. The
@@ -15,9 +16,9 @@ submission journals retain permanent original evidence through interruption.
 Independent Standard PQ controllers now cover encrypted custody, permanent receiving
 and change addresses, bounded discovery, exact selection and fees, explicit signing,
 retained-byte submission, offline PSBT, authenticated backups and attested recovery.
-Their qualification is recorded separately from complete language parity. MercaWeave wallet qualification has its own accepted SDK9.10 evidence.
+Standard PQ and MercaWeave wallet qualification retain their accepted SDK9.9/9.10 evidence.
 Exchange services and shared durable events have separate SDK9.11 qualification.
-Merchant controllers are implemented for SDK9.12; authenticated webhook controllers are implemented for their separate SDK9.13 gate. Availability
+Merchant and authenticated webhook controllers retain their qualified SDK9.12/9.13 contracts. Availability
 is defined by actual public exports and recorded acceptance evidence.
 
 Qualified build/runtime baselines are Node22.24.0 and24.24.0 on Linuxx86-64,
@@ -31,7 +32,7 @@ use the qualified controllers and preserve their durable evidence.
 
 Imports perform no network, financial, wallet or native loading operation.
 Public representation types are not financial authorization, custody evidence or
-readiness proof. Do not publish this private development package. Production and additional-platform qualification remain open. Complete financial service parity requires all remaining acceptance gates.
+readiness proof. Do not publish this private development package. Production and additional-platform qualification remain open. Financial readiness still requires each established ownership, accounting, authorization and recovery gate. Production release and final comprehensive security qualification remain future milestones.
 
 MercaWeave use is eligible shared authorization under approved custody;
 transaction-size, fee, storage and congestion benefits depend on actual inputs.
@@ -176,4 +177,6 @@ backup/recovery, exchange, merchant/processor, webhook, operations and compatibi
 guides. Its generated API reference and machine-readable inventory preserve exact
 controlled exports and compiler declarations. Safe executable examples are under
 `examples/typescript`; the RPC example is a dry run unless explicitly executed.
-SDK9 integrated/final acceptance remains a separate recorded gate.
+SDK9 integrated and final results are recorded in
+`docs/implementation/sdk9/SDK9_COMPLETION_REPORT.md` and its acceptance receipt.
+The owner requires a stop after SDK9; SDK10 remains unstarted.

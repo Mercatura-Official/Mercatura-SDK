@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK10.2",
+  "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T05:59:48.498980+00:00",
+  "scope": "Module architecture/root public contracts, lifecycle/capability/qualification/execution states, context resource budgets and generic bounded pages; behavioral packages expand in subsequent subphases",
+  "module": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go",
+  "version": "1.0.0-dev",
+  "go": "1.27.5",
+  "language_directive": "1.25.0",
+  "public_declarations": 28,
+  "external_go_modules": [],
+  "source_unique_tests": 2,
+  "source_executions": 2,
+  "isolated_consumer_unique_tests": 1,
+  "isolated_consumer_executions": 1,
+  "race": true,
+  "go_vet": "PASS",
+  "consumer": "Copied module; GOPROXY=off; GOSUMDB=off; CGO_ENABLED=0; Python/Node absent from PATH; no checkout imports",
+  "source_sha256": {
+    "sdk/go/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/go/LICENSE": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc",
+    "sdk/go/README.md": "df7b930b66879f56501e7e18db3cbadf50f7f1c76ac87b5281415633e5750b16",
+    "sdk/go/contracts.go": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+    "sdk/go/contracts_test.go": "f9c65bed3ca91baac53fbd8848909515fc77497ca04d0cc6150ac9742ce3c77e",
+    "sdk/go/doc.go": "81d3e09fe21c84a23ea322dbb6185cc9c695253081d654f74239199ec6dc2810",
+    "sdk/go/go.mod": "e5f414e2f147a2e3fe00122326d50206b043eb43fb950466867a0d96488095be"
+  },
+  "evidence_sha256": {
+    ".qualification/sdk10/baseline/module-tests.txt": "a9b037ee94ffe990b0d1537a26ef4ae1303cfe959bdb7c68210538fd894e469a",
+    ".qualification/sdk10/module-consumer/result.txt": "0ededbdf05b874daed98da0ac726085bb8d0099675df6c8645889fef5b44651d",
+    ".qualification/sdk10/module-consumer/vet.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".qualification/sdk10/baseline/module-dependencies.json": "844d180c24fe07d60b73370567ed6337e674e27a6c8ebec8ff9a1d1436acdbef"
+  },
+  "limitations": [
+    "No wallet/financial/native capability claimed from declarations",
+    "Linux amd64 qualified development only",
+    "SDK10.1 synchronization blocked by existing HTTPS credential availability; accepted progress remains0/82"
+  ]
+}

@@ -5,14 +5,14 @@
       "id": "SDK10.1",
       "title": "Baseline and architecture",
       "weight": 3,
-      "status": "IN_PROGRESS",
-      "commit": null
+      "status": "QUALIFIED_COMMITTED_SYNC_BLOCKED",
+      "commit": "25f02d3e17689aab6aab09c49b4dc866d5531d77"
     },
     {
       "id": "SDK10.2",
       "title": "Go module and public interfaces",
       "weight": 3,
-      "status": "NOT_STARTED",
+      "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
       "commit": null
     },
     {

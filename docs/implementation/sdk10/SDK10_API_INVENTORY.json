@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "status": "SYNTAX_INVENTORY_ONLY; behavior requires qualification",
+  "entries": [
+    {
+      "package": "sdk/go",
+      "name": "CapabilityState",
+      "kind": "type",
+      "declaration": "CapabilityState uint8",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": "CapabilityState distinguishes unavailable evidence from a known capability.\nIts zero value is Unknown. Availability does not establish financial readiness.\n"
+    },
+    {
+      "package": "sdk/go",
+      "name": "Unknown",
+      "kind": "const",
+      "declaration": "Unknown CapabilityState = iota",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "Available",
+      "kind": "const",
+      "declaration": "Available",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "Unavailable",
+      "kind": "const",
+      "declaration": "Unavailable",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "CapabilityState.String",
+      "kind": "function",
+      "declaration": "func (s CapabilityState) String() string",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "QualificationState",
+      "kind": "type",
+      "declaration": "QualificationState uint8",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": "QualificationState records tested scope independently from capability discovery.\nThe zero value is NotTested.\n"
+    },
+    {
+      "package": "sdk/go",
+      "name": "NotTested",
+      "kind": "const",
+      "declaration": "NotTested QualificationState = iota",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "InProgress",
+      "kind": "const",
+      "declaration": "InProgress",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "Qualified",
+      "kind": "const",
+      "declaration": "Qualified",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "QualifiedWithRestrictions",
+      "kind": "const",
+      "declaration": "QualifiedWithRestrictions",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "Incompatible",
+      "kind": "const",
+      "declaration": "Incompatible",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "QualificationState.String",
+      "kind": "function",
+      "declaration": "func (s QualificationState) String() string",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "ExecutionOutcome",
+      "kind": "type",
+      "declaration": "ExecutionOutcome uint8",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": "ExecutionOutcome is evidence about execution. Its zero value is UnknownOutcome;\nabsent information is never classified as rejection or proof of no dispatch.\n"
+    },
+    {
+      "package": "sdk/go",
+      "name": "UnknownOutcome",
+      "kind": "const",
+      "declaration": "UnknownOutcome ExecutionOutcome = iota",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "NotSubmitted",
+      "kind": "const",
+      "declaration": "NotSubmitted",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "Rejected",
+      "kind": "const",
+      "declaration": "Rejected",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "Completed",
+      "kind": "const",
+      "declaration": "Completed",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "RPCError",
+      "kind": "const",
+      "declaration": "RPCError",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "Ambiguous",
+      "kind": "const",
+      "declaration": "Ambiguous",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "ExecutionOutcome.String",
+      "kind": "function",
+      "declaration": "func (s ExecutionOutcome) String() string",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go",
+      "name": "ResourceBudget",
+      "kind": "type",
+      "declaration": "ResourceBudget struct {\n\tMaximumRows  uint32\n\tMaximumBytes uint64\n\tTimeout      time.Duration\n}",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": "ResourceBudget bounds a single unit of work, not lifetime financial history.\nIts zero value is invalid. Callers must supply all three limits explicitly.\n"
+    },
+    {
+      "package": "sdk/go",
+      "name": "ResourceBudget.Validate",
+      "kind": "function",
+      "declaration": "// Validate rejects absent or excessive per-operation limits.\nfunc (b ResourceBudget) Validate() error",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": "Validate rejects absent or excessive per-operation limits.\n"
+    },
+    {
+      "package": "sdk/go",
+      "name": "ResourceBudget.Context",
+      "kind": "function",
+      "declaration": "// Context bounds work by both the caller context and this budget. The caller owns\n// the returned cancel function. Cancellation cannot reverse an already committed\n// database transaction, native signature or remote financial operation.\nfunc (b ResourceBudget) Context(parent context.Context) (context.Context, context.CancelFunc, error)",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": "Context bounds work by both the caller context and this budget. The caller owns\nthe returned cancel function. Cancellation cannot reverse an already committed\ndatabase transaction, native signature or remote financial operation.\n"
+    },
+    {
+      "package": "sdk/go",
+      "name": "Page",
+      "kind": "type",
+      "declaration": "Page[T any, Cursor any] struct {\n\tRecords  []T\n\tNext     *Cursor\n\tComplete bool\n}",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": "Page is a bounded snapshot with an explicit continuation cursor. Complete must\nbe checked independently from record count. The zero value proves no completion.\nRecords are owned by the caller; implementations must not expose mutable state.\n"
+    },
+    {
+      "package": "sdk/go",
+      "name": "QualificationEvidence",
+      "kind": "type",
+      "declaration": "QualificationEvidence struct {\n\tState              QualificationState\n\tScope              string\n\tSourceCommit       string\n\tEvidenceReferences []string\n}",
+      "source": "sdk/go/contracts.go",
+      "source_sha256": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+      "documentation": "QualificationEvidence describes specific input-bound testing, not authorization.\nThe zero value contains no qualification evidence.\n"
+    },
+    {
+      "package": "sdk/go",
+      "name": "Version",
+      "kind": "const",
+      "declaration": "Version = \"1.0.0-dev\"",
+      "source": "sdk/go/doc.go",
+      "source_sha256": "81d3e09fe21c84a23ea322dbb6185cc9c695253081d654f74239199ec6dc2810",
+      "documentation": "Version is the development SDK version, independent of Core or the native ABI.\n"
+    },
+    {
+      "package": "sdk/go",
+      "name": "CoreVersion",
+      "kind": "const",
+      "declaration": "CoreVersion = \"1.0.4\"",
+      "source": "sdk/go/doc.go",
+      "source_sha256": "81d3e09fe21c84a23ea322dbb6185cc9c695253081d654f74239199ec6dc2810",
+      "documentation": "CoreVersion identifies the pinned development compatibility target.\n"
+    },
+    {
+      "package": "sdk/go",
+      "name": "CoreReference",
+      "kind": "const",
+      "declaration": "CoreReference = \"a2e485bfa85c621a9dbace3e6a587544ac3fafdd\"",
+      "source": "sdk/go/doc.go",
+      "source_sha256": "81d3e09fe21c84a23ea322dbb6185cc9c695253081d654f74239199ec6dc2810",
+      "documentation": "CoreReference identifies the immutable Core source used for qualification.\n"
+    }
+  ]
+}

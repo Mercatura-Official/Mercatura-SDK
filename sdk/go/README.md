@@ -1,0 +1,29 @@
+# Mercatura Go SDK (development)
+
+Module: `git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go`.
+Version: `1.0.0-dev`. Development compiler: Go 1.27.5 on Linux amd64.
+The module language minimum is 1.25; older compiler qualification is not claimed.
+
+SDK10 implementation is in progress. The current public surface is inventoried
+in `docs/implementation/sdk10/SDK10_API_INVENTORY.json` in the repository.
+Package presence and interface declarations do not establish wallet functionality,
+financial readiness, cross-language parity or production qualification.
+
+Imports perform no financial or network action. Context cancellation only cancels
+a local operation or wait; it cannot establish remote execution was reversed.
+Resource limits apply to bounded work, not lifetime ownership or history.
+
+RPC-only builds use standard-library functionality and support `CGO_ENABLED=0`.
+Native wallet functionality requires cgo and the qualified libmercatura C ABI.
+SQLite storage requires the explicitly qualified SQLite engine/provider. Those
+capabilities require separate implementation gates and are not yet available.
+Use explicit `Close`/`defer` for resources, and never infer spending permission
+from a capability or matching balance.
+
+MercaWeave uses eligible shared authorization. Appropriate groups may save size,
+fees and congestion, depending on actual transaction structure. Shared custody
+requires distribution, retirement and recovery evidence. Standard PQ remains the
+alternative for separate authorization. Configurable policies require explicit
+financial approval; no notification or schedule independently authorizes spending.
+
+This development module is not a stable release or a package-publication action.

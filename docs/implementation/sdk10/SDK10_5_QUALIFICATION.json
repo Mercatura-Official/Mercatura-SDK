@@ -14,32 +14,37 @@
     "source-current.jsonl": {
       "passing_named_records": 586,
       "unique_leaf_cases": 566,
-      "skipped_named_records": 3,
-      "status": "PASS"
+      "skipped_named_records": 1,
+      "status": "PASS",
+      "skipped_package_records_without_tests": 2
     },
     "race-current.jsonl": {
       "passing_named_records": 86,
       "unique_leaf_cases": 80,
       "skipped_named_records": 1,
-      "status": "PASS"
+      "status": "PASS",
+      "skipped_package_records_without_tests": 0
     },
     "copied-cgo-disabled-current.jsonl": {
       "passing_named_records": 86,
       "unique_leaf_cases": 80,
       "skipped_named_records": 1,
-      "status": "PASS"
+      "status": "PASS",
+      "skipped_package_records_without_tests": 0
     },
     "isolated-consumer-final.jsonl": {
       "passing_named_records": 3,
       "unique_leaf_cases": 3,
       "skipped_named_records": 0,
-      "status": "PASS"
+      "status": "PASS",
+      "skipped_package_records_without_tests": 0
     },
     "live/go-live.jsonl": {
       "passing_named_records": 5,
       "unique_leaf_cases": 4,
       "skipped_named_records": 0,
-      "status": "PASS"
+      "status": "PASS",
+      "skipped_package_records_without_tests": 0
     }
   },
   "unique_rpc_leaf_cases": 80,
@@ -144,5 +149,6 @@
     "ConnectionDialer/application credential callbacks are trusted, context-aware injection contracts; no reconnect inside returned net.Conn",
     "Cookie filesystem qualification Linux only; larger response limits require explicit policy",
     "No native C safety claim from Go race detector; native binding/sanitizer gates remain SDK10.7"
-  ]
+  ],
+  "qualification_accounting_clarification": "Separate Go package skip events for internal packages without standalone test files from the single opt-in owned-Core test in ordinary contexts. The mandatory owned-Core context executes all four live cases with zero skips; pass/leaf totals unchanged."
 }

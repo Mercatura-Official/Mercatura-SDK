@@ -69,3 +69,12 @@ type Tx struct {
 }
 
 type DiskUsage struct{ TotalBytes, FreeBytes uint64 }
+
+// SnapshotOptions bounds a read-consistent offline SQLite copy, not live database
+// interchange. The destination must be a new file in an owned private directory.
+type SnapshotOptions struct {
+	MaximumBytes         int64
+	PagesPerStep         int
+	MinimumFreeBytes     uint64
+	AllowZeroMinimumFree bool
+}

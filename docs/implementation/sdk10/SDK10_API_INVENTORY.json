@@ -1687,6 +1687,69 @@
     },
     {
       "package": "sdk/go/crypto",
+      "name": "StandardSignatureContext",
+      "kind": "const",
+      "declaration": "StandardSignatureContext = \"Mercatura/PQAuth/v1\"",
+      "source": "sdk/go/crypto/authorization.go",
+      "source_sha256": "54a504d0358f828386cc1086da0591e177591b3db44a7467e393fb851d358784",
+      "documentation": "StandardSignatureContext is the frozen ML-DSA-65 transaction context. No NUL\nterminator or implicit prehash is appended by the SDK.\n"
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "StandardAuthorization",
+      "kind": "type",
+      "declaration": "StandardAuthorization struct {\n\tlibrary  *native.Library\n\tprefix   []byte\n\tstandard []bool\n}",
+      "source": "sdk/go/crypto/authorization.go",
+      "source_sha256": "54a504d0358f828386cc1086da0591e177591b3db44a7467e393fb851d358784",
+      "documentation": "StandardAuthorization caches the five public component commitments using the\nexisting native PQH384 engine. It contains no secret or financial authority.\nClose belongs to the borrowed native Library owner; zero is invalid.\n"
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "NewStandardAuthorization",
+      "kind": "function",
+      "declaration": "// NewStandardAuthorization validates exact ordered prevout identities and native\n// scripts. Supplied prevouts are context, not proof that an output is unspent.\n// Financial controllers must independently verify provenance and authorization.\nfunc NewStandardAuthorization(ctx context.Context, library *native.Library, profile network.Parameters, transaction wire.Transaction, spent []wire.SpentOutput) (*StandardAuthorization, error)",
+      "source": "sdk/go/crypto/authorization.go",
+      "source_sha256": "54a504d0358f828386cc1086da0591e177591b3db44a7467e393fb851d358784",
+      "documentation": "NewStandardAuthorization validates exact ordered prevout identities and native\nscripts. Supplied prevouts are context, not proof that an output is unspent.\nFinancial controllers must independently verify provenance and authorization.\n"
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "*StandardAuthorization.Digest",
+      "kind": "function",
+      "declaration": "func (a *StandardAuthorization) Digest(ctx context.Context, index int) ([]byte, error)",
+      "source": "sdk/go/crypto/authorization.go",
+      "source_sha256": "54a504d0358f828386cc1086da0591e177591b3db44a7467e393fb851d358784",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "StandardAuthDigest",
+      "kind": "function",
+      "declaration": "// StandardAuthDigest calculates the frozen public transaction context. It grants\n// neither trust in the prevouts nor permission to sign.\nfunc StandardAuthDigest(ctx context.Context, library *native.Library, profile network.Parameters, transaction wire.Transaction, spent []wire.SpentOutput, index int) ([]byte, error)",
+      "source": "sdk/go/crypto/authorization.go",
+      "source_sha256": "54a504d0358f828386cc1086da0591e177591b3db44a7467e393fb851d358784",
+      "documentation": "StandardAuthDigest calculates the frozen public transaction context. It grants\nneither trust in the prevouts nor permission to sign.\n"
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "VerifyStandardInput",
+      "kind": "function",
+      "declaration": "// VerifyStandardInput checks one exact two-item witness and its commitment. Mixed\n// transactions may call this for their Standard PQ inputs; group verification is\n// a separate authorization capability. Malformed inputs return structured errors.\nfunc VerifyStandardInput(ctx context.Context, library *native.Library, profile network.Parameters, transaction wire.Transaction, spent []wire.SpentOutput, index int) (bool, error)",
+      "source": "sdk/go/crypto/authorization.go",
+      "source_sha256": "54a504d0358f828386cc1086da0591e177591b3db44a7467e393fb851d358784",
+      "documentation": "VerifyStandardInput checks one exact two-item witness and its commitment. Mixed\ntransactions may call this for their Standard PQ inputs; group verification is\na separate authorization capability. Malformed inputs return structured errors.\n"
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "VerifyStandardTransaction",
+      "kind": "function",
+      "declaration": "// VerifyStandardTransaction requires every input to carry Standard PQ authority.\n// It verifies signatures and format, not chain eligibility or spending consent.\nfunc VerifyStandardTransaction(ctx context.Context, library *native.Library, profile network.Parameters, transaction wire.Transaction, spent []wire.SpentOutput) (bool, error)",
+      "source": "sdk/go/crypto/authorization.go",
+      "source_sha256": "54a504d0358f828386cc1086da0591e177591b3db44a7467e393fb851d358784",
+      "documentation": "VerifyStandardTransaction requires every input to carry Standard PQ authority.\nIt verifies signatures and format, not chain eligibility or spending consent.\n"
+    },
+    {
+      "package": "sdk/go/crypto",
       "name": "NativeLibrary",
       "kind": "type",
       "declaration": "NativeLibrary = native.Library",
@@ -4742,7 +4805,7 @@
       "kind": "const",
       "declaration": "ABIVersion uint32 = 65536",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4751,7 +4814,7 @@
       "kind": "const",
       "declaration": "QualifiedLibrarySHA256 = \"d1a9045178cb86fc408885e88a63addbbe0740e336d826f18cca7c5564f413e2\"",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4760,7 +4823,7 @@
       "kind": "const",
       "declaration": "PublicKeyBytes = 1952",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4769,7 +4832,7 @@
       "kind": "const",
       "declaration": "SecretKeyBytes = 4032",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4778,7 +4841,7 @@
       "kind": "const",
       "declaration": "SignatureBytes = 3309",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4787,7 +4850,7 @@
       "kind": "const",
       "declaration": "SeedBytes = 32",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4796,7 +4859,7 @@
       "kind": "const",
       "declaration": "MaximumContextBytes = 255",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4805,7 +4868,7 @@
       "kind": "const",
       "declaration": "MaximumHKDFBytes = 12240",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4814,7 +4877,7 @@
       "kind": "const",
       "declaration": "WalletContextBytes = 112",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4823,7 +4886,7 @@
       "kind": "const",
       "declaration": "WrappedWalletKeyBytes = 124",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4832,7 +4895,7 @@
       "kind": "const",
       "declaration": "EncryptedSeedBytes = 88",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4841,7 +4904,7 @@
       "kind": "const",
       "declaration": "MaximumChunkBytes = 1048576",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4850,7 +4913,7 @@
       "kind": "type",
       "declaration": "Capability uint64",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4859,7 +4922,7 @@
       "kind": "const",
       "declaration": "SecureMemory Capability = 1 \u003c\u003c iota",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4868,7 +4931,7 @@
       "kind": "const",
       "declaration": "OSRandom",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4877,7 +4940,7 @@
       "kind": "const",
       "declaration": "MLDSA65",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4886,7 +4949,7 @@
       "kind": "const",
       "declaration": "HashKDF",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4895,7 +4958,7 @@
       "kind": "const",
       "declaration": "Domains",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4904,7 +4967,7 @@
       "kind": "const",
       "declaration": "OpaqueSeedKeypair",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4913,7 +4976,7 @@
       "kind": "const",
       "declaration": "WalletEncryption",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4922,7 +4985,7 @@
       "kind": "const",
       "declaration": "PortableRecovery",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4931,7 +4994,7 @@
       "kind": "const",
       "declaration": "BackupChunks",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4940,7 +5003,7 @@
       "kind": "const",
       "declaration": "MercaWeaveRecordMAC",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4949,7 +5012,7 @@
       "kind": "type",
       "declaration": "Info struct {\n\tABIVersion        uint32\n\tVersion           string\n\tCapabilities      Capability\n\tSHA256            string\n\tReferenceArtifact bool\n}",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": "Info describes the loaded artifact and ABI, independently of wallet readiness\nor release qualification. Its zero value describes no loaded implementation.\n"
     },
     {
@@ -4958,7 +5021,7 @@
       "kind": "function",
       "declaration": "func (i Info) Has(bits Capability) bool",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4967,7 +5030,7 @@
       "kind": "type",
       "declaration": "Config struct {\n\tPath, ExpectedSHA256                                   string\n\tMinimumCapabilities                                    Capability\n\tConcurrency, Queued, MaximumHandles, MaximumInputBytes int\n\tTimeout                                                time.Duration\n}",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": "Config selects a trusted absolute library, never a loader search or download.\nAn empty ExpectedSHA256 selects the exact currently qualified artifact. An\nexplicit different digest is a caller trust decision, not SDK qualification.\nZero resource fields select two concurrent calls,64queued,4096live handles,\n64MiBinput and60seconds per operation. Limits are not lifetime record ceilings.\n"
     },
     {
@@ -4976,7 +5039,7 @@
       "kind": "type",
       "declaration": "Genesis [32]byte",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": "Genesis is canonical raw Core serialization, never displayed hexadecimal order.\n"
     },
     {
@@ -4985,7 +5048,7 @@
       "kind": "function",
       "declaration": "func GenesisFromNetwork(profile network.Parameters) (Genesis, error)",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -4994,7 +5057,7 @@
       "kind": "type",
       "declaration": "Library struct{ state *libraryState }",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": "Library is an alias-safe owner. Closing any copied Library revokes its shared\nstate, drains dispatched C calls, destroys live child handles, then unloads it.\nZero is closed. No finalizer is required for sensitive resource cleanup.\n"
     },
     {
@@ -5003,7 +5066,7 @@
       "kind": "type",
       "declaration": "MasterSeed struct{ seedState *handle }",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": "MasterSeed, SecretKey, PublicKey and WalletKey share opaque state on copying.\nClose through any alias revokes all aliases. WalletKey has no secret export.\n"
     },
     {
@@ -5012,7 +5075,7 @@
       "kind": "type",
       "declaration": "SecretKey struct{ secretState *handle }",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5021,7 +5084,7 @@
       "kind": "type",
       "declaration": "PublicKey struct{ publicState *handle }",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5030,7 +5093,7 @@
       "kind": "type",
       "declaration": "WalletKey struct{ walletState *handle }",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5039,7 +5102,7 @@
       "kind": "function",
       "declaration": "// Open verifies the selected artifact before loading and checks the actual ABI,\n// version and capabilities. No key or wallet is created. Caller owns Close.\nfunc Open(ctx context.Context, config Config) (*Library, error)",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": "Open verifies the selected artifact before loading and checks the actual ABI,\nversion and capabilities. No key or wallet is created. Caller owns Close.\n"
     },
     {
@@ -5048,7 +5111,7 @@
       "kind": "function",
       "declaration": "func (l *Library) Info() Info",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5057,7 +5120,7 @@
       "kind": "function",
       "declaration": "func (l *Library) Closed() bool",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5066,7 +5129,7 @@
       "kind": "function",
       "declaration": "func (l *Library) Close() error",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5075,7 +5138,7 @@
       "kind": "function",
       "declaration": "func (k *MasterSeed) Close() error",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5084,7 +5147,7 @@
       "kind": "function",
       "declaration": "func (k *SecretKey) Close() error",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5093,7 +5156,7 @@
       "kind": "function",
       "declaration": "func (k *PublicKey) Close() error",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5102,7 +5165,7 @@
       "kind": "function",
       "declaration": "func (k *WalletKey) Close() error",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5111,7 +5174,7 @@
       "kind": "function",
       "declaration": "func (l Library) String() string",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5120,7 +5183,7 @@
       "kind": "function",
       "declaration": "func (l Library) GoString() string",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5129,7 +5192,7 @@
       "kind": "function",
       "declaration": "func (k MasterSeed) String() string",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5138,7 +5201,7 @@
       "kind": "function",
       "declaration": "func (k MasterSeed) GoString() string",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5147,7 +5210,7 @@
       "kind": "function",
       "declaration": "func (k SecretKey) String() string",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5156,7 +5219,7 @@
       "kind": "function",
       "declaration": "func (k SecretKey) GoString() string",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5165,7 +5228,7 @@
       "kind": "function",
       "declaration": "func (k PublicKey) String() string",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5174,7 +5237,7 @@
       "kind": "function",
       "declaration": "func (k PublicKey) GoString() string",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5183,7 +5246,7 @@
       "kind": "function",
       "declaration": "func (k WalletKey) String() string",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5192,7 +5255,7 @@
       "kind": "function",
       "declaration": "func (k WalletKey) GoString() string",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5201,7 +5264,7 @@
       "kind": "function",
       "declaration": "func (l Library) MarshalJSON() ([]byte, error)",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5210,7 +5273,7 @@
       "kind": "function",
       "declaration": "func (k MasterSeed) MarshalJSON() ([]byte, error)",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5219,7 +5282,7 @@
       "kind": "function",
       "declaration": "func (k SecretKey) MarshalJSON() ([]byte, error)",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5228,7 +5291,7 @@
       "kind": "function",
       "declaration": "func (k PublicKey) MarshalJSON() ([]byte, error)",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5237,7 +5300,7 @@
       "kind": "function",
       "declaration": "func (k WalletKey) MarshalJSON() ([]byte, error)",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
     },
     {
@@ -5246,7 +5309,7 @@
       "kind": "type",
       "declaration": "ResourceStatus struct {\n\tClosed                                       bool\n\tLiveHandles, ReservedHandles, ActiveOrQueued int\n}",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": "ResourceStatus is a bounded current resource observation, not custody readiness.\n"
     },
     {
@@ -5255,8 +5318,17 @@
       "kind": "function",
       "declaration": "func (l *Library) Resources() ResourceStatus",
       "source": "sdk/go/native/native.go",
-      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
       "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.OwnsMasterSeed",
+      "kind": "function",
+      "declaration": "// OwnsMasterSeed checks opaque resource ownership without exposing a pointer or\n// transferring authority. It is a current observation; subsequent Close can revoke it.\nfunc (l *Library) OwnsMasterSeed(seed *MasterSeed) bool",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "276f8b54d4137499d9f785e105f5ea9f92a75bc04ae7ac2bcdcba73358783dd4",
+      "documentation": "OwnsMasterSeed checks opaque resource ownership without exposing a pointer or\ntransferring authority. It is a current observation; subsequent Close can revoke it.\n"
     },
     {
       "package": "sdk/go/network",
@@ -5700,12 +5772,111 @@
       "documentation": "PreviousOutputs validates every supplied full previous transaction and witness\nUTXO. requireFull is mandatory for independent offline signing; a witness UTXO\nalone is permitted only when another authority independently verifies it.\n"
     },
     {
+      "package": "sdk/go/psbt",
+      "name": "StandardPublicKeyField",
+      "kind": "function",
+      "declaration": "// StandardPublicKeyField and StandardSignatureField return copied, frozen\n// Mercatura proprietary keys. Field insertion alone grants no signing authority.\nfunc StandardPublicKeyField() []byte",
+      "source": "sdk/go/psbt/standard.go",
+      "source_sha256": "feaed241174eb2563a77761820fd87a0f02d293bbdb12c7895ef30fc73db01e7",
+      "documentation": "StandardPublicKeyField and StandardSignatureField return copied, frozen\nMercatura proprietary keys. Field insertion alone grants no signing authority.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "StandardSignatureField",
+      "kind": "function",
+      "declaration": "func StandardSignatureField() []byte",
+      "source": "sdk/go/psbt/standard.go",
+      "source_sha256": "feaed241174eb2563a77761820fd87a0f02d293bbdb12c7895ef30fc73db01e7",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.ValidateStandard",
+      "kind": "function",
+      "declaration": "// ValidateStandard checks Standard PQ PSBT input semantics while preserving\n// unknown fields. It rejects ECDSA partial signatures and conflicting final data.\nfunc (c Container) ValidateStandard() error",
+      "source": "sdk/go/psbt/standard.go",
+      "source_sha256": "feaed241174eb2563a77761820fd87a0f02d293bbdb12c7895ef30fc73db01e7",
+      "documentation": "ValidateStandard checks Standard PQ PSBT input semantics while preserving\nunknown fields. It rejects ECDSA partial signatures and conflicting final data.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.WithInputFields",
+      "kind": "function",
+      "declaration": "// WithInputFields returns a fully preflighted immutable container. Existing\n// values may be repeated identically; conflicting fields never overwrite evidence.\nfunc (c Container) WithInputFields(index int, fields []Entry) (Container, error)",
+      "source": "sdk/go/psbt/standard.go",
+      "source_sha256": "feaed241174eb2563a77761820fd87a0f02d293bbdb12c7895ef30fc73db01e7",
+      "documentation": "WithInputFields returns a fully preflighted immutable container. Existing\nvalues may be repeated identically; conflicting fields never overwrite evidence.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.WithStandardSignature",
+      "kind": "function",
+      "declaration": "// WithStandardSignature retains supplied public signature evidence. It never\n// invokes private custody; FinalizeStandard independently verifies all authority.\nfunc (c Container) WithStandardSignature(index int, public, signature []byte) (Container, error)",
+      "source": "sdk/go/psbt/standard.go",
+      "source_sha256": "feaed241174eb2563a77761820fd87a0f02d293bbdb12c7895ef30fc73db01e7",
+      "documentation": "WithStandardSignature retains supplied public signature evidence. It never\ninvokes private custody; FinalizeStandard independently verifies all authority.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "FinalizeOptions",
+      "kind": "type",
+      "declaration": "FinalizeOptions struct {\n\tLimits    amounts.FeeLimits\n\tResources wire.TransactionResources\n}",
+      "source": "sdk/go/psbt/standard.go",
+      "source_sha256": "feaed241174eb2563a77761820fd87a0f02d293bbdb12c7895ef30fc73db01e7",
+      "documentation": "FinalizeOptions requires explicit exact fee limits and immutable resource\nbounds. A zero Limits value is invalid. No submission is performed.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.FinalizeStandard",
+      "kind": "function",
+      "declaration": "// FinalizeStandard verifies every full previous transaction, native commitment,\n// Standard PQ signature, fee and resource limit before assembling original bytes.\n// This public container operation authorizes no wallet action or broadcast.\nfunc (c Container) FinalizeStandard(ctx context.Context, library *native.Library, profile network.Parameters, options FinalizeOptions) ([]byte, error)",
+      "source": "sdk/go/psbt/standard.go",
+      "source_sha256": "feaed241174eb2563a77761820fd87a0f02d293bbdb12c7895ef30fc73db01e7",
+      "documentation": "FinalizeStandard verifies every full previous transaction, native commitment,\nStandard PQ signature, fee and resource limit before assembling original bytes.\nThis public container operation authorizes no wallet action or broadcast.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.StandardAuthority",
+      "kind": "function",
+      "declaration": "// StandardAuthority returns copied public authority fields. Missing authority is\n// represented by nil bytes; this observation never grants signing permission.\nfunc (c Container) StandardAuthority(index int) (public, signature []byte, err error)",
+      "source": "sdk/go/psbt/standard.go",
+      "source_sha256": "feaed241174eb2563a77761820fd87a0f02d293bbdb12c7895ef30fc73db01e7",
+      "documentation": "StandardAuthority returns copied public authority fields. Missing authority is\nrepresented by nil bytes; this observation never grants signing permission.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.VerifySuppliedStandard",
+      "kind": "function",
+      "declaration": "// VerifySuppliedStandard checks every supplied public commitment and signature\n// before additional authority is added. Unsigned inputs remain unsigned.\nfunc (c Container) VerifySuppliedStandard(ctx context.Context, library *native.Library, profile network.Parameters) error",
+      "source": "sdk/go/psbt/standard.go",
+      "source_sha256": "feaed241174eb2563a77761820fd87a0f02d293bbdb12c7895ef30fc73db01e7",
+      "documentation": "VerifySuppliedStandard checks every supplied public commitment and signature\nbefore additional authority is added. Unsigned inputs remain unsigned.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "Container.StandardTransaction",
+      "kind": "function",
+      "declaration": "// StandardTransaction assembles complete supplied witness fields without invoking\n// cryptography. Use FinalizeStandard to validate signatures, fees and resources.\n// This method exists to retain original bytes after interrupted native work.\nfunc (c Container) StandardTransaction(maximum int) (wire.Transaction, error)",
+      "source": "sdk/go/psbt/standard.go",
+      "source_sha256": "feaed241174eb2563a77761820fd87a0f02d293bbdb12c7895ef30fc73db01e7",
+      "documentation": "StandardTransaction assembles complete supplied witness fields without invoking\ncryptography. Use FinalizeStandard to validate signatures, fees and resources.\nThis method exists to retain original bytes after interrupted native work.\n"
+    },
+    {
+      "package": "sdk/go/psbt",
+      "name": "PrepareStandard",
+      "kind": "function",
+      "declaration": "// PrepareStandard creates public PSBT handoff data with canonical stripped full\n// previous transactions. It uses no native operations or private custody.\nfunc PrepareStandard(unsigned wire.Transaction, previous []wire.Transaction, publicKeys [][]byte) (Container, error)",
+      "source": "sdk/go/psbt/standard.go",
+      "source_sha256": "feaed241174eb2563a77761820fd87a0f02d293bbdb12c7895ef30fc73db01e7",
+      "documentation": "PrepareStandard creates public PSBT handoff data with canonical stripped full\nprevious transactions. It uses no native operations or private custody.\n"
+    },
+    {
       "package": "sdk/go/rpc",
       "name": "ConnectionState",
       "kind": "type",
       "declaration": "ConnectionState uint32",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": "ConnectionState describes transport evidence; Ready does not establish wallet\nfinancial readiness, recovery, synchronization or authorization.\n"
     },
     {
@@ -5714,7 +5885,7 @@
       "kind": "const",
       "declaration": "Disconnected ConnectionState = iota",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5723,7 +5894,7 @@
       "kind": "const",
       "declaration": "Connecting",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5732,7 +5903,7 @@
       "kind": "const",
       "declaration": "Verifying",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5741,7 +5912,7 @@
       "kind": "const",
       "declaration": "Ready",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5750,7 +5921,7 @@
       "kind": "const",
       "declaration": "Degraded",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5759,7 +5930,7 @@
       "kind": "const",
       "declaration": "Closed",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5768,25 +5939,7 @@
       "kind": "function",
       "declaration": "func (s ConnectionState) String() string",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/rpc",
-      "name": "*timedConnection.Read",
-      "kind": "function",
-      "declaration": "func (c *timedConnection) Read(p []byte) (int, error)",
-      "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/rpc",
-      "name": "*timedConnection.Write",
-      "kind": "function",
-      "declaration": "func (c *timedConnection) Write(p []byte) (int, error)",
-      "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5795,7 +5948,7 @@
       "kind": "type",
       "declaration": "Client struct {\n\troot     *rootClient\n\tendpoint Endpoint\n\tlife     context.Context\n\tcancel   context.CancelFunc\n\tclosed   atomic.Bool\n}",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": "Client owns a bounded pool of explicitly verified physical connections. New is\nlazy; Close is explicit and idempotent. Wallet children share their root pool;\nclosing a child cancels only its work, while closing the root cancels all scopes.\n"
     },
     {
@@ -5804,7 +5957,7 @@
       "kind": "function",
       "declaration": "func New(endpoint Endpoint, credentials CredentialProvider, config Config) (*Client, error)",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5813,7 +5966,7 @@
       "kind": "function",
       "declaration": "func (c *Client) Endpoint() Endpoint",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5822,8 +5975,17 @@
       "kind": "function",
       "declaration": "func (c *Client) State() ConnectionState",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.ResponseLimit",
+      "kind": "function",
+      "declaration": "// ResponseLimit reports the immutable configured per-response byte ceiling.\n// A zero client reports zero and remains unusable.\nfunc (c *Client) ResponseLimit() int64",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
+      "documentation": "ResponseLimit reports the immutable configured per-response byte ceiling.\nA zero client reports zero and remains unusable.\n"
     },
     {
       "package": "sdk/go/rpc",
@@ -5831,7 +5993,7 @@
       "kind": "function",
       "declaration": "func (c *Client) FinanciallyReady() bool",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5840,7 +6002,7 @@
       "kind": "function",
       "declaration": "func (c *Client) Synchronized() bool",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5849,7 +6011,7 @@
       "kind": "function",
       "declaration": "func (c *Client) ForWallet(name string) (*Client, error)",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5858,7 +6020,7 @@
       "kind": "function",
       "declaration": "func (c *Client) String() string",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5867,7 +6029,7 @@
       "kind": "function",
       "declaration": "func (c *Client) GoString() string",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5876,16 +6038,7 @@
       "kind": "function",
       "declaration": "func (c *Client) Close() error",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/rpc",
-      "name": "*countingWriter.Write",
-      "kind": "function",
-      "declaration": "func (w *countingWriter) Write(p []byte) (int, error)",
-      "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5894,7 +6047,7 @@
       "kind": "function",
       "declaration": "// Do executes only explicitly classified read-only methods. Generic financial,\n// address-issuance, wallet-mutation and unknown calls cannot bypass typed authority.\nfunc (c *Client) Do(ctx context.Context, request Request) (Response, error)",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": "Do executes only explicitly classified read-only methods. Generic financial,\naddress-issuance, wallet-mutation and unknown calls cannot bypass typed authority.\n"
     },
     {
@@ -5903,7 +6056,7 @@
       "kind": "function",
       "declaration": "func (c *Client) Call(ctx context.Context, method string, params any) (any, error)",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5912,7 +6065,7 @@
       "kind": "function",
       "declaration": "// Batch is read-only, bounded and correlated by ID, returning application order.\n// Individual Core errors remain in each Response; batches are not atomic.\nfunc (c *Client) Batch(ctx context.Context, requests []Request) ([]Response, error)",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": "Batch is read-only, bounded and correlated by ID, returning application order.\nIndividual Core errors remain in each Response; batches are not atomic.\n"
     },
     {
@@ -5921,7 +6074,7 @@
       "kind": "function",
       "declaration": "// Administrative requires explicit mutation authority for the three accepted\n// nonfinancial administrative operations. It never enables arbitrary financial RPC.\nfunc (c *Client) Administrative(ctx context.Context, request Request, authorize bool) (any, error)",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": "Administrative requires explicit mutation authority for the three accepted\nnonfinancial administrative operations. It never enables arbitrary financial RPC.\n"
     },
     {
@@ -5930,7 +6083,7 @@
       "kind": "type",
       "declaration": "CapabilityState string",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": "CapabilityState distinguishes unknown methods from recognized unavailable RPCs.\n"
     },
     {
@@ -5939,7 +6092,7 @@
       "kind": "const",
       "declaration": "CapabilityAvailable CapabilityState = \"AVAILABLE\"",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5948,7 +6101,7 @@
       "kind": "const",
       "declaration": "CapabilityUnavailable CapabilityState = \"UNAVAILABLE\"",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5957,7 +6110,7 @@
       "kind": "const",
       "declaration": "CapabilityUnsupported CapabilityState = \"UNSUPPORTED\"",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5966,7 +6119,7 @@
       "kind": "const",
       "declaration": "CapabilityUnknown CapabilityState = \"UNKNOWN\"",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -5975,7 +6128,7 @@
       "kind": "function",
       "declaration": "// Capability queries the complete Core help catalogue. Registration alone does\n// not prove optional runtime availability or any wallet financial readiness.\nfunc (c *Client) Capability(ctx context.Context, method string) (CapabilityState, error)",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": "Capability queries the complete Core help catalogue. Registration alone does\nnot prove optional runtime availability or any wallet financial readiness.\n"
     },
     {
@@ -5984,7 +6137,7 @@
       "kind": "type",
       "declaration": "CoreCompatibility string",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": "CoreCompatibility describes observed pinned-version compatibility, separately\nfrom wallet readiness and release/security qualification. A version match is\nnot proof of the remote node's source identity or honesty.\n"
     },
     {
@@ -5993,7 +6146,7 @@
       "kind": "const",
       "declaration": "CompatibilityUnknown CoreCompatibility = \"UNKNOWN\"",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -6002,7 +6155,7 @@
       "kind": "const",
       "declaration": "CompatibilityReferenceMatch CoreCompatibility = \"PINNED_VERSION_MATCH\"",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -6011,7 +6164,7 @@
       "kind": "function",
       "declaration": "func (c *Client) Compatibility() CoreCompatibility",
       "source": "sdk/go/rpc/client.go",
-      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "source_sha256": "9446b60853a3d5633993ae16a8b117446d9f51d3c0e8236e164a63b64316e1fb",
       "documentation": ""
     },
     {
@@ -6238,42 +6391,6 @@
       "source": "sdk/go/rpc/config.go",
       "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
       "documentation": "CredentialProvider supplies explicit credentials within the operation context.\nImplementations must respect cancellation and never log credential contents.\n"
-    },
-    {
-      "package": "sdk/go/rpc",
-      "name": "staticCredentials.Credentials",
-      "kind": "function",
-      "declaration": "func (s staticCredentials) Credentials(ctx context.Context, _ bool) (Credentials, error)",
-      "source": "sdk/go/rpc/config.go",
-      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/rpc",
-      "name": "staticCredentials.String",
-      "kind": "function",
-      "declaration": "func (s staticCredentials) String() string",
-      "source": "sdk/go/rpc/config.go",
-      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/rpc",
-      "name": "staticCredentials.GoString",
-      "kind": "function",
-      "declaration": "func (s staticCredentials) GoString() string",
-      "source": "sdk/go/rpc/config.go",
-      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
-      "documentation": ""
-    },
-    {
-      "package": "sdk/go/rpc",
-      "name": "staticCredentials.MarshalJSON",
-      "kind": "function",
-      "declaration": "func (s staticCredentials) MarshalJSON() ([]byte, error)",
-      "source": "sdk/go/rpc/config.go",
-      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
-      "documentation": ""
     },
     {
       "package": "sdk/go/rpc",
@@ -7636,6 +7753,114 @@
     },
     {
       "package": "sdk/go/transactions",
+      "name": "ResourceOptions",
+      "kind": "type",
+      "declaration": "ResourceOptions = wire.ResourceOptions",
+      "source": "sdk/go/transactions/independent.go",
+      "source_sha256": "73a36519d3b430d0b60efc196f7ba7611d5c4c7602f80d0062d0f5001d74827c",
+      "documentation": "ResourceOptions and TransactionResources use the shared immutable wire budget.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "TransactionResources",
+      "kind": "type",
+      "declaration": "TransactionResources = wire.TransactionResources",
+      "source": "sdk/go/transactions/independent.go",
+      "source_sha256": "73a36519d3b430d0b60efc196f7ba7611d5c4c7602f80d0062d0f5001d74827c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "NewTransactionResources",
+      "kind": "function",
+      "declaration": "func NewTransactionResources(options ResourceOptions) (TransactionResources, error)",
+      "source": "sdk/go/transactions/independent.go",
+      "source_sha256": "73a36519d3b430d0b60efc196f7ba7611d5c4c7602f80d0062d0f5001d74827c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "PreparedStandard",
+      "kind": "type",
+      "declaration": "PreparedStandard struct {\n\tprofile     network.Parameters\n\ttransaction wire.Transaction\n\trecipients  []int\n\tchange      *int\n\tmetrics     amounts.FeeSize\n\tcost        int64\n}",
+      "source": "sdk/go/transactions/independent.go",
+      "source_sha256": "73a36519d3b430d0b60efc196f7ba7611d5c4c7602f80d0062d0f5001d74827c",
+      "documentation": "PreparedStandard is an immutable ordered container and exact signed-size\nestimate. It contains no signature or permission to spend. Repeated recipient\naddresses remain distinct, with independently mapped output positions.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "PreparedStandard.Network",
+      "kind": "function",
+      "declaration": "func (p PreparedStandard) Network() network.Parameters",
+      "source": "sdk/go/transactions/independent.go",
+      "source_sha256": "73a36519d3b430d0b60efc196f7ba7611d5c4c7602f80d0062d0f5001d74827c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "PreparedStandard.Transaction",
+      "kind": "function",
+      "declaration": "func (p PreparedStandard) Transaction() wire.Transaction",
+      "source": "sdk/go/transactions/independent.go",
+      "source_sha256": "73a36519d3b430d0b60efc196f7ba7611d5c4c7602f80d0062d0f5001d74827c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "PreparedStandard.RecipientIndexes",
+      "kind": "function",
+      "declaration": "func (p PreparedStandard) RecipientIndexes() []int",
+      "source": "sdk/go/transactions/independent.go",
+      "source_sha256": "73a36519d3b430d0b60efc196f7ba7611d5c4c7602f80d0062d0f5001d74827c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "PreparedStandard.ChangeIndex",
+      "kind": "function",
+      "declaration": "func (p PreparedStandard) ChangeIndex() *int",
+      "source": "sdk/go/transactions/independent.go",
+      "source_sha256": "73a36519d3b430d0b60efc196f7ba7611d5c4c7602f80d0062d0f5001d74827c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "PreparedStandard.EstimatedSignedMetrics",
+      "kind": "function",
+      "declaration": "func (p PreparedStandard) EstimatedSignedMetrics() amounts.FeeSize",
+      "source": "sdk/go/transactions/independent.go",
+      "source_sha256": "73a36519d3b430d0b60efc196f7ba7611d5c4c7602f80d0062d0f5001d74827c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "PreparedStandard.VerificationCost",
+      "kind": "function",
+      "declaration": "func (p PreparedStandard) VerificationCost() int64",
+      "source": "sdk/go/transactions/independent.go",
+      "source_sha256": "73a36519d3b430d0b60efc196f7ba7611d5c4c7602f80d0062d0f5001d74827c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "ConstructStandardOptions",
+      "kind": "type",
+      "declaration": "ConstructStandardOptions struct {\n\tChange         *wire.Recipient\n\tChangePosition *int\n\tLocktime       uint32\n\tResources      TransactionResources\n}",
+      "source": "sdk/go/transactions/independent.go",
+      "source_sha256": "73a36519d3b430d0b60efc196f7ba7611d5c4c7602f80d0062d0f5001d74827c",
+      "documentation": "ConstructStandardOptions contains only copied public transaction parameters.\nChangePosition nil appends change. A position without change is invalid.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "ConstructStandard",
+      "kind": "function",
+      "declaration": "func ConstructStandard(profile network.Parameters, inputs []wire.Input, recipients []wire.Recipient, options ConstructStandardOptions) (PreparedStandard, error)",
+      "source": "sdk/go/transactions/independent.go",
+      "source_sha256": "73a36519d3b430d0b60efc196f7ba7611d5c4c7602f80d0062d0f5001d74827c",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
       "name": "JournalPolicy",
       "kind": "type",
       "declaration": "JournalPolicy struct {\n\tWarningUsedPercent, CriticalUsedPercent int\n\tMaximumOperations                       *int64\n\tMaximumDatabaseBytes                    int64\n\tMinimumFreeBytes                        uint64\n\tBusyMilliseconds, CacheKiB              int\n\tTimeout                                 time.Duration\n}",
@@ -7771,12 +7996,102 @@
     },
     {
       "package": "sdk/go/transactions",
+      "name": "OwnedJournal",
+      "kind": "type",
+      "declaration": "OwnedJournal struct{ state *ownedJournalState }",
+      "source": "sdk/go/transactions/journal_owned.go",
+      "source_sha256": "4941d298c124ff8fb4640f64d51b78d2c2aefc2ea7d82cace7f325277faf9701",
+      "documentation": "OwnedJournal is a sealed SDK implementation bridge. External applications\ncannot create the required internal permit. Its zero value is closed. Close\ndrains scope calls and releases the journal lease; aliases share ownership.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Journal.LeaseOwned",
+      "kind": "function",
+      "declaration": "func (j *Journal) LeaseOwned(permit journalaccess.Permit) (*OwnedJournal, error)",
+      "source": "sdk/go/transactions/journal_owned.go",
+      "source_sha256": "4941d298c124ff8fb4640f64d51b78d2c2aefc2ea7d82cace7f325277faf9701",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*OwnedJournal.Close",
+      "kind": "function",
+      "declaration": "func (o *OwnedJournal) Close() error",
+      "source": "sdk/go/transactions/journal_owned.go",
+      "source_sha256": "4941d298c124ff8fb4640f64d51b78d2c2aefc2ea7d82cace7f325277faf9701",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*OwnedJournal.Prepare",
+      "kind": "function",
+      "declaration": "func (o *OwnedJournal) Prepare(ctx context.Context, id, kind string, evidence map[string]any) error",
+      "source": "sdk/go/transactions/journal_owned.go",
+      "source_sha256": "4941d298c124ff8fb4640f64d51b78d2c2aefc2ea7d82cace7f325277faf9701",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*OwnedJournal.Record",
+      "kind": "function",
+      "declaration": "func (o *OwnedJournal) Record(ctx context.Context, id, state string) error",
+      "source": "sdk/go/transactions/journal_owned.go",
+      "source_sha256": "4941d298c124ff8fb4640f64d51b78d2c2aefc2ea7d82cace7f325277faf9701",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*OwnedJournal.Evidence",
+      "kind": "function",
+      "declaration": "func (o *OwnedJournal) Evidence(ctx context.Context, id string) (*JournalRecord, error)",
+      "source": "sdk/go/transactions/journal_owned.go",
+      "source_sha256": "4941d298c124ff8fb4640f64d51b78d2c2aefc2ea7d82cace7f325277faf9701",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*OwnedJournal.ReconcileBroadcast",
+      "kind": "function",
+      "declaration": "func (o *OwnedJournal) ReconcileBroadcast(ctx context.Context, id string) error",
+      "source": "sdk/go/transactions/journal_owned.go",
+      "source_sha256": "4941d298c124ff8fb4640f64d51b78d2c2aefc2ea7d82cace7f325277faf9701",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*OwnedJournal.String",
+      "kind": "function",
+      "declaration": "func (o *OwnedJournal) String() string",
+      "source": "sdk/go/transactions/journal_owned.go",
+      "source_sha256": "4941d298c124ff8fb4640f64d51b78d2c2aefc2ea7d82cace7f325277faf9701",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions",
       "name": "*Journal.ResultEvidence",
       "kind": "function",
       "declaration": "// ResultEvidence explicitly exports a copy of original completed signing or PSBT\n// bytes. It remains available after cancellation, Close/reopen or reconciliation.\n// Presence establishes recorded evidence, never transaction acceptance or finality.\nfunc (j *Journal) ResultEvidence(ctx context.Context, id string) (map[string]any, error)",
       "source": "sdk/go/transactions/journal_results.go",
       "source_sha256": "aaf0c5a892a60be1cf9b3f4406557f8a4234388a41e4587ec8de75b70b451685",
       "documentation": "ResultEvidence explicitly exports a copy of original completed signing or PSBT\nbytes. It remains available after cancellation, Close/reopen or reconciliation.\nPresence establishes recorded evidence, never transaction acceptance or finality.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "SnapshotOptions",
+      "kind": "type",
+      "declaration": "SnapshotOptions = sqlite.SnapshotOptions",
+      "source": "sdk/go/transactions/journal_snapshot.go",
+      "source_sha256": "5d629343feac4e84de19dcb19e2b5affd6ef74d04054c2decf8ab73e995852ac",
+      "documentation": "SnapshotOptions bounds a consistent private offline journal copy. Zero selects\na 1 GiB limit, 128 pages per copy step and 64 MiB free-space reserve.\n"
+    },
+    {
+      "package": "sdk/go/transactions",
+      "name": "*Journal.Snapshot",
+      "kind": "function",
+      "declaration": "// Snapshot creates a new private offline evidence file. It drains already\n// accepted journal work and copies through the qualified SQLite engine; the\n// caller must protect this financial metadata. This does not authorize spending.\nfunc (j *Journal) Snapshot(ctx context.Context, destination string, options SnapshotOptions) error",
+      "source": "sdk/go/transactions/journal_snapshot.go",
+      "source_sha256": "5d629343feac4e84de19dcb19e2b5affd6ef74d04054c2decf8ab73e995852ac",
+      "documentation": "Snapshot creates a new private offline evidence file. It drains already\naccepted journal work and copies through the qualified SQLite engine; the\ncaller must protect this financial metadata. This does not authorize spending.\n"
     },
     {
       "package": "sdk/go/transactions",
@@ -7857,6 +8172,51 @@
       "declaration": "BlockHash = id.BlockHash",
       "source": "sdk/go/transactions/wire/identifiers.go",
       "source_sha256": "7ad260eeb1481ea1f6c7d255499e54cde59b6ca80a0706858c19f59a89f5c905",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "ResourceOptions",
+      "kind": "type",
+      "declaration": "ResourceOptions struct{ MaximumBytes, MaximumWeight, MaximumVerificationCost, MaximumInputs, MaximumOutputs int64 }",
+      "source": "sdk/go/transactions/wire/resources.go",
+      "source_sha256": "1744fee097cce5be0d540ffaa125205c87b9ca9490e1c43be344a04ed3686758",
+      "documentation": "ResourceOptions bounds a single independent transaction. Zero selects approved\ndefaults: 400000 bytes/weight, 16000 verification cost and 1000 inputs/outputs.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "TransactionResources",
+      "kind": "type",
+      "declaration": "TransactionResources struct{ limits ResourceOptions }",
+      "source": "sdk/go/transactions/wire/resources.go",
+      "source_sha256": "1744fee097cce5be0d540ffaa125205c87b9ca9490e1c43be344a04ed3686758",
+      "documentation": "TransactionResources is immutable. Zero uses the ordinary defaults; financial\ncallers may narrow limits but cannot exceed the qualified protocol ceilings.\n"
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "NewTransactionResources",
+      "kind": "function",
+      "declaration": "func NewTransactionResources(o ResourceOptions) (TransactionResources, error)",
+      "source": "sdk/go/transactions/wire/resources.go",
+      "source_sha256": "1744fee097cce5be0d540ffaa125205c87b9ca9490e1c43be344a04ed3686758",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "TransactionResources.Options",
+      "kind": "function",
+      "declaration": "func (r TransactionResources) Options() ResourceOptions",
+      "source": "sdk/go/transactions/wire/resources.go",
+      "source_sha256": "1744fee097cce5be0d540ffaa125205c87b9ca9490e1c43be344a04ed3686758",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/transactions/wire",
+      "name": "TransactionResources.Validate",
+      "kind": "function",
+      "declaration": "func (r TransactionResources) Validate(metrics amounts.FeeSize, cost int64) error",
+      "source": "sdk/go/transactions/wire/resources.go",
+      "source_sha256": "1744fee097cce5be0d540ffaa125205c87b9ca9490e1c43be344a04ed3686758",
       "documentation": ""
     },
     {
@@ -8860,6 +9220,159 @@
     },
     {
       "package": "sdk/go/wallet",
+      "name": "AddressManager",
+      "kind": "type",
+      "declaration": "AddressManager struct {\n\tdatabase *Database\n\twallet   *Encrypted\n}",
+      "source": "sdk/go/wallet/address_manager.go",
+      "source_sha256": "29e942047088ce54dabc638703ce118769866c3e75829aae9d0aa9d20c2f05bf",
+      "documentation": "AddressManager borrows explicit public storage and optional private custody.\nWatch-only construction accepts no private owner; read-only services must use\nthat form. Zero is invalid. Allocation never establishes financial readiness.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewAddressManager",
+      "kind": "function",
+      "declaration": "func NewAddressManager(database *Database, wallet *Encrypted) (*AddressManager, error)",
+      "source": "sdk/go/wallet/address_manager.go",
+      "source_sha256": "29e942047088ce54dabc638703ce118769866c3e75829aae9d0aa9d20c2f05bf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*AddressManager.Allocate",
+      "kind": "function",
+      "declaration": "func (a *AddressManager) Allocate(ctx context.Context, operation string, options DeriveOptions) (AddressRecord, error)",
+      "source": "sdk/go/wallet/address_manager.go",
+      "source_sha256": "29e942047088ce54dabc638703ce118769866c3e75829aae9d0aa9d20c2f05bf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*AddressManager.AllocateImported",
+      "kind": "function",
+      "declaration": "func (a *AddressManager) AllocateImported(ctx context.Context, operation string, key KeyRecord) (AddressRecord, error)",
+      "source": "sdk/go/wallet/address_manager.go",
+      "source_sha256": "29e942047088ce54dabc638703ce118769866c3e75829aae9d0aa9d20c2f05bf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*AddressManager.Watch",
+      "kind": "function",
+      "declaration": "func (a *AddressManager) Watch(ctx context.Context, operation string, address addresses.Address, authorize bool) (AddressRecord, error)",
+      "source": "sdk/go/wallet/address_manager.go",
+      "source_sha256": "29e942047088ce54dabc638703ce118769866c3e75829aae9d0aa9d20c2f05bf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*AddressManager.Destination",
+      "kind": "function",
+      "declaration": "func (a *AddressManager) Destination(text string) (addresses.Address, error)",
+      "source": "sdk/go/wallet/address_manager.go",
+      "source_sha256": "29e942047088ce54dabc638703ce118769866c3e75829aae9d0aa9d20c2f05bf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*AddressManager.Page",
+      "kind": "function",
+      "declaration": "func (a *AddressManager) Page(ctx context.Context, after int64, limit int) ([]AddressRecord, error)",
+      "source": "sdk/go/wallet/address_manager.go",
+      "source_sha256": "29e942047088ce54dabc638703ce118769866c3e75829aae9d0aa9d20c2f05bf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*AddressManager.Lookup",
+      "kind": "function",
+      "declaration": "func (a *AddressManager) Lookup(ctx context.Context, script []byte) (AddressRecord, bool, error)",
+      "source": "sdk/go/wallet/address_manager.go",
+      "source_sha256": "29e942047088ce54dabc638703ce118769866c3e75829aae9d0aa9d20c2f05bf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "BackupPolicy",
+      "kind": "type",
+      "declaration": "BackupPolicy struct {\n\tChunkBytes           int\n\tMaximumSnapshotBytes int64\n\tMaximumDuration      time.Duration\n\tCopyPages            int\n\tMinimumFreeBytes     *uint64\n}",
+      "source": "sdk/go/wallet/backup.go",
+      "source_sha256": "51eb9cd0e7a1205058016b97449dce911972e99863d9e5d37fd8a534821df9cf",
+      "documentation": "BackupPolicy bounds streaming work. Zero fields select 64 KiB chunks, a 1 GiB\nsnapshot cap, 120 seconds and 128 pages per copy. Nil free-space reserve means\n64 MiB; an explicit zero remains supported. It imposes no lifetime record cap.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "BackupReceipt",
+      "kind": "type",
+      "declaration": "BackupReceipt struct {\n\tBackupID, Category, Path, SHA256 string\n\tSnapshotBytes                    int64\n}",
+      "source": "sdk/go/wallet/backup.go",
+      "source_sha256": "51eb9cd0e7a1205058016b97449dce911972e99863d9e5d37fd8a534821df9cf",
+      "documentation": "BackupReceipt records an actually published no-overwrite file. A nonempty Path\nalongside an error means publication completed but a later receipt step failed.\nAuthentication alone does not establish freshness or financial readiness.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "BackupOptions",
+      "kind": "type",
+      "declaration": "BackupOptions struct {\n\tPolicy  BackupPolicy\n\tJournal *transactions.Journal\n}",
+      "source": "sdk/go/wallet/backup.go",
+      "source_sha256": "51eb9cd0e7a1205058016b97449dce911972e99863d9e5d37fd8a534821df9cf",
+      "documentation": "BackupOptions borrows an optional complete submission journal. The journal is\nmandatory when wallet submission records exist; it is never inferred or omitted.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "BackupContext",
+      "kind": "function",
+      "declaration": "func BackupContext(header map[string]any, index uint32, chunk uint64, length uint32) ([]byte, error)",
+      "source": "sdk/go/wallet/backup.go",
+      "source_sha256": "51eb9cd0e7a1205058016b97449dce911972e99863d9e5d37fd8a534821df9cf",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CreateBackup",
+      "kind": "function",
+      "declaration": "// CreateBackup captures opaque encrypted custody, durable wallet state and any\n// required submission journal in the established authenticated MCA6BKP1 format.\n// Source custody must be unlocked; no private key is exported into Go memory.\nfunc CreateBackup(ctx context.Context, source *Encrypted, destination string, password []byte, options BackupOptions, authorize bool) (BackupReceipt, error)",
+      "source": "sdk/go/wallet/backup.go",
+      "source_sha256": "51eb9cd0e7a1205058016b97449dce911972e99863d9e5d37fd8a534821df9cf",
+      "documentation": "CreateBackup captures opaque encrypted custody, durable wallet state and any\nrequired submission journal in the established authenticated MCA6BKP1 format.\nSource custody must be unlocked; no private key is exported into Go memory.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CreateWatchOnlyBackup",
+      "kind": "function",
+      "declaration": "// CreateWatchOnlyBackup uses a dedicated ephemeral native data key and retains\n// no private wallet owner. Its plaintext snapshot must contain no custody rows.\nfunc CreateWatchOnlyBackup(ctx context.Context, database *Database, library *native.Library, destination string, password []byte, options BackupOptions, authorize bool) (BackupReceipt, error)",
+      "source": "sdk/go/wallet/backup.go",
+      "source_sha256": "51eb9cd0e7a1205058016b97449dce911972e99863d9e5d37fd8a534821df9cf",
+      "documentation": "CreateWatchOnlyBackup uses a dedicated ephemeral native data key and retains\nno private wallet owner. Its plaintext snapshot must contain no custody rows.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "RestoreBackupOptions",
+      "kind": "type",
+      "declaration": "RestoreBackupOptions struct {\n\tPolicy        BackupPolicy\n\tStoragePolicy StoragePolicy\n\tRequireLock   bool\n}",
+      "source": "sdk/go/wallet/backup_restore.go",
+      "source_sha256": "9a9d58fae8624d0b829a049dc75629db996116bb1962cf858f4e3f7223dceabc",
+      "documentation": "RestoreBackupOptions preserves operator storage/resource policies and can\nrequire native locked memory. Authentication never establishes freshness.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "RestoreBackup",
+      "kind": "function",
+      "declaration": "// RestoreBackup authenticates every frame and file digest before SQLite parsing.\n// It publishes a new private directory only after identity/custody validation and\n// durable recovery holds. The restored wallet always reopens locked and unready.\nfunc RestoreBackup(ctx context.Context, source, destination string, password []byte, profile network.Parameters, library *native.Library, options RestoreBackupOptions, authorize bool) (string, error)",
+      "source": "sdk/go/wallet/backup_restore.go",
+      "source_sha256": "9a9d58fae8624d0b829a049dc75629db996116bb1962cf858f4e3f7223dceabc",
+      "documentation": "RestoreBackup authenticates every frame and file digest before SQLite parsing.\nIt publishes a new private directory only after identity/custody validation and\ndurable recovery holds. The restored wallet always reopens locked and unready.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "BackupFreshness",
+      "kind": "function",
+      "declaration": "// BackupFreshness compares local retained evidence only. CURRENT is not an\n// independently trusted anti-rollback guarantee and does not authorize spending.\nfunc BackupFreshness(ctx context.Context, database *Database) (string, error)",
+      "source": "sdk/go/wallet/backup_validation.go",
+      "source_sha256": "bd701576450fcc418e45afad3dd296538aa591733e15c8e74296f976e532b411",
+      "documentation": "BackupFreshness compares local retained evidence only. CURRENT is not an\nindependently trusted anti-rollback guarantee and does not authorize spending.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
       "name": "CoreClient",
       "kind": "type",
       "declaration": "CoreClient = transactions.CoreWallet",
@@ -8918,7 +9431,7 @@
       "kind": "type",
       "declaration": "Database struct{ state *databaseState }",
       "source": "sdk/go/wallet/database.go",
-      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "source_sha256": "f67f3de03946c120c599640ee4ec23f0fd359fd398c6f50c25468c76bc82a36e",
       "documentation": "Database owns one private SQLite connection with permanent immutable wallet\nidentity. Copies share state; Close revokes aliases and drains accepted calls.\nZero is closed. It stores encrypted custody and public state, never plaintext keys.\n"
     },
     {
@@ -8927,7 +9440,7 @@
       "kind": "function",
       "declaration": "// CreateDatabase exclusively creates a wallet file in an existing owned private\n// directory. Existing files are never replaced, initialized or reassigned.\nfunc CreateDatabase(ctx context.Context, path string, identity Identity, policy StoragePolicy) (*Database, error)",
       "source": "sdk/go/wallet/database.go",
-      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "source_sha256": "f67f3de03946c120c599640ee4ec23f0fd359fd398c6f50c25468c76bc82a36e",
       "documentation": "CreateDatabase exclusively creates a wallet file in an existing owned private\ndirectory. Existing files are never replaced, initialized or reassigned.\n"
     },
     {
@@ -8936,7 +9449,7 @@
       "kind": "function",
       "declaration": "// OpenDatabase opens an existing wallet, qualifies historical migrations and\n// preserves its identity. Opening never establishes synchronization or readiness.\nfunc OpenDatabase(ctx context.Context, path string, policy StoragePolicy) (*Database, error)",
       "source": "sdk/go/wallet/database.go",
-      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "source_sha256": "f67f3de03946c120c599640ee4ec23f0fd359fd398c6f50c25468c76bc82a36e",
       "documentation": "OpenDatabase opens an existing wallet, qualifies historical migrations and\npreserves its identity. Opening never establishes synchronization or readiness.\n"
     },
     {
@@ -8945,7 +9458,7 @@
       "kind": "function",
       "declaration": "func (d *Database) Identity() (Identity, error)",
       "source": "sdk/go/wallet/database.go",
-      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "source_sha256": "f67f3de03946c120c599640ee4ec23f0fd359fd398c6f50c25468c76bc82a36e",
       "documentation": ""
     },
     {
@@ -8954,7 +9467,7 @@
       "kind": "function",
       "declaration": "func (d *Database) Closed() bool",
       "source": "sdk/go/wallet/database.go",
-      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "source_sha256": "f67f3de03946c120c599640ee4ec23f0fd359fd398c6f50c25468c76bc82a36e",
       "documentation": ""
     },
     {
@@ -8963,7 +9476,7 @@
       "kind": "function",
       "declaration": "func (d *Database) Close() error",
       "source": "sdk/go/wallet/database.go",
-      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "source_sha256": "f67f3de03946c120c599640ee4ec23f0fd359fd398c6f50c25468c76bc82a36e",
       "documentation": ""
     },
     {
@@ -8972,7 +9485,7 @@
       "kind": "function",
       "declaration": "func (d *Database) Policy() StoragePolicy",
       "source": "sdk/go/wallet/database.go",
-      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "source_sha256": "f67f3de03946c120c599640ee4ec23f0fd359fd398c6f50c25468c76bc82a36e",
       "documentation": ""
     },
     {
@@ -8981,7 +9494,7 @@
       "kind": "function",
       "declaration": "func (d *Database) StorageStatus(ctx context.Context) (StorageStatus, error)",
       "source": "sdk/go/wallet/database.go",
-      "source_sha256": "4499c5c0a219036b3f4c01ff5c781452390e62ae09d44d4ea5b23085b4379a67",
+      "source_sha256": "f67f3de03946c120c599640ee4ec23f0fd359fd398c6f50c25468c76bc82a36e",
       "documentation": ""
     },
     {
@@ -9238,6 +9751,312 @@
     },
     {
       "package": "sdk/go/wallet",
+      "name": "EncryptedOptions",
+      "kind": "type",
+      "declaration": "EncryptedOptions struct {\n\tAutomaticLock        *time.Duration\n\tRequireLock          bool\n\tMaximumLoadedImports int\n\tStoragePolicy        StoragePolicy\n}",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Encrypted",
+      "kind": "type",
+      "declaration": "Encrypted struct{ state *encryptedState }",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": "Encrypted owns its Database after successful OpenEncrypted/CreateEncrypted and\nborrows the explicit native Library. It always starts locked. Copies alias\nownership; Close revokes private authority and drains before closing storage.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CustodyContext",
+      "kind": "function",
+      "declaration": "// CustodyContext returns the exact112-byte shared authenticated binding. It\n// contains public identity metadata only and never establishes private authority.\nfunc CustodyContext(identity Identity, recordID string, kind uint32) ([]byte, error)",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": "CustodyContext returns the exact112-byte shared authenticated binding. It\ncontains public identity metadata only and never establishes private authority.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OpenEncrypted",
+      "kind": "function",
+      "declaration": "func OpenEncrypted(ctx context.Context, database *Database, library *native.Library, options EncryptedOptions) (*Encrypted, error)",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CreateEncrypted",
+      "kind": "function",
+      "declaration": "// CreateEncrypted creates independent authenticated custody and returns locked.\n// Kind must be Private or OfflineSigner. Password is caller-owned during the\n// call; no plaintext seed/expanded key is copied into Go or persisted.\nfunc CreateEncrypted(ctx context.Context, path string, profile network.Parameters, password []byte, library *native.Library, kind Kind, options EncryptedOptions) (*Encrypted, error)",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": "CreateEncrypted creates independent authenticated custody and returns locked.\nKind must be Private or OfflineSigner. Password is caller-owned during the\ncall; no plaintext seed/expanded key is copied into Go or persisted.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.Identity",
+      "kind": "function",
+      "declaration": "func (w *Encrypted) Identity() (Identity, error)",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.Database",
+      "kind": "function",
+      "declaration": "func (w *Encrypted) Database() (*Database, error)",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.Session",
+      "kind": "function",
+      "declaration": "func (w *Encrypted) Session() (*Session, error)",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.Lock",
+      "kind": "function",
+      "declaration": "// Lock revokes future private dispatch immediately, then drains and destroys\n// already borrowed native resources. It does not discard completed signatures.\nfunc (w *Encrypted) Lock() error",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": "Lock revokes future private dispatch immediately, then drains and destroys\nalready borrowed native resources. It does not discard completed signatures.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.Unlock",
+      "kind": "function",
+      "declaration": "func (w *Encrypted) Unlock(ctx context.Context, password []byte) error",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.Derive",
+      "kind": "function",
+      "declaration": "func (w *Encrypted) Derive(ctx context.Context, operation string, options DeriveOptions) (KeyRecord, error)",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.Close",
+      "kind": "function",
+      "declaration": "func (w *Encrypted) Close() error",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.String",
+      "kind": "function",
+      "declaration": "func (w *Encrypted) String() string",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.GoString",
+      "kind": "function",
+      "declaration": "func (w *Encrypted) GoString() string",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (w *Encrypted) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/wallet/encrypted.go",
+      "source_sha256": "505a620fbda93cc3bd2fcbb9d20ae3d2a1e4276740a6f99345fa6afc17be309e",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.ImportChildSeed",
+      "kind": "function",
+      "declaration": "func (w *Encrypted) ImportChildSeed(ctx context.Context, operation string, seed []byte, authorize bool) (KeyRecord, error)",
+      "source": "sdk/go/wallet/encrypted_imports.go",
+      "source_sha256": "20f6ccf75184f90adabd778d6c5420eb17d5ecaea97589ea87b416ef5f2d50fb",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.ImportNativeChild",
+      "kind": "function",
+      "declaration": "// ImportNativeChild borrows the input only for this call and preserves its\n// encrypted recoverable seed before returning. It never takes caller ownership.\nfunc (w *Encrypted) ImportNativeChild(ctx context.Context, operation string, child *native.MasterSeed, authorize bool) (KeyRecord, error)",
+      "source": "sdk/go/wallet/encrypted_imports.go",
+      "source_sha256": "20f6ccf75184f90adabd778d6c5420eb17d5ecaea97589ea87b416ef5f2d50fb",
+      "documentation": "ImportNativeChild borrows the input only for this call and preserves its\nencrypted recoverable seed before returning. It never takes caller ownership.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Encrypted.ChangePassword",
+      "kind": "function",
+      "declaration": "func (w *Encrypted) ChangePassword(ctx context.Context, oldPassword, newPassword []byte, authorize bool) error",
+      "source": "sdk/go/wallet/encrypted_imports.go",
+      "source_sha256": "20f6ccf75184f90adabd778d6c5420eb17d5ecaea97589ea87b416ef5f2d50fb",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "DefaultDustRate",
+      "kind": "function",
+      "declaration": "// DefaultDustRate is the pinned ordinary Core policy, not a consensus rule.\nfunc DefaultDustRate() amounts.FeeRate",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": "DefaultDustRate is the pinned ordinary Core policy, not a consensus rule.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "DustThreshold",
+      "kind": "function",
+      "declaration": "func DustThreshold(address addresses.Address, rate amounts.FeeRate) (amounts.Amount, error)",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "FundingOptions",
+      "kind": "type",
+      "declaration": "FundingOptions struct {\n\tChangeAddress     addresses.Address\n\tLimits            amounts.FeeLimits\n\tDustRate          amounts.FeeRate\n\tChangePosition    *int\n\tLocktime          uint32\n\tAllowFeeRemainder bool\n\tResources         transactions.TransactionResources\n\tSequences         []uint32\n}",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": "FundingOptions requires an explicit destination for potential change and exact\nfee limits. DustRate zero selects the pinned policy; fee remainder requires\nseparate consent. Sequences nil selects final (0xffffffff) input sequences.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "FundingPreview",
+      "kind": "type",
+      "declaration": "FundingPreview struct {\n\tselection               SelectionPlan\n\tprepared                transactions.PreparedStandard\n\trecipients              []wire.Recipient\n\tchange                  *wire.Recipient\n\tencodedFee, requiredFee amounts.Amount\n\tlimits                  amounts.FeeLimits\n\tresources               transactions.TransactionResources\n\tremainder               bool\n\tdust                    amounts.FeeRate\n}",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": "FundingPreview is immutable public evidence. It never authorizes signing.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "FundingPreview.Selection",
+      "kind": "function",
+      "declaration": "func (p FundingPreview) Selection() SelectionPlan",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "FundingPreview.Prepared",
+      "kind": "function",
+      "declaration": "func (p FundingPreview) Prepared() transactions.PreparedStandard",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "FundingPreview.Recipients",
+      "kind": "function",
+      "declaration": "func (p FundingPreview) Recipients() []wire.Recipient",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "FundingPreview.Change",
+      "kind": "function",
+      "declaration": "func (p FundingPreview) Change() *wire.Recipient",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "FundingPreview.EncodedFee",
+      "kind": "function",
+      "declaration": "func (p FundingPreview) EncodedFee() amounts.Amount",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "FundingPreview.RequiredFee",
+      "kind": "function",
+      "declaration": "func (p FundingPreview) RequiredFee() amounts.Amount",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "FundStandard",
+      "kind": "function",
+      "declaration": "// FundStandard preserves output ordering and independently computes the exact\n// fee for constructions with and without change. Sub-dust remainder is never\n// silently donated to fees. This function issues no address and reserves no input.\nfunc FundStandard(profile network.Parameters, selection SelectionPlan, recipients []wire.Recipient, options FundingOptions) (FundingPreview, error)",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": "FundStandard preserves output ordering and independently computes the exact\nfee for constructions with and without change. Sub-dust remainder is never\nsilently donated to fees. This function issues no address and reserves no input.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "VerifySignedFees",
+      "kind": "function",
+      "declaration": "// VerifySignedFees verifies exact approved construction and resource accounting.\n// Cryptographic signature validation and chain eligibility are separate checks.\nfunc VerifySignedFees(preview FundingPreview, raw []byte) (amounts.Amount, error)",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": "VerifySignedFees verifies exact approved construction and resource accounting.\nCryptographic signature validation and chain eligibility are separate checks.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "FeePlanner",
+      "kind": "type",
+      "declaration": "FeePlanner struct {\n\twallet   *Encrypted\n\tdatabase *Database\n}",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": "FeePlanner borrows an independent encrypted wallet. Its previews verify that\nchange is a permanently owned derived branch-one address; no signing occurs.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewFeePlanner",
+      "kind": "function",
+      "declaration": "func NewFeePlanner(wallet *Encrypted) (*FeePlanner, error)",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*FeePlanner.IssueChange",
+      "kind": "function",
+      "declaration": "func (p *FeePlanner) IssueChange(ctx context.Context, operation string, account uint32, authorize bool) (AddressRecord, error)",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*FeePlanner.Preview",
+      "kind": "function",
+      "declaration": "func (p *FeePlanner) Preview(ctx context.Context, selection SelectionPlan, recipients []wire.Recipient, change AddressRecord, options FundingOptions) (FundingPreview, error)",
+      "source": "sdk/go/wallet/fees.go",
+      "source_sha256": "b60d69827a250ccd0365e849d260d9e7239ec48c12b0e71bff1793f8b6d8ddf9",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
       "name": "Kind",
       "kind": "type",
       "declaration": "Kind string",
@@ -9391,6 +10210,1419 @@
     },
     {
       "package": "sdk/go/wallet",
+      "name": "KeyManager",
+      "kind": "type",
+      "declaration": "KeyManager struct {\n\tsession  *Session\n\tdatabase *Database\n}",
+      "source": "sdk/go/wallet/key_manager.go",
+      "source_sha256": "6b0c3ba8f1fafaff0f66046827dfe3788fad651070fcd5204f78485448e3e694",
+      "documentation": "KeyManager borrows a session and its exact public database context. It owns no\nindependent private handles. Zero is invalid; Close belongs to those owners.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewKeyManager",
+      "kind": "function",
+      "declaration": "func NewKeyManager(session *Session, database *Database) (*KeyManager, error)",
+      "source": "sdk/go/wallet/key_manager.go",
+      "source_sha256": "6b0c3ba8f1fafaff0f66046827dfe3788fad651070fcd5204f78485448e3e694",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "DeriveOptions",
+      "kind": "type",
+      "declaration": "DeriveOptions struct{ Account, Branch uint32 }",
+      "source": "sdk/go/wallet/key_manager.go",
+      "source_sha256": "6b0c3ba8f1fafaff0f66046827dfe3788fad651070fcd5204f78485448e3e694",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*KeyManager.Derive",
+      "kind": "function",
+      "declaration": "func (k *KeyManager) Derive(ctx context.Context, operation string, options DeriveOptions) (KeyRecord, error)",
+      "source": "sdk/go/wallet/key_manager.go",
+      "source_sha256": "6b0c3ba8f1fafaff0f66046827dfe3788fad651070fcd5204f78485448e3e694",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*KeyManager.ImportChildSeed",
+      "kind": "function",
+      "declaration": "// ImportChildSeed is an explicitly authorized RAM-only import. Encrypted vaults\n// require Encrypted.ImportChildSeed so successful imports remain recoverable.\nfunc (k *KeyManager) ImportChildSeed(ctx context.Context, operation string, seed []byte, profile network.Parameters, authorize bool) (KeyRecord, error)",
+      "source": "sdk/go/wallet/key_manager.go",
+      "source_sha256": "6b0c3ba8f1fafaff0f66046827dfe3788fad651070fcd5204f78485448e3e694",
+      "documentation": "ImportChildSeed is an explicitly authorized RAM-only import. Encrypted vaults\nrequire Encrypted.ImportChildSeed so successful imports remain recoverable.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*KeyManager.Page",
+      "kind": "function",
+      "declaration": "func (k *KeyManager) Page(ctx context.Context, after int64, limit int) ([]KeyRecord, error)",
+      "source": "sdk/go/wallet/key_manager.go",
+      "source_sha256": "6b0c3ba8f1fafaff0f66046827dfe3788fad651070fcd5204f78485448e3e694",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ProviderPolicy",
+      "kind": "type",
+      "declaration": "ProviderPolicy struct {\n\tHeaderBatch, MaximumHeaderBatch, MaximumBlockTransactions int\n\tMaximumRPCBytes                                           int64\n}",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": "ProviderPolicy bounds each response and observation; it sets no lifetime limit.\nZero fields select 16 headers, 128 maximum headers and 100000 block transactions.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ProviderStatus",
+      "kind": "type",
+      "declaration": "ProviderStatus struct {\n\tNetwork                          network.Parameters\n\tHeight                           int64\n\tBlockHash                        id.BlockHash\n\tSynchronized, Pruned             bool\n\tAvailableFromHeight, CoreVersion int64\n}",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": "ProviderStatus is public node evidence. It never establishes wallet readiness.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ProviderStatus.FinanciallyReady",
+      "kind": "function",
+      "declaration": "func (s ProviderStatus) FinanciallyReady() bool",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ProviderStatus.CanScanFrom",
+      "kind": "function",
+      "declaration": "func (s ProviderStatus) CanScanFrom(height int64) bool",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "BlockCursor",
+      "kind": "type",
+      "declaration": "BlockCursor struct {\n\tNetwork   network.Parameters\n\tHeight    int64\n\tBlockHash id.BlockHash\n}",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "HeaderPage",
+      "kind": "type",
+      "declaration": "HeaderPage struct {\n\tHeaders               []rpc.BlockHeader\n\tCursor, ObservedTip   BlockCursor\n\tCompleteAtObservedTip bool\n}",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Availability",
+      "kind": "type",
+      "declaration": "Availability string",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Present",
+      "kind": "const",
+      "declaration": "Present Availability = \"PRESENT\"",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Unknown",
+      "kind": "const",
+      "declaration": "Unknown Availability = \"UNKNOWN\"",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Absent",
+      "kind": "const",
+      "declaration": "Absent Availability = \"ABSENT\"",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "TransactionEvidence",
+      "kind": "type",
+      "declaration": "TransactionEvidence struct {\n\tAvailability Availability\n\tTransaction  wire.Transaction\n\tReason       string\n}",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": "TransactionEvidence preserves unknown availability, including pruned Core data.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "PreviousOutputEvidence",
+      "kind": "type",
+      "declaration": "PreviousOutputEvidence struct {\n\tAvailability Availability\n\tOutput       wire.Output\n\tTransaction  wire.Transaction\n\tReason       string\n}",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "MempoolSnapshot",
+      "kind": "type",
+      "declaration": "MempoolSnapshot struct {\n\tNodeSequence   uint64\n\tTransactionIDs []id.TransactionID\n\tFingerprint    string\n\tTipHash        id.BlockHash\n}",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "BlockchainProvider",
+      "kind": "type",
+      "declaration": "BlockchainProvider interface {\n\tNetwork() network.Parameters\n\tStatus(context.Context) (ProviderStatus, error)\n\tHeader(context.Context, id.BlockHash) (rpc.BlockHeader, error)\n\tBlockHash(context.Context, int64) (id.BlockHash, error)\n\tBlock(context.Context, id.BlockHash) (BlockData, error)\n\tHeaderPage(context.Context, *BlockCursor, int) (HeaderPage, error)\n\tTransaction(context.Context, id.TransactionID, *id.BlockHash) (TransactionEvidence, error)\n\tPreviousOutput(context.Context, id.Outpoint, *id.BlockHash) (PreviousOutputEvidence, error)\n\tUnspent(context.Context, id.Outpoint) (blockchain.UTXOObservation, error)\n\tMempoolSnapshot(context.Context, int) (MempoolSnapshot, error)\n}",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": "BlockchainProvider is a read-only, explicitly configured trusted data boundary.\nAn implementation must verify network identity and preserve unavailable evidence.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "BlockData",
+      "kind": "type",
+      "declaration": "BlockData struct {\n\theader       rpc.BlockHeader\n\ttransactions []any\n}",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": "BlockData owns one bounded RPC block response. Individual transactions decode\nlazily; callers should release each block before traversing the next one.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "BlockData.Header",
+      "kind": "function",
+      "declaration": "func (b BlockData) Header() rpc.BlockHeader",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "BlockData.TransactionCount",
+      "kind": "function",
+      "declaration": "func (b BlockData) TransactionCount() int",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "BlockData.Transaction",
+      "kind": "function",
+      "declaration": "func (b BlockData) Transaction(index int) (wire.Transaction, error)",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CoreBlockchainProvider",
+      "kind": "type",
+      "declaration": "CoreBlockchainProvider struct {\n\tclient  *rpc.Client\n\ttyped   *rpc.TypedClient\n\tutxo    *blockchain.UTXOClient\n\tnetwork network.Parameters\n\tpolicy  ProviderPolicy\n}",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": "CoreBlockchainProvider borrows a root RPC client. It starts no workers and\nprovides no signing or broadcast channel. Its zero value is invalid.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewCoreBlockchainProvider",
+      "kind": "function",
+      "declaration": "func NewCoreBlockchainProvider(client *rpc.Client, profile network.Parameters, policy ProviderPolicy) (*CoreBlockchainProvider, error)",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoreBlockchainProvider.Network",
+      "kind": "function",
+      "declaration": "func (p *CoreBlockchainProvider) Network() network.Parameters",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoreBlockchainProvider.Status",
+      "kind": "function",
+      "declaration": "func (p *CoreBlockchainProvider) Status(ctx context.Context) (ProviderStatus, error)",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoreBlockchainProvider.BlockHash",
+      "kind": "function",
+      "declaration": "func (p *CoreBlockchainProvider) BlockHash(ctx context.Context, height int64) (id.BlockHash, error)",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoreBlockchainProvider.Header",
+      "kind": "function",
+      "declaration": "func (p *CoreBlockchainProvider) Header(ctx context.Context, hash id.BlockHash) (rpc.BlockHeader, error)",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoreBlockchainProvider.HeaderPage",
+      "kind": "function",
+      "declaration": "func (p *CoreBlockchainProvider) HeaderPage(ctx context.Context, cursor *BlockCursor, limit int) (HeaderPage, error)",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoreBlockchainProvider.Block",
+      "kind": "function",
+      "declaration": "func (p *CoreBlockchainProvider) Block(ctx context.Context, hash id.BlockHash) (BlockData, error)",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoreBlockchainProvider.Transaction",
+      "kind": "function",
+      "declaration": "func (p *CoreBlockchainProvider) Transaction(ctx context.Context, txid id.TransactionID, block *id.BlockHash) (TransactionEvidence, error)",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoreBlockchainProvider.PreviousOutput",
+      "kind": "function",
+      "declaration": "func (p *CoreBlockchainProvider) PreviousOutput(ctx context.Context, point id.Outpoint, block *id.BlockHash) (PreviousOutputEvidence, error)",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoreBlockchainProvider.Unspent",
+      "kind": "function",
+      "declaration": "func (p *CoreBlockchainProvider) Unspent(ctx context.Context, point id.Outpoint) (blockchain.UTXOObservation, error)",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoreBlockchainProvider.MempoolSnapshot",
+      "kind": "function",
+      "declaration": "func (p *CoreBlockchainProvider) MempoolSnapshot(ctx context.Context, maximum int) (MempoolSnapshot, error)",
+      "source": "sdk/go/wallet/provider.go",
+      "source_sha256": "54d8cc392dd9283d11c6dce3fc5a437c87204bdffd8703b9ada2c3d39ec1f37f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "FeeQuote",
+      "kind": "type",
+      "declaration": "FeeQuote struct {\n\tAvailable                                  bool\n\tRate                                       *amounts.FeeRate\n\tMinimumRelayRate                           amounts.FeeRate\n\tSerializedBytes, VerificationCost, FeeSize int64\n\tNetworkFee                                 *amounts.Amount\n\tSource                                     string\n}",
+      "source": "sdk/go/wallet/provider_fees.go",
+      "source_sha256": "00e55399fd399e01823f134691a85c90df22b640f73fb8d59f9ac562fda27b81",
+      "documentation": "FeeQuote preserves estimator unavailability. Source and minimum rates describe\npublic observations; the quote independently grants no spending authority.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "FeeQuoteRequest",
+      "kind": "type",
+      "declaration": "FeeQuoteRequest struct {\n\tSerializedBytes, VerificationCost int64\n\tLimits                            amounts.FeeLimits\n\tConfirmationTarget                uint32\n\tRate                              *amounts.FeeRate\n}",
+      "source": "sdk/go/wallet/provider_fees.go",
+      "source_sha256": "00e55399fd399e01823f134691a85c90df22b640f73fb8d59f9ac562fda27b81",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoreBlockchainProvider.FeeQuote",
+      "kind": "function",
+      "declaration": "// FeeQuote verifies a synchronized chain anchor around current Core relay,\n// mempool and estimation observations. Missing estimates stay unavailable; an\n// explicit rate below observed minimum policy is rejected rather than raised.\nfunc (p *CoreBlockchainProvider) FeeQuote(ctx context.Context, request FeeQuoteRequest) (FeeQuote, error)",
+      "source": "sdk/go/wallet/provider_fees.go",
+      "source_sha256": "00e55399fd399e01823f134691a85c90df22b640f73fb8d59f9ac562fda27b81",
+      "documentation": "FeeQuote verifies a synchronized chain anchor around current Core relay,\nmempool and estimation observations. Missing estimates stay unavailable; an\nexplicit rate below observed minimum policy is rejected rather than raised.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "PSBTApproval",
+      "kind": "type",
+      "declaration": "PSBTApproval struct {\n\tOperation, Claim      string\n\tUnsignedTransactionID id.TransactionID\n}",
+      "source": "sdk/go/wallet/psbt.go",
+      "source_sha256": "8da79576e1c6db80569c652e0885dde95bef8bf7943a25e5d5cbdc696c2214b6",
+      "documentation": "PSBTApproval is a durable explicit claim reference. Its fields are not by\nthemselves signing authority; every controller boundary verifies stored scope.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "PSBTController",
+      "kind": "type",
+      "declaration": "PSBTController struct {\n\tdatabase *Database\n\twallet   *Encrypted\n\tstore    *StateStore\n}",
+      "source": "sdk/go/wallet/psbt.go",
+      "source_sha256": "8da79576e1c6db80569c652e0885dde95bef8bf7943a25e5d5cbdc696c2214b6",
+      "documentation": "PSBTController borrows a database and optionally exact independent custody.\nA watch-only controller retains no encrypted wallet or native private handles.\nIt starts no workers and requires no blockchain provider for offline workflows.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewPSBTController",
+      "kind": "function",
+      "declaration": "func NewPSBTController(database *Database, wallet *Encrypted) (*PSBTController, error)",
+      "source": "sdk/go/wallet/psbt.go",
+      "source_sha256": "8da79576e1c6db80569c652e0885dde95bef8bf7943a25e5d5cbdc696c2214b6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "PSBTApproveOptions",
+      "kind": "type",
+      "declaration": "PSBTApproveOptions struct {\n\tChangeIndexes []int\n\tLimits        amounts.FeeLimits\n}",
+      "source": "sdk/go/wallet/psbt.go",
+      "source_sha256": "8da79576e1c6db80569c652e0885dde95bef8bf7943a25e5d5cbdc696c2214b6",
+      "documentation": "PSBTApproveOptions names every recipient and every change output. Limits must\nbe explicit. Repeated destinations are checked by position and never merged.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*PSBTController.Approve",
+      "kind": "function",
+      "declaration": "func (p *PSBTController) Approve(ctx context.Context, operation string, container psbt.Container, recipients []wire.Recipient, options PSBTApproveOptions, authorize bool) (PSBTApproval, error)",
+      "source": "sdk/go/wallet/psbt.go",
+      "source_sha256": "8da79576e1c6db80569c652e0885dde95bef8bf7943a25e5d5cbdc696c2214b6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*PSBTController.Export",
+      "kind": "function",
+      "declaration": "// Export makes external signing exposure durable before returning any bytes.\n// Exposed operations cannot be canceled as provably unsigned.\nfunc (p *PSBTController) Export(ctx context.Context, ticket PSBTApproval, authorize bool) (psbt.Container, error)",
+      "source": "sdk/go/wallet/psbt.go",
+      "source_sha256": "8da79576e1c6db80569c652e0885dde95bef8bf7943a25e5d5cbdc696c2214b6",
+      "documentation": "Export makes external signing exposure durable before returning any bytes.\nExposed operations cannot be canceled as provably unsigned.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*PSBTController.Result",
+      "kind": "function",
+      "declaration": "func (p *PSBTController) Result(ctx context.Context, ticket PSBTApproval) (psbt.Container, error)",
+      "source": "sdk/go/wallet/psbt.go",
+      "source_sha256": "8da79576e1c6db80569c652e0885dde95bef8bf7943a25e5d5cbdc696c2214b6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*PSBTController.CancelUnsigned",
+      "kind": "function",
+      "declaration": "func (p *PSBTController) CancelUnsigned(ctx context.Context, ticket PSBTApproval, authorize bool) error",
+      "source": "sdk/go/wallet/psbt.go",
+      "source_sha256": "8da79576e1c6db80569c652e0885dde95bef8bf7943a25e5d5cbdc696c2214b6",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*PSBTController.Sign",
+      "kind": "function",
+      "declaration": "// Sign performs a one-time private offline action under the durable approval.\n// No blockchain provider, broadcast or automatic spending authorization is used.\n// Partial results and completed bytes survive cancellation or custody revocation.\nfunc (p *PSBTController) Sign(ctx context.Context, ticket PSBTApproval, authorize, allowPartial bool) (psbt.Container, error)",
+      "source": "sdk/go/wallet/psbt_signing.go",
+      "source_sha256": "753749eab9cf6d607b83026cc92bcf70584f42467db341ae7adf15cd6d7c633f",
+      "documentation": "Sign performs a one-time private offline action under the durable approval.\nNo blockchain provider, broadcast or automatic spending authorization is used.\nPartial results and completed bytes survive cancellation or custody revocation.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*PSBTController.Accept",
+      "kind": "function",
+      "declaration": "// Accept verifies an externally signed PSBT against exact original approval and\n// retains original bytes. It borrows the native engine for public verification\n// only; a watch-only controller retains no private owner after the call.\nfunc (p *PSBTController) Accept(ctx context.Context, ticket PSBTApproval, result psbt.Container, library *native.Library, authorize bool) ([]byte, error)",
+      "source": "sdk/go/wallet/psbt_signing.go",
+      "source_sha256": "753749eab9cf6d607b83026cc92bcf70584f42467db341ae7adf15cd6d7c633f",
+      "documentation": "Accept verifies an externally signed PSBT against exact original approval and\nretains original bytes. It borrows the native engine for public verification\nonly; a watch-only controller retains no private owner after the call.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "RecoveryOptions",
+      "kind": "type",
+      "declaration": "RecoveryOptions struct {\n\tWallet     *Encrypted\n\tProvider   BlockchainProvider\n\tJournal    *transactions.Journal\n\tSyncPolicy SyncPolicy\n}",
+      "source": "sdk/go/wallet/recovery.go",
+      "source_sha256": "64af860c5cd5975dc38632fb3185812486ac493363106b831fa9a4fb1f9a2313",
+      "documentation": "RecoveryOptions borrows explicit custody/public evidence. Provider nil supports\nOfflineSigner and WatchOnly custody reconciliation, never financial readiness.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "RecoveryProgress",
+      "kind": "type",
+      "declaration": "RecoveryProgress struct {\n\tPhase     string\n\tProcessed int\n\tComplete  bool\n}",
+      "source": "sdk/go/wallet/recovery.go",
+      "source_sha256": "64af860c5cd5975dc38632fb3185812486ac493363106b831fa9a4fb1f9a2313",
+      "documentation": "RecoveryProgress separates local custody progress from full chain readiness.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Recovery",
+      "kind": "type",
+      "declaration": "Recovery struct {\n\tdatabase      *Database\n\twallet        *Encrypted\n\tprovider      BlockchainProvider\n\tjournal       *transactions.Journal\n\tmonitor       *Synchronizer\n\tstore         *StateStore\n\tgate, pending chan struct{}\n}",
+      "source": "sdk/go/wallet/recovery.go",
+      "source_sha256": "64af860c5cd5975dc38632fb3185812486ac493363106b831fa9a4fb1f9a2313",
+      "documentation": "Recovery performs bounded resumable verification and never signs or broadcasts.\nAll resources are borrowed; scheduling is explicit and no workers start.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewRecovery",
+      "kind": "function",
+      "declaration": "func NewRecovery(database *Database, options RecoveryOptions) (*Recovery, error)",
+      "source": "sdk/go/wallet/recovery.go",
+      "source_sha256": "64af860c5cd5975dc38632fb3185812486ac493363106b831fa9a4fb1f9a2313",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "IssuanceRange",
+      "kind": "type",
+      "declaration": "IssuanceRange struct {\n\tAccount           uint32\n\tReceiving, Change uint64\n}",
+      "source": "sdk/go/wallet/recovery.go",
+      "source_sha256": "64af860c5cd5975dc38632fb3185812486ac493363106b831fa9a4fb1f9a2313",
+      "documentation": "IssuanceRange contains trusted complete per-account highwaters, including the\nexhausted 2^32 sentinel. It is not inferred from a seed or an address gap scan.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Recovery.AttestIssuance",
+      "kind": "function",
+      "declaration": "// AttestIssuance records independently trusted complete evidence in bounded pages.\n// A hash identifies the caller's evidence; the SDK cannot authenticate an external\n// operator's assertion. Existing known highwaters can never be reduced.\nfunc (r *Recovery) AttestIssuance(ctx context.Context, ranges []IssuanceRange, evidenceSHA256 string, authorize bool) error",
+      "source": "sdk/go/wallet/recovery.go",
+      "source_sha256": "64af860c5cd5975dc38632fb3185812486ac493363106b831fa9a4fb1f9a2313",
+      "documentation": "AttestIssuance records independently trusted complete evidence in bounded pages.\nA hash identifies the caller's evidence; the SDK cannot authenticate an external\noperator's assertion. Existing known highwaters can never be reduced.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Recovery.AttestFinancialReconciliation",
+      "kind": "function",
+      "declaration": "// AttestFinancialReconciliation requires an independent assertion that no signed\n// operation evidence is missing. Authentication and matching balances do not\n// satisfy it; retained operations are subsequently verified independently.\nfunc (r *Recovery) AttestFinancialReconciliation(ctx context.Context, evidenceSHA256 string, noMissingOperationEvidence, authorize bool) error",
+      "source": "sdk/go/wallet/recovery.go",
+      "source_sha256": "64af860c5cd5975dc38632fb3185812486ac493363106b831fa9a4fb1f9a2313",
+      "documentation": "AttestFinancialReconciliation requires an independent assertion that no signed\noperation evidence is missing. Authentication and matching balances do not\nsatisfy it; retained operations are subsequently verified independently.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Recovery.AuthorizeOfflineCustody",
+      "kind": "function",
+      "declaration": "// AuthorizeOfflineCustody permits local issuance/offline signing only after\n// recovery has verified custody and issuance. It never establishes a spendable\n// balance, chain synchronization or broadcasting readiness.\nfunc (r *Recovery) AuthorizeOfflineCustody(ctx context.Context, evidenceSHA256 string, authorize bool) (RecoveryProgress, error)",
+      "source": "sdk/go/wallet/recovery.go",
+      "source_sha256": "64af860c5cd5975dc38632fb3185812486ac493363106b831fa9a4fb1f9a2313",
+      "documentation": "AuthorizeOfflineCustody permits local issuance/offline signing only after\nrecovery has verified custody and issuance. It never establishes a spendable\nbalance, chain synchronization or broadcasting readiness.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ExportSeedRecord",
+      "kind": "function",
+      "declaration": "// ExportSeedRecord explicitly publishes a plaintext portable .pqseed recovery\n// record. This intentional secret export makes one managed record buffer, cleared\n// after writing; Go does not guarantee erasure. Protect the private destination.\n// Exhausted 2^32 counters cannot fit the Core record and are never truncated.\nfunc ExportSeedRecord(ctx context.Context, wallet *Encrypted, destination string, account uint32, authorize bool) (string, error)",
+      "source": "sdk/go/wallet/recovery_portable.go",
+      "source_sha256": "49873d6603cfbc0853e3c1e1b02ffc222b106d155fa6402b897febbc4a15d320",
+      "documentation": "ExportSeedRecord explicitly publishes a plaintext portable .pqseed recovery\nrecord. This intentional secret export makes one managed record buffer, cleared\nafter writing; Go does not guarantee erasure. Protect the private destination.\nExhausted 2^32 counters cannot fit the Core record and are never truncated.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ExportPrivateRecord",
+      "kind": "function",
+      "declaration": "// ExportPrivateRecord explicitly publishes one imported plaintext .pqkey record.\n// It never exports the wallet root or invokes a blockchain service.\nfunc ExportPrivateRecord(ctx context.Context, wallet *Encrypted, key KeyRecord, destination string, authorize bool) (string, error)",
+      "source": "sdk/go/wallet/recovery_portable.go",
+      "source_sha256": "49873d6603cfbc0853e3c1e1b02ffc222b106d155fa6402b897febbc4a15d320",
+      "documentation": "ExportPrivateRecord explicitly publishes one imported plaintext .pqkey record.\nIt never exports the wallet root or invokes a blockchain service.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "RestorePortableOptions",
+      "kind": "type",
+      "declaration": "RestorePortableOptions struct {\n\tFormat    native.PortableFormat\n\tKind      Kind\n\tEncrypted EncryptedOptions\n}",
+      "source": "sdk/go/wallet/recovery_portable.go",
+      "source_sha256": "49873d6603cfbc0853e3c1e1b02ffc222b106d155fa6402b897febbc4a15d320",
+      "documentation": "RestorePortableOptions requires an explicit Core portable format. Empty Kind\nselects Private; OfflineSigner is also supported. No freshness is inferred.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "RestorePortable",
+      "kind": "function",
+      "declaration": "// RestorePortable authenticates the established record with the native engine,\n// then creates independent encrypted custody in a new directory. Seed counters\n// are retained as recovery targets, never as proof of current complete issuance.\n// It returns locked, under independent issuance and financial reconciliation holds.\nfunc RestorePortable(ctx context.Context, source, destination string, password []byte, profile network.Parameters, library *native.Library, options RestorePortableOptions, authorize bool) (string, error)",
+      "source": "sdk/go/wallet/recovery_portable.go",
+      "source_sha256": "49873d6603cfbc0853e3c1e1b02ffc222b106d155fa6402b897febbc4a15d320",
+      "documentation": "RestorePortable authenticates the established record with the native engine,\nthen creates independent encrypted custody in a new directory. Seed counters\nare retained as recovery targets, never as proof of current complete issuance.\nIt returns locked, under independent issuance and financial reconciliation holds.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Recovery.Step",
+      "kind": "function",
+      "declaration": "func (r *Recovery) Step(ctx context.Context) (RecoveryProgress, error)",
+      "source": "sdk/go/wallet/recovery_step.go",
+      "source_sha256": "cf4dbf50fbf947cba51756b9d380bb2ceb33f3ca55ce63a9fc97e1179e7e3aae",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SelectionPolicy",
+      "kind": "type",
+      "declaration": "SelectionPolicy struct {\n\tStrategy                                   string\n\tMaximumCandidates, MaximumInputs, PageSize int\n}",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": "SelectionPolicy bounds each search, not lifetime output history. Strategies are\nlargest_first (default) and oldest_first. Zero budgets select 4096/128/128.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SelectionPlan",
+      "kind": "type",
+      "declaration": "SelectionPlan struct {\n\twalletID, genesis              string\n\toutputs                        []StoredOutput\n\ttarget, fee, maximumFee, total amounts.Amount\n\tsize, base, height, revision   int64\n\trate                           amounts.FeeRate\n\thash                           id.BlockHash\n\tstrategy                       string\n}",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": "SelectionPlan is an immutable estimate. It grants no signing or broadcast\nauthority. Its private provenance is rechecked during explicit reservation.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SelectionPlan.Outputs",
+      "kind": "function",
+      "declaration": "func (p SelectionPlan) Outputs() []StoredOutput",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SelectionPlan.Target",
+      "kind": "function",
+      "declaration": "func (p SelectionPlan) Target() amounts.Amount",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SelectionPlan.Total",
+      "kind": "function",
+      "declaration": "func (p SelectionPlan) Total() amounts.Amount",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SelectionPlan.EstimatedFee",
+      "kind": "function",
+      "declaration": "func (p SelectionPlan) EstimatedFee() amounts.Amount",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SelectionPlan.EstimatedSignedSize",
+      "kind": "function",
+      "declaration": "func (p SelectionPlan) EstimatedSignedSize() int64",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SelectionPlan.Approval",
+      "kind": "function",
+      "declaration": "func (p SelectionPlan) Approval() map[string]any",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SelectionRequest",
+      "kind": "type",
+      "declaration": "SelectionRequest struct {\n\tTarget         amounts.Amount\n\tFeeRate        amounts.FeeRate\n\tBaseSize       int64\n\tMaximumFee     amounts.Amount\n\tExplicitInputs []id.Outpoint\n}",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": "SelectionRequest requires explicit exact fee policy. BaseSize is the planned\nunsigned overhead excluding input bytes, usually including a change output.\nExplicitInputs nil selects automatically; a nonnil empty list is invalid.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CoinSelector",
+      "kind": "type",
+      "declaration": "CoinSelector struct {\n\tdatabase     *Database\n\tprovider     BlockchainProvider\n\tstore        *StateStore\n\tsynchronizer *Synchronizer\n\tpolicy       SelectionPolicy\n}",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": "CoinSelector borrows a wallet database and public blockchain provider. Plans\nare read-only; Reserve requires an unlocked independent wallet and explicit\nauthorization. The selector starts no workers and has an invalid zero value.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewCoinSelector",
+      "kind": "function",
+      "declaration": "func NewCoinSelector(database *Database, provider BlockchainProvider, policy SelectionPolicy) (*CoinSelector, error)",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoinSelector.Plan",
+      "kind": "function",
+      "declaration": "func (s *CoinSelector) Plan(ctx context.Context, request SelectionRequest) (SelectionPlan, error)",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "InputReservation",
+      "kind": "type",
+      "declaration": "InputReservation struct {\n\tOperation, Claim string\n\tOperationVersion int64\n\tInputSequences   []int64\n\tState            string\n}",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": "InputReservation is a durable one-time claim; it does not authorize signing.\nClaim tokens are explicit access values and are never recovered from expiry.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoinSelector.Reserve",
+      "kind": "function",
+      "declaration": "func (s *CoinSelector) Reserve(ctx context.Context, operation string, plan SelectionPlan, wallet *Encrypted, intent map[string]any, authorize bool) (InputReservation, error)",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoinSelector.Reservation",
+      "kind": "function",
+      "declaration": "func (s *CoinSelector) Reservation(ctx context.Context, operation, claim string) (InputReservation, error)",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*CoinSelector.CancelUnsigned",
+      "kind": "function",
+      "declaration": "func (s *CoinSelector) CancelUnsigned(ctx context.Context, reservation InputReservation, authorize bool) error",
+      "source": "sdk/go/wallet/selection.go",
+      "source_sha256": "a6be4f5737be2fbdc4242360a393b8b76a1750e629a7df75695bea4a5a063272",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SessionOptions",
+      "kind": "type",
+      "declaration": "SessionOptions struct {\n\tLibrary              *native.Library\n\tMaster               *native.MasterSeed\n\tRequireLock          bool\n\tMaximumLoadedImports int\n}",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Session",
+      "kind": "type",
+      "declaration": "Session struct{ state *sessionState }",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": "Session owns opaque master/import handles after successful OpenSession. It\nborrows its Library and bound Database. Copies alias ownership; zero is closed.\nA private key being loaded never establishes transaction or broadcast readiness.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SessionReadiness",
+      "kind": "type",
+      "declaration": "SessionReadiness struct {\n\tClosed, PrivateKeyLoaded, CanDerive, CanSignTransaction, CanBroadcast, FinancialReady bool\n\tReason                                                                                string\n}",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OpenSession",
+      "kind": "function",
+      "declaration": "// OpenSession verifies exact public identity/root before taking ownership of the\n// supplied Master. On failure, ownership stays with the caller. No database or\n// network connection is created. Watch-only/RPC sessions accept no private master.\nfunc OpenSession(ctx context.Context, identity Identity, options SessionOptions) (*Session, error)",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": "OpenSession verifies exact public identity/root before taking ownership of the\nsupplied Master. On failure, ownership stays with the caller. No database or\nnetwork connection is created. Watch-only/RPC sessions accept no private master.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "CreateSession",
+      "kind": "function",
+      "declaration": "// CreateSession creates scoped opaque RAM custody. Persistent encrypted custody\n// uses CreateEncrypted. A newly created session has no financial readiness.\nfunc CreateSession(ctx context.Context, kind Kind, profile network.Parameters, options SessionOptions) (*Session, error)",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": "CreateSession creates scoped opaque RAM custody. Persistent encrypted custody\nuses CreateEncrypted. A newly created session has no financial readiness.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Session.Identity",
+      "kind": "function",
+      "declaration": "func (s *Session) Identity() Identity",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Session.RequireContext",
+      "kind": "function",
+      "declaration": "func (s *Session) RequireContext(identity Identity, profile network.Parameters) error",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Session.Readiness",
+      "kind": "function",
+      "declaration": "func (s *Session) Readiness(ctx context.Context) (SessionReadiness, error)",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Session.Close",
+      "kind": "function",
+      "declaration": "func (s *Session) Close() error",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Session.String",
+      "kind": "function",
+      "declaration": "func (s *Session) String() string",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Session.GoString",
+      "kind": "function",
+      "declaration": "func (s *Session) GoString() string",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Session.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (s *Session) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Database.OpenSession",
+      "kind": "function",
+      "declaration": "func (d *Database) OpenSession(ctx context.Context, expected Identity, profile network.Parameters, options SessionOptions) (*Session, error)",
+      "source": "sdk/go/wallet/session.go",
+      "source_sha256": "cf68521248174d68e7845385874ae69193e0ae3d83f835cddf8ef6f9d90b6d3d",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "StandardSigner",
+      "kind": "type",
+      "declaration": "StandardSigner struct {\n\twallet   *Encrypted\n\tdatabase *Database\n\tprovider BlockchainProvider\n\tstore    *StateStore\n\tsigning  *SigningStore\n\tselector *CoinSelector\n\tdust     amounts.FeeRate\n}",
+      "source": "sdk/go/wallet/signing.go",
+      "source_sha256": "8350a513b6844d8678800e0a475a05c1be04377726634aaa7ee3c1acd09d2510",
+      "documentation": "StandardSigner borrows independent encrypted custody and a public provider.\nApproval, signing and broadcast are distinct explicitly authorized operations.\nIts zero value is invalid; Close belongs to the wallet/provider owners.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewStandardSigner",
+      "kind": "function",
+      "declaration": "func NewStandardSigner(wallet *Encrypted, provider BlockchainProvider, dust amounts.FeeRate) (*StandardSigner, error)",
+      "source": "sdk/go/wallet/signing.go",
+      "source_sha256": "8350a513b6844d8678800e0a475a05c1be04377726634aaa7ee3c1acd09d2510",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StandardSigner.Approve",
+      "kind": "function",
+      "declaration": "// Approve retains immutable payment intent and obtains one durable reservation.\n// It proves owned change with opaque custody but performs no transaction signing.\nfunc (s *StandardSigner) Approve(ctx context.Context, operation string, preview FundingPreview, authorize bool) (InputReservation, error)",
+      "source": "sdk/go/wallet/signing.go",
+      "source_sha256": "8350a513b6844d8678800e0a475a05c1be04377726634aaa7ee3c1acd09d2510",
+      "documentation": "Approve retains immutable payment intent and obtains one durable reservation.\nIt proves owned change with opaque custody but performs no transaction signing.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SignedPayment",
+      "kind": "type",
+      "declaration": "SignedPayment struct {\n\toperation, state string\n\ttransaction      wire.Transaction\n\tfee              amounts.Amount\n}",
+      "source": "sdk/go/wallet/signing.go",
+      "source_sha256": "8350a513b6844d8678800e0a475a05c1be04377726634aaa7ee3c1acd09d2510",
+      "documentation": "SignedPayment retains exact original bytes. Even when Sign returns an error,\nnonempty Raw is completed financial evidence that must remain under a hold.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SignedPayment.Operation",
+      "kind": "function",
+      "declaration": "func (p SignedPayment) Operation() string",
+      "source": "sdk/go/wallet/signing.go",
+      "source_sha256": "8350a513b6844d8678800e0a475a05c1be04377726634aaa7ee3c1acd09d2510",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SignedPayment.State",
+      "kind": "function",
+      "declaration": "func (p SignedPayment) State() string",
+      "source": "sdk/go/wallet/signing.go",
+      "source_sha256": "8350a513b6844d8678800e0a475a05c1be04377726634aaa7ee3c1acd09d2510",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SignedPayment.TransactionID",
+      "kind": "function",
+      "declaration": "func (p SignedPayment) TransactionID() id.TransactionID",
+      "source": "sdk/go/wallet/signing.go",
+      "source_sha256": "8350a513b6844d8678800e0a475a05c1be04377726634aaa7ee3c1acd09d2510",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SignedPayment.WitnessID",
+      "kind": "function",
+      "declaration": "func (p SignedPayment) WitnessID() id.WitnessTransactionID",
+      "source": "sdk/go/wallet/signing.go",
+      "source_sha256": "8350a513b6844d8678800e0a475a05c1be04377726634aaa7ee3c1acd09d2510",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SignedPayment.EncodedFee",
+      "kind": "function",
+      "declaration": "func (p SignedPayment) EncodedFee() amounts.Amount",
+      "source": "sdk/go/wallet/signing.go",
+      "source_sha256": "8350a513b6844d8678800e0a475a05c1be04377726634aaa7ee3c1acd09d2510",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SignedPayment.Raw",
+      "kind": "function",
+      "declaration": "func (p SignedPayment) Raw() []byte",
+      "source": "sdk/go/wallet/signing.go",
+      "source_sha256": "8350a513b6844d8678800e0a475a05c1be04377726634aaa7ee3c1acd09d2510",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StandardSigner.Sign",
+      "kind": "function",
+      "declaration": "// Sign is a one-time explicitly authorized private operation. Any incomplete\n// return leaves the durable signing claim and reservations under a hold. Completed\n// native signatures are retained before another private input is dispatched.\nfunc (s *StandardSigner) Sign(ctx context.Context, operation, claim string, authorize bool) (SignedPayment, error)",
+      "source": "sdk/go/wallet/signing.go",
+      "source_sha256": "8350a513b6844d8678800e0a475a05c1be04377726634aaa7ee3c1acd09d2510",
+      "documentation": "Sign is a one-time explicitly authorized private operation. Any incomplete\nreturn leaves the durable signing claim and reservations under a hold. Completed\nnative signatures are retained before another private input is dispatched.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StandardSigner.Evidence",
+      "kind": "function",
+      "declaration": "// Evidence verifies the retained immutable construction and exact signed fees\n// without reopening private custody. It does not authorize a submission.\nfunc (s *StandardSigner) Evidence(ctx context.Context, operation, claim string) (SignedPayment, error)",
+      "source": "sdk/go/wallet/signing.go",
+      "source_sha256": "8350a513b6844d8678800e0a475a05c1be04377726634aaa7ee3c1acd09d2510",
+      "documentation": "Evidence verifies the retained immutable construction and exact signed fees\nwithout reopening private custody. It does not authorize a submission.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ApprovalEnvelope",
+      "kind": "function",
+      "declaration": "// ApprovalEnvelope binds public identity, original unsigned bytes and the exact\n// canonical request. It is immutable intent, not a signing authority.\nfunc ApprovalEnvelope(database *Database, raw []byte, request map[string]any) (map[string]any, error)",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": "ApprovalEnvelope binds public identity, original unsigned bytes and the exact\ncanonical request. It is immutable intent, not a signing authority.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ApprovedConstruction",
+      "kind": "type",
+      "declaration": "ApprovedConstruction struct {\n\toperation, claim, state string\n\tversion                 int64\n\traw, request            []byte\n}",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": "ApprovedConstruction is copied immutable durable intent. Accessors return\nindependent bytes/maps; it cannot grant or renew a financial operation claim.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ApprovedConstruction.Operation",
+      "kind": "function",
+      "declaration": "func (c ApprovedConstruction) Operation() string",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ApprovedConstruction.State",
+      "kind": "function",
+      "declaration": "func (c ApprovedConstruction) State() string",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ApprovedConstruction.OperationVersion",
+      "kind": "function",
+      "declaration": "func (c ApprovedConstruction) OperationVersion() int64",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ApprovedConstruction.Raw",
+      "kind": "function",
+      "declaration": "func (c ApprovedConstruction) Raw() []byte",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "ApprovedConstruction.Request",
+      "kind": "function",
+      "declaration": "func (c ApprovedConstruction) Request() (map[string]any, error)",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SigningStore",
+      "kind": "type",
+      "declaration": "SigningStore struct {\n\tdatabase *Database\n\tstore    *StateStore\n}",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": "SigningStore borrows the wallet database. Construction exposes retained public\napprovals only; mutation and one-time execution are confined to controllers.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewSigningStore",
+      "kind": "function",
+      "declaration": "func NewSigningStore(database *Database) (*SigningStore, error)",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*SigningStore.Construction",
+      "kind": "function",
+      "declaration": "func (s *SigningStore) Construction(ctx context.Context, operation, claim string) (ApprovedConstruction, error)",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SigningArtifact",
+      "kind": "type",
+      "declaration": "SigningArtifact struct {\n\tSequence     int64\n\tKind, SHA256 string\n\tpayload      []byte\n}",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": "SigningArtifact exposes copied permanent public PSBT evidence. It contains\nsignatures and public transaction data, never private custody or new authority.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SigningArtifact.Bytes",
+      "kind": "function",
+      "declaration": "func (a SigningArtifact) Bytes() []byte",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*SigningStore.ArtifactPage",
+      "kind": "function",
+      "declaration": "func (s *SigningStore) ArtifactPage(ctx context.Context, operation, claim string, after int64, limit int) ([]SigningArtifact, error)",
+      "source": "sdk/go/wallet/signing_store.go",
+      "source_sha256": "b9fbfe22f351a41f4d5404fd490d7d0a7098b1cb70bbf9944d26353980f425da",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputState",
+      "kind": "type",
+      "declaration": "OutputState string",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": "OutputState is an observation, never independent spending authority.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputUnconfirmed",
+      "kind": "const",
+      "declaration": "OutputUnconfirmed OutputState = \"UNCONFIRMED\"",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputConfirmed",
+      "kind": "const",
+      "declaration": "OutputConfirmed OutputState = \"CONFIRMED\"",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputSpent",
+      "kind": "const",
+      "declaration": "OutputSpent OutputState = \"SPENT\"",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputConflicted",
+      "kind": "const",
+      "declaration": "OutputConflicted OutputState = \"CONFLICTED\"",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputUnknown",
+      "kind": "const",
+      "declaration": "OutputUnknown OutputState = \"UNKNOWN\"",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputObservation",
+      "kind": "type",
+      "declaration": "OutputObservation struct {\n\tpoint    id.Outpoint\n\tamount   amounts.Amount\n\taddress  int64\n\tstate    OutputState\n\theight   *int64\n\tblock    *id.BlockHash\n\tcoinbase bool\n\tspending *id.TransactionID\n}",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": "OutputObservation is immutable. Optional height, block and spending identifiers\nare copied. A zero observation is invalid.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewOutputObservation",
+      "kind": "function",
+      "declaration": "func NewOutputObservation(point id.Outpoint, amount amounts.Amount, address int64, state OutputState, height *int64, block *id.BlockHash, coinbase bool, spending *id.TransactionID) (OutputObservation, error)",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputObservation.Outpoint",
+      "kind": "function",
+      "declaration": "func (v OutputObservation) Outpoint() id.Outpoint",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputObservation.Amount",
+      "kind": "function",
+      "declaration": "func (v OutputObservation) Amount() amounts.Amount",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputObservation.AddressSequence",
+      "kind": "function",
+      "declaration": "func (v OutputObservation) AddressSequence() int64",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputObservation.State",
+      "kind": "function",
+      "declaration": "func (v OutputObservation) State() OutputState",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputObservation.Height",
+      "kind": "function",
+      "declaration": "func (v OutputObservation) Height() *int64",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputObservation.BlockHash",
+      "kind": "function",
+      "declaration": "func (v OutputObservation) BlockHash() *id.BlockHash",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputObservation.Coinbase",
+      "kind": "function",
+      "declaration": "func (v OutputObservation) Coinbase() bool",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "OutputObservation.SpendingTransaction",
+      "kind": "function",
+      "declaration": "func (v OutputObservation) SpendingTransaction() *id.TransactionID",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "StoredOutput",
+      "kind": "type",
+      "declaration": "StoredOutput struct {\n\tSequence    int64\n\tObservation OutputObservation\n\tVersion     int64\n}",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "StateStore",
+      "kind": "type",
+      "declaration": "StateStore struct{ database *Database }",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": "StateStore borrows a Database. Its public mutation methods retain observations\nand immutable intent; none grants signing or submission authority.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewStateStore",
+      "kind": "function",
+      "declaration": "func NewStateStore(database *Database) (*StateStore, error)",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StateStore.ObserveOutput",
+      "kind": "function",
+      "declaration": "func (s *StateStore) ObserveOutput(ctx context.Context, value OutputObservation, expectedVersion *int64) (StoredOutput, error)",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StateStore.Output",
+      "kind": "function",
+      "declaration": "func (s *StateStore) Output(ctx context.Context, point id.Outpoint) (StoredOutput, bool, error)",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StateStore.OutputPage",
+      "kind": "function",
+      "declaration": "func (s *StateStore) OutputPage(ctx context.Context, after int64, limit int, state OutputState) ([]StoredOutput, error)",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "StoredOperation",
+      "kind": "type",
+      "declaration": "StoredOperation struct {\n\tSequence                                   int64\n\tOperation, Kind, Fingerprint, State, Claim string\n\tVersion                                    int64\n\tapproval                                   []byte\n}",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": "StoredOperation holds immutable intent with a defensively decoded approval.\nRecording it does not authorize a financial action.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "StoredOperation.Approval",
+      "kind": "function",
+      "declaration": "func (o StoredOperation) Approval() (map[string]any, error)",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StateStore.RecordOperation",
+      "kind": "function",
+      "declaration": "func (s *StateStore) RecordOperation(ctx context.Context, operation, kind string, approval map[string]any) (StoredOperation, error)",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StateStore.Operation",
+      "kind": "function",
+      "declaration": "func (s *StateStore) Operation(ctx context.Context, operation string) (StoredOperation, bool, error)",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StateStore.OperationPage",
+      "kind": "function",
+      "declaration": "func (s *StateStore) OperationPage(ctx context.Context, after int64, limit int) ([]StoredOperation, error)",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Checkpoint",
+      "kind": "type",
+      "declaration": "Checkpoint struct {\n\tCursor   map[string]any\n\tComplete bool\n\tRevision int64\n}",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": "Checkpoint is copied application progress. It provides no internal recovery or\nfinancial readiness evidence; reserved SDK checkpoint names cannot be written.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StateStore.SaveCheckpoint",
+      "kind": "function",
+      "declaration": "func (s *StateStore) SaveCheckpoint(ctx context.Context, name string, cursor map[string]any, expected *int64, complete bool) (int64, error)",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StateStore.Checkpoint",
+      "kind": "function",
+      "declaration": "func (s *StateStore) Checkpoint(ctx context.Context, name string) (Checkpoint, bool, error)",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "AuditRecord",
+      "kind": "type",
+      "declaration": "AuditRecord struct {\n\tSequence          int64\n\tOperationSequence *int64\n\tKind              string\n\tData              map[string]any\n}",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": "AuditRecord is permanent application-readable evidence, never an authority.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StateStore.AuditPage",
+      "kind": "function",
+      "declaration": "func (s *StateStore) AuditPage(ctx context.Context, after int64, limit int) ([]AuditRecord, error)",
+      "source": "sdk/go/wallet/state.go",
+      "source_sha256": "7b48ae895cc3249535dac3ea51d2ee20e8fac40d8c0766979942d904785b3284",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "TransactionObservation",
+      "kind": "type",
+      "declaration": "TransactionObservation struct {\n\tTransactionID id.TransactionID\n\tState         OutputState\n\tHeight        *int64\n\tBlockHash     *id.BlockHash\n\tFee           *amounts.Amount\n}",
+      "source": "sdk/go/wallet/state_history.go",
+      "source_sha256": "38970e26fbf61e4cdf8b63265578d2c0066383ce2e8ec90dd51943d8e08cba65",
+      "documentation": "TransactionObservation preserves orphaned or unavailable history. Fee nil means\nunavailable, not zero. Height and block must either both be supplied or absent.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "HistoryRecord",
+      "kind": "type",
+      "declaration": "HistoryRecord struct {\n\tSequence    int64\n\tObservation TransactionObservation\n\tVersion     int64\n}",
+      "source": "sdk/go/wallet/state_history.go",
+      "source_sha256": "38970e26fbf61e4cdf8b63265578d2c0066383ce2e8ec90dd51943d8e08cba65",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StateStore.ObserveTransaction",
+      "kind": "function",
+      "declaration": "func (s *StateStore) ObserveTransaction(ctx context.Context, v TransactionObservation, expected *int64) (HistoryRecord, error)",
+      "source": "sdk/go/wallet/state_history.go",
+      "source_sha256": "38970e26fbf61e4cdf8b63265578d2c0066383ce2e8ec90dd51943d8e08cba65",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StateStore.HistoryPage",
+      "kind": "function",
+      "declaration": "func (s *StateStore) HistoryPage(ctx context.Context, after int64, limit int) ([]HistoryRecord, error)",
+      "source": "sdk/go/wallet/state_history.go",
+      "source_sha256": "38970e26fbf61e4cdf8b63265578d2c0066383ce2e8ec90dd51943d8e08cba65",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SignedEvidence",
+      "kind": "type",
+      "declaration": "SignedEvidence struct {\n\ttxid   id.TransactionID\n\traw    []byte\n\tdigest string\n}",
+      "source": "sdk/go/wallet/state_history.go",
+      "source_sha256": "38970e26fbf61e4cdf8b63265578d2c0066383ce2e8ec90dd51943d8e08cba65",
+      "documentation": "SignedEvidence is immutable original transaction evidence. Raw returns a copy.\nReading evidence does not authorize a broadcast or replacement transaction.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SignedEvidence.TransactionID",
+      "kind": "function",
+      "declaration": "func (s SignedEvidence) TransactionID() id.TransactionID",
+      "source": "sdk/go/wallet/state_history.go",
+      "source_sha256": "38970e26fbf61e4cdf8b63265578d2c0066383ce2e8ec90dd51943d8e08cba65",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SignedEvidence.Raw",
+      "kind": "function",
+      "declaration": "func (s SignedEvidence) Raw() []byte",
+      "source": "sdk/go/wallet/state_history.go",
+      "source_sha256": "38970e26fbf61e4cdf8b63265578d2c0066383ce2e8ec90dd51943d8e08cba65",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SignedEvidence.SHA256",
+      "kind": "function",
+      "declaration": "func (s SignedEvidence) SHA256() string",
+      "source": "sdk/go/wallet/state_history.go",
+      "source_sha256": "38970e26fbf61e4cdf8b63265578d2c0066383ce2e8ec90dd51943d8e08cba65",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*StateStore.SignedEvidence",
+      "kind": "function",
+      "declaration": "func (s *StateStore) SignedEvidence(ctx context.Context, operation string) (SignedEvidence, bool, error)",
+      "source": "sdk/go/wallet/state_history.go",
+      "source_sha256": "38970e26fbf61e4cdf8b63265578d2c0066383ce2e8ec90dd51943d8e08cba65",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
       "name": "StorageOptions",
       "kind": "type",
       "declaration": "StorageOptions struct {\n\tCacheKiB, PageSize, MaximumPageSize, MutationBatch, MaximumTransactionBytes int\n\tMaximumDatabaseBytes                                                        int64          // Zero means no operator size quota.\n\tMinimumFreeBytes                                                            *int64         // Nil selects 64 MiB; explicit zero is supported.\n\tBusyTimeout                                                                 *time.Duration // Nil selects five seconds.\n\tMigrationTimeout, OperationTimeout                                          time.Duration  // Defaults 120 and 60 seconds.\n\tWarningUsedPercent, CriticalUsedPercent                                     int            // Defaults 80 and 95.\n}",
@@ -9460,6 +11692,114 @@
       "source": "sdk/go/wallet/storage_policy.go",
       "source_sha256": "60e0b7c3e1a451d0efa66e2bc8845961a528349869940917e557730f52a9190a",
       "documentation": "StorageStatus observes capacity without granting signing or readiness.\nUsedPercentKnown is false when no operator database-size quota is configured.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SubmissionStatus",
+      "kind": "type",
+      "declaration": "SubmissionStatus struct {\n\tOperation     string\n\tTransactionID id.TransactionID\n\tState         string\n\tConfirmations *int64\n\tObservedTip   id.BlockHash\n}",
+      "source": "sdk/go/wallet/submission.go",
+      "source_sha256": "b417837ad0fa65c0947ee422586fbb8e9d3f8706f347b71eb9603ce212189e36",
+      "documentation": "SubmissionStatus records public observations of the original exact transaction.\nUNKNOWN is retained under reconciliation; it is never proof of failed execution.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Submitter",
+      "kind": "type",
+      "declaration": "Submitter struct {\n\tdatabase     *Database\n\tprovider     *CoreBlockchainProvider\n\tjournal      *transactions.Journal\n\tstore        *StateStore\n\tclient       *transactions.Client\n\tsynchronizer *Synchronizer\n}",
+      "source": "sdk/go/wallet/submission.go",
+      "source_sha256": "b417837ad0fa65c0947ee422586fbb8e9d3f8706f347b71eb9603ce212189e36",
+      "documentation": "Submitter borrows only public data and durable evidence. It retains no private\nwallet, native library or secret handle. Broadcasting requires explicit consent\nand fresh independent wallet/Core eligibility. Reconcile never broadcasts.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewSubmitter",
+      "kind": "function",
+      "declaration": "func NewSubmitter(database *Database, provider *CoreBlockchainProvider, journal *transactions.Journal) (*Submitter, error)",
+      "source": "sdk/go/wallet/submission.go",
+      "source_sha256": "b417837ad0fa65c0947ee422586fbb8e9d3f8706f347b71eb9603ce212189e36",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Submitter.Broadcast",
+      "kind": "function",
+      "declaration": "// Broadcast dispatches the original retained bytes once. It never rebuilds a\n// payment or retries an uncertain financial request. Cancellation after possible\n// dispatch remains ambiguous; durable intent/claims/reservations remain intact.\nfunc (s *Submitter) Broadcast(ctx context.Context, operation, claim string, authorize bool) (SubmissionStatus, error)",
+      "source": "sdk/go/wallet/submission.go",
+      "source_sha256": "b417837ad0fa65c0947ee422586fbb8e9d3f8706f347b71eb9603ce212189e36",
+      "documentation": "Broadcast dispatches the original retained bytes once. It never rebuilds a\npayment or retries an uncertain financial request. Cancellation after possible\ndispatch remains ambiguous; durable intent/claims/reservations remain intact.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Submitter.Reconcile",
+      "kind": "function",
+      "declaration": "// Reconcile observes only the original transaction and positively verified\n// competing spenders. It never constructs, signs, broadcasts or replays anything.\n// Missing, pruned, removed or orphaned evidence leaves a durable global hold.\nfunc (s *Submitter) Reconcile(ctx context.Context, operation, claim string) (SubmissionStatus, error)",
+      "source": "sdk/go/wallet/submission_reconcile.go",
+      "source_sha256": "cad55e54a4db9c5bcadf20b4fa477cc4c7604afc2f53e5dbe32169dc9d0c24bb",
+      "documentation": "Reconcile observes only the original transaction and positively verified\ncompeting spenders. It never constructs, signs, broadcasts or replays anything.\nMissing, pruned, removed or orphaned evidence leaves a durable global hold.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SyncPolicy",
+      "kind": "type",
+      "declaration": "SyncPolicy struct {\n\tEventsPerStep, MaximumMempoolTransactions int\n\tDisableMempool                            bool\n}",
+      "source": "sdk/go/wallet/sync.go",
+      "source_sha256": "d33d03422115f72fb10bbdb38b1aa82d0593d50b25c2aa71f57f6ace9939e069",
+      "documentation": "SyncPolicy bounds each durable step. Zero selects 128 events and 10000 active\nmempool transactions. Disabling mempool observation prevents readiness.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "SyncProgress",
+      "kind": "type",
+      "declaration": "SyncProgress struct {\n\tState    string\n\tHeight   int64\n\tEvents   int\n\tComplete bool\n}",
+      "source": "sdk/go/wallet/sync.go",
+      "source_sha256": "d33d03422115f72fb10bbdb38b1aa82d0593d50b25c2aa71f57f6ace9939e069",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "BalanceSnapshot",
+      "kind": "type",
+      "declaration": "BalanceSnapshot struct {\n\tConfirmed, Unconfirmed, Immature, Unknown, Conflicted, Reserved amounts.Aggregate\n\tAvailable                                                       *amounts.Aggregate\n\tHeight                                                          int64\n\tBlockHash                                                       *id.BlockHash\n\tCompleteAtAnchor                                                bool\n}",
+      "source": "sdk/go/wallet/sync.go",
+      "source_sha256": "d33d03422115f72fb10bbdb38b1aa82d0593d50b25c2aa71f57f6ace9939e069",
+      "documentation": "BalanceSnapshot separates exact current-asset aggregates from individual\nprotocol amounts. Available is nil until independent readiness gates pass.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "Synchronizer",
+      "kind": "type",
+      "declaration": "Synchronizer struct {\n\tdatabase      *Database\n\tprovider      BlockchainProvider\n\tstore         *StateStore\n\tpolicy        SyncPolicy\n\tgate, pending chan struct{}\n}",
+      "source": "sdk/go/wallet/sync.go",
+      "source_sha256": "d33d03422115f72fb10bbdb38b1aa82d0593d50b25c2aa71f57f6ace9939e069",
+      "documentation": "Synchronizer borrows a public provider and database. Step performs bounded,\nresumable work; callers schedule it explicitly. No background workers start.\nCopies share admission state. Concurrent handles use durable revision fencing.\n"
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "NewSynchronizer",
+      "kind": "function",
+      "declaration": "func NewSynchronizer(database *Database, provider BlockchainProvider, policy SyncPolicy) (*Synchronizer, error)",
+      "source": "sdk/go/wallet/sync.go",
+      "source_sha256": "d33d03422115f72fb10bbdb38b1aa82d0593d50b25c2aa71f57f6ace9939e069",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Synchronizer.Balances",
+      "kind": "function",
+      "declaration": "func (s *Synchronizer) Balances(ctx context.Context) (BalanceSnapshot, error)",
+      "source": "sdk/go/wallet/sync.go",
+      "source_sha256": "d33d03422115f72fb10bbdb38b1aa82d0593d50b25c2aa71f57f6ace9939e069",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/wallet",
+      "name": "*Synchronizer.Step",
+      "kind": "function",
+      "declaration": "func (s *Synchronizer) Step(ctx context.Context) (SyncProgress, error)",
+      "source": "sdk/go/wallet/sync.go",
+      "source_sha256": "d33d03422115f72fb10bbdb38b1aa82d0593d50b25c2aa71f57f6ace9939e069",
+      "documentation": ""
     }
   ]
 }

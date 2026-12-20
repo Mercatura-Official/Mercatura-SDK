@@ -9,6 +9,7 @@ import (
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/financialdb"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/sqlite"
 	"sync"
+	"sync/atomic"
 )
 
 // Database owns one private SQLite connection with permanent immutable wallet
@@ -16,11 +17,50 @@ import (
 // Zero is closed. It stores encrypted custody and public state, never plaintext keys.
 type Database struct{ state *databaseState }
 type databaseState struct {
-	mu       sync.RWMutex
-	closed   bool
-	db       *sqlite.DB
-	identity Identity
-	policy   StoragePolicy
+	mu         sync.RWMutex
+	closed     bool
+	db         *sqlite.DB
+	identity   Identity
+	policy     StoragePolicy
+	lifeMu     sync.Mutex
+	closing    bool
+	leases     sync.WaitGroup
+	done       chan struct{}
+	closeError error
+}
+type databaseLeaseKey struct{}
+type databaseLease struct {
+	state  *databaseState
+	active atomic.Bool
+}
+
+// leaseContext keeps durable evidence writable until accepted financial work has
+// retained completed bytes. Close revokes new leases and waits for existing ones.
+func (d *Database) leaseContext(ctx context.Context) (context.Context, func(), error) {
+	if ctx == nil {
+		return nil, nil, walletError(sdk.INVALID_PARAMETER)
+	}
+	if d == nil || d.state == nil {
+		return nil, nil, walletError(sdk.WALLET_NOT_LOADED)
+	}
+	s := d.state
+	if lease, ok := ctx.Value(databaseLeaseKey{}).(*databaseLease); ok && lease.state == s {
+		if !lease.active.Load() {
+			return nil, nil, walletError(sdk.WALLET_NOT_LOADED)
+		}
+		return ctx, func() {}, nil
+	}
+	s.lifeMu.Lock()
+	if s.closing {
+		s.lifeMu.Unlock()
+		return nil, nil, walletError(sdk.WALLET_NOT_LOADED)
+	}
+	s.leases.Add(1)
+	s.lifeMu.Unlock()
+	lease := &databaseLease{state: s}
+	lease.active.Store(true)
+	var once sync.Once
+	return context.WithValue(ctx, databaseLeaseKey{}, lease), func() { once.Do(func() { lease.active.Store(false); s.leases.Done() }) }, nil
 }
 
 func walletError(code sdk.Code) error { return failure.New(code) }
@@ -81,7 +121,7 @@ func openDatabase(ctx context.Context, path, identity string, policy StoragePoli
 		db.Close()
 		return nil, walletError(sdk.INVALID_RECOVERY_RECORD)
 	}
-	return &Database{&databaseState{db: db, identity: id, policy: policy}}, nil
+	return &Database{&databaseState{db: db, identity: id, policy: policy, done: make(chan struct{})}}, nil
 }
 func (d *Database) atomic(ctx context.Context, write bool, body func(*sqlite.Tx) error) error {
 	if ctx == nil {
@@ -90,6 +130,11 @@ func (d *Database) atomic(ctx context.Context, write bool, body func(*sqlite.Tx)
 	if d == nil || d.state == nil {
 		return walletError(sdk.WALLET_NOT_LOADED)
 	}
+	ctx, release, e := d.leaseContext(ctx)
+	if e != nil {
+		return e
+	}
+	defer release()
 	s := d.state
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -103,7 +148,6 @@ func (d *Database) atomic(ctx context.Context, write bool, body func(*sqlite.Tx)
 			return storeError(e)
 		}
 	}
-	var e error
 	if write {
 		_, e = s.db.Transaction(opCtx, body)
 	} else {
@@ -139,22 +183,31 @@ func (d *Database) Closed() bool {
 	if d == nil || d.state == nil {
 		return true
 	}
-	d.state.mu.RLock()
-	defer d.state.mu.RUnlock()
-	return d.state.closed
+	d.state.lifeMu.Lock()
+	defer d.state.lifeMu.Unlock()
+	return d.state.closing
 }
 func (d *Database) Close() error {
 	if d == nil || d.state == nil {
 		return nil
 	}
 	s := d.state
+	s.lifeMu.Lock()
+	if s.closing {
+		done := s.done
+		s.lifeMu.Unlock()
+		<-done
+		return s.closeError
+	}
+	s.closing = true
+	s.lifeMu.Unlock()
+	s.leases.Wait()
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if s.closed {
-		return nil
-	}
 	s.closed = true
-	return s.db.Close()
+	s.closeError = s.db.Close()
+	close(s.done)
+	return s.closeError
 }
 func (d *Database) Policy() StoragePolicy {
 	if d == nil || d.state == nil {

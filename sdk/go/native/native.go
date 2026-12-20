@@ -10,6 +10,7 @@ import (
 	"encoding/hex"
 	m "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go"
 	sdk "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/custodyguard"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/failure"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/network"
 	"io"
@@ -544,6 +545,13 @@ func (l *Library) perform(parent context.Context, capability Capability, call in
 		return nativeResult{}, nil, failure.New(sdk.CLIENT_CLOSED)
 	default:
 	}
+	guard := custodyguard.FromContext(ctx)
+	releaseAuthority, permitted := guard.Enter()
+	if !permitted {
+		typed, _ := sdk.New(sdk.WALLET_LOCKED, sdk.Options{Outcome: m.NotSubmitted})
+		return nativeResult{}, nil, typed
+	}
+	defer releaseAuthority()
 	result, e := s.backend.execute(call)
 	created := make([]*handle, 0, len(call.creates))
 	for i, k := range call.creates {
@@ -568,6 +576,9 @@ func (l *Library) perform(parent context.Context, capability Capability, call in
 		s.mu.Unlock()
 		if ctx.Err() != nil {
 			e = contextFailure(ctx, m.Completed)
+		} else if guard.Revoked() {
+			typed, _ := sdk.New(sdk.WALLET_LOCKED, sdk.Options{Outcome: m.Completed})
+			e = typed
 		} else if closing {
 			typed, _ := sdk.New(sdk.CLIENT_CLOSED, sdk.Options{Outcome: m.Completed})
 			e = typed
@@ -580,4 +591,16 @@ func (l *Library) perform(parent context.Context, capability Capability, call in
 		created = nil
 	}
 	return result, created, e
+}
+
+// OwnsMasterSeed checks opaque resource ownership without exposing a pointer or
+// transferring authority. It is a current observation; subsequent Close can revoke it.
+func (l *Library) OwnsMasterSeed(seed *MasterSeed) bool {
+	if l == nil || l.state == nil || seed == nil || seed.seedState == nil {
+		return false
+	}
+	h := seed.seedState
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	return h.id != 0 && h.owner == l.state && !l.Closed()
 }

@@ -143,6 +143,15 @@ func (c *Client) State() ConnectionState {
 	}
 	return ConnectionState(c.root.state.Load())
 }
+
+// ResponseLimit reports the immutable configured per-response byte ceiling.
+// A zero client reports zero and remains unusable.
+func (c *Client) ResponseLimit() int64 {
+	if c == nil || c.root == nil {
+		return 0
+	}
+	return c.root.config.Codec.ResponseLimit
+}
 func (c *Client) FinanciallyReady() bool { return false }
 func (c *Client) Synchronized() bool {
 	if c.State() != Ready {

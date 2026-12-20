@@ -85,6 +85,50 @@
         ".qualification/sdk10/storage/race-final-attempt1.jsonl"
       ],
       "limits": "Corrected before storage acceptance; current source/race/cgocheck/sanitizer and isolated-consumer gates pass. No production/mainnet or accepted reference/Core/native modifications."
+    },
+    {
+      "id": "SDK10-DISCOVERY-001",
+      "severity": "HIGH",
+      "state": "RESOLVED",
+      "finding": "Unaccepted Go discovery could mark an unavailable captured mempool transaction processed and reopen financial readiness without knowing whether it contained a wallet spend. Owned negative fixture reproduced readiness with missing transaction evidence.",
+      "correction": "Retain pending snapshot item; unavailable transaction data fails closed with RECOVERY_HISTORY_UNAVAILABLE and a durable reconciliation hold. Newly mined captured transactions require active-chain reconciliation rather than an implicit skip.",
+      "evidence": [
+        ".qualification/sdk10/wallet/mempool-incomplete-negative-attempt1.jsonl",
+        ".qualification/sdk10/wallet/mempool-incomplete-corrected-attempt1.jsonl",
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limits": "Only unaccepted Go synthetic discovery paths affected; no production access or live financial dispatch. Full SDK10.9 qualification and mined/dropped snapshot recovery remain mandatory."
+    },
+    {
+      "id": "SDK10-READINESS-002",
+      "severity": "MEDIUM",
+      "state": "RESOLVED",
+      "finding": "Unaccepted Go Session.Readiness advertised CanDerive after unlocking recovery-held custody. The real derivation/signing controllers already enforced recovery and rejected this authority.",
+      "correction": "Readiness checks live native seed ownership, current local custody epoch/generation and the independent issuance recovery gate; cancellation does not return positive derivation readiness.",
+      "evidence": [
+        ".qualification/sdk10/wallet/readiness-recovery-negative-attempt2.jsonl",
+        ".qualification/sdk10/wallet/readiness-recovery-corrected-attempt1.jsonl",
+        ".qualification/sdk10/wallet/accumulated-race-attempt1.jsonl",
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limits": "Readiness reporting only; no observed signing/derivation authorization bypass, no production activity, full SDK10.9 acceptance pending."
+    },
+    {
+      "id": "SDK10-SIGNING-001",
+      "severity": "MEDIUM",
+      "state": "RESOLVED",
+      "summary": "Unaccepted independent StandardSigner could report a NotSubmitted custody error when a prior input signature had already completed and been durably retained. Partial evidence and reservation holds remained, but structured execution outcome was inaccurate.",
+      "correction": "Track completed native signing across inputs and wrap all subsequent failures with Completed; retain original partial PSBT and one-time claim. No replay, erasure or authorization relaxation.",
+      "evidence": [
+        ".qualification/sdk10/wallet/partial-outcome-negative-attempt1.jsonl",
+        ".qualification/sdk10/wallet/partial-outcome-source-attempt1.jsonl",
+        ".qualification/sdk10/wallet/partial-outcome-race-attempt1.jsonl",
+        ".qualification/sdk10/wallet/partial-outcome-cgocheck2-attempt1.jsonl",
+        ".qualification/sdk10/wallet/partial-outcome-asan-ubsan-lsan-attempt1.jsonl",
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "negative_fixture": "Separate copied current module with only the reviewed completed-outcome branch removed; actual first native signature verified/retained, durable generation fence prevents second input; current-source regression passes.",
+      "affected_acceptance": "Corrected before SDK10.9 acceptance; accepted Python/TypeScript/Core/native artifacts unchanged."
     }
   ],
   "inherited_matters": [

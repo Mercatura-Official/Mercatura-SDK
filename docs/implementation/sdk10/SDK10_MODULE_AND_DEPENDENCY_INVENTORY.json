@@ -12,11 +12,14 @@
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/blockchain",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/crypto",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/independent-wallet",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/exchange",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/identifiers",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/canonical",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/custodyguard",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/failure",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/financialdb",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/journalaccess",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/jsonvalue",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/reference",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/rpcauthority",
@@ -93,5 +96,14 @@
     "No system compiler/library replacement or external Go module adopted"
   ],
   "native_crypto_rpc_independence": "CGO_ENABLED=0 RPC works; native.Open fails DEPENDENCY_UNAVAILABLE. No external Go modules, Python or Node application runtime dependency.",
-  "storage_rpc_independence": "CGO_ENABLED=0 retains ordinary RPC/public formats; native SQLite-dependent opens return DEPENDENCY_UNAVAILABLE. No Python/Node application subprocess or runtime dependency."
+  "storage_rpc_independence": "CGO_ENABLED=0 retains ordinary RPC/public formats; native SQLite-dependent opens return DEPENDENCY_UNAVAILABLE. No Python/Node application subprocess or runtime dependency.",
+  "sdk10_9": {
+    "new_external_go_modules": [],
+    "native_engine": "unchanged qualified libmercatura ABI65536/capabilities1023,48exports,11artifacts",
+    "sqlite": "existing approved SQLite3.37.2-2ubuntu0.10; in-process cgo snapshot, no child application process",
+    "application_python_node_javascript_dependencies": [],
+    "qualification": "SDK10_9_QUALIFICATION.json",
+    "private_resource_owners": "Encrypted owns Database; Session owns adopted native master/imports; Library and controllers explicitly borrowed/closed; timers bounded and drained",
+    "api_inventory_rule": "Exported symbols on exported receiver types only; methods of inaccessible private receivers excluded; sealed internal-permit methods classified separately"
+  }
 }

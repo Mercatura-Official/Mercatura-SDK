@@ -2327,7 +2327,7 @@
       "go_package_plan": "exchange",
       "go_interface": "Identifier validation composed by exchange constructors and typed store boundaries",
       "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "go_status": "QUALIFIED_SDK10.8",
       "tests": [
         "SDK10_8_QUALIFICATION.json"
       ],
@@ -2354,7 +2354,7 @@
       "go_package_plan": "exchange",
       "go_interface": "exchange.Canonical",
       "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "go_status": "QUALIFIED_SDK10.8",
       "tests": [
         "SDK10_8_QUALIFICATION.json"
       ],
@@ -2381,7 +2381,7 @@
       "go_package_plan": "exchange",
       "go_interface": "exchange.NetworkScope",
       "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "go_status": "QUALIFIED_SDK10.8",
       "tests": [
         "SDK10_8_QUALIFICATION.json"
       ],
@@ -2408,7 +2408,7 @@
       "go_package_plan": "exchange",
       "go_interface": "exchange.Identity / NewIdentity",
       "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "go_status": "QUALIFIED_SDK10.8",
       "tests": [
         "SDK10_8_QUALIFICATION.json"
       ],
@@ -2460,7 +2460,7 @@
       "go_package_plan": "exchange",
       "go_interface": "exchange.Operation from typed Store.RecordOperation / Operation",
       "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "go_status": "QUALIFIED_SDK10.8",
       "tests": [
         "SDK10_8_QUALIFICATION.json"
       ],
@@ -2487,7 +2487,7 @@
       "go_package_plan": "exchange",
       "go_interface": "exchange.OperationClaim / NewOperationClaim",
       "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "go_status": "QUALIFIED_SDK10.8",
       "tests": [
         "SDK10_8_QUALIFICATION.json"
       ],
@@ -2889,7 +2889,7 @@
       "go_package_plan": "exchange",
       "go_interface": "exchange.StoragePolicy / StorageOptions",
       "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "go_status": "QUALIFIED_SDK10.8",
       "tests": [
         "SDK10_8_QUALIFICATION.json"
       ],
@@ -6266,10 +6266,12 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "go_package_plan": "transactions",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "crypto.NewStandardAuthorization / StandardAuthorization.Digest",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -6482,10 +6484,12 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "go_package_plan": "transactions",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "transactions.TransactionResources / NewTransactionResources (immutable wire resources)",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -6509,10 +6513,12 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "go_package_plan": "transactions",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "transactions.PreparedStandard",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -6536,10 +6542,12 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "go_package_plan": "transactions",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "transactions.ConstructStandard",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -7195,10 +7203,12 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "go_package_plan": "transactions",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "psbt.Container / New / Parse / ParseBytes / PrepareStandard / FinalizeStandard",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -7222,10 +7232,12 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "go_package_plan": "transactions",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "psbt.Container.VerifySuppliedStandard",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -7485,11 +7497,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.AddressRecord",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.addresses.AddressManager",
@@ -7513,11 +7530,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.AddressManager / NewAddressManager",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.backup.BackupPolicy",
@@ -7541,11 +7563,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.BackupPolicy",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.backup.BackupReceipt",
@@ -7569,11 +7596,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.BackupReceipt",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.backup.storage_errors",
@@ -7597,11 +7629,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "Structured SQLite/native error translation composed by wallet.CreateBackup / RestoreBackup",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.backup.create_backup",
@@ -7625,11 +7662,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.CreateBackup / CreateWatchOnlyBackup",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.backup.restore_backup",
@@ -7653,11 +7695,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.RestoreBackup",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.backup.backup_freshness",
@@ -7681,11 +7728,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.BackupFreshness",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.balance_ledger.totals",
@@ -7709,11 +7761,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.Synchronizer.Balances; private bounded exact ledger helpers",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.balance_ledger.contributions",
@@ -7737,11 +7794,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.StateStore.ObserveOutput / Synchronizer.Step; exact ledger contributions",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.balance_ledger.refresh_output_bucket",
@@ -7765,11 +7827,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.StateStore.ObserveOutput / Synchronizer.Step; atomic indexed ledger deltas",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.checkpoint_integrity.digest",
@@ -7793,11 +7860,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.StateStore.Checkpoint / Synchronizer.Step; private frozen cursor digest",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.checkpoint_integrity.record",
@@ -7821,11 +7893,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.StateStore.SaveCheckpoint / Synchronizer.Step; private cursor integrity records",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.checkpoint_integrity.verify",
@@ -7849,11 +7926,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.StateStore.Checkpoint / Synchronizer.Step; private cursor verification",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.encryption.custody_context",
@@ -7877,11 +7959,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.CustodyContext",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.encryption.EncryptedWallet",
@@ -7905,11 +7992,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.Encrypted / CreateEncrypted / OpenEncrypted",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.fees.dust_threshold",
@@ -7933,11 +8025,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.DustThreshold",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.fees.FundingPreview",
@@ -7961,11 +8058,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.FundingPreview",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.fees.fund_standard",
@@ -7989,11 +8091,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.FundStandard",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.fees.verify_signed_fees",
@@ -8017,11 +8124,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.VerifySignedFees",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.fees.WalletFeePlanner",
@@ -8045,11 +8157,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.FeePlanner / NewFeePlanner",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.group_addresses.GroupAddress",
@@ -9057,7 +9174,7 @@
       "go_package_plan": "wallet",
       "go_interface": "wallet.Kind",
       "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "go_status": "QUALIFIED_SDK10.8",
       "tests": [
         "SDK10_8_QUALIFICATION.json"
       ],
@@ -9087,7 +9204,7 @@
       "go_package_plan": "wallet",
       "go_interface": "wallet.Identity / NewIdentity / DecodeIdentity",
       "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "go_status": "QUALIFIED_SDK10.8",
       "tests": [
         "SDK10_8_QUALIFICATION.json"
       ],
@@ -9115,11 +9232,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.SessionReadiness",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.independent.WalletSession",
@@ -9143,11 +9265,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.Session / CreateSession / OpenSession",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.independent_store.WalletDatabase",
@@ -9171,13 +9298,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": "wallet.Database / CreateDatabase / OpenDatabase",
-      "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
-      "go_status": "PARTIAL_FOUNDATION_SDK10.8",
+      "go_interface": "wallet.Database / CreateDatabase / OpenDatabase / Database.OpenSession",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
       "tests": [
-        "SDK10_8_QUALIFICATION.json"
+        "SDK10_9_QUALIFICATION.json"
       ],
-      "limitations": []
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.keys.coordinate",
@@ -9201,11 +9331,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "Checked uint32 derivation fields and branch validation at KeyManager/AddressManager boundaries",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.keys.operation_id",
@@ -9229,11 +9364,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "Permanent operation identifier validation at wallet controller/store boundaries",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.keys.PublicKeyRecord",
@@ -9257,11 +9397,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.KeyRecord; scoped Standard PQ scheme, copied public data",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.keys.KeyManager",
@@ -9285,11 +9430,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.KeyManager / NewKeyManager",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.ProviderPolicy",
@@ -9313,11 +9463,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.ProviderPolicy",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.ProviderStatus",
@@ -9341,11 +9496,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.ProviderStatus",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.BlockCursor",
@@ -9369,11 +9529,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.BlockCursor",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.HeaderPage",
@@ -9397,11 +9562,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.HeaderPage",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.Availability",
@@ -9425,11 +9595,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.Availability",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.TransactionEvidence",
@@ -9453,11 +9628,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.TransactionEvidence",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.PreviousOutputEvidence",
@@ -9481,11 +9661,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.PreviousOutputEvidence",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.MempoolSnapshot",
@@ -9509,11 +9694,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.MempoolSnapshot",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.BlockchainProvider",
@@ -9537,11 +9727,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.BlockchainProvider",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.BlockData",
@@ -9565,11 +9760,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.BlockData",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.CoreBlockchainProvider",
@@ -9593,11 +9793,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.CoreBlockchainProvider",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.psbt.PSBTApproval",
@@ -9621,11 +9826,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.PSBTApproval",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.psbt.prepare_psbt",
@@ -9649,11 +9859,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "psbt.PrepareStandard",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.psbt.WalletPSBT",
@@ -9677,11 +9892,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.PSBTController / NewPSBTController",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.recovery.export_seed_record",
@@ -9705,11 +9925,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.ExportSeedRecord",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.recovery.export_private_record",
@@ -9733,11 +9958,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.ExportPrivateRecord",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.recovery.restore_portable",
@@ -9761,11 +9991,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.RestorePortable",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.recovery.RecoveryProgress",
@@ -9789,11 +10024,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.RecoveryProgress",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.recovery.WalletRecovery",
@@ -9817,11 +10057,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.Recovery / NewRecovery",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.recovery_state.recovery_state",
@@ -9845,11 +10090,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.Recovery / StateStore.Checkpoint; private checked recovery state",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.recovery_state.recovery_held",
@@ -9873,11 +10123,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.Session.Readiness / Synchronizer.Balances / Recovery.Step; independent fail-closed gates",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.recovery_state.require_issuance",
@@ -9901,11 +10156,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.AddressManager / KeyManager / PSBTController / Recovery; private issuance guard",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.recovery_state.initialize_recovery",
@@ -9929,11 +10189,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.RestoreBackup / RestorePortable; private held restoration initialization",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.selection.SelectionPolicy",
@@ -9957,11 +10222,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.SelectionPolicy",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.selection.SelectionPlan",
@@ -9985,11 +10255,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.SelectionPlan",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.selection.InputReservation",
@@ -10013,11 +10288,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.InputReservation",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.selection.WalletCoinSelector",
@@ -10041,11 +10321,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.CoinSelector / NewCoinSelector",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.signing.SignedPayment",
@@ -10069,11 +10354,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.SignedPayment",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.signing.owned_standard_key",
@@ -10097,11 +10387,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.StandardSigner / PSBTController; private scoped native key ownership validation",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.signing.StandardWalletSigner",
@@ -10125,11 +10420,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.StandardSigner / NewStandardSigner",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.signing_store.approval_envelope",
@@ -10153,11 +10453,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.ApprovalEnvelope",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.signing_store.ApprovedConstruction",
@@ -10181,11 +10486,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.ApprovedConstruction",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.signing_store.WalletSigningStore",
@@ -10209,11 +10519,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.SigningStore / NewSigningStore; private mutation composed by StandardSigner",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.storage.identifier",
@@ -10237,11 +10552,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "Checked wallet.StateStore permanent identifier boundaries",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.storage.OutputObservation",
@@ -10265,11 +10585,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.OutputObservation / NewOutputObservation",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.storage.StoredOutput",
@@ -10293,11 +10618,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.StoredOutput",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.storage.StoredOperation",
@@ -10321,11 +10651,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.StoredOperation",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.storage.WalletStateStore",
@@ -10349,11 +10684,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.StateStore / NewStateStore",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.storage_policy.WalletStoragePolicy",
@@ -10379,7 +10719,7 @@
       "go_package_plan": "wallet",
       "go_interface": "wallet.StoragePolicy / StorageOptions",
       "observable_behavior": "Concrete existing-engine schema/identity/custody-coordinate/address/local-operation foundation; exact JSON and all36 historical migrations independently qualified. Full native sessions/financial controllers/events are subsequent mandatory gates.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "go_status": "QUALIFIED_SDK10.8",
       "tests": [
         "SDK10_8_QUALIFICATION.json"
       ],
@@ -10407,11 +10747,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.SubmissionStatus",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.submission.WalletSubmitter",
@@ -10435,11 +10780,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.Submitter / NewSubmitter",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.sync.SyncPolicy",
@@ -10463,11 +10813,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.SyncPolicy",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.sync.SyncProgress",
@@ -10491,11 +10846,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.SyncProgress",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.sync.BalanceSnapshot",
@@ -10519,11 +10879,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.BalanceSnapshot",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.sync.WalletSynchronizer",
@@ -10547,11 +10912,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.Synchronizer / NewSynchronizer",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     },
     {
       "python": "mercatura.wallet.sync_recovery.reorg_step",
@@ -10575,11 +10945,16 @@
         "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
       ],
       "go_package_plan": "wallet",
-      "go_interface": null,
-      "observable_behavior": "Qualified Linux Node22.24.0/24.24.0 only; no unrestricted production or direct concurrent/live database interchange claim",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
-      "limitations": []
+      "go_interface": "wallet.Synchronizer.Step; bounded durable reorganization phases",
+      "observable_behavior": "Concrete independent Standard PQ custody/discovery/signing/PSBT/submission/recovery; native established engine, durable original evidence and separate readiness. See per-class/method mapping and owned qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "tests": [
+        "SDK10_9_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "No direct simultaneous live cross-language SQLite access; portable authenticated formats qualified",
+        "MercaWeave-specific group orchestration remains SDK10.10"
+      ]
     }
   ],
   "method_classes": [
@@ -12403,14 +12778,14 @@
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
           "go_equivalent": "Typed Store.RecordOperation / Operation construct copied immutable observations",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
         }
       ],
       "go_interface": "exchange.Operation from typed Store.RecordOperation / Operation",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+      "go_status": "QUALIFIED_SDK10.8",
       "evidence": [
         "SDK10_8_QUALIFICATION.json"
       ]
@@ -13397,7 +13772,7 @@
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
           "go_equivalent": "StorageStatus",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -13409,7 +13784,7 @@
           ],
           "disposition": "Equivalent named operation",
           "go_equivalent": "Page",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -13431,7 +13806,7 @@
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
           "go_equivalent": "BindInstance",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -13443,7 +13818,7 @@
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
           "go_equivalent": "BindNode",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -13455,7 +13830,7 @@
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
           "go_equivalent": "RecordOperation",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -13467,7 +13842,7 @@
           ],
           "disposition": "Equivalent named operation",
           "go_equivalent": "Operation",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -13479,7 +13854,7 @@
           ],
           "disposition": "Equivalent named operation",
           "go_equivalent": "Claim",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -13491,7 +13866,7 @@
           ],
           "disposition": "Equivalent named operation",
           "go_equivalent": "Suspend",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -13503,7 +13878,7 @@
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
           "go_equivalent": "CompleteLocal",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -13515,7 +13890,7 @@
           ],
           "disposition": "Equivalent named operation",
           "go_equivalent": "History",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -13527,7 +13902,7 @@
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
           "go_equivalent": "BindWallet",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -13539,7 +13914,7 @@
           ],
           "disposition": "Equivalent named operation",
           "go_equivalent": "Wallets",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -13551,7 +13926,7 @@
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
           "go_equivalent": "RecordBackup",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -14393,7 +14768,7 @@
           ],
           "disposition": "Equivalent named operation",
           "go_equivalent": "Close",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_status": "QUALIFIED_SDK10.8",
           "evidence": [
             "SDK10_8_QUALIFICATION.json"
           ]
@@ -17536,12 +17911,19 @@
           "typescript_methods": [
             "validate"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "transactions.TransactionResources.Validate (alias of wire.TransactionResources.Validate)",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "transactions.TransactionResources / NewTransactionResources (immutable wire resources)",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.transactions.journal.SubmissionJournal",
@@ -17674,47 +18056,79 @@
           "typescript_methods": [
             "parse"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "psbt.Parse / ParseBytes",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "unsigned",
           "typescript_methods": [
             "unsigned"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "psbt.Container.Unsigned",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "encode",
           "typescript_methods": [
             "encode"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "psbt.Container.Bytes / Encoded",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "previous_outputs",
           "typescript_methods": [
             "previousOutputs"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "psbt.Container.PreviousOutputs",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "merge",
           "typescript_methods": [
             "merge"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "psbt.Container.Merge",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "finalize",
           "typescript_methods": [
             "finalize"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "psbt.Container.FinalizeStandard",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "psbt.Container / New / Parse / ParseBytes / PrepareStandard / FinalizeStandard",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.transactions.readiness.WalletReadiness",
@@ -17958,47 +18372,79 @@
           "typescript_methods": [
             "allocate"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.AddressManager.Allocate",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "allocate_imported",
           "typescript_methods": [
             "allocateImported"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.AddressManager.AllocateImported",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "watch",
           "typescript_methods": [
             "watch"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.AddressManager.Watch",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "destination",
           "typescript_methods": [
             "destination"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.AddressManager.Destination",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "page",
           "typescript_methods": [
             "page"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.AddressManager.Page",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "lookup",
           "typescript_methods": [
             "lookup"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.AddressManager.Lookup",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.AddressManager / NewAddressManager",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.encryption.EncryptedWallet",
@@ -18011,89 +18457,151 @@
           "typescript_methods": [
             "create"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.CreateEncrypted",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "identity",
           "typescript_methods": [
             "identity"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Encrypted.Identity",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "session",
           "typescript_methods": [
             "session"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Encrypted.Session",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "database",
           "typescript_methods": [
             "database"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Encrypted.Database",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "unlock",
           "typescript_methods": [
             "unlock"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Encrypted.Unlock",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "lock",
           "typescript_methods": [
             "lock"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Encrypted.Lock",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "derive",
           "typescript_methods": [
             "derive"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Encrypted.Derive",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "import_child_seed",
           "typescript_methods": [
             "importChildSeed"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.Encrypted.ImportChildSeed",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "import_native_child",
           "typescript_methods": [
             "importNativeChild"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.Encrypted.ImportNativeChild",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "imported_seed",
           "typescript_methods": [
             "withImportedSeed"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.ExportPrivateRecord (explicit export consent) + native.ImportPortable for caller-owned opaque operations; internal signing uses private scoped withImported",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "change_password",
           "typescript_methods": [
             "changePassword"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.Encrypted.ChangePassword",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "close",
           "typescript_methods": [
             "close"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Encrypted.Close",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.Encrypted / CreateEncrypted / OpenEncrypted",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.fees.WalletFeePlanner",
@@ -18106,19 +18614,31 @@
           "typescript_methods": [
             "issueChange"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.FeePlanner.IssueChange",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "preview",
           "typescript_methods": [
             "preview"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.FeePlanner.Preview",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.FeePlanner / NewFeePlanner",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.group_addresses.GroupAddress",
@@ -18628,40 +19148,67 @@
           "typescript_methods": [
             "create"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.CreateSession / OpenSession",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "identity",
           "typescript_methods": [
             "identity"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Session.Identity",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "readiness",
           "typescript_methods": [
             "readiness"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Session.Readiness",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "require_context",
           "typescript_methods": [
             "requireContext"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.Session.RequireContext",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "close",
           "typescript_methods": [
             "close"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Session.Close",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.Session / CreateSession / OpenSession",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.independent_store.WalletDatabase",
@@ -18675,10 +19222,10 @@
             "identity"
           ],
           "disposition": "Equivalent named operation",
-          "go_equivalent": "Identity",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.Identity",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18687,9 +19234,11 @@
             "openSession"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": null,
-          "go_status": "PENDING_LATER_SDK10_CONTROLLER",
-          "evidence": []
+          "go_equivalent": "wallet.Database.OpenSession",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "key_record",
@@ -18697,10 +19246,10 @@
             "keyRecord"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "KeyRecord",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.KeyRecord",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18709,10 +19258,10 @@
             "reserveKey"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "ReserveKey",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.ReserveKey",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18721,10 +19270,10 @@
             "finishKey"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "FinishKey",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.FinishKey",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18733,10 +19282,10 @@
             "keyPage"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "KeyPage",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.KeyPage",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18745,10 +19294,10 @@
             "storageStatus"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "StorageStatus",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.StorageStatus",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18757,10 +19306,10 @@
             "vault"
           ],
           "disposition": "Equivalent named operation",
-          "go_equivalent": "Vault",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.Vault",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18769,10 +19318,10 @@
             "initializeVault"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "InitializeVault",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.InitializeVault",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18781,10 +19330,10 @@
             "requireGeneration"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "RequireGeneration",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.RequireGeneration",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18793,10 +19342,10 @@
             "rewrapVault"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "RewrapVault",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.RewrapVault",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18805,10 +19354,10 @@
             "reserveImport"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "ReserveImport",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.ReserveImport",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18817,10 +19366,10 @@
             "finishEncryptedImport"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "FinishEncryptedImport",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.FinishEncryptedImport",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18829,10 +19378,10 @@
             "encryptedImport"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "EncryptedImport",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.EncryptedImport",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18841,10 +19390,10 @@
             "registerAddress"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "RegisterAddress",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.RegisterAddress",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18853,10 +19402,10 @@
             "addressPage"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "AddressPage",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.AddressPage",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18865,10 +19414,10 @@
             "addressLookup"
           ],
           "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
-          "go_equivalent": "AddressLookup",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.AddressLookup",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         },
         {
@@ -18877,17 +19426,17 @@
             "close"
           ],
           "disposition": "Equivalent named operation",
-          "go_equivalent": "Close",
-          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.8",
+          "go_equivalent": "wallet.Database.Close",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
           "evidence": [
-            "SDK10_8_QUALIFICATION.json"
+            "SDK10_9_QUALIFICATION.json"
           ]
         }
       ],
-      "go_interface": "wallet.Database / CreateDatabase / OpenDatabase",
-      "go_status": "PARTIAL_FOUNDATION_SDK10.8",
+      "go_interface": "wallet.Database / CreateDatabase / OpenDatabase / Database.OpenSession",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
       "evidence": [
-        "SDK10_8_QUALIFICATION.json"
+        "SDK10_9_QUALIFICATION.json"
       ]
     },
     {
@@ -18901,12 +19450,19 @@
           "typescript_methods": [
             "scheme"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.KeyRecord is Standard PQ by KeyManager/Database contract; addresses.StandardPQ supplies exact stable scheme value",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.KeyRecord; scoped Standard PQ scheme, copied public data",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.keys.KeyManager",
@@ -18919,26 +19475,43 @@
           "typescript_methods": [
             "derive"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.KeyManager.Derive",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "import_child_seed",
           "typescript_methods": [
             "importChildSeed"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.KeyManager.ImportChildSeed",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "page",
           "typescript_methods": [
             "page"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.KeyManager.Page",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.KeyManager / NewKeyManager",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.ProviderStatus",
@@ -18951,19 +19524,31 @@
           "typescript_methods": [
             "financiallyReady"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.ProviderStatus.FinanciallyReady",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "can_scan_from",
           "typescript_methods": [
             "canScanFrom"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.ProviderStatus.CanScanFrom",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.ProviderStatus",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.BlockchainProvider",
@@ -18976,68 +19561,115 @@
           "typescript_methods": [
             "status"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.BlockchainProvider.Status",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "header",
           "typescript_methods": [
             "header"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.BlockchainProvider.Header",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "block_hash",
           "typescript_methods": [
             "blockHash"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.BlockchainProvider.BlockHash",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "block",
           "typescript_methods": [
             "block"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.BlockchainProvider.Block",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "header_page",
           "typescript_methods": [
             "headerPage"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.BlockchainProvider.HeaderPage",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "transaction",
           "typescript_methods": [
             "transaction"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.BlockchainProvider.Transaction",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "previous_output",
           "typescript_methods": [
             "previousOutput"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.BlockchainProvider.PreviousOutput",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "unspent",
           "typescript_methods": [
             "unspent"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.BlockchainProvider.Unspent",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "mempool_snapshot",
           "typescript_methods": [
             "mempoolSnapshot"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.BlockchainProvider.MempoolSnapshot",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.BlockchainProvider",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.BlockData",
@@ -19050,26 +19682,43 @@
           "typescript_methods": [
             "header"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.BlockData.Header",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "transaction_count",
           "typescript_methods": [
             "transactionCount"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.BlockData.TransactionCount",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "transaction",
           "typescript_methods": [
             "transaction"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.BlockData.Transaction",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.BlockData",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.provider.CoreBlockchainProvider",
@@ -19082,82 +19731,139 @@
           "typescript_methods": [
             "network"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.CoreBlockchainProvider.Network",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "status",
           "typescript_methods": [
             "status"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.CoreBlockchainProvider.Status",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "block_hash",
           "typescript_methods": [
             "blockHash"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.CoreBlockchainProvider.BlockHash",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "header",
           "typescript_methods": [
             "header"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.CoreBlockchainProvider.Header",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "header_page",
           "typescript_methods": [
             "headerPage"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.CoreBlockchainProvider.HeaderPage",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "block",
           "typescript_methods": [
             "block"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.CoreBlockchainProvider.Block",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "transaction",
           "typescript_methods": [
             "transaction"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.CoreBlockchainProvider.Transaction",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "previous_output",
           "typescript_methods": [
             "previousOutput"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.CoreBlockchainProvider.PreviousOutput",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "mempool_snapshot",
           "typescript_methods": [
             "mempoolSnapshot"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.CoreBlockchainProvider.MempoolSnapshot",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "unspent",
           "typescript_methods": [
             "unspent"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.CoreBlockchainProvider.Unspent",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "fee_quote",
           "typescript_methods": [
             "feeQuote"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.CoreBlockchainProvider.FeeQuote",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.CoreBlockchainProvider",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.psbt.WalletPSBT",
@@ -19170,47 +19876,79 @@
           "typescript_methods": [
             "approve"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.PSBTController.Approve",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "export",
           "typescript_methods": [
             "export"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.PSBTController.Export",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "sign",
           "typescript_methods": [
             "sign"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.PSBTController.Sign",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "accept",
           "typescript_methods": [
             "accept"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.PSBTController.Accept",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "result",
           "typescript_methods": [
             "result"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.PSBTController.Result",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "cancel_unsigned",
           "typescript_methods": [
             "cancelUnsigned"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.PSBTController.CancelUnsigned",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.PSBTController / NewPSBTController",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.recovery.WalletRecovery",
@@ -19223,33 +19961,55 @@
           "typescript_methods": [
             "attestIssuance"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.Recovery.AttestIssuance",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "attest_financial_reconciliation",
           "typescript_methods": [
             "attestFinancialReconciliation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.Recovery.AttestFinancialReconciliation",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "authorize_offline_custody",
           "typescript_methods": [
             "authorizeOfflineCustody"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.Recovery.AuthorizeOfflineCustody",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "step",
           "typescript_methods": [
             "step"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Recovery.Step",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.Recovery / NewRecovery",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.selection.SelectionPlan",
@@ -19262,19 +20022,31 @@
           "typescript_methods": [
             "total"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.SelectionPlan.Total",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "approval",
           "typescript_methods": [
             "approval"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.SelectionPlan.Approval",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.SelectionPlan",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.selection.WalletCoinSelector",
@@ -19287,33 +20059,55 @@
           "typescript_methods": [
             "plan"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.CoinSelector.Plan",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "reserve",
           "typescript_methods": [
             "reserve"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.CoinSelector.Reserve",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "reservation",
           "typescript_methods": [
             "reservation"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.CoinSelector.Reservation",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "cancel_unsigned",
           "typescript_methods": [
             "cancelUnsigned"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.CoinSelector.CancelUnsigned",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.CoinSelector / NewCoinSelector",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.signing.StandardWalletSigner",
@@ -19326,26 +20120,43 @@
           "typescript_methods": [
             "approve"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.StandardSigner.Approve",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "sign",
           "typescript_methods": [
             "sign"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.StandardSigner.Sign",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "evidence",
           "typescript_methods": [
             "evidence"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.StandardSigner.Evidence",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.StandardSigner / NewStandardSigner",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.signing_store.WalletSigningStore",
@@ -19358,33 +20169,55 @@
           "typescript_methods": [
             "retainRequest"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.StandardSigner.Approve; private SigningStore.retainRequest",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "complete_reservation",
           "typescript_methods": [
             "completeReservation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.StandardSigner.Approve; private SigningStore.completeReservation",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "construction",
           "typescript_methods": [
             "construction"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.SigningStore.Construction",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "begin_signing",
           "typescript_methods": [
             "beginSigning"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.StandardSigner.Sign; private SigningStore.beginSigning under custody and one-time claim",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.SigningStore / NewSigningStore; private mutation composed by StandardSigner",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.storage.WalletStateStore",
@@ -19397,89 +20230,151 @@
           "typescript_methods": [
             "observeOutput"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.StateStore.ObserveOutput",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "output",
           "typescript_methods": [
             "output"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.StateStore.Output",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "output_page",
           "typescript_methods": [
             "outputPage"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.StateStore.OutputPage",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "record_operation",
           "typescript_methods": [
             "recordOperation"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.StateStore.RecordOperation",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "operation",
           "typescript_methods": [
             "operation"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.StateStore.Operation",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "operation_page",
           "typescript_methods": [
             "operationPage"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.StateStore.OperationPage",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "signed_evidence",
           "typescript_methods": [
             "signedEvidence"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.StateStore.SignedEvidence",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "observe_transaction",
           "typescript_methods": [
             "observeTransaction"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.StateStore.ObserveTransaction",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "history_page",
           "typescript_methods": [
             "historyPage"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.StateStore.HistoryPage",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "save_checkpoint",
           "typescript_methods": [
             "saveCheckpoint"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.StateStore.SaveCheckpoint",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "checkpoint",
           "typescript_methods": [
             "checkpoint"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.StateStore.Checkpoint",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "audit_page",
           "typescript_methods": [
             "auditPage"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.StateStore.AuditPage",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.StateStore / NewStateStore",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.submission.WalletSubmitter",
@@ -19492,19 +20387,31 @@
           "typescript_methods": [
             "broadcast"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Submitter.Broadcast",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "reconcile",
           "typescript_methods": [
             "reconcile"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Submitter.Reconcile",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.Submitter / NewSubmitter",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.wallet.sync.WalletSynchronizer",
@@ -19517,19 +20424,31 @@
           "typescript_methods": [
             "balances"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Synchronizer.Balances",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         },
         {
           "python_method": "step",
           "typescript_methods": [
             "step"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.Synchronizer.Step",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+          "evidence": [
+            "SDK10_9_QUALIFICATION.json"
+          ]
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "wallet.Synchronizer / NewSynchronizer",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.9",
+      "evidence": [
+        "SDK10_9_QUALIFICATION.json"
+      ]
     }
   ],
   "scope": "405 qualified declaration equivalents and 902 reviewed methods; plans are not implementation or qualification"

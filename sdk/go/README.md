@@ -15,8 +15,10 @@ Resource limits apply to bounded work, not lifetime ownership or history.
 
 RPC-only builds use standard-library functionality and support `CGO_ENABLED=0`.
 Native wallet functionality requires cgo and the qualified libmercatura C ABI.
-SQLite storage requires the explicitly qualified SQLite engine/provider. Those
-capabilities require separate implementation gates and are not yet available.
+SQLite storage uses the explicitly qualified existing SQLite engine/provider.
+Independent Standard PQ wallet, PSBT, backup and recovery interfaces are described
+in [the wallet guide](../../docs/go/INDEPENDENT_WALLETS.md). MercaWeave group and
+integration orchestration retain their separate mandatory implementation gates.
 Use explicit `Close`/`defer` for resources, and never infer spending permission
 from a capability or matching balance.
 

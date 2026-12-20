@@ -43,3 +43,8 @@ func (db *DB) DiskUsage() (DiskUsage, error) {
 	return DiskUsage{}, failure.New(sdk.DEPENDENCY_UNAVAILABLE)
 }
 func (db *DB) Path() string { return "" }
+
+func (db *DB) Snapshot(context.Context, string, SnapshotOptions) error {
+	return failure.New(sdk.DEPENDENCY_UNAVAILABLE)
+}
+func (t *Tx) Snapshot(string, SnapshotOptions) error { return failure.New(sdk.DEPENDENCY_UNAVAILABLE) }

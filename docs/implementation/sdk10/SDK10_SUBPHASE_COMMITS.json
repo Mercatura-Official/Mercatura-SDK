@@ -1,5 +1,5 @@
 {
-  "status": "FINAL_IMPLEMENTATION_COMMIT_PENDING",
+  "status": "ALL_16_IMPLEMENTATION_COMMITS_ACCEPTED_AND_AUTHORITATIVELY_SYNCHRONIZED",
   "subphases": [
     {
       "id": "SDK10.1",
@@ -125,11 +125,13 @@
       "id": "SDK10.16",
       "title": "Final audit",
       "weight": 2,
-      "status": "QUALIFIED_PENDING_COMMIT_AND_SYNC",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "97103cd8fd138c4d02a68855d3692c698f65ccc5",
       "qualification": "SDK10_16_QUALIFICATION.json"
     }
   ],
-  "prior_subphase_commits_covered_by_receipts": 15,
-  "distinct_prior_direct_sync_receipts": 12
+  "distinct_implementation_commits": 16,
+  "direct_sync_receipts_cover_all_commits": true,
+  "distinct_direct_implementation_sync_receipts": 13,
+  "first_four_commits_share_initial_restored_authentication_receipt": true
 }

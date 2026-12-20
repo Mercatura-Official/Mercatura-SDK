@@ -110,11 +110,11 @@
       "id": "SDK10.16",
       "title": "Final audit",
       "weight": 2,
-      "status": "NOT_STARTED",
-      "commit": null
+      "status": "ACCEPTED",
+      "commit": "97103cd8fd138c4d02a68855d3692c698f65ccc5"
     }
   ],
-  "sdk10_accepted_percent": 98,
-  "overall_accepted_percent": 87.88,
-  "last_synchronized_commit": "bd18248fcf985924b4acebe5d8d3ddb7843883c3"
+  "sdk10_accepted_percent": 100,
+  "overall_accepted_percent": 88.0,
+  "last_synchronized_commit": "97103cd8fd138c4d02a68855d3692c698f65ccc5"
 }

@@ -5,9 +5,11 @@ SDK9 owner acceptance and authorization for SDK10.1–16 are recorded in
 [the authorization record](SDK10_OWNER_AUTHORIZATION.json). SDK9 receipt:
 `9a18ba2a85a694adb9d2bb54ee51059a31cff594`.
 
-SDK10.1–15 are accepted and synchronized (98%;87.88% overall). SDK10.16
-mandatory audit is qualified; final implementation/receipt commit, push, direct
-authoritative equality and clean-tree checks remain before100%/88% acceptance.
+All16 SDK10 subphases are qualified, separately committed and accepted after
+authoritative synchronization: SDK10 **100%**, overall SDK **88%**.
+The [completion receipt](SDK10_COMPLETION_RECEIPT.json) records exact implementation
+commit references and verified synchronization. Final receipt HEAD equality and a
+clean tree are verified after that receipt is pushed.
 
 ## Accepted implementation commits
 
@@ -28,7 +30,7 @@ authoritative equality and clean-tree checks remain before100%/88% acceptance.
 | SDK10.13 | Events and webhooks | 678b6eb2ed94d4e8a968d4575a27dc7f6bdf0564 | Accepted and synchronized |
 | SDK10.14 | Documentation and examples | 8800e352241eda1b225abbb8c4606c4d49cfb676 | Accepted and synchronized |
 | SDK10.15 | Integrated qualification | bd18248fcf985924b4acebe5d8d3ddb7843883c3 | Accepted and synchronized |
-| SDK10.16 | Final audit | Final implementation commit pending | Qualified; commit and final synchronization pending |
+| SDK10.16 | Final audit | 97103cd8fd138c4d02a68855d3692c698f65ccc5 | Accepted and synchronized |
 
 The first four distinct implementation commits were synchronized together after
 owner-restored authentication. Later subphases have individual direct-authority

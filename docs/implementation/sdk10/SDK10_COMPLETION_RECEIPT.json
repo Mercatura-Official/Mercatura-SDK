@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "status": "SDK10_IMPLEMENTATION_ACCEPTED_AND_AUTHORITATIVELY_SYNCHRONIZED",
+  "recorded_utc": "2026-12-20T20:53:28.077952+00:00",
+  "completion_implementation_commit": "97103cd8fd138c4d02a68855d3692c698f65ccc5",
+  "verified_authoritative_implementation_main": "97103cd8fd138c4d02a68855d3692c698f65ccc5",
+  "authorized_origin": "https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK",
+  "branch": "main",
+  "sdk_version": "1.0.0-dev",
+  "sdk10_accepted_percent": 100,
+  "overall_sdk_accepted_percent": 88,
+  "subphases": [
+    {
+      "id": "SDK10.1",
+      "title": "Baseline and architecture",
+      "weight": 3,
+      "status": "ACCEPTED",
+      "commit": "25f02d3e17689aab6aab09c49b4dc866d5531d77"
+    },
+    {
+      "id": "SDK10.2",
+      "title": "Go module and public interfaces",
+      "weight": 3,
+      "status": "ACCEPTED",
+      "commit": "a635e141c2f270c0ca1833a36c6e7a77b30b720b"
+    },
+    {
+      "id": "SDK10.3",
+      "title": "Network and monetary primitives",
+      "weight": 4,
+      "status": "ACCEPTED",
+      "commit": "38f90255df1662bccce8715ca880e97bfc24bd92"
+    },
+    {
+      "id": "SDK10.4",
+      "title": "Unified error architecture",
+      "weight": 3,
+      "status": "ACCEPTED",
+      "commit": "b9d1ec9097428e4e2ade26deef824c5ee38f9b15"
+    },
+    {
+      "id": "SDK10.5",
+      "title": "RPC transport and compatibility",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "commit": "3b5d6cf0e9e78e24e77c80e13c13ad107a948ab8"
+    },
+    {
+      "id": "SDK10.6",
+      "title": "Blockchain and transaction interfaces",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "commit": "402766f49aa083fd3187680775afc96252048bc1"
+    },
+    {
+      "id": "SDK10.7",
+      "title": "Native cgo binding",
+      "weight": 8,
+      "status": "ACCEPTED",
+      "commit": "a33e8ce6ce43f2bcac78a90788009c161adc524e"
+    },
+    {
+      "id": "SDK10.8",
+      "title": "Storage and durable state",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "commit": "3d61a97e753c643cead53effd98722921719c99f"
+    },
+    {
+      "id": "SDK10.9",
+      "title": "Independent Standard PQ wallets",
+      "weight": 9,
+      "status": "ACCEPTED",
+      "commit": "7ada301eb8d05403d49e6afe6c6517f2e0611a21"
+    },
+    {
+      "id": "SDK10.10",
+      "title": "MercaWeave wallets and transactions",
+      "weight": 9,
+      "status": "ACCEPTED",
+      "commit": "692a6332c2e731069d4ed14ad87d7fdbe659a187"
+    },
+    {
+      "id": "SDK10.11",
+      "title": "Exchange integration",
+      "weight": 10,
+      "status": "ACCEPTED",
+      "commit": "974d01b173c636ede1249dd10467f629eb89c059"
+    },
+    {
+      "id": "SDK10.12",
+      "title": "Merchant integration",
+      "weight": 9,
+      "status": "ACCEPTED",
+      "commit": "6dc4f6c790c80a221e0b340dedd08a4d1a642726"
+    },
+    {
+      "id": "SDK10.13",
+      "title": "Events and webhooks",
+      "weight": 5,
+      "status": "ACCEPTED",
+      "commit": "678b6eb2ed94d4e8a968d4575a27dc7f6bdf0564"
+    },
+    {
+      "id": "SDK10.14",
+      "title": "Documentation and examples",
+      "weight": 4,
+      "status": "ACCEPTED",
+      "commit": "8800e352241eda1b225abbb8c4606c4d49cfb676"
+    },
+    {
+      "id": "SDK10.15",
+      "title": "Integrated qualification",
+      "weight": 11,
+      "status": "ACCEPTED",
+      "commit": "bd18248fcf985924b4acebe5d8d3ddb7843883c3"
+    },
+    {
+      "id": "SDK10.16",
+      "title": "Final audit",
+      "weight": 2,
+      "status": "ACCEPTED",
+      "commit": "97103cd8fd138c4d02a68855d3692c698f65ccc5"
+    }
+  ],
+  "unique_current_go_source_cases": 1122,
+  "unique_current_go_race_cases": 1122,
+  "current_source_race_leaf_executions": 2244,
+  "copied_module_cgo0_leaf_executions": 819,
+  "public_api_entries": 2633,
+  "reference_declarations": 405,
+  "reference_methods": 902,
+  "examples": 7,
+  "frozen_hashes_unchanged": 110,
+  "pinned_core": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "accepted_python_typescript_unchanged": true,
+  "native_artifacts_exports_unchanged": [
+    11,
+    48
+  ],
+  "historical_checks_unchanged": 3840,
+  "unresolved_sdk10_high_critical": 0,
+  "six_inherited_matters_retained": true,
+  "private_records_ignored_untracked": true,
+  "owned_financial_processes_running": 0,
+  "technical_report": "SDK10_COMPLETION_REPORT.md",
+  "qualification": "SDK10_15_QUALIFICATION.json",
+  "final_audit": "SDK10_16_QUALIFICATION.json",
+  "final_source_snapshot": "SDK10_FINAL_IMPLEMENTATION_SNAPSHOT.json",
+  "final_receipt_commit": "The containing Git commit records this receipt; exact final receipt HEAD=origin/main=authoritative main and clean-tree evidence is preserved locally after push. No self-referential Git hash is asserted inside its own contents.",
+  "owner_acceptance": "STOP for project-owner SDK10 acceptance; SDK11 checkpoint prepared only, no SDK11/12 implementation or release/publication authorized"
+}

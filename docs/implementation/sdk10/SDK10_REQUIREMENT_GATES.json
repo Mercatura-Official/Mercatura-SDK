@@ -1340,13 +1340,13 @@
       "id": "SDK10.16",
       "title": "Final audit",
       "weight": 2,
-      "status": "QUALIFIED_PENDING_SYNC",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "97103cd8fd138c4d02a68855d3692c698f65ccc5",
       "requirements": [
         {
           "id": "SDK10.16.1",
           "requirement": "All 16 subphases accepted with separate commits and final technical inventories",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_16_QUALIFICATION.json",
             "SDK10_COMPLETION_REPORT.md",
@@ -1356,7 +1356,7 @@
         {
           "id": "SDK10.16.2",
           "requirement": "No unresolved mandatory SDK10 requirement or HIGH/CRITICAL finding",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_16_QUALIFICATION.json",
             "SDK10_COMPLETION_REPORT.md",
@@ -1366,7 +1366,7 @@
         {
           "id": "SDK10.16.3",
           "requirement": "110 frozen hashes, Core, Python, TypeScript, native, historical snapshots intact",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_16_QUALIFICATION.json",
             "SDK10_COMPLETION_REPORT.md",
@@ -1376,7 +1376,7 @@
         {
           "id": "SDK10.16.4",
           "requirement": "Private decisions/reports ignored and untracked; fixture jobs safely stopped",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_16_QUALIFICATION.json",
             "SDK10_COMPLETION_REPORT.md",
@@ -1386,7 +1386,7 @@
         {
           "id": "SDK10.16.5",
           "requirement": "Completion report/commit/push; HEAD=origin/main=direct authoritative main; clean tree",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_16_QUALIFICATION.json",
             "SDK10_COMPLETION_REPORT.md",
@@ -1396,7 +1396,7 @@
         {
           "id": "SDK10.16.6",
           "requirement": "Combined private report, elapsed time, sync evidence and SDK11 continuation only",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_16_QUALIFICATION.json",
             "SDK10_COMPLETION_REPORT.md",
@@ -1406,9 +1406,9 @@
       ]
     }
   ],
-  "accepted_sdk10_percent": 98,
-  "accepted_overall_percent": 87.88,
-  "sdk10_accepted_percent": 98,
-  "overall_accepted_percent": 87.88,
-  "last_synchronized_commit": "bd18248fcf985924b4acebe5d8d3ddb7843883c3"
+  "accepted_sdk10_percent": 100,
+  "accepted_overall_percent": 88.0,
+  "sdk10_accepted_percent": 100,
+  "overall_accepted_percent": 88.0,
+  "last_synchronized_commit": "97103cd8fd138c4d02a68855d3692c698f65ccc5"
 }

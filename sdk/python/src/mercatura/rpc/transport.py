@@ -28,7 +28,8 @@ class Transport(Protocol):
 
 def _interrupt_socket(connection_socket):
     try:
-        connection_socket.shutdown(socket.SHUT_RDWR)
+        # Interrupt the descriptor without changing the TLS wrapper's state.
+        socket.socket.shutdown(connection_socket,socket.SHUT_RDWR)
     except OSError:
         pass
 

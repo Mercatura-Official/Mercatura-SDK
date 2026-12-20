@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "finding": "SDK11-RPC-001",
+  "status": "PASS_REQUALIFIED",
+  "scope": "Deadline interruption now uses the socket descriptor operation directly so the HTTPS wrapper retains its TLS state. The transport continues to reject replaced sockets before dispatch.",
+  "source_tests": 22,
+  "isolated_installed_tests": 22,
+  "wheel_sha256": "1eb9abe9755a9eed3ea1a3d58eb6aa847e4dedade5022af32071f3a3f50a229b",
+  "evidence_sha256": {
+    "source.log": "e8547fd34d254a78755cdbde59f74049e8dfc1de7ddcaf58c9f104ef54877697",
+    "installed.log": "ac9f514c1926dbfb92b11e8630d992eb72d95c3401c40cc4081edcb3330eafe7",
+    "signet-source.log": "6db37962b17d90522f7f14ff3cfbb39ecf9cbf9a95a8c0f8c29a305c6400b970",
+    "signet-installed.log": "3d0e1be3f1fe1561e3ea91734faf21ae3677488f40f4a1c2a9ce475dbe14d8fb"
+  },
+  "read_only_pinned_core_fixture": {
+    "connections": 2,
+    "fixture_sha256": "e66d6f8b9fc42e3348aa93ea6e6680646b747c9a8a6c5a7518b7feefbb65d721",
+    "wallets_enabled": false,
+    "stopped": true
+  },
+  "source_sha256": "36924948a6b26b48cf0d3fbe7ff3f045818c71bbeef318809f82fb44fcee7b2f"
+}

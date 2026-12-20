@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK10.3",
+  "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T06:09:00.649368+00:00",
+  "implemented": [
+    "Immutable exact/signed amounts; checked arithmetic and canonical base-unit JSON",
+    "Bounded immutable historical aggregates, exact RPC exponent parsing, rational rates, fees, limits and transaction accounting",
+    "Explicit network/default/custom signet profiles; immutable identity/challenge, activation and capacity",
+    "Native Bech32m v2/v3 addresses/scripts; typed hashes/transaction IDs/outpoints/heights/confirmations"
+  ],
+  "shared_monetary_vectors": 183,
+  "interop": {
+    "network_configurations": 8,
+    "capacity_activation_observations": 88,
+    "native_addresses": 48,
+    "accepted_typescript_assertions": 560,
+    "reference_producer": "scripts/sdk10_primitives_vectors.py",
+    "reference_verifier": "scripts/sdk10_primitives_vectors.mjs"
+  },
+  "source_unique_leaf_cases": 333,
+  "source_executions": 999,
+  "copied_module_executions": 333,
+  "isolated_consumer_executions": 2,
+  "contexts": {
+    "consumer.jsonl": {
+      "passed_named_test_records": 2,
+      "leaf_cases": 2,
+      "exit": "PASS"
+    },
+    "copied-module.jsonl": {
+      "passed_named_test_records": 345,
+      "leaf_cases": 333,
+      "exit": "PASS"
+    },
+    "source.jsonl": {
+      "passed_named_test_records": 345,
+      "leaf_cases": 333,
+      "exit": "PASS"
+    },
+    "race.jsonl": {
+      "passed_named_test_records": 345,
+      "leaf_cases": 333,
+      "exit": "PASS"
+    },
+    "cgo-disabled.jsonl": {
+      "passed_named_test_records": 345,
+      "leaf_cases": 333,
+      "exit": "PASS"
+    }
+  },
+  "go_vet": "PASS",
+  "targeted_fuzz": {
+    "amount": "PASS;416987 generated executions; not counted as unique deterministic cases",
+    "address": "PASS; exact counts retained in log"
+  },
+  "source_sha256": {
+    "sdk/go/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/go/LICENSE": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc",
+    "sdk/go/README.md": "df7b930b66879f56501e7e18db3cbadf50f7f1c76ac87b5281415633e5750b16",
+    "sdk/go/addresses/BECH32_LICENSE.txt": "46b71a311ea1ecf22cba1c5594949f0f5d120d5780236fdcecda2e3bc572479b",
+    "sdk/go/addresses/addresses.go": "16f4e5760ad690964ce94d1dcc864e3959ad1bcd82acd629a6597199e4608ae9",
+    "sdk/go/addresses/addresses_test.go": "0a50e49d456be341fbb93cd8d050a9dbabb5b748ead009680b810b1e4be76614",
+    "sdk/go/addresses/constants.go": "1c9c4597679835f357407689e47d97411e000d157f917b8aac868f569660d62b",
+    "sdk/go/amounts/amounts.go": "a41120bfacdd8e4924f8b6eb8597ddb5bb1fc51d04d596b6118daf8541efc85f",
+    "sdk/go/amounts/amounts_test.go": "ae74de37750064d59fe2517b9cac68397b77051809fc9c20d4f456a3a454f85f",
+    "sdk/go/amounts/constants.go": "c0a20e02fcc8a435c985475558fef4dd007aca92f8ce5ea1131613be6e9e8a5e",
+    "sdk/go/amounts/fees.go": "cef1bcdb64b9dcb31fe18030fd2edf9ba88881e9ef80b2dccf410726da2382ff",
+    "sdk/go/amounts/testdata/monetary-v1.json": "19ef38fff896eb051e8536c7d4c6871fcc8e2b8dccc0fd3717241ad422858769",
+    "sdk/go/contracts.go": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+    "sdk/go/contracts_test.go": "f9c65bed3ca91baac53fbd8848909515fc77497ca04d0cc6150ac9742ce3c77e",
+    "sdk/go/doc.go": "81d3e09fe21c84a23ea322dbb6185cc9c695253081d654f74239199ec6dc2810",
+    "sdk/go/go.mod": "e5f414e2f147a2e3fe00122326d50206b043eb43fb950466867a0d96488095be",
+    "sdk/go/internal/reference/protocol.go": "769458cfb3cb18b9f7263d3959821d71898484dc3f79d3dd154c1ffb087ea4d2",
+    "sdk/go/network/network.go": "a65be9e8ce5a4cd42d64fe1c2b879bb5d422d64de62a42da0c5e858e5b3ad371",
+    "sdk/go/network/network_test.go": "48b9040883c390d6be3dca424f0b80155d7cab5176912754aeba2227b76789db",
+    "sdk/go/network/testdata/interop.json": "0f1b8da522df358418654402a2556a305886b1e00c7589f825786e3f499060b5",
+    "sdk/go/transactions/identifiers.go": "1c59996de408621552919d8a96f8825dd1e02fa2d8d7ad52dd20e5876786a1b6",
+    "sdk/go/transactions/identifiers_test.go": "e13ee675c0330a71e6529585f23689c57a99704bc73e2d22271deb09b0c79427"
+  },
+  "evidence_sha256": {
+    ".qualification/sdk10/primitives/vet.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".qualification/sdk10/primitives/fuzz-address.txt": "cb678c02fd5b0dd1f47fcb79802546d3b6f09c2cb0f62e24bf31a14c0efcd2a7",
+    ".qualification/sdk10/primitives/consumer.jsonl": "7830a004d8c88872bbc4790949baa8a4694bc995e71120f3e764e830ea1d665e",
+    ".qualification/sdk10/primitives/copied-module.jsonl": "f9e6d6e4d8d0e2e1c325895ff9e1da85f636ff11fd00a3a36e33596117e44405",
+    ".qualification/sdk10/primitives/source.jsonl": "2db12ffaf584e54b825270e9276ae8ba31902bd156bcaed8489afed0b1fa4923",
+    ".qualification/sdk10/primitives/race.jsonl": "fb359ae5e5c5cf70900fd9634aa739e23f493a3bbb4a4b27104e928c4cc7fe4b",
+    ".qualification/sdk10/primitives/fuzz-amount.txt": "c669dc22192ce2b7e1f123921b0c173c66fb0bf32aeb16f9ff8ac10d8b05d403",
+    ".qualification/sdk10/primitives/cgo-disabled.jsonl": "94c4bc13e7b8f39f8a44267f6e5fb7bf8c139e637b7cfbcadfbcfe137a0c9f96"
+  },
+  "reference_evidence_sha256": {
+    ".qualification/sdk10/baseline/primitive-typescript-vectors.txt": "0ec664538096e9133b0a580a3256d61949efc3c2006420583b198c73be71024f",
+    ".qualification/sdk10/baseline/primitive-python-vectors.txt": "5fa5e255da3b4e3b63eaac5d21a035fbdda1d790befdfc6b40c34cfc4332e0ed"
+  },
+  "financial_operations": 0,
+  "limitations": [
+    "Go native/storage/wallet/exchange/merchant gates remain open",
+    "Initial package/test compile attempts without new behavior tests are preserved separately and not counted as unique coverage",
+    "Existing HTTPS authentication blocks authoritative synchronization; accepted progress remains0/82"
+  ]
+}

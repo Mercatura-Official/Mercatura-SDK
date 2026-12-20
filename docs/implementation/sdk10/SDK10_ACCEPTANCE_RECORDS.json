@@ -12,14 +12,14 @@
       "id": "SDK10.2",
       "title": "Go module and public interfaces",
       "weight": 3,
-      "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
-      "commit": null
+      "status": "QUALIFIED_COMMITTED_SYNC_BLOCKED",
+      "commit": "a635e141c2f270c0ca1833a36c6e7a77b30b720b"
     },
     {
       "id": "SDK10.3",
       "title": "Network and monetary primitives",
       "weight": 4,
-      "status": "NOT_STARTED",
+      "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
       "commit": null
     },
     {

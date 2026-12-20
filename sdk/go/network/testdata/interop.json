@@ -1,0 +1,1210 @@
+[
+  {
+    "network": "mainnet",
+    "challenge": null,
+    "genesis": "e10822155d7901d42232ed8a75eff88ab6016a8aac7805d6fa9012ccb952f3e3",
+    "genesis_bytes": "e3f352b9cc1290fad60578ac8a6a01b68af8ef758aed3222d401795d152208e1",
+    "rpc_chain": "main",
+    "rpc_port": 27776,
+    "p2p_port": 27777,
+    "hrp": "mca",
+    "message_start": "bda0e3fd",
+    "expected_challenge": "",
+    "capacity": [
+      {
+        "height": "0",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": true
+        }
+      },
+      {
+        "height": "7999",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": true
+        }
+      },
+      {
+        "height": "8000",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": true
+        }
+      },
+      {
+        "height": "16999",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": true
+        }
+      },
+      {
+        "height": "17000",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": true
+        }
+      },
+      {
+        "height": "22999",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": true
+        }
+      },
+      {
+        "height": "23000",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": true
+        }
+      },
+      {
+        "height": "1051199",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": true
+        }
+      },
+      {
+        "height": "1051200",
+        "capacity": "8388608",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": true
+        }
+      },
+      {
+        "height": "2102400",
+        "capacity": "16777216",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": true
+        }
+      },
+      {
+        "height": "9223372036854775807",
+        "capacity": "1073741824",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": true
+        }
+      }
+    ],
+    "addresses": [
+      {
+        "version": 2,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "mca1zqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq20jf38",
+        "script": "52200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 2,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "mca1zqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0srmet37",
+        "script": "5220000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 2,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "mca1zlllllllllllllllllllllllllllllllllllllllllllllllllllsg33ccs",
+        "script": "5220ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      {
+        "version": 3,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "mca1rqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq4yzvve",
+        "script": "53200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 3,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "mca1rqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0susfwvq",
+        "script": "5320000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 3,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "mca1rlllllllllllllllllllllllllllllllllllllllllllllllllllsh6pa9w",
+        "script": "5320ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    ]
+  },
+  {
+    "network": "testnet",
+    "challenge": null,
+    "genesis": "b3fc707c9a89dc45d1cf6a837284b22ad2b6fd41b99af601079db9dcbeff6920",
+    "genesis_bytes": "2069ffbedcb99d0701f69ab941fdb6d22ab28472836acfd145dc899a7c70fcb3",
+    "rpc_chain": "test",
+    "rpc_port": 27775,
+    "p2p_port": 27778,
+    "hrp": "tmca",
+    "message_start": "d7dbeea4",
+    "expected_challenge": "",
+    "capacity": [
+      {
+        "height": "0",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "7999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "8000",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "16999",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "17000",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "22999",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "23000",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051199",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051200",
+        "capacity": "8388608",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "2102400",
+        "capacity": "16777216",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "9223372036854775807",
+        "capacity": "1073741824",
+        "activation": {
+          "mercahash_v2": true,
+          "mercaweave": true,
+          "witness_resource": false
+        }
+      }
+    ],
+    "addresses": [
+      {
+        "version": 2,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "tmca1zqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqkhwj",
+        "script": "52200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 2,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "tmca1zqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0sg5a4wt",
+        "script": "5220000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 2,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "tmca1zlllllllllllllllllllllllllllllllllllllllllllllllllllsr74x89",
+        "script": "5220ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      {
+        "version": 3,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "tmca1rqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq7txjnv",
+        "script": "53200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 3,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "tmca1rqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0shldsn4",
+        "script": "5320000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 3,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "tmca1rlllllllllllllllllllllllllllllllllllllllllllllllllllsu49r6m",
+        "script": "5320ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    ]
+  },
+  {
+    "network": "regtest",
+    "challenge": null,
+    "genesis": "8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685",
+    "genesis_bytes": "85f628700e75cd2c03b19de99605ea1bd80ecc294344696e126ba1b3ef08238e",
+    "rpc_chain": "regtest",
+    "rpc_port": 27773,
+    "p2p_port": 27780,
+    "hrp": "mcrt",
+    "message_start": "fcc1b7dc",
+    "expected_challenge": "",
+    "capacity": [
+      {
+        "height": "0",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "7999",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "8000",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "16999",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "17000",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "22999",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "23000",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051199",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051200",
+        "capacity": "8388608",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "2102400",
+        "capacity": "16777216",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "9223372036854775807",
+        "capacity": "1073741824",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      }
+    ],
+    "addresses": [
+      {
+        "version": 2,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "mcrt1zqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr062w3",
+        "script": "52200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 2,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "mcrt1zqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0s2m3gwg",
+        "script": "5220000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 2,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "mcrt1zlllllllllllllllllllllllllllllllllllllllllllllllllllsp3em8x",
+        "script": "5220ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      {
+        "version": 3,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "mcrt1rqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqquy20n0",
+        "script": "53200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 3,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "mcrt1rqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0s4spdnk",
+        "script": "5320000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 3,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "mcrt1rllllllllllllllllllllllllllllllllllllllllllllllllllls76f76c",
+        "script": "5320ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    ]
+  },
+  {
+    "network": "signet",
+    "challenge": null,
+    "genesis": "eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b",
+    "genesis_bytes": "6bf3e139e04281503cda608113ce01e67eba870324c96c05910d9b46232bbeee",
+    "rpc_chain": "signet",
+    "rpc_port": 27774,
+    "p2p_port": 27779,
+    "hrp": "tmca",
+    "message_start": "cefa22d1",
+    "expected_challenge": "5220a61fde7ab59366186f3270da2f342cd7d05ea76b11c885d6711d55c2ae21a997",
+    "capacity": [
+      {
+        "height": "0",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "7999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "8000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "16999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "17000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "22999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "23000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051199",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051200",
+        "capacity": "2097152",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "2102400",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "9223372036854775807",
+        "capacity": "1073741824",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      }
+    ],
+    "addresses": [
+      {
+        "version": 2,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "tmca1zqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqkhwj",
+        "script": "52200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 2,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "tmca1zqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0sg5a4wt",
+        "script": "5220000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 2,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "tmca1zlllllllllllllllllllllllllllllllllllllllllllllllllllsr74x89",
+        "script": "5220ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      {
+        "version": 3,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "tmca1rqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq7txjnv",
+        "script": "53200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 3,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "tmca1rqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0shldsn4",
+        "script": "5320000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 3,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "tmca1rlllllllllllllllllllllllllllllllllllllllllllllllllllsu49r6m",
+        "script": "5320ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    ]
+  },
+  {
+    "network": "signet",
+    "challenge": "51",
+    "genesis": "eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b",
+    "genesis_bytes": "6bf3e139e04281503cda608113ce01e67eba870324c96c05910d9b46232bbeee",
+    "rpc_chain": "signet",
+    "rpc_port": 27774,
+    "p2p_port": 27779,
+    "hrp": "tmca",
+    "message_start": "54d26fbd",
+    "expected_challenge": "51",
+    "capacity": [
+      {
+        "height": "0",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "7999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "8000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "16999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "17000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "22999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "23000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051199",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051200",
+        "capacity": "2097152",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "2102400",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "9223372036854775807",
+        "capacity": "1073741824",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      }
+    ],
+    "addresses": [
+      {
+        "version": 2,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "tmca1zqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqkhwj",
+        "script": "52200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 2,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "tmca1zqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0sg5a4wt",
+        "script": "5220000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 2,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "tmca1zlllllllllllllllllllllllllllllllllllllllllllllllllllsr74x89",
+        "script": "5220ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      {
+        "version": 3,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "tmca1rqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq7txjnv",
+        "script": "53200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 3,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "tmca1rqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0shldsn4",
+        "script": "5320000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 3,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "tmca1rlllllllllllllllllllllllllllllllllllllllllllllllllllsu49r6m",
+        "script": "5320ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    ]
+  },
+  {
+    "network": "signet",
+    "challenge": "515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151",
+    "genesis": "eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b",
+    "genesis_bytes": "6bf3e139e04281503cda608113ce01e67eba870324c96c05910d9b46232bbeee",
+    "rpc_chain": "signet",
+    "rpc_port": 27774,
+    "p2p_port": 27779,
+    "hrp": "tmca",
+    "message_start": "ff52c207",
+    "expected_challenge": "515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151",
+    "capacity": [
+      {
+        "height": "0",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "7999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "8000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "16999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "17000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "22999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "23000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051199",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051200",
+        "capacity": "2097152",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "2102400",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "9223372036854775807",
+        "capacity": "1073741824",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      }
+    ],
+    "addresses": [
+      {
+        "version": 2,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "tmca1zqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqkhwj",
+        "script": "52200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 2,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "tmca1zqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0sg5a4wt",
+        "script": "5220000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 2,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "tmca1zlllllllllllllllllllllllllllllllllllllllllllllllllllsr74x89",
+        "script": "5220ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      {
+        "version": 3,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "tmca1rqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq7txjnv",
+        "script": "53200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 3,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "tmca1rqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0shldsn4",
+        "script": "5320000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 3,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "tmca1rlllllllllllllllllllllllllllllllllllllllllllllllllllsu49r6m",
+        "script": "5320ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    ]
+  },
+  {
+    "network": "signet",
+    "challenge": "51515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151",
+    "genesis": "eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b",
+    "genesis_bytes": "6bf3e139e04281503cda608113ce01e67eba870324c96c05910d9b46232bbeee",
+    "rpc_chain": "signet",
+    "rpc_port": 27774,
+    "p2p_port": 27779,
+    "hrp": "tmca",
+    "message_start": "ae285478",
+    "expected_challenge": "51515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151",
+    "capacity": [
+      {
+        "height": "0",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "7999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "8000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "16999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "17000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "22999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "23000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051199",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051200",
+        "capacity": "2097152",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "2102400",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "9223372036854775807",
+        "capacity": "1073741824",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      }
+    ],
+    "addresses": [
+      {
+        "version": 2,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "tmca1zqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqkhwj",
+        "script": "52200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 2,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "tmca1zqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0sg5a4wt",
+        "script": "5220000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 2,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "tmca1zlllllllllllllllllllllllllllllllllllllllllllllllllllsr74x89",
+        "script": "5220ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      {
+        "version": 3,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "tmca1rqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq7txjnv",
+        "script": "53200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 3,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "tmca1rqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0shldsn4",
+        "script": "5320000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 3,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "tmca1rlllllllllllllllllllllllllllllllllllllllllllllllllllsu49r6m",
+        "script": "5320ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    ]
+  },
+  {
+    "network": "signet",
+    "challenge": "5151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151",
+    "genesis": "eebe2b23469b0d91056cc9240387ba7ee601ce138160da3c508142e039e1f36b",
+    "genesis_bytes": "6bf3e139e04281503cda608113ce01e67eba870324c96c05910d9b46232bbeee",
+    "rpc_chain": "signet",
+    "rpc_port": 27774,
+    "p2p_port": 27779,
+    "hrp": "tmca",
+    "message_start": "00ac9adb",
+    "expected_challenge": "5151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151",
+    "capacity": [
+      {
+        "height": "0",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "7999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "8000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "16999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "17000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "22999",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "23000",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051199",
+        "capacity": "1048576",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "1051200",
+        "capacity": "2097152",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "2102400",
+        "capacity": "4194304",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      },
+      {
+        "height": "9223372036854775807",
+        "capacity": "1073741824",
+        "activation": {
+          "mercahash_v2": false,
+          "mercaweave": false,
+          "witness_resource": false
+        }
+      }
+    ],
+    "addresses": [
+      {
+        "version": 2,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "tmca1zqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpqkhwj",
+        "script": "52200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 2,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "tmca1zqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0sg5a4wt",
+        "script": "5220000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 2,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "tmca1zlllllllllllllllllllllllllllllllllllllllllllllllllllsr74x89",
+        "script": "5220ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      {
+        "version": 3,
+        "program": "0000000000000000000000000000000000000000000000000000000000000000",
+        "text": "tmca1rqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq7txjnv",
+        "script": "53200000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "version": 3,
+        "program": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "text": "tmca1rqqqsyqcyq5rqwzqfpg9scrgwpugpzysnzs23v9ccrydpk8qarc0shldsn4",
+        "script": "5320000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      },
+      {
+        "version": 3,
+        "program": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "text": "tmca1rlllllllllllllllllllllllllllllllllllllllllllllllllllsu49r6m",
+        "script": "5320ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    ]
+  }
+]

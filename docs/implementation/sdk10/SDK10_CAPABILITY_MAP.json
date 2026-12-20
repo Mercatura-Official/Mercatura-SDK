@@ -22,10 +22,12 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "go_package_plan": "addresses",
-      "go_interface": null,
+      "go_interface": "addresses.Kind",
       "observable_behavior": "Idiomatic TypeScript literal union, type-only; runtime values are exact approved strings",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -47,10 +49,12 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "go_package_plan": "addresses",
-      "go_interface": null,
+      "go_interface": "addresses.Recognize",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -72,10 +76,12 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "go_package_plan": "addresses",
-      "go_interface": null,
+      "go_interface": "addresses.Address",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -97,10 +103,12 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "go_package_plan": "addresses",
-      "go_interface": null,
+      "go_interface": "addresses.ScriptPubKey",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -169,10 +177,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.RPCUnits",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -191,10 +201,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.Amount",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -213,10 +225,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.SignedAmount",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -235,10 +249,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.FeeRate",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -257,10 +273,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.FeeSize",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -279,10 +297,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.AuthorizationWitnessSize",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -301,10 +321,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.AuthorizationCost",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -323,10 +345,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.CheckedTotal",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -345,10 +369,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.Balance",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -367,10 +393,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.TransactionBalance",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -389,10 +417,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.FeeQuote",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -411,10 +441,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.FeeLimits",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -433,10 +465,12 @@
         "specifications/SDK_MONETARY_SPECIFICATION.md"
       ],
       "go_package_plan": "amounts",
-      "go_interface": null,
+      "go_interface": "amounts.HistoricalTotal + amounts.Aggregate",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -587,10 +621,12 @@
         "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md"
       ],
       "go_package_plan": "blockchain",
-      "go_interface": null,
+      "go_interface": "transactions.Outpoint",
       "observable_behavior": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -5089,10 +5125,12 @@
         "specifications/SDK_PROTOCOL_SPECIFICATION.md"
       ],
       "go_package_plan": "network",
-      "go_interface": null,
+      "go_interface": "network.Name",
       "observable_behavior": "Idiomatic TypeScript literal union, type-only; runtime values are exact approved strings",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -5111,10 +5149,12 @@
         "specifications/SDK_PROTOCOL_SPECIFICATION.md"
       ],
       "go_package_plan": "network",
-      "go_interface": null,
+      "go_interface": "network.Parameters",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -5133,10 +5173,12 @@
         "specifications/SDK_PROTOCOL_SPECIFICATION.md"
       ],
       "go_package_plan": "network",
-      "go_interface": null,
+      "go_interface": "network.New",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -6702,10 +6744,12 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "go_package_plan": "transactions",
-      "go_interface": null,
+      "go_interface": "transactions.TransactionID",
       "observable_behavior": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -6729,10 +6773,12 @@
         "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
       ],
       "go_package_plan": "transactions",
-      "go_interface": null,
+      "go_interface": "transactions.WitnessTransactionID",
       "observable_behavior": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "tests": [
+        "SDK10_3_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -10374,33 +10420,39 @@
           "typescript_methods": [
             "kind"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Kind"
         },
         {
           "python_method": "text",
           "typescript_methods": [
             "text"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "String"
         },
         {
           "python_method": "script_pub_key",
           "typescript_methods": [
             "scriptPubKey"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ScriptPubKey"
         },
         {
           "python_method": "parse",
           "typescript_methods": [
             "parse"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Parse"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "addresses.Address",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "evidence": [
+        "SDK10_3_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.addresses.__init__.ScriptPubKey",
@@ -10413,19 +10465,23 @@
           "typescript_methods": [
             "kind"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Kind"
         },
         {
           "python_method": "address",
           "typescript_methods": [
             "address"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Address"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "addresses.ScriptPubKey",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "evidence": [
+        "SDK10_3_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.addresses.__init__.AddressClient",
@@ -10456,26 +10512,31 @@
           "typescript_methods": [
             "parse"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Parse"
         },
         {
           "python_method": "from_rpc",
           "typescript_methods": [
             "fromRpc"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "FromRPC"
         },
         {
           "python_method": "to_json",
           "typescript_methods": [
             "toJSON"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "MarshalJSON"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "amounts.Amount",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "evidence": [
+        "SDK10_3_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.FeeRate",
@@ -10488,26 +10549,31 @@
           "typescript_methods": [
             "fee"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Fee"
         },
         {
           "python_method": "from_rpc_maxfeerate",
           "typescript_methods": [
             "fromRpcMaxFeeRate"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "MaxFeeRateFromRPC"
         },
         {
           "python_method": "from_rpc_wallet_fee_rate",
           "typescript_methods": [
             "fromRpcWalletFeeRate"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "WalletFeeRateFromRPC"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "amounts.FeeRate",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "evidence": [
+        "SDK10_3_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.FeeSize",
@@ -10520,26 +10586,31 @@
           "typescript_methods": [
             "weight"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Weight"
         },
         {
           "python_method": "virtual",
           "typescript_methods": [
             "virtual"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Virtual"
         },
         {
           "python_method": "effective",
           "typescript_methods": [
             "effective"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Effective"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "amounts.FeeSize",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "evidence": [
+        "SDK10_3_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.FeeQuote",
@@ -10552,12 +10623,15 @@
           "typescript_methods": [
             "fee"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Fee"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "amounts.FeeQuote",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "evidence": [
+        "SDK10_3_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.amounts.__init__.FeeLimits",
@@ -10570,12 +10644,15 @@
           "typescript_methods": [
             "validate"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Validate"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "amounts.FeeLimits",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "evidence": [
+        "SDK10_3_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.blockchain.__init__.ChainObservation",
@@ -15901,82 +15978,95 @@
           "typescript_methods": [
             "expectedSignetChallenge"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ExpectedSignetChallenge"
         },
         {
           "python_method": "defaults",
           "typescript_methods": [
             "defaults"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "ReferenceJSON (select profile by Name)"
         },
         {
           "python_method": "rpc_chain",
           "typescript_methods": [
             "rpcChain"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "RPCChain"
         },
         {
           "python_method": "rpc_port",
           "typescript_methods": [
             "rpcPort"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "RPCPort"
         },
         {
           "python_method": "p2p_port",
           "typescript_methods": [
             "p2pPort"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "P2PPort"
         },
         {
           "python_method": "bech32_hrp",
           "typescript_methods": [
             "bech32Hrp"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "Bech32HRP"
         },
         {
           "python_method": "genesis_bytes",
           "typescript_methods": [
             "genesisBytes"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "GenesisBytes"
         },
         {
           "python_method": "message_start",
           "typescript_methods": [
             "messageStart"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "MessageStart"
         },
         {
           "python_method": "verify_identity",
           "typescript_methods": [
             "verifyIdentity"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "VerifyIdentity"
         },
         {
           "python_method": "activation",
           "typescript_methods": [
             "activation"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Activation"
         },
         {
           "python_method": "capacity_bytes",
           "typescript_methods": [
             "capacityBytes"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "CapacityBytes"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "network.Parameters",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "evidence": [
+        "SDK10_3_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.rpc.client.RPCClient",

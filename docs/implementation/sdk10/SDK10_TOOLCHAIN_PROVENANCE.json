@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "go": {
+    "schema_version": 1,
+    "recorded_utc": "2026-12-20T05:53:20.948082+00:00",
+    "source_url": "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz",
+    "artifact": {
+      "filename": "go1.27.5.linux-amd64.tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "version": "go1.27.5",
+      "sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+      "size": 70771336,
+      "kind": "archive"
+    },
+    "archive_sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+    "installation": ".qualification/sdk10/toolchains/go1.27.5/go",
+    "license": "BSD-3-Clause",
+    "license_sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "review": "Official stable go1.27.5 security release 2026-12-08; includes JSON/HTTP/cgo/TLS fixes; no automatic toolchain downloads (GOTOOLCHAIN=local). Linux amd64 development baseline only.",
+    "qualification": "PASS Go compiler/exact JSON, cgo SQLite, Go race smoke; complete SDK qualification pending",
+    "release_metadata_url": "https://go.dev/dl/?mode=json"
+  },
+  "platform": "Ubuntu22.04 Linux amd64 WSL2; glibc2.35",
+  "native_compiler": {
+    "identity": "GCC/G++11.4.0",
+    "distribution_version": "11.4.0-1ubuntu1~22.04.5",
+    "role": "BUILD; existing compiler",
+    "license": "GPL-3.0-or-later WITH GCC-exception-3.1; existing authorized compiler only, no new GPL production library adoption",
+    "source": "Ubuntu signed APT package index; exact binary checksum recorded",
+    "security_review": "https://ubuntu.com/security/notices/USN-9793-1 installed version matches fixed package"
+  },
+  "sqlite": {
+    "identity": "SQLite",
+    "version": "3.37.2",
+    "distribution_version": "3.37.2-2ubuntu0.10",
+    "role": "NATIVE RUNTIME candidate; independent Go provider pending SDK10.8",
+    "license": "Public domain; Debian packaging notices retained in system copyright file",
+    "provenance_review": "Existing accepted Python engine; Ubuntu package metadata and installed header/library identities retained. No new engine source vendored.",
+    "security_review": "https://ubuntu.com/security/notices/USN-9511-1 installed revision matches fixed package",
+    "provider_choice": "In-repository cgo adapter; no external Go module; transactional migration/interruption/backup qualification mandatory"
+  },
+  "installed_sha256": {
+    "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6": "80f2dcdb46bca270633ca0438ba5d6a18fea3baa67246c3d7a1cedafd95f6d96",
+    "/usr/include/sqlite3.h": "de5b5775b52d5575e5e99d5bb706cdbcf6cc2328d67760f3a7823592be00e146",
+    "/usr/bin/x86_64-linux-gnu-gcc-11": "8523dc4c746ae72c8c27e437c272fd7d7065cca9274a16d06d2d09895d5501dc",
+    "/usr/share/doc/libsqlite3-0/copyright": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873",
+    "/usr/share/doc/gcc-11/copyright": "c2ff6bea4ff8eb81e93a10878e3a03db5015051b32272b363a6f23d3b86b11a2"
+  },
+  "evidence": {
+    ".qualification/sdk10/baseline/input-audit.txt": "a42916b8e2c14fae8108c3c199e91f4a77fd0d6e41d4eea83a9bc7bf847b37ee",
+    ".qualification/sdk10/baseline/toolchain-smoke-attempt2.txt": "1ad6574b8016c465c309cb6805ae45ec5216e1890be71c9bffc4421ac1c72637",
+    ".qualification/sdk10/baseline/frozen-core-history.txt": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+    ".qualification/sdk10/baseline/toolchain-smoke-attempt1.txt": "61fc2df7a8f58ee6f2d15962a7f8bf96412edea85532f4bed95258ebe04b4657",
+    ".qualification/sdk10/baseline/INPUT_AUDIT.json": "5924754cd670006f49f313f90d37ea26c1a59c47ec63c608d376ceaf39586661",
+    ".qualification/sdk10/baseline/ubuntu-package-provenance.txt": "dd20cc4e50f1b842cfda9062e5acca1dfca6c7e3bbd76ca36c6428fa85aaea7e"
+  },
+  "go_modules_adopted": [],
+  "runtime_native_library": "Existing libmercatura 1.0.0 ABI65536/capabilities1023; native SDK1.0.0-dev development baseline",
+  "limits": [
+    "No production/deployment/stable release qualification",
+    "Go1.25 initial language minimum; actual supported tested compiler1.27.5 only",
+    "No complete Go storage/native/financial acceptance inferred from compiler smoke"
+  ]
+}

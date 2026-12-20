@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "OWNER_AUTHORIZED_SDK10_IMPLEMENTATION",
+  "sdk9_owner_acceptance": "Explicit standalone SDK10 directive accepts completed SDK9",
+  "sdk9_receipt_commit": "9a18ba2a85a694adb9d2bb54ee51059a31cff594",
+  "sdk9_implementation_commit": "5fd581b3792ad23cf880f3871d65eb3e679d71cf",
+  "authorized_scope": "Complete SDK10.1 through SDK10.16 without routine subphase approvals; preserve frozen specifications and accepted implementations",
+  "branch": "main",
+  "origin": "https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK",
+  "version": "1.0.0-dev",
+  "overall_start": 82,
+  "overall_target": 88,
+  "automatic_transition_to_sdk11": false,
+  "publication_authorized": false,
+  "core_modifications_authorized": false,
+  "private_decision_history": "Local-only Git-ignored; excluded from tracked technical records"
+}

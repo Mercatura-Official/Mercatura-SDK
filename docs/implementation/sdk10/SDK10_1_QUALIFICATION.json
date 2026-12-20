@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK10.1",
+  "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T05:57:10.398206+00:00",
+  "sdk9_owner_acceptance": "SDK10_OWNER_AUTHORIZATION.json",
+  "sdk9_receipt_commit": "9a18ba2a85a694adb9d2bb54ee51059a31cff594",
+  "authoritative_main_verified": "9a18ba2a85a694adb9d2bb54ee51059a31cff594",
+  "frozen_hashes": 110,
+  "native_artifacts": 11,
+  "native_exports": 48,
+  "python_declaration_mappings": 405,
+  "public_methods": 902,
+  "class_entries": 179,
+  "storage_provider_operations": 102,
+  "error_codes": 124,
+  "rpc_catalogue": 160,
+  "typescript_runtime_exports": 378,
+  "typescript_type_exports": 180,
+  "prior_unique_cases": 525,
+  "prior_source_executions": 1050,
+  "prior_installed_executions": 2100,
+  "toolchain_smoke_cases": 3,
+  "toolchain_smoke_executions": 3,
+  "scope": "Baseline qualification only; no Go financial functionality accepted",
+  "evidence_sha256": {
+    ".qualification/sdk10/baseline/input-audit.txt": "a42916b8e2c14fae8108c3c199e91f4a77fd0d6e41d4eea83a9bc7bf847b37ee",
+    ".qualification/sdk10/baseline/toolchain-smoke-attempt2.txt": "1ad6574b8016c465c309cb6805ae45ec5216e1890be71c9bffc4421ac1c72637",
+    ".qualification/sdk10/baseline/frozen-core-history.txt": "3da699c42378d8674539f9b542e09a8be9e852d065ca7d716d2553ce7c1e7b9f",
+    ".qualification/sdk10/baseline/toolchain-smoke-attempt1.txt": "61fc2df7a8f58ee6f2d15962a7f8bf96412edea85532f4bed95258ebe04b4657",
+    ".qualification/sdk10/baseline/INPUT_AUDIT.json": "5924754cd670006f49f313f90d37ea26c1a59c47ec63c608d376ceaf39586661",
+    ".qualification/sdk10/baseline/ubuntu-package-provenance.txt": "dd20cc4e50f1b842cfda9062e5acca1dfca6c7e3bbd76ca36c6428fa85aaea7e"
+  },
+  "technical_records": [
+    "SDK10_ARCHITECTURE.md",
+    "SDK10_CAPABILITY_MAP.json",
+    "SDK10_REQUIREMENT_GATES.json",
+    "SDK10_TOOLCHAIN_PROVENANCE.json"
+  ],
+  "failed_attempts": [
+    {
+      "log": ".qualification/sdk10/baseline/toolchain-smoke-attempt1.txt",
+      "disposition": "Environment CC wrapper points ccache at read-only runtime directory; explicit existing /usr/bin/gcc and /usr/bin/g++ pass; no test omitted"
+    }
+  ],
+  "accepted_sdk10_before_sync": 0,
+  "accepted_overall_before_sync": 82,
+  "sdk11_started": false
+}

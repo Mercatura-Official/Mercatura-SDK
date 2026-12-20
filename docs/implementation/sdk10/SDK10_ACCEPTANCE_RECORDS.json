@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "subphases": [
+    {
+      "id": "SDK10.1",
+      "title": "Baseline and architecture",
+      "weight": 3,
+      "status": "IN_PROGRESS",
+      "commit": null
+    },
+    {
+      "id": "SDK10.2",
+      "title": "Go module and public interfaces",
+      "weight": 3,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.3",
+      "title": "Network and monetary primitives",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.4",
+      "title": "Unified error architecture",
+      "weight": 3,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.5",
+      "title": "RPC transport and compatibility",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.6",
+      "title": "Blockchain and transaction interfaces",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.7",
+      "title": "Native cgo binding",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.8",
+      "title": "Storage and durable state",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.9",
+      "title": "Independent Standard PQ wallets",
+      "weight": 9,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.10",
+      "title": "MercaWeave wallets and transactions",
+      "weight": 9,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.11",
+      "title": "Exchange integration",
+      "weight": 10,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.12",
+      "title": "Merchant integration",
+      "weight": 9,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.13",
+      "title": "Events and webhooks",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.14",
+      "title": "Documentation and examples",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.15",
+      "title": "Integrated qualification",
+      "weight": 11,
+      "status": "NOT_STARTED",
+      "commit": null
+    },
+    {
+      "id": "SDK10.16",
+      "title": "Final audit",
+      "weight": 2,
+      "status": "NOT_STARTED",
+      "commit": null
+    }
+  ],
+  "sdk10_accepted_percent": 0,
+  "overall_accepted_percent": 82,
+  "last_synchronized_commit": "9a18ba2a85a694adb9d2bb54ee51059a31cff594"
+}

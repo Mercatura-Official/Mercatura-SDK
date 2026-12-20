@@ -1,0 +1,1118 @@
+{
+  "schema_version": 1,
+  "status": "IMPLEMENTATION_PENDING",
+  "source": "Standalone owner-authorized SDK10 directive; frozen requirements and accepted SDK9 behavior remain authoritative",
+  "frozen_requirements": [
+    {
+      "id": "ARCH-001",
+      "title": "Layered architecture",
+      "origin_phase": "SDK2.1",
+      "source": "specifications/SDK_ARCHITECTURE.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK9",
+        "SDK10"
+      ],
+      "completion_criteria": "RPC and native layers remain independently usable",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "ARCH-002",
+      "title": "Repository and package separation",
+      "origin_phase": "SDK2.2",
+      "source": "specifications/SDK_REPOSITORY_ARCHITECTURE.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK9",
+        "SDK10",
+        "SDK12"
+      ],
+      "completion_criteria": "Qualified package layouts and installation tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "NET-001",
+      "title": "Explicit network identity",
+      "origin_phase": "SDK2.3",
+      "source": "specifications/SDK_PROTOCOL_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK6",
+        "SDK7"
+      ],
+      "completion_criteria": "Genesis and network mismatch rejection tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "NET-002",
+      "title": "Protocol and activation constants",
+      "origin_phase": "SDK2.3",
+      "source": "specifications/SDK_PROTOCOL_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK6",
+        "SDK7"
+      ],
+      "completion_criteria": "Pinned Core parity and activation boundary tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "MONEY-001",
+      "title": "Exact monetary arithmetic",
+      "origin_phase": "SDK2.4",
+      "source": "specifications/SDK_MONETARY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10"
+      ],
+      "completion_criteria": "Integer arithmetic and cross-language amount parity",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "MONEY-002",
+      "title": "Deterministic fee accounting",
+      "origin_phase": "SDK2.4",
+      "source": "specifications/SDK_MONETARY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8"
+      ],
+      "completion_criteria": "Fee rounding, bounds and Core parity tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RPC-001",
+      "title": "Authenticated bounded RPC transport",
+      "origin_phase": "SDK2.5",
+      "source": "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK9",
+        "SDK10"
+      ],
+      "completion_criteria": "Transport authentication and resource limit tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RPC-002",
+      "title": "Financial execution uncertainty",
+      "origin_phase": "SDK2.5",
+      "source": "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK8"
+      ],
+      "completion_criteria": "Ambiguous mutation reconciliation tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "RPC-003",
+      "title": "Typed schemas and errors",
+      "origin_phase": "SDK2.6",
+      "source": "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK9",
+        "SDK10"
+      ],
+      "completion_criteria": "Response validation and structured error parity",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CHAIN-001",
+      "title": "Blockchain and transaction interfaces",
+      "origin_phase": "SDK2.7",
+      "source": "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK6",
+        "SDK7"
+      ],
+      "completion_criteria": "Typed block, transaction and UTXO integration tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CHAIN-002",
+      "title": "Separate transaction lifecycle stages",
+      "origin_phase": "SDK2.7",
+      "source": "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8"
+      ],
+      "completion_criteria": "Explicit authorization and broadcast safety tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "EX-001",
+      "title": "Durable deposit accounting",
+      "origin_phase": "SDK2.8",
+      "source": "specifications/SDK_EXCHANGE_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK4"
+      ],
+      "completion_criteria": "Duplicate deposit and reorganization tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "EX-002",
+      "title": "Withdrawal journaling and batching",
+      "origin_phase": "SDK2.8",
+      "source": "specifications/SDK_EXCHANGE_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK4"
+      ],
+      "completion_criteria": "Durable operation identity and exact fee allocation",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "NATIVE-001",
+      "title": "Shared native C ABI",
+      "origin_phase": "SDK2.9",
+      "source": "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK5",
+        "SDK9",
+        "SDK10"
+      ],
+      "completion_criteria": "ABI compatibility and resource ownership tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "NATIVE-002",
+      "title": "Secure native cryptography",
+      "origin_phase": "SDK2.9",
+      "source": "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK5"
+      ],
+      "completion_criteria": "Pinned implementation parity and randomness tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "PQ-001",
+      "title": "Standard PQ key derivation",
+      "origin_phase": "SDK2.10",
+      "source": "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK5",
+        "SDK6"
+      ],
+      "completion_criteria": "Permanent vectors and Core interoperability",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "PQ-002",
+      "title": "Standard PQ transaction authorization",
+      "origin_phase": "SDK2.10",
+      "source": "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK5",
+        "SDK6"
+      ],
+      "completion_criteria": "Native signing, verification and PSBT parity",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "MW-001",
+      "title": "MercaWeave grouped authorization",
+      "origin_phase": "SDK2.11",
+      "source": "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK5",
+        "SDK7"
+      ],
+      "completion_criteria": "Group commitment and authorization interoperability",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "MW-002",
+      "title": "MercaWeave recovery and PSBT",
+      "origin_phase": "SDK2.11",
+      "source": "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK7"
+      ],
+      "completion_criteria": "Group recovery and transaction lifecycle tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "WALLET-001",
+      "title": "Encrypted independent wallet storage",
+      "origin_phase": "SDK2.12",
+      "source": "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK6"
+      ],
+      "completion_criteria": "Authenticated encryption and persistence qualification",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "WALLET-002",
+      "title": "Complete wallet recovery",
+      "origin_phase": "SDK2.12",
+      "source": "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK6",
+        "SDK7"
+      ],
+      "completion_criteria": "Recovery, rescan and accounting reconciliation tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "MERCHANT-001",
+      "title": "Direct merchant payments",
+      "origin_phase": "SDK2.13",
+      "source": "specifications/SDK_MERCHANT_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK8"
+      ],
+      "completion_criteria": "Invoice lifecycle and exact settlement tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "MERCHANT-002",
+      "title": "Refund and webhook safety",
+      "origin_phase": "SDK2.13",
+      "source": "specifications/SDK_MERCHANT_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK8"
+      ],
+      "completion_criteria": "Authorized refunds and authenticated event delivery",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "EVENT-001",
+      "title": "Durable normalized events",
+      "origin_phase": "SDK2.14",
+      "source": "specifications/SDK_EVENT_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK8"
+      ],
+      "completion_criteria": "Checkpoint, replay and duplicate delivery tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "EVENT-002",
+      "title": "Reorganization reconciliation",
+      "origin_phase": "SDK2.14",
+      "source": "specifications/SDK_EVENT_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK6",
+        "SDK7",
+        "SDK8"
+      ],
+      "completion_criteria": "Live regtest reorganization and recovery tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "LANG-001",
+      "title": "Python binding",
+      "origin_phase": "SDK2.15",
+      "source": "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK5",
+        "SDK6",
+        "SDK7"
+      ],
+      "completion_criteria": "Typed interfaces and native binding parity",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "LANG-002",
+      "title": "TypeScript binding",
+      "origin_phase": "SDK2.15",
+      "source": "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK9"
+      ],
+      "completion_criteria": "Node-API and exact bigint parity tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "LANG-003",
+      "title": "Go binding",
+      "origin_phase": "SDK2.15",
+      "source": "specifications/SDK_LANGUAGE_BINDING_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK10"
+      ],
+      "completion_criteria": "RPC-only and cgo integration tests",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SEC-001",
+      "title": "Continuous security qualification",
+      "origin_phase": "SDK2.16",
+      "source": "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK5",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11"
+      ],
+      "completion_criteria": "Applicable security invariants and regression evidence",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "SEC-002",
+      "title": "Mandatory release gates",
+      "origin_phase": "SDK2.16",
+      "source": "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK11",
+        "SDK12"
+      ],
+      "completion_criteria": "Complete qualification records and finding disposition",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "LIC-001",
+      "title": "MIT and inherited attribution",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK5",
+        "SDK12"
+      ],
+      "completion_criteria": "File-level licensing and package notice review",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "DEP-001",
+      "title": "Dependency provenance and qualification",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK3",
+        "SDK4",
+        "SDK5",
+        "SDK6",
+        "SDK7",
+        "SDK8",
+        "SDK9",
+        "SDK10",
+        "SDK11",
+        "SDK12"
+      ],
+      "completion_criteria": "Exact pins, reviewed licensing and qualified dependencies",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "REL-001",
+      "title": "Joint Core and SDK compatibility",
+      "origin_phase": "SDK2.16",
+      "source": "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK11",
+        "SDK12"
+      ],
+      "completion_criteria": "Joint release audit and maintained compatibility matrix",
+      "implementation_status": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "REL-002",
+      "title": "Authenticated release artifacts",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "implementation_phases": [
+        "SDK12"
+      ],
+      "completion_criteria": "SBOM, checksums, signing and provenance evidence",
+      "implementation_status": "NOT_IMPLEMENTED"
+    }
+  ],
+  "subphases": [
+    {
+      "id": "SDK10.1",
+      "title": "Baseline and architecture",
+      "weight": 3,
+      "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.1.1",
+          "requirement": "SDK9 owner acceptance and direct authoritative synchronization",
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_1_QUALIFICATION.json",
+            "SDK10_TOOLCHAIN_PROVENANCE.json"
+          ]
+        },
+        {
+          "id": "SDK10.1.2",
+          "requirement": "110 frozen hashes; Core source/binaries; accepted Python/TypeScript snapshots",
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_1_QUALIFICATION.json",
+            "SDK10_TOOLCHAIN_PROVENANCE.json"
+          ]
+        },
+        {
+          "id": "SDK10.1.3",
+          "requirement": "Native 11 artifacts/48 exports; ABI/capabilities; historical evidence digests",
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_1_QUALIFICATION.json",
+            "SDK10_TOOLCHAIN_PROVENANCE.json"
+          ]
+        },
+        {
+          "id": "SDK10.1.4",
+          "requirement": "Pinned Go/native compiler/SQLite candidate provenance, licensing and advisory review",
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_1_QUALIFICATION.json",
+            "SDK10_TOOLCHAIN_PROVENANCE.json"
+          ]
+        },
+        {
+          "id": "SDK10.1.5",
+          "requirement": "Complete requirement/capability/method maps; fixture ownership and permanent continuation",
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_1_QUALIFICATION.json",
+            "SDK10_TOOLCHAIN_PROVENANCE.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SDK10.2",
+      "title": "Go module and public interfaces",
+      "weight": 3,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.2.1",
+          "requirement": "Module identity/version and package boundaries",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.2.2",
+          "requirement": "Documented constructors, zero values, contexts and explicit lifecycle",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.2.3",
+          "requirement": "No import financial/network/native actions or uncontrolled workers",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.2.4",
+          "requirement": "Public API/dependency inventories and isolated module consumer",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.3",
+      "title": "Network and monetary primitives",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.3.1",
+          "requirement": "All network/default/custom signet profiles and identity",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.3.2",
+          "requirement": "Protocol constants, activation, capacity, addresses and identifiers",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.3.3",
+          "requirement": "Checked integer amounts; immutable bounded aggregate accounting",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.3.4",
+          "requirement": "Exact JSON, parsing, fees and all applicable shared boundaries",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.4",
+      "title": "Unified error architecture",
+      "weight": 3,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.4.1",
+          "requirement": "124 numeric identities and categories; shared registry parity",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.4.2",
+          "requirement": "Core codes, context, outcome, compatibility and recovery states",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.4.3",
+          "requirement": "Structured wrapping/errors.Is/errors.As and sanitized diagnostics",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.5",
+      "title": "RPC transport and compatibility",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.5.1",
+          "requirement": "160-entry applicable catalogue and typed financial boundary",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.5.2",
+          "requirement": "HTTP/TLS/auth/cookie/wallet paths and verified physical connections",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.5.3",
+          "requirement": "Bounded pooling/size/work/deadlines/context and exact JSON/envelopes/IDs",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.5.4",
+          "requirement": "Capabilities, compatibility and default/custom signet; SDK3-RPC-001/NET-002",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.5.5",
+          "requirement": "Read-only retries, batch, socket replacement/failures and ambiguous financial dispatch",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.6",
+      "title": "Blockchain and transaction interfaces",
+      "weight": 6,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.6.1",
+          "requirement": "Blockchain status/blocks/headers/tips/UTXO/mempool/transaction/mining",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.6.2",
+          "requirement": "Wire parsing/serialization, prevouts, fees and eligibility",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.6.3",
+          "requirement": "Ordered repeated destinations, raw/PSBT/signing/submission/reconciliation",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.6.4",
+          "requirement": "Owned live regtest; preserve offline reserved inputs and original evidence",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.7",
+      "title": "Native cgo binding",
+      "weight": 8,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.7.1",
+          "requirement": "All 48 applicable native ABI exports and capability checks",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.7.2",
+          "requirement": "cgo pointers, ownership, opaque secrets, close and concurrent cancellation",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.7.3",
+          "requirement": "Native error translation, bounded expensive work and wallet-lock semantics",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.7.4",
+          "requirement": "RPC-only CGO_ENABLED=0; real native interop, race and sanitizer evidence",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.8",
+      "title": "Storage and durable state",
+      "weight": 7,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.8.1",
+          "requirement": "SQLite candidate/provider exact integers/resource/cancellation qualification",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.8.2",
+          "requirement": "All wallet/exchange schemas and 36 historical migrations with object/identity preservation",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.8.3",
+          "requirement": "Permanent claims/ownership/reservations/original bytes/journals/events/recovery",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.8.4",
+          "requirement": "Indexed bounded queries without lifetime ceilings",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.8.5",
+          "requirement": "Concurrent init/claims/rollback/interruption/restart/exhaustion/commit ambiguity",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.9",
+      "title": "Independent Standard PQ wallets",
+      "weight": 9,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.9.1",
+          "requirement": "Create/derive/import/encrypted/watch-only/offline/locked custody and password changes",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.9.2",
+          "requirement": "Permanent issuance, UTXO sync/reorg/balance/reservations/coin selection/fees",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.9.3",
+          "requirement": "Explicit authority, opaque handles, epochs/generation/lock revocation",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.9.4",
+          "requirement": "Sign/portable PSBT/offline/finalize/submit with permanent original bytes and holds",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.9.5",
+          "requirement": "Authenticated backup/restore/historical recovery and independent readiness",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.9.6",
+          "requirement": "Bidirectional portable Python/TypeScript/Go and owned live qualification",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.10",
+      "title": "MercaWeave wallets and transactions",
+      "weight": 9,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.10.1",
+          "requirement": "Groups/identity/commitments/namespace/distribution/ownership/idempotency/retirement",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.10.2",
+          "requirement": "Recovery attestations and original distribution/retirement evidence",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.10.3",
+          "requirement": "Grouped/mixed transactions/fees/resources/native/offline/PSBT/consolidation",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.10.4",
+          "requirement": "Watch-only/backups; correct canonical bounded export with sentinel",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.10.5",
+          "requirement": "Competing handles complete out of order; portable interop and owned Core qualification",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.11",
+      "title": "Exchange integration",
+      "weight": 10,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.11.1",
+          "requirement": "Instances/wallet roles/backup readiness/permanent customer deposits/settlement/reorg/credits",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.11.2",
+          "requirement": "Withdrawal request/approval/claims/reservations/immutable batches/repeated outputs/exact fees",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.11.3",
+          "requirement": "Original signed evidence/uncertain recovery/consolidation/internal transfers",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.11.4",
+          "requirement": "Hot/cold liquidity/replenishment authorization/offline PSBT/treasury",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.11.5",
+          "requirement": "Accounting/reconciliation/durable events/replay/recovery; default 24 confirmations",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.11.6",
+          "requirement": "Concurrency/fencing/bounded queues/stale workers/cancellation and independent live Go workflows",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.12",
+      "title": "Merchant integration",
+      "weight": 9,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.12.1",
+          "requirement": "Registration/URIs/QR/permanent addresses/invoice lifecycle/exact payment accounting",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.12.2",
+          "requirement": "Partial/excess/late/expired policies/confirmations/settlement/reorganizations; default six",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.12.3",
+          "requirement": "Explicit authorized refunds/destinations/partial accounting/payouts/treasury/consolidation",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.12.4",
+          "requirement": "Multi-merchant scopes/processors/grants/revocation/durable reports",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.12.5",
+          "requirement": "SDK8-ACCESS-001 watch-only facades; offline custody and owned live financial qualification",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.13",
+      "title": "Events and webhooks",
+      "weight": 5,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.13.1",
+          "requirement": "Permanent identities/order/replay/consumers/acknowledgement/restart/bounded delivery",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.13.2",
+          "requirement": "Approved length-framed HMAC-SHA3-384 exact bytes; inclusive 300 seconds",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.13.3",
+          "requirement": "Six attempts/15,60,300,900,3600 delays; fresh timestamp/stable body and ID",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.13.4",
+          "requirement": "TLS/dedup/dedicated per-merchant secrets/persistent retry state/exact integers",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.13.5",
+          "requirement": "Four shared vectors and three-language owned TLS/retry/restart/replay",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.14",
+      "title": "Documentation and examples",
+      "weight": 4,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.14.1",
+          "requirement": "Installation/toolchains/native/CGO/RPC/network/money/errors/contexts/resources/concurrency",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.14.2",
+          "requirement": "Standard PQ/MercaWeave/mixed/watch-only/offline/PSBT/backup/recovery",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.14.3",
+          "requirement": "Exchange/deposits/withdrawals/consolidation/hot-cold/accounting",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.14.4",
+          "requirement": "Merchant/processors/invoices/refunds/events/webhooks/reconciliation",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.14.5",
+          "requirement": "Actual executable examples/API inventory/links/configuration and compatibility limits",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.14.6",
+          "requirement": "MercaWeave eligibility/conditional savings/custody/distribution/retirement/recovery/alternatives",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.15",
+      "title": "Integrated qualification",
+      "weight": 11,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.15.1",
+          "requirement": "Module/isolated consumers/public interfaces/dependency/license/native handling/RPC-only",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.15.2",
+          "requirement": "Protocol/shared vectors/address/amount/error/RPC/transactions/PSBT/crypto/fees",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.15.3",
+          "requirement": "Native resource/lock/cancel/concurrency/interop/sanitizer and race",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.15.4",
+          "requirement": "Storage migrations/process failure/claims/pagination/exhaustion/backup/restart",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.15.5",
+          "requirement": "Independent Standard PQ/MercaWeave/mixed/watch-only/offline/recovery/ambiguous submission",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.15.6",
+          "requirement": "Exchange live financial and concurrent accounting/recovery",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.15.7",
+          "requirement": "Merchant live payment/refund/scope/access/watch-only/payout qualification",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.15.8",
+          "requirement": "Events/webhook replay/dedup/TLS/restart and three-language formats",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.15.9",
+          "requirement": "Complete 405 declaration/902 method applicable parity and traceability",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.15.10",
+          "requirement": "go test, go test -race, go vet, applicable targeted fuzz/property checks",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.15.11",
+          "requirement": "Examples/docs/security findings/restrictions/evidence source and consumer count separation",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SDK10.16",
+      "title": "Final audit",
+      "weight": 2,
+      "status": "NOT_STARTED",
+      "commit": null,
+      "requirements": [
+        {
+          "id": "SDK10.16.1",
+          "requirement": "All 16 subphases accepted with separate commits and final technical inventories",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.16.2",
+          "requirement": "No unresolved mandatory SDK10 requirement or HIGH/CRITICAL finding",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.16.3",
+          "requirement": "110 frozen hashes, Core, Python, TypeScript, native, historical snapshots intact",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.16.4",
+          "requirement": "Private decisions/reports ignored and untracked; fixture jobs safely stopped",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.16.5",
+          "requirement": "Completion report/commit/push; HEAD=origin/main=direct authoritative main; clean tree",
+          "status": "OPEN",
+          "evidence": []
+        },
+        {
+          "id": "SDK10.16.6",
+          "requirement": "Combined private report, elapsed time, sync evidence and SDK11 continuation only",
+          "status": "OPEN",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "accepted_sdk10_percent": 0,
+  "accepted_overall_percent": 82
+}

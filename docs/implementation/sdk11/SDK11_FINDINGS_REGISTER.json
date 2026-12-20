@@ -44,7 +44,13 @@
       "severity": "MEDIUM",
       "state": "INHERITED_RESTRICTED",
       "restriction": "Python concurrent portable group export needs serialized completion; full backups preserve ownership; Go must use canonical bounded ordering; no Python correction authorized",
-      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+      "sdk11_status": "VERIFIED_RESTRICTION",
+      "affected": "Python portable MercaWeave group exports on the qualified Linux profile",
+      "impact": "Concurrent completion can prevent portable export of otherwise valid owned records.",
+      "mitigation": "Serialize group completion for portable exports; use authenticated full backup to preserve permanent ownership.",
+      "verification": "SDK11_6_QUALIFICATION.json and SDK9_10_QUALIFICATION.json retained evidence. TypeScript and Go preserve canonical member order.",
+      "release_implications": "Concurrent Python portable group export remains restricted. Do not represent full authenticated backup as interchangeable with this portable format.",
+      "maintenance_owner": "Python SDK wallet maintainers"
     },
     {
       "id": "RETIREMENT-ATTESTATION-GRAMMAR",

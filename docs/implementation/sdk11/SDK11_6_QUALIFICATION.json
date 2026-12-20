@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK11.6",
+  "status": "PASS_QUALIFIED_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T22:44:26.791790+00:00",
+  "fresh_go": {
+    "log_sha256": "5f794fed5cd80883183da88c9fcaa0d35e90cf1db1298b453989096770c49ef4",
+    "package_leaf_cases": {
+      "/wallet": {
+        "count": 136
+      },
+      "/internal/sqlite": {
+        "count": 10
+      },
+      "/mercaweave": {
+        "count": 8
+      }
+    }
+  },
+  "fresh_python_affected_fixture_runs": {
+    "unique_cases": 83,
+    "executions": 166,
+    "sha256": {
+      "source-attempt2.log": "fc717dc255e2bf90fb16fcc37dc21746cf238466889ab3b402a4ea17df9ee568",
+      "installed-attempt2.log": "feda34081de45c27337e2cd83fcde34d736fb5e9582a09d6a5ca3083b8ed24c7",
+      "test-fixtures-sha256.txt": "152509b4eb5b9d72d2aac3c36cf4671316f8aa9bc15a04cecf85821ede5f2b35"
+    }
+  },
+  "review": {
+    "sdk/python/src/mercatura/wallet": "private ownership, exclusive creation, watch-only data and explicit backup publication",
+    "sdk/typescript/src/wallet-database.ts": "owner and permission checks for persisted wallet records and parent directories",
+    "sdk/typescript/src/wallet-backup.ts": "authenticated full and watch-only backup modes",
+    "sdk/go/wallet/files_linux.go": "regular, private single-link files and file identity checks",
+    "sdk/go/internal/sqlite/sqlite_cgo.go": "SQLite defensive mode, bounded operations and private path checks",
+    "docs/implementation/sdk10/SDK10_8_QUALIFICATION.json": "historical migration, resource and interruption evidence",
+    "docs/implementation/sdk10/SDK10_9_QUALIFICATION.json": "Standard PQ custody, offline signing and recovery",
+    "docs/implementation/sdk10/SDK10_10_QUALIFICATION.json": "grouped custody and cross-language authenticated backups"
+  },
+  "gates": [
+    "Private and watch-only creation and reopen with identity/network checks",
+    "Secret import, encrypted storage, permanent address and group ownership",
+    "Reservations, immutable approvals, one-time claims, signed evidence and PSBT",
+    "Lock/revoke during outstanding requests, durable completion, orderly shutdown and process interruption",
+    "Private paths, ownership, exclusive creation, symbolic and hard links, and bounded SQLite resource handling",
+    "Authenticated full backup and held restore, rescan and accounting reconciliation with original evidence"
+  ],
+  "history": {
+    "sdk8_original_evidence_matching": 378,
+    "sdk8_two_lifecycle_markers_excluded_from_reuse": {
+      ".qualification/sdk8/fixtures/merchant-cold/process.json": {
+        "expected": "b8e922f38c0170142c5d6d9999a534b3a7f6eb5e748430cbb29d557ded7a8bf6",
+        "actual": "fc32f190b755a8ac3722c591dbebaa6ffbd2e0f7fb91cc96b9194f2660477f51"
+      },
+      ".qualification/sdk8/fixtures/merchant-main/process.json": {
+        "expected": "23eaa9b9c7cf974edd3a49ae9115795a78efd88475fb30d29ce037e4d10498aa",
+        "actual": "1aed8e6fbb1a09df84d95caae55debc89b61b3c8f2aef699034d714997cc2901"
+      }
+    },
+    "marker_disposition": "The SDK8 process files retained their owner identities but were advanced by subsequent approved SDK9 and SDK10 activity. Use the synchronized SDK10 receipt and current stopped markers.",
+    "sdk10_custody_storage_evidence_matching": 379
+  },
+  "scope": "Qualified POSIX/Linux wallet and SQLite conditions. Python portable group completion is serialized; enclosed authenticated full backups maintain ownership. Databases require private operator-controlled storage and simultaneous cross-language opening remains outside qualification."
+}

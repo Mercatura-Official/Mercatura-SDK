@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK11.12",
+  "status": "PASS_QUALIFIED_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T23:07:43.242629+00:00",
+  "sdk_version": "1.0.0-dev",
+  "accepted_starting_checkpoint": "61b72aedec16386d680207325967587403a147b8",
+  "core": {
+    "version": "1.0.4",
+    "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd"
+  },
+  "preceding_synchronized_subphases": {
+    "SDK11.1": "fa79b092974cc53204f6157f0d29f8436375e4ee",
+    "SDK11.2": "6cb16beaa736b5e2e70128b40ea8b9f2e8e8e756",
+    "SDK11.6": "87a62b0fc7541ef54b4b1bb30d70709aa349975d",
+    "SDK11.3": "e54546766cefac2a96cd3add49bbbc0635cd8e6e",
+    "SDK11.4": "8599eb367f6a6486928118cf29fd1198c8dd7006",
+    "SDK11.5": "3571ad95a24f0217ede83d45ffdd2f191cef5d8a",
+    "SDK11.7": "0b7e19d61cb08e454c840083c7f4f78f801af97d",
+    "SDK11.8": "1d546b77cc5e971b7d874b65394bcf126284400c",
+    "SDK11.9": "3a3f367cdc4dc9869b72dbb1414776c885381e95",
+    "SDK11.10": "874251e034c78c27bd4519281165d84efd52937c",
+    "SDK11.11": "55104bbbcfbfb73ac6c61810a533368dff4c8cb6"
+  },
+  "implementation_corrections": [
+    {
+      "commits": [
+        "464d9204df3acec383888f57db4ef5e4a3e5c15d",
+        "1b87dc46996666d5d8d03ac01aa3206d1e62d10d"
+      ],
+      "finding": "SDK11-RPC-001",
+      "scope": "Absolute deadline, physical socket ownership and preservation of TLS wrapper state in Python RPC transport"
+    }
+  ],
+  "qualified_evidence": {
+    "SDK11_10_QUALIFICATION.json": "5005e2511ef20367e878f0a1471aa587fefafec4913ac2d2befa2fcbc9090c55",
+    "SDK11_11_QUALIFICATION.json": "6f892697b762bcfc68811fcd4742193f8c6c1dcd6a46a98d095986236b6c3938",
+    "SDK11_1_QUALIFICATION.json": "34ed47cd3f1773e750327a64770d1561863d5c9752dd63c8e6a441a52de61868",
+    "SDK11_4_QUALIFICATION.json": "43136eaa0c05e8bf5839d25e6e1f0a11058763ce5b201c94659b01d79206637c",
+    "SDK11_5_QUALIFICATION.json": "7db4fd6d3d5c6f6db3e1ea6739158279cf15a63cc53a090a7b378d8375937bc7",
+    "SDK11_6_QUALIFICATION.json": "c5e2c8eb8ec8d353df81e8173e8a3d0e362e97ffec80ed996980f018d570da10",
+    "SDK11_7_QUALIFICATION.json": "e1cf2cd9cd29fddd0502ea84856803f4f1ffb17d989359153bac23205aa989eb",
+    "SDK11_8_QUALIFICATION.json": "85ede9559d5f7af6b5c8b015b02c814cd170c530aaa8ab7f333262a87161f7a0",
+    "SDK11_9_QUALIFICATION.json": "84bff026e4db7778c97415aa38ae66fe3a4e2ed37586b6249104353bf3be6d18"
+  },
+  "findings": "SDK11_FINDINGS_REGISTER.json",
+  "requirements": "SDK11_REQUIREMENTS_TRACEABILITY.json",
+  "platforms": "SDK11_PLATFORM_MATRIX.md",
+  "owner_records": "Ignored local continuation, private report and autonomous decisions verified.",
+  "owned_fixture_disposition": "Read-only wallet-disabled SDK11 Core fixture shut down successfully. Preserved SDK8/9/10 financial fixture markers are stopped.",
+  "sdk12": "Continuation only. SDK12 implementation and publication require separate action.",
+  "accepted_after_verified_sync": {
+    "sdk11_percent": 100,
+    "overall_percent": 96
+  }
+}

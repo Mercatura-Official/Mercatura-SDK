@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK11.7",
+  "status": "PASS_QUALIFIED_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T22:45:24.693390+00:00",
+  "go_current": {
+    "log_sha256": "5f794fed5cd80883183da88c9fcaa0d35e90cf1db1298b453989096770c49ef4",
+    "package_leaf_cases": {
+      "/rpc": {
+        "count": 107
+      },
+      "/blockchain": {
+        "count": 5
+      },
+      "/transactions": {
+        "count": 41
+      }
+    }
+  },
+  "python": {
+    "source_tests": 18,
+    "isolated_wheel_tests": 18,
+    "source_hash": "15aef07d3010c21388b6c0188178809a56dee836631d63d4bef6eca6b4a55393",
+    "test_hash": "f793b3bfd6405e12e25cc05f445ce60028f635f36d4c2eaa3d82c1a44da62a36",
+    "wheel_sha256": "051c562bce74635bb68a727d961b7e6754c38aaa8f80b5a0224a88a03fe97c45",
+    "evidence_sha256": {
+      "source.log": "2a91a07a45ceb74720a1dcdc026de042962384751996bab05762e1d13af078d6",
+      "installed.log": "ac9f514c1926dbfb92b11e8630d992eb72d95c3401c40cc4081edcb3330eafe7",
+      "WHEEL_RESULT.json": "2e8d40981da34714a03704c71bf6355a126c4d15e67f6c1be658e82930fb8720"
+    }
+  },
+  "owned_live": {
+    "binary_sha256": "283cb22238939e0d32a06e2607ff3e13397bc2417a6ec6328224af9cdf940b28",
+    "genesis": "8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685",
+    "height": 0,
+    "connections": 2,
+    "financial_operations": 0,
+    "owned_node_stopped": true,
+    "record_sha256": "1f31947ec83496f12ce78e1d2f84b842ed44ebcd49e89f1800a9c9ae42ca7ad9"
+  },
+  "typescript_fresh": {
+    "source-22.24.0-attempt1.tap": "e59ec9d548e05d1cae7a776a40c5f80602c24efb98c294b3b98de5fcfc8a3555",
+    "source-22.24.0-tls-attempt2.tap": "dd8d4c97799c65089c3cd34d9d58395994721a1e781c9ef1e1c8b064f1149c61",
+    "source-24.24.0-attempt1.tap": "4d657b2e5b4c09f0ec8443e8ce404b1487f3c0386db1ad8306ea5584d7ee00c6"
+  },
+  "review": [
+    "Endpoint, genesis and Core version verification on each new physical connection, with explicit signet challenge checks",
+    "HTTPS chain and host-name validation, scoped credentials and wallet routes",
+    "Bounded queue, response limits, cancellation and deadlines on established sockets",
+    "Exact monetary decoding, bounded mempool sequence and authoritative financial evidence",
+    "Core pruning limitations and reorganization readiness closed when evidence is incomplete",
+    "Preserve 100-confirmation candidate consensus eligibility and 101-confirmation normal wallet selection"
+  ],
+  "remaining_limit": "Python connection setup uses the operating system synchronous resolver. Its completion remains an operating-system dependency. For deployments requiring an application-bounded path, use numeric endpoints and the applicable certificate identity or a qualified local tunnel."
+}

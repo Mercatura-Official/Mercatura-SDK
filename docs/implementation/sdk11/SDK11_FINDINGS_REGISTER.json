@@ -12,7 +12,13 @@
       "id": "COINBASE-MATURITY-POLICY",
       "state": "INHERITED_OPEN",
       "restriction": "Consensus100 candidate eligibility versus101 normal Core wallet selection; no Core or consensus policy change",
-      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+      "sdk11_status": "VERIFIED_CORE_BOUNDARY",
+      "affected": "Pinned Core and all SDK wallet selection modes in the qualified Linux profile",
+      "impact": "Using candidate-block eligibility for normal wallet selection can select funds early.",
+      "mitigation": "Use the qualified Core 101-confirmation normal selection policy while preserving 100-confirmation candidate-block eligibility.",
+      "verification": "SDK11_7_QUALIFICATION.json with pinned Core source/binaries and preserved wallet-selection invariants.",
+      "release_implications": "Retain the distinct selection and consensus rules.",
+      "maintenance_owner": "Mercatura Core and SDK wallet maintainers"
     },
     {
       "id": "REPEATED-DESTINATION-CORE-RPC",
@@ -24,7 +30,13 @@
       "id": "SDK4-HISTORY-001",
       "state": "INHERITED_RESTRICTED",
       "restriction": "Bounded SDK processing does not bound internal Core wallet-history RPC cost; preserve orphan/removed evidence and completeness",
-      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+      "sdk11_status": "VERIFIED_RESTRICTION",
+      "affected": "Core wallet-history RPC used by SDK synchronization and financial reconciliation",
+      "impact": "The node may scan a historical prefix internally. SDK call limits and bounded client processing do not control that cost. Incomplete history blocks readiness.",
+      "mitigation": "Limit client processing and retain orphaned and removed transaction evidence; require complete evidence before resuming.",
+      "verification": "SDK11_6_QUALIFICATION.json and SDK11_7_QUALIFICATION.json retain pinned Core and recovery/reorganization evidence.",
+      "release_implications": "Document Core costs and pruning limits for historical reads.",
+      "maintenance_owner": "Mercatura Core RPC maintainers for scanning changes; SDK consumers for deployment and readiness policy"
     },
     {
       "id": "SDK9-NATIVE-003",
@@ -80,6 +92,19 @@
       "remaining_restrictions": "The result applies to the recorded build profile; SDK12 must carry the mapped flags into any release recipe that claims bit reproducibility.",
       "release_implications": "Required to substantiate reproducible binaries across checkout locations.",
       "disposition": "MITIGATED"
+    },
+    {
+      "id": "SDK11-RPC-001",
+      "severity": "MEDIUM",
+      "component": "Python HTTP RPC transport",
+      "evidence": "SDK11_7_QUALIFICATION.json",
+      "impact": "A buffered read could extend an established request past the absolute deadline. The affected checked socket now retains explicit ownership through verification and dispatch.",
+      "conditions": "Queued request enters its established HTTP connection and buffered I/O remains incomplete at the deadline.",
+      "correction": "Interrupt the active socket at the monotonic deadline, join the timer before pool reuse and preserve pre/post-dispatch execution classification.",
+      "verification": "18 current source and 18 fresh installed tests, two connections to actual wallet-disabled pinned Core and current TypeScript/Go adjacent qualification.",
+      "remaining_restrictions": "OS resolver and application-owned callback latency remain deployment assumptions.",
+      "release_implications": "Retain the documented connection setup assumptions and no automatic financial replay.",
+      "disposition": "CORRECTED_VERIFIED"
     }
   ]
 }

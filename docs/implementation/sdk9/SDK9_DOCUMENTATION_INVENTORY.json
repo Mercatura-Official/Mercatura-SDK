@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "SDK9_14_QUALIFIED_PENDING_SYNCHRONIZATION",
+  "status": "SDK9_14_ACCEPTED_DOCUMENTATION_FORMAT_ONLY_SDK9_15",
   "guides": [
     {
       "path": "docs/guides/typescript/README.md",
@@ -8,7 +8,7 @@
     },
     {
       "path": "docs/guides/typescript/api.md",
-      "sha256": "c6c1cfc3e1602bf8071b779eff1024227950c95f5d65a41c83856d9dafe6ff3c"
+      "sha256": "98aac7e7025522fa8c8320aab2467ebff4df1a99b11610ed6a1b3bcc66e0cdbe"
     },
     {
       "path": "docs/guides/typescript/compatibility.md",

@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "scope": "SDK9 complete independent TypeScript mandatory categories;recordedrestrictionsapply;SDK10separate",
+  "gates": [
+    {
+      "id": "SDK9-COMPILE",
+      "requirement": "Strict ESM/CommonJS compilation",
+      "status": "PASS",
+      "evidence": "strict-esm.txt;strict-cjs.txt"
+    },
+    {
+      "id": "SDK9-PACKAGE",
+      "requirement": "Exact499-file isolated package and ESM/CommonJS consumption",
+      "status": "PASS",
+      "evidence": "attempt1/RESULT.json;SDK9_14_PACKAGE_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-AMOUNTS",
+      "requirement": "Exact monetary/rational fees,1MCA=100units,checked wire/JSON precision",
+      "status": "PASS",
+      "evidence": "primitives.test.mjs;rpc.test.mjs"
+    },
+    {
+      "id": "SDK9-NETWORK",
+      "requirement": "Four network profiles,genesis/signet/Coreidentity and reconnection protections",
+      "status": "PASS",
+      "evidence": "rpc.test.mjs;live-rpc/RESULT.json"
+    },
+    {
+      "id": "SDK9-ERRORS",
+      "requirement": "124stable errors and originalCore/outcome semantics",
+      "status": "PASS",
+      "evidence": "errors.test.mjs;rpc.test.mjs"
+    },
+    {
+      "id": "SDK9-RPC",
+      "requirement": "160-entry qualified catalogue,HTTP/TLS,routing,cancel,bounds,no financial retries",
+      "status": "PASS",
+      "evidence": "rpc.test.mjs;live-rpc/RESULT.json"
+    },
+    {
+      "id": "SDK9-CHAIN",
+      "requirement": "Blockchain/headers/outpoints/UTXO/mempool/miningcatalogue and uncertain evidence",
+      "status": "PASS",
+      "evidence": "blockchain*.test.mjs;live-chain/RESULT.json"
+    },
+    {
+      "id": "SDK9-TRANSACTIONS",
+      "requirement": "Ordered wire construction,IDs,fees,PSBT,explicitCorefinancial workflow",
+      "status": "PASS",
+      "evidence": "transactions.test.mjs;live-transactions/RESULT.json"
+    },
+    {
+      "id": "SDK9-NATIVE",
+      "requirement": "All48CABIexports,opaquehandles,asynccancel/Workercleanup and18currentreverse signatures",
+      "status": "PASS",
+      "evidence": "native.test.mjs;NATIVE_REVERSE_INTEROP_FINAL.json;SDK9_7_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-STORAGE",
+      "requirement": "IndependentSQLite16/22schemas,36historicalversions,atomicrollback,concurrentclaims,capacity/indexbounds",
+      "status": "PASS",
+      "evidence": "storage*.test.mjs;SDK9_8_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-STANDARD",
+      "requirement": "Independentcustody/issuance/select/fees/sign/raw/PSBT/submission",
+      "status": "PASS",
+      "evidence": "wallet-*.test.mjs;live-wallets/RESULT.json"
+    },
+    {
+      "id": "SDK9-GROUPS",
+      "requirement": "MercaWeavegroupdistribution/retirement/mixedsign/PSBT/consolidation/portablecanonicalorder",
+      "status": "PASS",
+      "evidence": "wallet-group*.test.mjs;mercaweave-protocol.test.mjs;live-groups/RESULT.json"
+    },
+    {
+      "id": "SDK9-RECOVERY",
+      "requirement": "Authenticatedbackup/restore,currentissuance/financialattestation,replayholds/originalsignedbytes",
+      "status": "PASS",
+      "evidence": "wallet-backup.test.mjs;wallet-recovery.test.mjs;wallet-group-recovery.test.mjs;live-wallets/RESULT.json;live-groups/RESULT.json"
+    },
+    {
+      "id": "SDK9-EXCHANGE",
+      "requirement": "Permanentdeposits/24default/duplicatecredits/reorg/withdrawals/batches/orderedmapping",
+      "status": "PASS",
+      "evidence": "exchange-*.test.mjs;exchange-live/RESULT.json"
+    },
+    {
+      "id": "SDK9-TREASURY",
+      "requirement": "Authorizedhot/cold/liquidity/PSBT/payout/consolidation/receiptproof/recovery",
+      "status": "PASS",
+      "evidence": "exchange-treasury.test.mjs;exchange-replenishment.test.mjs;exchange-live/RESTORED_FUNDED_AUDIT.json;merchant-live/RESULT.json"
+    },
+    {
+      "id": "SDK9-MERCHANT",
+      "requirement": "URI/QR/invoices/idempotency/permanentownership/exactpartial/excess/expiry/late/6default/reorg",
+      "status": "PASS",
+      "evidence": "merchant-*.test.mjs;merchant-live/RESULT.json"
+    },
+    {
+      "id": "SDK9-REFUNDS",
+      "requirement": "Explicitdestination/partialfullbudgets/concurrentexclusion/uncertainoriginalone-send",
+      "status": "PASS",
+      "evidence": "merchant-refunds.test.mjs;merchant-live/RESULT.json;SDK9_12_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-ISOLATION",
+      "requirement": "Merchant/processor scopes,readpermissions,no privatewalletleakSDK8-ACCESS-001",
+      "status": "PASS",
+      "evidence": "merchant-api.test.mjs;merchant-events-processor.test.mjs;merchant-live/RESULT.json"
+    },
+    {
+      "id": "SDK9-EVENTS",
+      "requirement": "Durablesequences,independentconsumers/ack/replay/boundedretention/reorganizations",
+      "status": "PASS",
+      "evidence": "events.test.mjs;merchant-events-processor.test.mjs"
+    },
+    {
+      "id": "SDK9-WEBHOOKS",
+      "requirement": "Approved4vectors,HMACv1/300sec/6attempts/retryfreshMAC/originalbody/dedup/TLSbounds",
+      "status": "PASS",
+      "evidence": "merchant-webhook*.test.mjs;webhook-live/RESULT.json"
+    },
+    {
+      "id": "SDK9-INTERRUPTION",
+      "requirement": "Actualownedprocess/Workerexit,transactionalrollback,durableresume,originalclaims",
+      "status": "PASS",
+      "evidence": "storage.test.mjs;journal.test.mjs;native.test.mjs;wallet-group-recovery.test.mjs;merchant-webhook-interruption.test.mjs"
+    },
+    {
+      "id": "SDK9-INTEROP",
+      "requirement": "Publicprotocol/address/transaction/PSBT/derivation/signature/recovery/webhookformats",
+      "status": "PASS",
+      "evidence": "wallet-interop.test.mjs;mercaweave-protocol.test.mjs;NATIVE_REVERSE_INTEROP_FINAL.json;SDK9_9_QUALIFICATION.json;SDK9_10_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-PROPERTIES",
+      "requirement": "1000primitive/512wire/256standard(490digests)/256group(476digests),retainedfinancialpropertyevidence",
+      "status": "PASS",
+      "evidence": "primitives.test.mjs;transactions.test.mjs;wallet-interop.test.mjs;SDK9_10_QUALIFICATION.json;SDK9_11_QUALIFICATION.json;SDK9_12_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-DOCUMENTATION",
+      "requirement": "11guides/6examples/20offlineexecutions/8strictworkflow-guidechecks/558rootexports",
+      "status": "PASS",
+      "evidence": "SDK9_14_QUALIFICATION.json;SDK9_PUBLIC_SIGNATURES.json"
+    },
+    {
+      "id": "SDK9-TRACEABILITY",
+      "requirement": "405originaldeclarations and902publicclassmethods;authoritativefrozenrequirements",
+      "status": "PASS",
+      "evidence": "SDK9_10_REQUIREMENTS_TRACEABILITY.json;SDK9_METHOD_COMPATIBILITY.json"
+    },
+    {
+      "id": "SDK9-PROVENANCE",
+      "requirement": "11nativeartifacts/48exports,110frozenhashes,3840historical/acceptedPython792reused onunchangedinputs",
+      "status": "PASS",
+      "evidence": "EVIDENCE_REUSE_RESULT.json;integrity-first.txt;SDK9_1_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-DEPENDENCIES",
+      "requirement": "PinnedNode/TS/compiler-declarations;zeroexternalnpmruntimepackages;retainedlicenses/advisoryreview",
+      "status": "PASS",
+      "evidence": "SDK9_TOOLCHAIN_PROVENANCE.json;SDK9_1_QUALIFICATION.json;SDK9_6_SQLITE_PROVIDER_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9-SECURITY",
+      "requirement": "No unresolvedSDK9HIGH/CRITICAL;recordedLOWruntime/MEDIUMinheritedPythonrestrictions retained",
+      "status": "PASS",
+      "evidence": "SDK9_7_QUALIFICATION.json;SDK9_10_QUALIFICATION.json;SDK9_11_QUALIFICATION.json;SDK9_12_QUALIFICATION.json;SDK9_13_QUALIFICATION.json"
+    }
+  ]
+}

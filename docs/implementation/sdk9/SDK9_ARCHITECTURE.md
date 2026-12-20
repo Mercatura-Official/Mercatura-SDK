@@ -80,3 +80,9 @@ fees, storage and network congestion, but savings depend on actual inputs.
 Preserve group distribution, retirement, independent freshness, backup and
 recovery evidence; Standard PQ remains the separate-authorization alternative.
 Configure group, selection, fee, confirmation and consolidation policies explicitly.
+
+Owner execution amendment: complete and synchronize SDK9, preserve all evidence and
+the private decision log, prepare the persistent SDK10 continuation checkpoint,
+then stop. SDK10 remains unstarted until an owner resume instruction. The approved
+SDK10 design and future82-to88 progress formula remain recorded; automatic start
+is superseded by `SDK9_STOP_AMENDMENT.json`. SDK11 remains unauthorized.

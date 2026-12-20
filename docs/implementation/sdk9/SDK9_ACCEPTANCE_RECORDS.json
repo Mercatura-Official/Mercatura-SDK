@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "owner_authorization": "CombinedSDK9\u2013SDK10directive; SDK8accepted; automaticSDK10afterSDK9; stopafterSDK10/noSDK11",
-  "sdk9_accepted_percent": 83,
+  "owner_authorization": "CombinedSDK9-SDK10 directive amended by SDK9_STOP_AMENDMENT.json:completeSDK9thenSTOP;SDK10NOT_STARTED;SDK11notauthorized",
+  "sdk9_accepted_percent": 87,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 80.98,
+  "overall_sdk_percent": 81.22,
   "subphases": [
     {
       "id": "SDK9.1",
@@ -113,15 +113,15 @@
       "id": "SDK9.14",
       "title": "Documentation and examples",
       "weight": 4,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "77f83822cdb7e72c0250a9d8f0b6b985ded7ab7d",
       "qualification": "SDK9_14_QUALIFICATION.json"
     },
     {
       "id": "SDK9.15",
       "title": "Integrated qualification",
       "weight": 11,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
       "commit": null,
       "qualification": "SDK9_15_QUALIFICATION.json"
     },

@@ -9167,4 +9167,3 @@ export declare class WitnessTransactionID {
     equals(other: unknown): boolean;
 }
 ```
-

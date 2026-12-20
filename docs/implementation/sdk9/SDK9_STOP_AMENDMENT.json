@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "OWNER_DIRECTED_STOP_AFTER_SDK9",
+  "recorded_utc": "2026-12-20T02:23:57.019207+00:00",
+  "supersedes": "SDK9_10_AUTHORIZATION.json automatic progression and SDK10.16 stop point only",
+  "requirements": [
+    "Complete SDK9.15 and SDK9.16 with all mandatory qualification,finalaudit,documentation,commit and authoritative synchronization",
+    "Preserve all valid qualification evidence and local-only autonomous decision log",
+    "Prepare a complete persistent SDK10 continuation checkpoint",
+    "Stop immediately after SDK9 is fully qualified,committed and synchronized",
+    "Do not begin SDK10",
+    "Report final accepted progress,completion commit,remaining restrictions and local-only owner report location"
+  ],
+  "sdk9_target_percent": 100,
+  "overall_target_percent": 82,
+  "sdk10_started": false,
+  "sdk10_accepted_percent": 0,
+  "sdk10_start_paused": true,
+  "sdk11_authorized": false,
+  "qualification_requirements_unchanged": true,
+  "financial_security_core_and_privacy_boundaries_unchanged": true
+}

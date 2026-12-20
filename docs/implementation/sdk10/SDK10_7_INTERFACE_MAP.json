@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_PENDING_SYNC",
+  "declarations": [
+    {
+      "python": "mercatura.crypto.native.NativeLibrary",
+      "python_source": "sdk/python/src/mercatura/crypto/native.py",
+      "python_source_sha256": "6fd62a32ddf43b66594dfb1d148833cf611ab13e53fd8675f6b0cf0a5c2af99d",
+      "typescript": "@mercatura/sdk.NativeLibrary",
+      "typescript_sources": {
+        "sdk/typescript/src/native.ts": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a"
+      },
+      "requirements": [
+        "NATIVE-001",
+        "NATIVE-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md"
+      ],
+      "go_package_plan": "crypto",
+      "go_interface": "native.Library / crypto.NativeLibrary",
+      "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "tests": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "limitations": []
+    },
+    {
+      "python": "mercatura.crypto.native.WalletKey",
+      "python_source": "sdk/python/src/mercatura/crypto/native.py",
+      "python_source_sha256": "6fd62a32ddf43b66594dfb1d148833cf611ab13e53fd8675f6b0cf0a5c2af99d",
+      "typescript": "@mercatura/sdk.WalletKey",
+      "typescript_sources": {
+        "sdk/typescript/src/native.ts": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a"
+      },
+      "requirements": [
+        "NATIVE-001",
+        "NATIVE-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md"
+      ],
+      "go_package_plan": "crypto",
+      "go_interface": "native.WalletKey / crypto.WalletKey",
+      "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "tests": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "limitations": []
+    },
+    {
+      "python": "mercatura.crypto.native.MasterSeed",
+      "python_source": "sdk/python/src/mercatura/crypto/native.py",
+      "python_source_sha256": "6fd62a32ddf43b66594dfb1d148833cf611ab13e53fd8675f6b0cf0a5c2af99d",
+      "typescript": "@mercatura/sdk.MasterSeed",
+      "typescript_sources": {
+        "sdk/typescript/src/native.ts": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a"
+      },
+      "requirements": [
+        "NATIVE-001",
+        "NATIVE-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md"
+      ],
+      "go_package_plan": "crypto",
+      "go_interface": "native.MasterSeed / crypto.MasterSeed",
+      "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "tests": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "limitations": []
+    },
+    {
+      "python": "mercatura.crypto.native.SecretKey",
+      "python_source": "sdk/python/src/mercatura/crypto/native.py",
+      "python_source_sha256": "6fd62a32ddf43b66594dfb1d148833cf611ab13e53fd8675f6b0cf0a5c2af99d",
+      "typescript": "@mercatura/sdk.SecretKey",
+      "typescript_sources": {
+        "sdk/typescript/src/native.ts": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a"
+      },
+      "requirements": [
+        "NATIVE-001",
+        "NATIVE-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md"
+      ],
+      "go_package_plan": "crypto",
+      "go_interface": "native.SecretKey / crypto.SecretKey",
+      "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "tests": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "limitations": []
+    },
+    {
+      "python": "mercatura.crypto.native.PublicKey",
+      "python_source": "sdk/python/src/mercatura/crypto/native.py",
+      "python_source_sha256": "6fd62a32ddf43b66594dfb1d148833cf611ab13e53fd8675f6b0cf0a5c2af99d",
+      "typescript": "@mercatura/sdk.PublicKey",
+      "typescript_sources": {
+        "sdk/typescript/src/native.ts": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a"
+      },
+      "requirements": [
+        "NATIVE-001",
+        "NATIVE-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md"
+      ],
+      "go_package_plan": "crypto",
+      "go_interface": "native.PublicKey / crypto.PublicKey",
+      "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "tests": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "limitations": []
+    }
+  ],
+  "classes": [
+    {
+      "python": "mercatura.crypto.native.NativeLibrary",
+      "typescript": "@mercatura/sdk.NativeLibrary",
+      "source": "sdk/typescript/src/native.ts",
+      "source_sha256": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a",
+      "methods": [
+        {
+          "python_method": "random_bytes",
+          "typescript_methods": [
+            "randomBytes"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "RandomBytes"
+        },
+        {
+          "python_method": "master_seed",
+          "typescript_methods": [
+            "generateSeed",
+            "importSeed"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "GenerateMasterSeed / ImportMasterSeed"
+        },
+        {
+          "python_method": "import_portable",
+          "typescript_methods": [
+            "importPortable"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ImportPortable"
+        },
+        {
+          "python_method": "wallet_crypto_profile",
+          "typescript_methods": [
+            "walletProfile"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "WalletCryptoProfile"
+        },
+        {
+          "python_method": "wallet_key",
+          "typescript_methods": [
+            "generateWalletKey"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "GenerateWalletKey"
+        },
+        {
+          "python_method": "unwrap_wallet_key",
+          "typescript_methods": [
+            "unwrapWalletKey"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "UnwrapWalletKey"
+        },
+        {
+          "python_method": "public_key",
+          "typescript_methods": [
+            "importPublicKey"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ImportPublicKey"
+        },
+        {
+          "python_method": "keypair",
+          "typescript_methods": [
+            "keypair"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "GenerateKeypair / KeypairFromSeed"
+        },
+        {
+          "python_method": "sha256",
+          "typescript_methods": [
+            "sha256"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "SHA256"
+        },
+        {
+          "python_method": "sha3_384",
+          "typescript_methods": [
+            "sha3_384"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "SHA3_384"
+        },
+        {
+          "python_method": "double_sha256",
+          "typescript_methods": [
+            "doubleSha256"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "DoubleSHA256"
+        },
+        {
+          "python_method": "tagged_sha256",
+          "typescript_methods": [
+            "taggedSha256"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "TaggedSHA256"
+        },
+        {
+          "python_method": "hmac_sha3_384",
+          "typescript_methods": [
+            "hmacSha3_384"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "HMACSHA3_384"
+        },
+        {
+          "python_method": "pqh384",
+          "typescript_methods": [
+            "pqh384"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "PQH384"
+        },
+        {
+          "python_method": "hkdf_sha3_384",
+          "typescript_methods": [
+            "hkdfSha3_384"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "HKDFSHA3_384"
+        },
+        {
+          "python_method": "domain",
+          "typescript_methods": [
+            "domain"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Domain"
+        },
+        {
+          "python_method": "validate_protocol_context",
+          "typescript_methods": [
+            "validateProtocolContext"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ValidateProtocolContext"
+        }
+      ],
+      "go_interface": "native.Library / crypto.NativeLibrary",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "evidence": [
+        "SDK10_7_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.crypto.native.WalletKey",
+      "typescript": "@mercatura/sdk.WalletKey",
+      "source": "sdk/typescript/src/native.ts",
+      "source_sha256": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a",
+      "methods": [
+        {
+          "python_method": "export_secret",
+          "typescript_methods": [],
+          "disposition": "Python explicitly rejects this operation; TypeScript omits the unsupported capability. Wallet keys never export bytes; public keys contain no locked secret storage.",
+          "go_equivalent": "Unsupported by design: no wallet-key byte export"
+        },
+        {
+          "python_method": "wrap",
+          "typescript_methods": [
+            "wrap"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Wrap"
+        },
+        {
+          "python_method": "seal_seed",
+          "typescript_methods": [
+            "sealSeed"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "SealSeed"
+        },
+        {
+          "python_method": "seal_chunk",
+          "typescript_methods": [
+            "sealChunk"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "SealChunk"
+        },
+        {
+          "python_method": "open_chunk",
+          "typescript_methods": [
+            "openChunk"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "OpenChunk"
+        },
+        {
+          "python_method": "open_seed",
+          "typescript_methods": [
+            "openSeed"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "OpenSeed"
+        }
+      ],
+      "go_interface": "native.WalletKey / crypto.WalletKey",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "evidence": [
+        "SDK10_7_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.crypto.native.MasterSeed",
+      "typescript": "@mercatura/sdk.MasterSeed",
+      "source": "sdk/typescript/src/native.ts",
+      "source_sha256": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a",
+      "methods": [
+        {
+          "python_method": "group_records_mac",
+          "typescript_methods": [
+            "groupRecordsMAC"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "GroupRecordsMAC"
+        },
+        {
+          "python_method": "export_portable",
+          "typescript_methods": [
+            "exportPortable"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ExportPortable"
+        },
+        {
+          "python_method": "keypair",
+          "typescript_methods": [
+            "keypair"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Keypair"
+        },
+        {
+          "python_method": "derive_standard",
+          "typescript_methods": [
+            "deriveStandard"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "DeriveStandard"
+        },
+        {
+          "python_method": "derive_mercaweave",
+          "typescript_methods": [
+            "deriveMercaWeave"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "DeriveMercaWeave"
+        },
+        {
+          "python_method": "address_nonce",
+          "typescript_methods": [
+            "addressNonce"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "AddressNonce"
+        }
+      ],
+      "go_interface": "native.MasterSeed / crypto.MasterSeed",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "evidence": [
+        "SDK10_7_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.crypto.native.SecretKey",
+      "typescript": "@mercatura/sdk.SecretKey",
+      "source": "sdk/typescript/src/native.ts",
+      "source_sha256": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a",
+      "methods": [
+        {
+          "python_method": "public_key",
+          "typescript_methods": [
+            "publicKey"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "PublicKey"
+        },
+        {
+          "python_method": "sign",
+          "typescript_methods": [
+            "sign"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Sign"
+        }
+      ],
+      "go_interface": "native.SecretKey / crypto.SecretKey",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "evidence": [
+        "SDK10_7_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.crypto.native.PublicKey",
+      "typescript": "@mercatura/sdk.PublicKey",
+      "source": "sdk/typescript/src/native.ts",
+      "source_sha256": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a",
+      "methods": [
+        {
+          "python_method": "memory_locked",
+          "typescript_methods": [],
+          "disposition": "Python explicitly rejects this operation; TypeScript omits the unsupported capability. Wallet keys never export bytes; public keys contain no locked secret storage.",
+          "go_equivalent": "Unsupported public-only capability; no secret storage"
+        },
+        {
+          "python_method": "export_secret",
+          "typescript_methods": [],
+          "disposition": "Python explicitly rejects this operation; TypeScript omits the unsupported capability. Wallet keys never export bytes; public keys contain no locked secret storage.",
+          "go_equivalent": "Unsupported public-only capability; no private key"
+        },
+        {
+          "python_method": "export",
+          "typescript_methods": [
+            "export"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Export"
+        },
+        {
+          "python_method": "verify",
+          "typescript_methods": [
+            "verify"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Verify"
+        },
+        {
+          "python_method": "standard_commitment",
+          "typescript_methods": [
+            "standardCommitment"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "StandardCommitment"
+        },
+        {
+          "python_method": "mercaweave_commitment",
+          "typescript_methods": [
+            "mercaWeaveCommitment"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "MercaWeaveCommitment"
+        }
+      ],
+      "go_interface": "native.PublicKey / crypto.PublicKey",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "evidence": [
+        "SDK10_7_QUALIFICATION.json"
+      ]
+    }
+  ],
+  "mapped_declarations": 5,
+  "mapped_classes": 5,
+  "mapped_methods": 37,
+  "scope": "Existing SDK9 declaration/method inventories reused; Go composed methods and explicit omission of unsupported private exports preserve observable capability. Native resource Close/Closed/MemoryLocked/Info and explicit secret export are additionally inventoried."
+}

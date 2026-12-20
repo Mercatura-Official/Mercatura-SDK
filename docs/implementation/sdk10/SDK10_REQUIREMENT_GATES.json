@@ -684,13 +684,13 @@
       "id": "SDK10.6",
       "title": "Blockchain and transaction interfaces",
       "weight": 6,
-      "status": "QUALIFIED_PENDING_SYNC",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "402766f49aa083fd3187680775afc96252048bc1",
       "requirements": [
         {
           "id": "SDK10.6.1",
           "requirement": "Blockchain status/blocks/headers/tips/UTXO/mempool/transaction/mining",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_6_QUALIFICATION.json",
             "SDK10_6_INTERFACE_MAP.json"
@@ -699,7 +699,7 @@
         {
           "id": "SDK10.6.2",
           "requirement": "Wire parsing/serialization, prevouts, fees and eligibility",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_6_QUALIFICATION.json",
             "SDK10_6_INTERFACE_MAP.json"
@@ -708,7 +708,7 @@
         {
           "id": "SDK10.6.3",
           "requirement": "Ordered repeated destinations, raw/PSBT/signing/submission/reconciliation",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_6_QUALIFICATION.json",
             "SDK10_6_INTERFACE_MAP.json"
@@ -717,7 +717,7 @@
         {
           "id": "SDK10.6.4",
           "requirement": "Owned live regtest; preserve offline reserved inputs and original evidence",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_6_QUALIFICATION.json",
             "SDK10_6_INTERFACE_MAP.json"
@@ -729,32 +729,48 @@
       "id": "SDK10.7",
       "title": "Native cgo binding",
       "weight": 8,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNC",
       "commit": null,
       "requirements": [
         {
           "id": "SDK10.7.1",
           "requirement": "All 48 applicable native ABI exports and capability checks",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_7_QUALIFICATION.json",
+            "SDK10_7_NATIVE_INVENTORY.json",
+            "SDK10_7_INTERFACE_MAP.json"
+          ]
         },
         {
           "id": "SDK10.7.2",
           "requirement": "cgo pointers, ownership, opaque secrets, close and concurrent cancellation",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_7_QUALIFICATION.json",
+            "SDK10_7_NATIVE_INVENTORY.json",
+            "SDK10_7_INTERFACE_MAP.json"
+          ]
         },
         {
           "id": "SDK10.7.3",
           "requirement": "Native error translation, bounded expensive work and wallet-lock semantics",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_7_QUALIFICATION.json",
+            "SDK10_7_NATIVE_INVENTORY.json",
+            "SDK10_7_INTERFACE_MAP.json"
+          ]
         },
         {
           "id": "SDK10.7.4",
           "requirement": "RPC-only CGO_ENABLED=0; real native interop, race and sanitizer evidence",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_7_QUALIFICATION.json",
+            "SDK10_7_NATIVE_INVENTORY.json",
+            "SDK10_7_INTERFACE_MAP.json"
+          ]
         }
       ]
     },
@@ -1170,9 +1186,9 @@
       ]
     }
   ],
-  "accepted_sdk10_percent": 20,
-  "accepted_overall_percent": 83.2,
-  "sdk10_accepted_percent": 20,
-  "overall_accepted_percent": 83.2,
-  "last_synchronized_commit": "e9ec459929e35d9cbeb14dd4bb9ef9ce0ecf5c9f"
+  "accepted_sdk10_percent": 26,
+  "accepted_overall_percent": 83.56,
+  "sdk10_accepted_percent": 26,
+  "overall_accepted_percent": 83.56,
+  "last_synchronized_commit": "402766f49aa083fd3187680775afc96252048bc1"
 }

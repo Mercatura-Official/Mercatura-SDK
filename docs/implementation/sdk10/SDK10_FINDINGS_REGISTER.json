@@ -39,6 +39,23 @@
         ".qualification/sdk10/blockchain/live-readiness-controller-attempt1.txt"
       ],
       "limits": "No financial authorization bypass or production activity; current affected-path native Core transaction independently qualified with original bytes retained."
+    },
+    {
+      "id": "SDK10-NATIVE-001",
+      "severity": "HIGH",
+      "state": "RESOLVED",
+      "finding": "Closing the verified library descriptor immediately after dlopen allowed a recycled /proc/self/fd pathname to resolve an already loaded image whose digest differed from the newly verified file. An owned non-ELF negative fixture reproduced this in unaccepted SDK10.7.",
+      "correction": "Retain a shared verified code-image lease and original descriptor until every owner drains and closes. Hash exactly the private memfd snapshot bytes, seal against mutation/growth/shrink, then dlopen that immutable descriptor; matching digests reuse one native code image and global native work budgets.",
+      "evidence": [
+        ".qualification/sdk10/native/guards-source-attempt2.jsonl",
+        ".qualification/sdk10/native/guards-source-attempt3.jsonl",
+        ".qualification/sdk10/native/race-final-attempt1.jsonl",
+        ".qualification/sdk10/native/cgocheck2-final-attempt1.jsonl",
+        "SDK10_7_QUALIFICATION.json",
+        ".qualification/sdk10/native/source-race-current.jsonl",
+        ".qualification/sdk10/native/asan-ubsan-lsan-final-attempt2.jsonl"
+      ],
+      "limits": "Discovered and corrected before binding acceptance; no production/mainnet use or accepted native/Core/reference-source modifications."
     }
   ],
   "inherited_matters": [

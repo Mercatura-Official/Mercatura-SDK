@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_PENDING_SYNC",
+  "abi_version": 65536,
+  "capabilities": 1023,
+  "artifact_count": 11,
+  "export_count": 48,
+  "header_sha256": "8a3a8561a8ca3288279d343ac4aef0668ccb2e81ac4a246a231fff18f74f5137",
+  "library_sha256": "d1a9045178cb86fc408885e88a63addbbe0740e336d826f18cca7c5564f413e2",
+  "functions": [
+    {
+      "name": "mca_get_abi_version",
+      "return_type": "uint32_t",
+      "parameters": "void",
+      "go_equivalent": "native.Library.Info",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_get_library_version",
+      "return_type": "const char*",
+      "parameters": "void",
+      "go_equivalent": "native.Library.Info",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_get_capabilities",
+      "return_type": "uint64_t",
+      "parameters": "void",
+      "go_equivalent": "native.Library.Info",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_random_bytes",
+      "return_type": "uint32_t",
+      "parameters": "uint8_t* output, size_t length",
+      "go_equivalent": "native.Library.RandomBytes",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_master_seed_generate",
+      "return_type": "uint32_t",
+      "parameters": "uint32_t flags, mca_master_seed_t** output",
+      "go_equivalent": "native.Library.GenerateMasterSeed",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_master_seed_import",
+      "return_type": "uint32_t",
+      "parameters": "const uint8_t* seed, size_t seed_length, uint32_t flags, mca_master_seed_t** output",
+      "go_equivalent": "native.Library.ImportMasterSeed",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_master_seed_export",
+      "return_type": "uint32_t",
+      "parameters": "const mca_master_seed_t* seed, uint8_t* output, size_t capacity, uint32_t consent",
+      "go_equivalent": "native.MasterSeed.ExportSecret",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_master_seed_memory_status",
+      "return_type": "uint32_t",
+      "parameters": "const mca_master_seed_t* seed, uint32_t* flags",
+      "go_equivalent": "native.MasterSeed.MemoryLocked",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_master_seed_destroy",
+      "return_type": "void",
+      "parameters": "mca_master_seed_t* seed",
+      "go_equivalent": "native.MasterSeed.Close / Library.Close",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_public_key_import",
+      "return_type": "uint32_t",
+      "parameters": "const uint8_t* data, size_t length, mca_public_key_t** output",
+      "go_equivalent": "native.Library.ImportPublicKey",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_public_key_export",
+      "return_type": "uint32_t",
+      "parameters": "const mca_public_key_t* key, uint8_t* output, size_t capacity",
+      "go_equivalent": "native.PublicKey.Export",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_public_key_destroy",
+      "return_type": "void",
+      "parameters": "mca_public_key_t* key",
+      "go_equivalent": "native.PublicKey.Close / Library.Close",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_secret_key_public_key",
+      "return_type": "uint32_t",
+      "parameters": "const mca_secret_key_t* key, mca_public_key_t** output",
+      "go_equivalent": "native.SecretKey.PublicKey",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_secret_key_export",
+      "return_type": "uint32_t",
+      "parameters": "const mca_secret_key_t* key, uint8_t* output, size_t capacity, uint32_t consent",
+      "go_equivalent": "native.SecretKey.ExportSecret",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_secret_key_memory_status",
+      "return_type": "uint32_t",
+      "parameters": "const mca_secret_key_t* key, uint32_t* flags",
+      "go_equivalent": "native.SecretKey.MemoryLocked",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_secret_key_destroy",
+      "return_type": "void",
+      "parameters": "mca_secret_key_t* key",
+      "go_equivalent": "native.SecretKey.Close / Library.Close",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_mldsa65_keypair_generate",
+      "return_type": "uint32_t",
+      "parameters": "uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key",
+      "go_equivalent": "native.Library.GenerateKeypair",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_mldsa65_keypair_from_seed",
+      "return_type": "uint32_t",
+      "parameters": "const uint8_t* seed, size_t seed_length, uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key",
+      "go_equivalent": "native.Library.KeypairFromSeed",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_mldsa65_sign",
+      "return_type": "uint32_t",
+      "parameters": "const mca_secret_key_t* key, const uint8_t* message, size_t message_length, const uint8_t* context, size_t context_length, uint8_t* output, size_t capacity",
+      "go_equivalent": "native.SecretKey.Sign",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_mldsa65_verify",
+      "return_type": "uint32_t",
+      "parameters": "const mca_public_key_t* key, const uint8_t* message, size_t message_length, const uint8_t* context, size_t context_length, const uint8_t* signature, size_t signature_length",
+      "go_equivalent": "native.PublicKey.Verify",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_sha256",
+      "return_type": "uint32_t",
+      "parameters": "const uint8_t* input, size_t length, uint8_t* output, size_t capacity",
+      "go_equivalent": "native.Library.SHA256",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_sha3_384",
+      "return_type": "uint32_t",
+      "parameters": "const uint8_t* input, size_t length, uint8_t* output, size_t capacity",
+      "go_equivalent": "native.Library.SHA3_384",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_double_sha256",
+      "return_type": "uint32_t",
+      "parameters": "const uint8_t* input, size_t length, uint8_t* output, size_t capacity",
+      "go_equivalent": "native.Library.DoubleSHA256",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_tagged_sha256",
+      "return_type": "uint32_t",
+      "parameters": "const uint8_t* tag, size_t tag_length, const uint8_t* input, size_t length, uint8_t* output, size_t capacity",
+      "go_equivalent": "native.Library.TaggedSHA256",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_hmac_sha3_384",
+      "return_type": "uint32_t",
+      "parameters": "const uint8_t* key, size_t key_length, const uint8_t* input, size_t length, uint8_t* output, size_t capacity",
+      "go_equivalent": "native.Library.HMACSHA3_384",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_hkdf_sha3_384",
+      "return_type": "uint32_t",
+      "parameters": "const uint8_t* ikm, size_t ikm_length, const uint8_t* salt, size_t salt_length, const uint8_t* info, size_t info_length, uint8_t* output, size_t output_length, size_t capacity",
+      "go_equivalent": "native.Library.HKDFSHA3_384",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_standard_keypair_derive",
+      "return_type": "uint32_t",
+      "parameters": "const mca_master_seed_t* master, const uint8_t* genesis, size_t genesis_length, uint32_t account, uint32_t branch, uint32_t index, uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key",
+      "go_equivalent": "native.MasterSeed.DeriveStandard",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_mercaweave_keypair_derive",
+      "return_type": "uint32_t",
+      "parameters": "const mca_master_seed_t* master, const uint8_t* genesis, size_t genesis_length, uint32_t account, uint32_t purpose, uint32_t group, uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key",
+      "go_equivalent": "native.MasterSeed.DeriveMercaWeave",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_mercaweave_address_nonce",
+      "return_type": "uint32_t",
+      "parameters": "const mca_master_seed_t* master, const uint8_t* genesis, size_t genesis_length, uint32_t account, uint32_t purpose, uint32_t group, uint32_t address_index, uint8_t* output, size_t capacity",
+      "go_equivalent": "native.MasterSeed.AddressNonce",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_standard_key_commitment",
+      "return_type": "uint32_t",
+      "parameters": "const mca_public_key_t* key, uint8_t* output, size_t capacity",
+      "go_equivalent": "native.PublicKey.StandardCommitment",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_mercaweave_key_commitment",
+      "return_type": "uint32_t",
+      "parameters": "const mca_public_key_t* key, const uint8_t* genesis, size_t genesis_length, const uint8_t* nonce, size_t nonce_length, uint8_t* output, size_t capacity",
+      "go_equivalent": "native.PublicKey.MercaWeaveCommitment",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_get_domain",
+      "return_type": "uint32_t",
+      "parameters": "uint32_t domain, uint8_t* output, size_t capacity, size_t* written",
+      "go_equivalent": "native.Library.Domain",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_validate_protocol_context",
+      "return_type": "uint32_t",
+      "parameters": "uint32_t domain, const uint8_t* context, size_t length",
+      "go_equivalent": "native.Library.ValidateProtocolContext",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_pqh384",
+      "return_type": "uint32_t",
+      "parameters": "const uint8_t* tag, size_t tag_length, const uint8_t* input, size_t length, uint8_t* output, size_t capacity",
+      "go_equivalent": "native.Library.PQH384",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_master_seed_keypair",
+      "return_type": "uint32_t",
+      "parameters": "const mca_master_seed_t* seed, uint32_t flags, mca_secret_key_t** secret, mca_public_key_t** public_key",
+      "go_equivalent": "native.MasterSeed.Keypair",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_wallet_crypto_profile",
+      "return_type": "uint32_t",
+      "parameters": "uint32_t profile, uint32_t* memory_kib, uint32_t* passes, uint32_t* lanes",
+      "requires_capability": 64,
+      "go_equivalent": "native.Library.WalletCryptoProfile",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_wallet_key_generate",
+      "return_type": "uint32_t",
+      "parameters": "uint32_t flags, mca_wallet_key_t** output",
+      "requires_capability": 64,
+      "go_equivalent": "native.Library.GenerateWalletKey",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_wallet_key_memory_status",
+      "return_type": "uint32_t",
+      "parameters": "const mca_wallet_key_t* key, uint32_t* flags",
+      "requires_capability": 64,
+      "go_equivalent": "native.WalletKey.MemoryLocked",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_wallet_key_destroy",
+      "return_type": "void",
+      "parameters": "mca_wallet_key_t* key",
+      "requires_capability": 64,
+      "go_equivalent": "native.WalletKey.Close / Library.Close",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_wallet_key_wrap",
+      "return_type": "uint32_t",
+      "parameters": "const mca_wallet_key_t* key, const uint8_t* password, size_t password_length, const uint8_t* context, size_t context_length, uint8_t* output, size_t capacity",
+      "requires_capability": 64,
+      "go_equivalent": "native.WalletKey.Wrap",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_wallet_key_unwrap",
+      "return_type": "uint32_t",
+      "parameters": "const uint8_t* password, size_t password_length, const uint8_t* context, size_t context_length, const uint8_t* envelope, size_t envelope_length, uint32_t flags, mca_wallet_key_t** output",
+      "requires_capability": 64,
+      "go_equivalent": "native.Library.UnwrapWalletKey",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_wallet_key_seal_seed",
+      "return_type": "uint32_t",
+      "parameters": "const mca_wallet_key_t* key, const mca_master_seed_t* seed, const uint8_t* context, size_t context_length, uint8_t* output, size_t capacity",
+      "requires_capability": 64,
+      "go_equivalent": "native.WalletKey.SealSeed",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_wallet_key_open_seed",
+      "return_type": "uint32_t",
+      "parameters": "const mca_wallet_key_t* key, const uint8_t* context, size_t context_length, const uint8_t* envelope, size_t envelope_length, uint32_t flags, mca_master_seed_t** output",
+      "requires_capability": 64,
+      "go_equivalent": "native.WalletKey.OpenSeed",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_portable_export",
+      "return_type": "uint32_t",
+      "parameters": "const mca_master_seed_t* seed, uint32_t format, const uint8_t* genesis, size_t genesis_length, const uint8_t* metadata, size_t metadata_length, uint8_t* output, size_t capacity, uint32_t consent",
+      "requires_capability": 128,
+      "go_equivalent": "native.MasterSeed.ExportPortable",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_portable_import",
+      "return_type": "uint32_t",
+      "parameters": "uint32_t format, const uint8_t* genesis, size_t genesis_length, const uint8_t* record, size_t length, uint32_t flags, mca_master_seed_t** output, uint8_t* metadata, size_t metadata_capacity",
+      "requires_capability": 128,
+      "go_equivalent": "native.Library.ImportPortable",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_wallet_key_seal_chunk",
+      "return_type": "uint32_t",
+      "parameters": "const mca_wallet_key_t* key, const uint8_t* context, size_t context_length, const uint8_t* input, size_t length, uint8_t* output, size_t capacity",
+      "requires_capability": 256,
+      "go_equivalent": "native.WalletKey.SealChunk",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_wallet_key_open_chunk",
+      "return_type": "uint32_t",
+      "parameters": "const mca_wallet_key_t* key, const uint8_t* context, size_t context_length, const uint8_t* envelope, size_t length, uint8_t* output, size_t capacity",
+      "requires_capability": 256,
+      "go_equivalent": "native.WalletKey.OpenChunk",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    },
+    {
+      "name": "mca_mercaweave_records_mac",
+      "return_type": "uint32_t",
+      "parameters": "const mca_master_seed_t* master, const uint8_t* genesis, size_t genesis_length, const uint8_t* metadata, size_t metadata_length, uint8_t* output, size_t capacity",
+      "requires_capability": 512,
+      "go_equivalent": "native.MasterSeed.GroupRecordsMAC",
+      "qualification": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
+      "ownership": "Opaque resources belong to their creating Library; Close drains accepted work; C buffers owned and wiped by dispatcher"
+    }
+  ],
+  "source_contract": "docs/implementation/sdk7/SDK7_CURRENT_ABI.json",
+  "loader": "Explicit SHA-256; sealed immutable memfd image; shared descriptor/image leases; ABI/capability validation; Linux cgo only"
+}

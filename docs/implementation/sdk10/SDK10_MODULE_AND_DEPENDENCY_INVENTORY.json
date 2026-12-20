@@ -10,6 +10,7 @@
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/addresses",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/amounts",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/blockchain",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/crypto",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/identifiers",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/canonical",
@@ -20,6 +21,7 @@
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/rpctest",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/sqlite",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/mining",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/native",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/network",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/psbt",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/rpc",
@@ -46,6 +48,25 @@
         "/usr/share/doc/gcc-11/copyright": "c2ff6bea4ff8eb81e93a10878e3a03db5015051b32272b363a6f23d3b86b11a2"
       },
       "evidence": "SDK10_6_QUALIFICATION.json"
+    },
+    {
+      "identity": "libmercatura",
+      "version": "1.0.0-dev",
+      "abi": 65536,
+      "capabilities": 1023,
+      "role": "RUNTIME only when native.Open or crypto.Open is explicitly called",
+      "source_reference": "Unchanged accepted SDK7 native implementation/artifact inventory",
+      "sha256": "d1a9045178cb86fc408885e88a63addbbe0740e336d826f18cca7c5564f413e2",
+      "license": "MIT SDK; mldsa-native MIT; libsodium ISC; Argon2 Apache-2.0",
+      "provenance": [
+        "docs/implementation/sdk5/SDK5_DEPENDENCY_PROVENANCE.json",
+        "docs/implementation/sdk6/SDK6_DEPENDENCY_SOURCE_REVIEW.json",
+        "docs/implementation/sdk6/SDK6_WALLET_DEPENDENCY_MANIFEST.json",
+        "docs/implementation/sdk7/SDK7_NATIVE_ARTIFACTS.json"
+      ],
+      "security_review": "Reuse unchanged accepted native source/artifact/dependency reviews; new Go adapter independently race/cgocheck/sanitizer qualified",
+      "installation": "Explicit absolute existing qualified .so path and SHA-256; Linux sealing support; cgo GCC/dynamic loader; existing libstdc++/libgcc_s/libc/libm",
+      "evidence": "SDK10_7_QUALIFICATION.json"
     }
   ],
   "native_build": [
@@ -60,12 +81,12 @@
   ],
   "standard_library_license": "BSD-3-Clause; pinned official Go distribution",
   "sdk_license": "MIT; Bech32 notice preserved",
-  "additional_unqualified_native_crypto": "libmercatura integration is SDK10.7; ordinary RPC/wire/PSBT never load it",
   "module_evidence_sha256": "d684b672ad2d7a7eba69defe85149de2392749dfa225f73a305cb3fd5dbac981",
   "runtime_linkage_sha256": "0fe3b47f2e9373c7bd826bc11f860cc48ff07c1f61cae3c29d75d922fd18eb83",
   "limitations": [
     "Linuxamd64 development only",
     "No direct live SQLite interchange across languages",
     "No system compiler/library replacement or external Go module adopted"
-  ]
+  ],
+  "native_crypto_rpc_independence": "CGO_ENABLED=0 RPC works; native.Open fails DEPENDENCY_UNAVAILABLE. No external Go modules, Python or Node application runtime dependency."
 }

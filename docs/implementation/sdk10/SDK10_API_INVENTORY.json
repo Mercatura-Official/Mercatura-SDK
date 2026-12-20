@@ -1686,6 +1686,159 @@
       "documentation": "QualificationEvidence describes specific input-bound testing, not authorization.\nThe zero value contains no qualification evidence.\n"
     },
     {
+      "package": "sdk/go/crypto",
+      "name": "NativeLibrary",
+      "kind": "type",
+      "declaration": "NativeLibrary = native.Library",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "Config",
+      "kind": "type",
+      "declaration": "Config = native.Config",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "Info",
+      "kind": "type",
+      "declaration": "Info = native.Info",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "MasterSeed",
+      "kind": "type",
+      "declaration": "MasterSeed = native.MasterSeed",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "SecretKey",
+      "kind": "type",
+      "declaration": "SecretKey = native.SecretKey",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "PublicKey",
+      "kind": "type",
+      "declaration": "PublicKey = native.PublicKey",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "WalletKey",
+      "kind": "type",
+      "declaration": "WalletKey = native.WalletKey",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "SecretOptions",
+      "kind": "type",
+      "declaration": "SecretOptions = native.SecretOptions",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "Genesis",
+      "kind": "type",
+      "declaration": "Genesis = native.Genesis",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "Capability",
+      "kind": "type",
+      "declaration": "Capability = native.Capability",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "SeedMetadata",
+      "kind": "type",
+      "declaration": "SeedMetadata = native.SeedMetadata",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "PortableFormat",
+      "kind": "type",
+      "declaration": "PortableFormat = native.PortableFormat",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "PortableSeed",
+      "kind": "const",
+      "declaration": "PortableSeed = native.PortableSeed",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "PortableKey",
+      "kind": "const",
+      "declaration": "PortableKey = native.PortableKey",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "Open",
+      "kind": "function",
+      "declaration": "// Open binds the explicitly configured trusted native artifact and performs no\n// wallet, transaction or network operation. The caller must Close the library.\nfunc Open(ctx context.Context, config Config) (*NativeLibrary, error)",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": "Open binds the explicitly configured trusted native artifact and performs no\nwallet, transaction or network operation. The caller must Close the library.\n"
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "Available",
+      "kind": "function",
+      "declaration": "func Available() bool",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/crypto",
+      "name": "GenesisFromNetwork",
+      "kind": "function",
+      "declaration": "func GenesisFromNetwork(profile network.Parameters) (Genesis, error)",
+      "source": "sdk/go/crypto/crypto.go",
+      "source_sha256": "62645edce889459664338605996d07e5a2ab028636608b277d380e878391f9e3",
+      "documentation": ""
+    },
+    {
       "package": "sdk/go",
       "name": "Version",
       "kind": "const",
@@ -3555,6 +3708,969 @@
       "declaration": "func (c *Client) Emission(ctx context.Context) (blockchain.EmissionInfo, error)",
       "source": "sdk/go/mining/mining.go",
       "source_sha256": "eef76ac98820733c619cd403daffb6f724bb49b6c96e16a615271ada1df0091b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Available",
+      "kind": "function",
+      "declaration": "// Available reports whether this build includes the Linux cgo adapter. It does\n// not imply that a native library is installed, trusted or loaded.\nfunc Available() bool",
+      "source": "sdk/go/native/engine_cgo.go",
+      "source_sha256": "fa76b49eb6c36494cf29cfdfa39594912710aea7240b3921b2da5d2f228f4c6c",
+      "documentation": "Available reports whether this build includes the Linux cgo adapter. It does\nnot imply that a native library is installed, trusted or loaded.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Available",
+      "kind": "function",
+      "declaration": "// Available reports whether this build includes the Linux cgo adapter.\nfunc Available() bool",
+      "source": "sdk/go/native/engine_stub.go",
+      "source_sha256": "023a23b43b113ad2e99b42c8803e0a93807445ccbbd6ba868a2c270b49d3afdc",
+      "documentation": "Available reports whether this build includes the Linux cgo adapter.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*MasterSeed.MemoryLocked",
+      "kind": "function",
+      "declaration": "func (k *MasterSeed) MemoryLocked(ctx context.Context) (bool, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*SecretKey.MemoryLocked",
+      "kind": "function",
+      "declaration": "func (k *SecretKey) MemoryLocked(ctx context.Context) (bool, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*WalletKey.MemoryLocked",
+      "kind": "function",
+      "declaration": "func (k *WalletKey) MemoryLocked(ctx context.Context) (bool, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*MasterSeed.ExportSecret",
+      "kind": "function",
+      "declaration": "// ExportSecret is a deliberate managed-memory plaintext export. A false consent\n// value fails before dispatch. Ordinary derivation/signing never exports secrets.\nfunc (k *MasterSeed) ExportSecret(ctx context.Context, consent bool) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": "ExportSecret is a deliberate managed-memory plaintext export. A false consent\nvalue fails before dispatch. Ordinary derivation/signing never exports secrets.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*SecretKey.ExportSecret",
+      "kind": "function",
+      "declaration": "func (k *SecretKey) ExportSecret(ctx context.Context, consent bool) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*MasterSeed.Keypair",
+      "kind": "function",
+      "declaration": "func (k *MasterSeed) Keypair(ctx context.Context, o SecretOptions) (*SecretKey, *PublicKey, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*MasterSeed.DeriveStandard",
+      "kind": "function",
+      "declaration": "func (k *MasterSeed) DeriveStandard(ctx context.Context, genesis Genesis, account, branch, index uint32, o SecretOptions) (*SecretKey, *PublicKey, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*MasterSeed.DeriveMercaWeave",
+      "kind": "function",
+      "declaration": "func (k *MasterSeed) DeriveMercaWeave(ctx context.Context, genesis Genesis, account, purpose, group uint32, o SecretOptions) (*SecretKey, *PublicKey, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*MasterSeed.AddressNonce",
+      "kind": "function",
+      "declaration": "// AddressNonce is a native derivation primitive. Higher wallet layers separately\n// enforce the64-member issuance, distribution, permanent ownership and group policy.\nfunc (k *MasterSeed) AddressNonce(ctx context.Context, genesis Genesis, account, purpose, group, index uint32) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": "AddressNonce is a native derivation primitive. Higher wallet layers separately\nenforce the64-member issuance, distribution, permanent ownership and group policy.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*MasterSeed.GroupRecordsMAC",
+      "kind": "function",
+      "declaration": "// GroupRecordsMAC authenticates the canonical public record object using an\n// opaque seed. It proves neither deterministic ownership nor recovery freshness.\nfunc (k *MasterSeed) GroupRecordsMAC(ctx context.Context, genesis Genesis, metadata []byte) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": "GroupRecordsMAC authenticates the canonical public record object using an\nopaque seed. It proves neither deterministic ownership nor recovery freshness.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*MasterSeed.ExportPortable",
+      "kind": "function",
+      "declaration": "func (k *MasterSeed) ExportPortable(ctx context.Context, genesis Genesis, format PortableFormat, metadata *SeedMetadata, consent bool) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*SecretKey.PublicKey",
+      "kind": "function",
+      "declaration": "func (k *SecretKey) PublicKey(ctx context.Context) (*PublicKey, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*SecretKey.Sign",
+      "kind": "function",
+      "declaration": "// Sign obtains fresh native OS randomness. If cancellation or Close races a\n// completed native signature, the complete bytes are returned alongside the\n// error with Outcome=COMPLETED. Retain them for higher-level reconciliation;\n// cancellation cannot establish that private-key work was never performed.\nfunc (k *SecretKey) Sign(ctx context.Context, message, signatureContext []byte) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": "Sign obtains fresh native OS randomness. If cancellation or Close races a\ncompleted native signature, the complete bytes are returned alongside the\nerror with Outcome=COMPLETED. Retain them for higher-level reconciliation;\ncancellation cannot establish that private-key work was never performed.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*PublicKey.Export",
+      "kind": "function",
+      "declaration": "func (k *PublicKey) Export(ctx context.Context) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*PublicKey.Verify",
+      "kind": "function",
+      "declaration": "// Verify returns false,nil only for a completed cryptographically invalid\n// signature. Invalid inputs and inability to verify remain structured errors.\n// Success alone establishes no transaction, chain or spending validity.\nfunc (k *PublicKey) Verify(ctx context.Context, message, signature, signatureContext []byte) (bool, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": "Verify returns false,nil only for a completed cryptographically invalid\nsignature. Invalid inputs and inability to verify remain structured errors.\nSuccess alone establishes no transaction, chain or spending validity.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*PublicKey.StandardCommitment",
+      "kind": "function",
+      "declaration": "func (k *PublicKey) StandardCommitment(ctx context.Context) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*PublicKey.MercaWeaveCommitment",
+      "kind": "function",
+      "declaration": "func (k *PublicKey) MercaWeaveCommitment(ctx context.Context, genesis Genesis, nonce []byte) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*WalletKey.Wrap",
+      "kind": "function",
+      "declaration": "// Wrap delegates the fixed Argon2id/XChaCha20-Poly1305 native envelope. The opaque\n// data key is never copied into Go. Password bytes are caller-owned and borrowed.\nfunc (k *WalletKey) Wrap(ctx context.Context, password, binding []byte) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": "Wrap delegates the fixed Argon2id/XChaCha20-Poly1305 native envelope. The opaque\ndata key is never copied into Go. Password bytes are caller-owned and borrowed.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*WalletKey.SealSeed",
+      "kind": "function",
+      "declaration": "func (k *WalletKey) SealSeed(ctx context.Context, seed *MasterSeed, binding []byte) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*WalletKey.OpenSeed",
+      "kind": "function",
+      "declaration": "func (k *WalletKey) OpenSeed(ctx context.Context, binding, envelope []byte, o SecretOptions) (*MasterSeed, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*WalletKey.SealChunk",
+      "kind": "function",
+      "declaration": "func (k *WalletKey) SealChunk(ctx context.Context, plaintext, binding []byte) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*WalletKey.OpenChunk",
+      "kind": "function",
+      "declaration": "func (k *WalletKey) OpenChunk(ctx context.Context, envelope, binding []byte) ([]byte, error)",
+      "source": "sdk/go/native/handle_methods.go",
+      "source_sha256": "77bcc10d59ac362b8a9866ab1876536622c0c3ab19dfe185237cdf70a3fa372b",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "SecretOptions",
+      "kind": "type",
+      "declaration": "SecretOptions struct{ RequireLock bool }",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": "SecretOptions controls actual native protected-memory policy. Zero selects\nbest-effort locking; MemoryLocked reports the observed per-handle result.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.RandomBytes",
+      "kind": "function",
+      "declaration": "// RandomBytes uses the native OS CSPRNG and never an insecure fallback.\nfunc (l *Library) RandomBytes(ctx context.Context, length int) ([]byte, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": "RandomBytes uses the native OS CSPRNG and never an insecure fallback.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.GenerateMasterSeed",
+      "kind": "function",
+      "declaration": "// GenerateMasterSeed creates exactly32 protected native bytes. Caller owns Close.\nfunc (l *Library) GenerateMasterSeed(ctx context.Context, o SecretOptions) (*MasterSeed, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": "GenerateMasterSeed creates exactly32 protected native bytes. Caller owns Close.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.ImportMasterSeed",
+      "kind": "function",
+      "declaration": "// ImportMasterSeed borrows caller bytes only for this call, then retains only an\n// opaque native copy. Caller controls the lifetime of the original managed bytes.\nfunc (l *Library) ImportMasterSeed(ctx context.Context, seed []byte, o SecretOptions) (*MasterSeed, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": "ImportMasterSeed borrows caller bytes only for this call, then retains only an\nopaque native copy. Caller controls the lifetime of the original managed bytes.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.GenerateKeypair",
+      "kind": "function",
+      "declaration": "// GenerateKeypair uses fresh operating-system randomness. No deterministic\n// signing option or test RNG is exposed through this production binding.\nfunc (l *Library) GenerateKeypair(ctx context.Context, o SecretOptions) (*SecretKey, *PublicKey, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": "GenerateKeypair uses fresh operating-system randomness. No deterministic\nsigning option or test RNG is exposed through this production binding.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.KeypairFromSeed",
+      "kind": "function",
+      "declaration": "// KeypairFromSeed preserves the qualified32-byte deterministic key derivation.\nfunc (l *Library) KeypairFromSeed(ctx context.Context, seed []byte, o SecretOptions) (*SecretKey, *PublicKey, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": "KeypairFromSeed preserves the qualified32-byte deterministic key derivation.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.ImportPublicKey",
+      "kind": "function",
+      "declaration": "// ImportPublicKey validates native ML-DSA-65 public bytes. Caller owns Close.\nfunc (l *Library) ImportPublicKey(ctx context.Context, public []byte) (*PublicKey, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": "ImportPublicKey validates native ML-DSA-65 public bytes. Caller owns Close.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.SHA256",
+      "kind": "function",
+      "declaration": "func (l *Library) SHA256(ctx context.Context, data []byte) ([]byte, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.SHA3_384",
+      "kind": "function",
+      "declaration": "func (l *Library) SHA3_384(ctx context.Context, data []byte) ([]byte, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.DoubleSHA256",
+      "kind": "function",
+      "declaration": "func (l *Library) DoubleSHA256(ctx context.Context, data []byte) ([]byte, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.TaggedSHA256",
+      "kind": "function",
+      "declaration": "func (l *Library) TaggedSHA256(ctx context.Context, tag, data []byte) ([]byte, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.HMACSHA3_384",
+      "kind": "function",
+      "declaration": "func (l *Library) HMACSHA3_384(ctx context.Context, key, data []byte) ([]byte, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.HKDFSHA3_384",
+      "kind": "function",
+      "declaration": "func (l *Library) HKDFSHA3_384(ctx context.Context, ikm, salt, info []byte, length int) ([]byte, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.PQH384",
+      "kind": "function",
+      "declaration": "// PQH384 delegates Core's qualified length-framed hash helper; arbitrary tags do\n// not become recognized consensus domains or transaction authorization.\nfunc (l *Library) PQH384(ctx context.Context, tag, data []byte) ([]byte, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": "PQH384 delegates Core's qualified length-framed hash helper; arbitrary tags do\nnot become recognized consensus domains or transaction authorization.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.Domain",
+      "kind": "function",
+      "declaration": "// Domain returns the exact approved registry bytes without a terminating NUL.\nfunc (l *Library) Domain(ctx context.Context, id uint32) ([]byte, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": "Domain returns the exact approved registry bytes without a terminating NUL.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.ValidateProtocolContext",
+      "kind": "function",
+      "declaration": "func (l *Library) ValidateProtocolContext(ctx context.Context, id uint32, data []byte) error",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "CryptoProfile",
+      "kind": "type",
+      "declaration": "CryptoProfile struct{ Profile, MemoryKiB, Passes, Lanes, SaltBytes uint32 }",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": "CryptoProfile describes the fixed, qualified Argon2id/native AEAD profile;\ncallers cannot select weaker password parameters through this API.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.WalletCryptoProfile",
+      "kind": "function",
+      "declaration": "func (l *Library) WalletCryptoProfile(ctx context.Context) (CryptoProfile, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.GenerateWalletKey",
+      "kind": "function",
+      "declaration": "// GenerateWalletKey creates a non-exportable native data-encryption key.\nfunc (l *Library) GenerateWalletKey(ctx context.Context, o SecretOptions) (*WalletKey, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": "GenerateWalletKey creates a non-exportable native data-encryption key.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.UnwrapWalletKey",
+      "kind": "function",
+      "declaration": "func (l *Library) UnwrapWalletKey(ctx context.Context, password, binding, envelope []byte, o SecretOptions) (*WalletKey, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "PortableFormat",
+      "kind": "type",
+      "declaration": "PortableFormat uint32",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "PortableSeed",
+      "kind": "const",
+      "declaration": "PortableSeed PortableFormat = 1",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "PortableKey",
+      "kind": "const",
+      "declaration": "PortableKey PortableFormat = 2",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "SeedMetadata",
+      "kind": "type",
+      "declaration": "SeedMetadata struct{ Account, NextReceiving, NextChange uint32 }",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": "SeedMetadata preserves account and independent next-receiving/change indexes in\nthe existing portable seed format. Import does not establish current readiness.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.ImportPortable",
+      "kind": "function",
+      "declaration": "func (l *Library) ImportPortable(ctx context.Context, record []byte, genesis Genesis, format PortableFormat, o SecretOptions) (*MasterSeed, SeedMetadata, error)",
+      "source": "sdk/go/native/library_methods.go",
+      "source_sha256": "5684569c3485656529c58ab59b2593a8d8e22772f17ab81907bd56dcf342a317",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "ABIVersion",
+      "kind": "const",
+      "declaration": "ABIVersion uint32 = 65536",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "QualifiedLibrarySHA256",
+      "kind": "const",
+      "declaration": "QualifiedLibrarySHA256 = \"d1a9045178cb86fc408885e88a63addbbe0740e336d826f18cca7c5564f413e2\"",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "PublicKeyBytes",
+      "kind": "const",
+      "declaration": "PublicKeyBytes = 1952",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "SecretKeyBytes",
+      "kind": "const",
+      "declaration": "SecretKeyBytes = 4032",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "SignatureBytes",
+      "kind": "const",
+      "declaration": "SignatureBytes = 3309",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "SeedBytes",
+      "kind": "const",
+      "declaration": "SeedBytes = 32",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "MaximumContextBytes",
+      "kind": "const",
+      "declaration": "MaximumContextBytes = 255",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "MaximumHKDFBytes",
+      "kind": "const",
+      "declaration": "MaximumHKDFBytes = 12240",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "WalletContextBytes",
+      "kind": "const",
+      "declaration": "WalletContextBytes = 112",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "WrappedWalletKeyBytes",
+      "kind": "const",
+      "declaration": "WrappedWalletKeyBytes = 124",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "EncryptedSeedBytes",
+      "kind": "const",
+      "declaration": "EncryptedSeedBytes = 88",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "MaximumChunkBytes",
+      "kind": "const",
+      "declaration": "MaximumChunkBytes = 1048576",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Capability",
+      "kind": "type",
+      "declaration": "Capability uint64",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "SecureMemory",
+      "kind": "const",
+      "declaration": "SecureMemory Capability = 1 \u003c\u003c iota",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "OSRandom",
+      "kind": "const",
+      "declaration": "OSRandom",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "MLDSA65",
+      "kind": "const",
+      "declaration": "MLDSA65",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "HashKDF",
+      "kind": "const",
+      "declaration": "HashKDF",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Domains",
+      "kind": "const",
+      "declaration": "Domains",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "OpaqueSeedKeypair",
+      "kind": "const",
+      "declaration": "OpaqueSeedKeypair",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "WalletEncryption",
+      "kind": "const",
+      "declaration": "WalletEncryption",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "PortableRecovery",
+      "kind": "const",
+      "declaration": "PortableRecovery",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "BackupChunks",
+      "kind": "const",
+      "declaration": "BackupChunks",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "MercaWeaveRecordMAC",
+      "kind": "const",
+      "declaration": "MercaWeaveRecordMAC",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Info",
+      "kind": "type",
+      "declaration": "Info struct {\n\tABIVersion        uint32\n\tVersion           string\n\tCapabilities      Capability\n\tSHA256            string\n\tReferenceArtifact bool\n}",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": "Info describes the loaded artifact and ABI, independently of wallet readiness\nor release qualification. Its zero value describes no loaded implementation.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Info.Has",
+      "kind": "function",
+      "declaration": "func (i Info) Has(bits Capability) bool",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Config",
+      "kind": "type",
+      "declaration": "Config struct {\n\tPath, ExpectedSHA256                                   string\n\tMinimumCapabilities                                    Capability\n\tConcurrency, Queued, MaximumHandles, MaximumInputBytes int\n\tTimeout                                                time.Duration\n}",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": "Config selects a trusted absolute library, never a loader search or download.\nAn empty ExpectedSHA256 selects the exact currently qualified artifact. An\nexplicit different digest is a caller trust decision, not SDK qualification.\nZero resource fields select two concurrent calls,64queued,4096live handles,\n64MiBinput and60seconds per operation. Limits are not lifetime record ceilings.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Genesis",
+      "kind": "type",
+      "declaration": "Genesis [32]byte",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": "Genesis is canonical raw Core serialization, never displayed hexadecimal order.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "GenesisFromNetwork",
+      "kind": "function",
+      "declaration": "func GenesisFromNetwork(profile network.Parameters) (Genesis, error)",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Library",
+      "kind": "type",
+      "declaration": "Library struct{ state *libraryState }",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": "Library is an alias-safe owner. Closing any copied Library revokes its shared\nstate, drains dispatched C calls, destroys live child handles, then unloads it.\nZero is closed. No finalizer is required for sensitive resource cleanup.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "MasterSeed",
+      "kind": "type",
+      "declaration": "MasterSeed struct{ seedState *handle }",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": "MasterSeed, SecretKey, PublicKey and WalletKey share opaque state on copying.\nClose through any alias revokes all aliases. WalletKey has no secret export.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "SecretKey",
+      "kind": "type",
+      "declaration": "SecretKey struct{ secretState *handle }",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "PublicKey",
+      "kind": "type",
+      "declaration": "PublicKey struct{ publicState *handle }",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "WalletKey",
+      "kind": "type",
+      "declaration": "WalletKey struct{ walletState *handle }",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Open",
+      "kind": "function",
+      "declaration": "// Open verifies the selected artifact before loading and checks the actual ABI,\n// version and capabilities. No key or wallet is created. Caller owns Close.\nfunc Open(ctx context.Context, config Config) (*Library, error)",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": "Open verifies the selected artifact before loading and checks the actual ABI,\nversion and capabilities. No key or wallet is created. Caller owns Close.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.Info",
+      "kind": "function",
+      "declaration": "func (l *Library) Info() Info",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.Closed",
+      "kind": "function",
+      "declaration": "func (l *Library) Closed() bool",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.Close",
+      "kind": "function",
+      "declaration": "func (l *Library) Close() error",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*MasterSeed.Close",
+      "kind": "function",
+      "declaration": "func (k *MasterSeed) Close() error",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*SecretKey.Close",
+      "kind": "function",
+      "declaration": "func (k *SecretKey) Close() error",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*PublicKey.Close",
+      "kind": "function",
+      "declaration": "func (k *PublicKey) Close() error",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*WalletKey.Close",
+      "kind": "function",
+      "declaration": "func (k *WalletKey) Close() error",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Library.String",
+      "kind": "function",
+      "declaration": "func (l Library) String() string",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Library.GoString",
+      "kind": "function",
+      "declaration": "func (l Library) GoString() string",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "MasterSeed.String",
+      "kind": "function",
+      "declaration": "func (k MasterSeed) String() string",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "MasterSeed.GoString",
+      "kind": "function",
+      "declaration": "func (k MasterSeed) GoString() string",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "SecretKey.String",
+      "kind": "function",
+      "declaration": "func (k SecretKey) String() string",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "SecretKey.GoString",
+      "kind": "function",
+      "declaration": "func (k SecretKey) GoString() string",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "PublicKey.String",
+      "kind": "function",
+      "declaration": "func (k PublicKey) String() string",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "PublicKey.GoString",
+      "kind": "function",
+      "declaration": "func (k PublicKey) GoString() string",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "WalletKey.String",
+      "kind": "function",
+      "declaration": "func (k WalletKey) String() string",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "WalletKey.GoString",
+      "kind": "function",
+      "declaration": "func (k WalletKey) GoString() string",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "Library.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (l Library) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "MasterSeed.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (k MasterSeed) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "SecretKey.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (k SecretKey) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "PublicKey.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (k PublicKey) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "WalletKey.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (k WalletKey) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "ResourceStatus",
+      "kind": "type",
+      "declaration": "ResourceStatus struct {\n\tClosed                                       bool\n\tLiveHandles, ReservedHandles, ActiveOrQueued int\n}",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
+      "documentation": "ResourceStatus is a bounded current resource observation, not custody readiness.\n"
+    },
+    {
+      "package": "sdk/go/native",
+      "name": "*Library.Resources",
+      "kind": "function",
+      "declaration": "func (l *Library) Resources() ResourceStatus",
+      "source": "sdk/go/native/native.go",
+      "source_sha256": "088f912139c5701135534ebe9e86bd75dd01b56ef3cb3293197f9a98db3bac20",
       "documentation": ""
     },
     {

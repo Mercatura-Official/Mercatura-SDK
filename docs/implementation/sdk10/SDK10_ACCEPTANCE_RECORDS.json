@@ -40,8 +40,8 @@
       "id": "SDK10.6",
       "title": "Blockchain and transaction interfaces",
       "weight": 6,
-      "status": "NOT_STARTED",
-      "commit": null
+      "status": "ACCEPTED",
+      "commit": "402766f49aa083fd3187680775afc96252048bc1"
     },
     {
       "id": "SDK10.7",
@@ -114,7 +114,7 @@
       "commit": null
     }
   ],
-  "sdk10_accepted_percent": 20,
-  "overall_accepted_percent": 83.2,
-  "last_synchronized_commit": "e9ec459929e35d9cbeb14dd4bb9ef9ce0ecf5c9f"
+  "sdk10_accepted_percent": 26,
+  "overall_accepted_percent": 83.56,
+  "last_synchronized_commit": "402766f49aa083fd3187680775afc96252048bc1"
 }

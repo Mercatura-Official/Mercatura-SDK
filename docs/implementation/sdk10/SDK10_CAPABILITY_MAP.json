@@ -132,7 +132,7 @@
       "go_package_plan": "addresses",
       "go_interface": "addresses.Observation",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -159,7 +159,7 @@
       "go_package_plan": "addresses",
       "go_interface": "addresses.Client",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -495,7 +495,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.HistoricalAvailability",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -519,7 +519,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.ChainObservation",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -543,7 +543,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.ConfirmationObservation",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -567,7 +567,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.DecodedBlock",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -591,7 +591,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.EmissionInfo",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -615,7 +615,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.Client",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -663,7 +663,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.UTXOState",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -687,7 +687,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.ObservationState",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -711,7 +711,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.CoinbaseMature",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -735,7 +735,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.UTXOObservation",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -759,7 +759,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.WalletUTXO",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -783,7 +783,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.WalletCandidates",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -807,7 +807,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "blockchain.UTXOClient",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -829,10 +829,12 @@
         "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md"
       ],
       "go_package_plan": "crypto",
-      "go_interface": null,
-      "observable_behavior": "NativeCABIprimitivesindependentlyqualified; asynchronousTSoperations, explicitclose, capabilitychecks, noindependentwalletfinancialclaim; Node24runtimeLSANrestrictionSDK9-NATIVE-003",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "native.Library / crypto.NativeLibrary",
+      "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "tests": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -851,10 +853,12 @@
         "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md"
       ],
       "go_package_plan": "crypto",
-      "go_interface": null,
-      "observable_behavior": "NativeCABIprimitivesindependentlyqualified; asynchronousTSoperations, explicitclose, capabilitychecks, noindependentwalletfinancialclaim; Node24runtimeLSANrestrictionSDK9-NATIVE-003",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "native.WalletKey / crypto.WalletKey",
+      "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "tests": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -873,10 +877,12 @@
         "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md"
       ],
       "go_package_plan": "crypto",
-      "go_interface": null,
-      "observable_behavior": "NativeCABIprimitivesindependentlyqualified; asynchronousTSoperations, explicitclose, capabilitychecks, noindependentwalletfinancialclaim; Node24runtimeLSANrestrictionSDK9-NATIVE-003",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "native.MasterSeed / crypto.MasterSeed",
+      "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "tests": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -895,10 +901,12 @@
         "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md"
       ],
       "go_package_plan": "crypto",
-      "go_interface": null,
-      "observable_behavior": "NativeCABIprimitivesindependentlyqualified; asynchronousTSoperations, explicitclose, capabilitychecks, noindependentwalletfinancialclaim; Node24runtimeLSANrestrictionSDK9-NATIVE-003",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "native.SecretKey / crypto.SecretKey",
+      "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "tests": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -917,10 +925,12 @@
         "specifications/SDK_NATIVE_CRYPTO_SPECIFICATION.md"
       ],
       "go_package_plan": "crypto",
-      "go_interface": null,
-      "observable_behavior": "NativeCABIprimitivesindependentlyqualified; asynchronousTSoperations, explicitclose, capabilitychecks, noindependentwalletfinancialclaim; Node24runtimeLSANrestrictionSDK9-NATIVE-003",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_interface": "native.PublicKey / crypto.PublicKey",
+      "observable_behavior": "Existing48-export native implementation; explicit pinned immutable image/ABI/capabilities; opaque alias-safe owners; bounded context-aware dispatch and deterministic close; completed signatures survive cancellation; no new cryptographic engine or financial readiness claim.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "tests": [
+        "SDK10_7_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -5791,7 +5801,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.HashIdentifier",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -5817,7 +5827,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.HexBytes",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -5843,7 +5853,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.FieldValue plus StringField/IntegerField/BooleanField/ArrayField and Field[T]",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -5869,7 +5879,7 @@
       "go_package_plan": "rpc",
       "go_interface": "Caller-owned JSON snapshots from typed observations; internal/jsonvalue.Copy protects retained records",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -5895,7 +5905,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.ChainInfo",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -5921,7 +5931,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.NetworkInfo",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -5947,7 +5957,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.BlockHeader",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -5973,7 +5983,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.UTXOInfo",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -5999,7 +6009,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.WalletInfo",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6025,7 +6035,7 @@
       "go_package_plan": "rpc",
       "go_interface": "rpc.WalletTransaction",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6126,7 +6136,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.FundedTransaction",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6155,7 +6165,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.SigningResult",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6184,7 +6194,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.PSBTResult",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6213,7 +6223,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.Client",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6539,7 +6549,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.JournalPolicy",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6570,7 +6580,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.Journal",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6736,7 +6746,7 @@
       "go_package_plan": "transactions",
       "go_interface": "Typed uint32 protocol boundaries; strict numeric parsing in RPC and identifier constructors",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6765,7 +6775,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions/wire.Compact",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6794,7 +6804,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions/wire.Vector",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6823,7 +6833,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions/wire.Decode/Unsigned produce ID and WitnessID from exact serialized bytes",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6852,7 +6862,7 @@
       "go_package_plan": "transactions",
       "go_interface": "identifiers.TransactionID with transactions alias",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6881,7 +6891,7 @@
       "go_package_plan": "transactions",
       "go_interface": "identifiers.WitnessTransactionID with transactions alias",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6910,7 +6920,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.State",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6939,7 +6949,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.Input",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6968,7 +6978,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.Recipient",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -6997,7 +7007,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.Output",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7026,7 +7036,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.SpentOutput",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7055,7 +7065,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.Status",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7084,7 +7094,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.Transaction",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7113,7 +7123,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions/wire.Unsigned",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7142,7 +7152,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.VerifyOrderedOutputs",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7225,7 +7235,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.WalletReadiness",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7254,7 +7264,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.RequireWalletReady",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7283,7 +7293,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions/wire.Reader",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7312,7 +7322,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions/wire.Decode",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7341,7 +7351,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions/wire.Serialize",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7371,7 +7381,7 @@
       "go_package_plan": "wallet",
       "go_interface": "wallet.CoreBalances",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7401,7 +7411,7 @@
       "go_package_plan": "wallet",
       "go_interface": "wallet.CoreHistoryEntry",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -7431,7 +7441,7 @@
       "go_package_plan": "wallet",
       "go_interface": "wallet.CoreClient / transactions.CoreWallet",
       "observable_behavior": "Qualified Go Core-backed observations, immutable exact wire/PSBT containers, explicit typed authority, durable journal/evidence and lifecycle/reconciliation. Native independent custody/group/exchange/merchant gates remain subsequent SDK10 subphases.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "tests": [
         "SDK10_6_QUALIFICATION.json"
       ],
@@ -10639,7 +10649,7 @@
         }
       ],
       "go_interface": "addresses.Client",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -10813,7 +10823,7 @@
         }
       ],
       "go_interface": "blockchain.ChainObservation",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -10834,7 +10844,7 @@
         }
       ],
       "go_interface": "blockchain.DecodedBlock",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -10855,7 +10865,7 @@
         }
       ],
       "go_interface": "blockchain.EmissionInfo",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -11044,7 +11054,7 @@
         }
       ],
       "go_interface": "blockchain.Client",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -11065,7 +11075,7 @@
         }
       ],
       "go_interface": "blockchain.UTXOObservation",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -11086,7 +11096,7 @@
         }
       ],
       "go_interface": "blockchain.WalletUTXO",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -11179,7 +11189,7 @@
         }
       ],
       "go_interface": "blockchain.UTXOClient",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -11195,7 +11205,8 @@
           "typescript_methods": [
             "randomBytes"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "RandomBytes"
         },
         {
           "python_method": "master_seed",
@@ -11203,117 +11214,135 @@
             "generateSeed",
             "importSeed"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "GenerateMasterSeed / ImportMasterSeed"
         },
         {
           "python_method": "import_portable",
           "typescript_methods": [
             "importPortable"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ImportPortable"
         },
         {
           "python_method": "wallet_crypto_profile",
           "typescript_methods": [
             "walletProfile"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "WalletCryptoProfile"
         },
         {
           "python_method": "wallet_key",
           "typescript_methods": [
             "generateWalletKey"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "GenerateWalletKey"
         },
         {
           "python_method": "unwrap_wallet_key",
           "typescript_methods": [
             "unwrapWalletKey"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "UnwrapWalletKey"
         },
         {
           "python_method": "public_key",
           "typescript_methods": [
             "importPublicKey"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ImportPublicKey"
         },
         {
           "python_method": "keypair",
           "typescript_methods": [
             "keypair"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "GenerateKeypair / KeypairFromSeed"
         },
         {
           "python_method": "sha256",
           "typescript_methods": [
             "sha256"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "SHA256"
         },
         {
           "python_method": "sha3_384",
           "typescript_methods": [
             "sha3_384"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "SHA3_384"
         },
         {
           "python_method": "double_sha256",
           "typescript_methods": [
             "doubleSha256"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "DoubleSHA256"
         },
         {
           "python_method": "tagged_sha256",
           "typescript_methods": [
             "taggedSha256"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "TaggedSHA256"
         },
         {
           "python_method": "hmac_sha3_384",
           "typescript_methods": [
             "hmacSha3_384"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "HMACSHA3_384"
         },
         {
           "python_method": "pqh384",
           "typescript_methods": [
             "pqh384"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "PQH384"
         },
         {
           "python_method": "hkdf_sha3_384",
           "typescript_methods": [
             "hkdfSha3_384"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "HKDFSHA3_384"
         },
         {
           "python_method": "domain",
           "typescript_methods": [
             "domain"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Domain"
         },
         {
           "python_method": "validate_protocol_context",
           "typescript_methods": [
             "validateProtocolContext"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ValidateProtocolContext"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "native.Library / crypto.NativeLibrary",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "evidence": [
+        "SDK10_7_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.crypto.native.WalletKey",
@@ -11324,47 +11353,55 @@
         {
           "python_method": "export_secret",
           "typescript_methods": [],
-          "disposition": "Python explicitly rejects this operation; TypeScript omits the unsupported capability. Wallet keys never export bytes; public keys contain no locked secret storage."
+          "disposition": "Python explicitly rejects this operation; TypeScript omits the unsupported capability. Wallet keys never export bytes; public keys contain no locked secret storage.",
+          "go_equivalent": "Unsupported by design: no wallet-key byte export"
         },
         {
           "python_method": "wrap",
           "typescript_methods": [
             "wrap"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Wrap"
         },
         {
           "python_method": "seal_seed",
           "typescript_methods": [
             "sealSeed"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "SealSeed"
         },
         {
           "python_method": "seal_chunk",
           "typescript_methods": [
             "sealChunk"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "SealChunk"
         },
         {
           "python_method": "open_chunk",
           "typescript_methods": [
             "openChunk"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "OpenChunk"
         },
         {
           "python_method": "open_seed",
           "typescript_methods": [
             "openSeed"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "OpenSeed"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "native.WalletKey / crypto.WalletKey",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "evidence": [
+        "SDK10_7_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.crypto.native.MasterSeed",
@@ -11377,47 +11414,55 @@
           "typescript_methods": [
             "groupRecordsMAC"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "GroupRecordsMAC"
         },
         {
           "python_method": "export_portable",
           "typescript_methods": [
             "exportPortable"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "ExportPortable"
         },
         {
           "python_method": "keypair",
           "typescript_methods": [
             "keypair"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Keypair"
         },
         {
           "python_method": "derive_standard",
           "typescript_methods": [
             "deriveStandard"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "DeriveStandard"
         },
         {
           "python_method": "derive_mercaweave",
           "typescript_methods": [
             "deriveMercaWeave"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "DeriveMercaWeave"
         },
         {
           "python_method": "address_nonce",
           "typescript_methods": [
             "addressNonce"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "AddressNonce"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "native.MasterSeed / crypto.MasterSeed",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "evidence": [
+        "SDK10_7_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.crypto.native.SecretKey",
@@ -11430,19 +11475,23 @@
           "typescript_methods": [
             "publicKey"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "PublicKey"
         },
         {
           "python_method": "sign",
           "typescript_methods": [
             "sign"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Sign"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "native.SecretKey / crypto.SecretKey",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "evidence": [
+        "SDK10_7_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.crypto.native.PublicKey",
@@ -11453,45 +11502,53 @@
         {
           "python_method": "memory_locked",
           "typescript_methods": [],
-          "disposition": "Python explicitly rejects this operation; TypeScript omits the unsupported capability. Wallet keys never export bytes; public keys contain no locked secret storage."
+          "disposition": "Python explicitly rejects this operation; TypeScript omits the unsupported capability. Wallet keys never export bytes; public keys contain no locked secret storage.",
+          "go_equivalent": "Unsupported public-only capability; no secret storage"
         },
         {
           "python_method": "export_secret",
           "typescript_methods": [],
-          "disposition": "Python explicitly rejects this operation; TypeScript omits the unsupported capability. Wallet keys never export bytes; public keys contain no locked secret storage."
+          "disposition": "Python explicitly rejects this operation; TypeScript omits the unsupported capability. Wallet keys never export bytes; public keys contain no locked secret storage.",
+          "go_equivalent": "Unsupported public-only capability; no private key"
         },
         {
           "python_method": "export",
           "typescript_methods": [
             "export"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Export"
         },
         {
           "python_method": "verify",
           "typescript_methods": [
             "verify"
           ],
-          "disposition": "Equivalent named operation"
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "Verify"
         },
         {
           "python_method": "standard_commitment",
           "typescript_methods": [
             "standardCommitment"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "StandardCommitment"
         },
         {
           "python_method": "mercaweave_commitment",
           "typescript_methods": [
             "mercaWeaveCommitment"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "MercaWeaveCommitment"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "native.PublicKey / crypto.PublicKey",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.7",
+      "evidence": [
+        "SDK10_7_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.errors.__init__.MercaturaError",
@@ -16730,7 +16787,7 @@
         }
       ],
       "go_interface": "rpc.ChainInfo",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -16751,7 +16808,7 @@
         }
       ],
       "go_interface": "rpc.NetworkInfo",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -16772,7 +16829,7 @@
         }
       ],
       "go_interface": "rpc.BlockHeader",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -16793,7 +16850,7 @@
         }
       ],
       "go_interface": "rpc.UTXOInfo",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -16814,7 +16871,7 @@
         }
       ],
       "go_interface": "rpc.WalletInfo",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -16835,7 +16892,7 @@
         }
       ],
       "go_interface": "rpc.WalletTransaction",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -17064,7 +17121,7 @@
         }
       ],
       "go_interface": "transactions.Client",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -17192,7 +17249,7 @@
         }
       ],
       "go_interface": "transactions.Journal",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -17213,7 +17270,7 @@
         }
       ],
       "go_interface": "transactions.Input",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -17234,7 +17291,7 @@
         }
       ],
       "go_interface": "transactions.Transaction",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -17308,7 +17365,7 @@
         }
       ],
       "go_interface": "transactions.WalletReadiness",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -17353,7 +17410,7 @@
         }
       ],
       "go_interface": "transactions/wire.Reader",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]
@@ -17518,7 +17575,7 @@
         }
       ],
       "go_interface": "wallet.CoreClient / transactions.CoreWallet",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.6",
+      "go_status": "QUALIFIED_SDK10.6",
       "evidence": [
         "SDK10_6_QUALIFICATION.json"
       ]

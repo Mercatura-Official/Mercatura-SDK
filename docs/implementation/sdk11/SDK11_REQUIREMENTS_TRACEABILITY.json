@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "subphase": "SDK11.2",
-  "status": "PASS_TRACEABILITY_AUDITED_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "status": "PASS_CONSOLIDATED_SDK11_SCOPE",
   "classification_scope": "Classification identifies the remaining requirement-level qualification work. Subphase acceptance verifies inventory and mapping.",
   "frozen_sha256": {
     "specifications/SDK_REQUIREMENTS_TRACEABILITY.json": "6b161167e43cd7f76abb0c0821cf84bf26c5e7044e4363545aa01313fc84b7c1",
@@ -26,13 +26,6 @@
     "methods": 902,
     "verified_mapped_source_files": 199
   },
-  "classification_counts": {
-    "REQUIRES_FOCUSED_EXECUTION": 20,
-    "INHERITED_RESTRICTED_CAPABILITY": 12,
-    "REQUIRES_NEW_QUALIFICATION": 7,
-    "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION": 8,
-    "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE": 17
-  },
   "scope_amendment": {
     "macos_arm64": "Excluded by owner from SDK11 and initial release qualification. Qualification remains required before support on this platform.",
     "sdk12_authorized": false
@@ -49,7 +42,7 @@
         "SDK9",
         "SDK10"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.9",
         "SDK11.10"
@@ -61,7 +54,12 @@
         "docs/implementation/sdk9/SDK9_15_QUALIFICATION.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_9_QUALIFICATION.json",
+        "SDK11_10_QUALIFICATION.json"
+      ]
     },
     {
       "id": "ARCH-002",
@@ -90,7 +88,13 @@
       "restrictions": [
         "SDK3-BUILD-001"
       ],
-      "sdk12_scope_retained": true
+      "sdk12_scope_retained": true,
+      "initial_classification": "INHERITED_RESTRICTED_CAPABILITY",
+      "current_evidence": [
+        "SDK11_3_QUALIFICATION.json",
+        "SDK11_10_QUALIFICATION.json",
+        "SDK11_11_QUALIFICATION.json"
+      ]
     },
     {
       "id": "NET-001",
@@ -103,7 +107,7 @@
         "SDK6",
         "SDK7"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.5",
         "SDK11.7",
@@ -118,7 +122,13 @@
         "docs/implementation/sdk7/SDK7_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_5_QUALIFICATION.json",
+        "SDK11_7_QUALIFICATION.json",
+        "SDK11_9_QUALIFICATION.json"
+      ]
     },
     {
       "id": "NET-002",
@@ -131,7 +141,7 @@
         "SDK6",
         "SDK7"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.7",
         "SDK11.9"
@@ -144,7 +154,12 @@
         "docs/implementation/sdk7/SDK7_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_7_QUALIFICATION.json",
+        "SDK11_9_QUALIFICATION.json"
+      ]
     },
     {
       "id": "MONEY-001",
@@ -160,7 +175,7 @@
         "SDK9",
         "SDK10"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.7",
         "SDK11.8",
@@ -177,7 +192,13 @@
         "docs/implementation/sdk9/SDK9_15_QUALIFICATION.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_7_QUALIFICATION.json",
+        "SDK11_8_QUALIFICATION.json",
+        "SDK11_9_QUALIFICATION.json"
+      ]
     },
     {
       "id": "MONEY-002",
@@ -191,7 +212,7 @@
         "SDK7",
         "SDK8"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.8",
         "SDK11.9"
@@ -205,7 +226,12 @@
         "docs/implementation/sdk8/SDK8_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_8_QUALIFICATION.json",
+        "SDK11_9_QUALIFICATION.json"
+      ]
     },
     {
       "id": "RPC-001",
@@ -217,7 +243,7 @@
         "SDK9",
         "SDK10"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.7"
       ],
@@ -229,7 +255,11 @@
         "docs/implementation/sdk9/SDK9_15_QUALIFICATION.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_7_QUALIFICATION.json"
+      ]
     },
     {
       "id": "RPC-002",
@@ -241,7 +271,7 @@
         "SDK4",
         "SDK8"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.7",
         "SDK11.8"
@@ -256,7 +286,12 @@
         "docs/implementation/sdk8/SDK8_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_7_QUALIFICATION.json",
+        "SDK11_8_QUALIFICATION.json"
+      ]
     },
     {
       "id": "RPC-003",
@@ -268,7 +303,7 @@
         "SDK9",
         "SDK10"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.7",
         "SDK11.9"
@@ -282,7 +317,12 @@
         "docs/implementation/sdk9/SDK9_15_QUALIFICATION.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_7_QUALIFICATION.json",
+        "SDK11_9_QUALIFICATION.json"
+      ]
     },
     {
       "id": "CHAIN-001",
@@ -311,7 +351,11 @@
         "COINBASE-MATURITY-POLICY",
         "SDK4-HISTORY-001"
       ],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "INHERITED_RESTRICTED_CAPABILITY",
+      "current_evidence": [
+        "SDK11_7_QUALIFICATION.json"
+      ]
     },
     {
       "id": "CHAIN-002",
@@ -345,7 +389,13 @@
       "restrictions": [
         "REPEATED-DESTINATION-CORE-RPC"
       ],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "INHERITED_RESTRICTED_CAPABILITY",
+      "current_evidence": [
+        "SDK11_6_QUALIFICATION.json",
+        "SDK11_7_QUALIFICATION.json",
+        "SDK11_8_QUALIFICATION.json"
+      ]
     },
     {
       "id": "EX-001",
@@ -355,7 +405,7 @@
       "frozen_implementation_phases": [
         "SDK4"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.8"
       ],
@@ -364,7 +414,11 @@
         "docs/implementation/sdk4/SDK4_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_8_QUALIFICATION.json"
+      ]
     },
     {
       "id": "EX-002",
@@ -385,7 +439,11 @@
       "restrictions": [
         "REPEATED-DESTINATION-CORE-RPC"
       ],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "INHERITED_RESTRICTED_CAPABILITY",
+      "current_evidence": [
+        "SDK11_8_QUALIFICATION.json"
+      ]
     },
     {
       "id": "NATIVE-001",
@@ -397,7 +455,7 @@
         "SDK9",
         "SDK10"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.4",
         "SDK11.5",
@@ -410,7 +468,13 @@
         "docs/implementation/sdk9/SDK9_15_QUALIFICATION.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_4_QUALIFICATION.json",
+        "SDK11_5_QUALIFICATION.json",
+        "SDK11_10_QUALIFICATION.json"
+      ]
     },
     {
       "id": "NATIVE-002",
@@ -420,7 +484,7 @@
       "frozen_implementation_phases": [
         "SDK5"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.5"
       ],
@@ -429,7 +493,11 @@
         "docs/implementation/sdk5/SDK5_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_5_QUALIFICATION.json"
+      ]
     },
     {
       "id": "PQ-001",
@@ -440,7 +508,7 @@
         "SDK5",
         "SDK6"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.5",
         "SDK11.9"
@@ -455,7 +523,12 @@
         "docs/implementation/sdk6/SDK6_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_5_QUALIFICATION.json",
+        "SDK11_9_QUALIFICATION.json"
+      ]
     },
     {
       "id": "PQ-002",
@@ -466,7 +539,7 @@
         "SDK5",
         "SDK6"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.5",
         "SDK11.6",
@@ -481,7 +554,13 @@
         "docs/implementation/sdk6/SDK6_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_5_QUALIFICATION.json",
+        "SDK11_6_QUALIFICATION.json",
+        "SDK11_9_QUALIFICATION.json"
+      ]
     },
     {
       "id": "MW-001",
@@ -492,7 +571,7 @@
         "SDK5",
         "SDK7"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.5",
         "SDK11.9"
@@ -507,7 +586,12 @@
         "docs/implementation/sdk7/SDK7_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_5_QUALIFICATION.json",
+        "SDK11_9_QUALIFICATION.json"
+      ]
     },
     {
       "id": "MW-002",
@@ -533,7 +617,12 @@
         "SDK9-GROUP-001-PYTHON",
         "RETIREMENT-ATTESTATION-GRAMMAR"
       ],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "INHERITED_RESTRICTED_CAPABILITY",
+      "current_evidence": [
+        "SDK11_6_QUALIFICATION.json",
+        "SDK11_9_QUALIFICATION.json"
+      ]
     },
     {
       "id": "WALLET-001",
@@ -543,7 +632,7 @@
       "frozen_implementation_phases": [
         "SDK6"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.5",
         "SDK11.6"
@@ -556,7 +645,12 @@
         "docs/implementation/sdk6/SDK6_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_5_QUALIFICATION.json",
+        "SDK11_6_QUALIFICATION.json"
+      ]
     },
     {
       "id": "WALLET-002",
@@ -584,7 +678,12 @@
         "SDK4-HISTORY-001",
         "RETIREMENT-ATTESTATION-GRAMMAR"
       ],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "INHERITED_RESTRICTED_CAPABILITY",
+      "current_evidence": [
+        "SDK11_6_QUALIFICATION.json",
+        "SDK11_9_QUALIFICATION.json"
+      ]
     },
     {
       "id": "MERCHANT-001",
@@ -594,7 +693,7 @@
       "frozen_implementation_phases": [
         "SDK8"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.8"
       ],
@@ -604,7 +703,11 @@
         "docs/implementation/sdk8/SDK8_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_8_QUALIFICATION.json"
+      ]
     },
     {
       "id": "MERCHANT-002",
@@ -614,7 +717,7 @@
       "frozen_implementation_phases": [
         "SDK8"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.8"
       ],
@@ -624,7 +727,11 @@
         "docs/implementation/sdk8/SDK8_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_8_QUALIFICATION.json"
+      ]
     },
     {
       "id": "EVENT-001",
@@ -636,7 +743,7 @@
         "SDK4",
         "SDK8"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.8",
         "SDK11.9"
@@ -650,7 +757,12 @@
         "docs/implementation/sdk8/SDK8_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_8_QUALIFICATION.json",
+        "SDK11_9_QUALIFICATION.json"
+      ]
     },
     {
       "id": "EVENT-002",
@@ -683,7 +795,13 @@
       "restrictions": [
         "SDK4-HISTORY-001"
       ],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "INHERITED_RESTRICTED_CAPABILITY",
+      "current_evidence": [
+        "SDK11_6_QUALIFICATION.json",
+        "SDK11_7_QUALIFICATION.json",
+        "SDK11_8_QUALIFICATION.json"
+      ]
     },
     {
       "id": "LANG-001",
@@ -711,7 +829,13 @@
       "restrictions": [
         "SDK3-BUILD-001"
       ],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "INHERITED_RESTRICTED_CAPABILITY",
+      "current_evidence": [
+        "SDK11_9_QUALIFICATION.json",
+        "SDK11_10_QUALIFICATION.json",
+        "SDK11_11_QUALIFICATION.json"
+      ]
     },
     {
       "id": "LANG-002",
@@ -733,7 +857,13 @@
       "restrictions": [
         "SDK9-NATIVE-003"
       ],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "INHERITED_RESTRICTED_CAPABILITY",
+      "current_evidence": [
+        "SDK11_9_QUALIFICATION.json",
+        "SDK11_10_QUALIFICATION.json",
+        "SDK11_11_QUALIFICATION.json"
+      ]
     },
     {
       "id": "LANG-003",
@@ -743,7 +873,7 @@
       "frozen_implementation_phases": [
         "SDK10"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.9",
         "SDK11.10",
@@ -753,7 +883,13 @@
         "docs/implementation/sdk10/SDK10_15_QUALIFICATION.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_9_QUALIFICATION.json",
+        "SDK11_10_QUALIFICATION.json",
+        "SDK11_11_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SEC-001",
@@ -771,7 +907,7 @@
         "SDK10",
         "SDK11"
       ],
-      "classification": "REQUIRES_NEW_QUALIFICATION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.5",
         "SDK11.6",
@@ -790,7 +926,15 @@
         "docs/implementation/sdk9/SDK9_15_QUALIFICATION.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": false
+      "sdk12_scope_retained": false,
+      "initial_classification": "REQUIRES_NEW_QUALIFICATION",
+      "current_evidence": [
+        "SDK11_5_QUALIFICATION.json",
+        "SDK11_6_QUALIFICATION.json",
+        "SDK11_7_QUALIFICATION.json",
+        "SDK11_8_QUALIFICATION.json",
+        "SDK11_11_QUALIFICATION.json"
+      ]
     },
     {
       "id": "SEC-002",
@@ -801,14 +945,18 @@
         "SDK11",
         "SDK12"
       ],
-      "classification": "REQUIRES_NEW_QUALIFICATION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.11",
         "SDK11.12"
       ],
       "baseline_evidence": [],
       "restrictions": [],
-      "sdk12_scope_retained": true
+      "sdk12_scope_retained": true,
+      "initial_classification": "REQUIRES_NEW_QUALIFICATION",
+      "current_evidence": [
+        "SDK11_11_QUALIFICATION.json"
+      ]
     },
     {
       "id": "LIC-001",
@@ -819,7 +967,7 @@
         "SDK5",
         "SDK12"
       ],
-      "classification": "REQUIRES_FOCUSED_EXECUTION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.3",
         "SDK11.4"
@@ -828,7 +976,12 @@
         "docs/implementation/sdk5/SDK5_TRACEABILITY.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": true
+      "sdk12_scope_retained": true,
+      "initial_classification": "REQUIRES_FOCUSED_EXECUTION",
+      "current_evidence": [
+        "SDK11_3_QUALIFICATION.json",
+        "SDK11_4_QUALIFICATION.json"
+      ]
     },
     {
       "id": "DEP-001",
@@ -847,7 +1000,7 @@
         "SDK11",
         "SDK12"
       ],
-      "classification": "REQUIRES_NEW_QUALIFICATION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.3",
         "SDK11.4"
@@ -863,7 +1016,12 @@
         "docs/implementation/sdk9/SDK9_15_QUALIFICATION.json"
       ],
       "restrictions": [],
-      "sdk12_scope_retained": true
+      "sdk12_scope_retained": true,
+      "initial_classification": "REQUIRES_NEW_QUALIFICATION",
+      "current_evidence": [
+        "SDK11_3_QUALIFICATION.json",
+        "SDK11_4_QUALIFICATION.json"
+      ]
     },
     {
       "id": "REL-001",
@@ -874,14 +1032,18 @@
         "SDK11",
         "SDK12"
       ],
-      "classification": "REQUIRES_NEW_QUALIFICATION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.10",
         "SDK11.12"
       ],
       "baseline_evidence": [],
       "restrictions": [],
-      "sdk12_scope_retained": true
+      "sdk12_scope_retained": true,
+      "initial_classification": "REQUIRES_NEW_QUALIFICATION",
+      "current_evidence": [
+        "SDK11_10_QUALIFICATION.json"
+      ]
     },
     {
       "id": "REL-002",
@@ -895,7 +1057,9 @@
       "sdk11_gates": [],
       "baseline_evidence": [],
       "restrictions": [],
-      "sdk12_scope_retained": true
+      "sdk12_scope_retained": true,
+      "initial_classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
+      "current_evidence": []
     }
   ],
   "deferred": [
@@ -917,7 +1081,9 @@
       "baseline_evidence": [
         "docs/implementation/SDK3_COMPLETION_REPORT.md",
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json"
-      ]
+      ],
+      "initial_classification": "INHERITED_RESTRICTED_CAPABILITY",
+      "current_evidence": []
     },
     {
       "id": "DEF-002",
@@ -937,7 +1103,9 @@
       "baseline_evidence": [
         "docs/implementation/SDK3_COMPLETION_REPORT.md",
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-003",
@@ -957,7 +1125,9 @@
       "baseline_evidence": [
         "docs/implementation/SDK3_COMPLETION_REPORT.md",
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-004",
@@ -977,7 +1147,9 @@
       "baseline_evidence": [
         "docs/implementation/SDK3_COMPLETION_REPORT.md",
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-005",
@@ -997,7 +1169,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk4/SDK4_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-006",
@@ -1017,7 +1191,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk5/SDK5_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-007",
@@ -1037,7 +1213,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk5/SDK5_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-008",
@@ -1057,7 +1235,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk5/SDK5_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-009",
@@ -1077,7 +1257,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk5/SDK5_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-010",
@@ -1097,7 +1279,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk6/SDK6_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-011",
@@ -1117,7 +1301,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk6/SDK6_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-012",
@@ -1137,7 +1323,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk6/SDK6_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-013",
@@ -1157,7 +1345,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk6/SDK6_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-014",
@@ -1178,7 +1368,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk6/SDK6_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-015",
@@ -1199,7 +1391,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk7/SDK7_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "INHERITED_RESTRICTED_CAPABILITY",
+      "current_evidence": []
     },
     {
       "id": "DEF-016",
@@ -1220,7 +1414,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk8/SDK8_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-017",
@@ -1240,7 +1436,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk9/SDK9_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-018",
@@ -1260,7 +1458,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_FINDINGS_REGISTER.json",
         "docs/implementation/sdk9/SDK9_COMPLETION_REPORT.md"
-      ]
+      ],
+      "initial_classification": "INHERITED_RESTRICTED_CAPABILITY",
+      "current_evidence": []
     },
     {
       "id": "DEF-019",
@@ -1280,7 +1480,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_15_QUALIFICATION.json",
         "docs/implementation/sdk10/SDK10_MODULE_AND_DEPENDENCY_INVENTORY.json"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-020",
@@ -1300,7 +1502,9 @@
       "baseline_evidence": [
         "docs/implementation/sdk10/SDK10_15_QUALIFICATION.json",
         "docs/implementation/sdk10/SDK10_MODULE_AND_DEPENDENCY_INVENTORY.json"
-      ]
+      ],
+      "initial_classification": "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE",
+      "current_evidence": []
     },
     {
       "id": "DEF-021",
@@ -1316,12 +1520,17 @@
       "completion_criteria": "Applicable platform and language parity evidence",
       "status": "OPEN",
       "blocks_responsible_phase_completion": true,
-      "classification": "REQUIRES_NEW_QUALIFICATION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.9",
         "SDK11.10"
       ],
-      "baseline_evidence": []
+      "baseline_evidence": [],
+      "initial_classification": "REQUIRES_NEW_QUALIFICATION",
+      "current_evidence": [
+        "SDK11_9_QUALIFICATION.json",
+        "SDK11_10_QUALIFICATION.json"
+      ]
     },
     {
       "id": "DEF-022",
@@ -1336,11 +1545,15 @@
       "completion_criteria": "Documented reproducible source-to-binary evidence",
       "status": "OPEN",
       "blocks_responsible_phase_completion": true,
-      "classification": "REQUIRES_NEW_QUALIFICATION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.4"
       ],
-      "baseline_evidence": []
+      "baseline_evidence": [],
+      "initial_classification": "REQUIRES_NEW_QUALIFICATION",
+      "current_evidence": [
+        "SDK11_4_QUALIFICATION.json"
+      ]
     },
     {
       "id": "DEF-023",
@@ -1362,7 +1575,7 @@
       "completion_criteria": "Mandatory security gates and reviewed findings",
       "status": "OPEN",
       "blocks_responsible_phase_completion": true,
-      "classification": "REQUIRES_NEW_QUALIFICATION",
+      "classification": "VERIFIED_BY_CURRENT_EVIDENCE",
       "sdk11_gates": [
         "SDK11.3",
         "SDK11.5",
@@ -1371,7 +1584,16 @@
         "SDK11.8",
         "SDK11.11"
       ],
-      "baseline_evidence": []
+      "baseline_evidence": [],
+      "initial_classification": "REQUIRES_NEW_QUALIFICATION",
+      "current_evidence": [
+        "SDK11_3_QUALIFICATION.json",
+        "SDK11_5_QUALIFICATION.json",
+        "SDK11_6_QUALIFICATION.json",
+        "SDK11_7_QUALIFICATION.json",
+        "SDK11_8_QUALIFICATION.json",
+        "SDK11_11_QUALIFICATION.json"
+      ]
     },
     {
       "id": "DEF-024",
@@ -1388,7 +1610,9 @@
       "blocks_responsible_phase_completion": true,
       "classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
       "sdk11_gates": [],
-      "baseline_evidence": []
+      "baseline_evidence": [],
+      "initial_classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
+      "current_evidence": []
     },
     {
       "id": "DEF-025",
@@ -1405,7 +1629,9 @@
       "blocks_responsible_phase_completion": true,
       "classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
       "sdk11_gates": [],
-      "baseline_evidence": []
+      "baseline_evidence": [],
+      "initial_classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
+      "current_evidence": []
     },
     {
       "id": "DEF-026",
@@ -1422,7 +1648,9 @@
       "blocks_responsible_phase_completion": true,
       "classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
       "sdk11_gates": [],
-      "baseline_evidence": []
+      "baseline_evidence": [],
+      "initial_classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
+      "current_evidence": []
     },
     {
       "id": "DEF-027",
@@ -1439,7 +1667,9 @@
       "blocks_responsible_phase_completion": true,
       "classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
       "sdk11_gates": [],
-      "baseline_evidence": []
+      "baseline_evidence": [],
+      "initial_classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
+      "current_evidence": []
     },
     {
       "id": "DEF-028",
@@ -1457,7 +1687,9 @@
       "blocks_responsible_phase_completion": false,
       "classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
       "sdk11_gates": [],
-      "baseline_evidence": []
+      "baseline_evidence": [],
+      "initial_classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
+      "current_evidence": []
     },
     {
       "id": "DEF-029",
@@ -1474,7 +1706,9 @@
       "blocks_responsible_phase_completion": false,
       "classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
       "sdk11_gates": [],
-      "baseline_evidence": []
+      "baseline_evidence": [],
+      "initial_classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
+      "current_evidence": []
     },
     {
       "id": "DEF-030",
@@ -1491,7 +1725,23 @@
       "blocks_responsible_phase_completion": false,
       "classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
       "sdk11_gates": [],
-      "baseline_evidence": []
+      "baseline_evidence": [],
+      "initial_classification": "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION",
+      "current_evidence": []
     }
-  ]
+  ],
+  "final_scope_evidence": "SDK11_11_QUALIFICATION.json",
+  "verified_classification_counts_before_consolidation": {
+    "REQUIRES_FOCUSED_EXECUTION": 20,
+    "INHERITED_RESTRICTED_CAPABILITY": 12,
+    "REQUIRES_NEW_QUALIFICATION": 7,
+    "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION": 8,
+    "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE": 17
+  },
+  "classification_counts": {
+    "VERIFIED_BY_CURRENT_EVIDENCE": 27,
+    "INHERITED_RESTRICTED_CAPABILITY": 12,
+    "DEFERRED_UNDER_ORIGINAL_AUTHORIZATION": 8,
+    "VERIFIED_BY_QUALIFIED_UNCHANGED_HISTORICAL_EVIDENCE": 17
+  }
 }

@@ -6,7 +6,13 @@
       "severity": "MEDIUM",
       "state": "INHERITED_RESTRICTED",
       "restriction": "Restricted setuptools build conditions; preserve explicit inclusion and exact artifacts; corrected toolchain remains future work",
-      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+      "sdk11_status": "VERIFIED_RESTRICTION",
+      "affected": "Restricted local Linux Python wheel builder version 84.2.1",
+      "impact": "Exclusion-rule normalization can include undesired package material.",
+      "mitigation": "Offline build using exact trusted pins, explicit packages, include-package-data=false, py.typed allowlist, exact archive and source comparisons, unexpected and duplicate entry rejection.",
+      "verification": "SDK11_DEPENDENCY_INVENTORY.json and SDK11_11_QUALIFICATION.json verified 494 installed RECORD entries, 21 license files and a 118-member wheel.",
+      "release_implications": "Future release wheels must repeat the restricted build checks. Source distribution remains unqualified.",
+      "maintenance_owner": "SDK packaging maintainers and setuptools upstream"
     },
     {
       "id": "COINBASE-MATURITY-POLICY",
@@ -88,7 +94,13 @@
       "state": "INHERITED_REUSE_RESTRICTION",
       "restriction": "Exclude three derived summaries with digest discrepancies. Preserve the original digests and records. Use qualified underlying files and independent current evidence.",
       "sdk11_status": "BASELINE_REVERIFIED",
-      "evidence": "SDK11_1_QUALIFICATION.json"
+      "evidence": "SDK11_1_QUALIFICATION.json",
+      "affected": "Three derived SDK10 summary files",
+      "impact": "Historical expected digests do not match those derived summaries.",
+      "mitigation": "Exclude the files from evidence reuse; preserve expected and observed digests.",
+      "verification": "SDK11_1_QUALIFICATION.json verifies 617 underlying paths; SDK11.11 uses fresh and independently verified outcomes.",
+      "release_implications": "Acceptance does not rely on the three summaries.",
+      "maintenance_owner": "SDK qualification evidence maintainers"
     }
   ],
   "sdk11_findings": [
@@ -113,7 +125,7 @@
       "impact": "A buffered read could extend an established request past the absolute deadline. The affected checked socket now retains explicit ownership through verification and dispatch.",
       "conditions": "Queued request enters its established HTTP connection and buffered I/O remains incomplete at the deadline.",
       "correction": "Interrupt the active socket at the monotonic deadline, join the timer before pool reuse and preserve pre/post-dispatch execution classification.",
-      "verification": "18 current source and 18 fresh installed tests, two connections to actual wallet-disabled pinned Core and current TypeScript/Go adjacent qualification.",
+      "verification": "SDK11_7_QUALIFICATION.json and SDK11_7_TLS_REQUALIFICATION.json. Final regression evidence covers 22 source and 22 installed checks, with clean shutdown of two owned wallet-disabled Core fixtures.",
       "remaining_restrictions": "OS resolver and application-owned callback latency remain deployment assumptions.",
       "release_implications": "Retain the documented connection setup assumptions and no automatic financial replay.",
       "disposition": "CORRECTED_VERIFIED"

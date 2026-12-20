@@ -1,0 +1,1161 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK11.3",
+  "status": "PASS_CONTROLLED_SCOPE_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T22:33:24.317804+00:00",
+  "native_sources": [
+    {
+      "name": "mldsa-native",
+      "version": "v2.0.0",
+      "commit": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
+      "source": "https://github.com/pq-code-package/mldsa-native",
+      "role": "Vendored portable C, selected ML-DSA-65 core API",
+      "files_verified": 110,
+      "license": "MIT",
+      "license_sha256": "22f7173776d0a36d3f13ec1f45d51e0502e67d17e384bddf39690d833974ff93"
+    },
+    {
+      "name": "Mercatura Core portable source subset",
+      "version": "1.0.4",
+      "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+      "role": "Copied source, headers and notices, compiled into libmercatura",
+      "files_verified": 15,
+      "license": "MIT",
+      "license_sha256": "b028769f3852a9368ab10bd754ff01ebb741f84a2fa658c9aff82a631bc6ecfc"
+    },
+    {
+      "name": "libsodium",
+      "version": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+      "commit": "77e1ce5d6dee871c49ef211222ba18ef0c486bda",
+      "source": "https://github.com/jedisct1/libsodium",
+      "role": "Vendored portable XChaCha20-Poly1305 and selected support objects",
+      "files_verified": 88,
+      "license": "ISC",
+      "license_sha256": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683"
+    },
+    {
+      "name": "Argon2",
+      "version": "62358ba2123abd17fccf2a108a301d4b52c01a7c",
+      "commit": "62358ba2123abd17fccf2a108a301d4b52c01a7c",
+      "source": "https://github.com/P-H-C/phc-winner-argon2",
+      "role": "Vendored reference Argon2id and BLAKE2 support",
+      "files_verified": 17,
+      "license": "Apache-2.0",
+      "license_sha256": "220f8736a89ff51c92ef3d497f413b48e6cf1df3d6278bc909c6308c78e1718e"
+    }
+  ],
+  "system": {
+    "gcc-11": {
+      "version": "11.4.0-1ubuntu1~22.04.5",
+      "role": "compiler",
+      "artifacts": {
+        "/usr/bin/x86_64-linux-gnu-gcc-11": "8523dc4c746ae72c8c27e437c272fd7d7065cca9274a16d06d2d09895d5501dc"
+      },
+      "notice_sha256": "c2ff6bea4ff8eb81e93a10878e3a03db5015051b32272b363a6f23d3b86b11a2"
+    },
+    "g++-11": {
+      "version": "11.4.0-1ubuntu1~22.04.5",
+      "role": "compiler",
+      "artifacts": {
+        "/usr/bin/x86_64-linux-gnu-g++-11": "c673ac20dcb4bf52bb1a20d0226cec91b8450f652a5496ec169514509552b43b"
+      },
+      "notice_sha256": "c2ff6bea4ff8eb81e93a10878e3a03db5015051b32272b363a6f23d3b86b11a2"
+    },
+    "gcc-mingw-w64-x86-64-posix": {
+      "version": "10.3.0-14ubuntu1+24.3",
+      "role": "Windows limited build compiler and qualification fixture",
+      "artifacts": {
+        "/usr/bin/x86_64-w64-mingw32-gcc-posix": "6688acb15632fabe09988dd132889cc3339fe00d286dcfe239322c56087115a9"
+      },
+      "notice_sha256": "a481f772f7a53335f13b32c6c54eb1c8577ce97704edd3757ab7ed4287a8e96a"
+    },
+    "g++-mingw-w64-x86-64-posix": {
+      "version": "10.3.0-14ubuntu1+24.3",
+      "role": "Windows limited build compiler and qualification fixture",
+      "artifacts": {
+        "/usr/bin/x86_64-w64-mingw32-g++-posix": "bc15a945b45e09ff9188ba44b208e6d6d09f434d505fc6937d94329e9cd8558e"
+      },
+      "notice_sha256": "a481f772f7a53335f13b32c6c54eb1c8577ce97704edd3757ab7ed4287a8e96a"
+    },
+    "clang-14": {
+      "version": "1:14.0.0-1ubuntu1.1",
+      "role": "alternate C/C++ compiler",
+      "artifacts": {
+        "/usr/bin/clang-14": "31925065812631303cf9af9a30b2f56427d2102667a87a9fb4ba03a306104589"
+      },
+      "notice_sha256": "dc2a171c75ca72818f7f4312602f27cb0e4bf6d010a86e7073a3797cb228ddff"
+    },
+    "binutils": {
+      "version": "2.38-4ubuntu2.14",
+      "role": "linker, assembler, file and symbol inspection",
+      "artifacts": {
+        "/usr/bin/ld": "368d3dde114da59ee3344e4b96d5cdbfc39a363f6ede0abd16921af3c7cd9c16",
+        "/usr/bin/as": "6fdf35548b73e3752788a214752842e3f75df0242fa8a5373146ca2e3d2bba23",
+        "/usr/bin/ar": "8061065559bcfbd4ee1fa2ce241f060ce2d8802120a103cf61d5137d21865c91",
+        "/usr/bin/readelf": "be6c8f821f3676644d8e0271fe70500e05f9063439c152ad7bc15d5462d63a2d",
+        "/usr/bin/nm": "e82c82e0071b0caecf9197b583b89ba73965a914e3b4a3be7baab89b0ade81a1"
+      },
+      "notice_sha256": "677c595f0afa160e1021627e7dcdcd1eb1741963b58d6cdf706eb3bacf9a9297"
+    },
+    "libc6": {
+      "version": "2.35-0ubuntu3.19",
+      "role": "Linux ELF runtime",
+      "artifacts": {
+        "/lib/x86_64-linux-gnu/libc.so.6": "fd9f181227edf8dbfa188b23bb67266f54af7682955073d019144609f41a6536",
+        "/lib64/ld-linux-x86-64.so.2": "f2e3050a5df4f9888b4140f6031712250b4d5650a3374fa31029a3150cff50a7"
+      },
+      "notice_sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+    },
+    "libstdc++6": {
+      "version": "12.3.0-1ubuntu1~22.04.5",
+      "role": "Linux C++ runtime",
+      "artifacts": {
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6": "6cfbefda6c025c3ccdaba811c981e243b0eabd983ea85109db4043c3591cdd27"
+      },
+      "notice_sha256": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3"
+    },
+    "libgcc-s1": {
+      "version": "12.3.0-1ubuntu1~22.04.5",
+      "role": "Linux compiler support runtime",
+      "artifacts": {
+        "/lib/x86_64-linux-gnu/libgcc_s.so.1": "468a4f6044579838e12406288d53355cbcebe512b28ef2ad1811d3e8c64f6043"
+      },
+      "notice_sha256": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3"
+    },
+    "libsqlite3-0": {
+      "version": "3.37.2-2ubuntu0.10",
+      "role": "SQLite runtime for Python and Go cgo on this host",
+      "artifacts": {
+        "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0": "80f2dcdb46bca270633ca0438ba5d6a18fea3baa67246c3d7a1cedafd95f6d96"
+      },
+      "notice_sha256": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873"
+    },
+    "libsqlite3-dev": {
+      "version": "3.37.2-2ubuntu0.10",
+      "role": "Go cgo SQLite build headers",
+      "artifacts": {
+        "/usr/include/sqlite3.h": "de5b5775b52d5575e5e99d5bb706cdbcf6cc2328d67760f3a7823592be00e146"
+      },
+      "notice_sha256": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873"
+    },
+    "libssl3": {
+      "version": "3.0.2-0ubuntu1.31",
+      "role": "CPython TLS and standard-library hashing backend",
+      "artifacts": {
+        "/usr/lib/x86_64-linux-gnu/libssl.so.3": "c0ff4ac5446ce2a1dda048803894cd9fcb342cb40429838bcbcb137768694a54",
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.3": "338c34b423a37327ae73cf312e77e8407b78c8e66f0bcdbf49a4c0e2d8986818"
+      },
+      "notice_sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+    },
+    "openssl": {
+      "version": "3.0.2-0ubuntu1.31",
+      "role": "Owned qualification certificate fixture utility",
+      "artifacts": {
+        "/usr/bin/openssl": "ca36048642c95117f5eefdf9949e6fe48d261d5916a4a23b56797bb97917f164"
+      },
+      "notice_sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+    },
+    "python3.10": {
+      "version": "3.10.12-1~22.04.19",
+      "role": "CPython build and runtime",
+      "artifacts": {
+        "/usr/bin/python3.10": "badbe6a9bedb0a7c3ac0effa50119a7b55c20437fb921c67f871052f5d6467b9"
+      },
+      "notice_sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382"
+    },
+    "python3-pip": {
+      "version": "22.0.2+dfsg-1ubuntu0.7",
+      "role": "Offline build/install utility",
+      "artifacts": {
+        "/usr/bin/pip3": "6d1f19b17ef3ab9b6d3532be2198766bb1709c83da6a6684152b8af1930da6fa"
+      },
+      "notice_sha256": "22e6691f008c61c8735347647f07a75fcc0749a142e5714eff544b54e7b7dfba"
+    },
+    "ninja-build": {
+      "version": "1.10.1-1",
+      "role": "Build driver",
+      "artifacts": {
+        "/usr/bin/ninja": "a9ddfbf7e365a2e5026ed44f9173e498e37d8b71ec5e259b2c2a684f16cfa862"
+      },
+      "notice_sha256": "1134fe05b5a52ce2a81fb233e421655bb45e5f5db74164478ea85343baf52b86"
+    },
+    "make": {
+      "version": "4.3-4.1build1",
+      "role": "Optional approved build driver",
+      "artifacts": {
+        "/usr/bin/make": "92f646030615cd98490a68a94c0aefd87b552be3158b941c02e43b0bfdb576db"
+      },
+      "notice_sha256": "16deb73e706ec72758ce5e079a80d1aab17f3834449da9b718c4a4b60eb1f6ec"
+    }
+  },
+  "build_utilities": {
+    "cmake": {
+      "version": "cmake version 3.31.10",
+      "executable_sha256": "871dbae75e8e3793e919594ee4617b2ccd9470392c39c718dcdfbda27cbf1158",
+      "role": "Local build and test utilities"
+    },
+    "ctest": {
+      "version": "ctest version 3.31.10",
+      "executable_sha256": "0cb49ccb00f015a1eb67fa7b8c25349fc662fbfedf2b1a88c52dfb0c62dabb89",
+      "role": "Local build and test utilities"
+    }
+  },
+  "python": {
+    "builder": {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "source": "https://pypi.org/pypi/setuptools/84.2.1/json",
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "verification": "Downloaded wheel digest equals official HTTPS PyPI release metadata. No independent publisher signature verification."
+    },
+    "bundled_build_components": [
+      {
+        "name": "setuptools",
+        "version": "84.2.1",
+        "license": "MIT",
+        "metadata_path": "setuptools-84.2.1.dist-info/METADATA",
+        "license_files": {
+          "setuptools-84.2.1.dist-info/licenses/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        "role": "BUILD",
+        "local_modifications": false
+      },
+      {
+        "name": "autocommand",
+        "version": "2.2.2",
+        "license": "LGPLv3",
+        "metadata_path": "setuptools/_vendor/autocommand-2.2.2.dist-info/METADATA",
+        "license_files": {
+          "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d"
+        },
+        "role": "BUILD_ONLY_BUNDLED",
+        "local_modifications": false
+      },
+      {
+        "name": "backports.tarfile",
+        "version": "1.2.0",
+        "license": "MIT",
+        "metadata_path": "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/METADATA",
+        "license_files": {
+          "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        "role": "BUILD_ONLY_BUNDLED",
+        "local_modifications": false
+      },
+      {
+        "name": "importlib_metadata",
+        "version": "8.7.1",
+        "license": "Apache-2.0",
+        "metadata_path": "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA",
+        "license_files": {
+          "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04"
+        },
+        "role": "BUILD_ONLY_BUNDLED",
+        "local_modifications": false
+      },
+      {
+        "name": "jaraco.text",
+        "version": "4.0.0",
+        "license": "MIT",
+        "metadata_path": "setuptools/_vendor/jaraco.text-4.0.0.dist-info/METADATA",
+        "license_files": {
+          "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        "role": "BUILD_ONLY_BUNDLED",
+        "local_modifications": false
+      },
+      {
+        "name": "jaraco.context",
+        "version": "6.1.0",
+        "license": "MIT",
+        "metadata_path": "setuptools/_vendor/jaraco_context-6.1.0.dist-info/METADATA",
+        "license_files": {
+          "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683"
+        },
+        "role": "BUILD_ONLY_BUNDLED",
+        "local_modifications": false
+      },
+      {
+        "name": "jaraco.functools",
+        "version": "4.4.0",
+        "license": "MIT",
+        "metadata_path": "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/METADATA",
+        "license_files": {
+          "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d"
+        },
+        "role": "BUILD_ONLY_BUNDLED",
+        "local_modifications": false
+      },
+      {
+        "name": "more-itertools",
+        "version": "10.8.0",
+        "license": "MIT",
+        "metadata_path": "setuptools/_vendor/more_itertools-10.8.0.dist-info/METADATA",
+        "license_files": {
+          "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46"
+        },
+        "role": "BUILD_ONLY_BUNDLED",
+        "local_modifications": false
+      },
+      {
+        "name": "packaging",
+        "version": "26.3",
+        "license": "Apache-2.0 OR BSD-2-Clause",
+        "metadata_path": "setuptools/_vendor/packaging-26.3.dist-info/METADATA",
+        "license_files": {
+          "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        },
+        "role": "BUILD_ONLY_BUNDLED",
+        "local_modifications": false
+      },
+      {
+        "name": "platformdirs",
+        "version": "4.4.0",
+        "license": "MIT",
+        "metadata_path": "setuptools/_vendor/platformdirs-4.4.0.dist-info/METADATA",
+        "license_files": {
+          "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6"
+        },
+        "role": "BUILD_ONLY_BUNDLED",
+        "local_modifications": false
+      },
+      {
+        "name": "tomli",
+        "version": "2.4.0",
+        "license": "MIT",
+        "metadata_path": "setuptools/_vendor/tomli-2.4.0.dist-info/METADATA",
+        "license_files": {
+          "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+        },
+        "role": "BUILD_ONLY_BUNDLED",
+        "local_modifications": false
+      },
+      {
+        "name": "wheel",
+        "version": "0.46.3",
+        "license": "MIT",
+        "metadata_path": "setuptools/_vendor/wheel-0.46.3.dist-info/METADATA",
+        "license_files": {
+          "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654"
+        },
+        "role": "BUILD_ONLY_BUNDLED",
+        "local_modifications": false
+      },
+      {
+        "name": "zipp",
+        "version": "3.23.0",
+        "license": "MIT",
+        "metadata_path": "setuptools/_vendor/zipp-3.23.0.dist-info/METADATA",
+        "license_files": {
+          "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d"
+        },
+        "role": "BUILD_ONLY_BUNDLED",
+        "local_modifications": false
+      }
+    ],
+    "schema_test_dependencies": [
+      {
+        "name": "jsonschema",
+        "version": "4.26.0",
+        "filename": "jsonschema-4.26.0-py3-none-any.whl",
+        "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+        "source": "https://pypi.org/pypi/jsonschema/4.26.0/json",
+        "license": "MIT",
+        "requires_python": ">=3.10",
+        "requires_dist": [
+          "attrs>=22.2.0",
+          "jsonschema-specifications>=2023.03.6",
+          "referencing>=0.28.4",
+          "rpds-py>=0.25.0",
+          "fqdn; extra == 'format'",
+          "idna; extra == 'format'",
+          "isoduration; extra == 'format'",
+          "jsonpointer>1.13; extra == 'format'",
+          "rfc3339-validator; extra == 'format'",
+          "rfc3987; extra == 'format'",
+          "uri-template; extra == 'format'",
+          "webcolors>=1.11; extra == 'format'",
+          "fqdn; extra == 'format-nongpl'",
+          "idna; extra == 'format-nongpl'",
+          "isoduration; extra == 'format-nongpl'",
+          "jsonpointer>1.13; extra == 'format-nongpl'",
+          "rfc3339-validator; extra == 'format-nongpl'",
+          "rfc3986-validator>0.1.0; extra == 'format-nongpl'",
+          "rfc3987-syntax>=1.1.0; extra == 'format-nongpl'",
+          "uri-template; extra == 'format-nongpl'",
+          "webcolors>=24.6.0; extra == 'format-nongpl'"
+        ],
+        "license_files": {
+          "jsonschema-4.26.0.dist-info/licenses/COPYING": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439"
+        },
+        "osv_matches": []
+      },
+      {
+        "name": "attrs",
+        "version": "25.4.0",
+        "filename": "attrs-25.4.0-py3-none-any.whl",
+        "sha256": "adcf7e2a1fb3b36ac48d97835bb6d8ade15b8dcce26aba8bf1d14847b57a3373",
+        "source": "https://pypi.org/pypi/attrs/25.4.0/json",
+        "license": "MIT",
+        "requires_python": ">=3.9",
+        "requires_dist": [],
+        "license_files": {
+          "attrs-25.4.0.dist-info/licenses/LICENSE": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+        },
+        "osv_matches": []
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0",
+        "filename": "referencing-0.37.0-py3-none-any.whl",
+        "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+        "source": "https://pypi.org/pypi/referencing/0.37.0/json",
+        "license": "MIT",
+        "requires_python": ">=3.10",
+        "requires_dist": [
+          "attrs>=22.2.0",
+          "rpds-py>=0.7.0",
+          "typing-extensions>=4.4.0; python_version < '3.13'"
+        ],
+        "license_files": {
+          "referencing-0.37.0.dist-info/licenses/COPYING": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+        },
+        "osv_matches": []
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1",
+        "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+        "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+        "source": "https://pypi.org/pypi/jsonschema-specifications/2025.9.1/json",
+        "license": "MIT",
+        "requires_python": ">=3.9",
+        "requires_dist": [
+          "referencing>=0.31.0"
+        ],
+        "license_files": {
+          "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+        },
+        "osv_matches": []
+      },
+      {
+        "name": "rpds-py",
+        "version": "0.30.0",
+        "filename": "rpds_py-0.30.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "0c0e95f6819a19965ff420f65578bacb0b00f251fefe2c8b23347c37174271f3",
+        "source": "https://pypi.org/pypi/rpds-py/0.30.0/json",
+        "license": "MIT",
+        "requires_python": ">=3.10",
+        "requires_dist": [],
+        "license_files": {
+          "rpds_py-0.30.0.dist-info/licenses/LICENSE": "314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909"
+        },
+        "osv_matches": []
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.15.0",
+        "filename": "typing_extensions-4.15.0-py3-none-any.whl",
+        "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+        "source": "https://pypi.org/pypi/typing-extensions/4.15.0/json",
+        "license": "PSF-2.0",
+        "requires_python": ">=3.9",
+        "requires_dist": [],
+        "license_files": {
+          "typing_extensions-4.15.0.dist-info/licenses/LICENSE": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        },
+        "osv_matches": []
+      }
+    ],
+    "runtime_pypi_dependencies": [],
+    "installed_record_files_verified": 494,
+    "installed_license_files_verified": 21,
+    "restricted_build": "Explicit package allowlist, include-package-data=false, only py.typed as package data. Build offline in isolation and compare every file to the approved source or generated metadata. Source distributions remain unqualified.",
+    "wheel_validation": "scripts/sdk_python_wheel_validate.py"
+  },
+  "typescript": {
+    "development_packages": [
+      {
+        "package": "node_modules/@types/node",
+        "version": "22.20.8",
+        "license": "MIT",
+        "integrity": "sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==",
+        "resolved": "https://registry.npmjs.org/@types/node/-/node-22.20.8.tgz",
+        "optional": false,
+        "development": true,
+        "notices": [
+          {
+            "path": "sdk/typescript/node_modules/@types/node/LICENSE",
+            "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+          }
+        ]
+      },
+      {
+        "package": "node_modules/@typescript/typescript-linux-x64",
+        "version": "7.1.2",
+        "license": "Apache-2.0",
+        "integrity": "sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.1.2.tgz",
+        "optional": true,
+        "development": true,
+        "notices": [
+          {
+            "path": "sdk/typescript/node_modules/@typescript/typescript-linux-x64/LICENSE",
+            "sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61"
+          }
+        ]
+      },
+      {
+        "package": "node_modules/typescript",
+        "version": "7.1.2",
+        "license": "Apache-2.0",
+        "integrity": "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==",
+        "resolved": "https://registry.npmjs.org/typescript/-/typescript-7.1.2.tgz",
+        "optional": false,
+        "development": true,
+        "notices": [
+          {
+            "path": "sdk/typescript/node_modules/typescript/LICENSE",
+            "sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61"
+          }
+        ]
+      },
+      {
+        "package": "node_modules/undici-types",
+        "version": "6.21.0",
+        "license": "MIT",
+        "integrity": "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==",
+        "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz",
+        "optional": false,
+        "development": true,
+        "notices": [
+          {
+            "path": "sdk/typescript/node_modules/undici-types/LICENSE",
+            "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+          }
+        ]
+      }
+    ],
+    "runtime_registry_dependencies": [],
+    "offline_npm_ci": true,
+    "optional_build_packages_by_platform": {
+      "node_modules/@typescript/typescript-aix-ppc64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.1.2.tgz",
+        "integrity": "sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==",
+        "cpu": [
+          "ppc64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "aix"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-android-arm64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-android-arm64/-/typescript-android-arm64-7.1.2.tgz",
+        "integrity": "sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==",
+        "cpu": [
+          "arm64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "android"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-darwin-arm64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.1.2.tgz",
+        "integrity": "sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==",
+        "cpu": [
+          "arm64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "darwin"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-darwin-x64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-x64/-/typescript-darwin-x64-7.1.2.tgz",
+        "integrity": "sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==",
+        "cpu": [
+          "x64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "darwin"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-freebsd-arm64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-freebsd-arm64/-/typescript-freebsd-arm64-7.1.2.tgz",
+        "integrity": "sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==",
+        "cpu": [
+          "arm64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "freebsd"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-freebsd-x64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-freebsd-x64/-/typescript-freebsd-x64-7.1.2.tgz",
+        "integrity": "sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==",
+        "cpu": [
+          "x64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "freebsd"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-linux-arm": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-arm/-/typescript-linux-arm-7.1.2.tgz",
+        "integrity": "sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==",
+        "cpu": [
+          "arm"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "linux"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-linux-arm64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.1.2.tgz",
+        "integrity": "sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==",
+        "cpu": [
+          "arm64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "linux"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-linux-loong64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-loong64/-/typescript-linux-loong64-7.1.2.tgz",
+        "integrity": "sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w==",
+        "cpu": [
+          "loong64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "linux"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-linux-mips64el": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-mips64el/-/typescript-linux-mips64el-7.1.2.tgz",
+        "integrity": "sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ==",
+        "cpu": [
+          "mips64el"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "linux"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-linux-ppc64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-ppc64/-/typescript-linux-ppc64-7.1.2.tgz",
+        "integrity": "sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow==",
+        "cpu": [
+          "ppc64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "linux"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-linux-riscv64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-riscv64/-/typescript-linux-riscv64-7.1.2.tgz",
+        "integrity": "sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ==",
+        "cpu": [
+          "riscv64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "linux"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-linux-s390x": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-s390x/-/typescript-linux-s390x-7.1.2.tgz",
+        "integrity": "sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ==",
+        "cpu": [
+          "s390x"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "linux"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-linux-x64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.1.2.tgz",
+        "integrity": "sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==",
+        "cpu": [
+          "x64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "linux"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-netbsd-arm64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-netbsd-arm64/-/typescript-netbsd-arm64-7.1.2.tgz",
+        "integrity": "sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw==",
+        "cpu": [
+          "arm64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "netbsd"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-netbsd-x64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-netbsd-x64/-/typescript-netbsd-x64-7.1.2.tgz",
+        "integrity": "sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg==",
+        "cpu": [
+          "x64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "netbsd"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-openbsd-arm64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-openbsd-arm64/-/typescript-openbsd-arm64-7.1.2.tgz",
+        "integrity": "sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw==",
+        "cpu": [
+          "arm64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "openbsd"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-openbsd-x64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-openbsd-x64/-/typescript-openbsd-x64-7.1.2.tgz",
+        "integrity": "sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw==",
+        "cpu": [
+          "x64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "openbsd"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-sunos-x64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-sunos-x64/-/typescript-sunos-x64-7.1.2.tgz",
+        "integrity": "sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg==",
+        "cpu": [
+          "x64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "sunos"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-win32-arm64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-win32-arm64/-/typescript-win32-arm64-7.1.2.tgz",
+        "integrity": "sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA==",
+        "cpu": [
+          "arm64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "win32"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      },
+      "node_modules/@typescript/typescript-win32-x64": {
+        "version": "7.1.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript-win32-x64/-/typescript-win32-x64-7.1.2.tgz",
+        "integrity": "sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==",
+        "cpu": [
+          "x64"
+        ],
+        "dev": true,
+        "license": "Apache-2.0",
+        "optional": true,
+        "os": [
+          "win32"
+        ],
+        "engines": {
+          "node": ">=16.20.0"
+        }
+      }
+    },
+    "node": [
+      {
+        "kind": "Node.js",
+        "version": "v22.24.0",
+        "release": {
+          "version": "v22.24.0",
+          "date": "2026-12-07",
+          "files": [
+            "aix-ppc64",
+            "headers",
+            "linux-arm64",
+            "linux-armv7l",
+            "linux-ppc64le",
+            "linux-s390x",
+            "linux-x64",
+            "linux-x64-musl",
+            "osx-arm64-tar",
+            "osx-x64-pkg",
+            "osx-x64-tar",
+            "src",
+            "win-arm64-7z",
+            "win-arm64-zip",
+            "win-x64-7z",
+            "win-x64-exe",
+            "win-x64-msi",
+            "win-x64-zip",
+            "win-x86-7z",
+            "win-x86-exe",
+            "win-x86-msi",
+            "win-x86-zip"
+          ],
+          "npm": "10.9.9",
+          "v8": "12.4.254.21",
+          "uv": "1.51.0",
+          "zlib": "1.4",
+          "openssl": "3.5.10",
+          "modules": "127",
+          "lts": "Jod",
+          "security": true
+        },
+        "source": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.xz",
+        "sha256": "d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2",
+        "path": ".qualification/sdk9-10/toolchains/node-v22.24.0-linux-x64",
+        "license_file": ".qualification/sdk9-10/toolchains/node-v22.24.0-linux-x64/LICENSE",
+        "license_sha256": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
+        "role": "BUILD_AND_RUNTIME_QUALIFICATION",
+        "scope": "Linuxx86-64,NodeAPIstableABI, no systeminstallationchange",
+        "versions": {
+          "node": "22.24.0",
+          "acorn": "8.16.0",
+          "ada": "2.9.2",
+          "amaro": "1.1.8",
+          "ares": "1.34.9",
+          "brotli": "1.1.0",
+          "cjs_module_lexer": "2.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.5.0",
+          "modules": "127",
+          "napi": "10",
+          "nbytes": "0.1.5",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.69.0",
+          "openssl": "3.5.10",
+          "simdjson": "5.3.0",
+          "simdutf": "6.4.2",
+          "sqlite": "3.54.1",
+          "tz": "2026e",
+          "undici": "6.29.2",
+          "unicode": "17.0",
+          "uv": "1.51.0",
+          "uvwasi": "0.0.23",
+          "v8": "12.4.254.21-node.57",
+          "zlib": "1.4-02826db",
+          "zstd": "1.6.0"
+        }
+      },
+      {
+        "kind": "Node.js",
+        "version": "v24.24.0",
+        "release": {
+          "version": "v24.24.0",
+          "date": "2026-12-07",
+          "files": [
+            "aix-ppc64",
+            "headers",
+            "linux-arm64",
+            "linux-ppc64le",
+            "linux-s390x",
+            "linux-x64",
+            "linux-x64-musl",
+            "osx-arm64-tar",
+            "osx-x64-pkg",
+            "osx-x64-tar",
+            "src",
+            "win-arm64-7z",
+            "win-arm64-zip",
+            "win-x64-7z",
+            "win-x64-exe",
+            "win-x64-msi",
+            "win-x64-zip"
+          ],
+          "npm": "11.21.3",
+          "v8": "13.6.233.17",
+          "uv": "1.52.1",
+          "zlib": "1.4",
+          "openssl": "3.5.10",
+          "modules": "137",
+          "lts": "Krypton",
+          "security": true
+        },
+        "source": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz",
+        "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
+        "path": ".qualification/sdk9-10/toolchains/node-v24.24.0-linux-x64",
+        "license_file": ".qualification/sdk9-10/toolchains/node-v24.24.0-linux-x64/LICENSE",
+        "license_sha256": "0d3371e921ea91519c5fb046f169eb2fb3ac3a9cee53d06a7e87604425dc491b",
+        "role": "BUILD_AND_RUNTIME_QUALIFICATION",
+        "scope": "Linuxx86-64,NodeAPIstableABI, no systeminstallationchange",
+        "versions": {
+          "node": "24.24.0",
+          "acorn": "8.19.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.1",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.5.0",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.5",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.71.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.10",
+          "simdjson": "5.3.0",
+          "simdutf": "6.4.0",
+          "sqlite": "3.54.1",
+          "tz": "2026e",
+          "undici": "7.30.4",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.66",
+          "zlib": "1.4-02826db",
+          "zstd": "1.6.0"
+        }
+      }
+    ]
+  },
+  "go": {
+    "schema_version": 1,
+    "recorded_utc": "2026-12-20T05:53:20.948082+00:00",
+    "source_url": "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz",
+    "artifact": {
+      "filename": "go1.27.5.linux-amd64.tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "version": "go1.27.5",
+      "sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+      "size": 70771336,
+      "kind": "archive"
+    },
+    "archive_sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+    "installation": ".qualification/sdk10/toolchains/go1.27.5/go",
+    "license": "BSD-3-Clause",
+    "license_sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "review": "Official stable go1.27.5 security release 2026-12-08; includes JSON/HTTP/cgo/TLS fixes; no automatic toolchain downloads (GOTOOLCHAIN=local). Linux amd64 development baseline only.",
+    "qualification": "PASS Go compiler/exact JSON, cgo SQLite, Go race smoke; complete SDK qualification pending",
+    "release_metadata_url": "https://go.dev/dl/?mode=json",
+    "module_dependencies": [],
+    "build_network": "GOTOOLCHAIN=local, GOPROXY=off, GOSUMDB=off"
+  },
+  "advisory_review": [
+    {
+      "component": "Python 3.10",
+      "source": "https://ubuntu.com/security/notices/USN-9531-1",
+      "disposition": "Jammy fixed revision matches installed 3.10.12-1~22.04.19"
+    },
+    {
+      "component": "OpenSSL system",
+      "source": "https://ubuntu.com/security/notices/USN-9466-1",
+      "disposition": "Jammy fixed revision matches installed 3.0.2-0ubuntu1.31"
+    },
+    {
+      "component": "SQLite system",
+      "source": "https://ubuntu.com/security/notices/USN-9511-1",
+      "disposition": "Jammy fixed revision matches installed 3.37.2-2ubuntu0.10"
+    },
+    {
+      "component": "glibc",
+      "source": "https://ubuntu.com/security/notices/USN-9730-1",
+      "disposition": "Jammy fixed revision matches installed 2.35-0ubuntu3.19"
+    },
+    {
+      "component": "GCC",
+      "source": "https://ubuntu.com/security/notices/USN-9793-1",
+      "disposition": "Jammy GCC 11 fixed revision matches installed build tool"
+    },
+    {
+      "component": "binutils",
+      "source": "https://ubuntu.com/security/notices/USN-9214-1",
+      "disposition": "Jammy fixed revision matches installed 2.38-4ubuntu2.14"
+    },
+    {
+      "component": "Node.js",
+      "source": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+      "disposition": "Pinned 22.24.0 and 24.24.0 include applicable December HTTP/TLS and bundled dependency fixes"
+    },
+    {
+      "component": "Node.js default shell",
+      "source": "https://nodejs.org/en/about/eol",
+      "disposition": "Node 20 is out of lifecycle and excluded from SDK qualification"
+    },
+    {
+      "component": "OpenSSL bundled in Node",
+      "source": "https://www.openssl-library.org/news/openssl-3.5-notes/",
+      "disposition": "Both pinned Node runtimes report 3.5.10; upstream December release notes reviewed"
+    },
+    {
+      "component": "SQLite bundled in Node",
+      "source": "https://www.sqlite.org/cves.html",
+      "disposition": "Both pinned Node builds report 3.54.1; SDK uses internal prepared SQL, keeps extensions disabled and does not expose the SQLite CLI or changeset application"
+    },
+    {
+      "component": "Go",
+      "source": "https://go.dev/doc/devel/release#go1.27.5",
+      "disposition": "Pinned Go includes the December 8 JSON and HTTP security fixes"
+    },
+    {
+      "component": "setuptools",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-145817",
+      "disposition": "No qualified permanent correction found for both affected entry points. Retain SDK3-BUILD-001 build restrictions. Upstream PR was unavailable through the advisory lookup."
+    },
+    {
+      "component": "libsodium",
+      "source": "https://github.com/jedisct1/libsodium/security/advisories",
+      "disposition": "Publisher advisory page has no published entries. Exact pins, vendored manifest and approved-call scope supply independent controls."
+    },
+    {
+      "component": "mldsa-native",
+      "source": "https://github.com/pq-code-package/mldsa-native/security/advisories",
+      "disposition": "Direct advisory page unavailable during this audit. Accepted pinned-source provenance and implementation qualification remain applicable."
+    },
+    {
+      "component": "Argon2",
+      "source": "https://github.com/P-H-C/phc-winner-argon2/security/advisories",
+      "disposition": "Direct advisory page unavailable during this audit. Accepted pinned-source provenance and wallet adapter qualification remain applicable."
+    }
+  ],
+  "packaging_verification": "SDK11.1 verified the retained 118-member Python wheel and 499-member TypeScript package. Native installation and release profile are covered in SDK11.4. Go isolated module consumption and the updated wheel are covered in SDK11.11.",
+  "provenance_limits": [
+    "Node archive matched publisher hashes; publisher key signature and trust chain are not independently qualified.",
+    "Go archive matched accepted official digest and local embedded executable; release signing remains SDK12.",
+    "Linux OS packages use their existing distribution provenance; the qualification records exact installed file hashes and notices.",
+    "No independent certification or exhaustive future advisory coverage."
+  ]
+}

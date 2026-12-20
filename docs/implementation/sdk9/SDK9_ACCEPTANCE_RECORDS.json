@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "owner_authorization": "CombinedSDK9-SDK10 directive amended by SDK9_STOP_AMENDMENT.json:completeSDK9thenSTOP;SDK10NOT_STARTED;SDK11notauthorized",
-  "sdk9_accepted_percent": 98,
+  "sdk9_accepted_percent": 100,
   "sdk10_accepted_percent": 0,
-  "overall_sdk_percent": 81.88,
+  "overall_sdk_percent": 82,
   "subphases": [
     {
       "id": "SDK9.1",
@@ -129,8 +129,8 @@
       "id": "SDK9.16",
       "title": "Final audit",
       "weight": 2,
-      "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "5fd581b3792ad23cf880f3871d65eb3e679d71cf",
       "qualification": "SDK9_16_QUALIFICATION.json"
     }
   ]

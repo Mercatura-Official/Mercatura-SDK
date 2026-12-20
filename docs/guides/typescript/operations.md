@@ -9,7 +9,7 @@ signatures. Set application policies explicitly; defaults are not financial cons
 | `RPCClient.maximumRetries` | 2, configurable 0–2 | Classified read-only retries; no automatic financial retry |
 | RPC response budget | 64 MiB default | Larger explicitly configured responses remain bounded |
 | RPC queue | 1 active, 256 waiting | Deadline/cancellation include queueing |
-| Native work queue | 4 active, 256 waiting | 16 MiB per input job; 32 MiB accepted copied-input budget |
+| Native work queue | 4 active; 256 outstanding in total | 16 MiB per input job; 32 MiB accepted copied-input budget |
 | Native Argon2 work | 2 globally active | Existing profile: 64 MiB, 3 passes, 4 lanes; contention fails boundedly |
 | SQLite statement cache | 128 templates | Evictable cache; not a lifetime record limit |
 | SQLite returned data | 32 MiB | Bounded result materialization |

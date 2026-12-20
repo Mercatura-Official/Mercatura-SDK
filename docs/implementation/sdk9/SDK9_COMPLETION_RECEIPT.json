@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "status": "SDK9_IMPLEMENTATION_ACCEPTED_AND_AUTHORITATIVELY_SYNCHRONIZED",
+  "recorded_utc": "2026-12-20T02:51:33.598332+00:00",
+  "completion_implementation_commit": "5fd581b3792ad23cf880f3871d65eb3e679d71cf",
+  "verified_authoritative_implementation_main": "5fd581b3792ad23cf880f3871d65eb3e679d71cf",
+  "authorized_origin": "https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK",
+  "branch": "main",
+  "sdk_version": "1.0.0-dev",
+  "sdk9_accepted_percent": 100,
+  "overall_sdk_accepted_percent": 82,
+  "sdk10_accepted_percent": 0,
+  "subphases": [
+    {
+      "id": "SDK9.1",
+      "title": "Baseline and architecture",
+      "weight": 3,
+      "status": "ACCEPTED",
+      "commit": "7623ead00910fdac50e9c972b7a269b8d249ac7b",
+      "qualification": "SDK9_1_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.2",
+      "title": "Package and public interfaces",
+      "weight": 3,
+      "status": "ACCEPTED",
+      "commit": "1fe501d492db542a6d27cee6b45293f15dc23616",
+      "qualification": "SDK9_2_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.3",
+      "title": "Network and monetary primitives",
+      "weight": 4,
+      "status": "ACCEPTED",
+      "commit": "5d8265f99635e65caa64f2bab649c6a0dd7a5b0b",
+      "qualification": "SDK9_3_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.4",
+      "title": "Unified error architecture",
+      "weight": 3,
+      "status": "ACCEPTED",
+      "commit": "824d4d99b5a72cd589110cb345a125f6c09332f0",
+      "qualification": "SDK9_4_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.5",
+      "title": "RPC transport and compatibility",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "commit": "bb2780f64c4220cded9128f22d00e9da2af8f283",
+      "qualification": "SDK9_5_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.6",
+      "title": "Blockchain and transaction interfaces",
+      "weight": 6,
+      "status": "ACCEPTED",
+      "commit": "3e7af66713c73b4334bccf93d929a518ea6eef97",
+      "qualification": "SDK9_6_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.7",
+      "title": "Native Node-API binding",
+      "weight": 8,
+      "status": "ACCEPTED",
+      "commit": "649350bdd505d9999ebfbfc5fd5c6b280a8453c1",
+      "qualification": "SDK9_7_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.8",
+      "title": "Storage and durable state",
+      "weight": 7,
+      "status": "ACCEPTED",
+      "commit": "abc8387a0176ae42a16392e12bee8f8843396b3d",
+      "qualification": "SDK9_8_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.9",
+      "title": "Independent Standard PQ wallets",
+      "weight": 9,
+      "status": "ACCEPTED",
+      "commit": "83c1286b019269ad1ecea8b5a6cbed237ab36713",
+      "qualification": "SDK9_9_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.10",
+      "title": "MercaWeave wallets and transactions",
+      "weight": 9,
+      "status": "ACCEPTED",
+      "commit": "7e052a91d1c016d2bcf916b2e69e5c7554941f49",
+      "qualification": "SDK9_10_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.11",
+      "title": "Exchange integration",
+      "weight": 10,
+      "status": "ACCEPTED",
+      "commit": "2e5ab8b97165b1ab74aa0414685f1a9daa0485f1",
+      "qualification": "SDK9_11_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.12",
+      "title": "Merchant integration",
+      "weight": 9,
+      "status": "ACCEPTED",
+      "commit": "82359cb74cfed279694c9ba32b7c9f5b9f8ffcf1",
+      "qualification": "SDK9_12_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.13",
+      "title": "Events and webhooks",
+      "weight": 5,
+      "status": "ACCEPTED",
+      "commit": "e4ae64ed8083af8abb6e6197e5a7db0bd7d34934",
+      "qualification": "SDK9_13_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.14",
+      "title": "Documentation and examples",
+      "weight": 4,
+      "status": "ACCEPTED",
+      "commit": "77f83822cdb7e72c0250a9d8f0b6b985ded7ab7d",
+      "qualification": "SDK9_14_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.15",
+      "title": "Integrated qualification",
+      "weight": 11,
+      "status": "ACCEPTED",
+      "commit": "7b73c4ca82e7cfc427baf01e9c83bd49da06c515",
+      "qualification": "SDK9_15_QUALIFICATION.json"
+    },
+    {
+      "id": "SDK9.16",
+      "title": "Final audit",
+      "weight": 2,
+      "status": "ACCEPTED",
+      "commit": "5fd581b3792ad23cf880f3871d65eb3e679d71cf",
+      "qualification": "SDK9_16_QUALIFICATION.json"
+    }
+  ],
+  "qualification": {
+    "unique_cases": 525,
+    "source_executions": 1050,
+    "installed_executions": 2100,
+    "physical_integrated_attempts": {
+      "tests": 3152,
+      "pass": 3150,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "current_native_reverse_signatures": 18,
+    "contexts": 6,
+    "prior_indispensable_evidence_digests": 139,
+    "live_result_records_reused": 8,
+    "frozen_hashes": 110,
+    "historical_checks_reused": 3840,
+    "accepted_python_unique_source_wheel_cases_reused": 792,
+    "native_artifacts": 11,
+    "native_exports": 48,
+    "source_and_core_unchanged": true
+  },
+  "traceability": {
+    "original_python_declarations": 405,
+    "root_equivalents": 371,
+    "internal_or_composed_equivalents": 34,
+    "public_methods_reviewed": 902,
+    "class_entries": 179,
+    "mandatory_category_gates": 28
+  },
+  "package": {
+    "archive_sha256": "15db413dafe749149792702f4f4f914c8bbe386695a5748c956b2c46d0955aac",
+    "files": 499,
+    "runtime_exports": 378,
+    "type_only_exports": 180,
+    "declaration_files": 246,
+    "final_delta": [
+      "README.md only;498otherfilesidentical"
+    ],
+    "fresh_final_imports": 4,
+    "external_npm_runtime_dependencies": 0
+  },
+  "documentation": {
+    "guides": 11,
+    "examples": 6,
+    "safe_example_executions": 20,
+    "typed_workflow_compiles": 4,
+    "rpc_guide_fence_compiles": 4,
+    "local_links_verified_after_clarification": 22
+  },
+  "post_audit_documentation_clarification": {
+    "record": ".qualification/sdk9/final-audit/DOCUMENTATION_CAPACITY_CLARIFICATION.json",
+    "sha256": "da89e4c64278020ffc5a34a3d22cddb2c27d9db506c46aaa509162621c10d933",
+    "details": {
+      "status": "PASS",
+      "scope": "Documentation capacity wording only;existing qualified implementation unchanged",
+      "implementation_commit": "5fd581b3792ad23cf880f3871d65eb3e679d71cf",
+      "guide": "docs/guides/typescript/operations.md",
+      "before_sha256": "a62c4568a39b500feeb715c1b2eefcbb8860b11deb986c59b0439bff0baf395d",
+      "after_sha256": "584589582a272227a178466b3064de9e47c5e3fa5e4c7361cf8908bf975e5bda",
+      "verified_native_source": "sdk/typescript/native/addon.cc",
+      "native_source_sha256": "0a79923b04365dbae0c9db2b0c0f68cad1fb77807518d0ae435d9d7bb49169e4",
+      "actual_limit": "256outstandingtotal,atmost4active",
+      "documentation_inventory_before_sha256": "5a333151af5fe7ef77c7980b9a6002ba7db7051e03cad0ee8b256821702cdc7d",
+      "documentation_inventory_after_sha256": "9ec100858a48846efd64a6410c243b56e131c4020e757e13b7481d2342d78b20",
+      "all_guides": 11,
+      "all_local_links_verified": 22,
+      "runtime_source_or_package_changes": 0,
+      "additional_financial_work": 0
+    },
+    "original_audit_record_preserved": true,
+    "runtime_package_or_acceptance_requirements_changed": false
+  },
+  "evidence_record_sha256": {
+    "docs/implementation/sdk9/SDK9_ACCEPTANCE_RECORDS.json": "ac6fbdc0979c995fb8643bc6c22a86411b411543250790cb70d9277c8917722c",
+    "docs/implementation/sdk9/SDK9_COMPLETION_REPORT.md": "4af326a430f4aa8ebcd5eef0cfd0a81716ae81dbc88c2a773d24c43a2130da3b",
+    "docs/implementation/sdk9/SDK9_15_QUALIFICATION.json": "332552dbd8c64d2dc77dc592d8970c68cdb7d319f87437448a25f75d7f36d269",
+    "docs/implementation/sdk9/SDK9_16_QUALIFICATION.json": "334b99fee12d5eb792e0b62dc0092b699440dde5cd6aac8833fd1b7bba7082e7",
+    "docs/implementation/sdk9/SDK9_10_REQUIREMENTS_TRACEABILITY.json": "dfa44434e3d718e1b67eb5f6e47f426de220ac805b8ada5cf61240ceb93ad118",
+    "docs/implementation/sdk9/SDK9_FINAL_PACKAGE_INVENTORY.json": "21b5e55463146f2536f05de8440c991c017461dd3bb0deebe35cffe659fd1d7f",
+    "docs/implementation/sdk9/SDK9_FINAL_IMPLEMENTATION_SNAPSHOT.json": "075e81e0a824ee05dac8bb9eb022f3135321b71023f339b911737c141853536b",
+    "docs/implementation/sdk9/SDK9_DOCUMENTATION_INVENTORY.json": "9ec100858a48846efd64a6410c243b56e131c4020e757e13b7481d2342d78b20",
+    "docs/implementation/sdk9/SDK9_FINDINGS_REGISTER.json": "ecf39f58054a853c3b3700920fc74e2673e40bb8e817ea0e94d87207af26a3b5",
+    "docs/implementation/sdk9/SDK9_STOP_AMENDMENT.json": "e095f22a612b699c7435332e313d5bed2ba4e0605d904a76ccc14d2049056fc8"
+  },
+  "security": {
+    "unresolved_sdk9_high": 0,
+    "unresolved_sdk9_critical": 0,
+    "register": "SDK9_FINDINGS_REGISTER.json",
+    "reviewed_findings": 17,
+    "retained_restrictions": [
+      "SDK9-NATIVE-003LOWNode24OpenSSLexitallocation",
+      "SDK9-GROUP-001-PYTHONMEDIUMportableexportconcurrency"
+    ]
+  },
+  "restrictions": [
+    "QualifiedpinnedLinuxx86-64Node22.24.0/24.24.0only",
+    "No unrestrictedproduction/cross-platform/stablerelease/publicationclaim",
+    "Node22builtinSQLiteAPIexperimental",
+    "SDK9-NATIVE-003LOWNode24OpenSSLexitallocationrestriction",
+    "SDK9-GROUP-001-PYTHONMEDIUMconcurrentportableexportrestriction;fullbackupownershippreserved",
+    "No live concurrentdatabaseinterchangeclaim",
+    "No distributedexactly-onceorguaranteedconfirmationfinalityclaim",
+    "Owner stop after SDK9;SDK10 NOT_STARTED;no SDK11",
+    "Production release and final comprehensive security qualification remain future milestones"
+  ],
+  "maintenance": [
+    "SDK3-BUILD-001",
+    "Coinbase100candidate/101normalwallet",
+    "Ordered repeated destinations withoutmerging",
+    "SDK4-HISTORY-001"
+  ],
+  "core": {
+    "version": "1.0.4",
+    "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+    "source_and_binaries_unchanged": true
+  },
+  "private_records_ignored_untracked": true,
+  "private_decision_history_excluded_from_git": true,
+  "owner_stop_amendment": "SDK9_STOP_AMENDMENT.json",
+  "sdk10_started": false,
+  "sdk10_toolchain_dependency_or_module_initialized": false,
+  "sdk10_checkpoint_prepared_local_only": true,
+  "sdk11_started": false,
+  "publication_or_tags": false,
+  "final_receipt_sync": "This receipt follows the verified implementation commit;its own final HEAD is verified independently by direct authoritative main and recorded in the private final-sync manifest after push."
+}

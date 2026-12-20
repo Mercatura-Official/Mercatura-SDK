@@ -1,7 +1,8 @@
 # SDK9 TypeScript completion report
 
-Status: all sixteen technical gates qualified; final commit and authoritative synchronization pending.
-Current accepted SDK9 progress:98%; overall81.88%. Target after verified final synchronization:SDK9 100%; overall82%.
+Status: SDK9 fully qualified; all sixteen acceptance implementation commits are synchronized.
+Accepted SDK9 progress:100%; overall82%.
+Completion implementation commit:`5fd581b3792ad23cf880f3871d65eb3e679d71cf`. The final receipt records its verified authoritative synchronization.
 SDK10 is NOT_STARTED and paused by the owner amendment. SDK11 has not begun.
 
 Package:`@mercatura/sdk`, development version`1.0.0-dev`. Pinned Core:`1.0.4`,
@@ -34,7 +35,7 @@ pending status rather than rewriting original execution evidence.
 | SDK9.13 | Events and webhooks | 5% | `e4ae64ed8083af8abb6e6197e5a7db0bd7d34934` |
 | SDK9.14 | Documentation and examples | 4% | `77f83822cdb7e72c0250a9d8f0b6b985ded7ab7d` |
 | SDK9.15 | Integrated qualification | 11% | `7b73c4ca82e7cfc427baf01e9c83bd49da06c515` |
-| SDK9.16 | Final audit | 2% | `PENDING_FINAL_COMMIT` |
+| SDK9.16 | Final audit | 2% | `5fd581b3792ad23cf880f3871d65eb3e679d71cf` |
 
 The owner amended the original automatic SDK10 progression: complete SDK9,
 preserve evidence and the private decision log, prepare its persistent SDK10
@@ -54,7 +55,8 @@ The Node-API8 binding uses the existing48-export libmercatura C ABI, including
 ML-DSA-65, OS randomness, hashing/derivation, Standard PQ, MercaWeave, opaque secret
 handles, wallet encryption, XChaCha20-Poly1305, Argon2id, authentication and portable
 recovery formats. It implements bounded asynchronous work, cancellation, explicit
-cleanup and safe Worker termination. No cryptographic engine or algorithm was
+cleanup and safe Worker termination, with at most256 outstanding jobs total and
+at most four active. No cryptographic engine or algorithm was
 reimplemented. RPC and public monitoring do not require Python or native loading.
 
 The established SQLite wallet16/exchange22 architecture supports permanent

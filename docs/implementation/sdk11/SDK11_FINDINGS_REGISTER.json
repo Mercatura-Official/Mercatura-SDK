@@ -24,7 +24,13 @@
       "id": "REPEATED-DESTINATION-CORE-RPC",
       "state": "INHERITED_OPEN",
       "restriction": "Construction limitation, not destination uniqueness consensus; preserve ordered outputs and exact mapping",
-      "sdk11_status": "PENDING_MITIGATION_REVIEW"
+      "sdk11_status": "VERIFIED_RESTRICTION",
+      "affected": "Pinned Core transaction construction and SDK exchange/merchant ordered outputs",
+      "impact": "Merging destinations changes approved output count, allocation and reconciliation identity.",
+      "mitigation": "Use the reviewed ordered SDK construction and preserve exact original mapping.",
+      "verification": "SDK11_8_QUALIFICATION.json uses current Go accounting/transaction tests and pinned synthetic merchant originals.",
+      "release_implications": "Treat the restriction as an RPC construction limitation and preserve user-approved order.",
+      "maintenance_owner": "Core RPC and SDK financial integration maintainers"
     },
     {
       "id": "SDK4-HISTORY-001",

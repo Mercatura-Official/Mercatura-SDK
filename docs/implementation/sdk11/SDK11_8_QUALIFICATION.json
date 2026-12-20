@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK11.8",
+  "status": "PASS_QUALIFIED_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T22:46:05.207698+00:00",
+  "fresh_go": {
+    "log_sha256": "5f794fed5cd80883183da88c9fcaa0d35e90cf1db1298b453989096770c49ef4",
+    "package_leaf_cases": {
+      "/amounts": {
+        "count": 190
+      },
+      "/exchange": {
+        "count": 66
+      },
+      "/merchant": {
+        "count": 112
+      },
+      "/events": {
+        "count": 16
+      }
+    }
+  },
+  "fresh_webhook_checks": {
+    "languages": [
+      "Go",
+      "Python",
+      "TypeScript"
+    ],
+    "python_and_typescript_checks_per_binding": 12,
+    "go_reverse_effects": 1,
+    "evidence_sha256": {
+      "go-export.log": "ad23ede287022d967309b9a187f1b55636fad6da2b3ae9ef256192686b11cb72",
+      "python.log": "b340bc86e438a64531e09ffb757481ad28c03ac7b767412c750c1ca002f5acd3",
+      "typescript.log": "abc5020a2d4df9b0e76f78e86b66987da410a7610f9fc93ac8ba8e8742db837c",
+      "go-reverse.log": "722b602ee6a21b6b0f71c14a119005bb17bf1eafe130edcb84c874131e739471"
+    },
+    "contract": "HMAC-SHA3-384 over the original versioned frame; stable body and event identity; durable Go inbox deduplication"
+  },
+  "financial_review": [
+    {
+      "workflow": "Exchange",
+      "checks": "Exact durable deposit and credit observations, default 24 confirmations, reorganization reversals and holds, immutable withdrawal approvals, exact fees, batching and repeated outputs, separate hot/cold/offline treasury and internal custody transfers."
+    },
+    {
+      "workflow": "Merchant",
+      "checks": "Permanent invoices and scoped owners, default six confirmations, partial/excess/late settlement and reorg handling, independently authorized refunds, payouts and consolidation, watch-only and access grants."
+    },
+    {
+      "workflow": "Execution and reconciliation",
+      "checks": "Single-use durable claims, no dispatch authority from previews or events, preserve original signed evidence during uncertain outcomes and reorg, hold readiness without complete evidence."
+    },
+    {
+      "workflow": "Webhook delivery",
+      "checks": "Bounded deadlines, approved private destination pinning and TLS verification, exact body authentication, stable IDs and retry schedule, stale lease fencing and durable receiver deduplication."
+    }
+  ],
+  "historical_reused": {
+    "go_financial_evidence_files": 24,
+    "merchant_signed_originals": 6,
+    "merchant_original_and_report_sha256": {
+      "partial-refund": {
+        "transaction_id": "841c908120b461086d7cc2cde08f6a2ce1a6fe3363d9ae0df9f437ad462fa7c6",
+        "network_fee_base_units": 6,
+        "original_sha256": "9c223a527a4766da49d8a93788af5af75e74a537985e616b1aa9fbc04283a9a6",
+        "report_sha256": "7efd6bdb038a0a2002824cb5f96b3f064a4d0037e40822f4f949595f4e9cdbb0"
+      },
+      "full-refund": {
+        "transaction_id": "abf316d30916404657a02fdddcae49addf52917caa9568affd33502fdf2a96d7",
+        "network_fee_base_units": 6,
+        "original_sha256": "c7f5ac4fdf633c92260a846a7eaee81250d16201b0bfb9b362e9d5ab9ae48369",
+        "report_sha256": "9531ee688fe9eedae69d5ee01a2d3e8109bde8b8620c946e200479145c9d8400"
+      },
+      "payout-batch": {
+        "transaction_id": "d4f9274c57b544e98ea53263eb23f4f0543f868fe17c22c7cb756adb5bc11c3c",
+        "network_fee_base_units": 6,
+        "original_sha256": "143217e34dc5898fc6d2416e1e6735e96b3abe49086ee1923d66e7cda543c463",
+        "report_sha256": "f744a0a241eb0f99b3f2c20f87f0f36583d12e075c3a2bd28f4835435fc8ff48"
+      },
+      "group-consolidation": {
+        "transaction_id": "c49f5891c859125f76e375dbb1eb291c898defdd087ec0e97d589b2c23876b75",
+        "network_fee_base_units": 6,
+        "original_sha256": "122a0e105d921bd655952e367690572a5a5a8dd9fe6f10ff801743547d08d119",
+        "report_sha256": "691daf6d9713083d11088815ea0133d4415c6f18a8e60e589ff44c398a2f99bc"
+      },
+      "merchant-cold-in": {
+        "transaction_id": "9f7a61f97f142046c43b013664c10e7b63f77f4a581c5fb29aac4218fd00f9f6",
+        "network_fee_base_units": 6,
+        "original_sha256": "ffc00c6be77ae62e1be07d25bff80fca6b6178a0da78bcbbf05b3fe426ad01b5",
+        "report_sha256": "f923ccec809a9468dcb20b4e6700c1d8dbe8e7c4791b6de7a02679827fc8dac1"
+      },
+      "merchant-cold-out": {
+        "transaction_id": "8460a84950f20032a7705bb89e415e54d0af163e3f3f636fb10616fea8b13997",
+        "network_fee_base_units": 6,
+        "original_sha256": "b1cb032e0199c323e5ae9b8f5782463c8b8a9a4210c464681c59395715a0eb9a",
+        "report_sha256": "81d7c91e8cc4973ab1e829b65ea7289aaed098f68ae00d07e05401dcd14ad0a2"
+      }
+    },
+    "pinned_core_and_fixtures": "Verified original synthetic receipts and preserved fixture identity; no financial transactions replayed.",
+    "scope": "Six base-unit fees are specific to the six retained merchant transactions."
+  },
+  "references": {
+    "docs/implementation/sdk10/SDK10_11_QUALIFICATION.json": "df5176817344084944448307571789882e63744f0043adcf990f9fc3bf5eb6f7",
+    "docs/implementation/sdk10/SDK10_12_QUALIFICATION.json": "d56010c2629dafe5481954ade5eff0fc63aeec523f4409c0c77987b230816871",
+    "docs/implementation/sdk10/SDK10_13_QUALIFICATION.json": "9f61b9be218b5afee9f41200ad4d6934a546baf7005ac6bf7a5bed583ce0f8f4",
+    "docs/implementation/sdk8/SDK8_PERSISTENT_EVIDENCE_DIGESTS.json": "d63afa715305641a6ee29f15f436ef7e1abe2d2f34702f6adf50d369833d0614"
+  }
+}

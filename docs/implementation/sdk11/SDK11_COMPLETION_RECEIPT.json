@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_RECEIPT_EFFECTIVE_ON_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T23:08:17.647531+00:00",
+  "branch": "main",
+  "origin": "https://git.mercaturacore.com/Mercatura-Core/Mercatura-SDK",
+  "qualification_commit": "4a871774b1b8e461dfe5e0195bb44fca16425c20",
+  "verified_authoritative_qualification_commit": "4a871774b1b8e461dfe5e0195bb44fca16425c20",
+  "completion_report_sha256": "f6b0e4316af704a779670e7416cac7b0517f611508e1d5f6d62e7638a51c4a84",
+  "completion_audit_sha256": "c817aa0deb20d2655de629ac1b6e7cf835c80fc3ed5aba0ec6f4927fcb24f1ab",
+  "starting_checkpoint": "61b72aedec16386d680207325967587403a147b8",
+  "sdk_version": "1.0.0-dev",
+  "core_version": "1.0.4",
+  "core_commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "subphases": [
+    {
+      "id": "SDK11.1",
+      "weight": 5,
+      "cumulative": 5,
+      "commit": "fa79b092974cc53204f6157f0d29f8436375e4ee",
+      "status": "QUALIFIED_AND_AUTHORITATIVELY_SYNCHRONIZED"
+    },
+    {
+      "id": "SDK11.2",
+      "weight": 7,
+      "cumulative": 12,
+      "commit": "6cb16beaa736b5e2e70128b40ea8b9f2e8e8e756",
+      "status": "QUALIFIED_AND_AUTHORITATIVELY_SYNCHRONIZED"
+    },
+    {
+      "id": "SDK11.3",
+      "weight": 9,
+      "cumulative": 21,
+      "commit": "e54546766cefac2a96cd3add49bbbc0635cd8e6e",
+      "status": "QUALIFIED_AND_AUTHORITATIVELY_SYNCHRONIZED"
+    },
+    {
+      "id": "SDK11.4",
+      "weight": 12,
+      "cumulative": 33,
+      "commit": "8599eb367f6a6486928118cf29fd1198c8dd7006",
+      "status": "QUALIFIED_AND_AUTHORITATIVELY_SYNCHRONIZED"
+    },
+    {
+      "id": "SDK11.5",
+      "weight": 10,
+      "cumulative": 43,
+      "commit": "3571ad95a24f0217ede83d45ffdd2f191cef5d8a",
+      "status": "QUALIFIED_AND_AUTHORITATIVELY_SYNCHRONIZED"
+    },
+    {
+      "id": "SDK11.6",
+      "weight": 12,
+      "cumulative": 55,
+      "commit": "87a62b0fc7541ef54b4b1bb30d70709aa349975d",
+      "status": "QUALIFIED_AND_AUTHORITATIVELY_SYNCHRONIZED"
+    },
+    {
+      "id": "SDK11.7",
+      "weight": 8,
+      "cumulative": 63,
+      "commit": "0b7e19d61cb08e454c840083c7f4f78f801af97d",
+      "status": "QUALIFIED_AND_AUTHORITATIVELY_SYNCHRONIZED"
+    },
+    {
+      "id": "SDK11.8",
+      "weight": 12,
+      "cumulative": 75,
+      "commit": "1d546b77cc5e971b7d874b65394bcf126284400c",
+      "status": "QUALIFIED_AND_AUTHORITATIVELY_SYNCHRONIZED"
+    },
+    {
+      "id": "SDK11.9",
+      "weight": 8,
+      "cumulative": 83,
+      "commit": "3a3f367cdc4dc9869b72dbb1414776c885381e95",
+      "status": "QUALIFIED_AND_AUTHORITATIVELY_SYNCHRONIZED"
+    },
+    {
+      "id": "SDK11.10",
+      "weight": 10,
+      "cumulative": 93,
+      "commit": "874251e034c78c27bd4519281165d84efd52937c",
+      "status": "QUALIFIED_AND_AUTHORITATIVELY_SYNCHRONIZED"
+    },
+    {
+      "id": "SDK11.11",
+      "weight": 5,
+      "cumulative": 98,
+      "commit": "55104bbbcfbfb73ac6c61810a533368dff4c8cb6",
+      "status": "QUALIFIED_AND_AUTHORITATIVELY_SYNCHRONIZED"
+    },
+    {
+      "id": "SDK11.12",
+      "weight": 2,
+      "cumulative": 100,
+      "commit": "4a871774b1b8e461dfe5e0195bb44fca16425c20",
+      "status": "QUALIFIED_AND_AUTHORITATIVELY_SYNCHRONIZED"
+    }
+  ],
+  "sdk11_qualified_percent": 100,
+  "overall_sdk_qualified_percent": 96,
+  "unresolved_high_or_critical_in_qualified_scope": 0,
+  "scope": "SDK11_PLATFORM_MATRIX.md",
+  "owner_acceptance": "AWAITING_PROJECT_OWNER",
+  "sdk12_status": "CONTINUATION_ONLY"
+}

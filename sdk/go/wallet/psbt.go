@@ -28,6 +28,7 @@ type PSBTController struct {
 	database *Database
 	wallet   *Encrypted
 	store    *StateStore
+	group    *GroupPSBTController
 }
 
 func NewPSBTController(database *Database, wallet *Encrypted) (*PSBTController, error) {
@@ -46,7 +47,7 @@ func NewPSBTController(database *Database, wallet *Encrypted) (*PSBTController, 
 	} else if wallet.state == nil || wallet.state.database.state != database.state || identity.Kind() == WatchOnly {
 		return nil, walletError(sdk.INVALID_PARAMETER)
 	}
-	return &PSBTController{database, wallet, store}, nil
+	return &PSBTController{database, wallet, store, nil}, nil
 }
 
 // PSBTApproveOptions names every recipient and every change output. Limits must
@@ -57,6 +58,9 @@ type PSBTApproveOptions struct {
 }
 
 func (p *PSBTController) verifyExpected(ctx context.Context, container psbt.Container, recipients []wire.Recipient, options PSBTApproveOptions) ([]wire.SpentOutput, amounts.Amount, error) {
+	if p != nil && p.group != nil {
+		return p.group.verifyExpected(ctx, container, recipients, options)
+	}
 	if p == nil || p.database == nil || !container.Valid() || len(recipients) < 1 || len(recipients) > 1000 || !options.Limits.Valid() {
 		return nil, amounts.Amount{}, walletError(sdk.INVALID_PARAMETER)
 	}
@@ -175,7 +179,7 @@ func (p *PSBTController) Approve(ctx context.Context, operation string, containe
 	if e != nil {
 		return result, e
 	}
-	if p.wallet != nil {
+	if p.wallet != nil && p.group == nil {
 		if e = container.VerifySuppliedStandard(ctx, p.wallet.state.library, p.database.state.identity.Network()); e != nil {
 			return result, e
 		}
@@ -193,6 +197,10 @@ func (p *PSBTController) Approve(ctx context.Context, operation string, containe
 		recipientData[i] = map[string]any{"address": v.Address().String(), "units": v.Amount().Units()}
 	}
 	approval := map[string]any{"identity": identity, "recipients": recipientData, "change_indexes": append([]int{}, options.ChangeIndexes...), "maximum_fee": options.Limits.MaximumFee().Units(), "maximum_rate": []any{options.Limits.MaximumRate().Numerator(), options.Limits.MaximumRate().Denominator()}, "fee": fee.Units()}
+	if p.group != nil {
+		approval["authorization"] = "MercaWeave"
+		approval["candidate_height"] = p.group.height
+	}
 	payload, e := walletJSON(approval, 1048576)
 	if e != nil {
 		return result, e
@@ -345,6 +353,14 @@ func (p *PSBTController) load(ctx context.Context, ticket PSBTApproval) (loadedP
 	}
 	if !canonicalEqual(identity, record, 4096) || result.container.Unsigned().ID() != ticket.UnsignedTransactionID {
 		return result, walletError(sdk.RECOVERY_NETWORK_MISMATCH)
+	}
+	if p.group != nil {
+		height, e := cursorNumber(result.approval, "candidate_height")
+		if e != nil || result.approval["authorization"] != "MercaWeave" || height != p.group.height {
+			return result, walletError(sdk.INVALID_RECOVERY_RECORD)
+		}
+	} else if _, present := result.approval["authorization"]; present {
+		return result, walletError(sdk.INVALID_RECOVERY_RECORD)
 	}
 	maximum, e := requestAmount(result.approval, "maximum_fee")
 	if e != nil {

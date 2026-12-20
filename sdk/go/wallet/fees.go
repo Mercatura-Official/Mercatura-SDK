@@ -79,7 +79,36 @@ func (p FundingPreview) RequiredFee() amounts.Amount { return p.requiredFee }
 // fee for constructions with and without change. Sub-dust remainder is never
 // silently donated to fees. This function issues no address and reserves no input.
 func FundStandard(profile network.Parameters, selection SelectionPlan, recipients []wire.Recipient, options FundingOptions) (FundingPreview, error) {
-	var result FundingPreview
+	value, e := fundTransaction(profile, selection, recipients, options, func(inputs []wire.Input, change *wire.Recipient) (transactions.PreparedStandard, error) {
+		var position *int
+		if change != nil {
+			position = options.ChangePosition
+		}
+		return transactions.ConstructStandard(profile, inputs, recipients, transactions.ConstructStandardOptions{Change: change, ChangePosition: position, Locktime: options.Locktime, Resources: options.Resources})
+	})
+	if e != nil {
+		return FundingPreview{}, e
+	}
+	return FundingPreview{value.selection, value.prepared, value.recipients, value.change, value.encodedFee, value.requiredFee, value.limits, value.resources, value.remainder, value.dust}, nil
+}
+
+type fundingConstruction interface{ EstimatedSignedMetrics() amounts.FeeSize }
+type fundedTransaction[T fundingConstruction] struct {
+	selection               SelectionPlan
+	prepared                T
+	recipients              []wire.Recipient
+	change                  *wire.Recipient
+	encodedFee, requiredFee amounts.Amount
+	limits                  amounts.FeeLimits
+	resources               transactions.TransactionResources
+	remainder               bool
+	dust                    amounts.FeeRate
+}
+
+// fundTransaction keeps identical exact change/dust/remainder policy for all
+// approved authorization layouts. The supplied constructor grants no authority.
+func fundTransaction[T fundingConstruction](profile network.Parameters, selection SelectionPlan, recipients []wire.Recipient, options FundingOptions, constructor func([]wire.Input, *wire.Recipient) (T, error)) (fundedTransaction[T], error) {
+	var result fundedTransaction[T]
 	if !profile.Valid() || selection.genesis != profile.GenesisHash() || len(selection.outputs) < 1 || !selection.rate.Valid() || !options.ChangeAddress.Valid() || !options.ChangeAddress.Network().Equal(profile) || !options.Limits.Valid() || len(recipients) < 1 {
 		return result, walletError(sdk.INVALID_PARAMETER)
 	}
@@ -132,13 +161,7 @@ func FundStandard(profile network.Parameters, selection SelectionPlan, recipient
 		}
 		inputs[i] = input
 	}
-	construct := func(change *wire.Recipient) (transactions.PreparedStandard, error) {
-		var position *int
-		if change != nil {
-			position = options.ChangePosition
-		}
-		return transactions.ConstructStandard(profile, inputs, recipients, transactions.ConstructStandardOptions{Change: change, ChangePosition: position, Locktime: options.Locktime, Resources: options.Resources})
-	}
+	construct := func(change *wire.Recipient) (T, error) { return constructor(inputs, change) }
 	plain, e := construct(nil)
 	if e != nil {
 		return result, e
@@ -203,7 +226,7 @@ func FundStandard(profile network.Parameters, selection SelectionPlan, recipient
 	if e = options.Limits.Validate(encoded, prepared.EstimatedSignedMetrics().Effective()); e != nil {
 		return result, e
 	}
-	return FundingPreview{selection, prepared, append([]wire.Recipient(nil), recipients...), change, encoded, required, options.Limits, options.Resources, options.AllowFeeRemainder, dust}, nil
+	return fundedTransaction[T]{selection, prepared, append([]wire.Recipient(nil), recipients...), change, encoded, required, options.Limits, options.Resources, options.AllowFeeRemainder, dust}, nil
 }
 
 // VerifySignedFees verifies exact approved construction and resource accounting.

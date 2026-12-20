@@ -1,0 +1,2514 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+  "declarations": [
+    {
+      "python": "mercatura.transactions.group_authorization.GroupDigests",
+      "python_source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "python_source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b",
+      "typescript": "@mercatura/sdk.GroupDigests",
+      "typescript_sources": {
+        "sdk/typescript/src/transactions-mercaweave.ts": "456c44808639f197e65f74e3184bbadc19dc0455c7d799a2cdae1bc2cd884fea"
+      },
+      "requirements": [
+        "CHAIN-001",
+        "CHAIN-002",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
+      ],
+      "go_package_plan": "transactions",
+      "go_interface": "crypto.GroupDigests",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.group_authorization.grouped_digests",
+      "python_source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "python_source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b",
+      "typescript": "@mercatura/sdk.groupedDigests",
+      "typescript_sources": {
+        "sdk/typescript/src/transactions-mercaweave.ts": "456c44808639f197e65f74e3184bbadc19dc0455c7d799a2cdae1bc2cd884fea"
+      },
+      "requirements": [
+        "CHAIN-001",
+        "CHAIN-002",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
+      ],
+      "go_package_plan": "transactions",
+      "go_interface": "crypto.GroupedDigests",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.group_authorization.attach_group_signatures",
+      "python_source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "python_source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b",
+      "typescript": "@mercatura/sdk.attachGroupSignatures",
+      "typescript_sources": {
+        "sdk/typescript/src/transactions-mercaweave.ts": "456c44808639f197e65f74e3184bbadc19dc0455c7d799a2cdae1bc2cd884fea"
+      },
+      "requirements": [
+        "CHAIN-001",
+        "CHAIN-002",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
+      ],
+      "go_package_plan": "transactions",
+      "go_interface": "mercaweave.AttachSignatures",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.group_authorization.verify_grouped",
+      "python_source": "sdk/python/src/mercatura/transactions/group_authorization.py",
+      "python_source_sha256": "a00a27ded5d8dd42e3049d55309ccebe6134a13e36290e4ba3c8b14e7826412b",
+      "typescript": "@mercatura/sdk.verifyGrouped",
+      "typescript_sources": {
+        "sdk/typescript/src/transactions-mercaweave.ts": "456c44808639f197e65f74e3184bbadc19dc0455c7d799a2cdae1bc2cd884fea"
+      },
+      "requirements": [
+        "CHAIN-001",
+        "CHAIN-002",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
+      ],
+      "go_package_plan": "transactions",
+      "go_interface": "crypto.VerifyGrouped",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.group_psbt.GroupPSBTInspection",
+      "python_source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "python_source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222",
+      "typescript": "@mercatura/sdk.GroupPSBTInspection",
+      "typescript_sources": {
+        "sdk/typescript/src/transactions-group-psbt.ts": "74f910e9bbc87e5f6d575f601fda802bedfe31c744c43c81ebebeeff71b7dd80"
+      },
+      "requirements": [
+        "CHAIN-001",
+        "CHAIN-002",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
+      ],
+      "go_package_plan": "transactions",
+      "go_interface": "psbt.GroupInspection",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.group_psbt.GroupPSBT",
+      "python_source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "python_source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222",
+      "typescript": "@mercatura/sdk.GroupPSBT",
+      "typescript_sources": {
+        "sdk/typescript/src/transactions-group-psbt.ts": "74f910e9bbc87e5f6d575f601fda802bedfe31c744c43c81ebebeeff71b7dd80"
+      },
+      "requirements": [
+        "CHAIN-001",
+        "CHAIN-002",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
+      ],
+      "go_package_plan": "transactions",
+      "go_interface": "psbt.Container / ValidateGrouped / PreparedGrouped / InspectGrouped / FinalizeGrouped",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.group_psbt.prepare_group_psbt",
+      "python_source": "sdk/python/src/mercatura/transactions/group_psbt.py",
+      "python_source_sha256": "be0d44d6395c895e2300e60e96bafa55cd92bcdeab1f9e2e8c2bf120322ab222",
+      "typescript": "@mercatura/sdk.prepareGroupPSBT",
+      "typescript_sources": {
+        "sdk/typescript/src/transactions-group-psbt.ts": "74f910e9bbc87e5f6d575f601fda802bedfe31c744c43c81ebebeeff71b7dd80"
+      },
+      "requirements": [
+        "CHAIN-001",
+        "CHAIN-002",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
+      ],
+      "go_package_plan": "transactions",
+      "go_interface": "psbt.PrepareGrouped",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.mercaweave.GroupMember",
+      "python_source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "python_source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727",
+      "typescript": "@mercatura/sdk.GroupMember",
+      "typescript_sources": {
+        "sdk/typescript/src/transactions-mercaweave.ts": "456c44808639f197e65f74e3184bbadc19dc0455c7d799a2cdae1bc2cd884fea"
+      },
+      "requirements": [
+        "CHAIN-001",
+        "CHAIN-002",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
+      ],
+      "go_package_plan": "transactions",
+      "go_interface": "mercaweave.Member / NewMember",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.mercaweave.AuthorizationGroup",
+      "python_source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "python_source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727",
+      "typescript": "@mercatura/sdk.AuthorizationGroup",
+      "typescript_sources": {
+        "sdk/typescript/src/transactions-mercaweave.ts": "456c44808639f197e65f74e3184bbadc19dc0455c7d799a2cdae1bc2cd884fea"
+      },
+      "requirements": [
+        "CHAIN-001",
+        "CHAIN-002",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
+      ],
+      "go_package_plan": "transactions",
+      "go_interface": "mercaweave.AuthorizationGroup / NewAuthorizationGroup",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.mercaweave.UnsignedGroupTransaction",
+      "python_source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "python_source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727",
+      "typescript": "@mercatura/sdk.UnsignedGroupTransaction",
+      "typescript_sources": {
+        "sdk/typescript/src/transactions-mercaweave.ts": "456c44808639f197e65f74e3184bbadc19dc0455c7d799a2cdae1bc2cd884fea"
+      },
+      "requirements": [
+        "CHAIN-001",
+        "CHAIN-002",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
+      ],
+      "go_package_plan": "transactions",
+      "go_interface": "mercaweave.Prepared / wallet.GroupPrepared (Standard PQ alternative)",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.mercaweave.group_manifest",
+      "python_source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "python_source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727",
+      "typescript": "@mercatura/sdk.groupManifest",
+      "typescript_sources": {
+        "sdk/typescript/src/transactions-mercaweave.ts": "456c44808639f197e65f74e3184bbadc19dc0455c7d799a2cdae1bc2cd884fea"
+      },
+      "requirements": [
+        "CHAIN-001",
+        "CHAIN-002",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
+      ],
+      "go_package_plan": "transactions",
+      "go_interface": "mercaweave.Manifest",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.transactions.mercaweave.construct_grouped",
+      "python_source": "sdk/python/src/mercatura/transactions/mercaweave.py",
+      "python_source_sha256": "8f2680b19e15477b9fff5615db79f7fb7313d04c2cc6655d9302782f4e2c8727",
+      "typescript": "@mercatura/sdk.constructGrouped",
+      "typescript_sources": {
+        "sdk/typescript/src/transactions-mercaweave.ts": "456c44808639f197e65f74e3184bbadc19dc0455c7d799a2cdae1bc2cd884fea"
+      },
+      "requirements": [
+        "CHAIN-001",
+        "CHAIN-002",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_BLOCKCHAIN_SPECIFICATION.md",
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md"
+      ],
+      "go_package_plan": "transactions",
+      "go_interface": "mercaweave.Construct",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_addresses.GroupAddress",
+      "python_source": "sdk/python/src/mercatura/wallet/group_addresses.py",
+      "python_source_sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c",
+      "typescript": "@mercatura/sdk.GroupAddress",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-addresses.ts": "926ce4874dc80c4ec50f21f39e9fe2c623969a8204a5d299aaf9da9bbb6ac99d"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupAddress",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_addresses.GroupAddressManager",
+      "python_source": "sdk/python/src/mercatura/wallet/group_addresses.py",
+      "python_source_sha256": "a646074ef02bed8b88bd4e187b54652086cf76643f05d94a9e1133cf5b0d996c",
+      "typescript": "@mercatura/sdk.GroupAddressManager",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-addresses.ts": "926ce4874dc80c4ec50f21f39e9fe2c623969a8204a5d299aaf9da9bbb6ac99d"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupAddressManager / NewGroupAddressManager",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_balances.GroupBalancePolicy",
+      "python_source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "python_source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b",
+      "typescript": "@mercatura/sdk.GroupBalancePolicy",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-balances.ts": "508d2f09d68b886edec5602e4db3a7132d1a36994c4477543eae6ca2c303d7a5"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupBalancePolicy",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_balances.GroupBalanceSnapshot",
+      "python_source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "python_source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b",
+      "typescript": "@mercatura/sdk.GroupBalanceSnapshot",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-balances.ts": "508d2f09d68b886edec5602e4db3a7132d1a36994c4477543eae6ca2c303d7a5"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupBalanceSnapshot",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_balances.GroupMonitor",
+      "python_source": "sdk/python/src/mercatura/wallet/group_balances.py",
+      "python_source_sha256": "956b47dcb03177a58d684be6771c91aefd0f53b34258106f3cb6bb2b945be03b",
+      "typescript": "@mercatura/sdk.GroupMonitor",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-balances.ts": "508d2f09d68b886edec5602e4db3a7132d1a36994c4477543eae6ca2c303d7a5"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupMonitor / NewGroupMonitor (retains public storage/provider only)",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_consolidation.GroupConsolidationPolicy",
+      "python_source": "sdk/python/src/mercatura/wallet/group_consolidation.py",
+      "python_source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2",
+      "typescript": "@mercatura/sdk.GroupConsolidationPolicy",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-consolidation.ts": "28a05934a64c954125e13e0fcde4c918252adfbd48a7dcfe24df8718c004ef66"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupConsolidationPolicy",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_consolidation.GroupConsolidationPreview",
+      "python_source": "sdk/python/src/mercatura/wallet/group_consolidation.py",
+      "python_source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2",
+      "typescript": "@mercatura/sdk.GroupConsolidationPreview",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-consolidation.ts": "28a05934a64c954125e13e0fcde4c918252adfbd48a7dcfe24df8718c004ef66"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupConsolidationPreview",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_consolidation.GroupConsolidationPlanner",
+      "python_source": "sdk/python/src/mercatura/wallet/group_consolidation.py",
+      "python_source_sha256": "5cf6e991ef3cb978b63815eebc41ea563b1fcfa3bbe536169e49ff0058cdedc2",
+      "typescript": "@mercatura/sdk.GroupConsolidationPlanner",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-consolidation.ts": "28a05934a64c954125e13e0fcde4c918252adfbd48a7dcfe24df8718c004ef66"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupConsolidationPlanner / NewGroupConsolidationPlanner",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_fees.GroupFundingPreview",
+      "python_source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "python_source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
+      "typescript": "@mercatura/sdk.GroupFundingPreview",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-fees.ts": "1bb8f5fde4b2f82cf17a81b86d7df2e099ea41021a1647902e45a80da4fec4c7"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupFundingPreview",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_fees.FeeStrategyQuote",
+      "python_source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "python_source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
+      "typescript": "@mercatura/sdk.FeeStrategyQuote",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-fees.ts": "1bb8f5fde4b2f82cf17a81b86d7df2e099ea41021a1647902e45a80da4fec4c7"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.FeeStrategyQuote",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_fees.GroupCostComparison",
+      "python_source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "python_source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
+      "typescript": "@mercatura/sdk.GroupCostComparison",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-fees.ts": "1bb8f5fde4b2f82cf17a81b86d7df2e099ea41021a1647902e45a80da4fec4c7"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupCostComparison",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_fees.compare_group_costs",
+      "python_source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "python_source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
+      "typescript": "@mercatura/sdk.compareGroupCosts",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-fees.ts": "1bb8f5fde4b2f82cf17a81b86d7df2e099ea41021a1647902e45a80da4fec4c7"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.CompareGroupCosts",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_fees.fund_grouped",
+      "python_source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "python_source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
+      "typescript": "@mercatura/sdk.fundGrouped",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-fees.ts": "1bb8f5fde4b2f82cf17a81b86d7df2e099ea41021a1647902e45a80da4fec4c7"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.FundGrouped",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_fees.verify_grouped_fees",
+      "python_source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "python_source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
+      "typescript": "@mercatura/sdk.verifyGroupedFees",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-fees.ts": "1bb8f5fde4b2f82cf17a81b86d7df2e099ea41021a1647902e45a80da4fec4c7"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.VerifyGroupedFees",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_fees.GroupFeePlanner",
+      "python_source": "sdk/python/src/mercatura/wallet/group_fees.py",
+      "python_source_sha256": "f327fd31ec478a084c3cfe76dd37df5b1bbf2deccb28de3745cc8f14785a0751",
+      "typescript": "@mercatura/sdk.GroupFeePlanner",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-fees.ts": "1bb8f5fde4b2f82cf17a81b86d7df2e099ea41021a1647902e45a80da4fec4c7"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupFeePlanner / NewGroupFeePlanner",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_psbt.GroupWalletPSBT",
+      "python_source": "sdk/python/src/mercatura/wallet/group_psbt.py",
+      "python_source_sha256": "b8d09bbacbc3916f61084f6cf753c474917035c1ec55b6d768fd7d915c678abc",
+      "typescript": "@mercatura/sdk.GroupWalletPSBT",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-psbt.ts": "6b2a1f849151ef4bb0e9d46089bc6e9b574cbe337bc52aceba9fd93c9710b182"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupPSBTController / NewGroupPSBTController; shared sealed durable PSBT lifecycle",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_records.GroupEntry",
+      "python_source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "python_source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436",
+      "typescript": "@mercatura/sdk.GroupEntry",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-records.ts": "1221c8e6c2e178919a4b42de1feaba19bdce138ae20cf080a678422489086f5c"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "mercaweave.Entry / NewEntry",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_records.GroupRecords",
+      "python_source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "python_source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436",
+      "typescript": "@mercatura/sdk.GroupRecords",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-records.ts": "1221c8e6c2e178919a4b42de1feaba19bdce138ae20cf080a678422489086f5c"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "mercaweave.Records / NewRecords / ParseRecords",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_records.MonitoringCertificate",
+      "python_source": "sdk/python/src/mercatura/wallet/group_records.py",
+      "python_source_sha256": "5b857423d1508db645376ee1c9d2bc12d7b038933a96e77fc0f98aa9673ad436",
+      "typescript": "@mercatura/sdk.MonitoringCertificate",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-records.ts": "1221c8e6c2e178919a4b42de1feaba19bdce138ae20cf080a678422489086f5c"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "mercaweave.MonitoringCertificate / NewMonitoringCertificate / ParseMonitoringCertificate",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_recovery.GroupRecoveryPolicy",
+      "python_source": "sdk/python/src/mercatura/wallet/group_recovery.py",
+      "python_source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534",
+      "typescript": "@mercatura/sdk.GroupRecoveryPolicy",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-recovery.ts": "047dd22b88a76fdd24367397e8aac37794e28de9aeb7de5eddb0e679c260e078"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupRecoveryPolicy",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_recovery.group_issuance_digest",
+      "python_source": "sdk/python/src/mercatura/wallet/group_recovery.py",
+      "python_source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534",
+      "typescript": "@mercatura/sdk.groupIssuanceDigest",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-recovery.ts": "047dd22b88a76fdd24367397e8aac37794e28de9aeb7de5eddb0e679c260e078"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupIssuanceDigest / GroupIssuanceDigestForFormat",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_recovery.GroupWalletRecovery",
+      "python_source": "sdk/python/src/mercatura/wallet/group_recovery.py",
+      "python_source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534",
+      "typescript": "@mercatura/sdk.GroupWalletRecovery",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-recovery.ts": "047dd22b88a76fdd24367397e8aac37794e28de9aeb7de5eddb0e679c260e078"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupRecovery / NewGroupRecovery; shares standard/history/financial gates",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_schema.migrate_addresses",
+      "python_source": "sdk/python/src/mercatura/wallet/group_schema.py",
+      "python_source_sha256": "f291e516279392b13ce49aa2252ad3a6d9e75ad63c75e50e565b577d95dee8d0",
+      "typescript": "WalletDatabase transactional wallet16 migration and existing schema constraints",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-database.ts": "c89dce61c215bb521c7482b0b7d1bac5dfd95a06dfe5794fac4200c190507b9a",
+        "sdk/typescript/src/storage-migration.ts": "7db4cc960f1e806769173bb63dfccd7cf212115ec04b43135a3546e88adf0d51",
+        "sdk/typescript/src/storage-schemas.ts": "621e1b4c0dc4847274df8083bb685f2c82ceba146edb8df495427ee865f7a116"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.CreateDatabase / OpenDatabase; existing frozen in-process historical migrations and permanent group member ownership",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_selection.GroupSelectionPolicy",
+      "python_source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "python_source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa",
+      "typescript": "@mercatura/sdk.GroupSelectionPolicy",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-selection.ts": "1544811655984d2e94394e263c1a9c4b27af3e797feb33f24003e8637f3c2d1e"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupSelectionPolicy",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_selection.GroupInput",
+      "python_source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "python_source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa",
+      "typescript": "@mercatura/sdk.GroupInput",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-selection.ts": "1544811655984d2e94394e263c1a9c4b27af3e797feb33f24003e8637f3c2d1e"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupInput",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_selection.selection_metrics",
+      "python_source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "python_source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa",
+      "typescript": "@mercatura/sdk.selectionMetrics",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-selection.ts": "1544811655984d2e94394e263c1a9c4b27af3e797feb33f24003e8637f3c2d1e"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupSelectionPlan.Metrics",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_selection.GroupSelectionPlan",
+      "python_source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "python_source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa",
+      "typescript": "@mercatura/sdk.GroupSelectionPlan",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-selection.ts": "1544811655984d2e94394e263c1a9c4b27af3e797feb33f24003e8637f3c2d1e"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupSelectionPlan",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_selection.GroupCoinSelector",
+      "python_source": "sdk/python/src/mercatura/wallet/group_selection.py",
+      "python_source_sha256": "592dc088f1e49d406bcde8a5380e9c7396275f9389e5e0ba6f80e03b53e672aa",
+      "typescript": "@mercatura/sdk.GroupCoinSelector",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-selection.ts": "1544811655984d2e94394e263c1a9c4b27af3e797feb33f24003e8637f3c2d1e"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupCoinSelector / NewGroupCoinSelector",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_signing.owned_group_key",
+      "python_source": "sdk/python/src/mercatura/wallet/group_signing.py",
+      "python_source_sha256": "8b0f0ee4daaf89bcb03fd3aa9d7db5249f25da72e35bfe2cbc5b4a2eca137d51",
+      "typescript": "wallet-group-signing.ownedGroupKey (package-private qualified controller helper)",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-signing.ts": "0f2b53622a40b019b9b5822b2ddc6d0c1b2db142c7cb62aa667472af73990345"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupSigner / GroupPSBTController; private scoped native key/nonce/vault ownership validation",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_signing.GroupWalletSigner",
+      "python_source": "sdk/python/src/mercatura/wallet/group_signing.py",
+      "python_source_sha256": "8b0f0ee4daaf89bcb03fd3aa9d7db5249f25da72e35bfe2cbc5b4a2eca137d51",
+      "typescript": "@mercatura/sdk.GroupWalletSigner",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-signing.ts": "0f2b53622a40b019b9b5822b2ddc6d0c1b2db142c7cb62aa667472af73990345"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupSigner / NewGroupSigner; shared SigningStore/StateStore/Submitter lifecycle",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_storage.StoredGroup",
+      "python_source": "sdk/python/src/mercatura/wallet/group_storage.py",
+      "python_source_sha256": "25e0aefa5464a4455ce8a7796e3fd42f15db7570fbd3aa7661f6033a2e3c5074",
+      "typescript": "@mercatura/sdk.StoredGroup",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-store.ts": "453686e74c57946e5a1f03148486c596fc29786823bdfe3a7a04b46024492bd1"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.StoredGroup",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_storage.GroupStore",
+      "python_source": "sdk/python/src/mercatura/wallet/group_storage.py",
+      "python_source_sha256": "25e0aefa5464a4455ce8a7796e3fd42f15db7570fbd3aa7661f6033a2e3c5074",
+      "typescript": "wallet-group-store.GroupStore (package-private; GroupManager public controller)",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-group-store.ts": "453686e74c57946e5a1f03148486c596fc29786823bdfe3a7a04b46024492bd1"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupManager / GroupAddressManager / GroupRecovery; private atomic storage operations, no public bypass",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.groups.GroupPolicy",
+      "python_source": "sdk/python/src/mercatura/wallet/groups.py",
+      "python_source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a",
+      "typescript": "@mercatura/sdk.GroupPolicy",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-groups.ts": "21134270a207beef841750ea00cbe816f9afead66e94859217a65cb4e733a528"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupPolicy",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.groups.WalletGroup",
+      "python_source": "sdk/python/src/mercatura/wallet/groups.py",
+      "python_source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a",
+      "typescript": "@mercatura/sdk.WalletGroup",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-groups.ts": "21134270a207beef841750ea00cbe816f9afead66e94859217a65cb4e733a528"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.WalletGroup",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.groups.GroupManager",
+      "python_source": "sdk/python/src/mercatura/wallet/groups.py",
+      "python_source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a",
+      "typescript": "@mercatura/sdk.GroupManager",
+      "typescript_sources": {
+        "sdk/typescript/src/wallet-groups.ts": "21134270a207beef841750ea00cbe816f9afead66e94859217a65cb4e733a528"
+      },
+      "requirements": [
+        "WALLET-001",
+        "WALLET-002",
+        "PQ-001",
+        "PQ-002",
+        "MW-001",
+        "MW-002"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_MERCAWEAVE_SPECIFICATION.md",
+        "specifications/SDK_STANDARD_PQ_SPECIFICATION.md",
+        "specifications/SDK_WALLET_RECOVERY_SPECIFICATION.md"
+      ],
+      "go_package_plan": "wallet",
+      "go_interface": "wallet.GroupManager / NewGroupManager",
+      "observable_behavior": "Independent opaque MercaWeave/mixed custody,permanent distribution/retirement,bounded selection/fees/monitoring,one-time signing/offline PSBT,original submission,authenticated backup and separately attested recovery. See exact class/method mapping and qualification.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "tests": [
+        "SDK10_10_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Qualified Linux development baseline only",
+        "No simultaneous live cross-language SQLite access",
+        "Bounded portable export4096records; full backups preserve larger ownership",
+        "No universal savings/finality guarantee",
+        "Explicit Python-v1/TypeScript-v1 recovery attestation digest grammar; accepted reference default digests differ"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "python": "mercatura.transactions.group_psbt.GroupPSBT",
+      "typescript": "@mercatura/sdk.GroupPSBT",
+      "source": "sdk/typescript/src/transactions-group-psbt.ts",
+      "source_sha256": "74f910e9bbc87e5f6d575f601fda802bedfe31c744c43c81ebebeeff71b7dd80",
+      "methods": [
+        {
+          "python_method": "prepared",
+          "typescript_methods": [
+            "prepared"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "psbt.Container.PreparedGrouped",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "inspect",
+          "typescript_methods": [
+            "inspect"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "psbt.Container.InspectGrouped",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "finalize",
+          "typescript_methods": [
+            "finalize"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "psbt.Container.FinalizeGrouped",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "psbt.Container / ValidateGrouped / PreparedGrouped / InspectGrouped / FinalizeGrouped",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_addresses.GroupAddress",
+      "typescript": "@mercatura/sdk.GroupAddress",
+      "source": "sdk/typescript/src/wallet-group-addresses.ts",
+      "source_sha256": "926ce4874dc80c4ec50f21f39e9fe2c623969a8204a5d299aaf9da9bbb6ac99d",
+      "methods": [
+        {
+          "python_method": "address",
+          "typescript_methods": [
+            "address"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupAddress.Address",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "script",
+          "typescript_methods": [
+            "script"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupAddress.Script",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "wallet.GroupAddress",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_addresses.GroupAddressManager",
+      "typescript": "@mercatura/sdk.GroupAddressManager",
+      "source": "sdk/typescript/src/wallet-group-addresses.ts",
+      "source_sha256": "926ce4874dc80c4ec50f21f39e9fe2c623969a8204a5d299aaf9da9bbb6ac99d",
+      "methods": [
+        {
+          "python_method": "allocate",
+          "typescript_methods": [
+            "allocate"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupAddressManager.Allocate",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "page",
+          "typescript_methods": [
+            "page"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupAddressManager.Page",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "receive_core",
+          "typescript_methods": [
+            "receiveCore"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupAddressManager.ReceiveCore",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "wallet.GroupAddressManager / NewGroupAddressManager",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_balances.GroupMonitor",
+      "typescript": "@mercatura/sdk.GroupMonitor",
+      "source": "sdk/typescript/src/wallet-group-balances.ts",
+      "source_sha256": "508d2f09d68b886edec5602e4db3a7132d1a36994c4477543eae6ca2c303d7a5",
+      "methods": [
+        {
+          "python_method": "step",
+          "typescript_methods": [
+            "step"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupMonitor.Step",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "wallet_balances",
+          "typescript_methods": [
+            "walletBalances"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupMonitor.WalletBalances",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "balances",
+          "typescript_methods": [
+            "balances"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupMonitor.Balances",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "wallet.GroupMonitor / NewGroupMonitor (retains public storage/provider only)",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_consolidation.GroupConsolidationPlanner",
+      "typescript": "@mercatura/sdk.GroupConsolidationPlanner",
+      "source": "sdk/typescript/src/wallet-group-consolidation.ts",
+      "source_sha256": "28a05934a64c954125e13e0fcde4c918252adfbd48a7dcfe24df8718c004ef66",
+      "methods": [
+        {
+          "python_method": "preview",
+          "typescript_methods": [
+            "preview"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupConsolidationPlanner.Preview",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "wallet.GroupConsolidationPlanner / NewGroupConsolidationPlanner",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_fees.GroupCostComparison",
+      "typescript": "@mercatura/sdk.GroupCostComparison",
+      "source": "sdk/typescript/src/wallet-group-fees.ts",
+      "source_sha256": "1bb8f5fde4b2f82cf17a81b86d7df2e099ea41021a1647902e45a80da4fec4c7",
+      "methods": [
+        {
+          "python_method": "saved_bytes",
+          "typescript_methods": [
+            "savedBytes"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupCostComparison.SavedBytes",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "saved_fee_units",
+          "typescript_methods": [
+            "savedFeeUnits"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupCostComparison.SavedFeeUnits",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "byte_savings_percent",
+          "typescript_methods": [
+            "byteSavingsPercent"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupCostComparison.ByteSavingsPercent",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "fee_savings_percent",
+          "typescript_methods": [
+            "feeSavingsPercent"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupCostComparison.FeeSavingsPercent",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "wallet.GroupCostComparison",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_fees.GroupFeePlanner",
+      "typescript": "@mercatura/sdk.GroupFeePlanner",
+      "source": "sdk/typescript/src/wallet-group-fees.ts",
+      "source_sha256": "1bb8f5fde4b2f82cf17a81b86d7df2e099ea41021a1647902e45a80da4fec4c7",
+      "methods": [
+        {
+          "python_method": "issue_change",
+          "typescript_methods": [
+            "issueChange"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupFeePlanner.IssueChange",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "preview",
+          "typescript_methods": [
+            "preview"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupFeePlanner.Preview",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "wallet.GroupFeePlanner / NewGroupFeePlanner",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_records.GroupEntry",
+      "typescript": "@mercatura/sdk.GroupEntry",
+      "source": "sdk/typescript/src/wallet-group-records.ts",
+      "source_sha256": "1221c8e6c2e178919a4b42de1feaba19bdce138ae20cf080a678422489086f5c",
+      "methods": [
+        {
+          "python_method": "encode",
+          "typescript_methods": [
+            "encode"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "mercaweave.Entry.Encode",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "mercaweave.Entry / NewEntry",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_records.GroupRecords",
+      "typescript": "@mercatura/sdk.GroupRecords",
+      "source": "sdk/typescript/src/wallet-group-records.ts",
+      "source_sha256": "1221c8e6c2e178919a4b42de1feaba19bdce138ae20cf080a678422489086f5c",
+      "methods": [
+        {
+          "python_method": "metadata",
+          "typescript_methods": [
+            "metadata"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "mercaweave.Records.Metadata",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "serialized",
+          "typescript_methods": [
+            "serialized"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "mercaweave.Records.Serialized",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "encode",
+          "typescript_methods": [
+            "encode"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "mercaweave.Records.Encode",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "parse",
+          "typescript_methods": [
+            "parse"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "mercaweave.ParseRecords",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "verify_public",
+          "typescript_methods": [
+            "verifyPublic"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "mercaweave.Records.VerifyPublic",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "verify_private",
+          "typescript_methods": [
+            "verifyPrivate"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "mercaweave.Records.VerifyPrivate",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "mercaweave.Records / NewRecords / ParseRecords",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_records.MonitoringCertificate",
+      "typescript": "@mercatura/sdk.MonitoringCertificate",
+      "source": "sdk/typescript/src/wallet-group-records.ts",
+      "source_sha256": "1221c8e6c2e178919a4b42de1feaba19bdce138ae20cf080a678422489086f5c",
+      "methods": [
+        {
+          "python_method": "encode",
+          "typescript_methods": [
+            "encode"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "mercaweave.MonitoringCertificate.Encode",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "parse",
+          "typescript_methods": [
+            "parse"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "mercaweave.ParseMonitoringCertificate",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "verify",
+          "typescript_methods": [
+            "verify"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "mercaweave.MonitoringCertificate.Verify",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "mercaweave.MonitoringCertificate / NewMonitoringCertificate / ParseMonitoringCertificate",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_recovery.GroupWalletRecovery",
+      "typescript": "@mercatura/sdk.GroupWalletRecovery",
+      "source": "sdk/typescript/src/wallet-group-recovery.ts",
+      "source_sha256": "047dd22b88a76fdd24367397e8aac37794e28de9aeb7de5eddb0e679c260e078",
+      "methods": [
+        {
+          "python_method": "issuance_digest",
+          "typescript_methods": [
+            "issuanceDigest"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupRecovery.IssuanceDigest",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "restore_distribution",
+          "typescript_methods": [
+            "restoreDistribution"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupRecovery.RestoreDistribution",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "restore_retirement",
+          "typescript_methods": [
+            "restoreRetirement"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupRecovery.RestoreRetirement",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "attest_group",
+          "typescript_methods": [
+            "attestGroup"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupRecovery.AttestGroup",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "attest_namespaces",
+          "typescript_methods": [
+            "attestNamespaces"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupRecovery.AttestNamespaces",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "step",
+          "typescript_methods": [
+            "step"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupRecovery.Step",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "authorize_offline_custody",
+          "typescript_methods": [
+            "authorizeOfflineCustody"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupRecovery.AuthorizeOfflineCustody",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "wallet.GroupRecovery / NewGroupRecovery; shares standard/history/financial gates",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_selection.GroupSelectionPlan",
+      "typescript": "@mercatura/sdk.GroupSelectionPlan",
+      "source": "sdk/typescript/src/wallet-group-selection.ts",
+      "source_sha256": "1544811655984d2e94394e263c1a9c4b27af3e797feb33f24003e8637f3c2d1e",
+      "methods": [
+        {
+          "python_method": "metrics",
+          "typescript_methods": [
+            "metrics"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupSelectionPlan.Metrics",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "approval",
+          "typescript_methods": [
+            "approval"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupSelectionPlan.Approval",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "wallet.GroupSelectionPlan",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.group_selection.GroupCoinSelector",
+      "typescript": "@mercatura/sdk.GroupCoinSelector",
+      "source": "sdk/typescript/src/wallet-group-selection.ts",
+      "source_sha256": "1544811655984d2e94394e263c1a9c4b27af3e797feb33f24003e8637f3c2d1e",
+      "methods": [
+        {
+          "python_method": "plan",
+          "typescript_methods": [
+            "plan"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupCoinSelector.Plan",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "reserve",
+          "typescript_methods": [
+            "reserve"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupCoinSelector.Reserve",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "wallet.GroupCoinSelector / NewGroupCoinSelector",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.groups.WalletGroup",
+      "typescript": "@mercatura/sdk.WalletGroup",
+      "source": "sdk/typescript/src/wallet-groups.ts",
+      "source_sha256": "21134270a207beef841750ea00cbe816f9afead66e94859217a65cb4e733a528",
+      "methods": [
+        {
+          "python_method": "record_id",
+          "typescript_methods": [
+            "recordId"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.WalletGroup.RecordID",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "wallet.WalletGroup",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.wallet.groups.GroupManager",
+      "typescript": "@mercatura/sdk.GroupManager",
+      "source": "sdk/typescript/src/wallet-groups.ts",
+      "source_sha256": "21134270a207beef841750ea00cbe816f9afead66e94859217a65cb4e733a528",
+      "methods": [
+        {
+          "python_method": "capabilities",
+          "typescript_methods": [
+            "capabilities"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupManager.Capabilities",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "create",
+          "typescript_methods": [
+            "create"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupManager.Create",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "inspect",
+          "typescript_methods": [
+            "inspect"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupManager.Inspect",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "page",
+          "typescript_methods": [
+            "page"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupManager.Page",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "label",
+          "typescript_methods": [
+            "label"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupManager.Label",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "retire",
+          "typescript_methods": [
+            "retire"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": "wallet.GroupManager.Retire",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "receive_core",
+          "typescript_methods": [
+            "receiveCore"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupManager.ReceiveCore",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "trust_monitoring_signer",
+          "typescript_methods": [
+            "trustMonitoringSigner"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupManager.TrustMonitoringSigner",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "public_records",
+          "typescript_methods": [
+            "publicRecords"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupManager.PublicRecords",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "monitoring_certificate",
+          "typescript_methods": [
+            "monitoringCertificate"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupManager.MonitoringCertificate",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "import_records",
+          "typescript_methods": [
+            "importRecords"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupManager.ImportRecords",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        },
+        {
+          "python_method": "restore_groups",
+          "typescript_methods": [
+            "restoreGroups"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "wallet.GroupManager.RestoreGroups",
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json"
+          ]
+        }
+      ],
+      "go_interface": "wallet.GroupManager / NewGroupManager",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.10",
+      "evidence": [
+        "SDK10_10_QUALIFICATION.json"
+      ]
+    }
+  ],
+  "mapped_declarations": 47,
+  "qualified_methods": 52,
+  "public_surface": "Idiomatic composed controllers. No arbitrary financial mutation, independent cryptographic engine, database backend or generic private callback introduced.",
+  "additional_compatibility": "SDK10-GROUP-INTEROP-001 explicit named reference recovery attestation grammars; exact original source evidence retained",
+  "exchange_group_optimizer": "Remains SDK10.11; intentionally excluded from wallet phase projection"
+}

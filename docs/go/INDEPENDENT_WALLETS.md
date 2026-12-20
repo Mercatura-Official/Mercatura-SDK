@@ -285,9 +285,10 @@ authorization within appropriate groups and may reduce transaction size, fees an
 congestion for qualified structures. Shared custody requires explicit group
 distribution, retirement, permanent ownership and recovery responsibilities.
 Configurable integration policies do not independently authorize spending. There
-is no universal saving or finality guarantee. Independent Go group/mixed wallet
-orchestration is the separate SDK10.10 gate; Standard PQ readiness grants no group
-authority. The accepted Python concurrent portable-group-export restriction
+is no universal saving or finality guarantee. See the [MercaWeave guide](MERCAWEAVE.md)
+for independent group/mixed wallets, bounded selection and monitoring, exact fees,
+offline/watch-only PSBT, permanent issuance and recovery. Standard PQ readiness
+grants no group authority. The accepted Python concurrent portable-group-export restriction
 requires serialized Python completion; full authenticated backups preserve ownership.
 
 The [executable example](../../sdk/go/examples/independent-wallet/main.go) creates

@@ -362,7 +362,19 @@ func (s *CoinSelector) Reserve(ctx context.Context, operation string, plan Selec
 	if e != nil || size != plan.size || fee != plan.fee || fee.Units() > plan.maximumFee.Units() || plan.total.Units() < required.Units() {
 		return result, walletError(sdk.INVALID_TRANSACTION_BALANCE)
 	}
-	e = wallet.withCustody(ctx, func(ctx context.Context, use custodyUse) error {
+	return s.reservePlan(ctx, operation, plan, wallet, intent, plan.Approval(), nil)
+}
+
+// reservePlan is shared only by independently validated typed selectors. The
+// caller has already checked exact scheme-specific fees, metadata and limits.
+func (s *CoinSelector) reservePlan(ctx context.Context, operation string, plan SelectionPlan, wallet *Encrypted, intent, approval map[string]any, preflight func(context.Context, custodyUse) error) (InputReservation, error) {
+	var result InputReservation
+	e := wallet.withCustody(ctx, func(ctx context.Context, use custodyUse) error {
+		if preflight != nil {
+			if e := preflight(ctx, use); e != nil {
+				return e
+			}
+		}
 		status, e := s.synchronizer.status(ctx)
 		if e != nil {
 			return e
@@ -412,7 +424,7 @@ func (s *CoinSelector) Reserve(ctx context.Context, operation string, plan Selec
 		if e = use.current(ctx); e != nil {
 			return e
 		}
-		op, e := s.store.RecordOperation(ctx, operation, "PAYMENT", map[string]any{"intent": intent, "selection": plan.Approval()})
+		op, e := s.store.RecordOperation(ctx, operation, "PAYMENT", map[string]any{"intent": intent, "selection": approval})
 		if e != nil {
 			return e
 		}

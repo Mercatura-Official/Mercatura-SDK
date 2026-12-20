@@ -40,6 +40,7 @@ type Recovery struct {
 	monitor       *Synchronizer
 	store         *StateStore
 	gate, pending chan struct{}
+	groupScope    func(*sqlite.Tx, map[string]any) error
 }
 
 func NewRecovery(database *Database, options RecoveryOptions) (*Recovery, error) {
@@ -64,7 +65,7 @@ func NewRecovery(database *Database, options RecoveryOptions) (*Recovery, error)
 			return nil, e
 		}
 	}
-	return &Recovery{database, options.Wallet, options.Provider, options.Journal, monitor, store, make(chan struct{}, 1), make(chan struct{}, 257)}, nil
+	return &Recovery{database, options.Wallet, options.Provider, options.Journal, monitor, store, make(chan struct{}, 1), make(chan struct{}, 257), nil}, nil
 }
 
 // IssuanceRange contains trusted complete per-account highwaters, including the
@@ -212,7 +213,7 @@ func (r *Recovery) AuthorizeOfflineCustody(ctx context.Context, evidenceSHA256 s
 		if e != nil {
 			return e
 		}
-		if e = standardRecoveryScope(tx, state); e != nil {
+		if e = r.recoveryScope(tx, state); e != nil {
 			return e
 		}
 		work, e := internalCheckpoint(tx, recoveryVerify)
@@ -251,6 +252,13 @@ func standardRecoveryScope(tx *sqlite.Tx, state map[string]any) error {
 		return walletError(sdk.CAPABILITY_UNAVAILABLE)
 	}
 	return nil
+}
+
+func (r *Recovery) recoveryScope(tx *sqlite.Tx, state map[string]any) error {
+	if r.groupScope != nil {
+		return r.groupScope(tx, state)
+	}
+	return standardRecoveryScope(tx, state)
 }
 func sameCheckpoint(tx *sqlite.Tx, name string, expected map[string]any) error {
 	current, e := internalCheckpoint(tx, name)

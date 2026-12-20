@@ -129,6 +129,22 @@
       ],
       "negative_fixture": "Separate copied current module with only the reviewed completed-outcome branch removed; actual first native signature verified/retained, durable generation fence prevents second input; current-source regression passes.",
       "affected_acceptance": "Corrected before SDK10.9 acceptance; accepted Python/TypeScript/Core/native artifacts unchanged."
+    },
+    {
+      "id": "SDK10-GROUP-INTEROP-001",
+      "severity": "MEDIUM",
+      "state": "MITIGATED_GO_QUALIFIED_REFERENCE_RESTRICTION",
+      "finding": "Accepted Python group recovery issuance digests encode retired as integer0/1; accepted TypeScript encodes a JSON boolean. Actual authenticated Go group archive preserved193 ownership identities and all originals; Python verified its digest while the TypeScript default-digest assertion correctly failed. Core commitments, portable MCAPQGRP files, certificates, signatures and transaction bytes are unaffected.",
+      "correction": "Preserve Python/Go default grammar. Add explicit GroupAttestationPythonV1/GroupAttestationTypeScriptV1 digest generation and attestation verification against the same current bounded group snapshot; retain exact source format/digest/evidence atomically while preserving canonical internal completeness checks. No automatic grammar guessing, reference-source change or requirement relaxation.",
+      "evidence": [
+        ".qualification/sdk10/mercaweave/backup-interop-attempt1/PYTHON_RESULT.json",
+        ".qualification/sdk10/mercaweave/backup-interop-attempt1/TYPESCRIPT.stderr.log",
+        ".qualification/sdk10/mercaweave/group-attestation-race-attempt1.jsonl",
+        ".qualification/sdk10/mercaweave/backup-interop-attempt1/GO_ATTESTATION_FORMATS.json",
+        ".qualification/sdk10/mercaweave/backup-interop-attempt1/TYPESCRIPT_RESULT-attempt2.json",
+        ".qualification/sdk10/mercaweave/group-reverse-archives-race-attempt1.jsonl"
+      ],
+      "limits": "Accepted Python/TypeScript default local recovery attestation digests differ. Go explicitly supports both exact named grammars and preserves all original source evidence and completeness gates. Core commitments/portable formats/signatures are unaffected; reference sources unchanged. Default cross-language digest equality is not claimed."
     }
   ],
   "inherited_matters": [

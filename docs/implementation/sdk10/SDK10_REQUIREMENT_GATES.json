@@ -837,13 +837,13 @@
       "id": "SDK10.9",
       "title": "Independent Standard PQ wallets",
       "weight": 9,
-      "status": "QUALIFIED_PENDING_SYNC",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "7ada301eb8d05403d49e6afe6c6517f2e0611a21",
       "requirements": [
         {
           "id": "SDK10.9.1",
           "requirement": "Create/derive/import/encrypted/watch-only/offline/locked custody and password changes",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_9_QUALIFICATION.json",
             "SDK10_9_INTERFACE_MAP.json",
@@ -853,7 +853,7 @@
         {
           "id": "SDK10.9.2",
           "requirement": "Permanent issuance, UTXO sync/reorg/balance/reservations/coin selection/fees",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_9_QUALIFICATION.json",
             "SDK10_9_INTERFACE_MAP.json",
@@ -863,7 +863,7 @@
         {
           "id": "SDK10.9.3",
           "requirement": "Explicit authority, opaque handles, epochs/generation/lock revocation",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_9_QUALIFICATION.json",
             "SDK10_9_INTERFACE_MAP.json",
@@ -873,7 +873,7 @@
         {
           "id": "SDK10.9.4",
           "requirement": "Sign/portable PSBT/offline/finalize/submit with permanent original bytes and holds",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_9_QUALIFICATION.json",
             "SDK10_9_INTERFACE_MAP.json",
@@ -883,7 +883,7 @@
         {
           "id": "SDK10.9.5",
           "requirement": "Authenticated backup/restore/historical recovery and independent readiness",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_9_QUALIFICATION.json",
             "SDK10_9_INTERFACE_MAP.json",
@@ -893,7 +893,7 @@
         {
           "id": "SDK10.9.6",
           "requirement": "Bidirectional portable Python/TypeScript/Go and owned live qualification",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_9_QUALIFICATION.json",
             "SDK10_9_INTERFACE_MAP.json",
@@ -906,38 +906,58 @@
       "id": "SDK10.10",
       "title": "MercaWeave wallets and transactions",
       "weight": 9,
-      "status": "NOT_STARTED",
+      "status": "QUALIFIED_PENDING_SYNC",
       "commit": null,
       "requirements": [
         {
           "id": "SDK10.10.1",
           "requirement": "Groups/identity/commitments/namespace/distribution/ownership/idempotency/retirement",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json",
+            "SDK10_10_INTERFACE_MAP.json",
+            "SDK10_10_MERCAWEAVE_WALLETS.md"
+          ]
         },
         {
           "id": "SDK10.10.2",
           "requirement": "Recovery attestations and original distribution/retirement evidence",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json",
+            "SDK10_10_INTERFACE_MAP.json",
+            "SDK10_10_MERCAWEAVE_WALLETS.md"
+          ]
         },
         {
           "id": "SDK10.10.3",
           "requirement": "Grouped/mixed transactions/fees/resources/native/offline/PSBT/consolidation",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json",
+            "SDK10_10_INTERFACE_MAP.json",
+            "SDK10_10_MERCAWEAVE_WALLETS.md"
+          ]
         },
         {
           "id": "SDK10.10.4",
           "requirement": "Watch-only/backups; correct canonical bounded export with sentinel",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json",
+            "SDK10_10_INTERFACE_MAP.json",
+            "SDK10_10_MERCAWEAVE_WALLETS.md"
+          ]
         },
         {
           "id": "SDK10.10.5",
           "requirement": "Competing handles complete out of order; portable interop and owned Core qualification",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_10_QUALIFICATION.json",
+            "SDK10_10_INTERFACE_MAP.json",
+            "SDK10_10_MERCAWEAVE_WALLETS.md"
+          ]
         }
       ]
     },
@@ -1230,9 +1250,9 @@
       ]
     }
   ],
-  "accepted_sdk10_percent": 41,
-  "accepted_overall_percent": 84.46,
-  "sdk10_accepted_percent": 41,
-  "overall_accepted_percent": 84.46,
-  "last_synchronized_commit": "3d61a97e753c643cead53effd98722921719c99f"
+  "accepted_sdk10_percent": 50,
+  "accepted_overall_percent": 85.0,
+  "sdk10_accepted_percent": 50,
+  "overall_accepted_percent": 85.0,
+  "last_synchronized_commit": "7ada301eb8d05403d49e6afe6c6517f2e0611a21"
 }

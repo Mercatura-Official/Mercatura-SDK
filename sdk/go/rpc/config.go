@@ -175,6 +175,18 @@ func (e Endpoint) Network() network.Parameters { return e.network }
 func (e Endpoint) Host() string                { return e.host }
 func (e Endpoint) Port() uint16                { return e.port }
 func (e Endpoint) Wallet() string              { return e.wallet }
+
+// Scheme exposes noncredential transport identity for permanent application
+// bindings. Invalid zero endpoints return an empty string.
+func (e Endpoint) Scheme() string {
+	if !e.Valid() {
+		return ""
+	}
+	if e.https {
+		return "https"
+	}
+	return "http"
+}
 func (e Endpoint) ForWallet(name string) (Endpoint, error) {
 	if !e.Valid() || e.wallet != "" || len(name) < 1 || len(name) > 256 || !utf8.ValidString(name) {
 		return Endpoint{}, failure(sdk.INVALID_WALLET_NAME, m.NotSubmitted)

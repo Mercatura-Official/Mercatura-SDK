@@ -171,12 +171,27 @@ func (s *Submitter) original(ctx context.Context, operation, claim string) (orig
 		if len(selected) != len(inputs) {
 			return result, walletError(sdk.INVALID_RECOVERY_RECORD)
 		}
+		selection, e := requestMap(request, "selection")
+		if e != nil {
+			return result, e
+		}
+		grouped := false
+		if value, present := selection["group_inputs_sha256"]; present {
+			digest, ok := value.(string)
+			if !ok || !commitmentPattern.MatchString(digest) {
+				return result, walletError(sdk.INVALID_RECOVERY_RECORD)
+			}
+			if _, e := requestMap(selection, "resources"); e != nil {
+				return result, e
+			}
+			grouped = true
+		}
 		for i, v := range selected {
 			item, ok := v.(map[string]any)
 			if !ok {
 				return result, walletError(sdk.INVALID_RECOVERY_RECORD)
 			}
-			row, script, e := selectedRecord(item)
+			row, script, e := selectedNativeRecord(item, grouped)
 			if e != nil {
 				return result, e
 			}

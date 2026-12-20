@@ -27,6 +27,16 @@ type CoreWallet struct {
 	ownsScope  bool
 }
 
+// PublicBinding returns copied noncredential routing/identity evidence for
+// permanent higher-level custody bindings. It performs no RPC or financial action.
+// The endpoint is immutable and the returned scope is caller-owned.
+func (w *CoreWallet) PublicBinding() (rpc.Endpoint, map[string]any, error) {
+	if e := w.scoped(); e != nil {
+		return rpc.Endpoint{}, nil, e
+	}
+	return w.operations.rpc.Endpoint(), rpcClone(w.operations.scope()), nil
+}
+
 func NewCoreWallet(client *rpc.Client, journal *Journal) (*CoreWallet, error) {
 	c, e := New(client, journal)
 	if e != nil {

@@ -124,7 +124,7 @@ func (r *Recovery) step(ctx context.Context) (RecoveryProgress, error) {
 		if state == nil {
 			return walletError(sdk.INVALID_RECOVERY_RECORD)
 		}
-		if e = standardRecoveryScope(tx, state); e != nil {
+		if e = r.recoveryScope(tx, state); e != nil {
 			return e
 		}
 		if state["phase"] == "COMPLETE" || state["issuance_evidence"] == nil || state["financial_evidence"] == nil {

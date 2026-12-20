@@ -127,6 +127,9 @@ func (p *PSBTController) persistSigned(ctx context.Context, op StoredOperation, 
 // No blockchain provider, broadcast or automatic spending authorization is used.
 // Partial results and completed bytes survive cancellation or custody revocation.
 func (p *PSBTController) Sign(ctx context.Context, ticket PSBTApproval, authorize, allowPartial bool) (psbt.Container, error) {
+	if p != nil && p.group != nil {
+		return p.group.sign(ctx, ticket, authorize, allowPartial)
+	}
 	var result psbt.Container
 	if !authorize {
 		return result, walletError(sdk.SPENDING_LIMIT_EXCEEDED)
@@ -374,7 +377,12 @@ func (p *PSBTController) Accept(ctx context.Context, ticket PSBTApproval, result
 	if _, _, e = p.verifyExpected(ctx, merged, loaded.recipients, loaded.options); e != nil {
 		return nil, e
 	}
-	raw, e := merged.FinalizeStandard(ctx, library, p.database.state.identity.Network(), psbt.FinalizeOptions{Limits: loaded.options.Limits})
+	var raw []byte
+	if p.group != nil {
+		raw, e = p.group.finalize(ctx, merged, library, loaded.options.Limits)
+	} else {
+		raw, e = merged.FinalizeStandard(ctx, library, p.database.state.identity.Network(), psbt.FinalizeOptions{Limits: loaded.options.Limits})
+	}
 	if e != nil {
 		return nil, e
 	}

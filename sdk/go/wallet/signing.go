@@ -289,6 +289,9 @@ func (s *StandardSigner) Approve(ctx context.Context, operation string, preview 
 	return result, e
 }
 func (s *StandardSigner) trustedContext(ctx context.Context, c ApprovedConstruction, p FundingPreview) ([]wire.SpentOutput, []StoredOutput, []wire.Transaction, error) {
+	return s.trustedOutputs(ctx, c, p.selection.outputs)
+}
+func (s *StandardSigner) trustedOutputs(ctx context.Context, c ApprovedConstruction, selected []StoredOutput) ([]wire.SpentOutput, []StoredOutput, []wire.Transaction, error) {
 	balance, e := s.selector.synchronizer.Balances(ctx)
 	if e != nil {
 		return nil, nil, nil, e
@@ -307,10 +310,10 @@ func (s *StandardSigner) trustedContext(ctx context.Context, c ApprovedConstruct
 	if !found || op.State != "CONSTRUCTED" || op.Claim != c.claim {
 		return nil, nil, nil, walletError(sdk.RECOVERY_RECORD_CONFLICT)
 	}
-	spent := make([]wire.SpentOutput, 0, len(p.selection.outputs))
-	current := make([]StoredOutput, 0, len(p.selection.outputs))
-	previous := make([]wire.Transaction, 0, len(p.selection.outputs))
-	for _, saved := range p.selection.outputs {
+	spent := make([]wire.SpentOutput, 0, len(selected))
+	current := make([]StoredOutput, 0, len(selected))
+	previous := make([]wire.Transaction, 0, len(selected))
+	for _, saved := range selected {
 		row, found, e := s.store.Output(ctx, saved.Observation.point)
 		if e != nil {
 			return nil, nil, nil, e

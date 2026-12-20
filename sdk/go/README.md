@@ -17,8 +17,10 @@ RPC-only builds use standard-library functionality and support `CGO_ENABLED=0`.
 Native wallet functionality requires cgo and the qualified libmercatura C ABI.
 SQLite storage uses the explicitly qualified existing SQLite engine/provider.
 Independent Standard PQ wallet, PSBT, backup and recovery interfaces are described
-in [the wallet guide](../../docs/go/INDEPENDENT_WALLETS.md). MercaWeave group and
-integration orchestration retain their separate mandatory implementation gates.
+in [the wallet guide](../../docs/go/INDEPENDENT_WALLETS.md). Independent group,
+mixed transaction, offline PSBT, distribution, monitoring and recovery interfaces
+are described in [the MercaWeave guide](../../docs/go/MERCAWEAVE.md). Exchange and
+merchant integration retain their separate mandatory implementation gates.
 Use explicit `Close`/`defer` for resources, and never infer spending permission
 from a capability or matching balance.
 

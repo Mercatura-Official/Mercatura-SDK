@@ -58,6 +58,9 @@ func requestRate(v any) (amounts.FeeRate, error) {
 	return r, nil
 }
 func selectedRecord(item map[string]any) (StoredOutput, []byte, error) {
+	return selectedNativeRecord(item, false)
+}
+func selectedNativeRecord(item map[string]any, grouped bool) (StoredOutput, []byte, error) {
 	sequence, e := cursorNumber(item, "sequence")
 	if e != nil {
 		return StoredOutput{}, nil, e
@@ -131,12 +134,15 @@ func selectedRecord(item map[string]any) (StoredOutput, []byte, error) {
 		return StoredOutput{}, nil, e
 	}
 	script, e := hex.DecodeString(scriptText)
-	if e != nil || len(script) != 34 || script[0] != 0x52 || script[1] != 32 || sequence < 1 {
+	if e != nil || len(script) != 34 || script[0] != 0x52 && (!grouped || script[0] != 0x53) || script[1] != 32 || sequence < 1 {
 		return StoredOutput{}, nil, walletError(sdk.INVALID_RECOVERY_RECORD)
 	}
 	return StoredOutput{sequence, observation, version}, script, nil
 }
 func selectionFromRequest(saved map[string]any, outputs []StoredOutput) (SelectionPlan, error) {
+	return selectionRequestFields(saved, outputs, false)
+}
+func selectionRequestFields(saved map[string]any, outputs []StoredOutput, grouped bool) (SelectionPlan, error) {
 	var p SelectionPlan
 	var e error
 	p.walletID, e = cursorString(saved, "wallet_id")
@@ -187,7 +193,11 @@ func selectionFromRequest(saved map[string]any, outputs []StoredOutput) (Selecti
 	if e != nil {
 		return p, e
 	}
-	if !uuidPattern.MatchString(p.walletID) || !commitmentPattern.MatchString(p.genesis) || p.target.Units() < 1 || p.base < 10 || p.base > 400000 || p.size < 1 || p.size > 8388608 || p.height > 2147483647 || p.revision == math.MaxInt64 || p.strategy != "largest_first" && p.strategy != "oldest_first" || len(outputs) < 1 || len(outputs) > 1000 {
+	strategyValid := p.strategy == "largest_first" || p.strategy == "oldest_first"
+	if grouped {
+		strategyValid = groupStrategy(p.strategy)
+	}
+	if !uuidPattern.MatchString(p.walletID) || !commitmentPattern.MatchString(p.genesis) || p.target.Units() < 1 || p.base < 10 || p.base > 400000 || p.size < 1 || p.size > 8388608 || p.height > 2147483647 || p.revision == math.MaxInt64 || !strategyValid || len(outputs) < 1 || len(outputs) > 1000 {
 		return p, walletError(sdk.INVALID_RECOVERY_RECORD)
 	}
 	p.outputs = append([]StoredOutput(nil), outputs...)
@@ -196,6 +206,9 @@ func selectionFromRequest(saved map[string]any, outputs []StoredOutput) (Selecti
 		if e != nil {
 			return p, e
 		}
+	}
+	if grouped {
+		return p, nil
 	}
 	if !canonicalEqual(p.Approval(), saved, 1048576) {
 		return p, walletError(sdk.INVALID_RECOVERY_RECORD)

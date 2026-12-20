@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "scope": "SDK10 continuous implementation qualification only; comprehensive final security and additional platforms remain future milestones",
+  "sdk10_findings": [
+    {
+      "id": "SDK10-RPC-001",
+      "severity": "MEDIUM",
+      "state": "RESOLVED",
+      "finding": "Go path escaping left plus signs unescaped against the approved wallet route byte contract",
+      "correction": "Encode every non-unreserved UTF-8 byte in a wallet path component",
+      "evidence": [
+        ".qualification/sdk10/rpc/codec-attempt1.jsonl",
+        "SDK10_5_QUALIFICATION.json"
+      ],
+      "limits": "No financial operation was publicly enabled or executed on a real node"
+    },
+    {
+      "id": "SDK10-RPC-002",
+      "severity": "LOW",
+      "state": "RESOLVED",
+      "finding": "A socket deadline could expire before context.Err updated, reporting connection loss rather than deadline exceeded",
+      "correction": "Check the actual context deadline when classifying I/O and distinguish inactivity timeouts; retain ambiguity and reconciliation",
+      "evidence": [
+        ".qualification/sdk10/rpc/race-final.jsonl",
+        ".qualification/sdk10/rpc/deadline-correction-race20.jsonl",
+        "SDK10_5_QUALIFICATION.json"
+      ],
+      "limits": "Original failed path already retained ambiguous execution and reconciliation; no replay or financial loss occurred"
+    }
+  ],
+  "inherited_matters": [
+    {
+      "id": "SDK3-BUILD-001",
+      "severity": "MEDIUM",
+      "state": "INHERITED_RESTRICTED",
+      "restriction": "Restricted setuptools build conditions; preserve explicit inclusion and exact artifacts; corrected toolchain remains future work"
+    },
+    {
+      "id": "COINBASE-MATURITY-POLICY",
+      "state": "INHERITED_OPEN",
+      "restriction": "Consensus100 candidate eligibility versus101 normal Core wallet selection; no Core or consensus policy change"
+    },
+    {
+      "id": "REPEATED-DESTINATION-CORE-RPC",
+      "state": "INHERITED_OPEN",
+      "restriction": "Construction limitation, not destination uniqueness consensus; preserve ordered outputs and exact mapping"
+    },
+    {
+      "id": "SDK4-HISTORY-001",
+      "state": "INHERITED_RESTRICTED",
+      "restriction": "Bounded SDK processing does not bound internal Core wallet-history RPC cost; preserve orphan/removed evidence and completeness"
+    },
+    {
+      "id": "SDK9-NATIVE-003",
+      "severity": "LOW",
+      "state": "INHERITED_RESTRICTED",
+      "restriction": "Node24 independent24-byte OpenSSL exit allocation; retain Node22 clean sanitizer evidence; no Go defect demonstrated"
+    },
+    {
+      "id": "SDK9-GROUP-001-PYTHON",
+      "severity": "MEDIUM",
+      "state": "INHERITED_RESTRICTED",
+      "restriction": "Python concurrent portable group export needs serialized completion; full backups preserve ownership; Go must use canonical bounded ordering; no Python correction authorized"
+    }
+  ],
+  "unresolved_sdk10_high": 0,
+  "unresolved_sdk10_critical": 0
+}

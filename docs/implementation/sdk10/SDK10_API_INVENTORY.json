@@ -2802,6 +2802,852 @@
       "documentation": ""
     },
     {
+      "package": "sdk/go/rpc",
+      "name": "ConnectionState",
+      "kind": "type",
+      "declaration": "ConnectionState uint32",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": "ConnectionState describes transport evidence; Ready does not establish wallet\nfinancial readiness, recovery, synchronization or authorization.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Disconnected",
+      "kind": "const",
+      "declaration": "Disconnected ConnectionState = iota",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Connecting",
+      "kind": "const",
+      "declaration": "Connecting",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Verifying",
+      "kind": "const",
+      "declaration": "Verifying",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Ready",
+      "kind": "const",
+      "declaration": "Ready",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Degraded",
+      "kind": "const",
+      "declaration": "Degraded",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Closed",
+      "kind": "const",
+      "declaration": "Closed",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ConnectionState.String",
+      "kind": "function",
+      "declaration": "func (s ConnectionState) String() string",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*timedConnection.Read",
+      "kind": "function",
+      "declaration": "func (c *timedConnection) Read(p []byte) (int, error)",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*timedConnection.Write",
+      "kind": "function",
+      "declaration": "func (c *timedConnection) Write(p []byte) (int, error)",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Client",
+      "kind": "type",
+      "declaration": "Client struct {\n\troot     *rootClient\n\tendpoint Endpoint\n\tlife     context.Context\n\tcancel   context.CancelFunc\n\tclosed   atomic.Bool\n}",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": "Client owns a bounded pool of explicitly verified physical connections. New is\nlazy; Close is explicit and idempotent. Wallet children share their root pool;\nclosing a child cancels only its work, while closing the root cancels all scopes.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "New",
+      "kind": "function",
+      "declaration": "func New(endpoint Endpoint, credentials CredentialProvider, config Config) (*Client, error)",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.Endpoint",
+      "kind": "function",
+      "declaration": "func (c *Client) Endpoint() Endpoint",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.State",
+      "kind": "function",
+      "declaration": "func (c *Client) State() ConnectionState",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.FinanciallyReady",
+      "kind": "function",
+      "declaration": "func (c *Client) FinanciallyReady() bool",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.Synchronized",
+      "kind": "function",
+      "declaration": "func (c *Client) Synchronized() bool",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.ForWallet",
+      "kind": "function",
+      "declaration": "func (c *Client) ForWallet(name string) (*Client, error)",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.String",
+      "kind": "function",
+      "declaration": "func (c *Client) String() string",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.GoString",
+      "kind": "function",
+      "declaration": "func (c *Client) GoString() string",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.Close",
+      "kind": "function",
+      "declaration": "func (c *Client) Close() error",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*countingWriter.Write",
+      "kind": "function",
+      "declaration": "func (w *countingWriter) Write(p []byte) (int, error)",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.Do",
+      "kind": "function",
+      "declaration": "// Do executes only explicitly classified read-only methods. Generic financial,\n// address-issuance, wallet-mutation and unknown calls cannot bypass typed authority.\nfunc (c *Client) Do(ctx context.Context, request Request) (Response, error)",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": "Do executes only explicitly classified read-only methods. Generic financial,\naddress-issuance, wallet-mutation and unknown calls cannot bypass typed authority.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.Call",
+      "kind": "function",
+      "declaration": "func (c *Client) Call(ctx context.Context, method string, params any) (any, error)",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.Batch",
+      "kind": "function",
+      "declaration": "// Batch is read-only, bounded and correlated by ID, returning application order.\n// Individual Core errors remain in each Response; batches are not atomic.\nfunc (c *Client) Batch(ctx context.Context, requests []Request) ([]Response, error)",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": "Batch is read-only, bounded and correlated by ID, returning application order.\nIndividual Core errors remain in each Response; batches are not atomic.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.Administrative",
+      "kind": "function",
+      "declaration": "// Administrative requires explicit mutation authority for the three accepted\n// nonfinancial administrative operations. It never enables arbitrary financial RPC.\nfunc (c *Client) Administrative(ctx context.Context, request Request, authorize bool) (any, error)",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": "Administrative requires explicit mutation authority for the three accepted\nnonfinancial administrative operations. It never enables arbitrary financial RPC.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CapabilityState",
+      "kind": "type",
+      "declaration": "CapabilityState string",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": "CapabilityState distinguishes unknown methods from recognized unavailable RPCs.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CapabilityAvailable",
+      "kind": "const",
+      "declaration": "CapabilityAvailable CapabilityState = \"AVAILABLE\"",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CapabilityUnavailable",
+      "kind": "const",
+      "declaration": "CapabilityUnavailable CapabilityState = \"UNAVAILABLE\"",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CapabilityUnsupported",
+      "kind": "const",
+      "declaration": "CapabilityUnsupported CapabilityState = \"UNSUPPORTED\"",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CapabilityUnknown",
+      "kind": "const",
+      "declaration": "CapabilityUnknown CapabilityState = \"UNKNOWN\"",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.Capability",
+      "kind": "function",
+      "declaration": "// Capability queries the complete Core help catalogue. Registration alone does\n// not prove optional runtime availability or any wallet financial readiness.\nfunc (c *Client) Capability(ctx context.Context, method string) (CapabilityState, error)",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": "Capability queries the complete Core help catalogue. Registration alone does\nnot prove optional runtime availability or any wallet financial readiness.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CoreCompatibility",
+      "kind": "type",
+      "declaration": "CoreCompatibility string",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": "CoreCompatibility describes observed pinned-version compatibility, separately\nfrom wallet readiness and release/security qualification. A version match is\nnot proof of the remote node's source identity or honesty.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CompatibilityUnknown",
+      "kind": "const",
+      "declaration": "CompatibilityUnknown CoreCompatibility = \"UNKNOWN\"",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CompatibilityReferenceMatch",
+      "kind": "const",
+      "declaration": "CompatibilityReferenceMatch CoreCompatibility = \"PINNED_VERSION_MATCH\"",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "*Client.Compatibility",
+      "kind": "function",
+      "declaration": "func (c *Client) Compatibility() CoreCompatibility",
+      "source": "sdk/go/rpc/client.go",
+      "source_sha256": "0fd46210123640a9e240abf948f81e04ff21123599fc2557d2c95e12a92aff71",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Codec",
+      "kind": "type",
+      "declaration": "Codec struct {\n\tRequestLimit, ResponseLimit          int64\n\tDepthLimit, NumericLimit, BatchLimit int\n\tAllowLargeResponses                  bool\n}",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": "Codec's zero value selects approved ordinary limits. Larger responses require\nexplicit AllowLargeResponses and a positive configured maximum, not a new\nlifetime or block-capacity ceiling. Limits apply before allocating JSON trees.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Codec.Decode",
+      "kind": "function",
+      "declaration": "// Decode preserves every exact number as json.Number, rejects duplicate keys,\n// invalid UTF-8/UTF-16, trailing JSON, nonfinite values and excessive nesting.\nfunc (c Codec) Decode(raw []byte) (any, error)",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": "Decode preserves every exact number as json.Number, rejects duplicate keys,\ninvalid UTF-8/UTF-16, trailing JSON, nonfinite values and excessive nesting.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Codec.Encode",
+      "kind": "function",
+      "declaration": "// Encode accepts exact integer values, json.Number, Amount/SignedAmount, strings,\n// booleans, nil, slices/arrays and string-keyed maps. Floating point, arbitrary\n// marshalers and structs are rejected. Amounts become exact MCA number tokens.\nfunc (c Codec) Encode(value any) ([]byte, error)",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": "Encode accepts exact integer values, json.Number, Amount/SignedAmount, strings,\nbooleans, nil, slices/arrays and string-keyed maps. Floating point, arbitrary\nmarshalers and structs are rejected. Amounts become exact MCA number tokens.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Request",
+      "kind": "type",
+      "declaration": "Request struct {\n\tMethod     string\n\tParameters any\n}",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": "Request is a public request description. It has no financial authorization.\nParameters are encoded after bounded admission. Callers must not mutate supplied\nparameters until the call returns. Diagnostics omit parameters.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Request.String",
+      "kind": "function",
+      "declaration": "func (r Request) String() string",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Request.GoString",
+      "kind": "function",
+      "declaration": "func (r Request) GoString() string",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Request.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (r Request) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Response",
+      "kind": "type",
+      "declaration": "Response struct {\n\tvalid            bool\n\tid               string\n\tresult           any\n\trpcError         *sdk.Error\n\tadditional       map[string]any\n\terrorDataPresent bool\n}",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": "Response retains exact successful results and explicit safe error metadata.\nResult and AdditionalFields return independent copies of parsed JSON values.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Response.ID",
+      "kind": "function",
+      "declaration": "func (r Response) ID() string",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Response.Successful",
+      "kind": "function",
+      "declaration": "func (r Response) Successful() bool",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Response.Error",
+      "kind": "function",
+      "declaration": "func (r Response) Error() error",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Response.Result",
+      "kind": "function",
+      "declaration": "func (r Response) Result() any",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Response.AdditionalFields",
+      "kind": "function",
+      "declaration": "func (r Response) AdditionalFields() map[string]any",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Response.ErrorDataPresent",
+      "kind": "function",
+      "declaration": "func (r Response) ErrorDataPresent() bool",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Response.ErrorData",
+      "kind": "function",
+      "declaration": "func (r Response) ErrorData() any",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Response.String",
+      "kind": "function",
+      "declaration": "func (r Response) String() string",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Response.GoString",
+      "kind": "function",
+      "declaration": "func (r Response) GoString() string",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Codec.DecodeResponse",
+      "kind": "function",
+      "declaration": "// DecodeResponse validates an ordinary envelope and distinguishes null from absent.\nfunc (c Codec) DecodeResponse(raw []byte, id string) (Response, error)",
+      "source": "sdk/go/rpc/codec.go",
+      "source_sha256": "445e303b1b85e2239be8c5307722b86920a2a8df43929b524af6f41809001d5f",
+      "documentation": "DecodeResponse validates an ordinary envelope and distinguishes null from absent.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Credentials",
+      "kind": "type",
+      "declaration": "Credentials struct{ username, password string }",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": "Credentials are opaque, immutable and redacted in all ordinary diagnostics.\nTheir zero value is invalid. Managed-language erasure is not guaranteed.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "NewCredentials",
+      "kind": "function",
+      "declaration": "func NewCredentials(username, password string) (Credentials, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Credentials.String",
+      "kind": "function",
+      "declaration": "func (c Credentials) String() string",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Credentials.GoString",
+      "kind": "function",
+      "declaration": "func (c Credentials) GoString() string",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Credentials.Format",
+      "kind": "function",
+      "declaration": "func (c Credentials) Format(s fmt.State, v rune)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Credentials.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (c Credentials) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CredentialProvider",
+      "kind": "type",
+      "declaration": "CredentialProvider interface {\n\tCredentials(context.Context, bool) (Credentials, error)\n}",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": "CredentialProvider supplies explicit credentials within the operation context.\nImplementations must respect cancellation and never log credential contents.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "staticCredentials.Credentials",
+      "kind": "function",
+      "declaration": "func (s staticCredentials) Credentials(ctx context.Context, _ bool) (Credentials, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "staticCredentials.String",
+      "kind": "function",
+      "declaration": "func (s staticCredentials) String() string",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "staticCredentials.GoString",
+      "kind": "function",
+      "declaration": "func (s staticCredentials) GoString() string",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "staticCredentials.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (s staticCredentials) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "StaticCredentials",
+      "kind": "function",
+      "declaration": "func StaticCredentials(value Credentials) (CredentialProvider, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "EnvironmentCredentials",
+      "kind": "type",
+      "declaration": "EnvironmentCredentials struct{ UsernameVariable, PasswordVariable string }",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": "EnvironmentCredentials reads the named environment variables only when called.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "EnvironmentCredentials.Credentials",
+      "kind": "function",
+      "declaration": "func (e EnvironmentCredentials) Credentials(ctx context.Context, _ bool) (Credentials, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ApplicationCredentials",
+      "kind": "type",
+      "declaration": "ApplicationCredentials func(context.Context) (Credentials, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": "ApplicationCredentials adapts a context-aware callback. Callback errors are\nreplaced with sanitized SDK errors rather than exposing arbitrary error text.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ApplicationCredentials.Credentials",
+      "kind": "function",
+      "declaration": "func (a ApplicationCredentials) Credentials(ctx context.Context, _ bool) (Credentials, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CookieCredentials",
+      "kind": "type",
+      "declaration": "CookieCredentials struct{ path string }",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": "CookieCredentials reopens and validates a bounded owned private cookie for each\nrequest, so rotation is observed without persisting plaintext credentials.\nCookie filesystem qualification is currently Linux only.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "NewCookieCredentials",
+      "kind": "function",
+      "declaration": "func NewCookieCredentials(path string) (CookieCredentials, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CookieCredentials.String",
+      "kind": "function",
+      "declaration": "func (c CookieCredentials) String() string",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CookieCredentials.GoString",
+      "kind": "function",
+      "declaration": "func (c CookieCredentials) GoString() string",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CookieCredentials.MarshalJSON",
+      "kind": "function",
+      "declaration": "func (c CookieCredentials) MarshalJSON() ([]byte, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "CookieCredentials.Credentials",
+      "kind": "function",
+      "declaration": "func (c CookieCredentials) Credentials(ctx context.Context, _ bool) (Credentials, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "EndpointOptions",
+      "kind": "type",
+      "declaration": "EndpointOptions struct {\n\tHost          string\n\tPort          uint16\n\tHTTPS         bool\n\tPrivateTunnel bool\n\tTLSRoots      *x509.CertPool\n}",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": "EndpointOptions configures one explicit immutable RPC authority. Remote plain\nHTTP requires an explicitly established private tunnel; the SDK cannot verify\nthe external tunnel's security. HTTPS always validates certificate and hostname.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Endpoint",
+      "kind": "type",
+      "declaration": "Endpoint struct {\n\tnetwork       network.Parameters\n\thost          string\n\tport          uint16\n\thttps, tunnel bool\n\twallet        string\n\troots         *x509.CertPool\n}",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "NewEndpoint",
+      "kind": "function",
+      "declaration": "func NewEndpoint(params network.Parameters, options EndpointOptions) (Endpoint, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Endpoint.Valid",
+      "kind": "function",
+      "declaration": "func (e Endpoint) Valid() bool",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Endpoint.Network",
+      "kind": "function",
+      "declaration": "func (e Endpoint) Network() network.Parameters",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Endpoint.Host",
+      "kind": "function",
+      "declaration": "func (e Endpoint) Host() string",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Endpoint.Port",
+      "kind": "function",
+      "declaration": "func (e Endpoint) Port() uint16",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Endpoint.Wallet",
+      "kind": "function",
+      "declaration": "func (e Endpoint) Wallet() string",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Endpoint.ForWallet",
+      "kind": "function",
+      "declaration": "func (e Endpoint) ForWallet(name string) (Endpoint, error)",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Endpoint.Path",
+      "kind": "function",
+      "declaration": "func (e Endpoint) Path() string",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Endpoint.String",
+      "kind": "function",
+      "declaration": "func (e Endpoint) String() string",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Endpoint.GoString",
+      "kind": "function",
+      "declaration": "func (e Endpoint) GoString() string",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "ConnectionDialer",
+      "kind": "type",
+      "declaration": "ConnectionDialer interface {\n\tDialContext(context.Context, string, string) (net.Conn, error)\n}",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": "Config's zero fields select frozen transport defaults. Explicit DisableRetries\ndistinguishes zero retries from the default two read-only retries.\nConnectionDialer is an optional trusted application/test injection boundary.\nEach return must be a new exclusively owned physical connection; implementations\nmust honor context and must never reconnect within an existing net.Conn. The\nSDK independently verifies every returned connection and owns its Close.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Config",
+      "kind": "type",
+      "declaration": "Config struct {\n\tDialer                                                                ConnectionDialer\n\tCodec                                                                 Codec\n\tTimeout, ConnectTimeout, InactivityTimeout, IdleLifetime, PoolTimeout time.Duration\n\tConnections, Queued, Retries                                          int\n\tDisableRetries                                                        bool\n\tRequiredMethods                                                       []string\n}",
+      "source": "sdk/go/rpc/config.go",
+      "source_sha256": "3a5a0a0d3ffcd04ec1be4bbbf792a19766e5004fb1b77b62f90ba60bda83a433",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Method",
+      "kind": "type",
+      "declaration": "Method struct {\n\tName, Category, WalletScope, ExecutionClass, Source string\n\tSourceLine                                          int\n\tTypedResult                                         bool\n}",
+      "source": "sdk/go/rpc/methods.go",
+      "source_sha256": "fa7d24afe8a680ed75e7c2805bb570c32ce965aa7c2ddbfc26bea9379ee65daa",
+      "documentation": "Method describes audited availability/classification, never financial authority.\nUnknown, financial and broadcast methods cannot use ordinary raw Call or Batch.\n"
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Method.Domain",
+      "kind": "function",
+      "declaration": "func (m Method) Domain() string",
+      "source": "sdk/go/rpc/methods.go",
+      "source_sha256": "fa7d24afe8a680ed75e7c2805bb570c32ce965aa7c2ddbfc26bea9379ee65daa",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Method.Operational",
+      "kind": "function",
+      "declaration": "func (m Method) Operational() bool",
+      "source": "sdk/go/rpc/methods.go",
+      "source_sha256": "fa7d24afe8a680ed75e7c2805bb570c32ce965aa7c2ddbfc26bea9379ee65daa",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "MethodInfo",
+      "kind": "function",
+      "declaration": "func MethodInfo(name string) (Method, bool)",
+      "source": "sdk/go/rpc/methods.go",
+      "source_sha256": "fa7d24afe8a680ed75e7c2805bb570c32ce965aa7c2ddbfc26bea9379ee65daa",
+      "documentation": ""
+    },
+    {
+      "package": "sdk/go/rpc",
+      "name": "Catalogue",
+      "kind": "function",
+      "declaration": "func Catalogue() []Method",
+      "source": "sdk/go/rpc/methods.go",
+      "source_sha256": "fa7d24afe8a680ed75e7c2805bb570c32ce965aa7c2ddbfc26bea9379ee65daa",
+      "documentation": ""
+    },
+    {
       "package": "sdk/go/transactions",
       "name": "Hash256",
       "kind": "type",

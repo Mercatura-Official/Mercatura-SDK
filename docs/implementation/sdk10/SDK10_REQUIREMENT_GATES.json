@@ -453,13 +453,13 @@
       "id": "SDK10.1",
       "title": "Baseline and architecture",
       "weight": 3,
-      "status": "QUALIFIED_COMMITTED_SYNC_BLOCKED",
+      "status": "ACCEPTED",
       "commit": "25f02d3e17689aab6aab09c49b4dc866d5531d77",
       "requirements": [
         {
           "id": "SDK10.1.1",
           "requirement": "SDK9 owner acceptance and direct authoritative synchronization",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_1_QUALIFICATION.json",
             "SDK10_TOOLCHAIN_PROVENANCE.json"
@@ -468,7 +468,7 @@
         {
           "id": "SDK10.1.2",
           "requirement": "110 frozen hashes; Core source/binaries; accepted Python/TypeScript snapshots",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_1_QUALIFICATION.json",
             "SDK10_TOOLCHAIN_PROVENANCE.json"
@@ -477,7 +477,7 @@
         {
           "id": "SDK10.1.3",
           "requirement": "Native 11 artifacts/48 exports; ABI/capabilities; historical evidence digests",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_1_QUALIFICATION.json",
             "SDK10_TOOLCHAIN_PROVENANCE.json"
@@ -486,7 +486,7 @@
         {
           "id": "SDK10.1.4",
           "requirement": "Pinned Go/native compiler/SQLite candidate provenance, licensing and advisory review",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_1_QUALIFICATION.json",
             "SDK10_TOOLCHAIN_PROVENANCE.json"
@@ -495,7 +495,7 @@
         {
           "id": "SDK10.1.5",
           "requirement": "Complete requirement/capability/method maps; fixture ownership and permanent continuation",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_1_QUALIFICATION.json",
             "SDK10_TOOLCHAIN_PROVENANCE.json"
@@ -507,13 +507,13 @@
       "id": "SDK10.2",
       "title": "Go module and public interfaces",
       "weight": 3,
-      "status": "QUALIFIED_COMMITTED_SYNC_BLOCKED",
+      "status": "ACCEPTED",
       "commit": "a635e141c2f270c0ca1833a36c6e7a77b30b720b",
       "requirements": [
         {
           "id": "SDK10.2.1",
           "requirement": "Module identity/version and package boundaries",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_2_QUALIFICATION.json",
             "SDK10_ARCHITECTURE.md",
@@ -523,7 +523,7 @@
         {
           "id": "SDK10.2.2",
           "requirement": "Documented constructors, zero values, contexts and explicit lifecycle",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_2_QUALIFICATION.json",
             "SDK10_ARCHITECTURE.md",
@@ -533,7 +533,7 @@
         {
           "id": "SDK10.2.3",
           "requirement": "No import financial/network/native actions or uncontrolled workers",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_2_QUALIFICATION.json",
             "SDK10_ARCHITECTURE.md",
@@ -543,7 +543,7 @@
         {
           "id": "SDK10.2.4",
           "requirement": "Public API/dependency inventories and isolated module consumer",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_2_QUALIFICATION.json",
             "SDK10_ARCHITECTURE.md",
@@ -556,13 +556,13 @@
       "id": "SDK10.3",
       "title": "Network and monetary primitives",
       "weight": 4,
-      "status": "QUALIFIED_COMMITTED_SYNC_BLOCKED",
+      "status": "ACCEPTED",
       "commit": "38f90255df1662bccce8715ca880e97bfc24bd92",
       "requirements": [
         {
           "id": "SDK10.3.1",
           "requirement": "All network/default/custom signet profiles and identity",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_3_QUALIFICATION.json"
           ]
@@ -570,7 +570,7 @@
         {
           "id": "SDK10.3.2",
           "requirement": "Protocol constants, activation, capacity, addresses and identifiers",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_3_QUALIFICATION.json"
           ]
@@ -578,7 +578,7 @@
         {
           "id": "SDK10.3.3",
           "requirement": "Checked integer amounts; immutable bounded aggregate accounting",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_3_QUALIFICATION.json"
           ]
@@ -586,7 +586,7 @@
         {
           "id": "SDK10.3.4",
           "requirement": "Exact JSON, parsing, fees and all applicable shared boundaries",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_3_QUALIFICATION.json"
           ]
@@ -597,13 +597,13 @@
       "id": "SDK10.4",
       "title": "Unified error architecture",
       "weight": 3,
-      "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
-      "commit": null,
+      "status": "ACCEPTED",
+      "commit": "b9d1ec9097428e4e2ade26deef824c5ee38f9b15",
       "requirements": [
         {
           "id": "SDK10.4.1",
           "requirement": "124 numeric identities and categories; shared registry parity",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_4_QUALIFICATION.json"
           ]
@@ -611,7 +611,7 @@
         {
           "id": "SDK10.4.2",
           "requirement": "Core codes, context, outcome, compatibility and recovery states",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_4_QUALIFICATION.json"
           ]
@@ -619,7 +619,7 @@
         {
           "id": "SDK10.4.3",
           "requirement": "Structured wrapping/errors.Is/errors.As and sanitized diagnostics",
-          "status": "QUALIFIED_PENDING_SYNC",
+          "status": "ACCEPTED",
           "evidence": [
             "SDK10_4_QUALIFICATION.json"
           ]
@@ -630,38 +630,53 @@
       "id": "SDK10.5",
       "title": "RPC transport and compatibility",
       "weight": 7,
-      "status": "NOT_STARTED",
+      "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
       "commit": null,
       "requirements": [
         {
           "id": "SDK10.5.1",
           "requirement": "160-entry applicable catalogue and typed financial boundary",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_RPC.md"
+          ]
         },
         {
           "id": "SDK10.5.2",
           "requirement": "HTTP/TLS/auth/cookie/wallet paths and verified physical connections",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_RPC.md"
+          ]
         },
         {
           "id": "SDK10.5.3",
           "requirement": "Bounded pooling/size/work/deadlines/context and exact JSON/envelopes/IDs",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_RPC.md"
+          ]
         },
         {
           "id": "SDK10.5.4",
           "requirement": "Capabilities, compatibility and default/custom signet; SDK3-RPC-001/NET-002",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_RPC.md"
+          ]
         },
         {
           "id": "SDK10.5.5",
           "requirement": "Read-only retries, batch, socket replacement/failures and ambiguous financial dispatch",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_RPC.md"
+          ]
         }
       ]
     },
@@ -1143,6 +1158,9 @@
       ]
     }
   ],
-  "accepted_sdk10_percent": 0,
-  "accepted_overall_percent": 82
+  "accepted_sdk10_percent": 13,
+  "accepted_overall_percent": 82.78,
+  "sdk10_accepted_percent": 13,
+  "overall_accepted_percent": 82.78,
+  "last_synchronized_commit": "b9d1ec9097428e4e2ade26deef824c5ee38f9b15"
 }

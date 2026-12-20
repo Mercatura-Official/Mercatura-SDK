@@ -24,7 +24,7 @@
       "go_package_plan": "addresses",
       "go_interface": "addresses.Kind",
       "observable_behavior": "Idiomatic TypeScript literal union, type-only; runtime values are exact approved strings",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -51,7 +51,7 @@
       "go_package_plan": "addresses",
       "go_interface": "addresses.Recognize",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -78,7 +78,7 @@
       "go_package_plan": "addresses",
       "go_interface": "addresses.Address",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -105,7 +105,7 @@
       "go_package_plan": "addresses",
       "go_interface": "addresses.ScriptPubKey",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -179,7 +179,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.RPCUnits",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -203,7 +203,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.Amount",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -227,7 +227,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.SignedAmount",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -251,7 +251,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.FeeRate",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -275,7 +275,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.FeeSize",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -299,7 +299,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.AuthorizationWitnessSize",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -323,7 +323,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.AuthorizationCost",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -347,7 +347,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.CheckedTotal",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -371,7 +371,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.Balance",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -395,7 +395,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.TransactionBalance",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -419,7 +419,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.FeeQuote",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -443,7 +443,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.FeeLimits",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -467,7 +467,7 @@
       "go_package_plan": "amounts",
       "go_interface": "amounts.HistoricalTotal + amounts.Aggregate",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -623,7 +623,7 @@
       "go_package_plan": "blockchain",
       "go_interface": "transactions.Outpoint",
       "observable_behavior": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -912,7 +912,7 @@
       "go_package_plan": "errors",
       "go_interface": "mercatura.ExecutionOutcome",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -937,7 +937,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -962,7 +962,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -987,7 +987,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -1012,7 +1012,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -1037,7 +1037,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -1062,7 +1062,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -1087,7 +1087,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -1112,7 +1112,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -1137,7 +1137,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -1162,7 +1162,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -1187,7 +1187,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -1212,7 +1212,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -1237,7 +1237,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -1262,7 +1262,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -1287,7 +1287,7 @@
       "go_package_plan": "errors",
       "go_interface": "errors.NewCore",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "tests": [
         "SDK10_4_QUALIFICATION.json"
       ],
@@ -5159,7 +5159,7 @@
       "go_package_plan": "network",
       "go_interface": "network.Name",
       "observable_behavior": "Idiomatic TypeScript literal union, type-only; runtime values are exact approved strings",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -5183,7 +5183,7 @@
       "go_package_plan": "network",
       "go_interface": "network.Parameters",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -5207,7 +5207,7 @@
       "go_package_plan": "network",
       "go_interface": "network.New",
       "observable_behavior": "Exact financial and network semantics; recorded platform/production restrictions retained",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -6778,7 +6778,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.TransactionID",
       "observable_behavior": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -6807,7 +6807,7 @@
       "go_package_plan": "transactions",
       "go_interface": "transactions.WitnessTransactionID",
       "observable_behavior": "Core-backedtransactions/PSBTqualified. NativeStandardPSBT, independentwallets andgroupedauthorizationremainSDK9.7/9.9/9.10. SubmissionJournalreconciliationrequiresTransactionClientcurrentCoreevidence; unsafeunconditionalreconcileispackage-internal.",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "tests": [
         "SDK10_3_QUALIFICATION.json"
       ],
@@ -10481,7 +10481,7 @@
         }
       ],
       "go_interface": "addresses.Address",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "evidence": [
         "SDK10_3_QUALIFICATION.json"
       ]
@@ -10510,7 +10510,7 @@
         }
       ],
       "go_interface": "addresses.ScriptPubKey",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "evidence": [
         "SDK10_3_QUALIFICATION.json"
       ]
@@ -10565,7 +10565,7 @@
         }
       ],
       "go_interface": "amounts.Amount",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "evidence": [
         "SDK10_3_QUALIFICATION.json"
       ]
@@ -10602,7 +10602,7 @@
         }
       ],
       "go_interface": "amounts.FeeRate",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "evidence": [
         "SDK10_3_QUALIFICATION.json"
       ]
@@ -10639,7 +10639,7 @@
         }
       ],
       "go_interface": "amounts.FeeSize",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "evidence": [
         "SDK10_3_QUALIFICATION.json"
       ]
@@ -10660,7 +10660,7 @@
         }
       ],
       "go_interface": "amounts.FeeQuote",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "evidence": [
         "SDK10_3_QUALIFICATION.json"
       ]
@@ -10681,7 +10681,7 @@
         }
       ],
       "go_interface": "amounts.FeeLimits",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "evidence": [
         "SDK10_3_QUALIFICATION.json"
       ]
@@ -11347,7 +11347,7 @@
         }
       ],
       "go_interface": "errors.Error",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "go_status": "QUALIFIED_SDK10.4",
       "evidence": [
         "SDK10_4_QUALIFICATION.json"
       ]
@@ -16098,7 +16098,7 @@
         }
       ],
       "go_interface": "network.Parameters",
-      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.3",
+      "go_status": "QUALIFIED_SDK10.3",
       "evidence": [
         "SDK10_3_QUALIFICATION.json"
       ]

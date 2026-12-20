@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK9.13",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T01:39:01.117132+00:00",
+  "prior_synchronized_commit": "82359cb74cfed279694c9ba32b7c9f5b9f8ffcf1",
+  "accepted_sdk9_percent_before_synchronization": 78,
+  "accepted_overall_percent_before_synchronization": 80.68,
+  "qualified_pending_weight": 5,
+  "accepted_sdk9_percent_after_verified_synchronization": 83,
+  "accepted_overall_percent_after_verified_synchronization": 80.98,
+  "scope": "Complete accepted durable event and merchant webhook authentication/transport/delivery/inbox functionality; notifications never authorize financial operations",
+  "source_current_unique_cases": 34,
+  "source_current_executions": 68,
+  "installed_current_executions": 136,
+  "strict_import_declaration_checks": 8,
+  "adjacent_existing_event_merchant_scope_executions": 18,
+  "all_preserved_physical_unit_attempt_totals": {
+    "tests": 291,
+    "pass": 289,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "all_preserved_unit_logs": [
+    {
+      "path": ".qualification/sdk9/webhooks/adjacent-events-source24.tap",
+      "sha256": "6120aa2e9ecd8336588659e8b5dd8af1132f37e247c49da61bb66d9dcc713477",
+      "counts": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved focused/development/adjacent attempt, not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/webhooks/auth-source24-first.tap",
+      "sha256": "94ba4c23c53fc627c44a46f12c89fcf02fb4067a983bf659a23f8fb895fa8143",
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved focused/development/adjacent attempt, not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/webhooks/delivery-source24-first.tap",
+      "sha256": "1cfb0f9a89f648aff56f06d268f324cd3c2a9995302cb70f03efe5f451f21b73",
+      "counts": {
+        "tests": 10,
+        "pass": 9,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved focused/development/adjacent attempt, not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/webhooks/frame-allocation-after-fix.tap",
+      "sha256": "3da3fffc0016d548a89eb7a0a4a220b91a4b47b9f6ae19c221436ff16f90f622",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved focused/development/adjacent attempt, not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/webhooks/frame-allocation-before-fix.tap",
+      "sha256": "758e18ed0c5d3da6a932d28a63c883f15a10e20b2dfd9930027df8dbc7170f63",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved focused/development/adjacent attempt, not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/webhooks/inbox-budget-source24-corrected.tap",
+      "sha256": "350847bac2201fe9769ff56a873f6c2032b1162f68a9956e88b2403cd52aaea5",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved focused/development/adjacent attempt, not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/webhooks/interruption-source24-first.tap",
+      "sha256": "1d79b4ce72ec95ad5ed4a552d21a05b6023f5f208935ebff386931caa9149d4e",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved focused/development/adjacent attempt, not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/webhooks/transport-source24-first.tap",
+      "sha256": "229fb2af89ed557aeeca1e0625c7bb60e20b4c79a3561e56432d1332935821e2",
+      "counts": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved focused/development/adjacent attempt, not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/package-13/source-22-attempt1.tap",
+      "sha256": "4b4f1d477dd0c9307cf12b0a977f1660603fcdcd72fbb83ec1de49eddbca0605",
+      "counts": {
+        "tests": 33,
+        "pass": 33,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Preserved focused/development/adjacent attempt, not additional unique coverage"
+    },
+    {
+      "path": ".qualification/sdk9/package-13-corrected/installed-22-cjs-attempt1.tap",
+      "sha256": "0437278a28449362bdd6242a516d5b2b01923588d7f4fdc92a30931d69d4e937",
+      "counts": {
+        "tests": 34,
+        "pass": 34,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Current final matrix"
+    },
+    {
+      "path": ".qualification/sdk9/package-13-corrected/installed-22-esm-attempt1.tap",
+      "sha256": "e1907420e201c32f7a6995281405dac3d7379db5e52b742d19357d5410ee33b4",
+      "counts": {
+        "tests": 34,
+        "pass": 34,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Current final matrix"
+    },
+    {
+      "path": ".qualification/sdk9/package-13-corrected/installed-24-cjs-attempt1.tap",
+      "sha256": "e892cf17190ec50affaa2d60e4b62184457672efb47e4e252483a062fdff54c8",
+      "counts": {
+        "tests": 34,
+        "pass": 34,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Current final matrix"
+    },
+    {
+      "path": ".qualification/sdk9/package-13-corrected/installed-24-esm-attempt1.tap",
+      "sha256": "91a51335ca47d6b4b8c9df357237d37d708ead2d9a80b27f4f41605052dccad1",
+      "counts": {
+        "tests": 34,
+        "pass": 34,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Current final matrix"
+    },
+    {
+      "path": ".qualification/sdk9/package-13-corrected/source-22-attempt1.tap",
+      "sha256": "7ef20a2ce01c19dd5aedccbbe6888783848efa0e199b502daae248b6d8df47f2",
+      "counts": {
+        "tests": 34,
+        "pass": 34,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Current final matrix"
+    },
+    {
+      "path": ".qualification/sdk9/package-13-corrected/source-24-attempt1.tap",
+      "sha256": "0fafa8ca225cc2b342cc873aa82ffed01463f297fb891796a62bf0bec51dc029",
+      "counts": {
+        "tests": 34,
+        "pass": 34,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Current final matrix"
+    }
+  ],
+  "physical_occurrence_accounting": "204 final matrix occurrences=34unique cases in2source and4installed contexts. Other87physical focused/development/adjacent occurrences include two preserved corrected failures, not additional unique coverage.",
+  "approved_webhook_vectors": 4,
+  "approved_wire_format": "ASCII Mercatura/MerchantWebhook/v1+NUL+u64BEtimestamp+u16BE UTF8IDlength+exactUTF8ID+u32BEbodylength+exactbody",
+  "authentication": "Established Node HMAC-SHA3-384;48bytes/96lowercasehex; fixed-length constant-time comparison; uint64 timestamps use bigint;300second tolerance inclusive",
+  "maximum_attempts": 6,
+  "retry_delays_seconds": [
+    15,
+    60,
+    300,
+    900,
+    3600
+  ],
+  "fresh_retry_timestamp_mac_original_identity_body": true,
+  "raw_response_header_and_body_budget_bytes": 65536,
+  "maximum_body_bytes": 262144,
+  "maximum_delivery_events_per_step": 16,
+  "per_transport_concurrency": {
+    "active": 1,
+    "queued": 16
+  },
+  "actual_process_interruption": "Owned Node child exits73 after durable SENDING attempt reservation; slot remains consumed; lease expiry establishes a later retry deadline; all six final contexts pass",
+  "live_integration": {
+    "schema_version": 1,
+    "status": "PASS",
+    "package_archive_sha256": "f85cf863b9826bcfb9edc825bcdae111b820e995996533a03fac0c9826ec409f",
+    "contexts": [
+      {
+        "context": "22-esm",
+        "result": ".qualification/sdk9/webhook-live/22-esm/RESULT.json",
+        "sha256": "04cbba89a9c6c8544c0985b139152d3f739b7fb0365bde478a1fadba81b70dc1",
+        "application_sha256": "afe7e4f41b165a83a1e17f98ea1711952e562d466d8d95431ed1a97ede261a33",
+        "log_sha256": "b1190a3b8893cc17652b9bafa77622be1bda560c88effb4d869a1606d8226855",
+        "execution": {
+          "status": "PASS",
+          "application": ".qualification/sdk9/webhook-live/22-esm/application.mjs",
+          "log": ".qualification/sdk9/webhook-live/22-esm/application-first.txt",
+          "attempt": 1,
+          "reused_completed_original_attempt": true
+        },
+        "events": 58,
+        "actual_tls_requests": 59,
+        "event_kinds": [
+          "CONFIRMATION_LOSS",
+          "EXCESS_PAYMENT",
+          "INVOICE_CREATED",
+          "LATE_PAYMENT_DISCOVERED",
+          "PARTIAL_PAYMENT",
+          "PAYMENT_DETECTED",
+          "RECONCILIATION_REQUIRED",
+          "REFUND_AUTHORIZED",
+          "REFUND_CONFIRMED",
+          "REFUND_SUBMITTED",
+          "REQUESTED_AMOUNT_RECEIVED",
+          "SETTLEMENT"
+        ]
+      },
+      {
+        "context": "24-cjs",
+        "result": ".qualification/sdk9/webhook-live/24-cjs/RESULT.json",
+        "sha256": "f6fa663b1caeaa474de38358f306210bd44a7ddcc40b68d41254cee08a63d123",
+        "application_sha256": "c94c8cc6d0b9ce6878ec04a44fb1cc7c25d0deff44bb035b1b78f405111dcc2b",
+        "log_sha256": "352694647dca4b2842d6e5a974b82251bdaff292a519d518b2cd9f8a323bc544",
+        "execution": {
+          "status": "PASS",
+          "application": ".qualification/sdk9/webhook-live/24-cjs/application-2.mjs",
+          "log": ".qualification/sdk9/webhook-live/24-cjs/application-2.txt",
+          "exit_code": 0,
+          "attempt": 2,
+          "application_sha256": "c94c8cc6d0b9ce6878ec04a44fb1cc7c25d0deff44bb035b1b78f405111dcc2b",
+          "log_sha256": "352694647dca4b2842d6e5a974b82251bdaff292a519d518b2cd9f8a323bc544",
+          "resumed_unchanged_sender_copy": true
+        },
+        "events": 58,
+        "actual_tls_requests": 59,
+        "event_kinds": [
+          "CONFIRMATION_LOSS",
+          "EXCESS_PAYMENT",
+          "INVOICE_CREATED",
+          "LATE_PAYMENT_DISCOVERED",
+          "PARTIAL_PAYMENT",
+          "PAYMENT_DETECTED",
+          "RECONCILIATION_REQUIRED",
+          "REFUND_AUTHORIZED",
+          "REFUND_CONFIRMED",
+          "REFUND_SUBMITTED",
+          "REQUESTED_AMOUNT_RECEIVED",
+          "SETTLEMENT"
+        ]
+      }
+    ],
+    "original_sdk9_12_database_sha256": "eab0a7ed743a12454521bb6ea8c168cd08489b9d102f095f40dc29d80060d359",
+    "original_sdk9_12_evidence_unchanged": true,
+    "core_nodes_started": 0,
+    "new_blocks": 0,
+    "new_financial_signatures_or_submissions": 0,
+    "native_addons_disabled": true,
+    "python_runtime_required_by_node_application": false,
+    "production_qualified": false
+  },
+  "live_contexts": 2,
+  "actual_preserved_financial_events_per_context": 58,
+  "actual_tls_requests_per_context": 59,
+  "actual_live_event_categories": 12,
+  "receiver_financial_records": 0,
+  "original_financial_database_unchanged": true,
+  "additional_core_nodes": 0,
+  "additional_blocks": 0,
+  "additional_financial_signatures_or_submissions": 0,
+  "live_attempts": {
+    "total": 3,
+    "passed": 2,
+    "failed_preserved": 1,
+    "disposition": "CommonJS harness called createRequire factory instead of a bound require for its private audit helper; failed before receiver/HTTP initialization. Reused completed Node22 delivery and resumed the verified byte-identical untouched Node24 copy; no SDK correction or repeated completed delivery."
+  },
+  "failed_consumer_declaration_attempt": {
+    "path": ".qualification/sdk9/package-13/declarations-22-esm.txt",
+    "diagnostics": 2,
+    "status": "CORRECTED"
+  },
+  "failed_unit_attempt_dispositions": [
+    "Pending-inbox test reused an existing protected backup path for its second invoice; harness supplies distinct original backup paths, preserving the backup guard",
+    "Framing resource test reproduced UTF8 allocation before the identifier bound; implementation corrected before final matrix"
+  ],
+  "package_qualification": "SDK9_13_PACKAGE_QUALIFICATION.json",
+  "package_archive_sha256": "f85cf863b9826bcfb9edc825bcdae111b820e995996533a03fac0c9826ec409f",
+  "typescript_source_sha256": {
+    "sdk/typescript/src/address-client.ts": "f985f12e7d4f8f5f1b86b907348fec85412536b92748cfb7b83b242af5ef8e1c",
+    "sdk/typescript/src/addresses.ts": "99d2560d253dcde55b9382cd4282cb3aec4e234720d1d98970b2d25d825c7271",
+    "sdk/typescript/src/amounts.ts": "30007908e3ca81b6ebab67824105e5925857243dbc7724af4dc7133985ae888d",
+    "sdk/typescript/src/blockchain.ts": "2934564881724a0cd456811d55c6fb8abad71317cc5229bac82a03f61a5cc245",
+    "sdk/typescript/src/canonical-json.ts": "db7b0896a073e9e28fe10fa2f18b169eed93cdc47a7ca81d7439781f20ecb9da",
+    "sdk/typescript/src/contracts.ts": "a77d5b5acd5db814b5b8e2002a1718126ff130825520c292980c387f3ff9da6f",
+    "sdk/typescript/src/error-registry.ts": "dc4de0efc30cc49ca015d19cfa65eaec91037fbd2c0c5a14081822831a5dffa5",
+    "sdk/typescript/src/errors.ts": "acc619a8b364dbc2cc44cdc182995564dffcddf5da2f13512ecefa7c863b73be",
+    "sdk/typescript/src/event-store.ts": "b80f217e2ce31a52ae48368d8c17c3d8215893e491d240d18012b8733b5a5aa5",
+    "sdk/typescript/src/events.ts": "05f370b16cbad26eebe832004de14051a1a7d7ccdde700392ac5cfbc24b8d9c0",
+    "sdk/typescript/src/exchange-accounting.ts": "d9dd1ae2b5f2b4920dfb433a991cf8b6113cf7eb8616e8511b12bd7ee0bec56b",
+    "sdk/typescript/src/exchange-addresses.ts": "a087dc17cec3874626f3115489ea235015e2430066b5bcf13b3d6d802715dec3",
+    "sdk/typescript/src/exchange-batches.ts": "c48e641e4a849f5cfc70897020a68d99acd6065da7c2e6ec59efb512b553e8cf",
+    "sdk/typescript/src/exchange-consolidation.ts": "f8a9d44f38bf65589459b455ea02c9b9b6d805bc182b9f5336c9cebe0281e366",
+    "sdk/typescript/src/exchange-deposits.ts": "b6cf64b331f35151c3daa4010cdac9d9224f39985f4c497db2379c016e2db99c",
+    "sdk/typescript/src/exchange-events.ts": "64f9e45b1cec0a135bc3e8004e3cecf21d65068c09dd686f6b03063567bb0065",
+    "sdk/typescript/src/exchange-fee-policy.ts": "c315df8c25cc32910f92f215443808a9ffe718210be0ccfc0a5f32fd68f7cc3f",
+    "sdk/typescript/src/exchange-history-state.ts": "596063ff178e73ef0d5ee247ba9abc36af5a0e18fc6a7edafcb89355e86bf4b6",
+    "sdk/typescript/src/exchange-history.ts": "7e61a429e800fc943116465fddb865156d4a793dd4f9d4f53d1d396a50537803",
+    "sdk/typescript/src/exchange-mercaweave.ts": "645085854e464f39d83b5327b9c7eb949a0d75139ba7ab533b523085d5fd2b16",
+    "sdk/typescript/src/exchange-models.ts": "85ffb26ee26ff84b6dae43bed0c14cee07d6555a30a36deb008deca73b55255e",
+    "sdk/typescript/src/exchange-monitoring.ts": "77a51406e7a48f36fba8afab27ec959a062650217d7c6d249ca45193c99a58d0",
+    "sdk/typescript/src/exchange-offline-signer.ts": "de6c77fabb404a5791e232caf56eb3958b998b7b3451d189e3cd92cba7939259",
+    "sdk/typescript/src/exchange-reconciliation.ts": "53349b943928482026be849e2b20b7894302d3882fdb06243f2e9765e0b0d1f4",
+    "sdk/typescript/src/exchange-recovery.ts": "da435a55dde838f43ef2042c5875bfb17a0b928e0eda8ee783b1e757e87e8938",
+    "sdk/typescript/src/exchange-selection.ts": "a46c98158473919dfc1a9519ff6a0c4f10632a319f0672698828bf43fc0fce4b",
+    "sdk/typescript/src/exchange-settlement.ts": "1a51716b357af1536b5bbbe178970d9185afa113060c7c23b36c4bc71499e8ae",
+    "sdk/typescript/src/exchange-store-addresses.ts": "1e910299edd6d21c44ab0ed9f793de1239aa2ce198fdd57e575f7921f036dcfd",
+    "sdk/typescript/src/exchange-store-batches.ts": "380ab31656aa564bf4c82ffe256aa4419dd76898f0045ebc6192248d36855676",
+    "sdk/typescript/src/exchange-store-control.ts": "9e415777a2586d6c151a52799985df1887c6ed814b489237d6ec335a696fd8be",
+    "sdk/typescript/src/exchange-store-deposits.ts": "4ce8018ba7ca7d41550696fef4f2873910cf072bc821462070f397d6cd4dec72",
+    "sdk/typescript/src/exchange-store-financial.ts": "03589f2ebb9801a6e4ea9720c3eb9e1f71090482f3cda8bea6649eaee81af82d",
+    "sdk/typescript/src/exchange-store-history.ts": "e361c2b83a241313518bc918427214c017f384031aa188656166cfe0960bad51",
+    "sdk/typescript/src/exchange-store-internal.ts": "b6c517cd998d6ff3f68e94809416de3eb36e67f91ade2714b4e30deb9912f043",
+    "sdk/typescript/src/exchange-store-reconciliation.ts": "28c3fadc6a4cdc474b0aa9807c3a08a1597f55fd08febb620483b43f4b35ffb2",
+    "sdk/typescript/src/exchange-store-settlement.ts": "5ccd168939c7fdb903e077390c23ca195ec24cccfd5ab8c94d61997c1af38415",
+    "sdk/typescript/src/exchange-store-treasury.ts": "62c21defc38c9868398be3d2b9b99e227cb83e7de01c459ebc59354d82c160c6",
+    "sdk/typescript/src/exchange-store-utils.ts": "a9b1bd97fc086803fd58451c5904b8d6f2a5a29561db6adf7163aeab0b53156f",
+    "sdk/typescript/src/exchange-store-withdrawals.ts": "add24644caf707a0ab508846a5e4c2f07aa79d65136132a3c5e709b175393b89",
+    "sdk/typescript/src/exchange-store.ts": "b6c4684678563c5abc7793a332cb8fcdcfc6646042746a3ccab5c2d87a33a545",
+    "sdk/typescript/src/exchange-treasury-types.ts": "b59ab3d1b719dc65d4416b255e27ecedb3e892f00a7e517f25b692b9c2d53e54",
+    "sdk/typescript/src/exchange-treasury.ts": "5a07f4246f9ca5264165c0f6ca764eb4e0c9074e150d05269d97335d03335296",
+    "sdk/typescript/src/exchange-wallets.ts": "0c2d29633c4cb3d945ddad243c3252855445920780841e9bc2553d2517676eb0",
+    "sdk/typescript/src/exchange-withdrawals.ts": "6a94ffe488b65611c257e27e8d9c636f58df33656797b46aada61b10485bc618",
+    "sdk/typescript/src/exchange.ts": "f735301f8f4e90c52ea355687917eac1b7ede04f66b757086bb80f1f4abffab3",
+    "sdk/typescript/src/fees.ts": "daa5fa623cf810f3b5041639cf4fc58ba6a0d6e881742d0e6436edc2953e05eb",
+    "sdk/typescript/src/index.ts": "16cfe9c5c0fa482edceed635c6ceefa5500fdaa881e84d4d3c20531a279c9b29",
+    "sdk/typescript/src/merchant-activity.ts": "2e5e7d4f5fa069b2c77aefe8c15ed2e6a2e08d48bf3143779874bb95e4660fd5",
+    "sdk/typescript/src/merchant-addresses.ts": "f5ea8f8ddf59e159634bb1461523fd880762f7a7af353bd285042244c36d6998",
+    "sdk/typescript/src/merchant-api.ts": "f5a37138e3bdda2a8ec1f476c1b9c21b72f32836a106956ba37b26c679bc2ae3",
+    "sdk/typescript/src/merchant-checkpoints.ts": "b21a19567cc6f2529873f39b6a2b68f3d58bd7335c4bee5afdc6b2d305c5adc6",
+    "sdk/typescript/src/merchant-consolidation.ts": "c82eaab40bab50159c8a73837f2e1199cfed96bee6402157e42664e4478044ae",
+    "sdk/typescript/src/merchant-events.ts": "743d6e5950e89a6e428e1b1fd0612f3e090a6fbefbfea5d8d22a055116c98398",
+    "sdk/typescript/src/merchant-handling.ts": "763768e4fbf4566676a69ee61222bdbef086e8ee152b3b1701a6a464d4fd4b0c",
+    "sdk/typescript/src/merchant-invoices.ts": "2f1bb0668f92651ac115e5718e98a6b4d713a2dfa421d37b6d75b86cb927285f",
+    "sdk/typescript/src/merchant-payment-sources.ts": "60964290d02c2e33ca53998da5fedf11ea3606e909ec9fe760ee8e23a217e193",
+    "sdk/typescript/src/merchant-payments.ts": "5362ed1bf04ef97887e013c0ec17418a4c4206817bd6bd438f6cc033eeb051ea",
+    "sdk/typescript/src/merchant-processor.ts": "63f75a81528b792537461a3a8da6dc26d2ac2a5c08db0c4b67dfefb84e8b04c4",
+    "sdk/typescript/src/merchant-refunds.ts": "5a602727d95a1fd4e33de323b271276ffc65f99744e1e8aa2bd88ba9fec77eae",
+    "sdk/typescript/src/merchant-settlement.ts": "22cabe0af1aad3833cbda1c5cd6a833fa2355b67d39ba0c01196fc7bd71f6456",
+    "sdk/typescript/src/merchant-storage.ts": "283221d3fc2d3400b1beff70e6a7c2848b6c8f1a7966b4231e526c60eac3eca8",
+    "sdk/typescript/src/merchant-treasury.ts": "596b44209d01aabd2df6605263bfd679a91190119e796081640645c2501f5487",
+    "sdk/typescript/src/merchant-uri.ts": "8edddfe085e96142cc7698b6697f95990ac1664739ef97e044c6d0394a02dd91",
+    "sdk/typescript/src/merchant-webhook-auth.ts": "b9b5658167478d6607701c8fbabf9d4105a8546ed6caf5fd8aa5a6c3b8e2dd84",
+    "sdk/typescript/src/merchant-webhook-transport.ts": "b9082ae0b7d141029cfc01aff048cb13aa5702c9213a32b11dce1220cbfbb380",
+    "sdk/typescript/src/merchant-webhooks.ts": "ac723d8aaf1b93d9e29cbcc78d60c79b0e8900ce69e1177d68bf3bcc5411e220",
+    "sdk/typescript/src/native.ts": "ec705164b2b196b7474e7d3a3ab309907f560f9f5b0383ec55757ae3d96eda2a",
+    "sdk/typescript/src/network.ts": "3d09d42d09e66d6bcaa0945e02ede29a165900bf1ecdcbfd101f9452108dc618",
+    "sdk/typescript/src/reference.ts": "9d0a79042ac24ccf7d8ea3474dc5f1c426e40a3e009c6dc1682d7ced76aeef51",
+    "sdk/typescript/src/rpc-catalogue.ts": "371634fd93527d9d2bdba499ebb0950a2d9a5e8b3f306636fafda17308a9e434",
+    "sdk/typescript/src/rpc-client.ts": "3381808446587e3c4d41fffc4ef05d621dfa4f358a94d8081e65955e7ab4ab0c",
+    "sdk/typescript/src/rpc-codec.ts": "dc2a53e3ec1ea0cb4973d6bb6799b99ada063dd6c28b65dc010bfbdc92409af0",
+    "sdk/typescript/src/rpc-config.ts": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8",
+    "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002",
+    "sdk/typescript/src/rpc-models.ts": "07c8078629b9b0ac88bac5c7589de9a9ea02a0232200f1a30462d4a2aaee831a",
+    "sdk/typescript/src/rpc-transport.ts": "8f908563c2e24bdfa3cd4b7336785aa97d6a56e6d0dc6e3f8e954727063cccfa",
+    "sdk/typescript/src/storage-internal.ts": "abbe2e5e712f89c722ab738686788be5cf9cd554852bb46cbe7ff98ad9efadbe",
+    "sdk/typescript/src/storage-migration.ts": "7db4cc960f1e806769173bb63dfccd7cf212115ec04b43135a3546e88adf0d51",
+    "sdk/typescript/src/storage-policy.ts": "b97e5dcbb1c38f656b9390d8243c38d2865f43a2c140c762be182d27b1b845e6",
+    "sdk/typescript/src/storage-schemas.ts": "621e1b4c0dc4847274df8083bb685f2c82ceba146edb8df495427ee865f7a116",
+    "sdk/typescript/src/storage-snapshot.ts": "76717f5270ddf50efad1b7afa7c99cf23d595add1954627e75d9d8658e14d8dd",
+    "sdk/typescript/src/storage-versioned.ts": "4a94f6dd3508cd4a19b993541a5cf8eb7ba566645a21c542d75ccd0f6a5b724f",
+    "sdk/typescript/src/submission-journal.ts": "3ac58300f86a32c817691bf0544af0b45e7dafc5e1ef9a640aa883837920e084",
+    "sdk/typescript/src/transactions-group-psbt.ts": "74f910e9bbc87e5f6d575f601fda802bedfe31c744c43c81ebebeeff71b7dd80",
+    "sdk/typescript/src/transactions-independent.ts": "bbebdb5e34a41720b408ad79d50525f0815ed42a03c548f7c3e1a77a29797ce7",
+    "sdk/typescript/src/transactions-mercaweave.ts": "456c44808639f197e65f74e3184bbadc19dc0455c7d799a2cdae1bc2cd884fea",
+    "sdk/typescript/src/transactions-psbt.ts": "e2dfaa5bd6d94dfe025c58d18323cad85987d571e8b730abae0f382287c3ded6",
+    "sdk/typescript/src/transactions-wire.ts": "cbfb292dd11236c3183162990bd0e2f95509b28023f31263b7d9b4cf429c7a87",
+    "sdk/typescript/src/transactions.ts": "0522bff01f5b605dc1f413f26b3b550c3f28f45dde84e7be012d58fa37c74021",
+    "sdk/typescript/src/utxo.ts": "620e49c56a9a43e795db18b6b13640b2eac8f7e7c9e9a0945172029593f225be",
+    "sdk/typescript/src/wallet-addresses.ts": "e866bf23b5b24ed8efe622ab11284773582bcb11cf238c0d9eebd4c066f2d1ae",
+    "sdk/typescript/src/wallet-backup.ts": "8d68032ac423016faa1ba15de51599656c4567a3081fdf65837ac4fda84d9110",
+    "sdk/typescript/src/wallet-checkpoints.ts": "818c1f6a2da7109a204ff816a3a2b44f1917b7bb9805283ec83b0b4f82c10653",
+    "sdk/typescript/src/wallet-core.ts": "d9407f75b56fa28de90b8b6d585e4db2a9590ec40e0513d1ee517090472e287c",
+    "sdk/typescript/src/wallet-custody.ts": "353a96586f731b1b0378c5b1eb669fb466ee17cc9105e1d385b74f4a05938b2c",
+    "sdk/typescript/src/wallet-database.ts": "c89dce61c215bb521c7482b0b7d1bac5dfd95a06dfe5794fac4200c190507b9a",
+    "sdk/typescript/src/wallet-fees.ts": "9db6969bf2f13c947c9c84f14333c951b5a1db217652731c1c1dbe4067706e68",
+    "sdk/typescript/src/wallet-group-addresses.ts": "926ce4874dc80c4ec50f21f39e9fe2c623969a8204a5d299aaf9da9bbb6ac99d",
+    "sdk/typescript/src/wallet-group-balances.ts": "508d2f09d68b886edec5602e4db3a7132d1a36994c4477543eae6ca2c303d7a5",
+    "sdk/typescript/src/wallet-group-consolidation.ts": "28a05934a64c954125e13e0fcde4c918252adfbd48a7dcfe24df8718c004ef66",
+    "sdk/typescript/src/wallet-group-fees.ts": "1bb8f5fde4b2f82cf17a81b86d7df2e099ea41021a1647902e45a80da4fec4c7",
+    "sdk/typescript/src/wallet-group-psbt.ts": "6b2a1f849151ef4bb0e9d46089bc6e9b574cbe337bc52aceba9fd93c9710b182",
+    "sdk/typescript/src/wallet-group-records.ts": "1221c8e6c2e178919a4b42de1feaba19bdce138ae20cf080a678422489086f5c",
+    "sdk/typescript/src/wallet-group-recovery.ts": "047dd22b88a76fdd24367397e8aac37794e28de9aeb7de5eddb0e679c260e078",
+    "sdk/typescript/src/wallet-group-selection.ts": "1544811655984d2e94394e263c1a9c4b27af3e797feb33f24003e8637f3c2d1e",
+    "sdk/typescript/src/wallet-group-signing.ts": "0f2b53622a40b019b9b5822b2ddc6d0c1b2db142c7cb62aa667472af73990345",
+    "sdk/typescript/src/wallet-group-store.ts": "453686e74c57946e5a1f03148486c596fc29786823bdfe3a7a04b46024492bd1",
+    "sdk/typescript/src/wallet-groups.ts": "21134270a207beef841750ea00cbe816f9afead66e94859217a65cb4e733a528",
+    "sdk/typescript/src/wallet-identity.ts": "ffcb732fc7f76c0c9050345adb36fea223b87cb57bfc137414d4980624458581",
+    "sdk/typescript/src/wallet-keys.ts": "8c6d80ca46e2122c23f8ed89935e447119c0115b29746626ee166335e4d16106",
+    "sdk/typescript/src/wallet-ledger.ts": "36c31bdec8b94d32f7ed6873c22c26c7d00b7e7fdf9f77b6bf69e975101b28d2",
+    "sdk/typescript/src/wallet-portable.ts": "07b90a8f5b46b59b1eca3e6699846e308ad39178cb12b3bf3be4c2285679ff2a",
+    "sdk/typescript/src/wallet-provider.ts": "8a5ef7e0a8ca5be8f700ff7d3c2614e976bbd76ec3e08be595f0f1da0279201c",
+    "sdk/typescript/src/wallet-psbt.ts": "1972f93685c064cfa0f66f9848d9ac64cdd6db3d36728ab97ef4c0f99c529d5d",
+    "sdk/typescript/src/wallet-readiness.ts": "134d4639c272cf51eeda00371fd3ab5a48e59a982e26c8583fce8b5405bf86b5",
+    "sdk/typescript/src/wallet-recovery-state.ts": "9547244aa9ea844edeb8a11cbd6950ef22a5db0c11612b9bcc0c714c22febf6f",
+    "sdk/typescript/src/wallet-recovery.ts": "4d48ea2b4fdf24f65bae74091c419e9bbd11911d50dcf4cac388529a694f3cc7",
+    "sdk/typescript/src/wallet-selection.ts": "e7a62b2ef3bb1626bec54495d45afebfdafd9c71674ff7499b7f71a607af37f8",
+    "sdk/typescript/src/wallet-signing-store.ts": "25ef4e39c2b10fd0cf3c0257d9493225e8f87cfa48218b7b2f39cacc8eed66cb",
+    "sdk/typescript/src/wallet-signing.ts": "0743040cd51a2bf64662fbe72717d30df5c7d2257483ec5223821b400fd1ab80",
+    "sdk/typescript/src/wallet-state.ts": "4e7174c9c01226173e253e0c67da32dbc91c45691bc1b92c8710e300c037cc7d",
+    "sdk/typescript/src/wallet-submission.ts": "8f93a621fc638bbc6fe87edb62bdeac18dde5c8bb802292abb89b429b6c32463",
+    "sdk/typescript/src/wallet-sync.ts": "a2c9bfa0b501de38483a339c77277a66db8ee7731ff126acda28e45ceedf59cc"
+  },
+  "auxiliary_source_sha256": {
+    "docs/guides/typescript/webhooks.md": "8ce1248e1bc6ed54d19d0ef7206a3aa6f2958788a08b8f708a4cf8748d178679",
+    "examples/typescript/webhook-auth.mjs": "79c75ddb840ec8a9aeb841298934bb9a56d5ac49362d63c5478d9cfef30f63d9",
+    "scripts/sdk9_webhook_acceptance.py": "2a686c2503d5984acb80dd21d3b4e70a927c0a60469faffd8a052af2ede6597f",
+    "scripts/sdk9_webhook_api_inventory.mjs": "3f2166b8de1108a2247ea5a9d51021df29f8a40fe22159ff53a62fb8e8075574",
+    "scripts/sdk9_webhook_live.py": "faa2f97a9a112be45b701736dfdd027e1174d411f5a102a50181506af8b6894e",
+    "scripts/sdk9_webhook_package_qualify.mjs": "4cd03659843533ec20238dcdbe02a5e8c9d49eff6c47492d4afa23161c386423",
+    "sdk/typescript/README.md": "7db06fd2fae6892ad06d9def3ebf939597f5e4d63bb97e2a6fae7591dfe2f0d7",
+    "sdk/typescript/tests/merchant-webhook-auth.test.mjs": "4b3f106da6a8798058774a799b85b90efe0300d9c373e8905e5988d6431750ed",
+    "sdk/typescript/tests/merchant-webhook-fixture.mjs": "c5dded7c4d6eedbb1d17d893f09093ce80f9e65969e925b003120844e0851aa5",
+    "sdk/typescript/tests/merchant-webhook-interrupt-child.mjs": "81ecabcc4edbc9ba6c1b78505177208201b477c1efd02b36b702b02b536d8b46",
+    "sdk/typescript/tests/merchant-webhook-interruption.test.mjs": "ebcd3b9d825d343ba0d2f9cdfefea0d5b4f534362a7c73a27e9ff75e79a3f58d",
+    "sdk/typescript/tests/merchant-webhook-live.mjs": "1d44e552449caabdaac7f1b0a8750c41fd36acabc20205c5b552c7a257782641",
+    "sdk/typescript/tests/merchant-webhook-tls-fixture.mjs": "cfcc8224308da34336cdf9d376dc7a91fc18681669af572ec26b56d5ddbed7d6",
+    "sdk/typescript/tests/merchant-webhook-transport.test.mjs": "b1b7e8b14b424647634360b5c63f22840a692eed3a8bcfef77b1b97097ab7584",
+    "sdk/typescript/tests/merchant-webhooks.test.mjs": "314b583f45a8ba6825498d498e1c28d06144226ca3821fbdef89b6ed26bcb16b"
+  },
+  "evidence_sha256": {
+    ".qualification/sdk9/package-13-corrected/RESULT.json": "553b76eebc2881ce726ba0a1f8fcb2e49a71d2252d2525fe85947babfd3992ce",
+    ".qualification/sdk9/webhook-live/RESULT.json": "928f209d71c444883f8c92773c7d4b020e088071d8be68092e6bbaf820d99fe1",
+    ".qualification/sdk9/webhook-live/22-esm/RESULT.json": "04cbba89a9c6c8544c0985b139152d3f739b7fb0365bde478a1fadba81b70dc1",
+    ".qualification/sdk9/webhook-live/24-cjs/RESULT.json": "f6fa663b1caeaa474de38358f306210bd44a7ddcc40b68d41254cee08a63d123",
+    ".qualification/sdk9/webhook-live/24-cjs/FIRST_ATTEMPT_DIAGNOSIS.json": "d1bfff4e208e9fc4ded18d160919dea941e9af3b618599298c81c0cc1b573420",
+    ".qualification/sdk9/webhook-live/24-cjs/EXECUTION.json": "cfa9ae3afa2eb8646780f04ee40db67b99b5fdfa8972d08d7579fcf671cad02f",
+    ".qualification/sdk9/webhooks/frame-allocation-before-fix.tap": "758e18ed0c5d3da6a932d28a63c883f15a10e20b2dfd9930027df8dbc7170f63",
+    ".qualification/sdk9/webhooks/frame-allocation-after-fix.tap": "3da3fffc0016d548a89eb7a0a4a220b91a4b47b9f6ae19c221436ff16f90f622",
+    ".qualification/sdk9/package-13/declarations-22-esm.txt": "96e855e9657549fc1a20a6c2826452ad932ab6c605f182dd73b3a1fe142eed3d",
+    ".qualification/sdk9/webhooks/adjacent-events-source24.tap": "6120aa2e9ecd8336588659e8b5dd8af1132f37e247c49da61bb66d9dcc713477",
+    ".qualification/sdk9/webhooks/interruption-source24-first.tap": "1d79b4ce72ec95ad5ed4a552d21a05b6023f5f208935ebff386931caa9149d4e",
+    ".qualification/sdk9/webhooks/inbox-budget-source24-corrected.tap": "350847bac2201fe9769ff56a873f6c2032b1162f68a9956e88b2403cd52aaea5",
+    ".qualification/sdk9/webhooks/API_INVENTORY.json": "906e92c93502d8cc37a3425688d9e350ef11ac21bddc2927fa17c4c21a7a5bf5",
+    ".qualification/sdk9/webhooks/integrity-first.txt": "c4812b9c6193f0cf13af86d419799193a47718ba20f230aa2f76f7dd885778e1",
+    ".qualification/sdk9/webhooks/example22-first.txt": "603686209838b6d706d597789c880c86fb3caf4cf88ffddf207348c5ef303ba9",
+    "docs/implementation/sdk8/SDK8_WEBHOOK_APPROVAL.json": "f34379b6b98936e80d9d969f10c92ab8520ebc69e3dd81c478a80e36035d2f7d",
+    "docs/implementation/sdk8/SDK8_WEBHOOK_REFERENCE_VECTORS.json": "4715d09ab192e31d77fe15ff923029b854412a8de069575a5ca3484b4da8c53a"
+  },
+  "public_api_inventory": {
+    "runtime_exports": 378,
+    "explicit_type_exports": 180,
+    "declaration_files": 246
+  },
+  "python_webhook_declarations_mapped": 15,
+  "python_durable_event_declarations_mapped": 9,
+  "native_backend_and_cpp_adapter_unchanged": true,
+  "native_artifacts_reused": 11,
+  "native_exports_reused": 48,
+  "core_source_and_binaries_unchanged": true,
+  "frozen_specification_hashes_verified": 110,
+  "historical_checks_reused": 3840,
+  "accepted_python_unique_source_wheel_checks_reused": 792,
+  "accepted_python_source_unchanged": true,
+  "prior_evidence_reuse": "Exact accepted source/input/native hashes; preserved SDK9.12 financial corpus copied without modifying it; persistent SDK8 TLS certificate/key reused; no Python suite, native build, mature-chain regeneration or repeated financial workflow",
+  "security": {
+    "unresolved_sdk9_high": 0,
+    "unresolved_sdk9_critical": 0,
+    "resolved_findings": [
+      {
+        "id": "SDK9-WEBHOOK-001",
+        "severity": "LOW",
+        "actual": "Public computed inspection methods emitted build-only node:util type imports into installed declarations",
+        "correction": "Private runtime prototype inspection hooks preserve redaction without public Node type imports",
+        "evidence": "Original two consumer diagnostics and all8current isolated consumer checks retained"
+      },
+      {
+        "id": "SDK9-WEBHOOK-002",
+        "severity": "LOW",
+        "actual": "Framing encoded oversized identifier text before enforcing its limit",
+        "correction": "Validate bounded text and body before UTF8 allocation; exact valid frames unchanged",
+        "evidence": "Bounded original1FAIL/corrected1PASS reproduction and all six current contexts"
+      }
+    ],
+    "notification_secrets_separate_from_wallet_custody": true,
+    "constant_time_authentication_comparison": true,
+    "no_runtime_dns_proxy_redirect": true,
+    "ssrf_policy": "Explicit administrator IP pins; exact private permission; link-local/metadata/multicast/unspecified rejected including effective IPv4-mapped classes; verified original hostname; no POST retry after TLS uncertainty",
+    "inherited_restrictions": [
+      "SDK9-NATIVE-003 LOW Node24 OpenSSL exit-allocation diagnostic; unchanged adapter/backend Node22 sanitizer evidence reused",
+      "SDK9-GROUP-001-PYTHON MEDIUM concurrent portable-group export restriction; frozen Python unchanged"
+    ]
+  },
+  "maintenance": [
+    "SDK3-BUILD-001",
+    "Coinbase100candidate versus101normal wallet selection",
+    "Ordered repeated destinations without merging",
+    "SDK4-HISTORY-001"
+  ],
+  "restrictions": [
+    "Qualified pinned Linux Node baselines only",
+    "No unrestricted production, cross-platform or release claim",
+    "No distributed exactly-once delivery claim",
+    "Notification secrets are dedicated managed buffers, not native wallet custody handles; applications protect their own copies",
+    "No direct live inter-language database interchange claim",
+    "Ordinary confirmations do not guarantee finality; merchant6/exchange24 defaults unchanged",
+    "SDK9.14-16 and all SDK10 remain open; no SDK11 or publication"
+  ],
+  "private_owner_records_excluded": true
+}

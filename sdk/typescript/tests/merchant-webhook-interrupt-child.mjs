@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: MIT
+/** Owned child exits only after the actual durable notification attempt has been reserved. */
+import{SQLiteExchangeStore,ExchangeIdentity,networkParameters,MerchantStore,SQLiteEventStore,MerchantEventStream,NotificationSecrets,WebhookSecret,WebhookDispatcher,PinnedWebhookHTTPS}from'../dist/esm/index.js';
+const config=JSON.parse(process.env.SDK9_WEBHOOK_INTERRUPT),store=await SQLiteExchangeStore.open(config.store),merchants=new MerchantStore(store,new ExchangeIdentity('exchange',networkParameters('regtest'))),events=await SQLiteEventStore.open(config.events,MerchantEventStream.identity(merchants,'shop')),stream=new MerchantEventStream(merchants,'shop',events),secret=new WebhookSecret(new Uint8Array(32).map((_,i)=>i)),secrets=new NotificationSecrets({hook:secret}),dispatcher=new WebhookDispatcher(stream,'subscription',secrets,{clock:()=>1000n});
+PinnedWebhookHTTPS.prototype.post=async()=>{process.stdout.write('OWNED_NOTIFICATION_ATTEMPT_RESERVED_EXIT73\n');process.exit(73);};await dispatcher.step();throw Error('Owned interruption did not occur at the qualified boundary');

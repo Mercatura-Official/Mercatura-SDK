@@ -173,3 +173,8 @@ export type{MerchantFinancialAuthorization,MerchantPayoutOptions}from'./merchant
 export{MerchantConsolidationPreview,MerchantConsolidation,IndependentMerchantConsolidation}from'./merchant-consolidation.js';
 export{MerchantPermission,MerchantAccessAdmin,MerchantClient,MerchantInvoiceAPI,MerchantMonitorAPI,MerchantEventsAPI,MerchantFinanceAPI}from'./merchant-api.js';
 export type{MerchantFinancialService}from'./merchant-api.js';
+export{WebhookSecret,VerifiedWebhook,WebhookRetryPolicy,webhookFrame,webhookMAC,webhookHeaders,verifyWebhook,WEBHOOK_TIMESTAMP_TOLERANCE,WEBHOOK_MAX_BODY_BYTES,WEBHOOK_AUTH_HEADERS}from'./merchant-webhook-auth.js';
+export type{WebhookHeaderCollection}from'./merchant-webhook-auth.js';
+export{WebhookEndpoint,WebhookHTTPResult,PinnedWebhookHTTPS}from'./merchant-webhook-transport.js';
+export{NotificationSecrets,WebhookDeliveryOutcome,WebhookDispatcher,InboxNotification,WebhookInbox}from'./merchant-webhooks.js';
+export type{WebhookDispatcherOptions}from'./merchant-webhooks.js';

@@ -17,7 +17,7 @@ and change addresses, bounded discovery, exact selection and fees, explicit sign
 retained-byte submission, offline PSBT, authenticated backups and attested recovery.
 Their qualification is recorded separately from complete language parity. MercaWeave wallet qualification has its own accepted SDK9.10 evidence.
 Exchange services and shared durable events have separate SDK9.11 qualification.
-Merchant controllers are implemented for SDK9.12; complete authenticated webhook parity remains a subsequent SDK9 gate. Availability
+Merchant controllers are implemented for SDK9.12; authenticated webhook controllers are implemented for their separate SDK9.13 gate. Availability
 is defined by actual public exports and recorded acceptance evidence.
 
 Qualified build/runtime baselines are Node22.24.0 and24.24.0 on Linuxx86-64,
@@ -161,3 +161,11 @@ destinations, readiness, policy and spending authorization. Application grants a
 revocable per-call capabilities, not credentials. Watch-only and noncustodial
 facades reject private financial services even for read-only requests.
 See `docs/guides/typescript/merchant.md` for qualified interfaces and restrictions.
+
+`WebhookDispatcher` and `WebhookInbox` reuse permanent event/consumer/delivery
+state. Dedicated notification secrets authenticate the approved length-framed
+HMAC-SHA3-384 envelope with300-second tolerance. Six total default attempts use
+15/60/300/900/3600-second retry delays, fresh timestamps/MACs and unchanged event
+identity/body. Pinned HTTPS uses explicit administrator destinations, verified
+hostnames, bounded resources and no runtime DNS, redirects or financial authority.
+See `docs/guides/typescript/webhooks.md` for exact formats, ownership and recovery.

@@ -2,7 +2,8 @@
 package amounts
 
 import (
-	"fmt"
+	sdkerrors "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/failure"
 	"math/big"
 )
 
@@ -57,7 +58,7 @@ func MaxFeeRateFromRPC(token string) (FeeRate, error) {
 		return FeeRate{}, e
 	}
 	if n >= 100 {
-		return FeeRate{}, fmt.Errorf("maxfeerate must be below 1 MCA/kvB")
+		return FeeRate{}, failure.New(sdkerrors.INVALID_FEE_RATE)
 	}
 	return NewFeeRate(n, 1000)
 }
@@ -118,7 +119,7 @@ func (b Balance) OutputTotal() Amount { return b.outputTotal }
 func (b Balance) Fee() Amount         { return b.fee }
 func NewBalance(input, output, fee Amount) (Balance, error) {
 	if input.units != output.units+fee.units {
-		return Balance{}, fmt.Errorf("inconsistent transaction balance")
+		return Balance{}, failure.New(sdkerrors.INVALID_TRANSACTION_BALANCE)
 	}
 	return Balance{input, output, fee}, nil
 }
@@ -130,10 +131,10 @@ func TransactionBalance(inputs []InputAmount, outputs []Amount) (Balance, error)
 	var total Amount
 	for _, v := range inputs {
 		if len(v.Outpoint) < 1 || len(v.Outpoint) > 128 {
-			return Balance{}, fmt.Errorf("invalid input identity")
+			return Balance{}, failure.New(sdkerrors.INVALID_OUTPOINT)
 		}
 		if _, ok := seen[v.Outpoint]; ok {
-			return Balance{}, fmt.Errorf("duplicate input")
+			return Balance{}, failure.New(sdkerrors.DUPLICATE_INPUT)
 		}
 		seen[v.Outpoint] = struct{}{}
 		var e error
@@ -186,7 +187,7 @@ func NewFeeLimits(maximumFee Amount, maximumRate FeeRate) (FeeLimits, error) {
 }
 func (l FeeLimits) Validate(fee Amount, size int64) error {
 	if !l.maximumRate.Valid() || size < 1 || count(size) != nil || fee.Compare(l.maximumFee) > 0 {
-		return fmt.Errorf("fee safety limit exceeded")
+		return failure.New(sdkerrors.FEE_LIMIT_EXCEEDED)
 	}
 	r, e := NewFeeRate(fee.units, size)
 	if e != nil {
@@ -194,7 +195,7 @@ func (l FeeLimits) Validate(fee Amount, size int64) error {
 	}
 	c, e := r.Compare(l.maximumRate)
 	if e != nil || c > 0 {
-		return fmt.Errorf("fee safety limit exceeded")
+		return failure.New(sdkerrors.FEE_LIMIT_EXCEEDED)
 	}
 	return nil
 }

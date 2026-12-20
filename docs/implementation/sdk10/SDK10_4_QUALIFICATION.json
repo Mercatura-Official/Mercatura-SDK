@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK10.4",
+  "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T06:14:15.097195+00:00",
+  "error_identifiers": 124,
+  "categories": 9,
+  "three_language_error_records": 141,
+  "source_unique_error_leaf_cases": 153,
+  "qualification_contexts": {
+    "source-final.jsonl": {
+      "named_pass_records": 155,
+      "unique_leaf_cases": 153,
+      "status": "PASS"
+    },
+    "race-final.jsonl": {
+      "named_pass_records": 155,
+      "unique_leaf_cases": 153,
+      "status": "PASS"
+    },
+    "cgo-disabled-final.jsonl": {
+      "named_pass_records": 155,
+      "unique_leaf_cases": 153,
+      "status": "PASS"
+    },
+    "copied-module-final.jsonl": {
+      "named_pass_records": 155,
+      "unique_leaf_cases": 153,
+      "status": "PASS"
+    },
+    "adjacent-attempt2.jsonl": {
+      "named_pass_records": 499,
+      "unique_leaf_cases": 485,
+      "status": "PASS"
+    },
+    "race-attempt3.jsonl": {
+      "named_pass_records": 497,
+      "unique_leaf_cases": 483,
+      "status": "PASS"
+    }
+  },
+  "go_vet": "PASS",
+  "implemented": [
+    "Generated stable codes/categories/registry checksums",
+    "Immutable structured Error, Core numeric codes, HTTP status and execution/compatibility/context metadata",
+    "Standard errors.Is/errors.As/code/category inspection through wrapping",
+    "Safe canonical cause wrapping; context cancellation/deadline identity; arbitrary untrusted cause text discarded",
+    "Sanitized formatting and shared JSON record parity; no remote messages or sensitive context in diagnostics",
+    "Financial uncertainty forces reconciliation; invalid retry combinations fail closed",
+    "Primitive validation errors use structured pre-dispatch SDK failures; all adjacent tests requalified"
+  ],
+  "source_sha256": {
+    "sdk/go/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/go/LICENSE": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc",
+    "sdk/go/README.md": "df7b930b66879f56501e7e18db3cbadf50f7f1c76ac87b5281415633e5750b16",
+    "sdk/go/addresses/BECH32_LICENSE.txt": "46b71a311ea1ecf22cba1c5594949f0f5d120d5780236fdcecda2e3bc572479b",
+    "sdk/go/addresses/addresses.go": "da040a193276f83d66797df60a89b42c7edb7ebac01296283fd4fc37d0d06d1c",
+    "sdk/go/addresses/addresses_test.go": "0a50e49d456be341fbb93cd8d050a9dbabb5b748ead009680b810b1e4be76614",
+    "sdk/go/addresses/constants.go": "1c9c4597679835f357407689e47d97411e000d157f917b8aac868f569660d62b",
+    "sdk/go/amounts/amounts.go": "1efdc24d235ef38a886e99dce61b4aa57be504250b6354c75b5b39560424e894",
+    "sdk/go/amounts/amounts_test.go": "ae74de37750064d59fe2517b9cac68397b77051809fc9c20d4f456a3a454f85f",
+    "sdk/go/amounts/constants.go": "c0a20e02fcc8a435c985475558fef4dd007aca92f8ce5ea1131613be6e9e8a5e",
+    "sdk/go/amounts/fees.go": "5884fcb6170638eb48681a5524693dd3170e3a608460820d13f014c3d1b0d3ea",
+    "sdk/go/amounts/testdata/monetary-v1.json": "19ef38fff896eb051e8536c7d4c6871fcc8e2b8dccc0fd3717241ad422858769",
+    "sdk/go/contracts.go": "3524e14a0fdb82c2122c8ec7110e045abf6c7114f218f6bb77964f12051d0775",
+    "sdk/go/contracts_test.go": "f9c65bed3ca91baac53fbd8848909515fc77497ca04d0cc6150ac9742ce3c77e",
+    "sdk/go/doc.go": "81d3e09fe21c84a23ea322dbb6185cc9c695253081d654f74239199ec6dc2810",
+    "sdk/go/errors/errors.go": "b856956b47ee29ecee6031e729607bc83021414a28ee2614eaae8410cc20fb25",
+    "sdk/go/errors/errors_test.go": "ca8cc42c14fe0c6b9977b59111a250b95821a61c335025693155d6c18444d784",
+    "sdk/go/errors/primitives_test.go": "f44eb0dbadea163dd9a08b351c3bf155164854586cd92ce5d710fd0b3f60a34b",
+    "sdk/go/errors/registry.go": "4eda2c5bba0a5705f15f5899c1801146385ee5c8f015f6d325973cfd9bc1ccba",
+    "sdk/go/errors/testdata/interop.json": "1dc6b45f89f4ad5363d254ba4c30b174023c50f0bb4f91243eac8f5979cb0939",
+    "sdk/go/errors/testdata/registry.json": "5ad02a422bfa48d67464811437653cae270c0abc0cabd7ab6c34c6881c0a8983",
+    "sdk/go/go.mod": "e5f414e2f147a2e3fe00122326d50206b043eb43fb950466867a0d96488095be",
+    "sdk/go/internal/failure/failure.go": "c9f8ca717287d5a5165524f90031a09389fdb9f45ae18d048a1f4bfa8d42dada",
+    "sdk/go/internal/reference/protocol.go": "769458cfb3cb18b9f7263d3959821d71898484dc3f79d3dd154c1ffb087ea4d2",
+    "sdk/go/network/network.go": "4c9ed8d1a9123fe4db6c3aa4836f44d10a6ff4eaef2b70c32e5192169c1634e2",
+    "sdk/go/network/network_test.go": "48b9040883c390d6be3dca424f0b80155d7cab5176912754aeba2227b76789db",
+    "sdk/go/network/testdata/interop.json": "0f1b8da522df358418654402a2556a305886b1e00c7589f825786e3f499060b5",
+    "sdk/go/transactions/identifiers.go": "2c1deb87c45eef5fa3c44f1ed4a7a7a0ed51450f4a40fb8fee715763fb19d8ef",
+    "sdk/go/transactions/identifiers_test.go": "e13ee675c0330a71e6529585f23689c57a99704bc73e2d22271deb09b0c79427"
+  },
+  "evidence_sha256": {
+    ".qualification/sdk10/errors/copied-module-final.jsonl": "c26770b37af7440707779856297e400eed6d1dd060407f1a9eea9dc2653a6792",
+    ".qualification/sdk10/errors/vet.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".qualification/sdk10/errors/race-attempt3.jsonl": "bce7d116042be4d92014cdf99f3140416e694b717cf95cb2ae1e4fcf0f6fbd3e",
+    ".qualification/sdk10/errors/integration-harness-attempt1.txt": "fa8d9d92a01934bfb695e433c14147503f97e18a579278ceda9c4d7723649cf4",
+    ".qualification/sdk10/errors/race-attempt2.jsonl": "07a85c07a61d78f57cf0b86c6372165e495008d2477b0aeb26f21292e4a4c341",
+    ".qualification/sdk10/errors/cgo-disabled-final.jsonl": "c6beb33d76e4404204a0789cc556d2f66caea9bb8411ba8640e9fd8e59599df6",
+    ".qualification/sdk10/errors/vet-final.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".qualification/sdk10/errors/adjacent-attempt1.jsonl": "980bc75ccd331af7e4e09f55384d39cf9ecb7d0ae8fd421e95cabdcdde611fd7",
+    ".qualification/sdk10/errors/race-final.jsonl": "e4ed07b51b09ca444715cd666c200c1041420963d1a0a0ce2a41e1103193e4f3",
+    ".qualification/sdk10/errors/source-attempt1.jsonl": "38f2402444f13400e7c661fd1ff474047d0ff1dccba4724c2e18e49dd2953ca7",
+    ".qualification/sdk10/errors/adjacent-attempt2.jsonl": "787b07c1040db581e186438701b09bd8fa4a4916b3221f637c6109a1887d219c",
+    ".qualification/sdk10/errors/source-final.jsonl": "b6339f9d5e2c5f6b0c784188239d7f1a33a028c3b88a13b3d765eb002df79991",
+    ".qualification/sdk10/errors/race-attempt1.jsonl": "e2c8cd3dfcb9fe2cdf9a283f7dc69fce37681f79b4d677ae42a136bc2691a87b"
+  },
+  "interop_evidence_sha256": {
+    ".qualification/sdk10/baseline/error-python-vectors.txt": "a1fef8c087f19314dd8b93b8894a4d493ee728ad5e79881a967649afe37f091b",
+    ".qualification/sdk10/baseline/error-typescript-vectors.txt": "932403f30ab13d18d797ce0ea2ebb10d3219fbaea95610b5d7e1d015b5067aeb"
+  },
+  "preserved_incomplete_attempts": [
+    "Initial integration helper assertion caught one unmapped static address message; correction and final adjacent/race execution retained"
+  ],
+  "limitations": [
+    "Unknown causes are deliberately redacted rather than retained with possible credential material; canonical SDK and context sentinel inspection is preserved",
+    "No new RPC/native/storage/financial implementation accepted",
+    "Synchronization remains blocked by existing HTTPS credentials; accepted SDK10 remains0/overall82"
+  ]
+}

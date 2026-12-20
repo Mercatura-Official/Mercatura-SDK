@@ -8,7 +8,8 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
-	"fmt"
+	sdkerrors "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/failure"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/reference"
 	"strings"
 )
@@ -32,7 +33,7 @@ type Activation struct {
 
 func (a Activation) validate() error {
 	if a.Height < 0 || a.Height >= 2147483647 || !a.Scheduled && a.Height != 0 {
-		return fmt.Errorf("invalid activation height")
+		return failure.New(sdkerrors.INVALID_BLOCK_HEIGHT)
 	}
 	return nil
 }
@@ -99,14 +100,14 @@ func New(name Name, options Options) (Parameters, error) {
 	}
 	d, ok := ref.Networks[name]
 	if !ok {
-		return Parameters{}, fmt.Errorf("explicit recognized network required")
+		return Parameters{}, failure.New(sdkerrors.INVALID_CONFIGURATION)
 	}
 	p := Parameters{name: name, profile: d, genesis: options.GenesisHash, v2: optional(options.MercahashV2, d.V2), mw: optional(options.MercaWeave, d.MW), witness: optional(options.WitnessResource, d.Witness)}
 	if p.genesis == "" {
 		p.genesis = d.Genesis
 	}
 	if !validHash(p.genesis) {
-		return Parameters{}, fmt.Errorf("canonical genesis hash required")
+		return Parameters{}, failure.New(sdkerrors.INVALID_HASH)
 	}
 	for _, a := range []Activation{p.v2, p.mw, p.witness} {
 		if e := a.validate(); e != nil {
@@ -115,7 +116,7 @@ func New(name Name, options Options) (Parameters, error) {
 	}
 	if name != Regtest {
 		if p.genesis != d.Genesis || p.v2 != asActivation(d.V2) || p.mw != asActivation(d.MW) || p.witness != asActivation(d.Witness) {
-			return Parameters{}, fmt.Errorf("unsupported public network override")
+			return Parameters{}, failure.New(sdkerrors.NETWORK_CONFIGURATION_MISMATCH)
 		}
 	} else {
 		allowed := p.genesis == d.Genesis
@@ -128,12 +129,12 @@ func New(name Name, options Options) (Parameters, error) {
 			}
 		}
 		if !allowed || p.witness.Scheduled {
-			return Parameters{}, fmt.Errorf("inconsistent regtest configuration")
+			return Parameters{}, failure.New(sdkerrors.NETWORK_CONFIGURATION_MISMATCH)
 		}
 	}
 	if options.SignetChallenge != nil {
 		if name != Signet || len(options.SignetChallenge) < 1 || len(options.SignetChallenge) > 10000 {
-			return Parameters{}, fmt.Errorf("invalid signet challenge")
+			return Parameters{}, failure.New(sdkerrors.NETWORK_CONFIGURATION_MISMATCH)
 		}
 		p.challenge = bytes.Clone(options.SignetChallenge)
 	}
@@ -183,16 +184,16 @@ func (p Parameters) MessageStart() []byte {
 // Address HRP, ports and a matching reported balance are not network evidence.
 func (p Parameters) VerifyIdentity(chain, genesis string, challenge []byte) error {
 	if !p.Valid() || !validHash(genesis) || p.RPCChain() != chain || p.genesis != genesis {
-		return fmt.Errorf("node network identity mismatch")
+		return failure.New(sdkerrors.NETWORK_MISMATCH)
 	}
 	if p.name == Signet && !bytes.Equal(p.ExpectedSignetChallenge(), challenge) {
-		return fmt.Errorf("missing or inconsistent signet challenge")
+		return failure.New(sdkerrors.NETWORK_CONFIGURATION_MISMATCH)
 	}
 	return nil
 }
 func (p Parameters) Activation(feature string, at int64) (bool, error) {
 	if !p.Valid() || at < 0 {
-		return false, fmt.Errorf("invalid candidate height/network")
+		return false, failure.New(sdkerrors.INVALID_BLOCK_HEIGHT)
 	}
 	var a Activation
 	switch feature {
@@ -203,13 +204,13 @@ func (p Parameters) Activation(feature string, at int64) (bool, error) {
 	case "witness_resource":
 		a = p.witness
 	default:
-		return false, fmt.Errorf("unknown activation feature")
+		return false, failure.New(sdkerrors.INVALID_PARAMETER)
 	}
 	return a.Scheduled && at >= a.Height, nil
 }
 func (p Parameters) ActivationHeight(feature string) (Activation, error) {
 	if !p.Valid() {
-		return Activation{}, fmt.Errorf("invalid network")
+		return Activation{}, failure.New(sdkerrors.INVALID_CONFIGURATION)
 	}
 	switch feature {
 	case "mercahash_v2":
@@ -219,13 +220,13 @@ func (p Parameters) ActivationHeight(feature string) (Activation, error) {
 	case "witness_resource":
 		return p.witness, nil
 	}
-	return Activation{}, fmt.Errorf("unknown activation feature")
+	return Activation{}, failure.New(sdkerrors.INVALID_PARAMETER)
 }
 
 // CapacityBytes uses absolute height and the frozen bounded doubling schedule.
 func (p Parameters) CapacityBytes(at int64) (int64, error) {
 	if !p.Valid() || at < 0 {
-		return 0, fmt.Errorf("invalid capacity height/network")
+		return 0, failure.New(sdkerrors.INVALID_BLOCK_HEIGHT)
 	}
 	var ref struct {
 		Consensus struct {

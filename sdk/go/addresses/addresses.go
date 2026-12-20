@@ -7,7 +7,8 @@ package addresses
 import (
 	"bytes"
 	"encoding/json"
-	"fmt"
+	sdkerrors "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/failure"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/network"
 	"strings"
 )
@@ -63,7 +64,7 @@ func convert(data []byte, source, target uint, pad bool) ([]byte, error) {
 	mask := uint32(1<<target - 1)
 	for _, v := range data {
 		if uint32(v)>>source != 0 {
-			return nil, fmt.Errorf("invalid address bits")
+			return nil, failure.New(sdkerrors.INVALID_ADDRESS)
 		}
 		accumulator = (accumulator<<source | uint32(v)) & uint32(1<<(source+target-1)-1)
 		available += source
@@ -77,7 +78,7 @@ func convert(data []byte, source, target uint, pad bool) ([]byte, error) {
 			result = append(result, byte(accumulator<<(target-available)&mask))
 		}
 	} else if available >= source || accumulator<<(target-available)&mask != 0 {
-		return nil, fmt.Errorf("noncanonical address padding")
+		return nil, failure.New(sdkerrors.INVALID_ADDRESS)
 	}
 	return result, nil
 }
@@ -91,7 +92,7 @@ type Address struct {
 // New constructs an immutable native address from a copied 32-byte program.
 func New(params network.Parameters, version byte, program []byte) (Address, error) {
 	if !params.Valid() || Recognize(int(version), len(program)) == Unknown {
-		return Address{}, fmt.Errorf("invalid native address")
+		return Address{}, failure.New(sdkerrors.INVALID_ADDRESS)
 	}
 	a := Address{network: params, version: version}
 	copy(a.program[:], program)
@@ -128,7 +129,7 @@ func (a Address) String() string {
 }
 func (a Address) MarshalJSON() ([]byte, error) {
 	if !a.Valid() {
-		return nil, fmt.Errorf("invalid address")
+		return nil, failure.New(sdkerrors.INVALID_ADDRESS)
 	}
 	return json.Marshal(a.String())
 }
@@ -146,36 +147,36 @@ func (a Address) Equal(b Address) bool {
 // Fully uppercase encoding is accepted and normalized; mixed case is rejected.
 func Parse(text string, params network.Parameters) (Address, error) {
 	if !params.Valid() || len(text) < 8 || len(text) > 90 || text != strings.ToLower(text) && text != strings.ToUpper(text) {
-		return Address{}, fmt.Errorf("invalid native address")
+		return Address{}, failure.New(sdkerrors.INVALID_ADDRESS)
 	}
 	for _, c := range []byte(text) {
 		if c < 33 || c > 126 {
-			return Address{}, fmt.Errorf("invalid address character")
+			return Address{}, failure.New(sdkerrors.INVALID_ADDRESS)
 		}
 	}
 	text = strings.ToLower(text)
 	at := strings.LastIndexByte(text, '1')
 	if at < 1 || at+7 > len(text) {
-		return Address{}, fmt.Errorf("invalid address separator")
+		return Address{}, failure.New(sdkerrors.INVALID_ADDRESS)
 	}
 	hrp := text[:at]
 	if hrp != params.Bech32HRP() {
-		return Address{}, fmt.Errorf("address network mismatch")
+		return Address{}, failure.New(sdkerrors.NETWORK_MISMATCH)
 	}
 	values := make([]byte, 0, len(text)-at-1)
 	for _, c := range []byte(text[at+1:]) {
 		i := strings.IndexByte(charset, c)
 		if i < 0 {
-			return Address{}, fmt.Errorf("invalid address character")
+			return Address{}, failure.New(sdkerrors.INVALID_ADDRESS)
 		}
 		values = append(values, byte(i))
 	}
 	if polymod(append(expand(hrp), values...)) != checksumConstant {
-		return Address{}, fmt.Errorf("invalid Bech32m checksum")
+		return Address{}, failure.New(sdkerrors.INVALID_ADDRESS)
 	}
 	payload := values[:len(values)-6]
 	if len(payload) < 1 {
-		return Address{}, fmt.Errorf("missing witness version")
+		return Address{}, failure.New(sdkerrors.INVALID_ADDRESS)
 	}
 	program, e := convert(payload[1:], 5, 8, false)
 	if e != nil {
@@ -190,7 +191,7 @@ type ScriptPubKey struct{ raw []byte }
 
 func NewScriptPubKey(raw []byte) (ScriptPubKey, error) {
 	if len(raw) > 16777216 {
-		return ScriptPubKey{}, fmt.Errorf("script exceeds limit")
+		return ScriptPubKey{}, failure.New(sdkerrors.RESOURCE_LIMIT_EXCEEDED)
 	}
 	return ScriptPubKey{bytes.Clone(raw)}, nil
 }
@@ -203,7 +204,7 @@ func (s ScriptPubKey) Kind() Kind {
 }
 func (s ScriptPubKey) Address(params network.Parameters) (Address, error) {
 	if s.Kind() == Unknown {
-		return Address{}, fmt.Errorf("unsupported payment script")
+		return Address{}, failure.New(sdkerrors.INVALID_ADDRESS)
 	}
 	return New(params, s.raw[0]-0x50, s.raw[2:])
 }

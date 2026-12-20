@@ -910,10 +910,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "mercatura.ExecutionOutcome",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -933,10 +935,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -956,10 +960,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -979,10 +985,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -1002,10 +1010,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -1025,10 +1035,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -1048,10 +1060,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -1071,10 +1085,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -1094,10 +1110,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -1117,10 +1135,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -1140,10 +1160,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -1163,10 +1185,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -1186,10 +1210,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -1209,10 +1235,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -1232,10 +1260,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.Error + errors.Category + errors.InCategory",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -1255,10 +1285,12 @@
         "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
       ],
       "go_package_plan": "errors",
-      "go_interface": null,
+      "go_interface": "errors.NewCore",
       "observable_behavior": "Core raw message is intentionally discarded; stable code preserved. No financial service readiness claim.",
-      "go_status": "NOT_IMPLEMENTED",
-      "tests": [],
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "tests": [
+        "SDK10_4_QUALIFICATION.json"
+      ],
       "limitations": []
     },
     {
@@ -11310,12 +11342,15 @@
           "typescript_methods": [
             "toJSON"
           ],
-          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation"
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": "Record + MarshalJSON"
         }
       ],
-      "go_interface": null,
-      "go_status": "NOT_IMPLEMENTED",
-      "evidence": []
+      "go_interface": "errors.Error",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.4",
+      "evidence": [
+        "SDK10_4_QUALIFICATION.json"
+      ]
     },
     {
       "python": "mercatura.events.__init__.NotificationTransport",

@@ -1,0 +1,2046 @@
+[
+  {
+    "code": 1001,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1001,
+      "name": "CONNECTION_FAILED",
+      "category": "transport",
+      "message": "Connection failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1002,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1002,
+      "name": "CONNECTION_TIMEOUT",
+      "category": "transport",
+      "message": "Connection timeout",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1003,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1003,
+      "name": "RESPONSE_TIMEOUT",
+      "category": "transport",
+      "message": "Response timeout",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1004,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1004,
+      "name": "REQUEST_DEADLINE_EXCEEDED",
+      "category": "transport",
+      "message": "Request deadline exceeded",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1005,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1005,
+      "name": "CONNECTION_LOST",
+      "category": "transport",
+      "message": "Connection lost",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1006,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1006,
+      "name": "CLIENT_CLOSED",
+      "category": "transport",
+      "message": "Client closed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1007,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1007,
+      "name": "REQUEST_CANCELLED",
+      "category": "transport",
+      "message": "Request cancelled",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1008,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1008,
+      "name": "POOL_ACQUISITION_TIMEOUT",
+      "category": "transport",
+      "message": "Pool acquisition timeout",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1009,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1009,
+      "name": "TRANSPORT_UNAVAILABLE",
+      "category": "transport",
+      "message": "Transport unavailable",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1010,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1010,
+      "name": "AMBIGUOUS_EXECUTION",
+      "category": "transport",
+      "message": "Ambiguous execution",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 2001,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 2001,
+      "name": "HTTP_ERROR",
+      "category": "http_authentication",
+      "message": "Http error",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 2002,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 2002,
+      "name": "AUTHENTICATION_FAILED",
+      "category": "http_authentication",
+      "message": "Authentication failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 2003,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 2003,
+      "name": "AUTHORIZATION_FAILED",
+      "category": "http_authentication",
+      "message": "Authorization failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 2004,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 2004,
+      "name": "CREDENTIALS_UNAVAILABLE",
+      "category": "http_authentication",
+      "message": "Credentials unavailable",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 2005,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 2005,
+      "name": "INVALID_COOKIE",
+      "category": "http_authentication",
+      "message": "Invalid cookie",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 2006,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 2006,
+      "name": "INSECURE_CREDENTIAL_STORAGE",
+      "category": "http_authentication",
+      "message": "Insecure credential storage",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 2007,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 2007,
+      "name": "TLS_VALIDATION_FAILED",
+      "category": "http_authentication",
+      "message": "Tls validation failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 2008,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 2008,
+      "name": "INSECURE_TRANSPORT",
+      "category": "http_authentication",
+      "message": "Insecure transport",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 2009,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 2009,
+      "name": "REDIRECT_REJECTED",
+      "category": "http_authentication",
+      "message": "Redirect rejected",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 2010,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 2010,
+      "name": "CREDENTIAL_PROVIDER_FAILED",
+      "category": "http_authentication",
+      "message": "Credential provider failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3001,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3001,
+      "name": "INVALID_JSON",
+      "category": "protocol",
+      "message": "Invalid json",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3002,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3002,
+      "name": "INVALID_JSONRPC_VERSION",
+      "category": "protocol",
+      "message": "Invalid jsonrpc version",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3003,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3003,
+      "name": "INVALID_RPC_RESPONSE",
+      "category": "protocol",
+      "message": "Invalid rpc response",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3004,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3004,
+      "name": "RESPONSE_ID_MISMATCH",
+      "category": "protocol",
+      "message": "Response id mismatch",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3005,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3005,
+      "name": "DUPLICATE_JSON_KEY",
+      "category": "protocol",
+      "message": "Duplicate json key",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3006,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3006,
+      "name": "INVALID_RPC_ERROR",
+      "category": "protocol",
+      "message": "Invalid rpc error",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3007,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3007,
+      "name": "MISSING_BATCH_RESPONSE",
+      "category": "protocol",
+      "message": "Missing batch response",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3008,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3008,
+      "name": "DUPLICATE_RESPONSE_ID",
+      "category": "protocol",
+      "message": "Duplicate response id",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3009,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3009,
+      "name": "UNEXPECTED_RESPONSE_ID",
+      "category": "protocol",
+      "message": "Unexpected response id",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3010,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3011,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3011,
+      "name": "INVALID_BATCH_RESPONSE",
+      "category": "protocol",
+      "message": "Invalid batch response",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3012,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3012,
+      "name": "INVALID_RPC_REQUEST",
+      "category": "protocol",
+      "message": "Invalid rpc request",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4001,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4001,
+      "name": "INVALID_PARAMETER",
+      "category": "validation",
+      "message": "Invalid parameter",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4002,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4002,
+      "name": "MISSING_PARAMETER",
+      "category": "validation",
+      "message": "Missing parameter",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4003,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4003,
+      "name": "UNEXPECTED_PARAMETER",
+      "category": "validation",
+      "message": "Unexpected parameter",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4004,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4004,
+      "name": "INVALID_PARAMETER_TYPE",
+      "category": "validation",
+      "message": "Invalid parameter type",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4005,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4005,
+      "name": "INVALID_RESPONSE_FIELD",
+      "category": "validation",
+      "message": "Invalid response field",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4006,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4006,
+      "name": "MISSING_RESPONSE_FIELD",
+      "category": "validation",
+      "message": "Missing response field",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4007,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4007,
+      "name": "INVALID_AMOUNT",
+      "category": "validation",
+      "message": "Invalid amount",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4008,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4008,
+      "name": "AMOUNT_OUT_OF_RANGE",
+      "category": "validation",
+      "message": "Amount out of range",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4009,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4009,
+      "name": "PRECISION_LOSS",
+      "category": "validation",
+      "message": "Precision loss",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4010,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4010,
+      "name": "ARITHMETIC_OVERFLOW",
+      "category": "validation",
+      "message": "Arithmetic overflow",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4011,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4011,
+      "name": "INVALID_FEE_RATE",
+      "category": "validation",
+      "message": "Invalid fee rate",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4012,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4012,
+      "name": "INVALID_ADDRESS",
+      "category": "validation",
+      "message": "Invalid address",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4013,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4013,
+      "name": "INVALID_HASH",
+      "category": "validation",
+      "message": "Invalid hash",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4014,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4014,
+      "name": "INVALID_TRANSACTION",
+      "category": "validation",
+      "message": "Invalid transaction",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4015,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4015,
+      "name": "INVALID_PSBT",
+      "category": "validation",
+      "message": "Invalid psbt",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4016,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4016,
+      "name": "INVALID_BLOCK_HEIGHT",
+      "category": "validation",
+      "message": "Invalid block height",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4017,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4017,
+      "name": "INVALID_WALLET_NAME",
+      "category": "validation",
+      "message": "Invalid wallet name",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4018,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4018,
+      "name": "INVALID_ENCODING",
+      "category": "validation",
+      "message": "Invalid encoding",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4019,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4019,
+      "name": "INVALID_OUTPOINT",
+      "category": "validation",
+      "message": "Invalid outpoint",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 4020,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 4020,
+      "name": "INVALID_CONFIGURATION",
+      "category": "validation",
+      "message": "Invalid configuration",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 5001,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 5001,
+      "name": "NETWORK_MISMATCH",
+      "category": "compatibility",
+      "message": "Network mismatch",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 5002,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 5002,
+      "name": "GENESIS_MISMATCH",
+      "category": "compatibility",
+      "message": "Genesis mismatch",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 5003,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 5003,
+      "name": "UNSUPPORTED_CORE_VERSION",
+      "category": "compatibility",
+      "message": "Unsupported core version",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 5004,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 5004,
+      "name": "CAPABILITY_UNAVAILABLE",
+      "category": "compatibility",
+      "message": "Capability unavailable",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 5005,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 5005,
+      "name": "UNSUPPORTED_RPC_METHOD",
+      "category": "compatibility",
+      "message": "Unsupported rpc method",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 5006,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 5006,
+      "name": "UNSUPPORTED_SCHEMA_VERSION",
+      "category": "compatibility",
+      "message": "Unsupported schema version",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 5007,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 5007,
+      "name": "NATIVE_ABI_MISMATCH",
+      "category": "compatibility",
+      "message": "Native abi mismatch",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 5008,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 5008,
+      "name": "FEATURE_NOT_ACTIVE",
+      "category": "compatibility",
+      "message": "Feature not active",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 5009,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 5009,
+      "name": "UNQUALIFIED_COMPATIBILITY",
+      "category": "compatibility",
+      "message": "Unqualified compatibility",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 5010,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 5010,
+      "name": "NETWORK_CONFIGURATION_MISMATCH",
+      "category": "compatibility",
+      "message": "Network configuration mismatch",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6001,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6001,
+      "name": "WALLET_REQUIRED",
+      "category": "wallet_recovery",
+      "message": "Wallet required",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6002,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6002,
+      "name": "WALLET_NOT_FOUND",
+      "category": "wallet_recovery",
+      "message": "Wallet not found",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6003,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6003,
+      "name": "WALLET_NOT_LOADED",
+      "category": "wallet_recovery",
+      "message": "Wallet not loaded",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6004,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6004,
+      "name": "WALLET_LOCKED",
+      "category": "wallet_recovery",
+      "message": "Wallet locked",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6005,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6005,
+      "name": "WALLET_NOT_SYNCHRONIZED",
+      "category": "wallet_recovery",
+      "message": "Wallet not synchronized",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6006,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6006,
+      "name": "RECOVERY_INCOMPLETE",
+      "category": "wallet_recovery",
+      "message": "Recovery incomplete",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6007,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6007,
+      "name": "ACCOUNTING_INCOMPLETE",
+      "category": "wallet_recovery",
+      "message": "Accounting incomplete",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6008,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6008,
+      "name": "INVALID_RECOVERY_RECORD",
+      "category": "wallet_recovery",
+      "message": "Invalid recovery record",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6009,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6009,
+      "name": "RECOVERY_AUTHENTICATION_FAILED",
+      "category": "wallet_recovery",
+      "message": "Recovery authentication failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6010,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6010,
+      "name": "RECOVERY_NETWORK_MISMATCH",
+      "category": "wallet_recovery",
+      "message": "Recovery network mismatch",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6011,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6011,
+      "name": "RECOVERY_RECORD_CONFLICT",
+      "category": "wallet_recovery",
+      "message": "Recovery record conflict",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6012,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6012,
+      "name": "RECOVERY_RANGE_EXCEEDED",
+      "category": "wallet_recovery",
+      "message": "Recovery range exceeded",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6013,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6013,
+      "name": "ISSUANCE_RECONCILIATION_REQUIRED",
+      "category": "wallet_recovery",
+      "message": "Issuance reconciliation required",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6014,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6014,
+      "name": "WALLET_CAPABILITY_UNAVAILABLE",
+      "category": "wallet_recovery",
+      "message": "Wallet capability unavailable",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6015,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6015,
+      "name": "BACKUP_FAILED",
+      "category": "wallet_recovery",
+      "message": "Backup failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 6016,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 6016,
+      "name": "RECOVERY_HISTORY_UNAVAILABLE",
+      "category": "wallet_recovery",
+      "message": "Recovery history unavailable",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7001,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7001,
+      "name": "NATIVE_LIBRARY_UNAVAILABLE",
+      "category": "cryptography",
+      "message": "Native library unavailable",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7002,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7002,
+      "name": "SECURE_RANDOMNESS_UNAVAILABLE",
+      "category": "cryptography",
+      "message": "Secure randomness unavailable",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7003,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7003,
+      "name": "KEY_GENERATION_FAILED",
+      "category": "cryptography",
+      "message": "Key generation failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7004,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7004,
+      "name": "KEY_DERIVATION_FAILED",
+      "category": "cryptography",
+      "message": "Key derivation failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7005,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7005,
+      "name": "INVALID_PUBLIC_KEY",
+      "category": "cryptography",
+      "message": "Invalid public key",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7006,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7006,
+      "name": "INVALID_PRIVATE_KEY",
+      "category": "cryptography",
+      "message": "Invalid private key",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7007,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7007,
+      "name": "INVALID_SIGNATURE",
+      "category": "cryptography",
+      "message": "Invalid signature",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7008,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7008,
+      "name": "SIGNING_FAILED",
+      "category": "cryptography",
+      "message": "Signing failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7009,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7009,
+      "name": "SIGNATURE_VERIFICATION_FAILED",
+      "category": "cryptography",
+      "message": "Signature verification failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7010,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7010,
+      "name": "KEY_COMMITMENT_MISMATCH",
+      "category": "cryptography",
+      "message": "Key commitment mismatch",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7011,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7011,
+      "name": "AUTHORIZATION_DIGEST_FAILED",
+      "category": "cryptography",
+      "message": "Authorization digest failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7012,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7012,
+      "name": "UNSUPPORTED_WITNESS_VERSION",
+      "category": "cryptography",
+      "message": "Unsupported witness version",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7013,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7013,
+      "name": "INVALID_GROUP_MANIFEST",
+      "category": "cryptography",
+      "message": "Invalid group manifest",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7014,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7014,
+      "name": "INVALID_GROUP_REFERENCE",
+      "category": "cryptography",
+      "message": "Invalid group reference",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7015,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7015,
+      "name": "INCOMPLETE_AUTHORIZATION",
+      "category": "cryptography",
+      "message": "Incomplete authorization",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 7016,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 7016,
+      "name": "CRYPTOGRAPHIC_OPERATION_FAILED",
+      "category": "cryptography",
+      "message": "Cryptographic operation failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 8001,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8001,
+      "name": "AMBIGUOUS_BROADCAST",
+      "category": "financial_safety",
+      "message": "Ambiguous broadcast",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8002,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8002,
+      "name": "FEE_LIMIT_EXCEEDED",
+      "category": "financial_safety",
+      "message": "Fee limit exceeded",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8003,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8003,
+      "name": "INSUFFICIENT_FUNDS",
+      "category": "financial_safety",
+      "message": "Insufficient funds",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8004,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8004,
+      "name": "MISSING_PREVOUT",
+      "category": "financial_safety",
+      "message": "Missing prevout",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8005,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8005,
+      "name": "DUPLICATE_INPUT",
+      "category": "financial_safety",
+      "message": "Duplicate input",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8006,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8006,
+      "name": "INVALID_TRANSACTION_BALANCE",
+      "category": "financial_safety",
+      "message": "Invalid transaction balance",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8007,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8007,
+      "name": "SPENDING_LIMIT_EXCEEDED",
+      "category": "financial_safety",
+      "message": "Spending limit exceeded",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8008,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8008,
+      "name": "RECONCILIATION_REQUIRED",
+      "category": "financial_safety",
+      "message": "Reconciliation required",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8009,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8009,
+      "name": "DUPLICATE_OPERATION",
+      "category": "financial_safety",
+      "message": "Duplicate operation",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8010,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8010,
+      "name": "CHAIN_NOT_SYNCHRONIZED",
+      "category": "financial_safety",
+      "message": "Chain not synchronized",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8011,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8011,
+      "name": "FINANCIAL_READINESS_FAILED",
+      "category": "financial_safety",
+      "message": "Financial readiness failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8012,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8012,
+      "name": "TRANSACTION_NOT_FULLY_SIGNED",
+      "category": "financial_safety",
+      "message": "Transaction not fully signed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8013,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8013,
+      "name": "TRANSACTION_POLICY_REJECTED",
+      "category": "financial_safety",
+      "message": "Transaction policy rejected",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8014,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8014,
+      "name": "OPERATION_JOURNAL_FAILED",
+      "category": "financial_safety",
+      "message": "Operation journal failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8015,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8015,
+      "name": "CONFIRMATION_REQUIREMENT_NOT_MET",
+      "category": "financial_safety",
+      "message": "Confirmation requirement not met",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8016,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8016,
+      "name": "REORGANIZATION_DETECTED",
+      "category": "financial_safety",
+      "message": "Reorganization detected",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8017,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8017,
+      "name": "AMBIGUOUS_PAYMENT",
+      "category": "financial_safety",
+      "message": "Ambiguous payment",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 8018,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 8018,
+      "name": "OPERATION_ID_CONFLICT",
+      "category": "financial_safety",
+      "message": "Operation id conflict",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": true
+    }
+  },
+  {
+    "code": 9001,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 9001,
+      "name": "REQUEST_SIZE_LIMIT_EXCEEDED",
+      "category": "resource_internal",
+      "message": "Request size limit exceeded",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 9002,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 9002,
+      "name": "RESPONSE_SIZE_LIMIT_EXCEEDED",
+      "category": "resource_internal",
+      "message": "Response size limit exceeded",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 9003,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 9003,
+      "name": "JSON_DEPTH_LIMIT_EXCEEDED",
+      "category": "resource_internal",
+      "message": "Json depth limit exceeded",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 9004,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 9004,
+      "name": "NUMERIC_TOKEN_LIMIT_EXCEEDED",
+      "category": "resource_internal",
+      "message": "Numeric token limit exceeded",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 9005,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 9005,
+      "name": "BATCH_LIMIT_EXCEEDED",
+      "category": "resource_internal",
+      "message": "Batch limit exceeded",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 9006,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 9006,
+      "name": "QUEUE_LIMIT_EXCEEDED",
+      "category": "resource_internal",
+      "message": "Queue limit exceeded",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 9007,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 9007,
+      "name": "MEMORY_ALLOCATION_FAILED",
+      "category": "resource_internal",
+      "message": "Memory allocation failed",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 9008,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 9008,
+      "name": "RESOURCE_LIMIT_EXCEEDED",
+      "category": "resource_internal",
+      "message": "Resource limit exceeded",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 9009,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 9009,
+      "name": "INTERNAL_ERROR",
+      "category": "resource_internal",
+      "message": "Internal error",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 9010,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 9010,
+      "name": "UNIMPLEMENTED_FEATURE",
+      "category": "resource_internal",
+      "message": "Unimplemented feature",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 9011,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 9011,
+      "name": "STORAGE_ERROR",
+      "category": "resource_internal",
+      "message": "Storage error",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 9012,
+    "options": {},
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 9012,
+      "name": "DEPENDENCY_UNAVAILABLE",
+      "category": "resource_internal",
+      "message": "Dependency unavailable",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 3010,
+    "options": {
+      "core_rpc_code": -2147483648,
+      "financially_sensitive": false,
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": false,
+      "core_rpc_code": -2147483648
+    }
+  },
+  {
+    "code": 3010,
+    "options": {
+      "core_rpc_code": -2147483648,
+      "financially_sensitive": true,
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": true,
+      "core_rpc_code": -2147483648
+    }
+  },
+  {
+    "code": 3010,
+    "options": {
+      "core_rpc_code": -28,
+      "financially_sensitive": false,
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": false,
+      "core_rpc_code": -28
+    }
+  },
+  {
+    "code": 3010,
+    "options": {
+      "core_rpc_code": -28,
+      "financially_sensitive": true,
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": true,
+      "core_rpc_code": -28
+    }
+  },
+  {
+    "code": 3010,
+    "options": {
+      "core_rpc_code": -18,
+      "financially_sensitive": false,
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": false,
+      "core_rpc_code": -18
+    }
+  },
+  {
+    "code": 3010,
+    "options": {
+      "core_rpc_code": -18,
+      "financially_sensitive": true,
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": true,
+      "core_rpc_code": -18
+    }
+  },
+  {
+    "code": 3010,
+    "options": {
+      "core_rpc_code": -5,
+      "financially_sensitive": false,
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": false,
+      "core_rpc_code": -5
+    }
+  },
+  {
+    "code": 3010,
+    "options": {
+      "core_rpc_code": -5,
+      "financially_sensitive": true,
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": true,
+      "core_rpc_code": -5
+    }
+  },
+  {
+    "code": 3010,
+    "options": {
+      "core_rpc_code": 0,
+      "financially_sensitive": false,
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": false,
+      "core_rpc_code": 0
+    }
+  },
+  {
+    "code": 3010,
+    "options": {
+      "core_rpc_code": 0,
+      "financially_sensitive": true,
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": true,
+      "core_rpc_code": 0
+    }
+  },
+  {
+    "code": 3010,
+    "options": {
+      "core_rpc_code": 2147483647,
+      "financially_sensitive": false,
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": false,
+      "core_rpc_code": 2147483647
+    }
+  },
+  {
+    "code": 3010,
+    "options": {
+      "core_rpc_code": 2147483647,
+      "financially_sensitive": true,
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 3010,
+      "name": "CORE_RPC_ERROR",
+      "category": "protocol",
+      "message": "Core rpc error",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": true,
+      "core_rpc_code": 2147483647
+    }
+  },
+  {
+    "code": 1005,
+    "options": {
+      "execution_state": "NOT_SUBMITTED"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1005,
+      "name": "CONNECTION_LOST",
+      "category": "transport",
+      "message": "Connection lost",
+      "retryable": false,
+      "execution_state": "NOT_SUBMITTED",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1005,
+    "options": {
+      "execution_state": "REJECTED"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1005,
+      "name": "CONNECTION_LOST",
+      "category": "transport",
+      "message": "Connection lost",
+      "retryable": false,
+      "execution_state": "REJECTED",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1005,
+    "options": {
+      "execution_state": "COMPLETED"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1005,
+      "name": "CONNECTION_LOST",
+      "category": "transport",
+      "message": "Connection lost",
+      "retryable": false,
+      "execution_state": "COMPLETED",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1005,
+    "options": {
+      "execution_state": "RPC_ERROR"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1005,
+      "name": "CONNECTION_LOST",
+      "category": "transport",
+      "message": "Connection lost",
+      "retryable": false,
+      "execution_state": "RPC_ERROR",
+      "reconciliation_required": false
+    }
+  },
+  {
+    "code": 1005,
+    "options": {
+      "execution_state": "AMBIGUOUS"
+    },
+    "record": {
+      "schema_version": 1,
+      "sdk_code": 1005,
+      "name": "CONNECTION_LOST",
+      "category": "transport",
+      "message": "Connection lost",
+      "retryable": false,
+      "execution_state": "AMBIGUOUS",
+      "reconciliation_required": false
+    }
+  }
+]

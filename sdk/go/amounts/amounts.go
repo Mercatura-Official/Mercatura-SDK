@@ -6,6 +6,8 @@ package amounts
 import (
 	"encoding/json"
 	"fmt"
+	sdkerrors "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/failure"
 	"math/big"
 	"regexp"
 	"strconv"
@@ -17,7 +19,7 @@ const maxCount int64 = 2147483647
 var amountPattern = regexp.MustCompile(`^(0|[1-9][0-9]*)(\.[0-9]{1,2})?$`)
 var rpcPattern = regexp.MustCompile(`^(-?)(0|[1-9][0-9]*)(?:\.([0-9]+))?(?:[eE]([+-]?[0-9]+))?$`)
 
-func rangeError() error { return fmt.Errorf("exact monetary value outside permitted range") }
+func rangeError() error { return failure.New(sdkerrors.AMOUNT_OUT_OF_RANGE) }
 func checked(n int64, signed bool) error {
 	low := int64(0)
 	if signed {
@@ -40,7 +42,7 @@ func strict(text string, signed bool) (int64, error) {
 		text = text[1:]
 	}
 	if !amountPattern.MatchString(text) {
-		return 0, fmt.Errorf("invalid canonical amount")
+		return 0, failure.New(sdkerrors.INVALID_AMOUNT)
 	}
 	whole, fraction, _ := strings.Cut(text, ".")
 	fraction += strings.Repeat("0", 2-len(fraction))
@@ -64,7 +66,7 @@ func RPCUnits(token string, decimals uint8, signed bool) (int64, error) {
 	}
 	m := rpcPattern.FindStringSubmatch(token)
 	if m == nil {
-		return 0, fmt.Errorf("invalid exact RPC number")
+		return 0, failure.New(sdkerrors.INVALID_AMOUNT)
 	}
 	exp := new(big.Int)
 	if m[4] != "" {
@@ -91,7 +93,7 @@ func RPCUnits(token string, decimals uint8, signed bool) (int64, error) {
 		q, r := new(big.Int), new(big.Int)
 		q.QuoRem(coefficient, power, r)
 		if r.Sign() != 0 {
-			return 0, fmt.Errorf("fractional base units")
+			return 0, failure.New(sdkerrors.PRECISION_LOSS)
 		}
 		coefficient = q
 	}
@@ -162,7 +164,7 @@ func (a Amount) MarshalJSON() ([]byte, error) { return json.Marshal(strconv.Form
 func (a *Amount) UnmarshalJSON(raw []byte) error {
 	var text string
 	if e := json.Unmarshal(raw, &text); e != nil {
-		return fmt.Errorf("base-unit JSON string required")
+		return failure.New(sdkerrors.INVALID_AMOUNT)
 	}
 	n, e := canonicalUnits(text, false)
 	if e != nil {
@@ -180,7 +182,7 @@ func canonicalUnits(text string, signed bool) (int64, error) {
 	}
 	n, e := strconv.ParseInt(text, 10, 64)
 	if e != nil || strconv.FormatInt(n, 10) != text {
-		return 0, fmt.Errorf("canonical base-unit integer required")
+		return 0, failure.New(sdkerrors.INVALID_AMOUNT)
 	}
 	return n, checked(n, signed)
 }
@@ -235,7 +237,7 @@ func (a SignedAmount) MarshalJSON() ([]byte, error) {
 func (a *SignedAmount) UnmarshalJSON(raw []byte) error {
 	var text string
 	if e := json.Unmarshal(raw, &text); e != nil {
-		return fmt.Errorf("signed base-unit JSON string required")
+		return failure.New(sdkerrors.INVALID_AMOUNT)
 	}
 	n, e := canonicalUnits(text, true)
 	if e != nil {

@@ -5,7 +5,8 @@ package transactions
 import (
 	"encoding/hex"
 	"encoding/json"
-	"fmt"
+	sdkerrors "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/failure"
 	"strconv"
 	"strings"
 )
@@ -16,11 +17,11 @@ type Hash256 [32]byte
 func ParseHash256(text string) (Hash256, error) {
 	var h Hash256
 	if len(text) != 64 || text != strings.ToLower(text) {
-		return h, fmt.Errorf("canonical lowercase 256-bit hash required")
+		return h, failure.New(sdkerrors.INVALID_HASH)
 	}
 	b, e := hex.DecodeString(text)
 	if e != nil {
-		return h, fmt.Errorf("invalid hash")
+		return h, failure.New(sdkerrors.INVALID_HASH)
 	}
 	copy(h[:], b)
 	return h, nil
@@ -107,11 +108,11 @@ func (o Outpoint) String() string {
 }
 func ParseOutpoint(text string) (Outpoint, error) {
 	if len(text) > 75 {
-		return Outpoint{}, fmt.Errorf("invalid outpoint")
+		return Outpoint{}, failure.New(sdkerrors.INVALID_OUTPOINT)
 	}
 	id, n, ok := strings.Cut(text, ":")
 	if !ok {
-		return Outpoint{}, fmt.Errorf("missing output index")
+		return Outpoint{}, failure.New(sdkerrors.INVALID_OUTPOINT)
 	}
 	tx, e := ParseTransactionID(id)
 	if e != nil {
@@ -119,7 +120,7 @@ func ParseOutpoint(text string) (Outpoint, error) {
 	}
 	index, e := strconv.ParseUint(n, 10, 32)
 	if e != nil || strconv.FormatUint(index, 10) != n {
-		return Outpoint{}, fmt.Errorf("noncanonical output index")
+		return Outpoint{}, failure.New(sdkerrors.INVALID_OUTPOINT)
 	}
 	return Outpoint{tx, uint32(index)}, nil
 }
@@ -129,7 +130,7 @@ type BlockHeight struct{ height int64 }
 
 func NewBlockHeight(n int64) (BlockHeight, error) {
 	if n < 0 {
-		return BlockHeight{}, fmt.Errorf("negative block height")
+		return BlockHeight{}, failure.New(sdkerrors.INVALID_BLOCK_HEIGHT)
 	}
 	return BlockHeight{n}, nil
 }

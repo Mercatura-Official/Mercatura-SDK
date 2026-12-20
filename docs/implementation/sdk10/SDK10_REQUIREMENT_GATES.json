@@ -556,8 +556,8 @@
       "id": "SDK10.3",
       "title": "Network and monetary primitives",
       "weight": 4,
-      "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
-      "commit": null,
+      "status": "QUALIFIED_COMMITTED_SYNC_BLOCKED",
+      "commit": "38f90255df1662bccce8715ca880e97bfc24bd92",
       "requirements": [
         {
           "id": "SDK10.3.1",
@@ -597,26 +597,32 @@
       "id": "SDK10.4",
       "title": "Unified error architecture",
       "weight": 3,
-      "status": "NOT_STARTED",
+      "status": "PASS_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
       "commit": null,
       "requirements": [
         {
           "id": "SDK10.4.1",
           "requirement": "124 numeric identities and categories; shared registry parity",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_4_QUALIFICATION.json"
+          ]
         },
         {
           "id": "SDK10.4.2",
           "requirement": "Core codes, context, outcome, compatibility and recovery states",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_4_QUALIFICATION.json"
+          ]
         },
         {
           "id": "SDK10.4.3",
           "requirement": "Structured wrapping/errors.Is/errors.As and sanitized diagnostics",
-          "status": "OPEN",
-          "evidence": []
+          "status": "QUALIFIED_PENDING_SYNC",
+          "evidence": [
+            "SDK10_4_QUALIFICATION.json"
+          ]
         }
       ]
     },

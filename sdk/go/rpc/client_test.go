@@ -16,6 +16,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -426,6 +427,13 @@ func TestCookieOwnershipRotationAndSecretDiagnostics(t *testing.T) {
 		t.Fatal(e)
 	}
 	credentials, e := provider.Credentials(context.Background(), false)
+	if runtime.GOOS != "linux" {
+		checkCode(t, e, sdk.INSECURE_CREDENTIAL_STORAGE)
+		if credentials.valid() {
+			t.Fatal("unsupported cookie provider returned credentials")
+		}
+		return
+	}
 	if e != nil || !credentials.valid() {
 		t.Fatal("owned cookie", e)
 	}
@@ -579,7 +587,15 @@ func TestCookieDefinitiveReadOnlyRefresh(t *testing.T) {
 		t.Fatal(e)
 	}
 	defer client.Close()
-	if _, e = client.Call(context.Background(), "getblockcount", nil); e != nil || f.calls.Load() != 2 {
+	_, e = client.Call(context.Background(), "getblockcount", nil)
+	if runtime.GOOS != "linux" {
+		failure := checkCode(t, e, sdk.CREDENTIALS_UNAVAILABLE)
+		if failure.Outcome() != m.NotSubmitted || f.calls.Load() != 0 || changed.Load() {
+			t.Fatal("unsupported cookie provider dispatched RPC")
+		}
+		return
+	}
+	if e != nil || f.calls.Load() != 2 {
 		t.Fatal("definitive cookie refresh", e, f.calls.Load())
 	}
 }

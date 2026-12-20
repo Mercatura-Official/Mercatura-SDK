@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK11.10",
+  "status": "PASS_QUALIFIED_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "recorded_utc": "2026-12-20T22:49:42.875945+00:00",
+  "linux-x86-64": {
+    "status": "NATIVE_RUNTIME_QUALIFIED",
+    "context": "Ubuntu 22.04 x86-64 under WSL2 with native x86-64 execution; WSL is not a Windows runtime test.",
+    "tools": [
+      "CPython 3.10.12",
+      "Node.js 22.24.0 and 24.24.0",
+      "Go 1.27.5",
+      "GCC 11.4.0"
+    ],
+    "scope": "Qualified Linux full native custody and platform-specific RPC-only modes; recorded subsystem and deployment restrictions apply."
+  },
+  "windows-x64": {
+    "status": "LIMITED_FUNCTIONALITY_QUALIFIED",
+    "runtime": "Native Windows x64 10.0.26300",
+    "owner_scope": "Owner approved only tested Windows Go RPC and applicable native C capabilities.",
+    "go_runtime": {
+      "rpc-runtime-attempt2.log": {
+        "sha256": "c204baa089a6d9419ead5ee9a2ace37fe995f9cc31dd6044fa25a3e185051e72",
+        "passing_leaf_cases": 107,
+        "unavailable_or_fixture_skips": 1
+      },
+      "amounts-runtime-attempt1.log": {
+        "sha256": "afedc65e18602f62f21601a9140ed5dd098f7540289197004ea63a97732b4261",
+        "passing_leaf_cases": 190,
+        "unavailable_or_fixture_skips": 0
+      },
+      "network-runtime-attempt1.log": {
+        "sha256": "19dfd1a6e36a84f07aa7aacee08c62b6426b150a59856e4d283b4ffe45bfa516",
+        "passing_leaf_cases": 137,
+        "unavailable_or_fixture_skips": 0
+      },
+      "addresses-runtime-attempt1.log": {
+        "sha256": "d642d4f4840e2a1dde86255a6a5d67425f4bd2020d807e16b841e6bf3778ebcb",
+        "passing_leaf_cases": 7,
+        "unavailable_or_fixture_skips": 0
+      },
+      "native-runtime-attempt1.log": {
+        "sha256": "c021c3d4d02847a970284414409416996b85b334240f74f1a0e5125b2e199a4e",
+        "passing_leaf_cases": 1,
+        "unavailable_or_fixture_skips": 19
+      },
+      "sqlite-unavailable-runtime.log": {
+        "sha256": "6212441d515dc158a7de01fc0dfc48646ba7aa4c46339182a070e649cab47d7d",
+        "passing_leaf_cases": 1,
+        "unavailable_or_fixture_skips": 0
+      }
+    },
+    "native": {
+      "compiler": "MinGW-w64 GCC 10.3.0 POSIX",
+      "abi": 65536,
+      "capabilities": 703,
+      "exports": 38,
+      "production_dll_sha256": "420f0411d062e44620b3c1dc59e8f2e8f67b680f752834de8c119c1779d5ec5d",
+      "cases": [
+        "mca_abi_types",
+        "mca_boundary_test",
+        "mca_build_test",
+        "mca_c_consumer",
+        "mca_cpp_consumer",
+        "mca_group_record_mac",
+        "mca_opaque_seed"
+      ],
+      "installed_dynamic_consumer": true,
+      "wallet_crypto_configured": false,
+      "test_executable_dll": "Installed production DLL copied into the isolated runtime directory. The independently linked test-build DLL differs in timestamps and PE checksum.",
+      "runtime_dependencies": [
+        "bcrypt.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "libgcc_s_seh-1.dll",
+        "libstdc++-6.dll",
+        "libwinpthread-1.dll via the MinGW runtime"
+      ]
+    },
+    "dispositions": {
+      "initial_go_cookie_assertions": "Linux-only success was asserted twice. Preserve the failed Windows run and verify explicit pre-dispatch rejection on Windows in the corrected tests.",
+      "custody_build": "Approved encrypted wallet profile rejects Windows at configure time.",
+      "unsupported": [
+        "Windows Python and TypeScript SDKs",
+        "Go native binding",
+        "Independent wallet cryptography and custody",
+        "SQLite-backed operations",
+        "Windows cookie credentials",
+        "Unqualified native deployment modes"
+      ]
+    },
+    "evidence_sha256": {
+      "rpc-runtime-attempt1.log": "be04717244b239987ab860bcb5a8c87acd73e577153d6158c0ec06a6fafb7197",
+      "native-custody-configure-attempt1.log": "ec4db9e0bb06581e9ddf3f9425890d25b17656c9ed697fd6bfd57d4eb13c311c",
+      "native-ctest-attempt2.txt": "22a8b9c0aaf82e0df7c6124b722a462d0fe4f094377fb37d5384f43e5c628cef",
+      "native-consumer-attempt1.log": "074c9dc750fbd3aa657f9a73a937ad5c0789c99ffe6dfc27c707b07da84cb6e6",
+      "native-profile-runtime-attempt1.log": "d50804596751d161b3f3bf791e77ed14f6e35a389a82f4e3098ac34d78435004"
+    }
+  },
+  "linux-arm64": {
+    "binary_format": "ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=ArU_e9XdXZvOzFOenc2p/4Az9ZDqiYokECiDiSzeE/3P7Vscz-kFyv3neOPeaI/eI9AXINHYK4JgN4CFHNl, BuildID[sha1]=0427df53a4d39b5c2a1220fb27d409f1771cefa4, with debug_info, not stripped",
+    "binary_sha256": "b5693e6e831acc2d9cb30b4096646b6cdcbfba53eca4384f01ba91f24865e57e",
+    "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "toolchain": "Go 1.27.5, CGO_ENABLED=0",
+    "status": "BUILD_ONLY_QUALIFIED"
+  },
+  "macos-x86-64": {
+    "binary_format": "Mach-O 64-bit x86_64 executable, flags:<|DYLDLINK|PIE>",
+    "binary_sha256": "1e1ea7570dfce88d30cb1a64e24e8528080e406bbe424f5b0cded87ead9e35e0",
+    "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "toolchain": "Go 1.27.5, CGO_ENABLED=0",
+    "status": "BUILD_ONLY_QUALIFIED"
+  },
+  "macos-arm64": {
+    "status": "NOT_AVAILABLE_FOR_QUALIFICATION",
+    "owner_scope": "Owner excluded this runtime from SDK11 and the initial release. Future native host qualification remains necessary.",
+    "scope_distinction": "Runtime not available. Existing Linux-only wallet custody profiles are a separate implementation constraint.",
+    "future_procedure": "SDK11_PLATFORM_MATRIX.md"
+  },
+  "windows-arm64": {
+    "status": "NOT_AVAILABLE_FOR_QUALIFICATION",
+    "scope": "Future platform under the frozen specifications"
+  },
+  "compatibility_source": "SDK11_PLATFORM_MATRIX.md"
+}

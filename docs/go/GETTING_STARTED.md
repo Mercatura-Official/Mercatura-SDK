@@ -3,10 +3,10 @@
 Use development version `1.0.0-dev` with pinned Core1.0.4
 (`a2e485bfa85c621a9dbace3e6a587544ac3fafdd`). This SDK implements independent
 Standard PQ and MercaWeave wallets as well as RPC, exchange and merchant workflows.
-The current development platform is Ubuntu22.04/WSL2 Linux amd64, Go1.27.5,
-GCC11.4.0 and glibc2.35. The module language minimum1.25 is not an independently
-qualified compiler. Stable release and additional-platform qualification remain
-future milestones. No package publication or stable tag is implied.
+The qualified Linux environment is Ubuntu 22.04 under WSL2 on x86-64 with Go
+1.27.5, GCC 11.4.0 and glibc 2.35. The module declares Go 1.25 as its language
+minimum. Toolchain qualification covers Go 1.27.5. For other targets and the
+approved limitations, see the [platform qualification matrix](../implementation/sdk11/SDK11_PLATFORM_MATRIX.md).
 
 ## Install and consume a checkout
 
@@ -35,6 +35,12 @@ Maintainer-only cross-language verification uses the accepted reference SDKs.
 formats, RPC and notification authentication/HTTPS. Native custody and SQLite
 opens return `DEPENDENCY_UNAVAILABLE`; a cgo-disabled build cannot persist an
 independent wallet, exchange or merchant inbox.
+
+Windows x64 qualifies the Go RPC path with cgo disabled, including application
+credentials and certificate verification. Windows cookie credentials fail
+closed. The Go native binding, independent wallet custody, and SQLite-backed
+wallet, exchange and merchant operations are unsupported on Windows. The
+separately qualified limited C DLL does not enable those Go capabilities.
 
 `CGO_ENABLED=1` requires the qualified C compiler and SQLite development headers
 and library. The qualified engine is Ubuntu SQLite3.37.2-2ubuntu0.10, public domain;

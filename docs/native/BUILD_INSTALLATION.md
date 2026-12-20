@@ -4,9 +4,14 @@ This is a local development build of SDK1.0.0-dev with reviewed ABI1.0, not a st
 public release. Native operations do not use Core RPC, a node, wallet or network.
 Keep Core1.0.4 pinned if also using the independent RPC/exchange modules.
 
-Use existing CMake>=3.22, Ninja, a C99 compiler and C++20 compiler. Linux x86-64
-GCC11.4 and Clang14 are tested. Other operating systems/architectures are planned,
-not qualified. No source or dependency download occurs during the build.
+Use existing CMake >= 3.22, Ninja, a C99 compiler and a C++20 compiler. The full
+native wallet profile is qualified on the recorded Linux x86-64 environment.
+Windows x64 has a separate limited native C profile built with MinGW and
+`MCA_WALLET_CRYPTO=OFF`. Applications must check the capability mask before
+using optional functions. The Windows profile provides the tested primitive
+operations and omits encrypted custody and backup chunks. See the
+[platform qualification matrix](../implementation/sdk11/SDK11_PLATFORM_MATRIX.md).
+The build uses local approved sources and dependencies.
 
 From the SDK checkout:
 
@@ -47,8 +52,9 @@ are compatibility checks, not authentication: verify checksums, source provenanc
 permissions and the build environment before loading executable code. Build/test
 and artifact hashes are in the [artifact record](../implementation/sdk5/SDK5_13_ARTIFACTS.json)
 and [provenance record](../implementation/sdk5/SDK5_DEPENDENCY_PROVENANCE.json).
-Local hashes do not constitute signed public-release provenance or cross-machine
-bit-for-bit reproducibility certification.
+The Linux GCC profile reproduced the accepted installation, and two copied
+source trees reproduced byte-identical artifacts with compiler source-path
+mapping. See the [SDK11 native provenance results](../implementation/sdk11/SDK11_4_QUALIFICATION.json).
 
 Setuptools84.2.1 remains pinned for restricted offline wheel builds. Explicit
 packages, include-package-data=false, approved py.typed only, exact content checks,

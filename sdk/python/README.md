@@ -59,13 +59,13 @@ available. Credential rotation does not authorize request replay.
 and never changes origin. Close it explicitly or use a context manager. Cancellation
 and connection failure after transmission leave execution ambiguous.
 
-Timeout qualification: overall monotonic budgets are checked before/after blocking
-operations and between response reads. Socket timeouts bound inactivity. Python's
-platform resolver and `http.client` header/internal read loops cannot be forcibly
-interrupted by this synchronous implementation; total deadlines and cancellation
-are cooperative, not hard wall-clock guarantees. Closing a client does not reverse
-Core execution. Idle connections expire on subsequent pool acquisition. No Windows
-or macOS runtime transport qualification is claimed.
+Socket timeouts bound inactivity. On an established socket, the monotonic total
+deadline interrupts buffered reads and network identity verification. The operating
+system resolver and application-provided credentials still have their own blocking
+and cancellation behavior. After possible dispatch, a timeout leaves the outcome
+ambiguous and financial submission requires reconciliation. Idle connections
+expire on subsequent pool acquisition. Python runtime qualification covers the
+recorded Linux environment.
 
 `RPCClient` verifies chain, genesis and Core 1.0.4 before application RPCs on each
 new connection. `READY`, synchronization and financial readiness are separate.

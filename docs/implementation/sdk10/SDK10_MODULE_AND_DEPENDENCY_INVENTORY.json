@@ -14,9 +14,12 @@
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/events",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/exchange",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/first-rpc",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/independent-wallet",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/mercaweave",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/merchant",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/notifications",
+    "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/examples/psbt",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/exchange",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/identifiers",
     "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/canonical",
@@ -122,5 +125,11 @@
     "public_types": "native opaque custody; immutable group/record/transaction values; caller-owned exact rational comparison results"
   },
   "sdk10_11_dependency_review": "No new dependency/engine/provider. Existing SQLite cgo supports exact exchange22 and dedicated Go event schema; no live database sharing claim. Explicit native engine/CGO requirements unchanged.",
-  "sdk10_12_dependency_review": "No new dependency/engine/provider. Merchant state reuses existing SQLite exchange22; QR renderer remains explicit trusted callback. Applications independently qualified with PATH=/nonexistent and CGO1/0."
+  "sdk10_12_dependency_review": "No new dependency/engine/provider. Merchant state reuses existing SQLite exchange22; QR renderer remains explicit trusted callback. Applications independently qualified with PATH=/nonexistent and CGO1/0.",
+  "sdk10_15": {
+    "qualification": "SDK10_15_QUALIFICATION.json",
+    "current_pinned_dependency_recheck": "SDK10_DEPENDENCY_SECURITY_RECHECK.json",
+    "no_application_subprocess_runtime": true,
+    "native_sqlite_installation_explicit": true
+  }
 }

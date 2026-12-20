@@ -183,6 +183,18 @@
         "sdk/go/events/store_test.go"
       ],
       "limits": "Defensive corruption hardening. No pre-correction dynamic financial exploit or accepted reference/Core/native change is claimed. Current negative regression leaves consumer delivery state unchanged."
+    },
+    {
+      "id": "SDK10-EVIDENCE-001",
+      "severity": "LOW",
+      "state": "RESOLVED_DERIVED_SUMMARIES_EXCLUDED",
+      "finding": "Final hash audit found an overwritten phase1 baseline summary and two phase7/8 qualifier stdout logs whose recorded digest was captured while the log was empty. Original expected digests and actual files remain preserved; underlying recorded test/evidence hashes are unchanged.",
+      "correction": "Exclude these three derived files from historical evidence reuse. Retain617matching underlying phase evidence files; use fresh independently recorded protected-baseline audits and current complete source/race/consumer gates. Never rewrite accepted report hashes to hide the discrepancy.",
+      "evidence": [
+        "SDK10_15_QUALIFICATION.json",
+        ".qualification/sdk10/integrated/HISTORICAL_GO_EVIDENCE_HASH_AUDIT.json"
+      ],
+      "limits": "Historical derived summary hash discrepancy only. No lost current gate, unchanged test failure suppression or unresolved security defect; all actual differences disclosed."
     }
   ],
   "inherited_matters": [

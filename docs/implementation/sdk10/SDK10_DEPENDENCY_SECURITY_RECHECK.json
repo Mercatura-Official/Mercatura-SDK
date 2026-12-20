@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "recorded_utc": "2026-12-20T20:42:48.115768+00:00",
+  "installed_hash_checks": [
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+      "sha256": "80f2dcdb46bca270633ca0438ba5d6a18fea3baa67246c3d7a1cedafd95f6d96",
+      "status": "PASS"
+    },
+    {
+      "path": "/usr/include/sqlite3.h",
+      "sha256": "de5b5775b52d5575e5e99d5bb706cdbcf6cc2328d67760f3a7823592be00e146",
+      "status": "PASS"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-11",
+      "sha256": "8523dc4c746ae72c8c27e437c272fd7d7065cca9274a16d06d2d09895d5501dc",
+      "status": "PASS"
+    },
+    {
+      "path": "/usr/share/doc/libsqlite3-0/copyright",
+      "sha256": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873",
+      "status": "PASS"
+    },
+    {
+      "path": "/usr/share/doc/gcc-11/copyright",
+      "sha256": "c2ff6bea4ff8eb81e93a10878e3a03db5015051b32272b363a6f23d3b86b11a2",
+      "status": "PASS"
+    }
+  ],
+  "toolchain_archive_sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+  "external_go_modules": [],
+  "advisory_review": [
+    {
+      "source": "https://go.dev/doc/devel/release#go1.27.5",
+      "review": "Official release record checked2026-12-20: installed1.27.5 security update published2026-12-08; relevant JSON/HTTP and compiler/runtime fixes included"
+    },
+    {
+      "source": "https://ubuntu.com/security/notices/USN-9793-1",
+      "review": "Official2026-12-14 record: installed GCC11.4.0-1ubuntu1~22.04.5 equals fixed Jammy revision"
+    },
+    {
+      "source": "https://ubuntu.com/security/notices/USN-9511-1",
+      "fallback_source": "https://lists.ubuntu.com/archives/ubuntu-security-announce/2026-December/012053.html",
+      "review": "Official notice/search and Canonical announcement confirm installed3.37.2-2ubuntu0.10 fixed Jammy revision; notice direct fetch unavailable in one browser attempt"
+    }
+  ],
+  "security_scope": "Actual pinned baseline provenance/license/known relevant advisory recheck; not an exhaustive future SDK11 security audit or certification",
+  "licenses": [
+    "SDK MIT and preserved Bech32 notice",
+    "Go BSD-3-Clause",
+    "SQLite public domain and preserved packaging notices",
+    "Existing libmercatura MIT; mldsa-native MIT; libsodium ISC; Argon2 Apache-2.0",
+    "Existing GCC/libstdc++ GPL-3.0-or-later WITH GCC-exception-3.1; compiler build/runtime exception as previously accepted"
+  ],
+  "license_references": [
+    "docs/implementation/sdk10/SDK10_TOOLCHAIN_PROVENANCE.json",
+    "docs/implementation/sdk10/SDK10_MODULE_AND_DEPENDENCY_INVENTORY.json",
+    "docs/implementation/sdk6/SDK6_WALLET_DEPENDENCY_MANIFEST.json"
+  ],
+  "new_dependencies": [],
+  "native_artifact_unchanged": true
+}

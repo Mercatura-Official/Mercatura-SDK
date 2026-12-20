@@ -96,8 +96,8 @@
       "id": "SDK10.14",
       "title": "Documentation and examples",
       "weight": 4,
-      "status": "NOT_STARTED",
-      "commit": null
+      "status": "ACCEPTED",
+      "commit": "8800e352241eda1b225abbb8c4606c4d49cfb676"
     },
     {
       "id": "SDK10.15",
@@ -114,7 +114,7 @@
       "commit": null
     }
   ],
-  "sdk10_accepted_percent": 83,
-  "overall_accepted_percent": 86.98,
-  "last_synchronized_commit": "678b6eb2ed94d4e8a968d4575a27dc7f6bdf0564"
+  "sdk10_accepted_percent": 87,
+  "overall_accepted_percent": 87.22,
+  "last_synchronized_commit": "8800e352241eda1b225abbb8c4606c4d49cfb676"
 }

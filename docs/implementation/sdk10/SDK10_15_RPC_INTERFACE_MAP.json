@@ -1,0 +1,1905 @@
+{
+  "status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+  "declarations": [
+    {
+      "python": "mercatura.rpc.client.ConnectionState",
+      "python_source": "sdk/python/src/mercatura/rpc/client.py",
+      "python_source_sha256": "ae36aa1f26e028ba935112721ced0e1a9a05d6c44fad95ffa9d6ed0c8d653209",
+      "typescript": "@mercatura/sdk.ConnectionState",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-client.ts": "3381808446587e3c4d41fffc4ef05d621dfa4f358a94d8081e65955e7ab4ab0c"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.ConnectionState",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.client.RPCClient",
+      "python_source": "sdk/python/src/mercatura/rpc/client.py",
+      "python_source_sha256": "ae36aa1f26e028ba935112721ced0e1a9a05d6c44fad95ffa9d6ed0c8d653209",
+      "typescript": "@mercatura/sdk.RPCClient",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-client.ts": "3381808446587e3c4d41fffc4ef05d621dfa4f358a94d8081e65955e7ab4ab0c"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Client",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.codec.RPCRequest",
+      "python_source": "sdk/python/src/mercatura/rpc/codec.py",
+      "python_source_sha256": "fb9edb8309fd57ea80530009cafb90f8cf7bea93c8fa6ed139806fd7c4777e79",
+      "typescript": "@mercatura/sdk.RPCRequest",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-codec.ts": "dc2a53e3ec1ea0cb4973d6bb6799b99ada063dd6c28b65dc010bfbdc92409af0"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Request",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.codec.RPCResponse",
+      "python_source": "sdk/python/src/mercatura/rpc/codec.py",
+      "python_source_sha256": "fb9edb8309fd57ea80530009cafb90f8cf7bea93c8fa6ed139806fd7c4777e79",
+      "typescript": "@mercatura/sdk.RPCResponse",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-codec.ts": "dc2a53e3ec1ea0cb4973d6bb6799b99ada063dd6c28b65dc010bfbdc92409af0"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Response",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.codec.JSONRPCCodec",
+      "python_source": "sdk/python/src/mercatura/rpc/codec.py",
+      "python_source_sha256": "fb9edb8309fd57ea80530009cafb90f8cf7bea93c8fa6ed139806fd7c4777e79",
+      "typescript": "@mercatura/sdk.JSONRPCCodec",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-codec.ts": "dc2a53e3ec1ea0cb4973d6bb6799b99ada063dd6c28b65dc010bfbdc92409af0"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Codec",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.Credentials",
+      "python_source": "sdk/python/src/mercatura/rpc/config.py",
+      "python_source_sha256": "1e69d263a353e11bf0fc14725b3c3feb673c88ae782d3531b950f7f55d708e17",
+      "typescript": "@mercatura/sdk.Credentials",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-config.ts": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Credentials",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.CredentialProvider",
+      "python_source": "sdk/python/src/mercatura/rpc/config.py",
+      "python_source_sha256": "1e69d263a353e11bf0fc14725b3c3feb673c88ae782d3531b950f7f55d708e17",
+      "typescript": "@mercatura/sdk.CredentialProvider",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-config.ts": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.CredentialProvider",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.StaticCredentials",
+      "python_source": "sdk/python/src/mercatura/rpc/config.py",
+      "python_source_sha256": "1e69d263a353e11bf0fc14725b3c3feb673c88ae782d3531b950f7f55d708e17",
+      "typescript": "@mercatura/sdk.StaticCredentials",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-config.ts": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.StaticCredentials",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.EnvironmentCredentials",
+      "python_source": "sdk/python/src/mercatura/rpc/config.py",
+      "python_source_sha256": "1e69d263a353e11bf0fc14725b3c3feb673c88ae782d3531b950f7f55d708e17",
+      "typescript": "@mercatura/sdk.EnvironmentCredentials",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-config.ts": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.EnvironmentCredentials",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.ApplicationCredentials",
+      "python_source": "sdk/python/src/mercatura/rpc/config.py",
+      "python_source_sha256": "1e69d263a353e11bf0fc14725b3c3feb673c88ae782d3531b950f7f55d708e17",
+      "typescript": "@mercatura/sdk.ApplicationCredentials",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-config.ts": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.ApplicationCredentials",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.CookieCredentials",
+      "python_source": "sdk/python/src/mercatura/rpc/config.py",
+      "python_source_sha256": "1e69d263a353e11bf0fc14725b3c3feb673c88ae782d3531b950f7f55d708e17",
+      "typescript": "@mercatura/sdk.CookieCredentials",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-config.ts": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.CookieCredentials",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.Endpoint",
+      "python_source": "sdk/python/src/mercatura/rpc/config.py",
+      "python_source_sha256": "1e69d263a353e11bf0fc14725b3c3feb673c88ae782d3531b950f7f55d708e17",
+      "typescript": "@mercatura/sdk.Endpoint",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-config.ts": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Endpoint",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.ExecutionClass",
+      "python_source": "sdk/python/src/mercatura/rpc/methods.py",
+      "python_source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
+      "typescript": "@mercatura/sdk.ExecutionClass",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Method",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.Capability",
+      "python_source": "sdk/python/src/mercatura/rpc/methods.py",
+      "python_source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
+      "typescript": "@mercatura/sdk.Capability",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.CapabilityState",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.RPCDomain",
+      "python_source": "sdk/python/src/mercatura/rpc/methods.py",
+      "python_source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
+      "typescript": "@mercatura/sdk.RPCDomain",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Method",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.RPCMethod",
+      "python_source": "sdk/python/src/mercatura/rpc/methods.py",
+      "python_source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
+      "typescript": "@mercatura/sdk.RPCMethod",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Method",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.method_registry",
+      "python_source": "sdk/python/src/mercatura/rpc/methods.py",
+      "python_source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
+      "typescript": "@mercatura/sdk.METHODS",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Catalogue",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.BlockHashRequest",
+      "python_source": "sdk/python/src/mercatura/rpc/methods.py",
+      "python_source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
+      "typescript": "@mercatura/sdk.BlockHashRequest",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.TypedClient",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.BlockHeaderRequest",
+      "python_source": "sdk/python/src/mercatura/rpc/methods.py",
+      "python_source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
+      "typescript": "@mercatura/sdk.BlockHeaderRequest",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.TypedClient",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.TxOutRequest",
+      "python_source": "sdk/python/src/mercatura/rpc/methods.py",
+      "python_source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
+      "typescript": "@mercatura/sdk.TxOutRequest",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.TypedClient",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.TypedCall",
+      "python_source": "sdk/python/src/mercatura/rpc/methods.py",
+      "python_source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
+      "typescript": "@mercatura/sdk.TypedCall",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Execute",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.TypedRPC",
+      "python_source": "sdk/python/src/mercatura/rpc/methods.py",
+      "python_source_sha256": "2e5e61b556d0758cd4bcf3927b14b5fe560aece96b8bb35883a2861d1bfc7d02",
+      "typescript": "@mercatura/sdk.TypedRPC",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-methods.ts": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.TypedClient",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.transport.TransportResponse",
+      "python_source": "sdk/python/src/mercatura/rpc/transport.py",
+      "python_source_sha256": "af43dd2d279d6bd1fe312cf463f14a78d1c750e303e49191e6be82a13d020a8f",
+      "typescript": "@mercatura/sdk.TransportResponse",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-transport.ts": "8f908563c2e24bdfa3cd4b7336785aa97d6a56e6d0dc6e3f8e954727063cccfa"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Response",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.transport.Transport",
+      "python_source": "sdk/python/src/mercatura/rpc/transport.py",
+      "python_source_sha256": "af43dd2d279d6bd1fe312cf463f14a78d1c750e303e49191e6be82a13d020a8f",
+      "typescript": "@mercatura/sdk.Transport",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-transport.ts": "8f908563c2e24bdfa3cd4b7336785aa97d6a56e6d0dc6e3f8e954727063cccfa"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Client",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.transport.HTTPTransport",
+      "python_source": "sdk/python/src/mercatura/rpc/transport.py",
+      "python_source_sha256": "af43dd2d279d6bd1fe312cf463f14a78d1c750e303e49191e6be82a13d020a8f",
+      "typescript": "@mercatura/sdk.HTTPTransport",
+      "typescript_sources": {
+        "sdk/typescript/src/rpc-transport.ts": "8f908563c2e24bdfa3cd4b7336785aa97d6a56e6d0dc6e3f8e954727063cccfa"
+      },
+      "requirements": [
+        "RPC-001",
+        "RPC-002",
+        "RPC-003"
+      ],
+      "authoritative_sources": [
+        "specifications/SDK_RPC_SCHEMA_SPECIFICATION.md",
+        "specifications/SDK_RPC_TRANSPORT_SPECIFICATION.md"
+      ],
+      "go_package_plan": "rpc",
+      "go_interface": "rpc.Client",
+      "observable_behavior": "Existing qualified Go RPC physical-socket transport, exact codec, explicit credentials/network identity, bounded cancellation/retry/batch and typed read operations. Go composes request structs and verification hooks inside public client/controllers; no arbitrary financial RPC bypass.",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "tests": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ],
+      "limitations": [
+        "Raw credential header helper is intentionally private; actual authenticated connection behavior is qualified",
+        "TLS and new-physical-socket verification are mandatory internal invariants, not replaceable application hooks",
+        "HTTP URL configuration is explicit typed EndpointOptions, not an arbitrary URL string parser",
+        "Typed request-to-RPC helpers compose actual typed operations; no empty request stub is claimed",
+        "Development Linux baseline; unchanged six inherited matters retained"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "python": "mercatura.rpc.client.RPCClient",
+      "typescript": "@mercatura/sdk.RPCClient",
+      "source": "sdk/typescript/src/rpc-client.ts",
+      "source_sha256": "3381808446587e3c4d41fffc4ef05d621dfa4f358a94d8081e65955e7ab4ab0c",
+      "methods": [
+        {
+          "python_method": "state",
+          "typescript_methods": [
+            "state"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Client.State"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "synchronized",
+          "typescript_methods": [
+            "synchronized"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Client.Synchronized"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "financially_ready",
+          "typescript_methods": [
+            "financiallyReady"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.Client.FinanciallyReady"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "for_wallet",
+          "typescript_methods": [
+            "forWallet"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.Client.ForWallet"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "call",
+          "typescript_methods": [
+            "call"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Client.Call"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "batch",
+          "typescript_methods": [
+            "batch"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Client.Batch"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "close",
+          "typescript_methods": [
+            "close"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Client.Close"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.Client",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.codec.RPCRequest",
+      "typescript": "@mercatura/sdk.RPCRequest",
+      "source": "sdk/typescript/src/rpc-codec.ts",
+      "source_sha256": "dc2a53e3ec1ea0cb4973d6bb6799b99ada063dd6c28b65dc010bfbdc92409af0",
+      "methods": [
+        {
+          "python_method": "as_object",
+          "typescript_methods": [
+            "asObject"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.Request.MarshalJSON",
+            "rpc.Codec.Decode"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.Request",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.codec.RPCResponse",
+      "typescript": "@mercatura/sdk.RPCResponse",
+      "source": "sdk/typescript/src/rpc-codec.ts",
+      "source_sha256": "dc2a53e3ec1ea0cb4973d6bb6799b99ada063dd6c28b65dc010bfbdc92409af0",
+      "methods": [
+        {
+          "python_method": "successful",
+          "typescript_methods": [
+            "successful"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Response.Successful"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.Response",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.codec.JSONRPCCodec",
+      "typescript": "@mercatura/sdk.JSONRPCCodec",
+      "source": "sdk/typescript/src/rpc-codec.ts",
+      "source_sha256": "dc2a53e3ec1ea0cb4973d6bb6799b99ada063dd6c28b65dc010bfbdc92409af0",
+      "methods": [
+        {
+          "python_method": "loads",
+          "typescript_methods": [
+            "loads"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Codec.Decode"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "dumps",
+          "typescript_methods": [
+            "dumps"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Codec.Encode"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "encode",
+          "typescript_methods": [
+            "encode"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Codec.Encode",
+            "rpc.Request.MarshalJSON"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "encode_batch",
+          "typescript_methods": [
+            "encodeBatch"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.Codec.Encode",
+            "rpc.Client.Batch"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "decode",
+          "typescript_methods": [
+            "decode"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Codec.DecodeResponse"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "decode_batch",
+          "typescript_methods": [
+            "decodeBatch"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.Client.Batch"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.Codec",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.Credentials",
+      "typescript": "@mercatura/sdk.Credentials",
+      "source": "sdk/typescript/src/rpc-config.ts",
+      "source_sha256": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8",
+      "methods": [
+        {
+          "python_method": "basic_header",
+          "typescript_methods": [
+            "basicHeader"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.NewCredentials",
+            "rpc.StaticCredentials",
+            "rpc.Client.Call"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.Credentials",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.CredentialProvider",
+      "typescript": "@mercatura/sdk.CredentialProvider",
+      "source": "sdk/typescript/src/rpc-config.ts",
+      "source_sha256": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8",
+      "methods": [
+        {
+          "python_method": "get_credentials",
+          "typescript_methods": [
+            "getCredentials"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.CredentialProvider.Credentials"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.CredentialProvider",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.StaticCredentials",
+      "typescript": "@mercatura/sdk.StaticCredentials",
+      "source": "sdk/typescript/src/rpc-config.ts",
+      "source_sha256": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8",
+      "methods": [
+        {
+          "python_method": "get_credentials",
+          "typescript_methods": [
+            "getCredentials"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.StaticCredentials",
+            "rpc.CredentialProvider.Credentials"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.StaticCredentials",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.EnvironmentCredentials",
+      "typescript": "@mercatura/sdk.EnvironmentCredentials",
+      "source": "sdk/typescript/src/rpc-config.ts",
+      "source_sha256": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8",
+      "methods": [
+        {
+          "python_method": "get_credentials",
+          "typescript_methods": [
+            "getCredentials"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.EnvironmentCredentials.Credentials"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.EnvironmentCredentials",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.ApplicationCredentials",
+      "typescript": "@mercatura/sdk.ApplicationCredentials",
+      "source": "sdk/typescript/src/rpc-config.ts",
+      "source_sha256": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8",
+      "methods": [
+        {
+          "python_method": "get_credentials",
+          "typescript_methods": [
+            "getCredentials"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.ApplicationCredentials.Credentials"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.ApplicationCredentials",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.CookieCredentials",
+      "typescript": "@mercatura/sdk.CookieCredentials",
+      "source": "sdk/typescript/src/rpc-config.ts",
+      "source_sha256": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8",
+      "methods": [
+        {
+          "python_method": "get_credentials",
+          "typescript_methods": [
+            "getCredentials"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.CookieCredentials.Credentials"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.CookieCredentials",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.config.Endpoint",
+      "typescript": "@mercatura/sdk.Endpoint",
+      "source": "sdk/typescript/src/rpc-config.ts",
+      "source_sha256": "693d7f027cf8d8add0f7a3ef5c347f44cdd3729db75fdc519847ee56ffae42d8",
+      "methods": [
+        {
+          "python_method": "from_url",
+          "typescript_methods": [
+            "fromURL"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.NewEndpoint"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "path",
+          "typescript_methods": [
+            "path"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Endpoint.Path"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "for_wallet",
+          "typescript_methods": [
+            "forWallet"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.Endpoint.ForWallet"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "tls_context",
+          "typescript_methods": [
+            "trustedCA"
+          ],
+          "disposition": "TLS construction is encapsulated by HTTPTransport with mandatory certificate/hostname/minimum-version checks; no mutable TLS context is exposed.",
+          "go_equivalent": [
+            "rpc.NewEndpoint",
+            "rpc.New",
+            "rpc.Client.Call"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.Endpoint",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.RPCMethod",
+      "typescript": "@mercatura/sdk.RPCMethod",
+      "source": "sdk/typescript/src/rpc-methods.ts",
+      "source_sha256": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002",
+      "methods": [
+        {
+          "python_method": "domain",
+          "typescript_methods": [
+            "domain"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Method.Domain"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "operational",
+          "typescript_methods": [
+            "operational"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Method.Operational"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.Method",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.BlockHashRequest",
+      "typescript": "@mercatura/sdk.BlockHashRequest",
+      "source": "sdk/typescript/src/rpc-methods.ts",
+      "source_sha256": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002",
+      "methods": [
+        {
+          "python_method": "to_rpc",
+          "typescript_methods": [
+            "toRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.TypedClient.BlockHash"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.TypedClient",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.BlockHeaderRequest",
+      "typescript": "@mercatura/sdk.BlockHeaderRequest",
+      "source": "sdk/typescript/src/rpc-methods.ts",
+      "source_sha256": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002",
+      "methods": [
+        {
+          "python_method": "to_rpc",
+          "typescript_methods": [
+            "toRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.TypedClient.BlockHeader"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.TypedClient",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.TxOutRequest",
+      "typescript": "@mercatura/sdk.TxOutRequest",
+      "source": "sdk/typescript/src/rpc-methods.ts",
+      "source_sha256": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002",
+      "methods": [
+        {
+          "python_method": "to_rpc",
+          "typescript_methods": [
+            "toRpc"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.TypedClient.TxOut"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.TypedClient",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.methods.TypedRPC",
+      "typescript": "@mercatura/sdk.TypedRPC",
+      "source": "sdk/typescript/src/rpc-methods.ts",
+      "source_sha256": "292dda07fb485f42d7d3e87b2c41889ed25d11937c7c4a99f743ab223ba81002",
+      "methods": [
+        {
+          "python_method": "execute",
+          "typescript_methods": [
+            "execute"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Execute"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "chain_info",
+          "typescript_methods": [
+            "chainInfo"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.TypedClient.ChainInfo"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "network_info",
+          "typescript_methods": [
+            "networkInfo"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.TypedClient.NetworkInfo"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "block_hash",
+          "typescript_methods": [
+            "blockHash"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.TypedClient.BlockHash"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "block_header",
+          "typescript_methods": [
+            "blockHeader"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.TypedClient.BlockHeader"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "tx_out",
+          "typescript_methods": [
+            "txOut"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.TypedClient.TxOut"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "wallet_info",
+          "typescript_methods": [
+            "walletInfo"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.TypedClient.WalletInfo"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "wallet_transaction",
+          "typescript_methods": [
+            "walletTransaction"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.TypedClient.WalletTransaction"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "capability",
+          "typescript_methods": [
+            "capability"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Client.Capability"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.TypedClient",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.transport.Transport",
+      "typescript": "@mercatura/sdk.Transport",
+      "source": "sdk/typescript/src/rpc-transport.ts",
+      "source_sha256": "8f908563c2e24bdfa3cd4b7336785aa97d6a56e6d0dc6e3f8e954727063cccfa",
+      "methods": [
+        {
+          "python_method": "request",
+          "typescript_methods": [
+            "request"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Client.Call",
+            "rpc.Client.Do"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "set_connection_verifier",
+          "typescript_methods": [
+            "setConnectionVerifier"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.New",
+            "rpc.Client.Call"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "close",
+          "typescript_methods": [
+            "close"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Client.Close"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.Client",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    },
+    {
+      "python": "mercatura.rpc.transport.HTTPTransport",
+      "typescript": "@mercatura/sdk.HTTPTransport",
+      "source": "sdk/typescript/src/rpc-transport.ts",
+      "source_sha256": "8f908563c2e24bdfa3cd4b7336785aa97d6a56e6d0dc6e3f8e954727063cccfa",
+      "methods": [
+        {
+          "python_method": "set_connection_verifier",
+          "typescript_methods": [
+            "setConnectionVerifier"
+          ],
+          "disposition": "Identical observable operation with idiomatic naming/async return or inherited implementation",
+          "go_equivalent": [
+            "rpc.New",
+            "rpc.Client.Call"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "request",
+          "typescript_methods": [
+            "request"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Client.Call",
+            "rpc.Client.Do"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        },
+        {
+          "python_method": "close",
+          "typescript_methods": [
+            "close"
+          ],
+          "disposition": "Equivalent named operation",
+          "go_equivalent": [
+            "rpc.Client.Close"
+          ],
+          "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+          "evidence": [
+            "SDK10_5_QUALIFICATION.json",
+            "SDK10_6_QUALIFICATION.json",
+            "SDK10_15_QUALIFICATION.json"
+          ],
+          "composition": "Composed typed encoding/authentication/transport contracts; physical connection verification and basic/TLS credential mechanics stay private mandatory invariants. No raw financial bypass or separately exported secret header is introduced."
+        }
+      ],
+      "go_interface": "rpc.Client",
+      "go_status": "QUALIFIED_PENDING_SYNC_SDK10.15",
+      "evidence": [
+        "SDK10_5_QUALIFICATION.json",
+        "SDK10_6_QUALIFICATION.json",
+        "SDK10_15_QUALIFICATION.json"
+      ]
+    }
+  ],
+  "explanation": "SDK10.5 already qualified implementation. Final audit detected25 declaration/18 class statuses were not propagated into combined compatibility map; this reconciles real existing behavior/evidence without claiming code was missing or adding public bypasses."
+}

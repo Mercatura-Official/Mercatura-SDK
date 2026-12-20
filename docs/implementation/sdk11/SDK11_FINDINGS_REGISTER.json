@@ -55,5 +55,19 @@
       "evidence": "SDK11_1_QUALIFICATION.json"
     }
   ],
-  "sdk11_findings": []
+  "sdk11_findings": [
+    {
+      "id": "SDK11-NATIVE-001",
+      "severity": "LOW",
+      "component": "Native build provenance",
+      "evidence": "SDK11_4_QUALIFICATION.json",
+      "impact": "Default builds embed developer paths and vary by checkout, complicating provenance comparisons.",
+      "conditions": "Release builds use the existing compile flags from different source roots.",
+      "mitigation": "Use compiler source prefix mapping in qualification builds and preserve accepted artifacts.",
+      "verification": "The original installation was reproduced with its original prefix; two independently built normalized installations matched all 11 entries.",
+      "remaining_restrictions": "The result applies to the recorded build profile; SDK12 must carry the mapped flags into any release recipe that claims bit reproducibility.",
+      "release_implications": "Required to substantiate reproducible binaries across checkout locations.",
+      "disposition": "MITIGATED"
+    }
+  ]
 }

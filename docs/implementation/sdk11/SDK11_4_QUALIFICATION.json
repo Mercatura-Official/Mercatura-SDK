@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK11.4",
+  "status": "PASS_QUALIFIED_PENDING_COMMIT_AND_AUTHORITATIVE_SYNCHRONIZATION",
+  "sdk_source": "61b72aedec16386d680207325967587403a147b8",
+  "core_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "source_method": "Independent git archive extractions of native, LICENSE and the frozen SDK6 wallet dependency manifest. Later test builds add accepted specification, ABI and vector files in the isolated source tree.",
+  "build_profile": {
+    "c_compiler": "GCC 11.4.0",
+    "cxx_compiler": "G++ 11.4.0",
+    "linker": "GNU ld 2.38",
+    "generator": "Ninja 1.10.1",
+    "cmake": "3.31.10",
+    "mode": "Release",
+    "BUILD_TESTING": "OFF",
+    "MCA_WARNINGS_AS_ERRORS": "ON",
+    "MCA_WALLET_CRYPTO": "ON by Linux default",
+    "source_path_flags": "CFLAGS and CXXFLAGS set -ffile-prefix-map=<isolated source>=/usr/src/mercatura-sdk"
+  },
+  "build_results": {
+    "unmapped_a": {
+      "libmercatura.so": "e436e6149a9da01d086b65a4787182272b056f2545e3a68f843695ed90bb20a0",
+      "libmercatura.a": "8eadcd88bae8083270c5547518508e184f105472364e1c3c96fa691353c95f2c"
+    },
+    "unmapped_b": {
+      "libmercatura.so": "ab831c1b018fd347d46f746c1d44f921fcdec717b27f4aeb2372bb588ded09fb",
+      "libmercatura.a": "96ad5271f4d85fc0aa7245dfc41dc85d101e9850dc478e54b3f8c8cf735f042a"
+    },
+    "legacy_prefix": "Mapping the isolated tree to the original checkout prefix reproduced all 11 SDK7 installation entries bit for bit, including both libraries.",
+    "normalized_prefix": "Two independent build directories reproduced all 11 installed entries bit for bit. No host checkout path in either qualified Linux library.",
+    "production_artifacts_replaced": false
+  },
+  "inventory": {
+    "include/mercatura/mercatura.h": {
+      "sha256": "8a3a8561a8ca3288279d343ac4aef0668ccb2e81ac4a246a231fff18f74f5137",
+      "symlink": null
+    },
+    "lib/libmercatura.a": {
+      "sha256": "b521da76f6ace9b9658e014d0ca6875991b5a18eea814ac9f6bb7cb2be86a895",
+      "symlink": null
+    },
+    "lib/libmercatura.so": {
+      "sha256": "24d6ad6f3a6ca2765f147380fd5cff742604eb39d2336e4e18c02a008ba77f8d",
+      "symlink": "libmercatura.so.1"
+    },
+    "lib/libmercatura.so.1": {
+      "sha256": "24d6ad6f3a6ca2765f147380fd5cff742604eb39d2336e4e18c02a008ba77f8d",
+      "symlink": "libmercatura.so.1.0.0"
+    },
+    "lib/libmercatura.so.1.0.0": {
+      "sha256": "24d6ad6f3a6ca2765f147380fd5cff742604eb39d2336e4e18c02a008ba77f8d",
+      "symlink": null
+    },
+    "share/libmercatura/SDK6_WALLET_DEPENDENCY_MANIFEST.json": {
+      "sha256": "09ca27bfc96bbc9c9845010aeaa3ff09b02ebb1b4efb0bab4407f408a2d8c62e",
+      "symlink": null
+    },
+    "share/libmercatura/licenses/ARGON2-LICENSE": {
+      "sha256": "220f8736a89ff51c92ef3d497f413b48e6cf1df3d6278bc909c6308c78e1718e",
+      "symlink": null
+    },
+    "share/libmercatura/licenses/CORE-COPYING": {
+      "sha256": "b028769f3852a9368ab10bd754ff01ebb741f84a2fa658c9aff82a631bc6ecfc",
+      "symlink": null
+    },
+    "share/libmercatura/licenses/MLDSA-LICENSE": {
+      "sha256": "22f7173776d0a36d3f13ec1f45d51e0502e67d17e384bddf39690d833974ff93",
+      "symlink": null
+    },
+    "share/libmercatura/licenses/SDK-LICENSE": {
+      "sha256": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc",
+      "symlink": null
+    },
+    "share/libmercatura/licenses/SODIUM-LICENSE": {
+      "sha256": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683",
+      "symlink": null
+    }
+  },
+  "abi": {
+    "format": "ELF64 x86-64 little-endian",
+    "soname": "libmercatura.so.1",
+    "version": 65536,
+    "capabilities": 1023,
+    "exports": [
+      "mca_double_sha256",
+      "mca_get_abi_version",
+      "mca_get_capabilities",
+      "mca_get_domain",
+      "mca_get_library_version",
+      "mca_hkdf_sha3_384",
+      "mca_hmac_sha3_384",
+      "mca_master_seed_destroy",
+      "mca_master_seed_export",
+      "mca_master_seed_generate",
+      "mca_master_seed_import",
+      "mca_master_seed_keypair",
+      "mca_master_seed_memory_status",
+      "mca_mercaweave_address_nonce",
+      "mca_mercaweave_key_commitment",
+      "mca_mercaweave_keypair_derive",
+      "mca_mercaweave_records_mac",
+      "mca_mldsa65_keypair_from_seed",
+      "mca_mldsa65_keypair_generate",
+      "mca_mldsa65_sign",
+      "mca_mldsa65_verify",
+      "mca_portable_export",
+      "mca_portable_import",
+      "mca_pqh384",
+      "mca_public_key_destroy",
+      "mca_public_key_export",
+      "mca_public_key_import",
+      "mca_random_bytes",
+      "mca_secret_key_destroy",
+      "mca_secret_key_export",
+      "mca_secret_key_memory_status",
+      "mca_secret_key_public_key",
+      "mca_sha256",
+      "mca_sha3_384",
+      "mca_standard_key_commitment",
+      "mca_standard_keypair_derive",
+      "mca_tagged_sha256",
+      "mca_validate_protocol_context",
+      "mca_wallet_crypto_profile",
+      "mca_wallet_key_destroy",
+      "mca_wallet_key_generate",
+      "mca_wallet_key_memory_status",
+      "mca_wallet_key_open_chunk",
+      "mca_wallet_key_open_seed",
+      "mca_wallet_key_seal_chunk",
+      "mca_wallet_key_seal_seed",
+      "mca_wallet_key_unwrap",
+      "mca_wallet_key_wrap"
+    ],
+    "static_archive_manifest_sha256": "35f73702f02f541ec9c5fab73e8b2795d21f624dc0ffe2c059e7c69f53d96330"
+  },
+  "dynamic_dependencies": [
+    "libstdc++.so.6",
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux-x86-64.so.2"
+  ],
+  "hardening": {
+    "nonexecutable_stack": true,
+    "gnu_relro": true,
+    "bind_now": false,
+    "rpath_or_runpath": false,
+    "note": "Existing toolchain hardening profile. Immediate symbol binding and full RELRO were not enabled by this profile."
+  },
+  "symbol_scope": "No linker test-wrap or sanitizer symbols in production shared or static artifacts. Internal static archive symbols are implementation details. The public runtime ABI is the exact 48 dynamic symbols.",
+  "verification": {
+    "native_unique_cases": 18,
+    "attempts": [
+      {
+        "log": "ctest.log",
+        "sha256": "9aba5fbc6def143cdf11bb8247fdb208b34595ea03c7f38c70d33bc4de9df0ab"
+      },
+      {
+        "log": "ctest-attempt2.log",
+        "sha256": "ed17a46a990e75b651fc6629125cc91bbfa5ad2dfa5921bcad2e235ceccadc12"
+      },
+      {
+        "log": "ctest-domains-attempt3.log",
+        "sha256": "6968645aa04688567d38627fe91278edadc684927de059318793edf5d0c63d7c"
+      }
+    ],
+    "fixture_recovery": "First run omitted frozen ABI and domain fixture inputs. Second run restored ABI and specifications. Third run completed the remaining frozen domain case after restoring vectors. The tested library matches both production artifacts.",
+    "tests": [
+      "native_backend_failure_classification",
+      "native_build_contract",
+      "native_domains",
+      "native_encrypted_custody",
+      "native_exception_translation",
+      "native_group_record_mac",
+      "native_hash_kdf",
+      "native_malformed_lifecycle_concurrency",
+      "native_mldsa65",
+      "native_opaque_seed_keypair",
+      "native_os_randomness",
+      "native_pinned_core_parity",
+      "native_portable_and_backup_recovery",
+      "native_public_symbol_inventory",
+      "native_reviewed_abi_types",
+      "native_secure_memory",
+      "public_c_consumer",
+      "public_cpp_consumer"
+    ],
+    "fresh_dynamic_and_static_installed_consumers": 2
+  },
+  "scope": "Reproducibility applies to the recorded Linux x86-64 GCC toolchain and source mapping profile. SDK12 release signing and artifact delivery remain future work."
+}

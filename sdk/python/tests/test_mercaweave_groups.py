@@ -50,6 +50,26 @@ class GroupLifecycleTests(unittest.TestCase):
         self.assertEqual(sorted(g.record.group_index for g in groups),[0,1,2,3])
         self.assertEqual(len({row[7] for group in groups for row in self.manager.store.members(group.record_id)}),256)
 
+    def test_export_orders_groups_completed_out_of_order(self):
+        with patch.object(self.manager.store, "finish", side_effect=RuntimeError("interrupted group")):
+            with self.assertRaisesRegex(RuntimeError, "interrupted group"):
+                self.manager.create("first", authorize=True)
+        second = self.manager.create("second", authorize=True)
+        self.assertEqual(second.record.group_index, 1)
+        with self.assertRaises(MercaturaError):
+            self.manager.public_records(authorize=True)
+
+        first = self.manager.create("first", authorize=True)
+        self.assertEqual(first.record.group_index, 0)
+        records = self.manager.public_records(authorize=True)
+        self.assertEqual([(r.group, r.position) for r in records.entries],
+                         [(group, position) for group in range(2) for position in range(64)])
+        self.assertEqual(GroupRecords.parse(records.encode(), self.network), records)
+        self.assertEqual(self.manager.public_records(authorize=True).encode(), records.encode())
+        records.verify_public(self.native)
+        with self.wallet._custody(), self.wallet.session._private_material() as master:
+            records.verify_private(master)
+
     def test_private_import_retains_recovery_hold_and_immutable_operation(self):
         group=self.manager.create('group',authorize=True);records=self.manager.public_records(authorize=True)
         imported=self.manager.import_records('restore',records.encode(),authorize=True)

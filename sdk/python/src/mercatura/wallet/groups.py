@@ -159,7 +159,10 @@ class GroupManager:
             with self.database._atomic(write=False) as db:
                 rows=tuple(db.execute('SELECT g.account,g.purpose,g.group_index,m.address_index,CASE WHEN typeof(g.public_key)=\'blob\' AND length(g.public_key)=1952 THEN g.public_key END,CASE WHEN typeof(m.nonce)=\'blob\' AND length(m.nonce)=32 THEN m.nonce END FROM wallet_group_members m CROSS JOIN wallet_groups g WHERE g.sequence=m.group_sequence ORDER BY m.address_sequence LIMIT 4097'))
             if not rows or len(rows)>4096:raise ResourceError(9008)
-            records=GroupRecords(self.database.identity.network,tuple(GroupEntry(*row) for row in rows),bytes(48))
+            # Fetch the bounded set in database order, then serialize by derivation
+            # coordinates. Completion order can differ from reservation order.
+            ordered = sorted(rows, key=lambda row: row[:4])
+            records=GroupRecords(self.database.identity.network,tuple(GroupEntry(*row) for row in ordered),bytes(48))
             return GroupRecords(records.network,records.entries,master.group_records_mac(records.network.genesis_bytes,records.metadata))
 
     def monitoring_certificate(self,records: GroupRecords,*,authorize: bool=False) -> tuple[MonitoringCertificate,tuple[int,int,int]]:

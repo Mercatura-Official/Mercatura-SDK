@@ -22,6 +22,12 @@ del REFERENCE
 # Additional pinned source: src/node/protocol_version.h and primitives/transaction.h.
 PROTOCOL_VERSION = 70017
 CURRENT_TRANSACTION_VERSION = 2
+
+
+def _supported_core_version(value: object) -> bool:
+    """Allow the pinned Core release and its qualified maintenance candidate."""
+    return type(value) is int and value in (10004, 10005)
+
 # Pinned Core src/kernel/chainparams.cpp, default SigNetParams authority script.
 DEFAULT_SIGNET_CHALLENGE = bytes.fromhex('5220a61fde7ab59366186f3270da2f342cd7d05ea76b11c885d6711d55c2ae21a997')
 

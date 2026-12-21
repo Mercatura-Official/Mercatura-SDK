@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/reference"
 	"strings"
 
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/blockchain"
@@ -217,7 +218,7 @@ func (p *CoreBlockchainProvider) Status(ctx context.Context) (ProviderStatus, er
 	if e = p.network.VerifyIdentity(chain.Chain, genesis.String(), challenge); e != nil {
 		return status, e
 	}
-	if node.Version != 10004 {
+	if !reference.SupportsCoreVersion(node.Version) {
 		return status, walletError(sdk.UNSUPPORTED_CORE_VERSION)
 	}
 	if chain.Blocks > 2147483647 || chain.Headers > 2147483647 {

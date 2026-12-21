@@ -4,6 +4,7 @@ from dataclasses import dataclass,field
 from collections.abc import Mapping
 import hashlib
 import json
+from mercatura.network import _supported_core_version
 from mercatura.addresses import Address,AddressClient
 from mercatura.amounts import Amount,FeeLimits,FeeRate,checked_total
 from mercatura.blockchain.utxo import UTXOClient,OutPoint,UTXOState
@@ -142,7 +143,7 @@ class OfflineCoreSigner:
         self.allowed=allowed_hot_destinations
     def _ready(self,*,mercaweave=False):
         info=self.rpc.call('getnetworkinfo')
-        if info.get('version')!=10004 or info.get('networkactive') is not False or type(info.get('connections')) is not int or info['connections']!=0:raise FinancialSafetyError(8011)
+        if not _supported_core_version(info.get('version')) or info.get('networkactive') is not False or type(info.get('connections')) is not int or info['connections']!=0:raise FinancialSafetyError(8011)
         if not self.wallet.readiness(mercaweave=mercaweave).ready:raise FinancialSafetyError(8011)
     def export_manifest(self,custody_id,anchor,addresses,*,backup_path,recovery_test_id,operation_id,authorize=False):
         if authorize is not True:raise FinancialSafetyError(8001)

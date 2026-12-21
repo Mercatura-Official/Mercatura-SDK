@@ -4,6 +4,7 @@ package exchange
 import (
 	"context"
 	sdk "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/reference"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/rpc"
 	"sync"
 )
@@ -146,7 +147,7 @@ func (e *Exchange) Observe(ctx context.Context) (out NodeObservation, err error)
 	if err != nil {
 		return out, err
 	}
-	if node.Version != 10004 {
+	if !reference.SupportsCoreVersion(node.Version) {
 		return out, financial(sdk.UNQUALIFIED_COMPATIBILITY)
 	}
 	return NodeObservation{state.node, true, state.rpc.Synchronized(), chain.BestBlockHash.String(), chain.Blocks}, nil

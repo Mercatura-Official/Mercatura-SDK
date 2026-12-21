@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/amounts"
 	sdk "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/reference"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/sqlite"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/wallet"
 	"math"
@@ -335,7 +336,7 @@ func (s *InvoiceService) ready(ctx context.Context, scheme string) error {
 	if e != nil {
 		return e
 	}
-	if !status.Network.Equal(s.store.identity.Network()) || !status.Synchronized || status.CoreVersion != 10004 || status.Height < 0 || status.Height > math.MaxInt32 || status.BlockHash.String() == "0000000000000000000000000000000000000000000000000000000000000000" {
+	if !status.Network.Equal(s.store.identity.Network()) || !status.Synchronized || !reference.SupportsCoreVersion(status.CoreVersion) || status.Height < 0 || status.Height > math.MaxInt32 || status.BlockHash.String() == "0000000000000000000000000000000000000000000000000000000000000000" {
 		return financial(sdk.FINANCIAL_READINESS_FAILED)
 	}
 	if scheme == "MERCAWEAVE" {

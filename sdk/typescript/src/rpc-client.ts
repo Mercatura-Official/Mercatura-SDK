@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import {supportedCoreVersion} from './network.js';
 import {performance} from 'node:perf_hooks';
 import {Endpoint,Credentials,CookieCredentials,type CredentialProvider} from './rpc-config.js';
 import {JSONRPCCodec,RPCRequest,jsonObject,type RPCParameters,type RPCResponse,type JSONValue} from './rpc-codec.js';
@@ -48,7 +49,7 @@ export class RPCClient implements RPCInterface{
    const chain=await query('getblockchaininfo',[]),genesis=await query('getblockhash',[0n]),node=await query('getnetworkinfo',[]);if(!jsonObject(chain)||!jsonObject(node))throw new ProtocolError(3003);
    let challenge:Uint8Array|null=null;if(this.endpoint.network.expectedSignetChallenge!==null){const value=chain['signet_challenge'];if(typeof value!=='string'||value.length>20000||value.length%2||!/^[0-9a-fA-F]+$/.test(value))throw new CompatibilityError(5010);challenge=Buffer.from(value,'hex');}
    try{this.endpoint.network.verifyIdentity(chain['chain'] as string,genesis as string,challenge);}catch{throw new CompatibilityError(5001);}
-   if(node['version']!==10004n)throw new CompatibilityError(5003);if(typeof chain['blocks']!=='bigint'||typeof chain['headers']!=='bigint'||chain['blocks']<0n||chain['headers']<0n||typeof chain['initialblockdownload']!=='boolean')throw new ProtocolError(3003);
+   if(!supportedCoreVersion(node['version']))throw new CompatibilityError(5003);if(typeof chain['blocks']!=='bigint'||typeof chain['headers']!=='bigint'||chain['blocks']<0n||chain['headers']<0n||typeof chain['initialblockdownload']!=='boolean')throw new ProtocolError(3003);
    this.#chain=chain;this.#state=ConnectionState.READY;
   }catch(error){this.#state=ConnectionState.DEGRADED;throw error;}
  }

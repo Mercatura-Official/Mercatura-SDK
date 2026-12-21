@@ -26,18 +26,19 @@ import (
 )
 
 type localFixture struct {
-	badChallenge atomic.Int32
-	badVersion   atomic.Bool
-	password     atomic.Value
-	server       *httptest.Server
-	network      network.Parameters
-	mu           sync.Mutex
-	sequences    map[string][]string
-	violation    string
-	calls        atomic.Int64
-	wrong        atomic.Bool
-	closeNext    atomic.Bool
-	override     func(http.ResponseWriter, *http.Request, map[string]any) bool
+	badChallenge       atomic.Int32
+	badVersion         atomic.Bool
+	maintenanceVersion atomic.Bool
+	password           atomic.Value
+	server             *httptest.Server
+	network            network.Parameters
+	mu                 sync.Mutex
+	sequences          map[string][]string
+	violation          string
+	calls              atomic.Int64
+	wrong              atomic.Bool
+	closeNext          atomic.Bool
+	override           func(http.ResponseWriter, *http.Request, map[string]any) bool
 }
 
 func fixture(t *testing.T, params network.Parameters, secure bool) *localFixture {
@@ -99,6 +100,8 @@ func fixture(t *testing.T, params network.Parameters, secure bool) *localFixture
 			case "getnetworkinfo":
 				version := json.Number("10004")
 				if f.badVersion.Load() {
+					version = json.Number("10006")
+				} else if f.maintenanceVersion.Load() {
 					version = json.Number("10005")
 				}
 				result = map[string]any{"version": version}
@@ -543,6 +546,19 @@ func TestRejectMissingChallengeAndWrongCore(t *testing.T) {
 		t.Fatal("wrong Core version dispatched application")
 	}
 }
+func TestMaintenanceCoreVersion(t *testing.T) {
+	profile, _ := network.New(network.Regtest, network.Options{})
+	f := fixture(t, profile, false)
+	f.maintenanceVersion.Store(true)
+	client := f.client(t, Config{DisableRetries: true}, true)
+	if _, err := client.Call(context.Background(), "getblockcount", nil); err != nil {
+		t.Fatal(err)
+	}
+	if client.Compatibility() != CompatibilityReferenceMatch || client.FinanciallyReady() {
+		t.Fatal("compatibility and financial readiness must remain separate")
+	}
+}
+
 func TestCapabilitiesAndRequiredAvailability(t *testing.T) {
 	p, _ := network.New(network.Regtest, network.Options{})
 	f := fixture(t, p, false)

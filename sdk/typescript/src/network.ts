@@ -7,6 +7,10 @@ deepFreeze(REFERENCE);
 export const PROTOCOL=REFERENCE;
 export const PROTOCOL_VERSION=70017;
 export const CURRENT_TRANSACTION_VERSION=2;
+
+export function supportedCoreVersion(version: unknown): version is bigint {
+ return version === 10004n || version === 10005n;
+}
 const SIGNET_CHALLENGE='5220a61fde7ab59366186f3270da2f342cd7d05ea76b11c885d6711d55c2ae21a997';
 export interface NetworkOptions{readonly genesisHash?:string;readonly mercahashV2Height?:bigint|null;readonly mercaweaveHeight?:bigint|null;readonly witnessResourceHeight?:bigint|null;readonly signetChallenge?:Uint8Array|null;}
 interface Defaults{readonly genesis_hash:string;readonly rpc_chain:string;readonly rpc_port:number;readonly p2p_port:number;readonly bech32_hrp:string;readonly message_start_hex:string;readonly initial_capacity_bytes:number;readonly capacity_4mib_height:number|null;readonly mercahash_v2_height:number|null;readonly mercaweave_height:number|null;readonly witness_resource_height:number|null;}

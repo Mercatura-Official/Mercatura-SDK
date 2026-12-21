@@ -4,6 +4,7 @@ package wallet
 import (
 	"context"
 	"errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/reference"
 	"math"
 	"math/big"
 	"time"
@@ -160,7 +161,7 @@ func (s *Synchronizer) status(ctx context.Context) (ProviderStatus, error) {
 	if e != nil {
 		return status, e
 	}
-	if !status.Network.Equal(s.database.state.identity.Network()) || status.Height < 0 || status.Height > 2147483647 || status.AvailableFromHeight < 0 || status.AvailableFromHeight > status.Height || status.CoreVersion != 10004 {
+	if !status.Network.Equal(s.database.state.identity.Network()) || status.Height < 0 || status.Height > 2147483647 || status.AvailableFromHeight < 0 || status.AvailableFromHeight > status.Height || !reference.SupportsCoreVersion(status.CoreVersion) {
 		return ProviderStatus{}, walletError(sdk.ACCOUNTING_INCOMPLETE)
 	}
 	return status, nil

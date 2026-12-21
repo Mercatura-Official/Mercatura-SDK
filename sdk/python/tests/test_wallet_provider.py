@@ -61,6 +61,8 @@ class WalletProviderTests(unittest.TestCase):
         status=self.provider.status();self.assertTrue(status.synchronized);self.assertFalse(status.financially_ready);self.assertTrue(status.can_scan_from(0))
         self.assertEqual(status.core_version,10004);self.assertFalse(status.can_scan_from(1000))
         self.transport.version=10005
+        self.assertEqual(self.provider.status().core_version,10005)
+        self.transport.version=10006
         with self.assertRaises(CompatibilityError):self.provider.status()
         self.transport.version=10004;self.transport.hashes[0]='f'*64
         with self.assertRaises(CompatibilityError):self.provider.status()

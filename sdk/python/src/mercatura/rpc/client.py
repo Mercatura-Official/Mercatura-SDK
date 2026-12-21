@@ -7,6 +7,7 @@ import random
 import re
 import threading
 import time
+from mercatura.network import _supported_core_version
 from .codec import JSONRPCCodec, RPCRequest
 from .config import Endpoint, CredentialProvider, CookieCredentials
 from .transport import HTTPTransport
@@ -95,7 +96,7 @@ class RPCClient:
                 except ValueError:raise CompatibilityError(5010) from None
             try:self.endpoint.network.verify_identity(chain.get('chain'),genesis,signet_challenge=challenge)
             except ValueError:raise CompatibilityError(5001) from None
-            if type(node.get('version')) is not int or node['version']!=10004:raise CompatibilityError(5003)
+            if not _supported_core_version(node.get('version')):raise CompatibilityError(5003)
             for key in ('blocks','headers'):
                 if type(chain.get(key)) is not int or chain[key]<0:raise ProtocolError(3003)
             if type(chain.get('initialblockdownload')) is not bool:raise ProtocolError(3003)

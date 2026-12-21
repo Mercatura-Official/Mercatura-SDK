@@ -6,7 +6,7 @@ import hashlib
 import heapq
 from decimal import Decimal
 from typing import Protocol
-from mercatura.network import NetworkParameters
+from mercatura.network import NetworkParameters, _supported_core_version
 from mercatura.rpc import RPCClient,TypedRPC,BlockHashRequest,BlockHeaderRequest,TxOutRequest
 from mercatura.rpc.models import BlockHeader,hash_identifier,field_value
 from mercatura.transactions.models import Transaction,DecodedOutput
@@ -169,7 +169,7 @@ class CoreBlockchainProvider:
             except ValueError:raise CompatibilityError(5010) from None
         try:self.network.verify_identity(chain.chain,genesis,signet_challenge=challenge)
         except ValueError:raise CompatibilityError(5001) from None
-        if node.version!=10004:raise CompatibilityError(5003)
+        if not _supported_core_version(node.version):raise CompatibilityError(5003)
         if self.block_hash(chain.blocks)!=chain.best_block_hash:raise FinancialSafetyError(8016)
         if chain.blocks>2147483647 or chain.headers>2147483647:raise ValidationError(4005)
         earliest=0

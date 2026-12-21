@@ -9,6 +9,7 @@ import (
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/amounts"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/blockchain"
 	sdk "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/reference"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/rpc"
 	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/transactions"
 	"math"
@@ -63,7 +64,7 @@ func (s *OfflineCoreSigner) ready(ctx context.Context, group bool) error {
 		return e
 	}
 	connections, e := number(info["connections"])
-	if e != nil || version != 10004 || info["networkactive"] != false || connections != 0 {
+	if e != nil || !reference.SupportsCoreVersion(version) || info["networkactive"] != false || connections != 0 {
 		return financial(sdk.FINANCIAL_READINESS_FAILED)
 	}
 	ready, e := s.wallet.Readiness(ctx, group)

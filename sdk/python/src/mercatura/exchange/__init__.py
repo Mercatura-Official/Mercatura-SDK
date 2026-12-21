@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Core-backed exchange foundation. No automatic financial operations."""
 import asyncio
+from mercatura.network import _supported_core_version
 from mercatura.errors import CompatibilityError,ValidationError
 from mercatura.rpc import RPCClient,TypedRPC
 from .models import ExchangeIdentity,ExchangePolicy,Operation,OperationClaim,NodeObservation,identifier,network_scope
@@ -33,7 +34,7 @@ class Exchange:
     def observe(self):
         if self._binding()!=self._endpoint:raise CompatibilityError(5001)
         typed=TypedRPC(self.rpc);chain=typed.chain_info();node=typed.network_info()
-        if node.version!=10004:raise CompatibilityError(5009)
+        if not _supported_core_version(node.version):raise CompatibilityError(5009)
         return NodeObservation(self.node_id,True,self.rpc.synchronized,chain.best_block_hash,chain.blocks)
 
     async def observe_async(self):return await asyncio.to_thread(self.observe)

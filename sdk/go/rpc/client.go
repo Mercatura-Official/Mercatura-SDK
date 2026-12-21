@@ -12,6 +12,7 @@ import (
 	stderrors "errors"
 	m "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go"
 	sdk "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/errors"
+	"git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/reference"
 	"io"
 	randv2 "math/rand/v2"
 	"net"
@@ -485,7 +486,7 @@ func (r *rootClient) verify(ctx context.Context, s *socket) error {
 		return failure(sdk.NETWORK_MISMATCH, m.NotSubmitted)
 	}
 	version, ok := integer(node["version"])
-	if !ok || version != 10004 {
+	if !ok || !reference.SupportsCoreVersion(version) {
 		return failure(sdk.UNSUPPORTED_CORE_VERSION, m.NotSubmitted)
 	}
 	blocks, ok := integer(chain["blocks"])
@@ -818,7 +819,7 @@ func (c *Client) Compatibility() CoreCompatibility {
 	c.root.mu.Lock()
 	defer c.root.mu.Unlock()
 	version, ok := integer(c.root.node["version"])
-	if ok && version == 10004 {
+	if ok && reference.SupportsCoreVersion(version) {
 		return CompatibilityReferenceMatch
 	}
 	return CompatibilityUnknown

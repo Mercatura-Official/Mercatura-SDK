@@ -67,11 +67,16 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(client.state,ConnectionState.CLOSED)
 
     def test_mismatch_and_incompatible_version(self):
-        for chain,version in (('main',10004),('regtest',10005)):
+        for chain,version in (('main',10004),('regtest',10006)):
             RPCHandler.chain=chain;RPCHandler.version=version
             with RPCClient(self.endpoint,self.credentials) as client:
                 with self.assertRaises(MercaturaError):client.call('getblockcount')
                 self.assertNotIn('getblockcount',RPCHandler.calls)
+
+    def test_maintenance_core_version(self):
+        RPCHandler.version=10005
+        with RPCClient(self.endpoint,self.credentials) as client:
+            self.assertEqual(client.call('getblockcount'),0)
 
     def test_readonly_retry_and_reverification(self):
         RPCHandler.failures=1

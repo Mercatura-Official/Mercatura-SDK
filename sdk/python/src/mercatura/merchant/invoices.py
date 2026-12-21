@@ -5,6 +5,7 @@ from enum import Enum
 import json
 import re
 import time
+from mercatura.network import _supported_core_version
 from mercatura.addresses import Address
 from mercatura.amounts import Amount
 from mercatura.errors import ValidationError,FinancialSafetyError,ResourceError,CompatibilityError
@@ -194,7 +195,7 @@ class InvoiceService(InvoiceLifecycle):
     def _ready(self,scheme):
         status=self.provider.status();network=self.merchants.identity.network
         if (type(status) is not ProviderStatus or status.network!=network or status.synchronized is not True
-                or status.core_version!=10004 or type(status.height) is not int or not 0<=status.height<=2147483647):raise FinancialSafetyError(8011)
+                or not _supported_core_version(status.core_version) or type(status.height) is not int or not 0<=status.height<=2147483647):raise FinancialSafetyError(8011)
         hash_identifier(status.block_hash)
         if scheme=='MERCAWEAVE' and not network.activation('mercaweave',status.height):raise FinancialSafetyError(8011)
         issuer=self.allocator.issuer;issuer.check_binding()

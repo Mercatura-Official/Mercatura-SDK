@@ -126,6 +126,8 @@ class MerchantInvoiceTests(unittest.TestCase):
         with self.assertRaises(MercaturaError):self.service.create('mw','mw',Amount(1),scheme='MERCAWEAVE',authorize=True)
         self.assertIsNone(self.merchants.allocation('b','mw'))
         self.provider.value=replace(self.provider.value,core_version=10005)
+        self.service.create('maintenance','maintenance',Amount(1),authorize=True)
+        self.provider.value=replace(self.provider.value,core_version=10006)
         with self.assertRaises(MercaturaError):self.service.create('bad-version','bad-version',Amount(1),authorize=True)
         self.assertIsNone(self.merchants.allocation('b','bad-version'))
 

@@ -18,22 +18,28 @@ import (
 
 func testLibrary(t testing.TB, options ...Config) *Library {
 	t.Helper()
-	if !Available() {
-		t.Skip("native cgo qualification executes separately from RPC-only builds")
-	}
 	path := os.Getenv("SDK10_NATIVE_TEST_LIBRARY")
 	if path == "" {
 		path = filepath.Join("..", "..", "..", "build", "sdk-native-install", "lib", "libmercatura.so.1.0.0")
 	}
-	path, e := filepath.Abs(path)
+	var config Config
+	if len(options) != 0 {
+		config = options[0]
+	}
+	config.Path = path
+	return testLibraryWithConfig(t, config)
+}
+
+func testLibraryWithConfig(t testing.TB, config Config) *Library {
+	t.Helper()
+	if !Available() {
+		t.Skip("native cgo qualification executes separately from RPC-only builds")
+	}
+	path, e := filepath.Abs(config.Path)
 	if e != nil {
 		t.Fatal(e)
 	}
-	config := Config{Path: path}
-	if len(options) != 0 {
-		config = options[0]
-		config.Path = path
-	}
+	config.Path = path
 	library, e := Open(context.Background(), config)
 	if e != nil {
 		t.Fatal("qualified native artifact failed loading", e)

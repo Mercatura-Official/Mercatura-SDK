@@ -89,7 +89,6 @@ func writeOwnedVector(t *testing.T, path string, value any) {
 	}
 }
 func TestThreeLanguageNativePrimitivesAndPortableFormats(t *testing.T) {
-	l := testLibrary(t)
 	raw, e := os.ReadFile("testdata/interop.json")
 	if e != nil {
 		t.Fatal(e)
@@ -97,6 +96,16 @@ func TestThreeLanguageNativePrimitivesAndPortableFormats(t *testing.T) {
 	var vectors nativeVectors
 	if e = json.Unmarshal(raw, &vectors); e != nil {
 		t.Fatal(e)
+	}
+	// Reuse the exact artifact that produced the retained vectors. The
+	// regular native suite still checks the current release artifact.
+	config := Config{ExpectedSHA256: vectors.LibrarySHA256}
+	var l *Library
+	if path := os.Getenv("SDK10_NATIVE_INTEROP_LIBRARY"); path != "" {
+		config.Path = path
+		l = testLibraryWithConfig(t, config)
+	} else {
+		l = testLibrary(t, config)
 	}
 	if vectors.LibrarySHA256 != l.Info().SHA256 {
 		t.Fatal("interop artifact identity differs")

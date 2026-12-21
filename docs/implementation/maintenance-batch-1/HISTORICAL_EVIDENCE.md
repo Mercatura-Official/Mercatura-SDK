@@ -24,3 +24,12 @@ their provenance as current observations of historical artifacts.
 The maintenance qualification manifest is generated separately from the
 historical material and binds each new artifact to its candidate or baseline
 revision. The historical files and qualification receipt were preserved.
+
+The Go native interoperability vectors identify the original SDK10 library
+by SHA-256 `d1a9045178cb86fc408885e88a63addbbe0740e336d826f18cca7c5564f413e2`.
+The current native tests use the later qualified artifact
+`b861ac0fd6187204a7948e8b156807ea9b806aa9877e926f1dd627310250eb15`.
+Use `SDK10_NATIVE_INTEROP_LIBRARY` to supply the historical artifact for
+the exact-vector test while keeping the current artifact in
+`SDK10_NATIVE_TEST_LIBRARY`. The test checks the original hash before
+loading. The vectors and both artifact identities are preserved.

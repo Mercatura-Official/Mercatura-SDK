@@ -1,0 +1,77 @@
+{
+  "subphase": "SDK12.3",
+  "status": "QUALIFIED",
+  "candidate_source": "ae590b091a223e33d01205206a95c495fed1d609",
+  "installed_checks": {
+    "status": "PASS",
+    "artifacts": {
+      "libmercatura-1.0.0-dev-linux-x86-64.tar.gz": "5d44ed3a34ac4ce0af934d58e3775f3ce574b05625f594b6d6a68ee1e01fba94",
+      "libmercatura-1.0.0-dev-windows-x64.tar.gz": "71de39d3a0ed97e025209443e22ca7e2d5738feb6e2dc749ab06b370cb32ab3f",
+      "mercatura-go-1.0.0-dev.tar.gz": "ef031fc87f24d0719a7b050d4043b5717d8082b745acf3931d761e08887b5a30",
+      "mercatura-sdk-1.0.0-dev.tgz": "15db413dafe749149792702f4f4f914c8bbe386695a5748c956b2c46d0955aac",
+      "mercatura_sdk-1.0.0.dev0-py3-none-any.whl": "779ed8303d6f33bbf77c01b96c3b8da66de35653b13e2ada6b70a4940c964edd"
+    },
+    "example_log_sha256": {
+      "python-venv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "python-install": "f164c9fde59dc0051ee8a8b21b5f5b902e9186b22a93905b9e82bb3396f1475e",
+      "python-import": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "python_independent_offline": "22678eb1ed67e11b90d53396e30acd5a53e5e0ec726efb9f1f643494f11613b2",
+      "python_independent_wallet": "2aa0c5b34c086443b08826a8b48d0d9ec9c6e91e82d89e087c0cb44a295cc90c",
+      "python_mercaweave_wallet": "e8a6838da00bd7f0713b2d0cba184e31811abae260536150ea6f5b5729ef4ec0",
+      "python_merchant_checkout": "d94479bbb1ddf03f889c5de1ede644d0c1ddbb6715654138ef0a39df873a98b4",
+      "python_exchange_workflow": "a83972528436613b966599b5f961cea7090661feed64af31cbc99e5c6f2a8287",
+      "npm-install": "da13ab9d025b19c91553bc7d4c450975d3e4e36dd7c5fef6f223f8008ba39547",
+      "node-rpc-readonly": "efdba79ffd645576396eb3019826dd5c3128d77c61836988d395944fc0432254",
+      "node-exact-transaction": "2efa720a50c9f84fabdd4ac231f81ad1246cf4b7b34bdb2f4151ce5321f9c54f",
+      "node-exchange-policy": "c378f64942bbad6d997201fae7e1c3ed5a607ed532c9d045ca4000f738028199",
+      "node-merchant-policy": "59b1f6b92b9abb14a2a381ffd81e08163d424c4811aeb69a022d33570409c345",
+      "node-webhook-auth": "603686209838b6d706d597789c880c86fb3caf4cf88ffddf207348c5ef303ba9",
+      "node-module": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "node-commonjs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "node-native-addon": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "typescript-wallet-signatures": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "go-consumer-build": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "go-consumer": "02fb8c61141e8dd2323d9175c4e982f11993eaff7d66d2faa4520080c147d5b1",
+      "go-exchange-build": "7ec6c3d7f0a21387f92effa5a21925efb1da06d916a3f9ba8823087eb12c11bc",
+      "go-exchange": "86c76c2dc8ced5bdd4abc18821b87a84d968399b1ec16682e498e1545ee29ae5",
+      "go-merchant-build": "4edbe97ec905937a23464d5ec79058b87fcfb07d71181336d84984a639838e83",
+      "go-merchant": "0f8691c147839718d0b229cd6c51344f0c3f898c606c9a7340db05c99116badc",
+      "go-independent-wallet-build": "e2ea2d0cc36c1003d4bcfeb7f0066ff8a3481127b823ff369bc8be0f50600048",
+      "go-independent-wallet": "471027aad1f0de17098d49ddd8f31dedc3c39ef99362a3c85806f66662e161be",
+      "go-mercaweave-build": "041f4380314847558c29c7d71b9d16b82ec02d08c3875e847660ddcc19bf2b9b",
+      "go-mercaweave": "47b65225abaf92759d0ccc25f7896049b06bfb2dfa64e7fcecef69cb636fccc6",
+      "go-psbt-build": "44ca5e0c67820279601ef9625f1ccec2e22fabdddc95cc5d6b854794422f97e2",
+      "go-psbt": "7149fdae3e1bde9f1ad98fe4a92901130f48cfceda805ce8cb16180b69383a25",
+      "go-notifications-build": "f79b7c84fbe781631563b110495e2937557913c1357b69ac4ab21b1067bb61ca",
+      "go-notifications": "3e9ae150e5a6f6a445967d97e0e19e114840c55162eed265d7e9b4a4bea97030",
+      "native-consumer-build": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native-consumer": "316fc9781632b91d8d421afc6c72f9fbda93ae7de3a9108ea1c2562cdb9055c0",
+      "python-owned-read": "d1047afd8c6fb54ad1a271920dc017e92f623911df8adebd68490c26148872fa",
+      "node-owned-read": "774482630b2fd97bdb861e825434e230e277b8c6eda43ac0c0fe42c123bcb598",
+      "go-owned-read": "3179fedf45cb6a5c5d549ab49bcea4de313b4bc25861197880f54f9f76de9b08",
+      "owned-core": "28fda535779bb4614ab715793686c78401864a5dd896e22161bab61d623a6594"
+    },
+    "read_only_core": true
+  },
+  "typescript": {
+    "declaration_entries": 558,
+    "runtime_exports": 378,
+    "type_only": 180,
+    "error_registry_codes": 124,
+    "exception_to_old_location": "ErrorCode is re-exported from the generated registry; the installed declaration matches the frozen registry."
+  },
+  "go": {
+    "public_entries": 2633,
+    "source_files_revalidated": 166
+  },
+  "python": {
+    "unchanged_review": "Installed wheel contains the accepted documented modules; the final transport matches the SDK11.7 correction and only it and RECORD differ from the documented wheel."
+  },
+  "native": {
+    "installed_header_sha256": "8a3a8561a8ca3288279d343ac4aef0668ccb2e81ac4a246a231fff18f74f5137"
+  },
+  "preserved_failed_attempts": [
+    "TypeScript merchant and webhook examples used checkout imports. Both now use the public package interface.",
+    "Two Go wallet examples selected the legacy build digest. They now support an explicit verified digest and retain the default reference pin."
+  ]
+}

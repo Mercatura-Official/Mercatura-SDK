@@ -4,7 +4,7 @@ Start with [platform compatibility](compatibility.md). For a first read-only app
 
 ## Install from local artifacts
 
-Obtain the reviewed candidate artifacts from the project maintainer or [build from source](#build-from-source). Compare the SHA-256 of each artifact to the accompanying manifest. Use only an authenticated manifest for publisher verification. Candidate builds are for controlled local qualification.
+Obtain the reviewed SDK 1.0.0 candidate artifacts from the project maintainer or [build from source](#build-from-source). Compare the SHA-256 of each artifact to the accompanying manifest. Use only an authenticated manifest for publisher verification. Candidate builds are for controlled local qualification.
 
 - [Python](python.md) installs `mercatura-sdk` from a wheel with `--no-index --no-deps`.
 - [TypeScript](typescript.md) installs the local `@mercatura/sdk` tarball with `--offline --ignore-scripts --omit=dev`.

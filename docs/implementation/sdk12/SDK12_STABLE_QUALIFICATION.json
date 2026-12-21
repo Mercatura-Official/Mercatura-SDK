@@ -1,0 +1,229 @@
+{
+  "sdk_version": "1.0.0",
+  "source": "886e247b438a650e50d9bf189a04725da40d4baa",
+  "compatibility": "QUALIFIED_WITH_RESTRICTIONS",
+  "core": {
+    "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+    "version": "1.0.4",
+    "runtime_fields": {
+      "core_binary_sha256": "283cb22238939e0d32a06e2607ff3e13397bc2417a6ec6328224af9cdf940b28",
+      "process_exit": 0,
+      "stopped": true,
+      "wallets_disabled": true,
+      "mined_blocks": 0
+    },
+    "pinned_binary_sha256": {
+      "mercatura-cli": "a60b9f4c40d05be2f90bad04b9d5dc82157548831325123d937dd2203575b739",
+      "mercaturad": "283cb22238939e0d32a06e2607ff3e13397bc2417a6ec6328224af9cdf940b28"
+    }
+  },
+  "artifact_inventory": {
+    "libmercatura-1.0.0-linux-x86-64.tar.gz": {
+      "sha256": "cc22d9cb2af60dddea84f7e197e9371a36f69faa1f9da46d1f55aae3bd92fcc3",
+      "bytes": 457020
+    },
+    "libmercatura-1.0.0-windows-x64.tar.gz": {
+      "sha256": "11c890eb7d6a7895eb3d177f41a8a914c4d6fbb5c22a638822214f3238d65597",
+      "bytes": 230292
+    },
+    "mercatura-go-1.0.0.tar.gz": {
+      "sha256": "0cf1b42c17a103732dcb0536c13fbe9503d12ee40d28f02e80844c3824ff6732",
+      "bytes": 469580
+    },
+    "mercatura-sdk-1.0.0.tgz": {
+      "sha256": "d6f9cbf8054e6fa338e932a17afc66b79a2f8faf6009e3f16798c2517e5cc5b8",
+      "bytes": 561036
+    },
+    "mercatura_sdk-1.0.0-py3-none-any.whl": {
+      "sha256": "acf56979d28d457dfc777eb76df15cac6c9cdae9c07f599051a42a2bc30202b5",
+      "bytes": 365473
+    }
+  },
+  "stable_packaging_record_sha256": "ae34bce2f05d9a356128350e58d7c6c8c85276827c7c8cd2cf59d0d37938c1f7",
+  "manifest": {
+    "filename": "SHA256SUMS",
+    "sha256": "e74f086bc0b2ee9a44bbb994b3ffe352624777b163f0da03626e14180a4b1f26",
+    "verified_payload_count": 8,
+    "reproduced_byte_for_byte": true
+  },
+  "sbom": {
+    "sha256": "8d9d33c51828fba38db37f623a2a814449fb8ea6f217fd1e095188463a24b549",
+    "license_notices_sha256": "faeb343bb241793b84c380029139f2bd0f21f97c65ce782e78ab1c6a2608dbf5",
+    "provenance_sha256": "5d39e619ca8e47a7fa4e8048c2a5d858b20d5bcbdd727886aa2c4b51cf149128",
+    "schema": "SPDX-2.3",
+    "packages": 66,
+    "relationships": 81,
+    "schema_verified": true
+  },
+  "current_qualification": {
+    "installed_example_record_sha256": "0730d415df92021d86f16ec13692a6e9c8c4d593aac98baafb40603e6c728771",
+    "installed_example_and_setup_logs": 39,
+    "python_installed": {
+      "unique_cases": 41,
+      "test_logs": {
+        "test_exchange_submission_holds": {
+          "cases": 2,
+          "sha256": "965d52fe778d10b6084e8e0d918aaf7156f86ecdfabcb0e979131c0d222898a3"
+        },
+        "test_foundation": {
+          "cases": 4,
+          "sha256": "9bb3ce0fccbf6ba768187fdd22e582487dfbf1ab676ddb5480139324c46302e0"
+        },
+        "test_mercaweave_native": {
+          "cases": 4,
+          "sha256": "5ce2a0fef356f793f4581511af6a026088550604c640ec24bc2ff22903f301a3"
+        },
+        "test_merchant_webhook_auth": {
+          "cases": 9,
+          "sha256": "55df81c03b1fc09a739803668e8b10b1a1cd87ac7e716666dddb1c968f87bb76"
+        },
+        "test_merchant_webhook_transport": {
+          "cases": 6,
+          "sha256": "fba008ddae15d2124219390e10ac968bb1dfe4e84f0caec4e5b73fb76a66f9da"
+        },
+        "test_native_crypto": {
+          "cases": 12,
+          "sha256": "0b3021e997df2ccdcafd9751a4e9bf5c5622d950200abc82c41d41dda53b0ab6"
+        },
+        "test_ordered_transactions": {
+          "cases": 4,
+          "sha256": "9605905bed40b25d2b1407f21be3394c6372dd8e877fd58bec8dfae842f51d68"
+        }
+      },
+      "same_wheel_member_bytes_through_final_packaging": true
+    },
+    "node": {
+      "22.24.0": {
+        "unique_cases": 44,
+        "test_sha256": "1a577f0538d13722290fc7d51e5d5633b5b20c7387685954f0f1c16b128a657e",
+        "identity_sha256": "a6853821e8764d100fc8dd9ac205db3897d45ddd3720f3a850a46f0350d3cdc2"
+      },
+      "24.24.0": {
+        "unique_cases": 44,
+        "test_sha256": "4f755bf76004b11694d9e3129538322a09bac262edf2fce233f3c1835b47cdd1",
+        "identity_sha256": "a6853821e8764d100fc8dd9ac205db3897d45ddd3720f3a850a46f0350d3cdc2"
+      }
+    },
+    "node22_instrumented": {
+      "cases": 20,
+      "sha256": "fd186028507219af350abc99357fe55e00d7a7ed07bed80003695c628e67df40"
+    },
+    "go": {
+      "focused_linux_cases": 8,
+      "test_sha256": "fd82fb5fc604854fa51c2493015173800cbc31f3d72edd03f84b86275562a09e",
+      "additional_focused_race_cases": 4,
+      "race_log_sha256": "c033de953e0498282f5f2ff07ba3eb021e7db10766a961df50f46efe71b0bf76",
+      "linux_arm64_and_darwin_amd64_build_only": {
+        "linux-arm64": "46b37a7a2d0d2341042e3df0a6cff3f1acf3347b02a14612e39432c73dabbf7e",
+        "darwin-amd64": "c85c58ea8b43b27d85b049d35c5f5d45861eb451f5fbc1afed11f861105db0f6"
+      }
+    },
+    "native": {
+      "sanitizer_cases": 14,
+      "test_sha256": "62473ba66a1fd9976cef5f06d11620028577630f4ad762f1e6f5111395b5a5a0",
+      "production_python_cross_checks": 3,
+      "test_production_sha256": "525cd512bd0a05957972c207eaf6058ba438b56b9e74031e1690face51b4b665"
+    },
+    "windows": {
+      "candidate_member_sha256": {
+        "bin/libmercatura.dll": "6557c82595419868f53fc8b4c8906201642d46d1dbc25675c9a29239c3d62164",
+        "include/mercatura/mercatura.h": "8a3a8561a8ca3288279d343ac4aef0668ccb2e81ac4a246a231fff18f74f5137",
+        "lib/libmercatura.a": "e7b174fa928e50f730fdafa7c1b0a4d1727d8fe5232e91328fbbaf6beca72271",
+        "lib/libmercatura.dll.a": "54a6e565319552153f0a366923f17223c138d37adbc873dd87519467c0a95649",
+        "share/libmercatura/licenses/CORE-COPYING": "b028769f3852a9368ab10bd754ff01ebb741f84a2fa658c9aff82a631bc6ecfc",
+        "share/libmercatura/licenses/MLDSA-LICENSE": "22f7173776d0a36d3f13ec1f45d51e0502e67d17e384bddf39690d833974ff93",
+        "share/libmercatura/licenses/SDK-LICENSE": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc"
+      },
+      "abi": 65536,
+      "capabilities": 703,
+      "exports": [
+        "mca_double_sha256",
+        "mca_get_abi_version",
+        "mca_get_capabilities",
+        "mca_get_domain",
+        "mca_get_library_version",
+        "mca_hkdf_sha3_384",
+        "mca_hmac_sha3_384",
+        "mca_master_seed_destroy",
+        "mca_master_seed_export",
+        "mca_master_seed_generate",
+        "mca_master_seed_import",
+        "mca_master_seed_keypair",
+        "mca_master_seed_memory_status",
+        "mca_mercaweave_address_nonce",
+        "mca_mercaweave_key_commitment",
+        "mca_mercaweave_keypair_derive",
+        "mca_mercaweave_records_mac",
+        "mca_mldsa65_keypair_from_seed",
+        "mca_mldsa65_keypair_generate",
+        "mca_mldsa65_sign",
+        "mca_mldsa65_verify",
+        "mca_portable_export",
+        "mca_portable_import",
+        "mca_pqh384",
+        "mca_public_key_destroy",
+        "mca_public_key_export",
+        "mca_public_key_import",
+        "mca_random_bytes",
+        "mca_secret_key_destroy",
+        "mca_secret_key_export",
+        "mca_secret_key_memory_status",
+        "mca_secret_key_public_key",
+        "mca_sha256",
+        "mca_sha3_384",
+        "mca_standard_key_commitment",
+        "mca_standard_keypair_derive",
+        "mca_tagged_sha256",
+        "mca_validate_protocol_context"
+      ],
+      "same_member_bytes_tested_on_native_windows": true,
+      "go_pass_named": 120,
+      "go_pass_leaf": 107,
+      "go_optional_live_skip": 1,
+      "external_mingw_runtime_test_sha256": {
+        "libstdc++-6.dll": "4e82aa671241a95fd79824dec1b82ebb4e79ccd26f13368247caae013f4a249c",
+        "libgcc_s_seh-1.dll": "51dc717c622f7293cb768431d5b0c92a766c7fc527f042ba9b180953ce9ad6ee",
+        "libwinpthread-1.dll": "d637c25fc28eca950cf8223d6d9f346361ae42a6dd92ba0f16120eb9161f924a"
+      },
+      "runtime_logs_sha256": {
+        "consumer.log": "1efeca3d10acdf50b021e2eff37cf264961634e7132b8a41f9794fd0fe8a9408",
+        "profile_probe.log": "5246fbdb2b75353e917b777e0dd9b8df9a6326123bc271fa145276b31093cbb4",
+        "version.log": "b570a5a7cd5830c55d9d470517ec8957baefea1655244506a5347df902b58bc7",
+        "go-rpc.log": "ac55e50e40d923f85472e1e4f46ffe7a1911f9afc21dc6de1eb17f1b414d938d",
+        "go-native-unavailable.log": "a757929b460f22711c8f4c1b395ca223fe370641c569a1af249dcc246e177f2a",
+        "go-sqlite-unavailable.log": "6212441d515dc158a7de01fc0dfc48646ba7aa4c46339182a070e649cab47d7d",
+        "go-consumer.log": "02fb8c61141e8dd2323d9175c4e982f11993eaff7d66d2faa4520080c147d5b1"
+      }
+    },
+    "retained": {
+      "joint_development_candidate_record_sha256": "8d81070824900859d73c9a86c32cc08eb619a3d195538d05885f9a13e39707ee",
+      "frozen_policy_entries": 110,
+      "catalogue_exact_sha256": "c6ba98c370a62e4714dd4848ae75f08230f3b4437a70008af2cfb71bfd455061",
+      "basis": "Stable changes are version metadata, HTTP SDK identifier, native identity and Go digest, and explicitly compatible Node adapter versions. Core, authorization algorithms, financial logic, profiles and frozen data are unchanged."
+    }
+  },
+  "retained_failed_attempts": {
+    "node_first_installation": "Temporary test tree omitted reviewed legacy native libraries. Stable Node version gate also needed to preserve the recognized development identity. Final tests on both approved runtimes passed with all profile fixtures.",
+    "windows_first_go_build": "Archived module excludes test-only files. The isolated test workspace now uses the frozen transport test data, independently of the distributed archive.",
+    "public_verifier": "First public test key import hit a long GnuPG socket path. Verification now uses a dearmored public-only keyring without an import operation. Real GnuPG accepted the approved test public fixture through inspection and rejected the deliberately invalid signature. Positive candidate verification awaits the actual owner signature."
+  },
+  "signing": {
+    "mechanism": "Owner-approved OpenPGP detached binary-document signature with ASCII armor",
+    "approved_primary_fingerprint": null,
+    "signature_received": false,
+    "signature_verified": false,
+    "def_024": "PENDING",
+    "local_verifier": "Verified wrong manifest, wrong public key fingerprint, invalid detached signature and status policy using public-only fixtures and simulated status records.",
+    "verification_fixture_logs_sha256": {
+      "invalid-signature.log": "97a070518d8683694f54820a54add55ca5e495fb8f08ef4cbbe331a54606417e",
+      "wrong-fingerprint.log": "725ce72269828e1cca7a09c4f44bda89e79b05ef17fa499c25b7c1cd7077695a",
+      "wrong-manifest.log": "5217c0731f65897da4f8cdeeefeb5abd0b13f04b3bcb63f95391baa05f06abcc",
+      "status-policy.log": "4527fafcf761c4d9a287ad6f21cbdbc8500573c6ebf2ba3e8b390eab5bd9e084"
+    }
+  },
+  "release_published": false,
+  "tags_created": false,
+  "sdk12_accepted_percent": 80,
+  "overall_accepted_percent": 99.2,
+  "final_release_acceptance": "PENDING_OWNER_SIGNATURE_AND_INDEPENDENT_VERIFICATION"
+}

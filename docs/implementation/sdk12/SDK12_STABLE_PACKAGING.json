@@ -1,0 +1,246 @@
+{
+  "subphase": "SDK12.4 stable promotion",
+  "status": "QUALIFIED_UNSIGNED_STABLE_PACKAGING",
+  "candidate": {
+    "source": "886e247b438a650e50d9bf189a04725da40d4baa",
+    "build_version": "1.0.0",
+    "source_date_epoch": 1797815086,
+    "stable_target": "1.0.0",
+    "published": false,
+    "signed": false,
+    "artifacts": {
+      "libmercatura-1.0.0-linux-x86-64.tar.gz": {
+        "sha256": "cc22d9cb2af60dddea84f7e197e9371a36f69faa1f9da46d1f55aae3bd92fcc3",
+        "bytes": 457020
+      },
+      "libmercatura-1.0.0-windows-x64.tar.gz": {
+        "sha256": "11c890eb7d6a7895eb3d177f41a8a914c4d6fbb5c22a638822214f3238d65597",
+        "bytes": 230292
+      },
+      "mercatura-go-1.0.0.tar.gz": {
+        "sha256": "0cf1b42c17a103732dcb0536c13fbe9503d12ee40d28f02e80844c3824ff6732",
+        "bytes": 469580
+      },
+      "mercatura-sdk-1.0.0.tgz": {
+        "sha256": "d6f9cbf8054e6fa338e932a17afc66b79a2f8faf6009e3f16798c2517e5cc5b8",
+        "bytes": 561036
+      },
+      "mercatura_sdk-1.0.0-py3-none-any.whl": {
+        "sha256": "acf56979d28d457dfc777eb76df15cac6c9cdae9c07f599051a42a2bc30202b5",
+        "bytes": 365473
+      }
+    }
+  },
+  "repeat": {
+    "independent_directories": 2,
+    "all_five_artifacts_byte_identical": true
+  },
+  "metadata": {
+    "libmercatura-1.0.0-linux-x86-64.tar.gz": {
+      "members": 11,
+      "ordered_paths_sha256": "4c495c924f7b49fe984642ee03680a803747eb71d65c2da7a75cb81e5245b56d"
+    },
+    "libmercatura-1.0.0-windows-x64.tar.gz": {
+      "members": 7,
+      "ordered_paths_sha256": "dc24630eda15fc599555d7eed275b0b2b29be8564989d37d43f3c3765d917a1a"
+    },
+    "mercatura-go-1.0.0.tar.gz": {
+      "members": 211,
+      "ordered_paths_sha256": "b580f95a30ba0e54d9ceb7105ca34ae87a6d5c9b8d2e18c6405045a5cf5ff3a0"
+    },
+    "mercatura-sdk-1.0.0.tgz": {
+      "members": 499,
+      "ordered_paths_sha256": "704e3a7b8635949c7e0d9b4d9292da8b4320ac5e4e7276ce368894ea6dce0273"
+    },
+    "mercatura_sdk-1.0.0-py3-none-any.whl": {
+      "members": 118,
+      "ordered_paths_sha256": "feffc7cc2f41af3749f8472d4b7b727446bfb25b0fa93d6cbe7b3e76db63a844"
+    }
+  },
+  "linux": {
+    "verified_inventory": {
+      "include/mercatura/mercatura.h": {
+        "sha256": "8a3a8561a8ca3288279d343ac4aef0668ccb2e81ac4a246a231fff18f74f5137",
+        "symlink": null
+      },
+      "lib/libmercatura.a": {
+        "sha256": "12aa5f1a5895bcdf14ee0da6b94b3f4a72918dc8688787a012591f4c509541f4",
+        "symlink": null
+      },
+      "lib/libmercatura.so": {
+        "sha256": "b861ac0fd6187204a7948e8b156807ea9b806aa9877e926f1dd627310250eb15",
+        "symlink": "libmercatura.so.1"
+      },
+      "lib/libmercatura.so.1": {
+        "sha256": "b861ac0fd6187204a7948e8b156807ea9b806aa9877e926f1dd627310250eb15",
+        "symlink": "libmercatura.so.1.0.0"
+      },
+      "lib/libmercatura.so.1.0.0": {
+        "sha256": "b861ac0fd6187204a7948e8b156807ea9b806aa9877e926f1dd627310250eb15",
+        "symlink": null
+      },
+      "share/libmercatura/SDK6_WALLET_DEPENDENCY_MANIFEST.json": {
+        "sha256": "09ca27bfc96bbc9c9845010aeaa3ff09b02ebb1b4efb0bab4407f408a2d8c62e",
+        "symlink": null
+      },
+      "share/libmercatura/licenses/ARGON2-LICENSE": {
+        "sha256": "220f8736a89ff51c92ef3d497f413b48e6cf1df3d6278bc909c6308c78e1718e",
+        "symlink": null
+      },
+      "share/libmercatura/licenses/CORE-COPYING": {
+        "sha256": "b028769f3852a9368ab10bd754ff01ebb741f84a2fa658c9aff82a631bc6ecfc",
+        "symlink": null
+      },
+      "share/libmercatura/licenses/MLDSA-LICENSE": {
+        "sha256": "22f7173776d0a36d3f13ec1f45d51e0502e67d17e384bddf39690d833974ff93",
+        "symlink": null
+      },
+      "share/libmercatura/licenses/SDK-LICENSE": {
+        "sha256": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc",
+        "symlink": null
+      },
+      "share/libmercatura/licenses/SODIUM-LICENSE": {
+        "sha256": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683",
+        "symlink": null
+      }
+    },
+    "abi": 65536,
+    "capabilities": 1023,
+    "runtime_dependencies": [
+      "libstdc++.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "exports": [
+      "mca_double_sha256",
+      "mca_get_abi_version",
+      "mca_get_capabilities",
+      "mca_get_domain",
+      "mca_get_library_version",
+      "mca_hkdf_sha3_384",
+      "mca_hmac_sha3_384",
+      "mca_master_seed_destroy",
+      "mca_master_seed_export",
+      "mca_master_seed_generate",
+      "mca_master_seed_import",
+      "mca_master_seed_keypair",
+      "mca_master_seed_memory_status",
+      "mca_mercaweave_address_nonce",
+      "mca_mercaweave_key_commitment",
+      "mca_mercaweave_keypair_derive",
+      "mca_mercaweave_records_mac",
+      "mca_mldsa65_keypair_from_seed",
+      "mca_mldsa65_keypair_generate",
+      "mca_mldsa65_sign",
+      "mca_mldsa65_verify",
+      "mca_portable_export",
+      "mca_portable_import",
+      "mca_pqh384",
+      "mca_public_key_destroy",
+      "mca_public_key_export",
+      "mca_public_key_import",
+      "mca_random_bytes",
+      "mca_secret_key_destroy",
+      "mca_secret_key_export",
+      "mca_secret_key_memory_status",
+      "mca_secret_key_public_key",
+      "mca_sha256",
+      "mca_sha3_384",
+      "mca_standard_key_commitment",
+      "mca_standard_keypair_derive",
+      "mca_tagged_sha256",
+      "mca_validate_protocol_context",
+      "mca_wallet_crypto_profile",
+      "mca_wallet_key_destroy",
+      "mca_wallet_key_generate",
+      "mca_wallet_key_memory_status",
+      "mca_wallet_key_open_chunk",
+      "mca_wallet_key_open_seed",
+      "mca_wallet_key_seal_chunk",
+      "mca_wallet_key_seal_seed",
+      "mca_wallet_key_unwrap",
+      "mca_wallet_key_wrap"
+    ],
+    "source_path_mapping_verified": true,
+    "go_default_library_digest": "b861ac0fd6187204a7948e8b156807ea9b806aa9877e926f1dd627310250eb15"
+  },
+  "windows": {
+    "candidate_member_sha256": {
+      "bin/libmercatura.dll": "6557c82595419868f53fc8b4c8906201642d46d1dbc25675c9a29239c3d62164",
+      "include/mercatura/mercatura.h": "8a3a8561a8ca3288279d343ac4aef0668ccb2e81ac4a246a231fff18f74f5137",
+      "lib/libmercatura.a": "e7b174fa928e50f730fdafa7c1b0a4d1727d8fe5232e91328fbbaf6beca72271",
+      "lib/libmercatura.dll.a": "54a6e565319552153f0a366923f17223c138d37adbc873dd87519467c0a95649",
+      "share/libmercatura/licenses/CORE-COPYING": "b028769f3852a9368ab10bd754ff01ebb741f84a2fa658c9aff82a631bc6ecfc",
+      "share/libmercatura/licenses/MLDSA-LICENSE": "22f7173776d0a36d3f13ec1f45d51e0502e67d17e384bddf39690d833974ff93",
+      "share/libmercatura/licenses/SDK-LICENSE": "7c24366f8fd1901945d82fdaf8460f8dc4ff4b90915599b6b3546e278495a4fc"
+    },
+    "abi": 65536,
+    "capabilities": 703,
+    "exports": [
+      "mca_double_sha256",
+      "mca_get_abi_version",
+      "mca_get_capabilities",
+      "mca_get_domain",
+      "mca_get_library_version",
+      "mca_hkdf_sha3_384",
+      "mca_hmac_sha3_384",
+      "mca_master_seed_destroy",
+      "mca_master_seed_export",
+      "mca_master_seed_generate",
+      "mca_master_seed_import",
+      "mca_master_seed_keypair",
+      "mca_master_seed_memory_status",
+      "mca_mercaweave_address_nonce",
+      "mca_mercaweave_key_commitment",
+      "mca_mercaweave_keypair_derive",
+      "mca_mercaweave_records_mac",
+      "mca_mldsa65_keypair_from_seed",
+      "mca_mldsa65_keypair_generate",
+      "mca_mldsa65_sign",
+      "mca_mldsa65_verify",
+      "mca_portable_export",
+      "mca_portable_import",
+      "mca_pqh384",
+      "mca_public_key_destroy",
+      "mca_public_key_export",
+      "mca_public_key_import",
+      "mca_random_bytes",
+      "mca_secret_key_destroy",
+      "mca_secret_key_export",
+      "mca_secret_key_memory_status",
+      "mca_secret_key_public_key",
+      "mca_sha256",
+      "mca_sha3_384",
+      "mca_standard_key_commitment",
+      "mca_standard_keypair_derive",
+      "mca_tagged_sha256",
+      "mca_validate_protocol_context"
+    ],
+    "same_member_bytes_tested_on_native_windows": true,
+    "go_pass_named": 120,
+    "go_pass_leaf": 107,
+    "go_optional_live_skip": 1,
+    "external_mingw_runtime_test_sha256": {
+      "libstdc++-6.dll": "4e82aa671241a95fd79824dec1b82ebb4e79ccd26f13368247caae013f4a249c",
+      "libgcc_s_seh-1.dll": "51dc717c622f7293cb768431d5b0c92a766c7fc527f042ba9b180953ce9ad6ee",
+      "libwinpthread-1.dll": "d637c25fc28eca950cf8223d6d9f346361ae42a6dd92ba0f16120eb9161f924a"
+    },
+    "runtime_logs_sha256": {
+      "consumer.log": "1efeca3d10acdf50b021e2eff37cf264961634e7132b8a41f9794fd0fe8a9408",
+      "profile_probe.log": "5246fbdb2b75353e917b777e0dd9b8df9a6326123bc271fa145276b31093cbb4",
+      "version.log": "b570a5a7cd5830c55d9d470517ec8957baefea1655244506a5347df902b58bc7",
+      "go-rpc.log": "ac55e50e40d923f85472e1e4f46ffe7a1911f9afc21dc6de1eb17f1b414d938d",
+      "go-native-unavailable.log": "a757929b460f22711c8f4c1b395ca223fe370641c569a1af249dcc246e177f2a",
+      "go-sqlite-unavailable.log": "6212441d515dc158a7de01fc0dfc48646ba7aa4c46339182a070e649cab47d7d",
+      "go-consumer.log": "02fb8c61141e8dd2323d9175c4e982f11993eaff7d66d2faa4520080c147d5b1"
+    }
+  },
+  "limits": [
+    "Python wheel only",
+    "Private npm tarball and local nested Go source",
+    "Limited Windows x64 Go with cgo disabled and separate native C archive",
+    "ARM64 Linux and x86-64 macOS Go build-only",
+    "macOS ARM64 excluded by the owner"
+  ]
+}

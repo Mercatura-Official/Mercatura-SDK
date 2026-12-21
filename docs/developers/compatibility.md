@@ -15,9 +15,10 @@ The native ABI is 65536. The qualified Linux and Windows profiles report capabil
 ## Known limits
 
 - The Python wheel requires a restricted, hash-pinned offline builder. The source distribution remains outside the qualified scope.
-- Qualify 100-confirmation candidate-block eligibility separately from the 101-confirmation Core wallet selection policy. Ordered repeated destinations have a qualified construction path.
-- The SDK bounds its own history processing. Core can still scan historical prefixes internally. Missing or pruned evidence can hold readiness closed.
-- Serialize group completion before Python portable MercaWeave export. Keep authenticated full backups. Preserve the distinct Python integer and TypeScript boolean retirement-attestation grammars.
+- Core 1.0.4 normally selects coinbases from 101 confirmations. The Core 1.0.5 maintenance candidate selects from 100, matching eligibility for the next candidate block. Core-backed SDK wallets derive eligibility from the connected node. The independent custody and exchange settlement policies retain their 101-confirmation guard.
+- The SDK's ordered construction path supports repeated destinations on Core 1.0.4. The Core 1.0.5 candidate also supports repeated destinations in ordered arrays for raw transaction and PSBT creation and wallet `send`. Use positional fee-subtraction selectors when a destination appears more than once.
+- The SDK bounds its own history processing. The Core 1.0.5 candidate bounds `listtransactions` response construction by the requested page; offset requests can still scan historical prefixes, and `listsinceblock` keeps its existing traversal. Missing or pruned evidence can hold readiness closed.
+- SDK 1.0.1 puts completed Python group exports in canonical order. Keep authenticated full backups and preserve each retirement attestation's original digest and named grammar.
 - Node 24 retains an upstream OpenSSL process-exit allocation observation. Node 22 provides the qualified adapter sanitizer context.
 - Treat simultaneous cross-language writes to a live SQLite database as outside the qualified scope. The portability contracts are the reviewed records, transactions, PSBTs and backups.
 

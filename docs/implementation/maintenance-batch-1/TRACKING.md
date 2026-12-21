@@ -28,3 +28,17 @@ SDK had zero untracked paths. Both new branches were created without tracking.
 
 BP-015 and BP-034 are investigation-only. Native macOS ARM64 runtime
 qualification requires a local Apple Silicon runtime.
+
+| Matter | Maintenance disposition |
+| --- | --- |
+| SDK3-BUILD-001 | Curated input staging for the existing restricted wheel builder. General upstream setuptools risk remains outside this builder. |
+| COINBASE-MATURITY-POLICY | Core next-block wallet selection at 100 confirmations. Retain SDK independent financial eligibility at 101 and use observed Core eligibility for Core-backed wallets. |
+| REPEATED-DESTINATION-CORE-RPC | Allow repeated payments in ordered arrays. Preserve positional outputs and require index selection for ambiguous fee subtraction. |
+| SDK4-HISTORY-001 | Bound Core response construction to the requested page. Deep offset and `listsinceblock` traversal remain open. BP-015 stays separate. |
+| SDK9-NATIVE-003 | External Node 24/OpenSSL exit allocation. Keep the original independent runtime evidence and avoid process-wide cleanup. |
+| SDK9-GROUP-001-PYTHON | Canonically order the bounded export before existing portable record validation. |
+| RETIREMENT-ATTESTATION-GRAMMAR | Explicit source grammar support in Python and TypeScript, using the Go compatibility model. |
+| SDK10-EVIDENCE-001 | [Rehashed and documented historical exclusions](HISTORICAL_EVIDENCE.md). New results use a separate manifest. |
+
+See the [candidate changelog](CHANGELOG.md) and
+[compatibility guidance](../../developers/compatibility.md).

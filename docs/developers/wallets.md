@@ -13,7 +13,7 @@ Verify synchronization, eligibility, reservations and fee limits before presenti
 
 ## Backup and recovery
 
-Keep authenticated full backups and test restoration on a separate private directory. Preserve network identity, issued ranges, retired groups, and signed or uncertain transaction evidence. Portable records have format-specific recovery scope. Serialize Python group completion before exporting portable groups. Preserve named retirement-attestation grammars and their original digests.
+Keep authenticated full backups and test restoration on a separate private directory. Preserve network identity, issued ranges, retired groups, and signed or uncertain transaction evidence. Portable records have format-specific recovery scope. SDK 1.0.1 supports canonical Python portable export of groups completed out of order. Preserve named retirement-attestation grammars and their original digests.
 
 A successful restore recovers authenticated data. Financial readiness also requires complete ownership, history, transaction and accounting evidence. Keep the wallet held when any necessary evidence is unavailable. [Detailed backup and recovery](../wallet/BACKUP_RECOVERY.md)
 

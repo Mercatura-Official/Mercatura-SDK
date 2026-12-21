@@ -12,7 +12,9 @@ A payment to a v3 address can be made from separate Standard PQ inputs. Group sa
 
 Approve group creation and control how member addresses are issued and distributed. Persist the original public group record, authorized monitoring material, address ranges and retirement evidence. Reconcile any later restore against issued ownership and the chain. A portable group record carries only its declared data. Keep authenticated full backups for the complete wallet state.
 
-Serialize group completion before creating a Python portable group export. Preserve the explicitly named integer and boolean retirement-attestation grammars. A recovered group remains subject to wallet readiness and signing controls.
+SDK 1.0.1 Python exports completed groups in canonical coordinate order even when they completed in a different order. A recovered group remains subject to wallet readiness and signing controls.
+
+Preserve the grammar and digest supplied with retirement evidence. Use `python-v1` for integer retirement values from Python or Go and `typescript-v1` for boolean values from TypeScript. Each binding keeps its historical default. To verify a digest from another binding, supply the source grammar through Python's `format` keyword, TypeScript's `format` option, or Go's `AttestGroupForFormat`. Recovery still requires independently authenticated source evidence and explicit authorization.
 
 [Group records and address distribution](../mercaweave/GROUPS_ADDRESSES.md) · [Mixed PSBT](../mercaweave/MIXED_PSBT.md) · [Recovery and custody](../mercaweave/RECOVERY_CUSTODY.md) · [Reviewed MercaWeave API](../mercaweave/API_REFERENCE.md)
 

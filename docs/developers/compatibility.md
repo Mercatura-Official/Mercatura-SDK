@@ -1,6 +1,6 @@
 # Compatibility and supported platforms
 
-The qualified Core reference is Mercatura Core **1.0.4**, commit `a2e485bfa85c621a9dbace3e6a587544ac3fafdd`. Validate chain identity, Core version and any signet challenge or activation override when connecting. An upgrade needs the joint Core and SDK compatibility audit.
+The qualified Core reference is Mercatura Core **1.0.4**, commit `a2e485bfa85c621a9dbace3e6a587544ac3fafdd`. SDK 1.0.0 requires that exact Core version. The SDK 1.0.1 maintenance candidate accepts the exact numeric versions for Core 1.0.4 and the Core 1.0.5 maintenance candidate. It still validates chain identity and any signet challenge or activation override. Persisted network and financial scopes continue to identify the 1.0.4 protocol reference.
 
 | Target | Qualification |
 | --- | --- |

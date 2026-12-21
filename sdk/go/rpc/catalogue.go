@@ -77,7 +77,7 @@ var catalogue = map[string]Method{
 	"getnodeaddresses":             {Name: "getnodeaddresses", Category: "network", WalletScope: "node", ExecutionClass: "unknown", Source: "src/rpc/net.cpp", SourceLine: 1311, TypedResult: false},
 	"getpeerinfo":                  {Name: "getpeerinfo", Category: "network", WalletScope: "node", ExecutionClass: "read_only", Source: "src/rpc/net.cpp", SourceLine: 1301, TypedResult: false},
 	"getprioritisedtransactions":   {Name: "getprioritisedtransactions", Category: "mining", WalletScope: "node", ExecutionClass: "unknown", Source: "src/rpc/mining.cpp", SourceLine: 1343, TypedResult: false},
-	"getprivatebroadcastinfo":      {Name: "getprivatebroadcastinfo", Category: "rawtransactions", WalletScope: "node", ExecutionClass: "unknown", Source: "src/rpc/mempool.cpp", SourceLine: 1536, TypedResult: false},
+	"getprivatebroadcastinfo":      {Name: "getprivatebroadcastinfo", Category: "rawtransactions", WalletScope: "node", ExecutionClass: "read_only", Source: "src/rpc/mempool.cpp", SourceLine: 1536, TypedResult: true},
 	"getrawchangeaddress":          {Name: "getrawchangeaddress", Category: "wallet", WalletScope: "wallet_required", ExecutionClass: "unknown", Source: "src/wallet/rpc/wallet.cpp", SourceLine: 1057, TypedResult: false},
 	"getrawmempool":                {Name: "getrawmempool", Category: "blockchain", WalletScope: "node", ExecutionClass: "read_only", Source: "src/rpc/mempool.cpp", SourceLine: 1546, TypedResult: false},
 	"getrawtransaction":            {Name: "getrawtransaction", Category: "rawtransactions", WalletScope: "node", ExecutionClass: "read_only", Source: "src/rpc/rawtransaction.cpp", SourceLine: 2241, TypedResult: false},

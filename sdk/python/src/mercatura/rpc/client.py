@@ -15,7 +15,7 @@ from mercatura.errors import (MercaturaError, CompatibilityError, FinancialSafet
                              HTTPError, TransportError, ProtocolError, ExecutionState)
 
 # Explicit, small qualified read-only registry; never infer safety from a name prefix.
-READ_ONLY = frozenset(('getblockchaininfo','getnetworkinfo','getblockhash','getblockcount',
+READ_ONLY = frozenset(('getprivatebroadcastinfo','getblockchaininfo','getnetworkinfo','getblockhash','getblockcount',
     'getbestblockhash','getblockheader','getblock','getblockstats','getdifficulty',
     'getmempoolinfo','getrawmempool','getpeerinfo','getconnectioncount','getmininginfo',
     'gettxout','getrawtransaction','decoderawtransaction','decodepsbt','analyzepsbt',

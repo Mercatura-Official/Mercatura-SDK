@@ -16,3 +16,13 @@ The initial nine Core corrections preserve the Python, TypeScript, Go, and nativ
 The retained Python, TypeScript and Go compatibility probes passed 12 expected outcomes against the archived Core 1.0.4 Linux release and the local Core 1.0.5 build. SDK 1.0.1 admitted both. SDK 1.0.0 continued to admit Core 1.0.4 and exercised its existing version rejection of Core 1.0.5.
 
 The Core encrypted-wallet qualification dumped and restored a wallet holding both native PQ and MercaWeave outputs and completed signing a mixed-input PSBT. The unchanged SDK transport and custody fixtures remain associated with their original source and artifact hashes. Batch 1 history traversal limitations and external SQLite WAL findings still apply. Conditional private-broadcast RPC changes require their own SDK contract review and joint qualification.
+
+## Private broadcast
+
+Core 1.0.5 adds bounded inspection to `getprivatebroadcastinfo`. The argument-free call retains the legacy result fields for queues that fit in the response budget. Python exposes `TypedRPC.private_broadcast_info()`, TypeScript exposes `TypedRPC.privateBroadcastInfo()`, and Go exposes `TypedClient.PrivateBroadcastInfo()`. All three accept the legacy Core 1.0.4 result with optional lifecycle fields absent. Supply a page limit or cursor only on Core 1.0.5.
+
+Request the next page using its opaque cursor. Restart inspection when Core returns an expired cursor (`-8`). Error `-38` indicates that the unpaged response exceeds the inspection budget or that another inspection holds the response reservation. The RPC can return the lifecycle states `queued`, `in_flight`, `waiting`, and `exhausted`.
+
+Core error `-37` means the private queue rejected the new submission. The SDK exposes this code through the normal RPC error and a queue-full classifier. Applications still control explicit resubmission. The SDK's financial retry policy and the success result of `sendrawtransaction` remain in force. Private broadcast inspection describes a node's local queue. Obtain transaction confirmation through the existing confirmation and wallet APIs.
+
+Mining template error `-8` uses established RPC error handling. Libevent, socket readiness, and persisted coin/index changes do not require SDK format or version migrations.

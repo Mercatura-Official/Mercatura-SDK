@@ -25,7 +25,7 @@ export {HTTPTransport} from './rpc-transport.js';
 export type {TransportResponse,RequestOptions,TransportConnection,ConnectionVerifier,Transport,TransportOptions} from './rpc-transport.js';
 export {RPCClient,ConnectionState} from './rpc-client.js';
 export type {CallOptions,ClientOptions,RPCInterface} from './rpc-client.js';
-export {ChainInfo,NetworkInfo,BlockHeader,UTXOInfo,WalletInfo,WalletTransaction,hashIdentifier,hexBytes,MISSING,fieldValue} from './rpc-models.js';
+export {ChainInfo,NetworkInfo,BlockHeader,UTXOInfo,WalletInfo,WalletTransaction,PrivateBroadcastPage,PrivateBroadcastEntry,hashIdentifier,hexBytes,MISSING,fieldValue} from './rpc-models.js';
 export {TypedRPC,TypedCall,METHODS,ExecutionClass,Capability,RPCDomain,BlockHashRequest,BlockHeaderRequest,TxOutRequest} from './rpc-methods.js';
 export type {RPCMethod} from './rpc-methods.js';
 export {BlockchainClient,ChainObservation,ConfirmationObservation,DecodedBlock,EmissionInfo,HistoricalAvailability} from './blockchain.js';

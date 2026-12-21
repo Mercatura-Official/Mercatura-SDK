@@ -40,3 +40,44 @@ export class WalletTransaction{
  private constructor(readonly txid:string,readonly amount:SignedAmount,readonly fee:SignedAmount|null,readonly confirmations:bigint,readonly additionalFields:Readonly<Record<string,JSONValue>>){Object.freeze(this);}
  static fromRpc(v:unknown):WalletTransaction{return new WalletTransaction(hashIdentifier(s(v,'txid')),monetary(v,'amount',true),Object.hasOwn(object(v),'fee')?monetary(v,'fee',true):null,i(v,'confirmations'),additional(v,['txid','amount','fee','confirmations']));}
 }
+
+export class PrivateBroadcastEntry {
+ private constructor(
+  readonly txid: string, readonly wtxid: string, readonly rawHex: string,
+  readonly peers: readonly JSONValue[], readonly timeAdded: bigint | null,
+  readonly status: string | null, readonly attemptsRemaining: bigint | null,
+ ) { Object.freeze(this); }
+
+ static fromRpc(value: unknown): PrivateBroadcastEntry {
+  const rawHex = s(value, 'hex');
+  hexBytes(rawHex);
+  const peers = object(value)['peers'];
+  if (!Array.isArray(peers)) throw new ValidationError(4005);
+  for (const peer of peers) {
+   s(peer, 'address');
+   i(peer, 'sent');
+   fieldValue(peer, 'received', 'integer', {required: false});
+  }
+  const time = fieldValue(value, 'time_added', 'integer', {required: false});
+  const status = fieldValue(value, 'status', 'string', {required: false});
+  const remaining = fieldValue(value, 'attempts_remaining', 'integer', {required: false});
+  if (typeof remaining === 'bigint' && remaining < 0n) throw new ValidationError(4005);
+  return new PrivateBroadcastEntry(hashIdentifier(s(value, 'txid')), hashIdentifier(s(value, 'wtxid')),
+   rawHex, Object.freeze(peers.map(peer => freezeJSON(peer))), time === MISSING ? null : time as bigint,
+   status === MISSING ? null : status as string, remaining === MISSING ? null : remaining as bigint);
+ }
+}
+
+export class PrivateBroadcastPage {
+ private constructor(readonly transactions: readonly PrivateBroadcastEntry[], readonly nextCursor: string | null) {
+  Object.freeze(this);
+ }
+
+ static fromRpc(value: unknown): PrivateBroadcastPage {
+  const transactions = object(value)['transactions'];
+  if (!Array.isArray(transactions)) throw new ValidationError(4005);
+  const cursor = fieldValue(value, 'next_cursor', 'string', {required: false});
+  return new PrivateBroadcastPage(Object.freeze(transactions.map(PrivateBroadcastEntry.fromRpc)),
+   cursor === MISSING ? null : cursor as string);
+ }
+}

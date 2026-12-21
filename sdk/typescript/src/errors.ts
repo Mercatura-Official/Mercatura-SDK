@@ -50,4 +50,6 @@ export class CryptographyError extends MercaturaError{constructor(code:number,me
 export class FinancialSafetyError extends MercaturaError{constructor(code:number,message?:string,options:ErrorOptions={}){super(code,message,options,'financial_safety');}}
 export class ResourceError extends MercaturaError{constructor(code:number,message?:string,options:ErrorOptions={}){super(code,message,options,'resource_internal');}}
 export class InternalError extends ResourceError{}
-export class CoreRPCError extends ProtocolError{constructor(coreRpcCode:number,message?:string,options:{financiallySensitive?:boolean}={}){super(ErrorCode.CORE_RPC_ERROR,message,{executionState:ExecutionState.RPC_ERROR,coreRpcCode,...(options.financiallySensitive===undefined?{}:{financiallySensitive:options.financiallySensitive})});}}
+export class CoreRPCError extends ProtocolError{constructor(coreRpcCode:number,message?:string,options:{financiallySensitive?:boolean}={}){super(ErrorCode.CORE_RPC_ERROR,message,{executionState:ExecutionState.RPC_ERROR,coreRpcCode,...(options.financiallySensitive===undefined?{}:{financiallySensitive:options.financiallySensitive})});}
+ get privateBroadcastQueueFull(): boolean { return this.coreRpcCode === -37; }
+}

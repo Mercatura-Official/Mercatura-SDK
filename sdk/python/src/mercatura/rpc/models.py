@@ -159,3 +159,47 @@ class WalletTransaction:
         amount=SignedAmount.from_rpc(value['amount']) if 'amount' in value else _missing()
         fee=SignedAmount.from_rpc(value['fee']) if 'fee' in value else None
         return cls(txid,amount,fee,field_value(value,'confirmations',int),freeze({k:v for k,v in value.items() if k not in ('txid','amount','fee','confirmations')}))
+
+
+@dataclass(frozen=True)
+class PrivateBroadcastEntry:
+    txid: str
+    wtxid: str
+    raw_hex: str
+    peers: tuple[Mapping[str, object], ...]
+    time_added: int | None
+    status: str | None
+    attempts_remaining: int | None
+
+    @classmethod
+    def from_rpc(cls, value):
+        raw = field_value(value, 'hex', str)
+        hex_bytes(raw)
+        peers = field_value(value, 'peers', list)
+        for peer in peers:
+            field_value(peer, 'address', str)
+            field_value(peer, 'sent', int)
+            field_value(peer, 'received', int, required=False)
+        added = field_value(value, 'time_added', int, required=False)
+        status = field_value(value, 'status', str, required=False)
+        remaining = field_value(value, 'attempts_remaining', int, required=False)
+        if remaining is not MISSING and remaining < 0:
+            raise _invalid()
+        return cls(hash_identifier(field_value(value, 'txid', str)),
+                   hash_identifier(field_value(value, 'wtxid', str)),
+                   raw, freeze(peers), None if added is MISSING else added,
+                   None if status is MISSING else status,
+                   None if remaining is MISSING else remaining)
+
+
+@dataclass(frozen=True)
+class PrivateBroadcastPage:
+    transactions: tuple[PrivateBroadcastEntry, ...]
+    next_cursor: str | None
+
+    @classmethod
+    def from_rpc(cls, value):
+        entries = field_value(value, 'transactions', list)
+        cursor = field_value(value, 'next_cursor', str, required=False)
+        return cls(tuple(PrivateBroadcastEntry.from_rpc(item) for item in entries),
+                   None if cursor is MISSING else cursor)

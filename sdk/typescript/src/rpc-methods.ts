@@ -2,7 +2,7 @@
 import {RPC_CATALOGUE_DATA} from './rpc-catalogue.js';
 import {RPCRequest,type JSONValue} from './rpc-codec.js';
 import type {RPCInterface} from './rpc-client.js';
-import {ChainInfo,NetworkInfo,BlockHeader,UTXOInfo,WalletInfo,WalletTransaction,hashIdentifier} from './rpc-models.js';
+import {ChainInfo,NetworkInfo,BlockHeader,UTXOInfo,WalletInfo,WalletTransaction,PrivateBroadcastPage,hashIdentifier} from './rpc-models.js';
 import {CoreRPCError,CompatibilityError,WalletError,ValidationError,ExecutionState} from './errors.js';
 export enum ExecutionClass{READ_ONLY='read_only',MUTATION='mutation',FINANCIAL='financial',BROADCAST='broadcast',UNKNOWN='unknown'}
 export enum Capability{AVAILABLE='AVAILABLE',UNAVAILABLE='UNAVAILABLE',UNSUPPORTED='UNSUPPORTED',UNKNOWN='UNKNOWN'}
@@ -34,6 +34,18 @@ export class TypedRPC{
  }}
  async chainInfo():Promise<ChainInfo>{return await this.execute(new TypedCall(new RPCRequest('getblockchaininfo'),ChainInfo.fromRpc));}
  async networkInfo():Promise<NetworkInfo>{return await this.execute(new TypedCall(new RPCRequest('getnetworkinfo'),NetworkInfo.fromRpc));}
+ async privateBroadcastInfo(options: {readonly limit?: bigint; readonly cursor?: string} = {}): Promise<PrivateBroadcastPage> {
+  const params: Record<string, bigint | string> = {};
+  if (options.limit !== undefined) {
+   if (typeof options.limit !== 'bigint' || options.limit < 1n || options.limit > 512n) throw new ValidationError(4004);
+   params['limit'] = options.limit;
+  }
+  if (options.cursor !== undefined) {
+   if (typeof options.cursor !== 'string' || options.cursor.length < 1 || options.cursor.length > 85) throw new ValidationError(4004);
+   params['cursor'] = options.cursor;
+  }
+  return await this.execute(new TypedCall(new RPCRequest('getprivatebroadcastinfo', Object.keys(params).length ? params : []), PrivateBroadcastPage.fromRpc));
+ }
  async blockHash(request:BlockHashRequest):Promise<string>{if(!(request instanceof BlockHashRequest))throw new ValidationError(4004);return await this.execute(new TypedCall(request.toRpc(),hashIdentifier));}
  async blockHeader(request:BlockHeaderRequest):Promise<BlockHeader>{if(!(request instanceof BlockHeaderRequest))throw new ValidationError(4004);return await this.execute(new TypedCall(request.toRpc(),BlockHeader.fromRpc));}
  async txOut(request:TxOutRequest):Promise<UTXOInfo|null>{if(!(request instanceof TxOutRequest))throw new ValidationError(4004);return await this.execute(new TypedCall(request.toRpc(),UTXOInfo.fromRpc));}

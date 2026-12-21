@@ -92,6 +92,11 @@ class CoreRPCError(ProtocolError):
         super().__init__(ErrorCode.CORE_RPC_ERROR, execution_state=ExecutionState.RPC_ERROR,
                          core_rpc_code=core_rpc_code, financially_sensitive=financially_sensitive)
 
+    @property
+    def private_broadcast_queue_full(self) -> bool:
+        """Core declined admission. Any resubmission requires a new caller decision."""
+        return self.core_rpc_code == -37
+
 
 __all__ = ['MercaturaError', 'TransportError', 'HTTPError', 'AuthenticationError',
            'SecurityError', 'ProtocolError', 'CoreRPCError', 'ValidationError',

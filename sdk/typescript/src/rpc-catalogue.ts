@@ -819,12 +819,12 @@ export const RPC_CATALOGUE_DATA={
     "name": "getprivatebroadcastinfo",
     "category": "rawtransactions",
     "walletScope": "node",
-    "executionClass": "unknown",
+    "executionClass": "read_only",
     "source": "src/rpc/mempool.cpp",
     "sourceLine": 1536,
-    "typedResult": false,
+    "typedResult": true,
     "domain": "node",
-    "operational": false
+    "operational": true
   },
   "getrawchangeaddress": {
     "name": "getrawchangeaddress",
@@ -1762,5 +1762,5 @@ export const RPC_CATALOGUE_DATA={
     "operational": false
   }
 } as const;
-export const READ_ONLY_NAMES=["analyzepsbt", "decodepsbt", "decoderawtransaction", "estimatesmartfee", "getaddressesbylabel", "getaddressinfo", "getbalance", "getbalances", "getbestblockhash", "getblock", "getblockchaininfo", "getblockcount", "getblockhash", "getblockheader", "getblockstats", "getconnectioncount", "getdeploymentinfo", "getdifficulty", "getemissioninfo", "getmempoolinfo", "getmininginfo", "getnetworkinfo", "getpeerinfo", "getrawmempool", "getrawtransaction", "gettransaction", "gettxout", "gettxoutsetinfo", "getwalletinfo", "getzmqnotifications", "help", "listlockunspent", "listsinceblock", "listtransactions", "listunspent", "listwalletdir", "listwallets", "validateaddress"] as const;
+export const READ_ONLY_NAMES=["getprivatebroadcastinfo", "analyzepsbt", "decodepsbt", "decoderawtransaction", "estimatesmartfee", "getaddressesbylabel", "getaddressinfo", "getbalance", "getbalances", "getbestblockhash", "getblock", "getblockchaininfo", "getblockcount", "getblockhash", "getblockheader", "getblockstats", "getconnectioncount", "getdeploymentinfo", "getdifficulty", "getemissioninfo", "getmempoolinfo", "getmininginfo", "getnetworkinfo", "getpeerinfo", "getrawmempool", "getrawtransaction", "gettransaction", "gettxout", "gettxoutsetinfo", "getwalletinfo", "getzmqnotifications", "help", "listlockunspent", "listsinceblock", "listtransactions", "listunspent", "listwalletdir", "listwallets", "validateaddress"] as const;
 export const ADMIN_MUTATION_NAMES=["ping", "scantxoutset", "setnetworkactive"] as const;

@@ -7,7 +7,7 @@ from typing import Mapping, Callable, Generic, TypeVar
 from ._catalogue import PUBLIC_RPC
 from .codec import RPCRequest
 from .models import (ChainInfo, NetworkInfo, BlockHeader, UTXOInfo, WalletInfo,
-                     WalletTransaction, hash_identifier, hex_bytes)
+                     WalletTransaction, PrivateBroadcastPage, hash_identifier, hex_bytes)
 from mercatura.errors import (CompatibilityError, WalletError, CoreRPCError,
                              ValidationError, ExecutionState)
 
@@ -58,7 +58,7 @@ class RPCMethod:
 
 def method_registry(read_only,admin_mutations) -> Mapping[str,RPCMethod]:
     node_wallet_methods={'listwallets','listwalletdir','createwallet','loadwallet','unloadwallet','restorewallet'}
-    typed={'getblockchaininfo','getnetworkinfo','getblockhash','getblockheader','gettxout','getwalletinfo','gettransaction'}
+    typed={'getprivatebroadcastinfo','getblockchaininfo','getnetworkinfo','getblockhash','getblockheader','gettxout','getwalletinfo','gettransaction'}
     financial={'signrawtransactionwithwallet','walletprocesspsbt','fundrawtransaction','walletcreatefundedpsbt',
                'sendtoaddress','sendmany','send','bumpfee','psbtbumpfee'}
     records={}
@@ -134,6 +134,20 @@ class TypedRPC:
 
     def chain_info(self) -> ChainInfo:return self._call('getblockchaininfo',[],ChainInfo.from_rpc)
     def network_info(self) -> NetworkInfo:return self._call('getnetworkinfo',[],NetworkInfo.from_rpc)
+    def private_broadcast_info(self, *, limit: int | None = None,
+                               cursor: str | None = None) -> PrivateBroadcastPage:
+        """Inspect one page. An argument-free call also supports Core 1.0.4."""
+        params = {}
+        if limit is not None:
+            if type(limit) is not int or not 1 <= limit <= 512:
+                raise ValidationError(4004, execution_state=ExecutionState.NOT_SUBMITTED)
+            params['limit'] = limit
+        if cursor is not None:
+            if type(cursor) is not str or not 1 <= len(cursor) <= 85:
+                raise ValidationError(4004, execution_state=ExecutionState.NOT_SUBMITTED)
+            params['cursor'] = cursor
+        return self._call('getprivatebroadcastinfo', params or [], PrivateBroadcastPage.from_rpc)
+
     def block_hash(self,request: BlockHashRequest) -> str:
         rpc=request.to_rpc();return self._call(rpc.method,rpc.params,hash_identifier)
     def block_header(self,request: BlockHeaderRequest) -> BlockHeader:

@@ -17,10 +17,10 @@ __all__ += ['RPCClient', 'ConnectionState']
 from .methods import (TypedRPC, RPCMethod, ExecutionClass, Capability,
                       BlockHashRequest, BlockHeaderRequest, TxOutRequest)
 from .models import (ChainInfo, NetworkInfo, BlockHeader, UTXOInfo, WalletInfo,
-                     WalletTransaction, hash_identifier, hex_bytes, MISSING)
+                     WalletTransaction, PrivateBroadcastPage, PrivateBroadcastEntry, hash_identifier, hex_bytes, MISSING)
 __all__ += ['TypedRPC', 'RPCMethod', 'ExecutionClass', 'Capability', 'BlockHashRequest',
             'BlockHeaderRequest', 'TxOutRequest', 'ChainInfo', 'NetworkInfo',
-            'BlockHeader', 'UTXOInfo', 'WalletInfo', 'WalletTransaction',
+            'BlockHeader', 'UTXOInfo', 'WalletInfo', 'WalletTransaction', 'PrivateBroadcastPage', 'PrivateBroadcastEntry',
             'hash_identifier', 'hex_bytes', 'MISSING']
 
 from .methods import TypedCall, RPCDomain

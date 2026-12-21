@@ -168,7 +168,7 @@ def build(args):
         raise ValueError('Unexpected candidate package count')
     (target / 'ARTIFACTS.json').write_text(json.dumps({
         'source': revision, 'build_version': version, 'source_date_epoch': epoch,
-        'stable_target': '1.0.0', 'published': False, 'signed': False, 'artifacts': files,
+        'stable_target': version.removesuffix('-dev'), 'published': False, 'signed': False, 'artifacts': files,
     }, indent=2) + '\n')
 
 

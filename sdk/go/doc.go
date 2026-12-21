@@ -11,7 +11,7 @@
 package mercatura
 
 // Version is the SDK version, independent of Core or the native ABI.
-const Version = "1.0.0"
+const Version = "1.0.1"
 
 // CoreVersion identifies the pinned compatibility target.
 const CoreVersion = "1.0.4"

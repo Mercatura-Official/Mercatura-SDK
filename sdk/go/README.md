@@ -1,7 +1,7 @@
 # Mercatura Go SDK
 
 Module: `git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go`.
-Version: `1.0.0`. Qualified compiler: Go 1.27.5 on Linux amd64.
+Version: `1.0.1`. Qualified compiler: Go 1.27.5 on Linux amd64.
 The module language minimum is 1.25; older compiler qualification is not claimed.
 
 Start with [installation and the developer guide](../../docs/go/GETTING_STARTED.md),

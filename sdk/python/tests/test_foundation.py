@@ -15,7 +15,7 @@ class FoundationTests(unittest.TestCase):
         import mercatura
         self.assertEqual(mercatura.__all__, ["__version__"])
         raw = (ROOT / "VERSION").read_text().strip()
-        self.assertEqual(raw, "1.0.0")
+        self.assertEqual(raw, "1.0.1")
         self.assertEqual(mercatura.__version__, raw.replace("-dev", ".dev0"))
         self.assertEqual(importlib.metadata.version("mercatura-sdk"), mercatura.__version__)
 
@@ -60,7 +60,7 @@ import mercatura.transactions
 import mercatura.wallet
 import mercatura.events
 import mercatura.exchange
-assert mercatura.__version__ == '1.0.0'
+assert mercatura.__version__ == '1.0.1'
 assert threading.active_count() == before
 '''
         with tempfile.TemporaryDirectory() as directory:

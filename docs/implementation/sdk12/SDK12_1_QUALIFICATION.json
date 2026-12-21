@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK12.1",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "owner_acceptance": "Owner accepts SDK11 and authorizes SDK12.1 to SDK12.8.",
+  "direct_remote_commit": "eac0f15d8ed1335920a5459d06ed9dc27978a9a7",
+  "fetched_local_commit": "eac0f15d8ed1335920a5459d06ed9dc27978a9a7",
+  "baseline_core": {
+    "version": "1.0.4",
+    "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd"
+  },
+  "baseline_sdk_version": "1.0.0-dev",
+  "stable_target": "1.0.0",
+  "frozen_specification_hashes": 110,
+  "specifications_sha256": {
+    "CORE_SDK_RELEASE_POLICY.md": "cb548ce232efd3c93b0296cee267a0347a2fe4fae5213d207379c51470dde4dd",
+    "SDK_LICENSING_DEPENDENCY_SPECIFICATION.md": "222eb7d0d68576ea9269d9af20c987c64c984e32e72f7ac37c0d743dc19ae15b",
+    "SDK_SECURITY_TESTING_SPECIFICATION.md": "9172a217e6cb8a209cba6b1ae54181fbb19048ff60fb18c16ba37ac477988e4a",
+    "SDK_LANGUAGE_BINDING_SPECIFICATION.md": "5a3318e3566a6940c346892cca15344631c4ce064fdcfaf3c2bb3c5b41820e9f",
+    "SDK_REPOSITORY_ARCHITECTURE.md": "1229bfccdd02c941e86be692f9ab78d7b40db7f9651083bba61f32cb24f3a329",
+    "SDK_DEFERRED_REQUIREMENTS.json": "e9369c0b249ac9357f928efb29858de91f513ddcce52b664e795c9398a9aaacb",
+    "SDK_REQUIREMENTS_TRACEABILITY.json": "6b161167e43cd7f76abb0c0821cf84bf26c5e7044e4363545aa01313fc84b7c1"
+  },
+  "verified_native_entries": 11,
+  "baseline_evidence_sha256": {
+    "docs/implementation/sdk11/SDK11_COMPLETION_REPORT.md": "f6b0e4316af704a779670e7416cac7b0517f611508e1d5f6d62e7638a51c4a84",
+    "docs/implementation/sdk11/SDK11_COMPLETION_RECEIPT.json": "2377a40ddd6ceea0f95d20a567457563bd1320c804bcc81fd77862709b21387a",
+    "docs/implementation/sdk11/SDK11_REQUIREMENTS_TRACEABILITY.json": "d2baa7a3e1399556eb38226ffb5fbc966fdae7804d4a0e5c76c7484d14c4e840",
+    "docs/implementation/sdk11/SDK11_PLATFORM_MATRIX.md": "71390e1a6ed2e2a16d9c94f7bec3366eee48353a5ce9e3d467709864dc207c9f",
+    "docs/implementation/sdk11/SDK11_FINDINGS_REGISTER.json": "f4e743309b10832c00a6d1726456bd5f65b2d3238f821dd87f48b2119d2ad752"
+  },
+  "mandatory_deferred": [
+    {
+      "id": "DEF-024",
+      "title": "Release signing infrastructure",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "responsible_phase": "SDK12",
+      "dependencies": [
+        "SDK11"
+      ],
+      "explicit_approval_required": true,
+      "completion_criteria": "Approved authenticated release signing procedure",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-025",
+      "title": "Production SBOM and package notices",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "responsible_phase": "SDK12",
+      "dependencies": [
+        "SDK11"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "SPDX JSON inventory and distribution license review",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-026",
+      "title": "Reproducible release qualification",
+      "origin_phase": "SDK2.17",
+      "source": "specifications/SDK_LICENSING_DEPENDENCY_SPECIFICATION.md",
+      "responsible_phase": "SDK12",
+      "dependencies": [
+        "SDK11"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Recorded build inputs and reproducibility evidence",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    },
+    {
+      "id": "DEF-027",
+      "title": "Joint Core and SDK release qualification",
+      "origin_phase": "SDK2.16",
+      "source": "specifications/SDK_SECURITY_TESTING_SPECIFICATION.md",
+      "responsible_phase": "SDK12",
+      "dependencies": [
+        "SDK11"
+      ],
+      "explicit_approval_required": false,
+      "completion_criteria": "Compatibility audit and updated qualification matrix",
+      "status": "OPEN",
+      "blocks_responsible_phase_completion": true
+    }
+  ],
+  "scope": "Approved SDK11 platform matrix retained. Core source and historical accepted evidence remain read-only.",
+  "artifacts": [
+    "Python pure wheel",
+    "Compiled private npm tarball with Linux Node-API addon",
+    "Nested Go source module archive",
+    "Linux native headers, shared and static libraries and licenses",
+    "Windows x64 limited C headers and libraries and runtime/redistribution review",
+    "SPDX JSON, SHA-256 manifest, provenance and release notes"
+  ],
+  "distribution": "Self-hosted Git main only for current source synchronization. Stable tag, authenticated signatures and public distribution require the applicable release authorization.",
+  "signing_status": "Owner verification identity or signing action pending. No private signing material accessed."
+}

@@ -1,7 +1,7 @@
 {
   "name": "@mercatura/sdk",
-  "version": "1.0.0-dev",
-  "description": "Mercatura TypeScript SDK \u2014 controlled development implementation",
+  "version": "1.0.0",
+  "description": "Mercatura SDK for Node.js",
   "license": "MIT",
   "private": true,
   "type": "module",

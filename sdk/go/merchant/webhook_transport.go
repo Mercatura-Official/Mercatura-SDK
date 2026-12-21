@@ -452,7 +452,7 @@ func (p *PinnedWebhookHTTPS) Post(ctx context.Context, headers http.Header, body
 		authority += ":" + strconv.FormatUint(uint64(endpoint.port), 10)
 	}
 	var request strings.Builder
-	request.WriteString("POST " + endpoint.path + " HTTP/1.1\r\nHost: " + authority + "\r\nContent-Type: application/json\r\nContent-Length: " + strconv.Itoa(len(payload)) + "\r\nConnection: close\r\nUser-Agent: mercatura-sdk/1.0.0-dev\r\n")
+	request.WriteString("POST " + endpoint.path + " HTTP/1.1\r\nHost: " + authority + "\r\nContent-Type: application/json\r\nContent-Length: " + strconv.Itoa(len(payload)) + "\r\nConnection: close\r\nUser-Agent: mercatura-sdk/1.0.0\r\n")
 	for _, name := range webhookAuthNames {
 		request.WriteString(http.CanonicalHeaderKey(name) + ": " + values[name] + "\r\n")
 	}

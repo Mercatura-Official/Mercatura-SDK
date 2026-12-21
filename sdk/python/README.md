@@ -3,14 +3,14 @@
 Distribution: `mercatura-sdk`. Import: `mercatura`. Requires Python 3.10+.
 Original SDK code is MIT licensed. There are no third-party runtime dependencies.
 
-The root exports `mercatura.__version__`. SDK3.2 adds `mercatura.network`
-with explicit network profiles and immutable protocol constants. SDK3.3 adds exact monetary
-arithmetic in `mercatura.amounts`. RPC infrastructure is implemented; financial transaction and independent
-cryptographic workflows remain pending. Importing requires no Core installation,
-credentials or native library, and starts no connections or background workers.
+The SDK provides explicit network profiles, exact amounts, Core RPC and blockchain
+access, Standard PQ and MercaWeave wallets, and exchange and merchant integration.
+Importing requires no Core installation, credentials or native library, and starts
+no connections or background workers. Native wallet operations require the
+qualified libmercatura library.
 
-Root `VERSION` is the authoritative distribution version; Setuptools normalizes
-`1.0.0-dev` to `1.0.0.dev0`. The version module is checked against it during tests.
+Root `VERSION` is the authoritative distribution version. The distribution and
+the `mercatura.__version__` export both report 1.0.0.
 
 With the qualified build artifact available in a local wheelhouse:
 
@@ -22,7 +22,8 @@ With the qualified build artifact available in a local wheelhouse:
 ```
 
 Run these commands from the repository root. Build tools are development-only.
-No stable release or cross-platform qualification is claimed.
+Use the platform scope in the repository compatibility matrix. Install the local
+wheel until published downloads are authorized.
 
 Select profiles with `network_parameters("regtest")`; there is no default network.
 `verify_identity` checks supplied RPC chain and genesis evidence; it makes no RPC

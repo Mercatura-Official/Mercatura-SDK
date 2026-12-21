@@ -8,9 +8,11 @@ import zipfile
 
 
 def validate(path):
+    root = pathlib.Path(__file__).resolve().parents[1]
+    version = (root / "VERSION").read_text().strip().replace("-dev", ".dev0")
     with zipfile.ZipFile(path) as wheel:
         names = wheel.namelist()
-        prefix = "mercatura_sdk-1.0.0.dev0.dist-info/"
+        prefix = f"mercatura_sdk-{version}.dist-info/"
         expected = {"mercatura/__init__.py", "mercatura/_version.py", "mercatura/py.typed",
                     "mercatura/network/__init__.py", "mercatura/network/_reference.py", "mercatura/amounts/__init__.py", "mercatura/errors/__init__.py", "mercatura/errors/_registry.py", "mercatura/rpc/__init__.py", "mercatura/rpc/codec.py", "mercatura/rpc/config.py", "mercatura/rpc/transport.py", "mercatura/rpc/client.py", "mercatura/rpc/models.py", "mercatura/rpc/methods.py", "mercatura/rpc/_catalogue.py", "mercatura/blockchain/__init__.py", "mercatura/blockchain/utxo.py", "mercatura/addresses/__init__.py", "mercatura/transactions/__init__.py", "mercatura/transactions/models.py", "mercatura/transactions/journal.py", "mercatura/transactions/readiness.py", "mercatura/transactions/ordered.py", "mercatura/transactions/wire.py", "mercatura/transactions/authorization.py", "mercatura/transactions/psbt.py", "mercatura/transactions/independent.py", "mercatura/wallet/__init__.py", "mercatura/events/__init__.py", "mercatura/events/store.py", "mercatura/exchange/__init__.py", "mercatura/exchange/models.py", "mercatura/exchange/store.py", "mercatura/exchange/wallets.py", "mercatura/exchange/addresses.py", "mercatura/exchange/deposits.py", "mercatura/exchange/settlement.py", "mercatura/exchange/accounting.py", "mercatura/exchange/withdrawals.py", "mercatura/exchange/batches.py", "mercatura/exchange/fees.py", "mercatura/exchange/selection.py", "mercatura/exchange/mercaweave.py", "mercatura/exchange/reconciliation.py", "mercatura/exchange/consolidation.py", "mercatura/exchange/treasury.py", "mercatura/exchange/recovery.py", "mercatura/exchange/monitoring.py", "mercatura/exchange/history.py", "mercatura/crypto/__init__.py", "mercatura/crypto/native.py", "mercatura/wallet/independent.py", "mercatura/wallet/independent_store.py", "mercatura/wallet/keys.py", "mercatura/wallet/encryption.py", "mercatura/wallet/addresses.py", "mercatura/wallet/storage.py", "mercatura/wallet/storage_schema.py", "mercatura/wallet/storage_policy.py", "mercatura/wallet/provider.py", "mercatura/wallet/sync_schema.py", "mercatura/wallet/balance_ledger.py", "mercatura/wallet/sync.py", "mercatura/wallet/checkpoint_integrity.py", "mercatura/wallet/sync_recovery.py", "mercatura/wallet/selection.py", "mercatura/wallet/fees.py", "mercatura/wallet/signing_schema.py", "mercatura/wallet/signing_store.py", "mercatura/wallet/signing.py", "mercatura/wallet/psbt.py", "mercatura/wallet/psbt_schema.py", "mercatura/wallet/submission.py", "mercatura/wallet/submission_schema.py", "mercatura/wallet/backup.py", "mercatura/wallet/recovery.py", "mercatura/wallet/recovery_state.py"}
         expected.update(("mercatura/wallet/group_schema.py", "mercatura/wallet/group_storage.py", "mercatura/wallet/groups.py", "mercatura/wallet/group_records.py", "mercatura/wallet/group_addresses.py", "mercatura/wallet/group_balances.py", "mercatura/wallet/group_selection.py", "mercatura/transactions/mercaweave.py", "mercatura/wallet/group_fees.py", "mercatura/transactions/group_authorization.py", "mercatura/wallet/group_signing.py", "mercatura/transactions/group_psbt.py", "mercatura/wallet/group_psbt.py", "mercatura/wallet/group_recovery.py"))
@@ -26,11 +28,10 @@ def validate(path):
         if len(names) != len(expected) or set(names) != expected:
             raise ValueError("wheel inventory differs from qualified allowlist")
         metadata = email.message_from_bytes(wheel.read(prefix + "METADATA"))
-        if metadata["Name"] != "mercatura-sdk" or metadata["Version"] != "1.0.0.dev0":
+        if metadata["Name"] != "mercatura-sdk" or metadata["Version"] != version:
             raise ValueError("incorrect distribution identity")
         if metadata.get_all("Requires-Dist"):
             raise ValueError("unexpected runtime dependencies")
-        root = pathlib.Path(__file__).resolve().parents[1]
         for name in expected:
             if name.startswith("mercatura/"):
                 if wheel.read(name) != (root / "sdk/python/src" / name).read_bytes():

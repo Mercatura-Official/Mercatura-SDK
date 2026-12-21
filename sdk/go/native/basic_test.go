@@ -58,7 +58,7 @@ func publicSeed() []byte {
 func TestExplicitNativeLoadAndKnownHashAnswers(t *testing.T) {
 	library := testLibrary(t)
 	info := library.Info()
-	if info.ABIVersion != 65536 || info.Version != "1.0.0-dev" || info.Capabilities != 1023 || !info.ReferenceArtifact || info.SHA256 != QualifiedLibrarySHA256 {
+	if info.ABIVersion != 65536 || info.Version != "1.0.0" || info.Capabilities != 1023 || !info.ReferenceArtifact || info.SHA256 != QualifiedLibrarySHA256 {
 		t.Fatal("native ABI/provenance", info)
 	}
 	ctx := context.Background()

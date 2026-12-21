@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mercatura-sdk"
 dynamic = ["version"]
-description = "Mercatura Python RPC and blockchain foundation"
+description = "Mercatura SDK for Python"
 readme = "sdk/python/README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -13,7 +13,6 @@ license-files = ["LICENSE", "sdk/python/BECH32_LICENSE.txt"]
 authors = [{name = "The Mercatura Core developers"}]
 dependencies = []
 classifiers = [
-  "Development Status :: 2 - Pre-Alpha",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
   "Typing :: Typed",

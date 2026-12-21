@@ -1,11 +1,11 @@
 # libmercatura native foundation
 
-SDK version1.0.0-dev, ABI target1.0. Linux x86-64 is the initial qualification
-platform. Windows/macOS/ARM64 portability is planned, not certified. There is no
-Core daemon, wallet, blockchain, RPC, mining or Qt requirement for native operations.
-The reviewed development ABI and cryptographic primitives have local SDK5 qualification.
-This is not independent audit or unrestricted production certification. The maintained
-[SDK5 checkpoint](../docs/implementation/sdk5/SDK5_CHECKPOINT.md) records accepted scope.
+The 1.0.0 candidate uses native ABI 1.0. The qualified Linux x86-64
+profile includes the wallet cryptography extension. A separate qualified
+Windows x64 library provides the limited C profile. Inspect the capability
+flags before using optional functions. Native operation does not require a
+running Core daemon. See the [SDK compatibility matrix](../docs/developers/compatibility.md)
+for supported profiles.
 
 Start with [build/installation](../docs/native/BUILD_INSTALLATION.md),
 [C API and ownership](../docs/native/C_API.md),

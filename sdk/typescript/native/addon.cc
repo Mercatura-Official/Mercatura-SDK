@@ -54,7 +54,7 @@ struct Library {
    #define REQUIRE(n) if(!n&&required(#n,caps))throw Bad{5007};
    FUNCTIONS(REQUIRE)
    #undef REQUIRE
-   const char* v=get_library_version();if(!v||std::string(v)!="1.0.0-dev")throw Bad{5007};
+   const char* v=get_library_version();if(!v||std::string(v)!="1.0.0")throw Bad{5007};
   }catch(...){dlclose(dl);dl=nullptr;throw;}
  }
  ~Library(){if(dl)dlclose(dl);}

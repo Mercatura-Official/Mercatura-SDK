@@ -123,7 +123,7 @@ class PinnedWebhookHTTPS:
         if port!=443:authority+=':'+str(port)
         path=(target.path or '/')+('?' + target.query if target.query else '')
         lines=['POST '+path+' HTTP/1.1','Host: '+authority,'Content-Type: application/json','Content-Length: '+str(len(body)),
-            'Connection: close','User-Agent: mercatura-sdk/1.0.0-dev']+[name+': '+value for name,value in headers.items()]
+            'Connection: close','User-Agent: mercatura-sdk/1.0.0']+[name+': '+value for name,value in headers.items()]
         request=('\r\n'.join(lines)+'\r\n\r\n').encode('ascii')+body
         deadline=time.monotonic()+policy.timeout_seconds
         for pin in self.endpoint.pinned_ips:

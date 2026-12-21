@@ -6,14 +6,14 @@
 // expose capabilities independently; availability never grants financial authority
 // or establishes production qualification. Resource owners require explicit Close.
 //
-// Development qualification is limited to the compiler and platform documented in
-// the repository SDK10 records. Stable release compatibility begins at 1.0.0.
+// Qualification is limited to the compiler and platform profiles documented
+// in the repository compatibility matrix.
 package mercatura
 
-// Version is the development SDK version, independent of Core or the native ABI.
-const Version = "1.0.0-dev"
+// Version is the SDK version, independent of Core or the native ABI.
+const Version = "1.0.0"
 
-// CoreVersion identifies the pinned development compatibility target.
+// CoreVersion identifies the pinned compatibility target.
 const CoreVersion = "1.0.4"
 
 // CoreReference identifies the immutable Core source used for qualification.

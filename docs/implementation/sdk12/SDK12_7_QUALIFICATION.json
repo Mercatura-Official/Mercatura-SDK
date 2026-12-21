@@ -1,0 +1,266 @@
+{
+  "subphase": "SDK12.7",
+  "compatibility_verdict": "QUALIFIED_WITH_RESTRICTIONS",
+  "mandatory_deferred": "DEF-027 verified for the unsigned development candidate within the initial platform scope",
+  "candidate": {
+    "source": "ae590b091a223e33d01205206a95c495fed1d609",
+    "build_version": "1.0.0-dev",
+    "source_date_epoch": 1797812915,
+    "stable_target": "1.0.0",
+    "published": false,
+    "signed": false,
+    "artifacts": {
+      "libmercatura-1.0.0-dev-linux-x86-64.tar.gz": {
+        "sha256": "5d44ed3a34ac4ce0af934d58e3775f3ce574b05625f594b6d6a68ee1e01fba94",
+        "bytes": 457031
+      },
+      "libmercatura-1.0.0-dev-windows-x64.tar.gz": {
+        "sha256": "71de39d3a0ed97e025209443e22ca7e2d5738feb6e2dc749ab06b370cb32ab3f",
+        "bytes": 230319
+      },
+      "mercatura-go-1.0.0-dev.tar.gz": {
+        "sha256": "ef031fc87f24d0719a7b050d4043b5717d8082b745acf3931d761e08887b5a30",
+        "bytes": 469654
+      },
+      "mercatura-sdk-1.0.0-dev.tgz": {
+        "sha256": "15db413dafe749149792702f4f4f914c8bbe386695a5748c956b2c46d0955aac",
+        "bytes": 560984
+      },
+      "mercatura_sdk-1.0.0.dev0-py3-none-any.whl": {
+        "sha256": "779ed8303d6f33bbf77c01b96c3b8da66de35653b13e2ada6b70a4940c964edd",
+        "bytes": 365603
+      }
+    }
+  },
+  "core": {
+    "version": "1.0.4",
+    "source": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+    "binaries": {
+      "mercatura-cli": "a60b9f4c40d05be2f90bad04b9d5dc82157548831325123d937dd2203575b739",
+      "mercaturad": "283cb22238939e0d32a06e2607ff3e13397bc2417a6ec6328224af9cdf940b28"
+    },
+    "owned_rpc_catalogue": {
+      "rpc_methods": 159,
+      "full_help_exact_match": true,
+      "runtime_help_sha256": "c6ba98c370a62e4714dd4848ae75f08230f3b4437a70008af2cfb71bfd455061",
+      "genesis": "8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685",
+      "height": 0,
+      "loaded_wallets": 0,
+      "network": "regtest",
+      "owned_process_stopped": true
+    },
+    "installed_owned_read": {
+      "core_binary_sha256": "283cb22238939e0d32a06e2607ff3e13397bc2417a6ec6328224af9cdf940b28",
+      "process_exit": 0,
+      "stopped": true,
+      "wallets_disabled": true,
+      "mined_blocks": 0
+    }
+  },
+  "change_impact": {
+    "RPC methods, arguments, responses and error behavior": "Unaffected runtime. Exact Core catalogue matched; three installed binding read paths executed.",
+    "Network identity and genesis": "Unaffected runtime. Owned regtest identity checked in Python, Go and Node.",
+    "Monetary units and amount validation": "Unaffected contract. Fresh Python, Go and JavaScript exact amount evidence.",
+    "Transaction serialization": "Unaffected format. Fresh installed transactions and retained Core vectors.",
+    "Transaction fee and relay policy": "Unaffected. Fresh repeated destinations and verified original Core synthetic fee and transaction evidence.",
+    "Standard PQ authorization": "Unaffected. Linux native binary unchanged and installed offline signing and retained Core interoperability verified.",
+    "MercaWeave grouped authorization": "Unaffected. Fresh installed group tests, native cases and retained mixed authorization interoperability.",
+    "Cryptographic dependencies": "Unaffected pins. Verified mapped binary and dependency inventory and fresh native sanitizers.",
+    "Wallet derivation and key management": "Runtime unchanged. Documented Go examples now accept a verified explicit library digest. Installed custody examples passed.",
+    "Portable wallet and recovery formats": "Unaffected files and grammar. Retained verified full backup and interoperability evidence.",
+    "PSBT creation, signing and finalization": "Unaffected format. Installed Go PSBT example and historical bidirectional finalization.",
+    "Consensus activation": "Unaffected. Pinned Core and existing historical owned fixtures.",
+    "Exchange, merchant and wallet integration": "Implementation unchanged. Installed examples, hold and webhook regressions plus verified existing financial outputs.",
+    "Supported language bindings": "Package contents requalified. Runtime implementation changes limited to examples; SDK11 correction already present.",
+    "Operating systems and architectures": "Unchanged restrictions. Genuine Windows C and Go RPC runtime evidence retained with identical artifact members."
+  },
+  "fresh": {
+    "python_installed": {
+      "test_amounts": {
+        "executions": 3,
+        "sha256": "5279d1fc9a1ced44f9c96da1414ef59e4676f963fbad52e7a1a2903538819b0d"
+      },
+      "test_network": {
+        "executions": 10,
+        "sha256": "d546325b8bdea32392e424126342cea352932424941e5e1d2df18812404969c2"
+      },
+      "test_merchant_api": {
+        "executions": 11,
+        "sha256": "cb1e8174493c895daede10c5c0f9bbcbe272dbd88df65519a3fba8cebda1f879"
+      },
+      "test_merchant_webhook_auth": {
+        "executions": 9,
+        "sha256": "f1d3cbb20f163ae5e2fff4defbe5e5555b64befbe115d13f5522afb4216ccf1a"
+      },
+      "test_exchange_submission_holds": {
+        "executions": 2,
+        "sha256": "4eff30b5a82253ad8bbec8bd569c34728a4a5e46b1058643cd37319ee94bfdc7"
+      },
+      "test_ordered_transactions": {
+        "executions": 4,
+        "sha256": "7cf9aea8921c92de5780a36d52ceccb8312cc08bd9f392b6a2318e3a2809d4c5"
+      },
+      "test_mercaweave_native_final": {
+        "executions": 4,
+        "sha256": "0cf57cbf8729980143491e1e90cf89ca373c60c2f055a0e4aa49946257c29314"
+      }
+    },
+    "node24_installed": {
+      "node24-commonjs.log": "7d9b2cebc05937e09b38df0758e56aebeb44d5a3ccf7490eed25dea6ec277d14",
+      "node24-esm.log": "0a5db23d0484d8ac26c26785816caca13876ee547ccf005b9337edadebff7aeb",
+      "node24-exact-transaction.mjs.log": "2efa720a50c9f84fabdd4ac231f81ad1246cf4b7b34bdb2f4151ce5321f9c54f",
+      "node24-exchange-policy.mjs.log": "c378f64942bbad6d997201fae7e1c3ed5a607ed532c9d045ca4000f738028199",
+      "node24-install.log": "84b3615a2b55669c4069410770606e7290261ae70a9db72789bff656c372ce48",
+      "node24-merchant-policy.mjs.log": "59b1f6b92b9abb14a2a381ffd81e08163d424c4811aeb69a022d33570409c345",
+      "node24-rpc-readonly.mjs.log": "efdba79ffd645576396eb3019826dd5c3128d77c61836988d395944fc0432254",
+      "node24-webhook-auth.mjs.log": "603686209838b6d706d597789c880c86fb3caf4cf88ffddf207348c5ef303ba9"
+    },
+    "native_instrumented_executions": 14,
+    "native_production_python_vectors": 3,
+    "native_sanitizer_sha256": "b87358a95c2451b4733e9e7cf70f530df231c29717214071ad993197a4ad6ba2",
+    "native_production_sha256": "525cd512bd0a05957972c207eaf6058ba438b56b9e74031e1690face51b4b665",
+    "focused_go_race_executions": 4,
+    "focused_go_race_sha256": "7186d2d16138fae8b70befc496d93c6fe9dd17c343502eb552d5ad537b63c1ed",
+    "additional_five_package_go_race_sha256": "ca095d541bd0fc02aed2e7fcc6f065f74afcfad7b5580693bdafc6b416ba194c",
+    "windows_go_rpc_passing_leaf_cases": 107,
+    "windows_go_rpc_passing_named_records": 120,
+    "windows_go_rpc_skipped_live_case": 1,
+    "windows_exact_artifact_record_sha256": "20f6f2c1f5e70e61ec812e13a06be6b6da4b447c2b36e2d559b6d9bdc0059546",
+    "isolated_examples": "613fa8fb0e7dae3d7a34d9c4301317931541c647f1cc4fff1cbdfa1c4da80c3c"
+  },
+  "historical_reuse": {
+    "gate_sha256": {
+      "SDK11_10_QUALIFICATION.json": "5005e2511ef20367e878f0a1471aa587fefafec4913ac2d2befa2fcbc9090c55",
+      "SDK11_11_QUALIFICATION.json": "6f892697b762bcfc68811fcd4742193f8c6c1dcd6a46a98d095986236b6c3938",
+      "SDK11_1_QUALIFICATION.json": "34ed47cd3f1773e750327a64770d1561863d5c9752dd63c8e6a441a52de61868",
+      "SDK11_4_QUALIFICATION.json": "43136eaa0c05e8bf5839d25e6e1f0a11058763ce5b201c94659b01d79206637c",
+      "SDK11_5_QUALIFICATION.json": "7db4fd6d3d5c6f6db3e1ea6739158279cf15a63cc53a090a7b378d8375937bc7",
+      "SDK11_6_QUALIFICATION.json": "c5e2c8eb8ec8d353df81e8173e8a3d0e362e97ffec80ed996980f018d570da10",
+      "SDK11_7_QUALIFICATION.json": "e1cf2cd9cd29fddd0502ea84856803f4f1ffb17d989359153bac23205aa989eb",
+      "SDK11_8_QUALIFICATION.json": "85ede9559d5f7af6b5c8b015b02c814cd170c530aaa8ab7f333262a87161f7a0",
+      "SDK11_9_QUALIFICATION.json": "84bff026e4db7778c97415aa38ae66fe3a4e2ed37586b6249104353bf3be6d18"
+    },
+    "go": {
+      "source-attempt1.jsonl": {
+        "sha256": "5f794fed5cd80883183da88c9fcaa0d35e90cf1db1298b453989096770c49ef4",
+        "passing_leaf_executions": 1122,
+        "passing_named_executions": 1192
+      },
+      "race-attempt1.jsonl": {
+        "sha256": "945ba7cf38b1a01833cf1ffb681948204090b45f43dcb0ba5846cbcaf89695b5",
+        "passing_leaf_executions": 1122,
+        "passing_named_executions": 1192
+      },
+      "copied-cgo0-attempt1.jsonl": {
+        "sha256": "5026e393f719f9a6c13311ee889e9adc03941d72d6eb0ca5f21dd8740a5288e8",
+        "passing_leaf_executions": 819,
+        "passing_named_executions": 867
+      }
+    },
+    "python": {
+      "source": {
+        "executions": 800,
+        "unique_cases": 794,
+        "shards": {
+          "0": {
+            "executed": 207,
+            "log_sha256": "fa8e526d2daf8deaec7f2b6e11256241c6ecb2a3f8367e8b7b0931f714a8ae8f"
+          },
+          "1": {
+            "executed": 291,
+            "log_sha256": "9f4468f085261f06e38600367669137bcda862d245591f6e189a3c3e5f54784e"
+          },
+          "2": {
+            "executed": 302,
+            "log_sha256": "d2ff9406237f91ae8f76496d0eab6d6753c58e4f960f757f104dfeb111ace2c8"
+          }
+        }
+      },
+      "installed": {
+        "executions": 800,
+        "unique_cases": 794,
+        "shards": {
+          "0": {
+            "executed": 207,
+            "log_sha256": "2cdfc15d6917f6fa8d358ca299146c0093ebb07f470ec4d83b74687151d51ed9"
+          },
+          "1": {
+            "executed": 291,
+            "log_sha256": "d16410b5b80f6bd7b2d9c4f4863b360342332c08a4ef4fc473e050fd70720a68"
+          },
+          "2": {
+            "executed": 302,
+            "log_sha256": "e61ddf6d86c6439368ee28bb0e6ab2a9d09b32e2136b3e564d34ec4d1abdb75b"
+          }
+        }
+      }
+    },
+    "typescript": {
+      "22.24.0": {
+        "source_cases": 77,
+        "source_sha256": "e59ec9d548e05d1cae7a776a40c5f80602c24efb98c294b3b98de5fcfc8a3555",
+        "consumer_sha256": {
+          "module-attempt2.log": "592cd3505c8f13a7a435917dbdd7d19f988485812b751a3d06bb35a4a7f7d6d6",
+          "commonjs-attempt2.log": "592cd3505c8f13a7a435917dbdd7d19f988485812b751a3d06bb35a4a7f7d6d6"
+        }
+      },
+      "24.24.0": {
+        "source_cases": 77,
+        "source_sha256": "4d657b2e5b4c09f0ec8443e8ce404b1487f3c0386db1ad8306ea5584d7ee00c6",
+        "consumer_sha256": {
+          "module-attempt2.log": "592cd3505c8f13a7a435917dbdd7d19f988485812b751a3d06bb35a4a7f7d6d6",
+          "commonjs-attempt2.log": "592cd3505c8f13a7a435917dbdd7d19f988485812b751a3d06bb35a4a7f7d6d6"
+        }
+      }
+    },
+    "native_sanitizer": {
+      "checks": [
+        "ASan",
+        "UBSan",
+        "LSan"
+      ],
+      "unique_cases": 9,
+      "cases": [
+        "native_backend_failure_classification",
+        "native_encrypted_custody",
+        "native_exception_translation",
+        "native_malformed_lifecycle_concurrency",
+        "native_mldsa65",
+        "native_opaque_seed_keypair",
+        "native_os_randomness",
+        "native_portable_and_backup_recovery",
+        "native_secure_memory"
+      ],
+      "attempt_sha256": {
+        "ctest-attempt1.log": "c22526c246107206c26ee00fcb61424c7a090648d48ee3db4c162a20bdbbc604",
+        "ctest-attempt2.log": "1329d3a5bc5ae0e28f636a67984b417ed05b541ec87d496fa1c1ff29de4799a3"
+      },
+      "attempt1_disposition": "The sandbox blocked LSan process inspection. The same instrumented build passed all nine selected cases with leak checking enabled in the permitted execution context."
+    },
+    "merchant_core_originals": 6,
+    "webhook_bidirectional_file_hashes": {
+      "go-export.log": "ad23ede287022d967309b9a187f1b55636fad6da2b3ae9ef256192686b11cb72",
+      "python.log": "b340bc86e438a64531e09ffb757481ad28c03ac7b767412c750c1ca002f5acd3",
+      "typescript.log": "abc5020a2d4df9b0e76f78e86b66987da410a7610f9fc93ac8ba8e8742db837c",
+      "go-reverse.log": "722b602ee6a21b6b0f71c14a119005bb17bf1eafe130edcb84c874131e739471"
+    },
+    "basis": "Verified raw evidence and same runtime, dependency, source and Core inputs. Reused no excluded derived summaries. New package and example inputs executed."
+  },
+  "traceability": {
+    "shared": 34,
+    "deferred": 30,
+    "implementation_mappings_verified": 11,
+    "frozen_and_accepted_artifact_checks": 110,
+    "release_requirements": {
+      "DEF-024": "PENDING",
+      "DEF-025": "QUALIFIED",
+      "DEF-026": "QUALIFIED",
+      "DEF-027": "QUALIFIED_FOR_DEVELOPMENT_CANDIDATE"
+    }
+  },
+  "candidate_source_delta": [
+    "sdk/go/examples/independent-wallet/main.go",
+    "sdk/go/examples/mercaweave/main.go"
+  ],
+  "stable_release_and_publication_pending": true
+}

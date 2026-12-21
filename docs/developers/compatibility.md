@@ -21,4 +21,4 @@ The native ABI is 65536. The qualified Linux and Windows profiles report capabil
 - Node 24 retains an upstream OpenSSL process-exit allocation observation. Node 22 provides the qualified adapter sanitizer context.
 - Treat simultaneous cross-language writes to a live SQLite database as outside the qualified scope. The portability contracts are the reviewed records, transactions, PSBTs and backups.
 
-[Detailed platform evidence and future Apple Silicon procedure](../implementation/sdk11/SDK11_PLATFORM_MATRIX.md) · [Developer index](README.md) · [Troubleshooting](troubleshooting.md)
+[Candidate Core/SDK compatibility audit](../implementation/sdk12/SDK12_COMPATIBILITY.md) · [Detailed platform evidence and future Apple Silicon procedure](../implementation/sdk11/SDK11_PLATFORM_MATRIX.md) · [Developer index](README.md) · [Troubleshooting](troubleshooting.md)

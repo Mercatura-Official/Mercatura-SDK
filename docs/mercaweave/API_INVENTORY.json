@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "sdk_version": "1.0.0-dev",
+  "sdk_version": "1.0.1",
   "core": "1.0.4",
   "native_abi": "1.0",
-  "platform": "Linux x86-64 qualified; others not qualified",
+  "platform": "Linux x86-64 qualification profile",
   "inherited_wallet_inventory": "../wallet/API_INVENTORY.json",
   "entrypoints": [
     {
@@ -27,7 +27,7 @@
       ],
       "returns": "GroupPolicy",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.WalletGroup",
@@ -57,7 +57,7 @@
       ],
       "returns": "WalletGroup",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager",
@@ -101,7 +101,7 @@
       ],
       "returns": "GroupManager",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager.capabilities",
@@ -109,7 +109,7 @@
       "parameters": [],
       "returns": "dict[str, bool]",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager.create",
@@ -153,7 +153,7 @@
       ],
       "returns": "mercatura.wallet.groups.WalletGroup",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager.inspect",
@@ -169,7 +169,7 @@
       ],
       "returns": "mercatura.wallet.groups.WalletGroup",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager.page",
@@ -213,7 +213,7 @@
       ],
       "returns": "tuple[mercatura.wallet.groups.WalletGroup, ...]",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager.label",
@@ -250,7 +250,7 @@
       ],
       "returns": "mercatura.wallet.groups.WalletGroup",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager.retire",
@@ -280,7 +280,7 @@
       ],
       "returns": "mercatura.wallet.groups.WalletGroup",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager.receive_core",
@@ -324,7 +324,7 @@
       ],
       "returns": "mercatura.addresses.Address",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager.trust_monitoring_signer",
@@ -368,7 +368,7 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager.public_records",
@@ -384,7 +384,7 @@
       ],
       "returns": "mercatura.wallet.group_records.GroupRecords",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager.monitoring_certificate",
@@ -407,7 +407,7 @@
       ],
       "returns": "tuple[mercatura.wallet.group_records.MonitoringCertificate, tuple[int, int, int]]",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager.import_records",
@@ -444,7 +444,7 @@
       ],
       "returns": "tuple[mercatura.wallet.groups.WalletGroup, ...]",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.groups.GroupManager.restore_groups",
@@ -481,7 +481,7 @@
       ],
       "returns": "tuple[mercatura.wallet.groups.WalletGroup, ...]",
       "source": "sdk/python/src/mercatura/wallet/groups.py",
-      "source_sha256": "db143c72c733bbf9401691d1f8173fb759360eb17a707b832ec81b10e0be0b4a"
+      "source_sha256": "5b74c2a926519d117d7b780d9ab8dd27da5b5eca6f4f4c69e2802f0cfb808777"
     },
     {
       "name": "mercatura.wallet.group_addresses.GroupAddress",
@@ -2479,7 +2479,7 @@
       ],
       "returns": "GroupRecoveryPolicy",
       "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
-      "source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534"
+      "source_sha256": "399a54fa8952a3df85aa5f22221a86865e59f8d50f468c6f1ef019f9ffcb63a5"
     },
     {
       "name": "mercatura.wallet.group_recovery.GroupWalletRecovery",
@@ -2523,11 +2523,11 @@
       ],
       "returns": "GroupWalletRecovery",
       "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
-      "source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534"
+      "source_sha256": "399a54fa8952a3df85aa5f22221a86865e59f8d50f468c6f1ef019f9ffcb63a5"
     },
     {
       "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.issuance_digest",
-      "signature": "(self, group: mercatura.wallet.groups.WalletGroup) -> str",
+      "signature": "(self, group: mercatura.wallet.groups.WalletGroup, *, format: str = 'python-v1') -> str",
       "parameters": [
         {
           "name": "group",
@@ -2535,11 +2535,18 @@
           "kind": "POSITIONAL_OR_KEYWORD",
           "required": true,
           "default": null
+        },
+        {
+          "name": "format",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "'python-v1'"
         }
       ],
       "returns": "str",
       "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
-      "source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534"
+      "source_sha256": "399a54fa8952a3df85aa5f22221a86865e59f8d50f468c6f1ef019f9ffcb63a5"
     },
     {
       "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.restore_distribution",
@@ -2569,7 +2576,7 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
-      "source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534"
+      "source_sha256": "399a54fa8952a3df85aa5f22221a86865e59f8d50f468c6f1ef019f9ffcb63a5"
     },
     {
       "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.restore_retirement",
@@ -2606,11 +2613,11 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
-      "source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534"
+      "source_sha256": "399a54fa8952a3df85aa5f22221a86865e59f8d50f468c6f1ef019f9ffcb63a5"
     },
     {
       "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.attest_group",
-      "signature": "(self, group: mercatura.wallet.groups.WalletGroup, *, expected_digest: str, evidence_sha256: str, authorize: bool = False) -> None",
+      "signature": "(self, group: mercatura.wallet.groups.WalletGroup, *, expected_digest: str, evidence_sha256: str, authorize: bool = False, format: str = 'python-v1') -> None",
       "parameters": [
         {
           "name": "group",
@@ -2639,11 +2646,18 @@
           "kind": "KEYWORD_ONLY",
           "required": false,
           "default": "False"
+        },
+        {
+          "name": "format",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "'python-v1'"
         }
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
-      "source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534"
+      "source_sha256": "399a54fa8952a3df85aa5f22221a86865e59f8d50f468c6f1ef019f9ffcb63a5"
     },
     {
       "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.attest_namespaces",
@@ -2680,7 +2694,7 @@
       ],
       "returns": "None",
       "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
-      "source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534"
+      "source_sha256": "399a54fa8952a3df85aa5f22221a86865e59f8d50f468c6f1ef019f9ffcb63a5"
     },
     {
       "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.attest_issuance",
@@ -2748,7 +2762,7 @@
       "parameters": [],
       "returns": "RecoveryProgress",
       "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
-      "source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534"
+      "source_sha256": "399a54fa8952a3df85aa5f22221a86865e59f8d50f468c6f1ef019f9ffcb63a5"
     },
     {
       "name": "mercatura.wallet.group_recovery.GroupWalletRecovery.authorize_offline_custody",
@@ -2771,7 +2785,7 @@
       ],
       "returns": "RecoveryProgress",
       "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
-      "source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534"
+      "source_sha256": "399a54fa8952a3df85aa5f22221a86865e59f8d50f468c6f1ef019f9ffcb63a5"
     },
     {
       "name": "mercatura.wallet.group_consolidation.GroupConsolidationPolicy",
@@ -3402,7 +3416,7 @@
     },
     {
       "name": "mercatura.wallet.group_recovery.group_issuance_digest",
-      "signature": "(groups: mercatura.wallet.groups.GroupManager, group: mercatura.wallet.groups.WalletGroup) -> str",
+      "signature": "(groups: mercatura.wallet.groups.GroupManager, group: mercatura.wallet.groups.WalletGroup, *, format: str = 'python-v1') -> str",
       "parameters": [
         {
           "name": "groups",
@@ -3417,11 +3431,18 @@
           "kind": "POSITIONAL_OR_KEYWORD",
           "required": true,
           "default": null
+        },
+        {
+          "name": "format",
+          "type": "str",
+          "kind": "KEYWORD_ONLY",
+          "required": false,
+          "default": "'python-v1'"
         }
       ],
       "returns": "str",
       "source": "sdk/python/src/mercatura/wallet/group_recovery.py",
-      "source_sha256": "482d812eb67afa32cfb0122979081b3cfc937034f039b45ba46f85a91e3d6534"
+      "source_sha256": "399a54fa8952a3df85aa5f22221a86865e59f8d50f468c6f1ef019f9ffcb63a5"
     }
   ]
 }

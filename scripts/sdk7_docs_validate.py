@@ -63,7 +63,7 @@ def inventory():
     for module,names in FUNCTIONS.items():
         imported=importlib.import_module(module)
         for name in names:add(module,name,getattr(imported,name))
-    return dict(schema_version=1,sdk_version='1.0.0-dev',core='1.0.4',native_abi='1.0',platform='Linux x86-64 qualified; others not qualified',inherited_wallet_inventory='../wallet/API_INVENTORY.json',entrypoints=entries)
+    return dict(schema_version=1,sdk_version=(ROOT/'VERSION').read_text().strip(),core='1.0.4',native_abi='1.0',platform='Linux x86-64 qualification profile',inherited_wallet_inventory='../wallet/API_INVENTORY.json',entrypoints=entries)
 
 
 def validate(write=False):

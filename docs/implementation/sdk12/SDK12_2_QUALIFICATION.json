@@ -1,0 +1,17 @@
+{
+  "documents": 19,
+  "local_links": 201,
+  "external_links": [
+    "https://git.mercaturacore.com/Mercatura-Core/Mercatura-Core",
+    "https://git.mercaturacore.com/Mercatura-Core/Mercatura-Core/src/branch/v1.0.4/SECURITY.md",
+    "https://mercaturacore.com/"
+  ],
+  "schema_version": 1,
+  "subphase": "SDK12.2",
+  "status": "QUALIFIED_PENDING_SYNCHRONIZATION",
+  "entry_point": "README.md",
+  "developer_index": "docs/developers/README.md",
+  "archive_preserved": true,
+  "external_verification": "All three external README and security-reporting destinations returned HTTPS 200. GitHub and Forgejo use the same portable relative Markdown link and heading conventions used here.",
+  "platform_scope": "Qualified Linux, limited Windows, build-only and excluded targets are stated separately."
+}

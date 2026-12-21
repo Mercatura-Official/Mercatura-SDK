@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK12.5",
+  "status": "QUALIFIED_SIGNATURE_AND_PAYLOADS_VERIFIED",
+  "verified_utc": "2026-12-21T01:25:03.448254+00:00",
+  "sdk_version": "1.0.0",
+  "qualified_artifact_source": "886e247b438a650e50d9bf189a04725da40d4baa",
+  "prior_stable_qualification_sha256": "fe6b3f5d1d9d3b131ac2a5ccaebe5654dc8c44f265f0c0ad81ec527169a51b0b",
+  "stable_packaging_record_sha256": "ae34bce2f05d9a356128350e58d7c6c8c85276827c7c8cd2cf59d0d37938c1f7",
+  "openpgp": {
+    "signer_identity": "Mercatura Project Release Signing",
+    "owner_approved_primary_fingerprint": "98817427305D6753C53D0C1A6F906F46E40B2E37",
+    "verified_primary_fingerprint": "98817427305D6753C53D0C1A6F906F46E40B2E37",
+    "verified_signing_fingerprint": "98817427305D6753C53D0C1A6F906F46E40B2E37",
+    "signature_class": "00",
+    "signature_utc": "2026-12-21T01:22:43+00:00",
+    "verification_tool": "gpg (GnuPG) 2.2.27",
+    "verifier_sha256": "1464d9bdae0b1f6f3d3249abab654131e8a1cf1a63875f7b1e2ca7ef956482ed",
+    "isolated_public_only_keyring": true,
+    "private_key_accessed": false,
+    "network_key_retrieval_enabled": false
+  },
+  "verified_input_sha256": {
+    "SHA256SUMS": "e74f086bc0b2ee9a44bbb994b3ffe352624777b163f0da03626e14180a4b1f26",
+    "SHA256SUMS.asc": "e62532f4d754c09260009570ea6598139d0a4b93554feb70cc0b1d81ccb098ec",
+    "mercatura-release-public.asc": "a6da4b3f810dc26ad846d9c433f87b0ad3fddd1d1522cd65b4d5dd0ec9391b30"
+  },
+  "verified_payload_count": 8,
+  "verified_payload_sha256": {
+    "DISTRIBUTION-NOTICES.md": "faeb343bb241793b84c380029139f2bd0f21f97c65ce782e78ab1c6a2608dbf5",
+    "PROVENANCE.json": "5d39e619ca8e47a7fa4e8048c2a5d858b20d5bcbdd727886aa2c4b51cf149128",
+    "SBOM.spdx.json": "8d9d33c51828fba38db37f623a2a814449fb8ea6f217fd1e095188463a24b549",
+    "libmercatura-1.0.0-linux-x86-64.tar.gz": "cc22d9cb2af60dddea84f7e197e9371a36f69faa1f9da46d1f55aae3bd92fcc3",
+    "libmercatura-1.0.0-windows-x64.tar.gz": "11c890eb7d6a7895eb3d177f41a8a914c4d6fbb5c22a638822214f3238d65597",
+    "mercatura-go-1.0.0.tar.gz": "0cf1b42c17a103732dcb0536c13fbe9503d12ee40d28f02e80844c3824ff6732",
+    "mercatura-sdk-1.0.0.tgz": "d6f9cbf8054e6fa338e932a17afc66b79a2f8faf6009e3f16798c2517e5cc5b8",
+    "mercatura_sdk-1.0.0-py3-none-any.whl": "acf56979d28d457dfc777eb76df15cac6c9cdae9c07f599051a42a2bc30202b5"
+  },
+  "verification_log_sha256": "2c2242e0a76818d466d43da3190daeb5748d66f23cf4665cbfe9c8f49e26b7e2",
+  "gnupg_status_log_sha256": "48ee6cd4f1a937f358decdb3b0be3365888a6795f8b1718e0a345252a01eaa64",
+  "closed_requirements": {
+    "DEF-024": {
+      "status": "CLOSED_VERIFIED",
+      "criterion": "Approved authenticated release signing procedure",
+      "evidence": "Owner-approved OpenPGP procedure and detached binary signature, independently verified against the exact stable manifest and approved public fingerprint."
+    },
+    "DEF-025": {
+      "status": "CLOSED_VERIFIED",
+      "criterion": "SPDX JSON inventory and distribution license review",
+      "evidence": "Qualified stable SPDX 2.3 JSON inventory and distribution notices are authenticated by the verified manifest."
+    },
+    "DEF-026": {
+      "status": "CLOSED_VERIFIED",
+      "criterion": "Recorded build inputs and reproducibility evidence",
+      "evidence": "Two independent stable source builds produced byte-identical archives and stable manifests. The signed manifest covers the actual provenance and package bytes."
+    }
+  },
+  "release_publication": "PENDING_FINAL_OWNER_AUTHORIZATION"
+}

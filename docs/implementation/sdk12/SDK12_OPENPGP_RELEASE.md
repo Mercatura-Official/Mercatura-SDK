@@ -46,3 +46,11 @@ hash in the release evidence. Keep DEF-024 pending until this independent
 check passes for the stable candidate. A fresh manifest requires a fresh
 signature. Final acceptance and publication both require the applicable
 owner authorization.
+
+## SDK 1.0.0 verification result
+
+The owner's detached signature and all eight payloads passed independent
+verification. The approved primary and actual signing fingerprint both
+matched `98817427305D6753C53D0C1A6F906F46E40B2E37`. The
+[signing record](SDK12_STABLE_SIGNING_VERIFICATION.json) identifies the
+exact manifest and closes DEF-024.

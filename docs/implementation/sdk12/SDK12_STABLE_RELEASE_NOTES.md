@@ -1,6 +1,6 @@
-# Mercatura SDK 1.0.0 candidate
+# Mercatura SDK 1.0.0 release notes
 
-The initial Mercatura SDK stable candidate supports pinned Mercatura Core
+The initial Mercatura SDK stable release build supports pinned Mercatura Core
 1.0.4. Start with the [developer index](../../developers/README.md) and the
 [installation guide](../../developers/installation.md). The SDK supports
 explicit network identity checks, exact monetary values, Standard PQ and
@@ -28,7 +28,7 @@ deployment constraints, including historical recovery limits and the
 qualified restricted build procedures.
 
 The [stable qualification record](SDK12_STABLE_QUALIFICATION.json) includes
-the exact artifact inventory and manifest digest. The bundle remains
-unsigned and unpublished. The [OpenPGP handoff](SDK12_OPENPGP_RELEASE.md)
-describes the owner-controlled signature and independent verification
-required to complete DEF-024.
+the exact artifact inventory and manifest digest. The owner's detached
+signature and all eight payload digests passed [independent OpenPGP
+verification](SDK12_STABLE_SIGNING_VERIFICATION.json). The signed bundle
+awaits the final owner acceptance and publication decision.

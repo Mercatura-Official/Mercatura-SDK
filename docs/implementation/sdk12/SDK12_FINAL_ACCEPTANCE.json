@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "subphase": "SDK12.8",
+  "status": "FINAL_DEVELOPMENT_QUALIFICATION_COMPLETE_PENDING_OWNER_RELEASE_ACCEPTANCE",
+  "recorded_utc": "2026-12-21T01:27:14.793075+00:00",
+  "sdk_version": "1.0.0",
+  "sdk12_qualified_progress_percent": 100,
+  "overall_development_completion_percent": 100,
+  "prior_phase_completion_commits": {
+    "SDK1": "fe8bbd22df113e5784f5aff6cd298d43032626f8",
+    "SDK2": "a774a53994a798c2a8c2775647551bc64cd1f732",
+    "SDK3": "e3f942e6174fec9a3d54f209ec517f6b0a3ac431",
+    "SDK4": "6cd5228aaf0b9808208a55c4ca12ce2d71927d70",
+    "SDK5": "96671a07d189ea2c3f03a47f751b7f1caab67ee3",
+    "SDK6": "8edb2c15f7cb2166a1304e35bcc2526790ee8450",
+    "SDK7": "92eb94937ad04fd4045ca35f1c45c5d075b4510e",
+    "SDK8": "b534ecedce97c4fef61610d289ff28c2e6f4a9c0",
+    "SDK9": "9a18ba2a85a694adb9d2bb54ee51059a31cff594",
+    "SDK10": "61b72aedec16386d680207325967587403a147b8",
+    "SDK11": "eac0f15d8ed1335920a5459d06ed9dc27978a9a7"
+  },
+  "synchronized_sdk12_subphase_commits_before_final_audit": {
+    "SDK12.1": "df2464441d0fe74a479d8a82a984eba51cb07e6c",
+    "SDK12.2": "3c557e86e9829721c3408b17013381a7bbf73328",
+    "SDK12.3": "1c23b51d1ecb5fbe7a09086a32499219584f3b74",
+    "SDK12.4": "7b40ed72581c4210360d3e9247e7825c464bb5be",
+    "SDK12.6": "5a1dc58d71d22d4062ca2a4691ff61ec4496d86e",
+    "SDK12.7": "8ae0ba3bc6c57e0ff28f5b85868138f6571e07a5",
+    "SDK12.5": "abb66843c3056b6de2e6ed2fea443cd50a9f56cd"
+  },
+  "signed_artifact_source": "886e247b438a650e50d9bf189a04725da40d4baa",
+  "source_and_signed_artifact_runtime_inputs_unchanged": true,
+  "last_synchronized_pre_audit_commit": "abb66843c3056b6de2e6ed2fea443cd50a9f56cd",
+  "signature": {
+    "status": "VERIFIED",
+    "owner_approved_primary_fingerprint": "98817427305D6753C53D0C1A6F906F46E40B2E37",
+    "actual_signing_fingerprint": "98817427305D6753C53D0C1A6F906F46E40B2E37",
+    "exact_input_sha256": {
+      "SHA256SUMS": "e74f086bc0b2ee9a44bbb994b3ffe352624777b163f0da03626e14180a4b1f26",
+      "SHA256SUMS.asc": "e62532f4d754c09260009570ea6598139d0a4b93554feb70cc0b1d81ccb098ec",
+      "mercatura-release-public.asc": "a6da4b3f810dc26ad846d9c433f87b0ad3fddd1d1522cd65b4d5dd0ec9391b30"
+    },
+    "verified_payloads": 8,
+    "final_verification_log_sha256": "2c2242e0a76818d466d43da3190daeb5748d66f23cf4665cbfe9c8f49e26b7e2",
+    "verification_record_sha256": "670d37e095141e3419112aa48d9783791775e1c2695d6cd0c3f2c24e98cc02ef"
+  },
+  "runtime_and_provenance": {
+    "stable_qualification_record_sha256": "fe6b3f5d1d9d3b131ac2a5ccaebe5654dc8c44f265f0c0ad81ec527169a51b0b",
+    "stable_packaging_record_sha256": "ae34bce2f05d9a356128350e58d7c6c8c85276827c7c8cd2cf59d0d37938c1f7",
+    "artifact_count": 5,
+    "restricted_core_sdk_qualification": "QUALIFIED_WITH_RESTRICTIONS",
+    "core": {
+      "commit": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+      "version": "1.0.4",
+      "runtime_fields": {
+        "core_binary_sha256": "283cb22238939e0d32a06e2607ff3e13397bc2417a6ec6328224af9cdf940b28",
+        "process_exit": 0,
+        "stopped": true,
+        "wallets_disabled": true,
+        "mined_blocks": 0
+      },
+      "pinned_binary_sha256": {
+        "mercatura-cli": "a60b9f4c40d05be2f90bad04b9d5dc82157548831325123d937dd2203575b739",
+        "mercaturad": "283cb22238939e0d32a06e2607ff3e13397bc2417a6ec6328224af9cdf940b28"
+      }
+    }
+  },
+  "traceability": {
+    "frozen_references_verified": 110,
+    "shared_requirements_mapped": 34,
+    "deferred_requirements_mapped": 30,
+    "mandatory_sdk12_deferred_requirements": {
+      "DEF-024": {
+        "status": "CLOSED_VERIFIED",
+        "criterion": "Approved authenticated release signing procedure",
+        "evidence": "Owner-approved OpenPGP procedure and detached binary signature, independently verified against the exact stable manifest and approved public fingerprint."
+      },
+      "DEF-025": {
+        "status": "CLOSED_VERIFIED",
+        "criterion": "SPDX JSON inventory and distribution license review",
+        "evidence": "Qualified stable SPDX 2.3 JSON inventory and distribution notices are authenticated by the verified manifest."
+      },
+      "DEF-026": {
+        "status": "CLOSED_VERIFIED",
+        "criterion": "Recorded build inputs and reproducibility evidence",
+        "evidence": "Two independent stable source builds produced byte-identical archives and stable manifests. The signed manifest covers the actual provenance and package bytes."
+      },
+      "DEF-027": {
+        "status": "CLOSED_VERIFIED",
+        "criterion": "Compatibility audit and updated qualification matrix",
+        "evidence": "SDK12_STABLE_QUALIFICATION.json binds the exact stable archives to pinned Core 1.0.4 and the approved restricted platform matrix."
+      }
+    },
+    "findings_register_sha256": "f4e743309b10832c00a6d1726456bd5f65b2d3238f821dd87f48b2119d2ad752",
+    "inherited_restrictions": [
+      "SDK3-BUILD-001",
+      "COINBASE-MATURITY-POLICY",
+      "REPEATED-DESTINATION-CORE-RPC",
+      "SDK4-HISTORY-001",
+      "SDK9-NATIVE-003",
+      "SDK9-GROUP-001-PYTHON",
+      "RETIREMENT-ATTESTATION-GRAMMAR",
+      "SDK10-EVIDENCE-001"
+    ],
+    "retained_sdk11_corrections": [
+      "SDK11-NATIVE-001",
+      "SDK11-RPC-001"
+    ]
+  },
+  "developer_navigation": {
+    "documents": 19,
+    "local_links": 211,
+    "external_links": [
+      "https://git.mercaturacore.com/Mercatura-Core/Mercatura-Core",
+      "https://git.mercaturacore.com/Mercatura-Core/Mercatura-Core/src/branch/v1.0.4/SECURITY.md",
+      "https://mercaturacore.com/"
+    ]
+  },
+  "owned_qualification_processes_running": false,
+  "private_evidence_tracked": false,
+  "owner_release_acceptance": "PENDING",
+  "publication_state": "UNPUBLISHED",
+  "stable_tag_created": false
+}

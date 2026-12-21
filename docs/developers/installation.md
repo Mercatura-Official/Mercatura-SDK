@@ -4,7 +4,7 @@ Start with [platform compatibility](compatibility.md). For a first read-only app
 
 ## Install from local artifacts
 
-Obtain the reviewed SDK 1.0.0 candidate artifacts from the project maintainer or [build from source](#build-from-source). Compare the SHA-256 of each artifact to the accompanying manifest. Use only an authenticated manifest for publisher verification. Candidate builds are for controlled local qualification.
+Obtain the reviewed SDK artifacts from the project maintainer or [build from source](#build-from-source). Compare the SHA-256 of each artifact to the accompanying manifest. Use only an authenticated manifest for publisher verification. SDK 1.0.1 candidate builds are for controlled local qualification.
 
 - [Python](python.md) installs `mercatura-sdk` from a wheel with `--no-index --no-deps`.
 - [TypeScript](typescript.md) installs the local `@mercatura/sdk` tarball with `--offline --ignore-scripts --omit=dev`.
@@ -18,9 +18,12 @@ Use a clean checkout of the approved revision and the exact toolchain in the [co
 **Python** requires the hash-pinned local wheelhouse for `packaging/python-build-requirements.txt`. In a fresh virtual environment, run from the SDK checkout:
 
 ```sh
+export PIP_CONFIG_FILE=/dev/null
 python -m pip install --no-index --no-deps --require-hashes --find-links "$MCA_WHEELHOUSE" -r packaging/python-build-requirements.txt
-python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir build/sdk-wheel .
-python scripts/sdk_python_wheel_validate.py build/sdk-wheel/*.whl
+SDK_WHEEL_BUILD=$(mktemp -d)
+python scripts/sdk_python_wheel_validate.py --stage "$SDK_WHEEL_BUILD/source"
+python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir "$SDK_WHEEL_BUILD/dist" "$SDK_WHEEL_BUILD/source"
+python scripts/sdk_python_wheel_validate.py "$SDK_WHEEL_BUILD/dist/"*.whl
 ```
 
 The restricted builder uses explicit packages and a reviewed file allowlist. Only the wheel format is qualified. [Python installation and API](python.md)

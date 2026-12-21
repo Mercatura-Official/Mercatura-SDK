@@ -10,20 +10,22 @@ no connections or background workers. Native wallet operations require the
 qualified libmercatura library.
 
 Root `VERSION` is the authoritative distribution version. The distribution and
-the `mercatura.__version__` export both report 1.0.0.
+the `mercatura.__version__` export both report 1.0.1 in this maintenance candidate.
 
 With the qualified build artifact available in a local wheelhouse:
 
 ```sh
-.venv/bin/python -m pip install --no-index --find-links=/path/to/wheelhouse -r packaging/python-build-requirements.txt
-.venv/bin/python -m pip install --no-index --no-build-isolation --no-deps -e .
-.venv/bin/python -m unittest discover -s sdk/python/tests -v
-.venv/bin/python -m pip wheel --no-index --no-build-isolation --no-deps . -w /tmp/mercatura-wheels
+export PIP_CONFIG_FILE=/dev/null
+.venv/bin/python -m pip install --no-index --no-deps --require-hashes --find-links=/path/to/wheelhouse -r packaging/python-build-requirements.txt
+SDK_WHEEL_BUILD=$(mktemp -d)
+.venv/bin/python scripts/sdk_python_wheel_validate.py --stage "$SDK_WHEEL_BUILD/source"
+.venv/bin/python -m pip wheel --no-index --no-build-isolation --no-deps "$SDK_WHEEL_BUILD/source" -w "$SDK_WHEEL_BUILD/dist"
+.venv/bin/python scripts/sdk_python_wheel_validate.py "$SDK_WHEEL_BUILD/dist/"*.whl
 ```
 
 Run these commands from the repository root. Build tools are development-only.
-Use the platform scope in the repository compatibility matrix. Install the local
-wheel until published downloads are authorized.
+Use the platform scope in the repository compatibility matrix. Install the
+verified wheel into an isolated consumer environment with `--no-index --no-deps`.
 
 Select profiles with `network_parameters("regtest")`; there is no default network.
 `verify_identity` checks supplied RPC chain and genesis evidence; it makes no RPC

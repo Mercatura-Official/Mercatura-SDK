@@ -1,6 +1,6 @@
 # @mercatura/sdk
 
-Version 1.0.0. The TypeScript implementation covers accepted Python
+Maintenance candidate version 1.0.1. The TypeScript implementation covers accepted Python
 SDK3–SDK8 functionality against pinned Mercatura Core1.0.4. Qualification, acceptance
 and maintained restrictions are recorded in the repository SDK9 completion report. This package currently exports exact monetary/fee primitives, explicit network
 profiles and activation/identity rules, Standard PQ/MercaWeave address and script

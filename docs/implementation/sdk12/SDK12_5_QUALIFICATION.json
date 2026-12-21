@@ -1,0 +1,40 @@
+{
+  "subphase": "SDK12.5",
+  "status": "PENDING_OWNER_CONTROLLED_DETACHED_SIGNATURE_AND_INDEPENDENT_VERIFICATION",
+  "deferred": {
+    "DEF-024": "OPEN",
+    "DEF-025": "QUALIFIED_UNSIGNED_CANDIDATE",
+    "DEF-026": "QUALIFIED_UNSIGNED_CANDIDATE"
+  },
+  "candidate_release_version": "1.0.0-dev",
+  "manifest_sha256": "7546c7fabe0914b18278d2e7502e04b608f7b1aae1d3a55256492de0f18ae75a",
+  "manifest_entries": 8,
+  "manifest_checks_pass": true,
+  "manifest_reproduced_byte_for_byte": true,
+  "public_fingerprint": null,
+  "approved_signing_identity": null,
+  "recorded_public_review": {
+    "core-forgejo-v1.0.4.json": "2c076b5b3a37458367241971968eb239e83037a8e8224400d329250aa6238d9a",
+    "core-github-v1.0.4.json": "251c5e1ebd19f8dcbb6341bf7aa08794dfffecf037c725d0bafe31202ecf5373",
+    "core-published-SHA256SUMS": "71861dbedc33ce98cd8102ddf581d470f13b44f491fb6ac61592741d47bf27ab"
+  },
+  "core_public_manifest": {
+    "entries": 5,
+    "detached_signature_listed": false,
+    "armored_signature": false,
+    "local_stable_tag_objects_signed": false
+  },
+  "spdx": {
+    "schema": "SPDX-2.3",
+    "official_schema_sha256": "239208b7ac287b3cf5d9a9af23f9d69863971102a5e1587a27a398b43490b89b",
+    "packages": 66,
+    "relationships": 81,
+    "validation": "PASS"
+  },
+  "release_metadata": {
+    "SBOM.spdx.json": "751c16ef11e0775270c934cb07d97051775ef880a9fa252c6583cb77f1e4776b",
+    "PROVENANCE.json": "e92b69b30ad70e4c441661fedaf69a527c73a684b648c86cdcd3514c340d4e57",
+    "DISTRIBUTION-NOTICES.md": "faeb343bb241793b84c380029139f2bd0f21f97c65ce782e78ab1c6a2608dbf5"
+  },
+  "stable_or_public_release_performed": false
+}

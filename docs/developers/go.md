@@ -12,7 +12,10 @@ Copy [the first RPC example](../../sdk/go/examples/first-rpc/main.go) to `main.g
 
 The examples use `network`, `rpc` and exact amount packages from the SDK module. Pass a `context.Context` to bound caller work and close clients and stores. After dispatch, cancellation can leave a financial outcome ambiguous. Retain the original operation and reconcile it.
 
-With cgo enabled on the qualified Linux profile, independent wallets need the verified native image and SQLite development headers and library. With cgo disabled, use RPC and supported public formats. Native and SQLite opens report unavailable. On Windows x64, qualification covers the cgo-disabled RPC path and tested public primitives. Windows cookie handling, Go native binding and Windows financial storage are unsupported.
+With cgo enabled on the qualified Linux profile, independent wallets need the verified native image and SQLite development headers and library. The wallet examples accept `-library-sha256` for a separately qualified native
+image. Obtain this digest from verified release provenance. If omitted, the
+examples pin the original reference binary. With cgo disabled, use RPC and
+supported public formats. Native and SQLite opens report unavailable. On Windows x64, qualification covers the cgo-disabled RPC path and tested public primitives. Windows cookie handling, Go native binding and Windows financial storage are unsupported.
 
 [Public Go API](../go/API_REFERENCE.md) · [Independent wallets](../go/INDEPENDENT_WALLETS.md) · [Exchange](../go/EXCHANGE.md) · [Merchant](../go/MERCHANT.md)
 

@@ -19,6 +19,7 @@ import (
 func run() error {
 	directory := flag.String("directory", "", "new wallet file's existing owned 0700 directory")
 	libraryPath := flag.String("library", "", "absolute qualified libmercatura path")
+	libraryDigest := flag.String("library-sha256", "", "expected digest from a verified artifact manifest, or empty for the reference build")
 	flag.Parse()
 	password := []byte(os.Getenv("SDK_EXAMPLE_PASSWORD"))
 	if !filepath.IsAbs(*directory) || !filepath.IsAbs(*libraryPath) || len(password) == 0 {
@@ -27,7 +28,7 @@ func run() error {
 	defer clear(password)
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	library, e := native.Open(ctx, native.Config{Path: *libraryPath})
+	library, e := native.Open(ctx, native.Config{Path: *libraryPath, ExpectedSHA256: *libraryDigest})
 	if e != nil {
 		return e
 	}

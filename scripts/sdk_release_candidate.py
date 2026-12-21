@@ -82,6 +82,7 @@ def build(args):
         'TZ': 'UTC',
         'SOURCE_DATE_EPOCH': str(epoch),
         'PIP_NO_INDEX': '1',
+        'PIP_CONFIG_FILE': os.devnull,
         'PIP_DISABLE_PIP_VERSION_CHECK': '1',
         'TMPDIR': str(temporary),
         'NPM_CONFIG_USERCONFIG': '/dev/null',
@@ -100,8 +101,13 @@ def build(args):
 
     python = args.python.absolute()  # Keep the approved virtual environment launcher.
     run('python-builder', [python, '-c', 'import importlib.metadata as m; assert m.version("setuptools") == "84.2.1"'])
+    python_source = target / 'python-source'
+    # The exported verifier defines both the staged inputs and the exact wheel
+    # payload for the selected revision.
+    run('python-stage', [python, source / 'scripts/sdk_python_wheel_validate.py',
+                         '--stage', python_source])
     run('python-build', [python, '-m', 'pip', 'wheel', '--no-index', '--no-deps',
-                         '--no-build-isolation', '--wheel-dir', packages, source])
+                         '--no-build-isolation', '--wheel-dir', packages, python_source])
     wheel, = packages.glob('*.whl')
     run('python-verify', [python, source / 'scripts/sdk_python_wheel_validate.py', wheel])
     with zipfile.ZipFile(wheel) as archive:

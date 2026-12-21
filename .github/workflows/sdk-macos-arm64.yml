@@ -1,0 +1,30 @@
+name: Future Apple Silicon runtime evidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arm64-discovery:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, macOS, ARM64, mercatura-approved]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Exercise the native Go RPC build configuration
+        env:
+          MCA_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+          GOTOOLCHAIN: local
+          GOPROXY: 'off'
+          GOSUMDB: 'off'
+          GOWORK: 'off'
+          CGO_ENABLED: '0'
+        run: |
+          set -eu
+          test "$(uname -s)" = Darwin
+          test "$(uname -m)" = arm64
+          test "$("${MCA_GO:?Set the approved Go executable}" env GOVERSION)" = go1.27.5
+          mkdir "${MCA_EVIDENCE_ROOT:?Set approved persistent evidence root}/apple-silicon-$MCA_RUN"
+          cd sdk/go
+          "$MCA_GO" test -count=1 ./rpc ./network > "$MCA_EVIDENCE_ROOT/apple-silicon-$MCA_RUN/go-rpc.log" 2>&1

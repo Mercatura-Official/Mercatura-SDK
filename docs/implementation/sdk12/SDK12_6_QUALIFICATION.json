@@ -1,0 +1,43 @@
+{
+  "subphase": "SDK12.6",
+  "status": "QUALIFIED_FOR_LOCAL_EXECUTION",
+  "workflow_host_execution": "PENDING_UNDISPATCHED",
+  "future_apple_silicon": "Draft runtime discovery workflow, no evidence of execution or SDK support",
+  "tooling": "checkout v6.0.2 immutable commit de0fac2e4500dabe0009e67214ff5f5447ce83dd; only manual protected-branch dispatch; read-only permission; explicit approved self-hosted runner labels",
+  "local": {
+    "routine": {
+      "frozen_entries": 110,
+      "node_named_cases": 21,
+      "python_cases": 3,
+      "go_package_checks": 3,
+      "go_export_entries": 2633
+    },
+    "release": {
+      "reproducible_packages": 5,
+      "isolated_examples": "PASS",
+      "focused_go_race_cases": 4,
+      "instrumented_native_cases": 14,
+      "production_native_python_checks": 3,
+      "python_financial_cases": 2,
+      "owned_regtest_wallets_disabled": true
+    }
+  },
+  "evidence_sha256": {
+    "links.json": "71282f6ab008ab63799f399e29e48064a65ebc33167728f05d7407ec8c50dfda",
+    "go.log": "478a5add38198cd5443675c64c7b63f32700c593f176e20c6a9b3f29c6c9ae51",
+    "go-api.json": "07e3f21bb11ee36e90c8b997861a113268afc29257cdedae9f410c4e8ae8be7c",
+    "node.log": "9555c3d1e604c39412647cea5fd22543a183ba891d32be678080207ad397d7a6",
+    "python.log": "5279d1fc9a1ced44f9c96da1414ef59e4676f963fbad52e7a1a2903538819b0d",
+    "go-race.log": "5b1bff2dd043f8edcfd3827c8cee98ff90fb8351d057976960fb451bd2f93c17",
+    "sanitizers-runtime.log": "7d7b94c8120289b97c3bc61d191c6d44c61271ddc65a431b07b696724aedd9b0",
+    "production-native-python.log": "525cd512bd0a05957972c207eaf6058ba438b56b9e74031e1690face51b4b665",
+    "python-financial.log": "f8ef2b9eba0e92c497f5e32b95aa8ccb86666ced82c795f97959db15f169a03a",
+    "installed/RESULT.json": "e0402966e25d3359bbfdb2f1531be5f5b984301a0b8d6e0b357e9b997b1f3885"
+  },
+  "retained_attempts": {
+    "node_isolated_fixture": "Archive layout repaired to include the checked-in reference vectors.",
+    "go_api_working_directory": "Source inventory switched to its expected repo root.",
+    "go_race": "Initial PIE shadow mapping failed. Explicit external non-PIE linker profile passed; focused races are selected to bound CI time. A separate five-package race run also passed.",
+    "native_sanitizers": "Three Python ctypes cases require the production profile because the system Python was not linked with ASan. No sanitizer findings suppressed."
+  }
+}

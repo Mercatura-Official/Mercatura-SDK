@@ -1,0 +1,31 @@
+name: SDK qualification
+on:
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: Qualification tier
+        type: choice
+        options:
+          - routine
+          - release
+        default: routine
+        required: true
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, mercatura-approved, linux, x64]
+    timeout-minutes: 45
+    steps:
+      - uses: https://github.com/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Run the selected offline qualification tier
+        env:
+          MCA_TIER: ${{ inputs.tier }}
+          MCA_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          export MCA_QUALIFICATION_OUTPUT="${MCA_EVIDENCE_ROOT:?Set approved persistent evidence root}/forgejo-$MCA_RUN"
+          bash scripts/sdk_qualification.sh "$MCA_TIER"

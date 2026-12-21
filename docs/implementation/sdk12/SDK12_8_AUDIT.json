@@ -1,0 +1,96 @@
+{
+  "subphase": "SDK12.8",
+  "status": "INDEPENDENT_AUDIT_COMPLETE_RELEASE_GATE_PENDING",
+  "accepted_sdk12_percent": 80,
+  "accepted_overall_percent": 99.2,
+  "audited_prior_phases": {
+    "SDK1": "fe8bbd22df113e5784f5aff6cd298d43032626f8",
+    "SDK2": "a774a53994a798c2a8c2775647551bc64cd1f732",
+    "SDK3": "e3f942e6174fec9a3d54f209ec517f6b0a3ac431",
+    "SDK4": "6cd5228aaf0b9808208a55c4ca12ce2d71927d70",
+    "SDK5": "96671a07d189ea2c3f03a47f751b7f1caab67ee3",
+    "SDK6": "8edb2c15f7cb2166a1304e35bcc2526790ee8450",
+    "SDK7": "92eb94937ad04fd4045ca35f1c45c5d075b4510e",
+    "SDK8": "b534ecedce97c4fef61610d289ff28c2e6f4a9c0",
+    "SDK9": "9a18ba2a85a694adb9d2bb54ee51059a31cff594",
+    "SDK10": "61b72aedec16386d680207325967587403a147b8",
+    "SDK11": "eac0f15d8ed1335920a5459d06ed9dc27978a9a7"
+  },
+  "already_synchronized_qualified_subphases": {
+    "SDK12.1": "df2464441d0fe74a479d8a82a984eba51cb07e6c",
+    "SDK12.2": "3c557e86e9829721c3408b17013381a7bbf73328",
+    "SDK12.3": "1c23b51d1ecb5fbe7a09086a32499219584f3b74",
+    "SDK12.4": "7b40ed72581c4210360d3e9247e7825c464bb5be",
+    "SDK12.6": "5a1dc58d71d22d4062ca2a4691ff61ec4496d86e",
+    "SDK12.7": "8ae0ba3bc6c57e0ff28f5b85868138f6571e07a5"
+  },
+  "last_qualified_pre_audit_commit": "8ae0ba3bc6c57e0ff28f5b85868138f6571e07a5",
+  "sdk_version": "1.0.0-dev",
+  "stable_target": "1.0.0",
+  "stable_tag_or_publication": false,
+  "candidate_manifest_sha256": "7546c7fabe0914b18278d2e7502e04b608f7b1aae1d3a55256492de0f18ae75a",
+  "candidate_manifest_entries_verified": 8,
+  "signature_verified": false,
+  "open_required_gate": "DEF-024 approved detached signature and independent verification against the exact final release manifest",
+  "core": {
+    "version": "1.0.4",
+    "source": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+    "binaries": {
+      "mercatura-cli": "a60b9f4c40d05be2f90bad04b9d5dc82157548831325123d937dd2203575b739",
+      "mercaturad": "283cb22238939e0d32a06e2607ff3e13397bc2417a6ec6328224af9cdf940b28"
+    },
+    "owned_rpc_catalogue": {
+      "rpc_methods": 159,
+      "full_help_exact_match": true,
+      "runtime_help_sha256": "c6ba98c370a62e4714dd4848ae75f08230f3b4437a70008af2cfb71bfd455061",
+      "genesis": "8e2308efb3a16b126e69444329cc0ed81bea0596e99db1032ccd750e7028f685",
+      "height": 0,
+      "loaded_wallets": 0,
+      "network": "regtest",
+      "owned_process_stopped": true
+    },
+    "installed_owned_read": {
+      "core_binary_sha256": "283cb22238939e0d32a06e2607ff3e13397bc2417a6ec6328224af9cdf940b28",
+      "process_exit": 0,
+      "stopped": true,
+      "wallets_disabled": true,
+      "mined_blocks": 0
+    }
+  },
+  "frozen_and_accepted_hashes_verified": 110,
+  "historical_archive_unchanged": true,
+  "historical_readme_blob_verified": "eac0f15d8ed1335920a5459d06ed9dc27978a9a7",
+  "mandatory_shared_requirements_mapped": 34,
+  "deferred_requirements_mapped": 30,
+  "sdk12_deferred": {
+    "DEF-024": "PENDING",
+    "DEF-025": "QUALIFIED",
+    "DEF-026": "QUALIFIED",
+    "DEF-027": "QUALIFIED_FOR_DEVELOPMENT_CANDIDATE"
+  },
+  "inherited_matters": [
+    "SDK3-BUILD-001",
+    "COINBASE-MATURITY-POLICY",
+    "REPEATED-DESTINATION-CORE-RPC",
+    "SDK4-HISTORY-001",
+    "SDK9-NATIVE-003",
+    "SDK9-GROUP-001-PYTHON",
+    "RETIREMENT-ATTESTATION-GRAMMAR",
+    "SDK10-EVIDENCE-001"
+  ],
+  "sdk11_corrections": [
+    "SDK11-NATIVE-001",
+    "SDK11-RPC-001"
+  ],
+  "documentation": {
+    "documents": 19,
+    "local_links": 207,
+    "external_links": [
+      "https://git.mercaturacore.com/Mercatura-Core/Mercatura-Core",
+      "https://git.mercaturacore.com/Mercatura-Core/Mercatura-Core/src/branch/v1.0.4/SECURITY.md",
+      "https://mercaturacore.com/"
+    ]
+  },
+  "owned_fixtures_stopped": true,
+  "tracked_private_qualification_files": 0
+}

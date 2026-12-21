@@ -1,0 +1,132 @@
+{
+  "scope": "Mercatura Maintenance Batch 2 initial Core corrections",
+  "sdk_baseline": "7ce6054b846e4a542de5496feac797845a8d7fcf",
+  "sdk_branch": "v1.0.1",
+  "sdk_version": "1.0.1",
+  "core_baseline": "3835e1f4d03a1f825861183f5b5997d78d8bc2e1",
+  "core_branch": "v1.0.5",
+  "core_initial_scope_commit": "b445895d59850f346e247ecdc904361c332b4e42",
+  "core_corrections": {
+    "BP-012": "c9cc79e1ca17983688c4a19e4389bbb0d8a092a5",
+    "BP-014": "65e0d742738591acefe362ec761508526367fe5e",
+    "BP-016": "623b366934e3cd264da994d19bbe222a0c1f13b5",
+    "BP-022": "36350b5e4829c4f988d96356675edb8b0eeaddec",
+    "BP-026": "0fef21d3e630025ca731202f184c4c3fa8c97f50",
+    "BP-027": "37938ba091dd7823c2602841bcba6e1b2c8011cd",
+    "BP-028": "ab06780a9c84763853eb062e1dfa1c8492c0669b",
+    "BP-032": "7a8bb700e561adcf7f33bcc337643e132eb80af7",
+    "BP-038": "b445895d59850f346e247ecdc904361c332b4e42"
+  },
+  "core_comparator_linux_daemon_sha256": "283cb22238939e0d32a06e2607ff3e13397bc2417a6ec6328224af9cdf940b28",
+  "sdk_contract_changes": [],
+  "version_matrix": [
+    {
+      "core": 10004,
+      "sdk": "stable",
+      "language": "python",
+      "expected": 0,
+      "received": 0,
+      "result": "pass",
+      "seconds": 0.876
+    },
+    {
+      "core": 10004,
+      "sdk": "stable",
+      "language": "node",
+      "expected": 0,
+      "received": 0,
+      "result": "pass",
+      "seconds": 1.56
+    },
+    {
+      "core": 10004,
+      "sdk": "stable",
+      "language": "go",
+      "expected": 0,
+      "received": 0,
+      "result": "pass",
+      "seconds": 0.129
+    },
+    {
+      "core": 10004,
+      "sdk": "candidate",
+      "language": "python",
+      "expected": 0,
+      "received": 0,
+      "result": "pass",
+      "seconds": 0.738
+    },
+    {
+      "core": 10004,
+      "sdk": "candidate",
+      "language": "node",
+      "expected": 0,
+      "received": 0,
+      "result": "pass",
+      "seconds": 1.405
+    },
+    {
+      "core": 10004,
+      "sdk": "candidate",
+      "language": "go",
+      "expected": 0,
+      "received": 0,
+      "result": "pass",
+      "seconds": 0.176
+    },
+    {
+      "core": 10005,
+      "sdk": "stable",
+      "language": "python",
+      "expected": 3,
+      "received": 3,
+      "result": "pass",
+      "seconds": 0.68
+    },
+    {
+      "core": 10005,
+      "sdk": "stable",
+      "language": "node",
+      "expected": 3,
+      "received": 3,
+      "result": "pass",
+      "seconds": 1.442
+    },
+    {
+      "core": 10005,
+      "sdk": "stable",
+      "language": "go",
+      "expected": 3,
+      "received": 3,
+      "result": "pass",
+      "seconds": 0.033
+    },
+    {
+      "core": 10005,
+      "sdk": "candidate",
+      "language": "python",
+      "expected": 0,
+      "received": 0,
+      "result": "pass",
+      "seconds": 0.86
+    },
+    {
+      "core": 10005,
+      "sdk": "candidate",
+      "language": "node",
+      "expected": 0,
+      "received": 0,
+      "result": "pass",
+      "seconds": 1.779
+    },
+    {
+      "core": 10005,
+      "sdk": "candidate",
+      "language": "go",
+      "expected": 0,
+      "received": 0,
+      "result": "pass",
+      "seconds": 0.077
+    }
+  ]
+}

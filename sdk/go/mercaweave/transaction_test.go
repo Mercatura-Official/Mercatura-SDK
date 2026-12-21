@@ -31,7 +31,7 @@ func nativeLibrary(t *testing.T) *native.Library {
 	}
 	path := os.Getenv("SDK10_MERCAWEAVE_NATIVE_LIBRARY")
 	if path == "" {
-		path = filepath.Join("..", "..", "..", "build", "sdk7-native-install", "lib", "libmercatura.so")
+		path = filepath.Join("..", "..", "..", "build", "sdk-native-install", "lib", "libmercatura.so")
 	}
 	absolute, e := filepath.Abs(path)
 	if e != nil {

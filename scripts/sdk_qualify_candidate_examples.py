@@ -25,6 +25,7 @@ def qualify(args):
     out = args.output.resolve()
     out.mkdir(parents=True)
     artifacts = args.artifacts.resolve()
+    version = json.loads((artifacts.parent / 'ARTIFACTS.json').read_text())['build_version']
     python = args.python.absolute()
     node = args.node.resolve()
     go = args.go.resolve()
@@ -50,9 +51,11 @@ def qualify(args):
                            '--target', site, wheel])
     run('python-import', [interpreter, '-I', '-c',
         'from mercatura.amounts import Amount; '
-        'import mercatura,pathlib,sys; '
+        'import importlib.metadata,mercatura,pathlib,sys; '
         'assert pathlib.Path(mercatura.__file__).is_relative_to(sys.prefix); '
-        'assert Amount.parse("1.23").units == 123'])
+        'assert Amount.parse("1.23").units == 123; '
+        'assert mercatura.__version__ == importlib.metadata.version("mercatura-sdk") == sys.argv[1]',
+        version.replace('-dev', '.dev0')])
     library = args.native_prefix.resolve() / 'lib/libmercatura.so'
     for name in ('python_independent_offline', 'python_independent_wallet',
                  'python_mercaweave_wallet', 'python_merchant_checkout', 'python_exchange_workflow'):
@@ -71,11 +74,12 @@ def qualify(args):
         shutil.copyfile(ROOT / 'examples/typescript' / script.name, script)
         run('node-' + name, [node, script], cwd=npm_dir, extra={'PATH': '/nonexistent'})
     for mode, expression in (
-        ('module', 'import {Amount} from "@mercatura/sdk";'),
-        ('commonjs', 'const {Amount}=require("@mercatura/sdk");'),
+        ('module', 'import {Amount,SDK_VERSION} from "@mercatura/sdk";'),
+        ('commonjs', 'const {Amount,SDK_VERSION}=require("@mercatura/sdk");'),
     ):
         run('node-' + mode, [node, '--input-type=' + mode, '-e',
-            expression + 'if(new Amount(9007199254740993n).units!==9007199254740993n)throw Error("amount");'],
+            expression + 'if(new Amount(9007199254740993n).units!==9007199254740993n || SDK_VERSION !== process.argv[1])throw Error("identity or amount");',
+            version],
             cwd=npm_dir, extra={'PATH': '/nonexistent'})
     addon = npm_dir / 'node_modules/@mercatura/sdk/dist/native/mercatura.node'
     run('node-native-addon', [node, '--input-type=module', '-e',
@@ -99,6 +103,12 @@ def qualify(args):
         f'module example.local/mercatura-app\n\ngo 1.25.0\n\nrequire {MODULE} v0.0.0\n'
         f'\nreplace {MODULE} => ../{module.name}\n')
     shutil.copyfile(module / 'examples/first-rpc/main.go', application / 'main.go')
+    (application / 'version_test.go').write_text(
+        f'package main\nimport ("testing"; sdk "{MODULE}")\n'
+        f'func TestVersion(t *testing.T) {{ if sdk.Version != "{version}" '
+        '{ t.Fatalf("unexpected SDK version: %s", sdk.Version) } }\n')
+    run('go-consumer-version', [go, 'test', '-count=1', '.'], cwd=application,
+        extra={'CGO_ENABLED': '0'})
     run('go-consumer-build', [go, 'build', '-o', out / 'first-rpc', '.'],
         cwd=application, extra={'CGO_ENABLED': '0'})
     run('go-consumer', [out / 'first-rpc'], extra={'PATH': '/nonexistent'})
@@ -110,8 +120,9 @@ def qualify(args):
         if name in ('independent-wallet', 'mercaweave'):
             directory = out / ('owned-' + name)
             directory.mkdir(mode=0o700)
-            arguments.extend(['-directory', directory, '-library', library,
-                              '-library-sha256', sha(library)])
+            arguments.extend(['-directory', directory, '-library', library])
+            if version.endswith('-dev'):
+                arguments.extend(['-library-sha256', sha(library)])
             run_env['SDK_EXAMPLE_PASSWORD'] = secrets.token_urlsafe(32)
         run('go-' + name, arguments, extra=run_env)
 
@@ -122,7 +133,7 @@ def qualify(args):
     if args.core:
         owned_reads(args.core.resolve(), out, interpreter, node, npm_dir, run, recorded)
     result = {'status': 'PASS', 'artifacts': {p.name: sha(p) for p in sorted(artifacts.iterdir())},
-              'example_log_sha256': recorded, 'read_only_core': args.core is not None}
+              'build_version': version, 'example_log_sha256': recorded, 'read_only_core': args.core is not None}
     (out / 'RESULT.json').write_text(json.dumps(result, indent=2) + '\n')
 
 

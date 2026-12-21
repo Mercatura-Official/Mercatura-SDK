@@ -23,7 +23,7 @@ func testLibrary(t testing.TB, options ...Config) *Library {
 	}
 	path := os.Getenv("SDK10_NATIVE_TEST_LIBRARY")
 	if path == "" {
-		path = filepath.Join("..", "..", "..", "build", "sdk7-native-install", "lib", "libmercatura.so.1.0.0")
+		path = filepath.Join("..", "..", "..", "build", "sdk-native-install", "lib", "libmercatura.so.1.0.0")
 	}
 	path, e := filepath.Abs(path)
 	if e != nil {

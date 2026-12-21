@@ -14,7 +14,7 @@ The examples use `network`, `rpc` and exact amount packages from the SDK module.
 
 With cgo enabled on the qualified Linux profile, independent wallets need the verified native image and SQLite development headers and library. The wallet examples accept `-library-sha256` for a separately qualified native
 image. Obtain this digest from verified release provenance. If omitted, the
-examples pin the original reference binary. With cgo disabled, use RPC and
+examples pin the verified Linux binary for the current SDK version. With cgo disabled, use RPC and
 supported public formats. Native and SQLite opens report unavailable. On Windows x64, qualification covers the cgo-disabled RPC path and tested public primitives. Windows cookie handling, Go native binding and Windows financial storage are unsupported.
 
 [Public Go API](../go/API_REFERENCE.md) · [Independent wallets](../go/INDEPENDENT_WALLETS.md) · [Exchange](../go/EXCHANGE.md) · [Merchant](../go/MERCHANT.md)

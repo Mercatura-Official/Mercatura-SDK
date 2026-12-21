@@ -22,7 +22,7 @@ import (
 )
 
 const ABIVersion uint32 = 65536
-const QualifiedLibrarySHA256 = "d1a9045178cb86fc408885e88a63addbbe0740e336d826f18cca7c5564f413e2"
+const QualifiedLibrarySHA256 = "b861ac0fd6187204a7948e8b156807ea9b806aa9877e926f1dd627310250eb15"
 const PublicKeyBytes = 1952
 const SecretKeyBytes = 4032
 const SignatureBytes = 3309

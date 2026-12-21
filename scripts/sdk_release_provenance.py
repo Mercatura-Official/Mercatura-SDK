@@ -20,11 +20,13 @@ def write_json(path, data):
 
 
 def prepare(candidate, output):
-    qualified = IMPLEMENTATION / 'sdk12/SDK12_4_QUALIFICATION.json'
+    build = json.loads((candidate / 'ARTIFACTS.json').read_text())
+    qualification_file = ('SDK12_STABLE_PACKAGING.json' if build['build_version'] == build['stable_target']
+                          else 'SDK12_4_QUALIFICATION.json')
+    qualified = IMPLEMENTATION / 'sdk12' / qualification_file
     inventory_path = IMPLEMENTATION / 'sdk11/SDK11_DEPENDENCY_INVENTORY.json'
     audit = json.loads(qualified.read_text())
     inventory = json.loads(inventory_path.read_text())
-    build = json.loads((candidate / 'ARTIFACTS.json').read_text())
     if build != audit['candidate'] or build['signed'] or build['published']:
         raise ValueError('Candidate metadata differs from the qualified unsigned inputs')
     archives = candidate / 'artifacts'

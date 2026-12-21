@@ -86,7 +86,7 @@ export type{GroupOrigin,GroupMember as StoredGroupMember}from'./wallet-group-sto
 export{GroupPolicy,WalletGroup,GroupManager}from'./wallet-groups.js';
 export type{GroupManagerOptions}from'./wallet-groups.js';
 export{GroupAddress,GroupAddressManager}from'./wallet-group-addresses.js';
-export{GroupRecoveryPolicy,GroupWalletRecovery,groupIssuanceDigest}from'./wallet-group-recovery.js';
+export{GroupRecoveryPolicy,GroupWalletRecovery,groupIssuanceDigest,type GroupAttestationFormat}from'./wallet-group-recovery.js';
 export{MAX_GROUPED_INPUTS,MAX_GROUPS,MAX_GROUP_MEMBERS,GroupMember,AuthorizationGroup,UnsignedGroupTransaction,groupManifest,constructGrouped,GroupDigests,groupedDigests,attachGroupSignatures,verifyGrouped,groupContext}from'./transactions-mercaweave.js';
 export type{ConstructGroupedOptions}from'./transactions-mercaweave.js';
 export{GroupSelectionPolicy,GroupInput,GroupSelectionPlan,GroupCoinSelector,selectionMetrics}from'./wallet-group-selection.js';

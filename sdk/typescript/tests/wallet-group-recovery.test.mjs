@@ -19,3 +19,25 @@ test('watch-only group recovery verifies monitoring proof without acquiring a pr
 
 test('group recovery preserves a completed bounded native verification cursor after abrupt process exit',async()=>fixture(async f=>{attest(f.recovery,f.restoredGroups,groupIssuanceDigest(f.groups,f.group));const file=f.folder+'/restored/wallet.sqlite';f.restored.close();const moduleRoot=process.env.SDK9_INSTALLED_PACKAGE_ROOT??path.join(root,'sdk/typescript'),format=process.env.SDK9_INSTALLED_FORMAT??'esm',program=`import{NativeLibrary,WalletDatabase,EncryptedWallet,GroupManager,GroupWalletRecovery}from${JSON.stringify(path.join(moduleRoot,'dist',format,'index.js'))};const n=await NativeLibrary.load({addonPath:${JSON.stringify(path.join(moduleRoot,'dist/native/mercatura.node'))},libraryPath:${JSON.stringify(path.join(root,'build/sdk7-native-install/lib/libmercatura.so'))}}),w=await EncryptedWallet.open(await WalletDatabase.open(${JSON.stringify(file)}),n,{automaticLockSeconds:0});await w.unlock(Uint8Array.from(Buffer.from('synthetic-group-recovery')));if((await new GroupWalletRecovery(new GroupManager(w.database,{wallet:w})).step()).phase!=='VERIFYING_GROUP_CUSTODY')throw Error('Missing durable group progress');process.exit(74);`,childFile=f.folder+'/owned-recovery-child.mjs';await writeRecoveryChild(childFile,program);const result=spawnRecoveryChild(process.execPath,[childFile],{encoding:'utf8',timeout:60000,maxBuffer:65536,env:{...process.env,PATH:'/nonexistent'}});assert.equal(result.error,undefined);assert.equal(result.signal,null);assert.equal(result.status,74,result.stderr);const reopened=await EncryptedWallet.open(await WalletDatabase.open(file),f.native,{automaticLockSeconds:0});try{await reopened.unlock(password);const groups=new GroupManager(reopened.database,{wallet:reopened}),controller=new GroupWalletRecovery(groups);await ready(controller);assert.equal(groupIssuanceDigest(groups,groups.page()[0]),groupIssuanceDigest(f.groups,f.group));}finally{reopened.close();}}));
 import{writeFile as writeRecoveryChild}from'node:fs/promises';import{spawnSync as spawnRecoveryChild}from'node:child_process';
+
+test('explicit Python retirement attestation retains the original digest', async () => fixture(async ({
+  groups, group, restoredGroups, recovery,
+}) => {
+  const restoredGroup = restoredGroups.page()[0];
+  const native = groupIssuanceDigest(groups, group);
+  const foreign = groupIssuanceDigest(groups, group, 'python-v1');
+  assert.equal(groupIssuanceDigest(groups, group, 'typescript-v1'), native);
+  assert.notEqual(native, foreign);
+  const options = {expectedDigest: foreign, evidenceSha256: 'b'.repeat(64), authorize: true};
+  assert.throws(() => recovery.attestGroup(restoredGroup, options), code(6007));
+  assert.throws(() => recovery.attestGroup(restoredGroup, {...options, format: 'unknown'}), code(4001));
+  recovery.attestGroup(restoredGroup, {...options, format: 'python-v1'});
+  recovery.attestIssuance([], {evidenceSha256: 'a'.repeat(64), authorize: true});
+  recovery.attestFinancialReconciliation({
+    evidenceSha256: 'a'.repeat(64), noMissingOperationEvidence: true, authorize: true,
+  });
+  recovery.attestNamespaces([[0, 0, 1]], {
+    expectedNamespaceCount: 1n, evidenceSha256: 'b'.repeat(64), authorize: true,
+  });
+  await ready(recovery);
+}));

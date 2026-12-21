@@ -31,18 +31,20 @@ def _members(db,group):
     return rows
 
 
-def _digest(db,group,network):
+def _digest(db,group,network,format="python-v1"):
+    if type(format) is not str or format not in ("python-v1", "typescript-v1"):
+        raise ValidationError(4001)
     if group.state!='READY':raise WalletError(6007)
     rows=_members(db,group)
-    value=dict(genesis=network.genesis_hash,coordinates=[group.account,group.purpose,group.group_index],public_key=group.public_key.hex(),retired=group.retired,members=[[index,nonce.hex(),script.hex(),operation] for index,nonce,script,operation in rows])
+    value=dict(genesis=network.genesis_hash,coordinates=[group.account,group.purpose,group.group_index],public_key=group.public_key.hex(),retired=bool(group.retired) if format=="typescript-v1" else int(group.retired),members=[[index,nonce.hex(),script.hex(),operation] for index,nonce,script,operation in rows])
     return hashlib.sha256(_json(value,65536)).hexdigest()
 
 
-def group_issuance_digest(groups: GroupManager,group: WalletGroup) -> str:
+def group_issuance_digest(groups: GroupManager,group: WalletGroup,*,format: str="python-v1") -> str:
     """Current bounded source snapshot, not an independent freshness attestation."""
     if type(groups) is not GroupManager:raise ValidationError(4001)
     current=groups._current(group)
-    with groups.database._atomic(write=False) as db:return _digest(db,current,groups.database.identity.network)
+    with groups.database._atomic(write=False) as db:return _digest(db,current,groups.database.identity.network,format)
 
 
 class GroupWalletRecovery(WalletRecovery):
@@ -54,9 +56,9 @@ class GroupWalletRecovery(WalletRecovery):
         self.groups=groups;self.policy=GroupRecoveryPolicy() if policy is None else policy
         if type(self.policy) is not GroupRecoveryPolicy or self.policy.groups_per_step>self.database.storage_policy.mutation_batch:raise ValidationError(4001)
 
-    def issuance_digest(self,group: WalletGroup) -> str:
+    def issuance_digest(self,group: WalletGroup,*,format: str="python-v1") -> str:
         """Export a source snapshot digest; this does NOT attest its own freshness."""
-        return group_issuance_digest(self.groups,group)
+        return group_issuance_digest(self.groups,group,format=format)
 
     def _names(self,db):
         state=recovery_state(db)
@@ -129,17 +131,40 @@ class GroupWalletRecovery(WalletRecovery):
             db.execute('UPDATE wallet_groups SET retired=1,version=version+1 WHERE sequence=?',(current.sequence,))
             self.store._audit(db,'GROUP_RETIREMENT_RESTORED',dict(operation=operation,group=current.record_id,evidence_sha256=evidence_sha256))
 
-    def attest_group(self,group: WalletGroup,*,expected_digest: str,evidence_sha256: str,authorize: bool=False) -> None:
-        if authorize is not True:raise FinancialSafetyError(8007)
-        _evidence(expected_digest);_evidence(evidence_sha256);current=self.groups._current(group)
+    def attest_group(self,group: WalletGroup,*,expected_digest: str,evidence_sha256: str,
+                     authorize: bool=False,format: str="python-v1") -> None:
+        """Verify an explicitly named historical digest and retain its original evidence."""
+        if authorize is not True:
+            raise FinancialSafetyError(8007)
+        _evidence(expected_digest)
+        _evidence(evidence_sha256)
+        current = self.groups._current(group)
+        network = self.database.identity.network
         with self.database._atomic() as db:
-            state,name,_,attestations,meta=self._meta(db,create=True,evidence=evidence_sha256)
-            if state['phase'] in ('COMPLETE','OFFLINE_CUSTODY_READY'):raise WalletError(6011)
-            if _digest(db,current,self.database.identity.network)!=expected_digest:raise WalletError(6007)
-            key=attestations+f'{current.sequence:016x}';old=_checkpoint(db,key)
-            value=dict(digest=expected_digest,group_id=current.record_id)
-            if old is not None and old!=value:raise WalletError(6011)
-            _save(db,key,value,True);_save(db,name,meta)
+            state,name,_,attestations,meta = self._meta(db,create=True,evidence=evidence_sha256)
+            if state['phase'] in ('COMPLETE','OFFLINE_CUSTODY_READY'):
+                raise WalletError(6011)
+            fresh = self.groups.store._row(db, current.record_id)
+            if fresh is None:
+                raise WalletError(6008)
+            if _digest(db,fresh,network,format) != expected_digest:
+                raise WalletError(6007)
+            canonical = expected_digest if format == "python-v1" else _digest(db,fresh,network)
+            key = attestations + f'{fresh.sequence:016x}'
+            old = _checkpoint(db,key)
+            value = dict(digest=canonical,group_id=fresh.record_id)
+            if old is not None and old != value:
+                raise WalletError(6011)
+            if format != "python-v1":
+                proof_key = "__sdk7_gd:" + meta["token"] + f":{fresh.sequence:016x}:" + format
+                proof = dict(format=format,source_digest=expected_digest,canonical_digest=canonical,
+                             evidence_sha256=evidence_sha256,group_id=fresh.record_id)
+                prior = _checkpoint(db,proof_key)
+                if prior is not None and prior != proof:
+                    raise WalletError(6011)
+                _save(db,proof_key,proof,True)
+            _save(db,key,value,True)
+            _save(db,name,meta)
 
     def attest_namespaces(self,records: tuple[tuple[int,int,int],...],*,expected_namespace_count: int,evidence_sha256: str,authorize: bool=False) -> None:
         """Independent complete account/purpose inventory and nondecreasing highwater."""

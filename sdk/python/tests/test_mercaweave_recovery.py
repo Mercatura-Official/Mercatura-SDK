@@ -57,6 +57,33 @@ class GroupRecoveryTests(unittest.TestCase):
             self.attest(recovery,groups);self.ready_offline(recovery)
             self.assertEqual(group_issuance_digest(groups,groups.page()[0]),self.digests[0])
 
+    def test_explicit_foreign_retirement_digest_retains_historical_evidence(self):
+        f = self.fixture
+        foreign = group_issuance_digest(f.groups, f.group, format="typescript-v1")
+        self.assertNotEqual(foreign, self.digests[0])
+        self.assertEqual(group_issuance_digest(f.groups, f.group, format="python-v1"), self.digests[0])
+        wallet, groups, recovery = self.restore()
+        with wallet:
+            group, change = groups.page(limit=128)
+            options = dict(expected_digest=foreign, evidence_sha256="b"*64, authorize=True)
+            with self.assertRaises(MercaturaError):
+                recovery.attest_group(group, **options)
+            with self.assertRaises(MercaturaError):
+                recovery.attest_group(group, format="unknown", **options)
+            recovery.attest_group(group, format="typescript-v1", **options)
+            with wallet.database._atomic(write=False) as db:
+                from mercatura.wallet.sync import _checkpoint
+                _, token, _, _, _ = recovery._names(db)
+                proof = _checkpoint(db, "__sdk7_gd:" + token + f":{group.record.sequence:016x}:typescript-v1")
+                self.assertEqual(proof["source_digest"], foreign)
+                self.assertEqual(proof["canonical_digest"], self.digests[0])
+            recovery.attest_issuance((), evidence_sha256='a'*64, authorize=True)
+            recovery.attest_financial_reconciliation(evidence_sha256='a'*64,
+                                                      no_missing_operation_evidence=True, authorize=True)
+            recovery.attest_group(change, expected_digest=self.digests[1], evidence_sha256='b'*64, authorize=True)
+            recovery.attest_namespaces(((0,0,1),(0,1,1)),expected_namespace_count=2,evidence_sha256='b'*64,authorize=True)
+            self.ready_offline(recovery)
+
     def test_stale_distribution_digest_fails_until_exact_history_is_restored(self):
         wallet,groups,recovery=self.restore();f=self.fixture
         with wallet:

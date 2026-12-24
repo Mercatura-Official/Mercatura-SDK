@@ -141,7 +141,7 @@ def build(args):
             expected |= {'bin/libmercatura.dll', 'lib/libmercatura.dll.a', 'lib/libmercatura.a'}
         else:
             expected |= {'lib/libmercatura.a', 'lib/libmercatura.so', 'lib/libmercatura.so.1',
-                         'lib/libmercatura.so.1.0.0', 'share/libmercatura/SDK6_WALLET_DEPENDENCY_MANIFEST.json',
+                         f'lib/libmercatura.so.{version}', 'share/libmercatura/SDK6_WALLET_DEPENDENCY_MANIFEST.json',
                          'share/libmercatura/licenses/SODIUM-LICENSE', 'share/libmercatura/licenses/ARGON2-LICENSE'}
         if entries.keys() != expected:
             raise ValueError(f'Unexpected native inventory: {platform}')

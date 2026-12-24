@@ -1,6 +1,6 @@
 # First connection
 
-Connect an installed SDK to an owned Mercatura Core 1.0.4 regtest node. Keep the datadir, RPC listener and credentials separate from other installations. Bind RPC to loopback. For a read-only fixture, the pinned `mercaturad` can start with `-regtest -disablewallet -listen=0 -connect=0 -dnsseed=0 -server`, an explicit fresh `-datadir` and an unused `-rpcport`. Supply a cookie path from that datadir. Keep the node running while testing and shut it down cleanly afterward.
+Connect an installed SDK to an owned Mercatura Core 1.0.5 regtest node. Keep the datadir, RPC listener and credentials separate from other installations. Bind RPC to loopback. For a read-only fixture, the pinned `mercaturad` can start with `-regtest -disablewallet -listen=0 -connect=0 -dnsseed=0 -server`, an explicit fresh `-datadir` and an unused `-rpcport`. Supply a cookie path from that datadir. Keep the node running while testing and shut it down cleanly afterward.
 
 On Linux, run the [Python read-only example](../../examples/python_regtest_read.py) using the environment where the wheel is installed:
 

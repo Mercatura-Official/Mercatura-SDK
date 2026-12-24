@@ -77,6 +77,7 @@ export class PrivateBroadcastPage {
   const transactions = object(value)['transactions'];
   if (!Array.isArray(transactions)) throw new ValidationError(4005);
   const cursor = fieldValue(value, 'next_cursor', 'string', {required: false});
+  if (cursor !== MISSING && ((cursor as string).length < 1 || (cursor as string).length > 85 || transactions.length === 0)) throw new ValidationError(4005);
   return new PrivateBroadcastPage(Object.freeze(transactions.map(PrivateBroadcastEntry.fromRpc)),
    cursor === MISSING ? null : cursor as string);
  }

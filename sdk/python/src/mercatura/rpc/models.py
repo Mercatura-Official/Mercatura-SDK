@@ -201,5 +201,7 @@ class PrivateBroadcastPage:
     def from_rpc(cls, value):
         entries = field_value(value, 'transactions', list)
         cursor = field_value(value, 'next_cursor', str, required=False)
+        if cursor is not MISSING and (not 1 <= len(cursor) <= 85 or not entries):
+            raise _invalid()
         return cls(tuple(PrivateBroadcastEntry.from_rpc(item) for item in entries),
                    None if cursor is MISSING else cursor)

@@ -20,7 +20,7 @@ func testLibrary(t testing.TB, options ...Config) *Library {
 	t.Helper()
 	path := os.Getenv("SDK10_NATIVE_TEST_LIBRARY")
 	if path == "" {
-		path = filepath.Join("..", "..", "..", "build", "sdk-native-install", "lib", "libmercatura.so.1.0.0")
+		path = filepath.Join("..", "..", "..", "build", "sdk-native-install", "lib", "libmercatura.so.1.0.1")
 	}
 	var config Config
 	if len(options) != 0 {
@@ -64,7 +64,7 @@ func publicSeed() []byte {
 func TestExplicitNativeLoadAndKnownHashAnswers(t *testing.T) {
 	library := testLibrary(t)
 	info := library.Info()
-	if info.ABIVersion != 65536 || info.Version != "1.0.0" || info.Capabilities != 1023 || !info.ReferenceArtifact || info.SHA256 != QualifiedLibrarySHA256 {
+	if info.ABIVersion != 65536 || info.Version != "1.0.1" || info.Capabilities != 1023 || !info.ReferenceArtifact || info.SHA256 != QualifiedLibrarySHA256 {
 		t.Fatal("native ABI/provenance", info)
 	}
 	ctx := context.Background()

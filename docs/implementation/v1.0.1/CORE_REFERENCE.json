@@ -1,0 +1,21 @@
+{
+  "core_release": "v1.0.5",
+  "core_production_commit": "d5fdf07a8d4e984533f267ae2212fe5a034e7919",
+  "rpc_version": 10005,
+  "accepted_rpc_versions": [
+    10004,
+    10005
+  ],
+  "protocol_scope_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+  "binaries": {
+    "mercaturad": {
+      "sha256": "82ff0252ed822cbf270596ced7915882253b98867d46b259253828f8c12dcb9b"
+    },
+    "mercatura-cli": {
+      "sha256": "c075a061cd441fb3b339cffe40937de75b63638735d646f2148ef8d463697fd7"
+    }
+  },
+  "sdk_version": "1.0.1",
+  "native_abi": 65536,
+  "native_linux_sha256": "bf80773bfb8894e83db174265ab9c462aa3927932574250b7c1d2027691bfd4d"
+}

@@ -1,6 +1,8 @@
 # Compatibility and supported platforms
 
-The qualified Core reference is Mercatura Core **1.0.4**, commit `a2e485bfa85c621a9dbace3e6a587544ac3fafdd`. SDK 1.0.0 requires that exact Core version. The SDK 1.0.1 maintenance candidate accepts the exact numeric versions for Core 1.0.4 and the Core 1.0.5 maintenance candidate. It still validates chain identity and any signet challenge or activation override. Persisted network and financial scopes continue to identify the 1.0.4 protocol reference.
+SDK **1.0.1** targets the released Mercatura Core **v1.0.5**, production commit `d5fdf07a8d4e984533f267ae2212fe5a034e7919`. The release tag identifies this production source; the later README commit is not a production reference. See the [v1.0.1 qualification record](../implementation/v1.0.1/QUALIFICATION.md) and [binary reference](../implementation/v1.0.1/CORE_REFERENCE.json).
+
+SDK 1.0.1 accepts the exact numeric versions 10004 and 10005 and validates chain identity, signet challenges and activation overrides. SDK 1.0.0 requires Core 1.0.4. Frozen specifications and persisted network and financial scopes retain the original 1.0.4 protocol reference; they are not migrated by this maintenance release. Historical platform results below retain their original scope; this local campaign establishes Linux x86-64 evidence.
 
 | Target | Qualification |
 | --- | --- |
@@ -15,9 +17,9 @@ The native ABI is 65536. The qualified Linux and Windows profiles report capabil
 ## Known limits
 
 - The Python wheel requires a restricted, hash-pinned offline builder. The source distribution remains outside the qualified scope.
-- Core 1.0.4 normally selects coinbases from 101 confirmations. The Core 1.0.5 maintenance candidate selects from 100, matching eligibility for the next candidate block. Core-backed SDK wallets derive eligibility from the connected node. The independent custody and exchange settlement policies retain their 101-confirmation guard.
-- The SDK's ordered construction path supports repeated destinations on Core 1.0.4. The Core 1.0.5 candidate also supports repeated destinations in ordered arrays for raw transaction and PSBT creation and wallet `send`. Use positional fee-subtraction selectors when a destination appears more than once.
-- The SDK bounds its own history processing. The Core 1.0.5 candidate bounds `listtransactions` response construction by the requested page; offset requests can still scan historical prefixes, and `listsinceblock` keeps its existing traversal. Missing or pruned evidence can hold readiness closed.
+- Core 1.0.4 normally selects coinbases from 101 confirmations. The Core 1.0.5 selects from 100, matching eligibility for the next candidate block. Core-backed SDK wallets derive eligibility from the connected node. The independent custody and exchange settlement policies retain their 101-confirmation guard.
+- The SDK's ordered construction path supports repeated destinations on Core 1.0.4. The Core 1.0.5 also supports repeated destinations in ordered arrays for raw transaction and PSBT creation and wallet `send`. Use positional fee-subtraction selectors when a destination appears more than once.
+- The SDK bounds its own history processing. The Core 1.0.5 bounds `listtransactions` response construction by the requested page; offset requests can still scan historical prefixes, and `listsinceblock` keeps its existing traversal. Missing or pruned evidence can hold readiness closed.
 - SDK 1.0.1 puts completed Python group exports in canonical order. Keep authenticated full backups and preserve each retirement attestation's original digest and named grammar.
 - Node 24 retains an upstream OpenSSL process-exit allocation observation. Node 22 provides the qualified adapter sanitizer context.
 - Treat simultaneous cross-language writes to a live SQLite database as outside the qualified scope. The portability contracts are the reviewed records, transactions, PSBTs and backups.

@@ -131,14 +131,14 @@ def qualify(args):
         '-L' + str(library.parent), '-lmercatura', '-o', out / 'native-consumer'])
     run('native-consumer', [out / 'native-consumer'], extra={'LD_LIBRARY_PATH': str(library.parent)})
     if args.core:
-        owned_reads(args.core.resolve(), out, interpreter, node, npm_dir, run, recorded)
+        owned_reads(args.core.resolve(), out, interpreter, node, npm_dir, run, recorded, args.core_reference)
     result = {'status': 'PASS', 'artifacts': {p.name: sha(p) for p in sorted(artifacts.iterdir())},
               'build_version': version, 'example_log_sha256': recorded, 'read_only_core': args.core is not None}
     (out / 'RESULT.json').write_text(json.dumps(result, indent=2) + '\n')
 
 
-def owned_reads(binary, out, interpreter, node, npm_dir, run, recorded):
-    baseline = json.loads((ROOT / 'specifications/CORE_COMPATIBILITY_BASELINE.json').read_text())
+def owned_reads(binary, out, interpreter, node, npm_dir, run, recorded, core_reference=None):
+    baseline = json.loads((core_reference or ROOT / 'specifications/CORE_COMPATIBILITY_BASELINE.json').read_text())
     if sha(binary) != baseline['binaries']['mercaturad']['sha256']:
         raise ValueError('Core binary differs from the approved regtest reference')
     fixture = out / 'owned-regtest'
@@ -188,5 +188,6 @@ if __name__ == '__main__':
     for name in ('artifacts', 'output', 'native-prefix', 'python', 'node', 'go'):
         parser.add_argument('--' + name, required=True, type=Path)
     parser.add_argument('--core', type=Path)
+    parser.add_argument('--core-reference', type=Path, help='Explicit reviewed binary reference; defaults to the historical baseline')
     parser.add_argument('--typescript-compiler', type=Path)
     qualify(parser.parse_args())

@@ -126,10 +126,16 @@ func ParsePrivateBroadcastPage(value any) (result PrivateBroadcastPage, err erro
 		if result.NextCursor, err = StringField(o, "next_cursor"); err != nil {
 			return result, err
 		}
+		if len(result.NextCursor) < 1 || len(result.NextCursor) > 85 {
+			return result, failure(sdk.INVALID_RESPONSE_FIELD, m.Ambiguous)
+		}
 	}
 	rows, err := ArrayField(o, "transactions")
 	if err != nil {
 		return result, err
+	}
+	if result.NextCursor != "" && len(rows) == 0 {
+		return result, failure(sdk.INVALID_RESPONSE_FIELD, m.Ambiguous)
 	}
 	result.Transactions = make([]PrivateBroadcastEntry, 0, len(rows))
 	for _, row := range rows {

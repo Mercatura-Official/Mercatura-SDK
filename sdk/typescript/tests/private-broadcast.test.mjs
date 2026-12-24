@@ -24,3 +24,14 @@ test('queue-full is distinguishable from the inspection limit', () => {
   assert.equal(new CoreRPCError(-37, undefined, {financiallySensitive: true}).privateBroadcastQueueFull, true);
   assert.equal(new CoreRPCError(-38).privateBroadcastQueueFull, false);
 });
+
+
+test('private broadcast continuation cannot report completion or progress from an incomplete page', () => {
+  for (const payload of [
+    {transactions: [], next_cursor: ''},
+    {transactions: [], next_cursor: '1:' + '1'.repeat(64)},
+    {transactions: [], next_cursor: 'x'.repeat(86)},
+    {next_cursor: '1:' + '1'.repeat(64)},
+  ]) assert.throws(() => PrivateBroadcastPage.fromRpc(payload), ValidationError);
+  assert.equal(PrivateBroadcastPage.fromRpc({transactions: []}).nextCursor, null);
+});

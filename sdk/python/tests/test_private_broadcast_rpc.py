@@ -37,3 +37,12 @@ class PrivateBroadcastRPCTests(unittest.TestCase):
     def test_queue_full_classification(self):
         self.assertTrue(CoreRPCError(-37, financially_sensitive=True).private_broadcast_queue_full)
         self.assertFalse(CoreRPCError(-38).private_broadcast_queue_full)
+
+    def test_nonterminal_page_requires_progress_and_bounded_cursor(self):
+        for payload in ({"transactions": [], "next_cursor": ""},
+                        {"transactions": [], "next_cursor": "1:" + "1" * 64},
+                        {"transactions": [], "next_cursor": "x" * 86},
+                        {"next_cursor": "1:" + "1" * 64}):
+            with self.subTest(payload=payload), self.assertRaises(ValidationError):
+                PrivateBroadcastPage.from_rpc(payload)
+        self.assertEqual(PrivateBroadcastPage.from_rpc({"transactions": []}).transactions, ())

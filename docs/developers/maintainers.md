@@ -2,6 +2,7 @@
 
 Start with the [release policy](../../specifications/CORE_SDK_RELEASE_POLICY.md), [SDK architecture](../../specifications/SDK_ARCHITECTURE.md), [requirements traceability](../../specifications/SDK_REQUIREMENTS_TRACEABILITY.json) and [frozen specification index](../../specifications/SDK_SPECIFICATION_INDEX.json).
 
+- [SDK 1.0.1 local release qualification](../implementation/v1.0.1/QUALIFICATION.md) and [Core production reference](../implementation/v1.0.1/CORE_REFERENCE.json)
 - [SDK11 consolidated qualification](../implementation/sdk11/SDK11_11_QUALIFICATION.json) and [finding register](../implementation/sdk11/SDK11_FINDINGS_REGISTER.json)
 - [SDK11 platform and native build scope](../implementation/sdk11/SDK11_PLATFORM_MATRIX.md)
 - [SDK12 release plan](../implementation/sdk12/SDK12_RELEASE_PLAN.md) and [verified baseline](../implementation/sdk12/SDK12_1_QUALIFICATION.json)

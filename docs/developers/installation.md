@@ -1,10 +1,10 @@
 # Installation
 
-Start with [platform compatibility](compatibility.md). For a first read-only application on Linux, install the Python wheel or TypeScript package, or use the Go module. Mercatura Core 1.0.4 supplies the remote node interface. Wallet custody requires the applicable native runtime and a private storage directory.
+Start with [platform compatibility](compatibility.md). For a first read-only application on Linux, install the Python wheel or TypeScript package, or use the Go module. Mercatura Core 1.0.5 supplies the remote node interface. Wallet custody requires the applicable native runtime and a private storage directory.
 
 ## Install from local artifacts
 
-Obtain the reviewed SDK artifacts from the project maintainer or [build from source](#build-from-source). Compare the SHA-256 of each artifact to the accompanying manifest. Use only an authenticated manifest for publisher verification. SDK 1.0.1 candidate builds are for controlled local qualification.
+Obtain the reviewed SDK artifacts from the project maintainer or [build from source](#build-from-source). Compare the SHA-256 of each artifact to the accompanying manifest. Use only an authenticated manifest for publisher verification. The local SDK 1.0.1 release candidate remains unsigned until the founder completes the release.
 
 - [Python](python.md) installs `mercatura-sdk` from a wheel with `--no-index --no-deps`.
 - [TypeScript](typescript.md) installs the local `@mercatura/sdk` tarball with `--offline --ignore-scripts --omit=dev`.

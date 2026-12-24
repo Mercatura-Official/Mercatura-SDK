@@ -45,3 +45,19 @@ func TestPrivateBroadcastQueueFullClassification(t *testing.T) {
 		t.Fatal("incorrect queue-full classification")
 	}
 }
+
+func TestPrivateBroadcastContinuationRequiresProgress(t *testing.T) {
+	for _, payload := range []map[string]any{
+		{"transactions": []any{}, "next_cursor": ""},
+		{"transactions": []any{}, "next_cursor": "1:" + strings.Repeat("1", 64)},
+		{"transactions": []any{}, "next_cursor": strings.Repeat("x", 86)},
+		{"next_cursor": "1:" + strings.Repeat("1", 64)},
+	} {
+		if _, err := ParsePrivateBroadcastPage(payload); err == nil {
+			t.Fatal("incomplete continuation accepted")
+		}
+	}
+	if page, err := ParsePrivateBroadcastPage(map[string]any{"transactions": []any{}}); err != nil || page.NextCursor != "" {
+		t.Fatal("terminal empty queue rejected", err)
+	}
+}

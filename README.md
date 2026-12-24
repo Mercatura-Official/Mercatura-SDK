@@ -39,7 +39,7 @@ for qualification scope and limitations.
 ## Project information
 
 - [Qualified build instructions](docs/developers/installation.md#build-from-source)
-- [License](LICENSE)
+- [License](LICENSE) and [current distribution notices](docs/implementation/v1.0.1/DISTRIBUTION-NOTICES.md)
 - [Security reporting](SECURITY.md)
 - [Maintainer and auditor documentation](docs/developers/maintainers.md)
 - [Mercatura Core repository](https://git.mercaturacore.com/Mercatura-Core/Mercatura-Core)

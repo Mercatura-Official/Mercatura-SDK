@@ -1,6 +1,6 @@
 # libmercatura native foundation
 
-The 1.0.0 candidate uses native ABI 1.0. The qualified Linux x86-64
+The 1.0.1 release candidate uses native ABI 1.0 (65536). The qualified Linux x86-64
 profile includes the wallet cryptography extension. A separate qualified
 Windows x64 library provides the limited C profile. Inspect the capability
 flags before using optional functions. Native operation does not require a
@@ -43,7 +43,7 @@ potential network fees while reducing block-space consumption and congestion.
 Group eligibility depends on qualified keys and the exact Core authorization
 construction; unrelated v3 inputs are not one group. Paying a v3 destination does
 not compress unrelated sender signatures. Native primitive support is separate
-from complete independent wallets/transaction authorization, deferred to SDK6/7.
+from the complete independent wallet and transaction authorization interfaces documented in the developer guides.
 
 Native developers must preserve exact genesis byte order, domain separation and
 Core interoperability. Use approved opaque key/seed ownership and explicit lifetimes;

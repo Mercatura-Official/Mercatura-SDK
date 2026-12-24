@@ -1,0 +1,77 @@
+{
+  "disposition": "All mandatory failures resolved by fixes or successful reruns; raw failed logs retained. Skips are listed separately in QUALIFICATION.json.",
+  "attempt_groups": [
+    {
+      "logs": [
+        "typescript-tests.log"
+      ],
+      "cause": "123 native-loader ABI rejections were a release-blocking SDK adapter defect after the version update; other failures were missing synthetic fixtures or wrong working directory.",
+      "resolution": "Explicitly admit 1.0.1 alongside reviewed legacy versions; restore explicit fixtures; affected files pass in typescript-retry.log, final RPC/private tests and Node 24 checks."
+    },
+    {
+      "logs": [
+        "typescript-retry.log"
+      ],
+      "cause": "One trusted-TLS test used an expired synthetic certificate (expired 2026-12-22).",
+      "resolution": "Generate fresh test-only certificates; trusted chain, untrusted issuer and wrong hostname pass in typescript-rpc-final-corrected.log."
+    },
+    {
+      "logs": [
+        "typescript-build.log",
+        "typescript-build-retry.log",
+        "typescript-rpc-final.log"
+      ],
+      "cause": "Incomplete copied offline npm cache; inherited compiler wrapper; sandbox compiler spawn restriction; wrong synthetic fixture root in a final attempt.",
+      "resolution": "Copy integrity-addressed cached packages, use explicit /usr/bin/g++, run local compiler/test processes with required facilities, correct fixture path. Final offline builds and Node 22/24 suites pass."
+    },
+    {
+      "logs": [
+        "python/",
+        "python-local/",
+        "python-environment-retry.log",
+        "python-private-final.log"
+      ],
+      "cause": "Sandbox loopback/asyncio restrictions; old installed development metadata; missing legacy library and sibling Core path; two 180-second module budgets; one rerun omitted the Core oracle environment.",
+      "resolution": "Clean installed 1.0.1 environment, explicit legacy/oracle paths and original Core reference, local process access. Two long merchant modules pass in 453.543 seconds. Final total 806 passing tests."
+    },
+    {
+      "logs": [
+        "go-tests.jsonl",
+        "go-financial-retry.jsonl"
+      ],
+      "cause": "Wrong original vector library; sandbox loopback/process restrictions; 240-second financial package budgets; one crash stage exceeded its fixed 45-second readiness deadline under concurrent load.",
+      "resolution": "Use exact retained vector library and local test facilities; complete financial suites with adequate package timeout; both original crash stages pass in isolation with their existing deadlines."
+    },
+    {
+      "logs": [
+        "go-storage-final.jsonl"
+      ],
+      "cause": "Explicit persistent evidence directory had not been created; no product assertion reached.",
+      "resolution": "Create owned 0700 directory; all 36 historical schemas and storage interruption/migration tests pass in go-storage-retry.jsonl."
+    },
+    {
+      "logs": [
+        "sanitizers-tests.log"
+      ],
+      "cause": "LeakSanitizer cannot inspect threads under sandbox ptrace restriction.",
+      "resolution": "All 14 applicable ASan/UBSan/LSan tests pass outside that restriction without disabling checks."
+    },
+    {
+      "logs": [
+        "windows-native.log"
+      ],
+      "cause": "PowerShell parsed unquoted dotted Go flags incorrectly.",
+      "resolution": "Quote complete Go test flags; final native Windows C consumers and Go RPC tests pass."
+    },
+    {
+      "logs": [
+        "core-live-1.log",
+        "core-live-2.log",
+        "core-live-3.log",
+        "independent-live.log"
+      ],
+      "cause": "New harness used a guarded duplicate-destination PSBT constructor, incompatible private-broadcast startup flags, too-small funding outputs, and a nonexistent NativeLibrary context manager.",
+      "resolution": "Use supported ordered construction/conversion, published startup flags, mature explicit coins and supported opaque-handle lifecycle. Final live suites pass and owned nodes are stopped."
+    }
+  ]
+}

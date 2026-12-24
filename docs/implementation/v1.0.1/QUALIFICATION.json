@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "sdk_version": "1.0.1",
+  "sdk_artifact_source_commit": "20cd34db2cbb1b8f3b36f87cc6c3cd9064e065c4",
+  "core_reference": {
+    "core_release": "v1.0.5",
+    "core_production_commit": "d5fdf07a8d4e984533f267ae2212fe5a034e7919",
+    "rpc_version": 10005,
+    "accepted_rpc_versions": [
+      10004,
+      10005
+    ],
+    "protocol_scope_reference": "a2e485bfa85c621a9dbace3e6a587544ac3fafdd",
+    "binaries": {
+      "mercaturad": {
+        "sha256": "82ff0252ed822cbf270596ced7915882253b98867d46b259253828f8c12dcb9b"
+      },
+      "mercatura-cli": {
+        "sha256": "c075a061cd441fb3b339cffe40937de75b63638735d646f2148ef8d463697fd7"
+      }
+    },
+    "sdk_version": "1.0.1",
+    "native_abi": 65536,
+    "native_linux_sha256": "bf80773bfb8894e83db174265ab9c462aa3927932574250b7c1d2027691bfd4d"
+  },
+  "verdict": "CONDITIONAL GO",
+  "condition": "Publish only the documented qualified Linux x86-64 and limited Windows C/Go RPC scope; retain the listed exclusions. Founder supplies notes, tags and publication.",
+  "mandatory_test_failures_remaining": 0,
+  "tests": {
+    "python": {
+      "passed": 806,
+      "failed": 0,
+      "modules": 116,
+      "merchant_model_transitions": 1000
+    },
+    "typescript_node22": {
+      "passed_distinct_descriptions": 530,
+      "failed": 0,
+      "method": "full suite plus affected-file and final RPC reruns; failed storage module load replaced by its 60 passing tests"
+    },
+    "typescript_node24": {
+      "passed": 55,
+      "failed": 0,
+      "scope": "native adapter, RPC/TLS, private-broadcast parsing"
+    },
+    "go": {
+      "test_and_subtest_results": {
+        "pass": 1242,
+        "skip": 28
+      },
+      "top_level_results": {
+        "pass": 329,
+        "skip": 28
+      },
+      "method": "latest conclusive result per package/test across full suite and targeted reruns; fuzz seeds and subtests included"
+    },
+    "go_race": {
+      "passed": 4,
+      "failed": 0
+    },
+    "native": {
+      "passed": 18,
+      "failed": 0
+    },
+    "native_sanitizers": {
+      "passed": 14,
+      "failed": 0,
+      "python_drivers": 3,
+      "python_driver_scope": "run against production library in the native suite, not loaded into an uninstrumented Python process"
+    },
+    "windows_go_rpc": {
+      "passed_top_level": 28,
+      "skipped_top_level": 1,
+      "native_c_consumers_passed": 2
+    },
+    "schemas": {
+      "metaschemas": 21,
+      "error_instances": 124,
+      "method_instances": 7,
+      "rpc_vectors": 192,
+      "vector_categories": 18
+    },
+    "frozen_references": 110,
+    "installed_example_logs": 39,
+    "live_core_checks": 11,
+    "independent_native_transaction": "PASS; Core acceptance, corrupt-signature rejection, mempool and confirmation reconciliation"
+  },
+  "go_skips": [
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/exchange",
+      "test": "TestExchangePortableReferenceResultsImported",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/exchange",
+      "test": "TestExchangePortableThreeLanguageExport",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/exchange",
+      "test": "TestExchangeProcessKillChild",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/exchange",
+      "test": "TestOwnedLiveConsolidation",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/exchange",
+      "test": "TestOwnedLiveExchange",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/exchange",
+      "test": "TestOwnedLiveTreasury",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/internal/financialdb",
+      "test": "TestOwnedMigrationProcessChild",
+      "log": "go-storage-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/mercaweave",
+      "test": "TestAcceptedMaximumPortableGroupRecordStructure",
+      "log": "go-tests.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/mercaweave",
+      "test": "TestAcceptedPortableGroupFormatsThreeLanguage",
+      "log": "go-tests.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/merchant",
+      "test": "TestMerchantActualCrashChild",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/merchant",
+      "test": "TestMerchantReferencePublicReverseInterchange",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/merchant",
+      "test": "TestOwnedLiveMerchant",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/merchant",
+      "test": "TestOwnedLiveMerchantCold",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/merchant",
+      "test": "TestOwnedMerchantPublicInterchange",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/merchant",
+      "test": "TestWebhookCrashChild",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/merchant",
+      "test": "TestWebhookPortableExport",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/merchant",
+      "test": "TestWebhookPortableReversePythonAndTypeScript",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/native",
+      "test": "TestAcceptedTypeScriptNativeExports",
+      "log": "go-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/native",
+      "test": "TestRequiredNativeLockChild",
+      "log": "go-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/rpc",
+      "test": "TestOwnedCoreRPC",
+      "log": "go-private-final.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/transactions",
+      "test": "TestJournalOwnedInterruptionChild",
+      "log": "go-tests.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/transactions",
+      "test": "TestOwnedGoTransactions",
+      "log": "go-tests.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/wallet",
+      "test": "TestAcceptedReferenceGroupArchivesRestoreOriginalCustodyOwnershipAndSignatures",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/wallet",
+      "test": "TestOwnedGroupArchiveAttestationFormats",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/wallet",
+      "test": "TestOwnedIndependentGroupWallets",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/wallet",
+      "test": "TestOwnedIndependentStandardWallets",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/wallet",
+      "test": "TestOwnedPythonTypeScriptWalletInterchangeImport",
+      "log": "go-financial-retry.jsonl"
+    },
+    {
+      "package": "git.mercaturacore.com/Mercatura-Core/Mercatura-SDK/sdk/go/wallet",
+      "test": "TestOwnedWalletInterchangeExport",
+      "log": "go-financial-retry.jsonl"
+    }
+  ],
+  "artifacts": {
+    "source": "20cd34db2cbb1b8f3b36f87cc6c3cd9064e065c4",
+    "build_version": "1.0.1",
+    "source_date_epoch": 1798098407,
+    "stable_target": "1.0.1",
+    "published": false,
+    "signed": false,
+    "artifacts": {
+      "libmercatura-1.0.1-linux-x86-64.tar.gz": {
+        "sha256": "2fa5e7863422daf6b5ea5005a34deec43e1c1848fde52ad12c057cf42dabb1bd",
+        "bytes": 457007
+      },
+      "libmercatura-1.0.1-windows-x64.tar.gz": {
+        "sha256": "5a1f5dac9fcf155b974cc4513e01cb5c3f4d65c74f9b892f84757d0176db839f",
+        "bytes": 230294
+      },
+      "mercatura-go-1.0.1.tar.gz": {
+        "sha256": "cdbb6bbe75162e8583dfd5d8afbc16cd79fe658ae1e4754cf105ec3fc2fe6083",
+        "bytes": 470871
+      },
+      "mercatura-sdk-1.0.1.tgz": {
+        "sha256": "9183cc83076888dcd252a3e7c428db2de8cc17d01e3a2ea746ebe3c401f38005",
+        "bytes": 562812
+      },
+      "mercatura_sdk-1.0.1-py3-none-any.whl": {
+        "sha256": "950de1297eb42e06b2f5e883793b4966be580ca8f1b1e1bb11600714e7b0a005",
+        "bytes": 366862
+      }
+    }
+  },
+  "evidence_directory": "/home/gwestcot/projects/mercatura/work/sdk-v1.0.1-evidence",
+  "release_notes": "Deferred to founder by explicit instruction",
+  "remote_actions_performed": false,
+  "tags_created": false
+}
